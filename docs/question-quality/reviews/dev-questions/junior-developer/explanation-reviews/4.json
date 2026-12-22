@@ -1,0 +1,55 @@
+{
+  "explanationKey": "I2JSa+bnwjXD",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "e",
+  "checks": [
+    {
+      "check": "agrees-with-key",
+      "passes": true,
+      "reason": "It argues for a reproduction before any fix.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "agrees-with-text",
+      "passes": true,
+      "reason": "The rewrite and last time's fix are both displayed answers.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "explains-key",
+      "passes": true,
+      "reason": "Without a reproduction \"you cannot tell a fix from a coincidence\".",
+      "suggestedFix": ""
+    },
+    {
+      "check": "answers-distractor",
+      "passes": true,
+      "reason": "The old fix \"assumes the same cause behind the same symptom\".",
+      "suggestedFix": ""
+    },
+    {
+      "check": "separates-inference",
+      "passes": true,
+      "reason": "It reports no research.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "states-limits",
+      "passes": true,
+      "reason": "The evidence is empty.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "states-lesson",
+      "passes": true,
+      "reason": "Reproduce first, so that you can confirm that the bug is gone.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "adds-no-premise",
+      "passes": true,
+      "reason": "The setup gives the absent repro steps, and nothing new appears.",
+      "suggestedFix": ""
+    }
+  ]
+}

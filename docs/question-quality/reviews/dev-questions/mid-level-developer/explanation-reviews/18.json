@@ -1,0 +1,55 @@
+{
+  "explanationKey": "6CYftVi10q8j",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "b",
+  "checks": [
+    {
+      "check": "agrees-with-key",
+      "passes": true,
+      "reason": "Each participant waits for something that another holds, as marked.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "agrees-with-text",
+      "passes": true,
+      "reason": "The process that is repeatedly denied a resource is a displayed answer.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "explains-key",
+      "passes": true,
+      "reason": "It says why neither proceeds: \"the cycle can never break on its own\".",
+      "suggestedFix": ""
+    },
+    {
+      "check": "answers-distractor",
+      "passes": true,
+      "reason": "That process is starved, because \"the others still make progress\".",
+      "suggestedFix": ""
+    },
+    {
+      "check": "separates-inference",
+      "passes": true,
+      "reason": "It reports no research.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "states-limits",
+      "passes": true,
+      "reason": "The evidence is empty.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "states-lesson",
+      "passes": true,
+      "reason": "It tells a player to acquire locks in a globally consistent order.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "adds-no-premise",
+      "passes": true,
+      "reason": "The setup already gives two stopped threads and no crash.",
+      "suggestedFix": ""
+    }
+  ]
+}

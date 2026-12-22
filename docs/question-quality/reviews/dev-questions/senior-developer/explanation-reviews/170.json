@@ -1,0 +1,55 @@
+{
+  "explanationKey": "5IGQijO+n0Z4",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "e",
+  "checks": [
+    {
+      "check": "agrees-with-key",
+      "passes": true,
+      "reason": "A new question asked of existing data is understanding behavior from outputs.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "agrees-with-text",
+      "passes": true,
+      "reason": "The green dashboards and \"Collecting more metrics than before\" are both displayed.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "explains-key",
+      "passes": true,
+      "reason": "It contrasts questions \"thought of in advance\" with new questions of existing data.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "answers-distractor",
+      "passes": true,
+      "reason": "More metrics of the same kind \"still only answers the old questions\".",
+      "suggestedFix": ""
+    },
+    {
+      "check": "separates-inference",
+      "passes": true,
+      "reason": "It reports no study, only definitions of the two terms.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "states-limits",
+      "passes": true,
+      "reason": "There is no evidence entry, so no boundary applies.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "states-lesson",
+      "passes": true,
+      "reason": "The player learns that green dashboards miss failures that nobody predicted.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "adds-no-premise",
+      "passes": true,
+      "reason": "The unpredicted failure follows from green dashboards during a failed checkout.",
+      "suggestedFix": ""
+    }
+  ]
+}

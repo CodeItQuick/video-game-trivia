@@ -1,0 +1,55 @@
+{
+  "explanationKey": "nno8ZQtAxvtc",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "e",
+  "checks": [
+    {
+      "check": "agrees-with-key",
+      "passes": true,
+      "reason": "A \"narrow, expiring credential\" with direct storage access is limited direct access.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "agrees-with-text",
+      "passes": true,
+      "reason": "It covers the upload bytes and the displayed permanent-credentials answer.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "explains-key",
+      "passes": true,
+      "reason": "The client talks to storage directly, so the service never handles the bytes.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "answers-distractor",
+      "passes": true,
+      "reason": "It says permanent credentials would remove the limits that make access safe.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "separates-inference",
+      "passes": true,
+      "reason": "It reports no research.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "states-limits",
+      "passes": true,
+      "reason": "Evidence is empty.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "states-lesson",
+      "passes": true,
+      "reason": "Scope the key to one object and operation, with a short life.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "adds-no-premise",
+      "passes": true,
+      "reason": "The setup gives the large upload and the wasteful API route.",
+      "suggestedFix": ""
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "explanationKey": "1HrZ7n1WFOIK",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "b",
+  "checks": [
+    {
+      "check": "agrees-with-key",
+      "passes": true,
+      "reason": "It supports iteration with practitioners and a recorded rationale.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "agrees-with-text",
+      "passes": true,
+      "reason": "The finished standard from an architecture group is a displayed answer.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "explains-key",
+      "passes": true,
+      "reason": "Practitioner input \"buys the adoption\", and a rationale lets a rule be revisited.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "answers-distractor",
+      "passes": true,
+      "reason": "Finished standards \"get ignored, because nobody who has to follow them helped\".",
+      "suggestedFix": ""
+    },
+    {
+      "check": "separates-inference",
+      "passes": true,
+      "reason": "It attributes nothing to research.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "states-limits",
+      "passes": true,
+      "reason": "There is no boundary in the question data.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "states-lesson",
+      "passes": true,
+      "reason": "Write standards with their users, and record why each rule exists.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "adds-no-premise",
+      "passes": true,
+      "reason": "The growth and the lack of standards are in the setup.",
+      "suggestedFix": ""
+    }
+  ]
+}

@@ -1,0 +1,1725 @@
+{
+  "bank": "dev-questions",
+  "file": "mid-level-developer.ts",
+  "results": [
+    {
+      "position": 7,
+      "questionKey": "qD2t13U5ioo1",
+      "explanationKey": "HoNbwjh7D38I",
+      "promptVersion": "explanation-brief-1",
+      "status": "revise",
+      "strongestDistractor": "e",
+      "failures": [
+        {
+          "check": "explains-key",
+          "reason": "'The trade appears only while the network is partitioned' repeats the marked answer. No sentence says why a partition forces the choice between consistency and availability.",
+          "suggestedFix": "Add one clause: a node that cannot reach its peers must either answer with possibly stale data or refuse to answer."
+        }
+      ]
+    },
+    {
+      "position": 10,
+      "questionKey": "jGCSPzi1z4zc",
+      "explanationKey": "P1u6rD4LJmQ2",
+      "promptVersion": "explanation-brief-1",
+      "status": "revise",
+      "strongestDistractor": "b",
+      "failures": [
+        {
+          "check": "explains-key",
+          "reason": "\"Spreading the traffic is the job\" only repeats the answer. The next words move to the health check, which is a different feature. No sentence says what the spread achieves for a service that one server can no longer carry.",
+          "suggestedFix": "Add a short reason to the first sentence: each server then handles only a share of the requests, so the second server adds capacity."
+        }
+      ]
+    },
+    {
+      "position": 12,
+      "questionKey": "XdUvazR/WVb6",
+      "explanationKey": "dOuo0fpk0sT+",
+      "promptVersion": "explanation-brief-1",
+      "status": "blocked",
+      "strongestDistractor": "b",
+      "failures": [
+        {
+          "check": "agrees-with-text",
+          "reason": "\"Uniqueness is a constraint an index can enforce, not the reason indexes exist\" rejects an answer about uniqueness. No displayed answer, setup or question mentions uniqueness.",
+          "suggestedFix": "Delete the last sentence, about uniqueness."
+        }
+      ]
+    },
+    {
+      "position": 14,
+      "questionKey": "fp/1ra9qg8nk",
+      "explanationKey": "XZO6J9fVp/sI",
+      "promptVersion": "explanation-brief-1",
+      "status": "blocked",
+      "strongestDistractor": "e",
+      "failures": [
+        {
+          "check": "agrees-with-text",
+          "reason": "\"HttpOnly cookies are the ones JavaScript cannot read, and that is a flag you set rather than a property of cookies\" corrects a claim that JavaScript cannot read cookies. No displayed answer makes that claim.",
+          "suggestedFix": "Delete the last sentence, about HttpOnly cookies."
+        }
+      ]
+    },
+    {
+      "position": 15,
+      "questionKey": "NO2FUK0KoTs+",
+      "explanationKey": "8UVkoWUMjbUz",
+      "promptVersion": "explanation-brief-1",
+      "status": "revise",
+      "strongestDistractor": "b",
+      "failures": [
+        {
+          "check": "answers-distractor",
+          "reason": "The only wrong answer that it rejects is starvation: \"Starvation is a different failure\". A player who picked the dropped request also thinks about close timing, and no sentence says that both requests run and that one can overwrite the other.",
+          "suggestedFix": "Add one short sentence: no request is dropped, both run, and one write can overwrite the other."
+        }
+      ]
+    },
+    {
+      "position": 24,
+      "questionKey": "+CaqNDNIEm0x",
+      "explanationKey": "mTs09qv5+Jx5",
+      "promptVersion": "explanation-brief-1",
+      "status": "blocked",
+      "strongestDistractor": "a",
+      "failures": [
+        {
+          "check": "agrees-with-text",
+          "reason": "\"Calling it an entry point is true and does not distinguish it from a gateway or a balancer\" grades an answer that no player sees. The setup asks for an entry point, but no displayed answer defines the proxy as one.",
+          "suggestedFix": "Delete the last sentence, about the entry point."
+        }
+      ]
+    },
+    {
+      "position": 26,
+      "questionKey": "iEDcVQB6lbOl",
+      "explanationKey": "hOhF/dWSmns7",
+      "promptVersion": "explanation-brief-1",
+      "status": "revise",
+      "strongestDistractor": "b",
+      "failures": [
+        {
+          "check": "answers-distractor",
+          "reason": "It rejects only the claim that the model does \"abandon consistency\". A player who picked reads from the primary sees no word about a primary. That player does not learn that the model makes no promise about the latest value on a read, and that a primary read is a separate design.",
+          "suggestedFix": "Add one short sentence: reads that go to a primary can be current, but that is a separate routing choice and not what eventual consistency promises."
+        }
+      ]
+    },
+    {
+      "position": 29,
+      "questionKey": "ANPQifOZgkV3",
+      "explanationKey": "yRCrv2YZAU0Y",
+      "promptVersion": "explanation-brief-1",
+      "status": "blocked",
+      "strongestDistractor": "e",
+      "failures": [
+        {
+          "check": "agrees-with-text",
+          "reason": "\"Moving construction elsewhere is true of several patterns and does not name the benefit\" grades an answer about moved construction. No displayed answer says that.",
+          "suggestedFix": "Delete the sentence that starts with \"Moving construction elsewhere\"."
+        }
+      ]
+    },
+    {
+      "position": 36,
+      "questionKey": "JZHBho/1zb5u",
+      "explanationKey": "Kv+cQlEvLpgX",
+      "promptVersion": "explanation-brief-1",
+      "status": "blocked",
+      "strongestDistractor": "b",
+      "failures": [
+        {
+          "check": "agrees-with-text",
+          "reason": "\"Locking is a mechanism the engine may use to deliver isolation, not the purpose\" rejects locking as an answer to the question. No displayed answer mentions locks. The nearest one is about the time that a query holds the connection.",
+          "suggestedFix": "Delete the last sentence, about locking, or change it to say that a transaction does not shorten the time a query holds the connection."
+        }
+      ]
+    },
+    {
+      "position": 57,
+      "questionKey": "QFagkkzyLP4o",
+      "explanationKey": "8uwwn15xx/dx",
+      "promptVersion": "explanation-brief-1",
+      "status": "blocked",
+      "strongestDistractor": "e",
+      "failures": [
+        {
+          "check": "agrees-with-text",
+          "reason": "\"Composition usually costs more lines, not fewer.\" The words \"not fewer\" correct a claim about code length. No displayed answer, setup or question makes that claim.",
+          "suggestedFix": "Delete the last sentence, \"Composition usually costs more lines, not fewer.\""
+        }
+      ]
+    },
+    {
+      "position": 75,
+      "questionKey": "TRDJLIdgn1sY",
+      "explanationKey": "tdJMaYqtDNkx",
+      "promptVersion": "explanation-brief-1",
+      "status": "blocked",
+      "strongestDistractor": "b",
+      "failures": [
+        {
+          "check": "agrees-with-text",
+          "reason": "\"Separate codebases are not quite it\" grades an answer that no option gives. \"Harder to operate rather than simpler\" also rebuts a claim that the player does not see.",
+          "suggestedFix": "Delete the \"Separate codebases are not quite it\" sentence and the clause \"and more services are harder to operate rather than simpler\"."
+        }
+      ]
+    },
+    {
+      "position": 81,
+      "questionKey": "MlzyCvFyp8gj",
+      "explanationKey": "JynH08E3LGbj",
+      "promptVersion": "explanation-brief-1",
+      "status": "revise",
+      "strongestDistractor": "a",
+      "failures": [
+        {
+          "check": "explains-key",
+          "reason": "\"Shallow routing is about updating the URL without a full reload, deep linking is about a URL addressing something specific\" repeats the marked answer. The other sentences only rebut wrong answers, and nothing says how or why shallow routing avoids the reload.",
+          "suggestedFix": "Add one short reason to the first sentence: shallow routing changes the browser history while the page stays loaded, and a deep link carries enough in the URL for the app to rebuild the view."
+        }
+      ]
+    },
+    {
+      "position": 101,
+      "questionKey": "EiiQj6NMcm20",
+      "explanationKey": "3sH4iYdzf6Yc",
+      "promptVersion": "explanation-brief-1",
+      "status": "revise",
+      "strongestDistractor": "e",
+      "failures": [
+        {
+          "check": "answers-distractor",
+          "reason": "Compression of the result set also promises less time, but the explanation never mentions transfer to the client. The only wrong answer that it treats is the weak one: \"Reformatting SQL is a readability change and has no effect on the plan.\"",
+          "suggestedFix": "Add one clause that compression only shortens the transfer and leaves the expensive scan as it is."
+        }
+      ]
+    },
+    {
+      "position": 104,
+      "questionKey": "lxC+6B9qBhkV",
+      "explanationKey": "1+NXe5aXILeD",
+      "promptVersion": "explanation-brief-1",
+      "status": "revise",
+      "strongestDistractor": "b",
+      "failures": [
+        {
+          "check": "answers-distractor",
+          "reason": "A gateway routes to services, so a registry of reachable services is a natural confusion. The explanation never mentions a registry or service discovery. It treats only the cache: \"Caching responses is something a gateway can do, not the reason to have one.\"",
+          "suggestedFix": "Add one clause that a record of reachable services is service discovery, which a gateway consults when it routes."
+        }
+      ]
+    },
+    {
+      "position": 111,
+      "questionKey": "BES5dCUsin5t",
+      "explanationKey": "aibLFgMpOpIc",
+      "promptVersion": "explanation-brief-1",
+      "status": "revise",
+      "strongestDistractor": "e",
+      "failures": [
+        {
+          "check": "answers-distractor",
+          "reason": "A player who knows that an immutable update makes a new value can expect more memory use. The explanation says nothing about memory or copies. It refutes only the thread claim: \"the claim that mutable structures are the safe ones to share has it exactly backwards.\"",
+          "suggestedFix": "Add one clause that immutable versions can share unchanged parts, so they do not always use more memory."
+        }
+      ]
+    },
+    {
+      "position": 117,
+      "questionKey": "1t+aVgRpVf4Y",
+      "explanationKey": "UndeBO0Gq/YH",
+      "promptVersion": "explanation-brief-1",
+      "status": "revise",
+      "strongestDistractor": "a",
+      "failures": [
+        {
+          "check": "explains-key",
+          "reason": "\"Discovery produces the list, balancing selects from it\" only repeats the marked answer. The rest says that the two get conflated or swapped. No sentence says why a separate list is needed when instances come and go.",
+          "suggestedFix": "Add that addresses change as instances come and go, so something must track the live ones before a choice is possible."
+        }
+      ]
+    },
+    {
+      "position": 123,
+      "questionKey": "USVD7+NQuVLD",
+      "explanationKey": "qeV+CDjmvfz4",
+      "promptVersion": "explanation-brief-1",
+      "status": "revise",
+      "strongestDistractor": "b",
+      "failures": [
+        {
+          "check": "answers-distractor",
+          "reason": "The strongest wrong answer says that active-passive needs synchronous replication and active-active does not. The explanation rebuts only the inversion: \"Saying that active-active keeps one node idle inverts the two.\" \"Handling writes in two places\" hints at the cost of active-active, but nothing says that replication mode does not separate the designs.",
+          "suggestedFix": "Add one short sentence: either design can replicate synchronously or asynchronously, so that does not tell them apart."
+        }
+      ]
+    },
+    {
+      "position": 124,
+      "questionKey": "aSyYSMr+G507",
+      "explanationKey": "gAh5THMzR1d8",
+      "promptVersion": "explanation-brief-1",
+      "status": "revise",
+      "strongestDistractor": "b",
+      "failures": [
+        {
+          "check": "explains-key",
+          "reason": "\"Two models\" only repeats the marked answer, and every other sentence rejects an alternative. Nothing says why reads and writes gain from separate models, although the setup gives the reason: normalised tables for writes and a wide view for reads.",
+          "suggestedFix": "Add a clause that one model cannot suit both the normalised writes and the wide denormalised reads, so each side gets its own."
+        }
+      ]
+    },
+    {
+      "position": 125,
+      "questionKey": "HagP29+T+rOX",
+      "explanationKey": "a3VWyBFSyx5W",
+      "promptVersion": "explanation-brief-1",
+      "status": "blocked",
+      "strongestDistractor": "e",
+      "failures": [
+        {
+          "check": "agrees-with-key",
+          "reason": "The marked answer limits the purpose to \"another's uncommitted work\". The explanation says that the levels also govern \"non-repeatable reads, then phantoms\", and both of those come from work that another transaction committed. So the explanation makes the marked answer too narrow to be true.",
+          "suggestedFix": "The question is the defective part: in the marked answer, replace \"another's uncommitted work\" with \"another's concurrent work\"."
+        }
+      ]
+    },
+    {
+      "position": 132,
+      "questionKey": "fb/GG4kdIb7G",
+      "explanationKey": "WLC13PqaAsot",
+      "promptVersion": "explanation-brief-1",
+      "status": "revise",
+      "strongestDistractor": "e",
+      "failures": [
+        {
+          "check": "answers-distractor",
+          "reason": "The strongest wrong answer says that eventual consistency is \"faster because fewer replicas are contacted\". The explanation rebuts the other two: \"stronger than eventual\" and \"does not promise that every replica agrees immediately\". It says nothing about speed or the number of replicas contacted.",
+          "suggestedFix": "Add one short sentence: the two differ in the order they guarantee, not in how many replicas an operation contacts."
+        }
+      ]
+    },
+    {
+      "position": 138,
+      "questionKey": "xvpcdZXa8eX+",
+      "explanationKey": "0Y6/4wplQw9J",
+      "promptVersion": "explanation-brief-1",
+      "status": "revise",
+      "strongestDistractor": "b",
+      "failures": [
+        {
+          "check": "answers-distractor",
+          "reason": "Answer b is half true, because fan-out does copy a message, so it is the tempting one. The explanation rejects only the reversal, \"fan-out sends to one consumer and fan-in to many\". It never says that fan-in is not a promise to deliver each message once.",
+          "suggestedFix": "Add one clause that says fan-in combines many replies and gives no once-only delivery guarantee."
+        }
+      ]
+    },
+    {
+      "position": 142,
+      "questionKey": "Ti/DdeXFr/+O",
+      "explanationKey": "ImCUI5xtbXVO",
+      "promptVersion": "explanation-brief-1",
+      "status": "revise",
+      "strongestDistractor": "b",
+      "failures": [
+        {
+          "check": "answers-distractor",
+          "reason": "The name \"extension object\" leads a player to answer b, which describes extension methods. The explanation rejects only the wrapper: \"A wrapper around every call is a decorator\". Nothing says why methods added to an existing type are a different thing.",
+          "suggestedFix": "Add one clause that says extension methods give every instance of a type the method, with no runtime query of the object."
+        }
+      ]
+    },
+    {
+      "position": 151,
+      "questionKey": "x/SUOCEyz4O8",
+      "explanationKey": "dpM4GUvfUBlt",
+      "promptVersion": "explanation-brief-1",
+      "status": "revise",
+      "strongestDistractor": "b",
+      "failures": [
+        {
+          "check": "answers-distractor",
+          "reason": "Answer b, a private copy of the whole object for each thread, is very near the key. The explanation rejects only \"A primitive that coordinates access to a shared value\". The words \"per-thread values, so nothing is shared\" can make a player who picked b think that b is right.",
+          "suggestedFix": "Add one clause that says the pattern gives one global access point to a per-thread value, and does not copy a whole object for each thread. If that contrast is too fine, make answer b more clearly wrong."
+        }
+      ]
+    },
+    {
+      "position": 162,
+      "questionKey": "jhcygk/Jagv7",
+      "explanationKey": "W5buNglo+BJy",
+      "promptVersion": "explanation-brief-1",
+      "status": "revise",
+      "strongestDistractor": "b",
+      "failures": [
+        {
+          "check": "answers-distractor",
+          "reason": "The strongest wrong answer ties explicit locks to the inside of a transaction and implicit locks to the outside. The explanation rebuts only the reversed terms. Its phrase \"writing it later in the same transaction\" links explicit locks to a transaction and never says that an UPDATE inside a transaction also takes implicit locks.",
+          "suggestedFix": "Add a clause that an UPDATE takes its implicit locks inside a transaction too, so the transaction is not the difference."
+        }
+      ]
+    },
+    {
+      "position": 2,
+      "questionKey": "rM6Fx2rlYkiV",
+      "explanationKey": "pRPjLIpq9eYS",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "b",
+      "failures": []
+    },
+    {
+      "position": 3,
+      "questionKey": "j0OJVpJ1VtM+",
+      "explanationKey": "3aAqKT/pfJLo",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "a",
+      "failures": []
+    },
+    {
+      "position": 4,
+      "questionKey": "CZC/ct6oghK2",
+      "explanationKey": "8hqQFFi43Zau",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "b",
+      "failures": []
+    },
+    {
+      "position": 5,
+      "questionKey": "XM2XSlEANh9q",
+      "explanationKey": "ZIXFesoTCZqG",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "e",
+      "failures": []
+    },
+    {
+      "position": 6,
+      "questionKey": "WHYRJB6QJ41s",
+      "explanationKey": "RhX7IYcZqspi",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "b",
+      "failures": []
+    },
+    {
+      "position": 7,
+      "questionKey": "qD2t13U5ioo1",
+      "explanationKey": "VjcGBPxchkc3",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "e",
+      "failures": []
+    },
+    {
+      "position": 8,
+      "questionKey": "5Ic/vXWbtU9F",
+      "explanationKey": "D1gPSkGrbjYk",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "b",
+      "failures": []
+    },
+    {
+      "position": 9,
+      "questionKey": "U+w8OWcMsWdy",
+      "explanationKey": "xGoHcoRqXksC",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "b",
+      "failures": []
+    },
+    {
+      "position": 10,
+      "questionKey": "jGCSPzi1z4zc",
+      "explanationKey": "cJrENsI1lzCP",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "b",
+      "failures": []
+    },
+    {
+      "position": 12,
+      "questionKey": "XdUvazR/WVb6",
+      "explanationKey": "CSw6j20GGMD5",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "b",
+      "failures": []
+    },
+    {
+      "position": 14,
+      "questionKey": "fp/1ra9qg8nk",
+      "explanationKey": "23EI4OHqgaAs",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "e",
+      "failures": []
+    },
+    {
+      "position": 15,
+      "questionKey": "NO2FUK0KoTs+",
+      "explanationKey": "A0CrN3XfxjJy",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "b",
+      "failures": []
+    },
+    {
+      "position": 16,
+      "questionKey": "LXoefMwU52Bm",
+      "explanationKey": "8hMKFz4nPTyQ",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "e",
+      "failures": []
+    },
+    {
+      "position": 18,
+      "questionKey": "iq3DlksQjf/5",
+      "explanationKey": "6CYftVi10q8j",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "b",
+      "failures": []
+    },
+    {
+      "position": 19,
+      "questionKey": "WFkrhlf5V/ra",
+      "explanationKey": "gt4lJcb2Qy+E",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "b",
+      "failures": []
+    },
+    {
+      "position": 20,
+      "questionKey": "TfAcdudHBlUr",
+      "explanationKey": "CoLQll+RAWzn",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "a",
+      "failures": []
+    },
+    {
+      "position": 22,
+      "questionKey": "DC/aG5/BP/K6",
+      "explanationKey": "+0Zls9Avbwf5",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "b",
+      "failures": []
+    },
+    {
+      "position": 23,
+      "questionKey": "5jpzF5Dlv0J9",
+      "explanationKey": "y4yYnLC4zySS",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "b",
+      "failures": []
+    },
+    {
+      "position": 24,
+      "questionKey": "+CaqNDNIEm0x",
+      "explanationKey": "TsMMsf8co5PB",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "e",
+      "failures": []
+    },
+    {
+      "position": 25,
+      "questionKey": "+aJ5a6L5v8Ve",
+      "explanationKey": "19hrn96WyKMs",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "e",
+      "failures": []
+    },
+    {
+      "position": 26,
+      "questionKey": "iEDcVQB6lbOl",
+      "explanationKey": "k64ztyFEcR/O",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "e",
+      "failures": []
+    },
+    {
+      "position": 27,
+      "questionKey": "Z+ujuUYarGN2",
+      "explanationKey": "DLfPlvWgdR05",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "b",
+      "failures": []
+    },
+    {
+      "position": 28,
+      "questionKey": "zBD7W8UNoAzg",
+      "explanationKey": "TUHaKxkytPrx",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "b",
+      "failures": []
+    },
+    {
+      "position": 29,
+      "questionKey": "ANPQifOZgkV3",
+      "explanationKey": "HQs25A4fqZ8e",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "e",
+      "failures": []
+    },
+    {
+      "position": 30,
+      "questionKey": "5hfEbWjozPTG",
+      "explanationKey": "Stnn6cUIT36w",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "b",
+      "failures": []
+    },
+    {
+      "position": 32,
+      "questionKey": "b01W4DAWAE7+",
+      "explanationKey": "KJtyZURRdsAq",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "b",
+      "failures": []
+    },
+    {
+      "position": 33,
+      "questionKey": "nUeZO6J8gXqK",
+      "explanationKey": "duyVhs9xaxM4",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "e",
+      "failures": []
+    },
+    {
+      "position": 34,
+      "questionKey": "OwtecHaSTTNL",
+      "explanationKey": "1APvjvpc9sGO",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "b",
+      "failures": []
+    },
+    {
+      "position": 35,
+      "questionKey": "Q7O7gC9Lk9cp",
+      "explanationKey": "Qj1kw50YLFkG",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "e",
+      "failures": []
+    },
+    {
+      "position": 36,
+      "questionKey": "JZHBho/1zb5u",
+      "explanationKey": "8QoUriqKSfBV",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "b",
+      "failures": []
+    },
+    {
+      "position": 37,
+      "questionKey": "5+aXnAuAYYqf",
+      "explanationKey": "pMQVfl+DNHdw",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "b",
+      "failures": []
+    },
+    {
+      "position": 38,
+      "questionKey": "92Hzex4BSbru",
+      "explanationKey": "JfevbTvuvzRK",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "a",
+      "failures": []
+    },
+    {
+      "position": 40,
+      "questionKey": "gG02NQxosokh",
+      "explanationKey": "XcyxcNRCHFK4",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "a",
+      "failures": []
+    },
+    {
+      "position": 42,
+      "questionKey": "z3h50jyQD56v",
+      "explanationKey": "WAC60Kjg53W9",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "e",
+      "failures": []
+    },
+    {
+      "position": 43,
+      "questionKey": "MXXMTOUI1w9A",
+      "explanationKey": "7W4O/tZwSPSb",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "b",
+      "failures": []
+    },
+    {
+      "position": 44,
+      "questionKey": "6Bu6iHbAOsYb",
+      "explanationKey": "i1TfxTbg7DDh",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "e",
+      "failures": []
+    },
+    {
+      "position": 45,
+      "questionKey": "bwHQ87MFDyrk",
+      "explanationKey": "B/gGwVmDN2va",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "e",
+      "failures": []
+    },
+    {
+      "position": 46,
+      "questionKey": "4OUxEmNQhRy7",
+      "explanationKey": "DZSyRPILFICk",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "b",
+      "failures": []
+    },
+    {
+      "position": 47,
+      "questionKey": "l9kjklhdYLKk",
+      "explanationKey": "N3boHb6JAkVW",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "e",
+      "failures": []
+    },
+    {
+      "position": 48,
+      "questionKey": "JX83BvwBjSHb",
+      "explanationKey": "zAvI4s6nMRCh",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "b",
+      "failures": []
+    },
+    {
+      "position": 50,
+      "questionKey": "NPTLWND9pd3J",
+      "explanationKey": "W7lWXpu1aAuA",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "b",
+      "failures": []
+    },
+    {
+      "position": 51,
+      "questionKey": "adaDp4ogyJk3",
+      "explanationKey": "Z/p9DkJPRroV",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "b",
+      "failures": []
+    },
+    {
+      "position": 52,
+      "questionKey": "JrHaYh/xmL/s",
+      "explanationKey": "MpK93IJJQ8tt",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "b",
+      "failures": []
+    },
+    {
+      "position": 53,
+      "questionKey": "hKJGMDFHO82p",
+      "explanationKey": "6/nL0m7QGfpl",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "b",
+      "failures": []
+    },
+    {
+      "position": 54,
+      "questionKey": "wk2w0Lm554L4",
+      "explanationKey": "8u/HiBoFjIF9",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "b",
+      "failures": []
+    },
+    {
+      "position": 55,
+      "questionKey": "sARl6jYJm7LC",
+      "explanationKey": "H270OHH+C8/f",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "e",
+      "failures": []
+    },
+    {
+      "position": 56,
+      "questionKey": "o3m5Ju7d/PLf",
+      "explanationKey": "EpKB2Uwdx+z9",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "b",
+      "failures": []
+    },
+    {
+      "position": 57,
+      "questionKey": "QFagkkzyLP4o",
+      "explanationKey": "/hxyAGW3lIUA",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "e",
+      "failures": []
+    },
+    {
+      "position": 58,
+      "questionKey": "zkQlQA942Nij",
+      "explanationKey": "zETbv/ie3/F9",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "b",
+      "failures": []
+    },
+    {
+      "position": 59,
+      "questionKey": "ts+PvbdRPg2P",
+      "explanationKey": "5ttNZvYaCQhi",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "e",
+      "failures": []
+    },
+    {
+      "position": 60,
+      "questionKey": "fTCgck5hKepR",
+      "explanationKey": "b91AOn8dUOre",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "a",
+      "failures": []
+    },
+    {
+      "position": 61,
+      "questionKey": "Yu0tSLt2+5f/",
+      "explanationKey": "qyil/DMIxFeS",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "b",
+      "failures": []
+    },
+    {
+      "position": 62,
+      "questionKey": "C298bI8KN3i6",
+      "explanationKey": "76FqW84U+C6t",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "e",
+      "failures": []
+    },
+    {
+      "position": 63,
+      "questionKey": "6uBJ8LT3TRuX",
+      "explanationKey": "XPCER1SPI/yd",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "b",
+      "failures": []
+    },
+    {
+      "position": 64,
+      "questionKey": "J5TcmSpo7jGj",
+      "explanationKey": "fcif0VDf8k/Y",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "e",
+      "failures": []
+    },
+    {
+      "position": 65,
+      "questionKey": "4kyprYYzrJJM",
+      "explanationKey": "RpL7ozibOQqc",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "b",
+      "failures": []
+    },
+    {
+      "position": 66,
+      "questionKey": "HQ+A4DudPWND",
+      "explanationKey": "xX/ZaRPGXZsM",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "a",
+      "failures": []
+    },
+    {
+      "position": 67,
+      "questionKey": "GaizXU/aHfzW",
+      "explanationKey": "8xdWNqU65IUR",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "b",
+      "failures": []
+    },
+    {
+      "position": 68,
+      "questionKey": "WdGJBqe2FTcZ",
+      "explanationKey": "FRIDdyZ01Mpv",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "e",
+      "failures": []
+    },
+    {
+      "position": 69,
+      "questionKey": "nFrS0aO+T/mX",
+      "explanationKey": "wUljOg6mPGkM",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "e",
+      "failures": []
+    },
+    {
+      "position": 70,
+      "questionKey": "FmNn4wOhYnmg",
+      "explanationKey": "c7G/fmeR2Ad0",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "b",
+      "failures": []
+    },
+    {
+      "position": 71,
+      "questionKey": "XSzDK7mAihmI",
+      "explanationKey": "dYYeJ+scosSu",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "b",
+      "failures": []
+    },
+    {
+      "position": 72,
+      "questionKey": "SuOsz//ajwqz",
+      "explanationKey": "7gWa0S45G6QI",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "b",
+      "failures": []
+    },
+    {
+      "position": 73,
+      "questionKey": "bptcwphUpN+5",
+      "explanationKey": "6widqShLU4OI",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "b",
+      "failures": []
+    },
+    {
+      "position": 74,
+      "questionKey": "HCpwNIjgk6m6",
+      "explanationKey": "0pTS6dKAHxns",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "e",
+      "failures": []
+    },
+    {
+      "position": 75,
+      "questionKey": "TRDJLIdgn1sY",
+      "explanationKey": "h6oxMYDopUDn",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "b",
+      "failures": []
+    },
+    {
+      "position": 76,
+      "questionKey": "JZK6rHaxOPx1",
+      "explanationKey": "+3HRR1tN0BJl",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "e",
+      "failures": []
+    },
+    {
+      "position": 77,
+      "questionKey": "jZmeeUIfYDWj",
+      "explanationKey": "Q3qoHIMiJmSm",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "e",
+      "failures": []
+    },
+    {
+      "position": 78,
+      "questionKey": "p5Wq/IfVEWEm",
+      "explanationKey": "xcg3jgIGrL/d",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "b",
+      "failures": []
+    },
+    {
+      "position": 79,
+      "questionKey": "7ARjE/isG3i0",
+      "explanationKey": "DTFa3rfRkUGN",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "b",
+      "failures": []
+    },
+    {
+      "position": 80,
+      "questionKey": "idaGTqTPVJ9Q",
+      "explanationKey": "BAzK52Sy3RV4",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "b",
+      "failures": []
+    },
+    {
+      "position": 81,
+      "questionKey": "MlzyCvFyp8gj",
+      "explanationKey": "pSe/VUX17aQH",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "a",
+      "failures": []
+    },
+    {
+      "position": 82,
+      "questionKey": "mQsnMsFIdh2r",
+      "explanationKey": "KTKZcD0VpRKJ",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "b",
+      "failures": []
+    },
+    {
+      "position": 83,
+      "questionKey": "EnfoC8ZoLWbP",
+      "explanationKey": "A3/ZQ5j7/hvb",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "a",
+      "failures": []
+    },
+    {
+      "position": 84,
+      "questionKey": "Na/4zycs0tgU",
+      "explanationKey": "fHjsKjAI8DGs",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "a",
+      "failures": []
+    },
+    {
+      "position": 85,
+      "questionKey": "9StnVNdHkoY7",
+      "explanationKey": "y74knIDckLJr",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "b",
+      "failures": []
+    },
+    {
+      "position": 86,
+      "questionKey": "PYqDRzIay9oQ",
+      "explanationKey": "mzu1dU2tInzi",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "b",
+      "failures": []
+    },
+    {
+      "position": 88,
+      "questionKey": "RGr/mcFD0Uua",
+      "explanationKey": "oVNCNhl2ld3c",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "b",
+      "failures": []
+    },
+    {
+      "position": 89,
+      "questionKey": "pks7idcAjx/u",
+      "explanationKey": "eQhY5zL00f+p",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "a",
+      "failures": []
+    },
+    {
+      "position": 90,
+      "questionKey": "cIaike2U56KL",
+      "explanationKey": "RJkIcr0n5t8q",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "e",
+      "failures": []
+    },
+    {
+      "position": 91,
+      "questionKey": "BCCMUouuYuMO",
+      "explanationKey": "A7vQ1iqn38V6",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "b",
+      "failures": []
+    },
+    {
+      "position": 92,
+      "questionKey": "C6SodZaLcjwy",
+      "explanationKey": "NzP52r5qsnOR",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "b",
+      "failures": []
+    },
+    {
+      "position": 93,
+      "questionKey": "DXMXIbMbXPgP",
+      "explanationKey": "PdFI0fBUcErQ",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "a",
+      "failures": []
+    },
+    {
+      "position": 94,
+      "questionKey": "lThLFH9OyqSW",
+      "explanationKey": "DrCtYPrA538u",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "e",
+      "failures": []
+    },
+    {
+      "position": 95,
+      "questionKey": "KUy5TlBt6QnL",
+      "explanationKey": "DptOoP7Ehy3q",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "a",
+      "failures": []
+    },
+    {
+      "position": 96,
+      "questionKey": "ncPfC5FiTCD0",
+      "explanationKey": "bxBCtOdMGcph",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "a",
+      "failures": []
+    },
+    {
+      "position": 97,
+      "questionKey": "pdjJlY8xcA7h",
+      "explanationKey": "Alq1IO/llTE3",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "e",
+      "failures": []
+    },
+    {
+      "position": 98,
+      "questionKey": "cqXfDH/G6Kv+",
+      "explanationKey": "wKxWKSdZHZPS",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "e",
+      "failures": []
+    },
+    {
+      "position": 99,
+      "questionKey": "/5ccI3bSDBb6",
+      "explanationKey": "yt/OTKQ5TOVJ",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "e",
+      "failures": []
+    },
+    {
+      "position": 100,
+      "questionKey": "HJcG/QJn8mCJ",
+      "explanationKey": "aT+yY/VRqOUy",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "b",
+      "failures": []
+    },
+    {
+      "position": 101,
+      "questionKey": "EiiQj6NMcm20",
+      "explanationKey": "/xIDdbQ5a+6n",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "e",
+      "failures": []
+    },
+    {
+      "position": 102,
+      "questionKey": "74UmpHOvxbpi",
+      "explanationKey": "SqM3n7ksEk7z",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "b",
+      "failures": []
+    },
+    {
+      "position": 103,
+      "questionKey": "UDE6wvS0uqQ9",
+      "explanationKey": "aPx7hOS19v6P",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "a",
+      "failures": []
+    },
+    {
+      "position": 104,
+      "questionKey": "lxC+6B9qBhkV",
+      "explanationKey": "5aFJF22tvlvf",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "b",
+      "failures": []
+    },
+    {
+      "position": 105,
+      "questionKey": "+a+V7/1i4MT+",
+      "explanationKey": "aXHrA5LoanTU",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "a",
+      "failures": []
+    },
+    {
+      "position": 106,
+      "questionKey": "yn1lSiipPfDk",
+      "explanationKey": "rjNLx9rashrL",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "e",
+      "failures": []
+    },
+    {
+      "position": 107,
+      "questionKey": "UyA3XxtuFFb9",
+      "explanationKey": "cTiTAID2sUQB",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "b",
+      "failures": []
+    },
+    {
+      "position": 108,
+      "questionKey": "VR38Dvu6RtWg",
+      "explanationKey": "ipHH8pDwgUGp",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "a",
+      "failures": []
+    },
+    {
+      "position": 109,
+      "questionKey": "Q89QUPdcD4Fl",
+      "explanationKey": "t3q7qD04oUno",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "e",
+      "failures": []
+    },
+    {
+      "position": 110,
+      "questionKey": "7W4Kd90AfDoT",
+      "explanationKey": "btlRVwVLKnq8",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "b",
+      "failures": []
+    },
+    {
+      "position": 111,
+      "questionKey": "BES5dCUsin5t",
+      "explanationKey": "Ygyo/xauLPrY",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "e",
+      "failures": []
+    },
+    {
+      "position": 112,
+      "questionKey": "cC3zerbLsaBu",
+      "explanationKey": "yvDY3Nld4sp8",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "e",
+      "failures": []
+    },
+    {
+      "position": 113,
+      "questionKey": "wAG2+Y8VzRAx",
+      "explanationKey": "/H7zDVVXdSMY",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "b",
+      "failures": []
+    },
+    {
+      "position": 114,
+      "questionKey": "JFq+eSxBJdv8",
+      "explanationKey": "P3i9qMJbtbWd",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "a",
+      "failures": []
+    },
+    {
+      "position": 115,
+      "questionKey": "vk0kvk94p6IF",
+      "explanationKey": "dryp+W1ZSO0g",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "b",
+      "failures": []
+    },
+    {
+      "position": 117,
+      "questionKey": "1t+aVgRpVf4Y",
+      "explanationKey": "qfSiFLbbGTG3",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "a",
+      "failures": []
+    },
+    {
+      "position": 118,
+      "questionKey": "0BQR1uMGVRvg",
+      "explanationKey": "4mYOOAGRxcF8",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "e",
+      "failures": []
+    },
+    {
+      "position": 119,
+      "questionKey": "vPrl/F9Gupv0",
+      "explanationKey": "/FFCsLELpy18",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "b",
+      "failures": []
+    },
+    {
+      "position": 120,
+      "questionKey": "Bg3xIJqb39tI",
+      "explanationKey": "jmy6Ua8Oyhye",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "b",
+      "failures": []
+    },
+    {
+      "position": 121,
+      "questionKey": "oPIuCnIQDwxW",
+      "explanationKey": "mDuxdrYk+VJR",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "e",
+      "failures": []
+    },
+    {
+      "position": 122,
+      "questionKey": "oGV6TNsW9ubb",
+      "explanationKey": "E5IPsdCHH9lx",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "e",
+      "failures": []
+    },
+    {
+      "position": 123,
+      "questionKey": "USVD7+NQuVLD",
+      "explanationKey": "oF+Na/ZM68x/",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "b",
+      "failures": []
+    },
+    {
+      "position": 124,
+      "questionKey": "aSyYSMr+G507",
+      "explanationKey": "KPwXRyxHedZ0",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "b",
+      "failures": []
+    },
+    {
+      "position": 125,
+      "questionKey": "HagP29+T+rOX",
+      "explanationKey": "qW9raOuK0oA/",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "a",
+      "failures": []
+    },
+    {
+      "position": 126,
+      "questionKey": "hJC+M9P72FHK",
+      "explanationKey": "g/Y0XpSGPjPR",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "a",
+      "failures": []
+    },
+    {
+      "position": 127,
+      "questionKey": "xDg3r8K9RcDF",
+      "explanationKey": "TsfxlMLHxl93",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "e",
+      "failures": []
+    },
+    {
+      "position": 128,
+      "questionKey": "9IjWFIGq4Bav",
+      "explanationKey": "Baaz0SFpwDlL",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "b",
+      "failures": []
+    },
+    {
+      "position": 129,
+      "questionKey": "Hix+YgqmEdSz",
+      "explanationKey": "d7YYSVmBrW5l",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "b",
+      "failures": []
+    },
+    {
+      "position": 130,
+      "questionKey": "Y1vlxkjJmJL1",
+      "explanationKey": "AouI9CJJyiCl",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "b",
+      "failures": []
+    },
+    {
+      "position": 131,
+      "questionKey": "Tya2TLuXVx/Q",
+      "explanationKey": "BqXhE1swwq5F",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "b",
+      "failures": []
+    },
+    {
+      "position": 132,
+      "questionKey": "fb/GG4kdIb7G",
+      "explanationKey": "9M6D9HccZgnu",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "b",
+      "failures": []
+    },
+    {
+      "position": 133,
+      "questionKey": "GklvnexPz65r",
+      "explanationKey": "ExnWOamSWDFB",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "b",
+      "failures": []
+    },
+    {
+      "position": 134,
+      "questionKey": "0KKNzH/D3wBt",
+      "explanationKey": "KQ57tPcziRFD",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "a",
+      "failures": []
+    },
+    {
+      "position": 135,
+      "questionKey": "gcbzdxST1Ooe",
+      "explanationKey": "S6yfvZCO7WW6",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "b",
+      "failures": []
+    },
+    {
+      "position": 136,
+      "questionKey": "p48MrEBNz2ZF",
+      "explanationKey": "vcAIz+gBOKDQ",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "e",
+      "failures": []
+    },
+    {
+      "position": 137,
+      "questionKey": "oubE14JHxPYh",
+      "explanationKey": "gdu0vinLfidN",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "a",
+      "failures": []
+    },
+    {
+      "position": 138,
+      "questionKey": "xvpcdZXa8eX+",
+      "explanationKey": "yFZuk83TvVQ/",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "b",
+      "failures": []
+    },
+    {
+      "position": 139,
+      "questionKey": "2/jWFbqxEmd+",
+      "explanationKey": "LGCI8SQsGTjI",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "b",
+      "failures": []
+    },
+    {
+      "position": 140,
+      "questionKey": "nA05BYrDho7f",
+      "explanationKey": "GHBBiwXLLAE1",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "b",
+      "failures": []
+    },
+    {
+      "position": 141,
+      "questionKey": "j24VlM+AqlE/",
+      "explanationKey": "E2PAJuJnt4pS",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "a",
+      "failures": []
+    },
+    {
+      "position": 142,
+      "questionKey": "Ti/DdeXFr/+O",
+      "explanationKey": "ghrhHGbmLbb+",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "b",
+      "failures": []
+    },
+    {
+      "position": 143,
+      "questionKey": "pnQQH9bozDm8",
+      "explanationKey": "Cp5oJENcd3QG",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "b",
+      "failures": []
+    },
+    {
+      "position": 144,
+      "questionKey": "AVUppK8McgX8",
+      "explanationKey": "o/WJ9W+Ii6dW",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "a",
+      "failures": []
+    },
+    {
+      "position": 145,
+      "questionKey": "5yQKpmjcVTrO",
+      "explanationKey": "WhHdw2xqFBx7",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "b",
+      "failures": []
+    },
+    {
+      "position": 146,
+      "questionKey": "kQ3Xaz8X53oB",
+      "explanationKey": "1zYMRVZEGSoj",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "b",
+      "failures": []
+    },
+    {
+      "position": 147,
+      "questionKey": "ReAgjxH2vR5N",
+      "explanationKey": "p/SIWbSFPZ+Z",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "b",
+      "failures": []
+    },
+    {
+      "position": 148,
+      "questionKey": "UOi8fiOROAK6",
+      "explanationKey": "EsWTNEFTjjJO",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "b",
+      "failures": []
+    },
+    {
+      "position": 149,
+      "questionKey": "zig0WQvIlVze",
+      "explanationKey": "EkE8Hxxzq1GA",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "a",
+      "failures": []
+    },
+    {
+      "position": 150,
+      "questionKey": "912uxF3gvqLd",
+      "explanationKey": "jQi978eY+WAQ",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "a",
+      "failures": []
+    },
+    {
+      "position": 151,
+      "questionKey": "x/SUOCEyz4O8",
+      "explanationKey": "cbBiNlIDhUOK",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "b",
+      "failures": []
+    },
+    {
+      "position": 152,
+      "questionKey": "346nrpSLoTWE",
+      "explanationKey": "P7CIUNQVtcuM",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "b",
+      "failures": []
+    },
+    {
+      "position": 153,
+      "questionKey": "wzKDJsJJPpw9",
+      "explanationKey": "Vb03AD53Jaao",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "e",
+      "failures": []
+    },
+    {
+      "position": 154,
+      "questionKey": "tFfCS+zoigl/",
+      "explanationKey": "15LkAs67MTxa",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "b",
+      "failures": []
+    },
+    {
+      "position": 155,
+      "questionKey": "MiMUfgG74qIQ",
+      "explanationKey": "Zs3nPAarxmLj",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "b",
+      "failures": []
+    },
+    {
+      "position": 156,
+      "questionKey": "a4wRp6NXCUWS",
+      "explanationKey": "Pz+YYKq5wG9J",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "a",
+      "failures": []
+    },
+    {
+      "position": 157,
+      "questionKey": "E4lIZUDnegXH",
+      "explanationKey": "ErPoYgaCicEJ",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "b",
+      "failures": []
+    },
+    {
+      "position": 158,
+      "questionKey": "piLi8rHmm3mB",
+      "explanationKey": "ltKLNZqITTTf",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "e",
+      "failures": []
+    },
+    {
+      "position": 159,
+      "questionKey": "W148+mRak0GE",
+      "explanationKey": "I+W56Vvojc1a",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "b",
+      "failures": []
+    },
+    {
+      "position": 160,
+      "questionKey": "5co3Lxq000BO",
+      "explanationKey": "3rPTxejqG7uW",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "e",
+      "failures": []
+    },
+    {
+      "position": 161,
+      "questionKey": "Txi2k8Obrkyq",
+      "explanationKey": "ZtbFL+ocuhoq",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "e",
+      "failures": []
+    },
+    {
+      "position": 162,
+      "questionKey": "jhcygk/Jagv7",
+      "explanationKey": "fsXMv5XBbwYx",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "b",
+      "failures": []
+    }
+  ]
+}

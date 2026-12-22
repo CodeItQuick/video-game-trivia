@@ -1,0 +1,636 @@
+{
+  "bank": "dev-questions",
+  "file": "junior-developer.ts",
+  "questions": [
+    {
+      "position": 1,
+      "questionKey": "hHVSnlBQnwde",
+      "explanationKey": "No2XjDc3Lfm/",
+      "setup": "Your ticket says 'add a filter to the list.' It does not say which fields to filter by.",
+      "question": "What's your first move?",
+      "correctAnswer": "Ask the requester to name the fields before writing the logic",
+      "wrongAnswers": {
+        "a": "Add filters for every field in the data model to be safe",
+        "b": "Skip the ticket and pick a different one until it is clarified",
+        "e": "Copy the filter setup from whichever page most resembles this one"
+      },
+      "explanation": "The ticket is missing the one detail the work depends on, and no amount of care in the code supplies it. Asking costs a minute; guessing costs the build plus the rebuild. A filter setup copied from a similar page is still a guess, because that page's fields were chosen for a different list. Building for every field is how a small ticket becomes a framework nobody asked for.",
+      "evidence": []
+    },
+    {
+      "position": 4,
+      "questionKey": "GmZ0TUJ7gkfm",
+      "explanationKey": "I2JSa+bnwjXD",
+      "setup": "You're assigned a bug that says only 'Search is broken.' There are no repro steps and no error message.",
+      "question": "What do you do first?",
+      "correctAnswer": "Reproduce it yourself, or get exact steps, before changing code",
+      "wrongAnswers": {
+        "a": "Rewrite the search feature from scratch so the bug cannot survive",
+        "b": "Close the ticket as not reproducible without investigating further",
+        "e": "Apply the fix that resolved the last search bug you saw"
+      },
+      "explanation": "Without a reproduction you cannot tell a fix from a coincidence, because you have no way to confirm the bug is gone. A rewrite has the same problem at a much higher price. Applying last time's fix assumes the same cause behind the same symptom, which is the assumption the reproduction exists to test.",
+      "evidence": []
+    },
+    {
+      "position": 6,
+      "questionKey": "MzYFavHIXJZ+",
+      "explanationKey": "P5NIZiUg1Que",
+      "setup": "You could spend five minutes asking a clarifying question, or two hours building your best guess.",
+      "question": "When does the guess make sense?",
+      "correctAnswer": "When the likely reading is clear and being wrong is cheap",
+      "wrongAnswers": {
+        "a": "Never, because you should ask first regardless of the cost involved",
+        "b": "Whenever the requester is not immediately available to answer",
+        "e": "Whenever the ticket description runs longer than a few sentences"
+      },
+      "explanation": "Two conditions have to hold together, and the second is the one people drop: it is not enough to feel confident, the cost of being wrong has to be small. A probable guess that is cheap to undo loses little, but a costly wrong guess loses far more than the five-minute question. The requester being unavailable is not a reason to guess, it is a reason to ask asynchronously and carry on with something else.",
+      "evidence": []
+    },
+    {
+      "position": 7,
+      "questionKey": "vB6gM2RuWlSp",
+      "explanationKey": "/b7Q5mVZyGe8",
+      "setup": "You're told to 'improve the checkout page' with no further detail.",
+      "question": "What's the first question you'd ask?",
+      "correctAnswer": "What specific problem with checkout are we trying to fix?",
+      "wrongAnswers": {
+        "a": "What colour scheme should the new checkout page use?",
+        "b": "How many tests should the checkout page end up with?",
+        "e": "Which framework should the checkout page be rebuilt in?"
+      },
+      "explanation": "Improve is a direction, not a target, and the questions about colours, tests and frameworks all assume the target is already settled. Ask what problem you are solving and the scope, the tests and often the deadline fall out of the answer.",
+      "evidence": []
+    },
+    {
+      "position": 9,
+      "questionKey": "vrh6Pw4qUN7Z",
+      "explanationKey": "rDgDESjGOR/H",
+      "setup": "The ticket description and the linked design mockup disagree with each other.",
+      "question": "What do you do?",
+      "correctAnswer": "Flag the mismatch to the requester before building either one",
+      "wrongAnswers": {
+        "a": "Build to the mockup, since designs are usually more current",
+        "b": "Build to the ticket text, since that is the official spec",
+        "e": "Build both versions and let QA decide which one to keep"
+      },
+      "explanation": "The disagreement is information: somebody changed their mind and it did not propagate, and that is worth surfacing whichever version you eventually build. When you raise it, say that the two artefacts have drifted, so that both get corrected. Picking one silently means the same mismatch reaches the next person who reads them.",
+      "evidence": []
+    },
+    {
+      "position": 11,
+      "questionKey": "yMPfv3Trp6I1",
+      "explanationKey": "xPghP3Nmmv7C",
+      "setup": "While fixing a typo in a button label, you notice the whole component could use a pattern you just learned.",
+      "question": "How do you proceed?",
+      "correctAnswer": "Fix the typo, ship it, and file the refactor separately",
+      "wrongAnswers": {
+        "a": "Refactor the whole component first, then fix the typo",
+        "b": "Hold the typo fix back until the refactor is finished",
+        "e": "Refactor it and rename the ticket to match the larger change"
+      },
+      "explanation": "A one-word fix and a component rewrite carry completely different risk, and bundling them means the reviewer has to weigh both at once and the typo waits on the refactor. Filing it separately keeps the observation without spending it now.",
+      "evidence": []
+    },
+    {
+      "position": 12,
+      "questionKey": "sffUBK/OYkr1",
+      "explanationKey": "IDHwm+Z7aSqa",
+      "setup": "A teammate uses the term yak-shaving in a retro and you are asked what it means.",
+      "question": "What does it describe?",
+      "correctAnswer": "Following a chain of tangents before the original task",
+      "wrongAnswers": {
+        "a": "Refusing to start a task until the requirements are perfect",
+        "b": "Copying a working solution from elsewhere in the codebase",
+        "e": "Automating a task that only ever needs doing once"
+      },
+      "explanation": "The defining feature is the chain: each step genuinely blocks the one before it, so every individual decision looks reasonable and the sequence takes your day. Automating a one-off task is a single poor trade, not a chain. Naming the chain is what lets someone stop halfway down it.",
+      "evidence": []
+    },
+    {
+      "position": 13,
+      "questionKey": "BdNh9yJm7z2v",
+      "explanationKey": "UKVDGWJYXBnp",
+      "setup": "You're asked to add a config value. To do it properly you upgrade the config library, migrate the whole file to a new format, then add your value.",
+      "question": "What went wrong?",
+      "correctAnswer": "Adding one value became rewriting the whole config system",
+      "wrongAnswers": {
+        "a": "Nothing, because a proper implementation modernises whatever it touches",
+        "b": "The value should have been hardcoded rather than configured",
+        "e": "The config library was the wrong choice from the start"
+      },
+      "explanation": "The word properly is doing the damage: it converted a one-line change into a migration, and now a config value carries the risk of a library upgrade. The upgrade may well be worth doing, but it belongs in its own ticket where it can be reviewed as what it is. Bundled, nobody can approve the small change without also approving the large one.",
+      "evidence": []
+    },
+    {
+      "position": 14,
+      "questionKey": "TIBOpZvHWMVE",
+      "explanationKey": "gGritkp0pjYb",
+      "setup": "You're two hours into fixing one failing test and you are now rewriting the test framework's helper functions.",
+      "question": "What's the healthiest next move?",
+      "correctAnswer": "Revert to the smallest fix that passes, and note the helpers",
+      "wrongAnswers": {
+        "a": "Keep going until the whole test suite feels cleaner overall",
+        "b": "Abandon the test fix, since it turned out more complex",
+        "e": "Hand the helper rewrite to someone else to finish off"
+      },
+      "explanation": "Two hours in, the thing to protect is the original goal, and the cheapest way to protect it is to get back to the smallest change that makes the test pass. Writing the helpers down keeps what you learned without spending more on it; left undocumented, the next person rediscovers it. Handing the rewrite to someone else spends their time on work nobody has agreed to yet.",
+      "evidence": []
+    },
+    {
+      "position": 15,
+      "questionKey": "7jQ387yLtLUP",
+      "explanationKey": "5rKLirXB/nBw",
+      "setup": "Setting up your dev environment for a small task, you find the setup scripts annoying and spend the afternoon rewriting them.",
+      "question": "What's the lesson?",
+      "correctAnswer": "Time-box the detour and file the friction as its own ticket",
+      "wrongAnswers": {
+        "a": "Environment friction is never worth fixing under any circumstance",
+        "b": "The task should be dropped, since the tooling is unusable",
+        "e": "Only senior engineers should be permitted to touch setup scripts"
+      },
+      "explanation": "The friction is real and worth fixing, and an afternoon of it was never the plan for today. A time box turns an open-ended detour into a bounded one, and the ticket makes sure the fix survives your annoyance about it. Friction that everyone routes around never gets prioritised, because it stops looking like a cost.",
+      "evidence": []
+    },
+    {
+      "position": 17,
+      "questionKey": "MUgWSY2PX3kH",
+      "explanationKey": "6CN9xIuyUOSo",
+      "setup": "You're mid-task and have just noticed an unrelated bug in a file you are editing.",
+      "question": "What's the first question to ask yourself?",
+      "correctAnswer": "Does fixing it now unblock my task, or can it wait?",
+      "wrongAnswers": {
+        "a": "How fast can I fix it before anyone notices the detour?",
+        "b": "Should I rewrite this whole file properly while I am here?",
+        "e": "Will fixing it make my pull request look more impressive?"
+      },
+      "explanation": "Being in the file is proximity, not relevance, and proximity is the weakest reason to change something, let alone to rewrite the whole file. Asking whether it unblocks you sorts the two cases immediately, and if it can wait then a ticket costs a minute.",
+      "evidence": []
+    },
+    {
+      "position": 18,
+      "questionKey": "A8mIy8Ru88Wj",
+      "explanationKey": "v5ktLDX2Tfdz",
+      "setup": "You're told to add a button and spend an hour picking the ideal icon library first.",
+      "question": "What happened?",
+      "correctAnswer": "A small, low-stakes decision became a blocking research project",
+      "wrongAnswers": {
+        "a": "Icon libraries genuinely warrant an hour of evaluation before use",
+        "b": "The ticket was at fault for not specifying an icon library",
+        "e": "This is a normal and expected part of adding any button"
+      },
+      "explanation": "The decision was cheap to change later and got the care a permanent decision deserves, which is what turned an hour into research. The ticket did not need to name a library, because a choice this reversible can be made quickly by whoever does the work. Ask how hard it would be to swap this out in a month, and most tooling decisions shrink to a few minutes.",
+      "evidence": []
+    },
+    {
+      "position": 19,
+      "questionKey": "2K94ZCR+GZxg",
+      "explanationKey": "CaOFbDwncmUH",
+      "setup": "A teammate says they always fix everything they notice while in a file, because it is more efficient.",
+      "question": "What's the risk in that habit?",
+      "correctAnswer": "It quietly grows the scope and review size of every task",
+      "wrongAnswers": {
+        "a": "None, because touching more code while already there saves time later",
+        "b": "The habit works fine provided the file already has good tests",
+        "e": "The extra edits slow the build more than they slow the review"
+      },
+      "explanation": "It is genuinely efficient for the person typing and pushes the cost onto review, where a diff that should have been small now needs a reviewer to work out which parts are the task. The word quietly matters: nobody agreed to the extra scope and it does not appear anywhere as a decision. Good tests in the file lower the chance of a break, but they do not make the diff smaller.",
+      "evidence": []
+    },
+    {
+      "position": 20,
+      "questionKey": "qBEmZwG6E0LT",
+      "explanationKey": "Vxvszh4jXDru",
+      "setup": "A one-line CSS fix ships two days late because the dev also updated the design system's colour tokens, spacing scale and component docs.",
+      "question": "What should have happened?",
+      "correctAnswer": "The CSS fix ships alone; the design-system work becomes a proposal",
+      "wrongAnswers": {
+        "a": "Design system work should never travel alongside any bug fix",
+        "b": "The fix should have waited for the design system to modernise",
+        "e": "The extra work was fine so long as it stayed in one PR"
+      },
+      "explanation": "A one-line fix should reach users in minutes, and the design-system work is a change of direction that deserves discussion before implementation, not after. Keeping everything in one PR is what held the fix back for two days. A ban on ever combining the two goes too far, because a fix that needs a token change can correctly carry it; this one did not. As a proposal the larger work can be rejected cheaply, which is the point: it was never asked for.",
+      "evidence": []
+    },
+    {
+      "position": 22,
+      "questionKey": "JfxmKwwO11Z6",
+      "explanationKey": "xn1U2F3+xXdP",
+      "setup": "You are trying to decide whether a task is finished.",
+      "question": "What's a practical signal that it's done?",
+      "correctAnswer": "It meets the acceptance criteria and further changes fix nothing real",
+      "wrongAnswers": {
+        "a": "You have spent about as long on it as you first estimated",
+        "b": "You have touched every file that relates to the feature",
+        "e": "Nobody has reviewed it yet, so it cannot be judged either way"
+      },
+      "explanation": "Two halves, and the second is what stops the drift: the criteria are met, and further work would not fix anything that is actually wrong. The files you touched show where you worked, not whether the behaviour meets the criteria. Time spent is a fact about you rather than about the work.",
+      "evidence": []
+    },
+    {
+      "position": 23,
+      "questionKey": "L+ODpPjxT5VO",
+      "explanationKey": "wWFZYMhIQQBg",
+      "setup": "A dev ships a form that validates every field, then keeps adding validation rules the ticket never asked for, delaying the release.",
+      "question": "What's the issue?",
+      "correctAnswer": "Scope kept growing after the actual requirement was already met",
+      "wrongAnswers": {
+        "a": "More validation is strictly better whatever it costs in time",
+        "b": "The ticket was at fault for not listing every validation rule",
+        "e": "Validation should never be added unless somebody requests it"
+      },
+      "explanation": "The rules may all be good ideas and none of them was traded against the release date, because nobody was asked. Growth after the requirement was met is the shape to notice, since that is the moment the work stopped having a definition of finished. The ticket is not at fault for leaving out rules that nobody needed yet; propose them as a follow-up and release the form.",
+      "evidence": []
+    },
+    {
+      "position": 24,
+      "questionKey": "Y16EFx7qsELI",
+      "explanationKey": "W36nXqaf7jgp",
+      "setup": "Your reviewer says this meets the ticket and to ship it, and you feel it could be more polished.",
+      "question": "What's the healthiest response?",
+      "correctAnswer": "Ship it, and open a follow-up for the polish",
+      "wrongAnswers": {
+        "a": "Keep working until you are personally satisfied with the result",
+        "b": "Merge straight away without reading the rest of the feedback",
+        "e": "Push back and argue the reviewer has misjudged the scope"
+      },
+      "explanation": "Shipping and filing keeps both things true: the ticket is done, and your judgement about the polish is recorded where it can be weighed against other work. Working on until you are personally satisfied delays a finished ticket for a standard nobody else agreed to. The follow-up still has to prove it is worthwhile, and many of these turn out not to be.",
+      "evidence": []
+    },
+    {
+      "position": 25,
+      "questionKey": "ur/QidQwSvxR",
+      "explanationKey": "NmLEHjuUC5VN",
+      "setup": "You've hit every acceptance criterion, and a small edge case not mentioned in the ticket keeps bothering you.",
+      "question": "What's the right move?",
+      "correctAnswer": "Flag it to the requester and let them decide on scope",
+      "wrongAnswers": {
+        "a": "Ignore it entirely, on the grounds it was never written down",
+        "b": "Block the ticket from shipping until the edge case is resolved",
+        "e": "Rewrite the feature so that the edge case cannot arise at all"
+      },
+      "explanation": "You have found something the requester does not know about, and they own the scope decision, not you. Raise it without assuming that shipping is the outcome, and leave that to them. Deciding either way silently, whether by ignoring it or by blocking the release, takes their decision on their behalf.",
+      "evidence": []
+    },
+    {
+      "position": 26,
+      "questionKey": "gOcABfJcqD/c",
+      "explanationKey": "eNSx5qbH2WKd",
+      "setup": "Continuing to refine a feature past its requirements costs time.",
+      "question": "What does it typically buy you?",
+      "correctAnswer": "Usually little beyond what the requirement already captured",
+      "wrongAnswers": {
+        "a": "A proportionally better outcome, however long you spend on it",
+        "b": "Nothing whatsoever, in any circumstance, on any kind of feature",
+        "e": "A guarantee that any reviewer will approve it on first pass"
+      },
+      "explanation": "Usually little is the honest shape: the returns fall off sharply once the requirement is met, and the remaining gains are real but small and hard to predict. The absolute version, that it buys nothing ever, is as wrong as the linear one and easier to argue against. Before you continue, name the gain you expect and compare it with the next ticket.",
+      "evidence": []
+    },
+    {
+      "position": 27,
+      "questionKey": "LwsLZoCDAJ4c",
+      "explanationKey": "FqkvrmG3TgpO",
+      "setup": "You're not sure whether a task is finished.",
+      "question": "What's the first question to check against?",
+      "correctAnswer": "Does this meet the acceptance criteria the ticket described?",
+      "wrongAnswers": {
+        "a": "Have I put in enough hours to justify closing this out?",
+        "b": "Would a senior engineer be impressed by what I have built?",
+        "e": "Is there anything else nearby I could usefully improve?"
+      },
+      "explanation": "The criteria are the only answer here written down before you started, which is what makes them a check rather than an opinion formed after the fact. Read them again rather than answering from memory. Hours and impressiveness measure the effort and the author, not the work, and what you could improve nearby is a question about new work.",
+      "evidence": []
+    },
+    {
+      "position": 28,
+      "questionKey": "8HsDX+Fmacmi",
+      "explanationKey": "5ZJu4Nl8805Q",
+      "setup": "A dev keeps a small feature ticket open for two weeks, continually finding one more thing to improve, with no new requirement appearing.",
+      "question": "What pattern is this?",
+      "correctAnswer": "Scope creep driven by their own standards rather than a need",
+      "wrongAnswers": {
+        "a": "A signal the original ticket was too small to be worth doing",
+        "b": "Normal and expected for any feature that is well built",
+        "e": "A signal that the requester keeps quietly changing their mind"
+      },
+      "explanation": "No new requirement appeared, so the growth came from inside, not from a requester changing their mind. Internally generated scope is the hardest kind to see because every addition feels like conscientiousness. The fix is a stopping rule agreed with someone else, since a standard you set alone cannot tell you when to stop.",
+      "evidence": []
+    },
+    {
+      "position": 29,
+      "questionKey": "CwmTnV15BAAg",
+      "explanationKey": "QS2f2IdU46Nb",
+      "setup": "You finish a task, then keep finding small ways to make the code more correct with no bug or requirement behind the changes.",
+      "question": "What should stop you?",
+      "correctAnswer": "Recognising that the current version already satisfies the requirement",
+      "wrongAnswers": {
+        "a": "Nothing should stop you, because more correct code justifies the time",
+        "b": "A teammate having to come and tell you to stop working",
+        "e": "Running out of time before your next task is due to start"
+      },
+      "explanation": "The stop has to come from you and from something checkable, which is what the requirement is. The absence of a bug behind the changes points at the same fact from the other direction: \"more correct\" then changes nothing that anyone needs, so it does not justify the time. A teammate's word or the start of your next task is an external interruption, and relying on one means the stopping point is set by whoever or whatever happens to intervene.",
+      "evidence": []
+    },
+    {
+      "position": 30,
+      "questionKey": "mBADvzxVEtOo",
+      "explanationKey": "Vq9/yizQl3Xs",
+      "setup": "A teammate says they never consider something done until they cannot think of any more improvements.",
+      "question": "What's the flaw in that standard?",
+      "correctAnswer": "It never resolves against an endless supply of improvements",
+      "wrongAnswers": {
+        "a": "It is the correct standard, and looser ones are simply lazy",
+        "b": "It breaks down on large features but works well on small ones",
+        "e": "It works provided you write down each improvement you skip"
+      },
+      "explanation": "The standard has no termination condition, so it does not set a high bar, it sets an unreachable one, and in practice work stops when attention runs out instead. Writing down each improvement you skip is a good habit, but it does not make the list end. A usable standard has to be something you can be finished against, which is why criteria are written before the work rather than discovered during it.",
+      "evidence": []
+    },
+    {
+      "position": 31,
+      "questionKey": "+jntaDiAtnhe",
+      "explanationKey": "T0Hc9g0Qq0pk",
+      "setup": "You just learned a state-management library in a tutorial, and your next ticket is a single toggle holding one boolean.",
+      "question": "What do you reach for?",
+      "correctAnswer": "Plain local state in the component holding the toggle",
+      "wrongAnswers": {
+        "a": "The new library, on the basis that newer tools are better",
+        "b": "A global state store of some kind, whichever library it uses",
+        "e": "Whatever approach the last pull request you reviewed happened to use"
+      },
+      "explanation": "The library exists to coordinate state across many components that cannot easily reach each other, and one boolean in one component is not that problem. Adopting it here, or any other global store, adds indirection and a dependency for a benefit that cannot appear. Keep the reason in mind and not only the rule about simplicity, because the next case may be less clear-cut.",
+      "evidence": []
+    },
+    {
+      "position": 32,
+      "questionKey": "n8Fsv9PG+SRV",
+      "explanationKey": "n7U2yb/AyBFp",
+      "setup": "A teammate uses a design pattern from a book they just read to solve a two-line problem.",
+      "question": "What's the likely cost?",
+      "correctAnswer": "Indirection that makes a simple thing harder to read",
+      "wrongAnswers": {
+        "a": "None at all, since patterns from books are well established",
+        "b": "The pattern will certainly introduce a bug into the two lines",
+        "e": "A reviewer rejects it, so the cost is an extra round trip"
+      },
+      "explanation": "Patterns buy flexibility and charge for it in indirection, and at two lines there is nothing for the flexibility to do, so only the charge lands. The cost is paid by every future reader rather than once at review, which is why an extra round trip with the reviewer is not the main cost: it is a one-off where the real one recurs. Whether the pattern is well established is not the question; whether this problem has the shape it addresses is.",
+      "evidence": []
+    },
+    {
+      "position": 33,
+      "questionKey": "IMQASProsjef",
+      "explanationKey": "isbIz/kP0Fw2",
+      "setup": "A dev solves validate one form field by building a generic, pluggable validation framework for any future field type.",
+      "question": "What's the mismatch?",
+      "correctAnswer": "The solution fits a problem they do not yet have",
+      "wrongAnswers": {
+        "a": "Building for future flexibility is the right call on any task",
+        "b": "The single field should have shipped with no validation at all",
+        "e": "The framework needs maintaining long before anything actually uses it"
+      },
+      "explanation": "The framework is a bet that more field types are coming and that these are the right seams for them, and both halves are guesses made at the point of least information. When the second field does arrive it usually needs something the framework did not anticipate, so the abstraction gets reworked anyway. The maintenance in the meantime is a real cost, but it is a result of the mismatch, not the mismatch itself.",
+      "evidence": []
+    },
+    {
+      "position": 34,
+      "questionKey": "uhainzvmpt5A",
+      "explanationKey": "PqVpVLBERFic",
+      "setup": "You want practice with recursion, and your ticket is to sum an array of ten numbers.",
+      "question": "What's the tension here?",
+      "correctAnswer": "Recursion here serves your learning goal, not the task's need",
+      "wrongAnswers": {
+        "a": "Recursion is the correct tool for any operation over an array",
+        "b": "Using a plain loop would be considered poor practice here",
+        "e": "The size of the array is what decides the correct approach"
+      },
+      "explanation": "Both goals are legitimate and they are not the same goal, and the code will be maintained by people who did not share your learning objective. The size of the array does not settle it, because a plain loop is the simpler choice for a sum at any length. Practice is worth having; the question is whether production code is where it should happen on this particular task.",
+      "evidence": []
+    },
+    {
+      "position": 35,
+      "questionKey": "GxivZN9MDlbX",
+      "explanationKey": "14aWTqRjHWii",
+      "setup": "You are wondering whether to use a task as a chance to practise a technique you just learned.",
+      "question": "When is that reasonable?",
+      "correctAnswer": "When the technique genuinely fits the problem, not just your interest",
+      "wrongAnswers": {
+        "a": "Never, because new techniques belong outside of production work",
+        "b": "Always, since every task is an opportunity to learn something",
+        "e": "Whenever the sprint has enough slack to absorb the extra time"
+      },
+      "explanation": "The test is whether you would choose it if it were not new, which removes your enthusiasm from the decision without banning learning on the job. Sprint slack is the tempting wrong answer: having time available says nothing about whether the resulting code is the right code to leave behind.",
+      "evidence": []
+    },
+    {
+      "position": 36,
+      "questionKey": "IYtk45liBMpI",
+      "explanationKey": "rmOX4acxXSsq",
+      "setup": "You're about to reach for a fancy new tool on a small task.",
+      "question": "What's the first question worth asking?",
+      "correctAnswer": "Does this problem actually need what this tool solves?",
+      "wrongAnswers": {
+        "a": "Is this the newest and best-supported tool currently available?",
+        "b": "Has a senior engineer already approved this tool for use?",
+        "e": "Is this more enjoyable to work with than the plain approach?"
+      },
+      "explanation": "Every tool solves a specific problem, and the useful check is whether you have that problem rather than whether the tool is good. Asking whether the plain approach would have worked gets to the same place from the other end. A senior engineer's approval says that you may use the tool, not that this task needs it. Newness and support quality matter once you have established you need the category at all, and not before.",
+      "evidence": []
+    },
+    {
+      "position": 37,
+      "questionKey": "/Ui3rizKbMZX",
+      "explanationKey": "9T49LAE0eoFn",
+      "setup": "Your ticket needs a list of twelve items rendered, and you reach for a virtualisation library built for lists of a hundred thousand.",
+      "question": "What is the problem here?",
+      "correctAnswer": "The tool solves a scale problem this task does not have",
+      "wrongAnswers": {
+        "a": "Virtualisation should be the default for rendering any list",
+        "b": "A list of twelve items should not be rendered dynamically at all",
+        "e": "There is no issue as long as the library is actively maintained"
+      },
+      "explanation": "Virtualisation trades complexity for the ability to render far more rows than fit on screen, and at twelve rows there is nothing to trade for. Active maintenance makes a library safer to depend on, but it does not give you the problem it solves. The larger cost is the code nobody can change without understanding the library.",
+      "evidence": []
+    },
+    {
+      "position": 38,
+      "questionKey": "RvsGdftfeft5",
+      "explanationKey": "UqUVXs0OOsSL",
+      "setup": "A teammate says they always use the most advanced approach they know so their skills do not get rusty.",
+      "question": "What's the flaw in applying that to every task?",
+      "correctAnswer": "It optimises for their practice rather than the task's requirement",
+      "wrongAnswers": {
+        "a": "No flaw, since keeping skills sharp should come before other concerns",
+        "b": "Advanced approaches tend to age faster than simple ones do",
+        "e": "Advanced approaches take longer to write than simple ones do"
+      },
+      "explanation": "The habit picks the solution first and then finds work for it, which means the problem never gets to influence the choice. Extra writing time can be one result, but the flaw would remain even if the advanced version were quick to write. Keeping skills sharp is a real need and it is the developer's need, so it should be met somewhere it does not charge the codebase rent.",
+      "evidence": []
+    },
+    {
+      "position": 39,
+      "questionKey": "3vBXUcwpID/6",
+      "explanationKey": "A0/R8EaAVfHZ",
+      "setup": "A dev builds a custom caching layer for a page that loads once per user per day, adding significant complexity.",
+      "question": "What should have been asked first?",
+      "correctAnswer": "Does this page's traffic pattern justify a cache at all?",
+      "wrongAnswers": {
+        "a": "Should caching be added here regardless of the traffic pattern?",
+        "b": "Is caching ever appropriate on a page with low traffic?",
+        "e": "Does the complexity matter, given that it technically works?"
+      },
+      "explanation": "A cache pays off when the same work is repeated often, and once per user per day is close to the worst case for it: nearly every read is a miss, so you have added invalidation bugs and bought almost no hits. That it technically works does not pay for the complexity. The traffic pattern is a fact you can look up, so look it up before you build.",
+      "evidence": []
+    },
+    {
+      "position": 40,
+      "questionKey": "eDGVgfBwIlBw",
+      "explanationKey": "4qYSs47yNV+t",
+      "setup": "You're excited about a new syntax feature and use it throughout a small pull request, including where the old syntax was clearer.",
+      "question": "What's worth reconsidering?",
+      "correctAnswer": "Whether it improves this code, or is just new to you",
+      "wrongAnswers": {
+        "a": "Nothing, since adopting newer syntax is an improvement by default",
+        "b": "Whether the project's linter supports the new syntax yet",
+        "e": "Whether the new syntax runs measurably faster at runtime"
+      },
+      "explanation": "Newness is a fact about your familiarity rather than about the code, and the two feel identical from the inside while you are excited. Linter support tells you whether you can use the syntax, not whether you should. Check readability at each site: the scenario already says some places were clearer before, so the answer is known and the habit overrode it.",
+      "evidence": []
+    },
+    {
+      "position": 41,
+      "questionKey": "Pr33n5z45KJP",
+      "explanationKey": "9agzGUnCbtJw",
+      "setup": "You've been heads-down on a ticket for three days. The product priorities shifted on day two and you did not check back in.",
+      "question": "What is the danger here?",
+      "correctAnswer": "The finished work no longer matches the current need",
+      "wrongAnswers": {
+        "a": "No risk, provided the original ticket is technically complete",
+        "b": "The estimate slips quietly without anyone downstream being told",
+        "e": "Shifting priorities rarely affect work that is already underway"
+      },
+      "explanation": "Technically complete and still wanted are different properties, and only the first survives without contact. A slipped estimate delays useful work, while a missed priority change can make the work useless. The risk compounds with time, which is why it is worth checking in on multi-day work and rarely worth it on an afternoon.",
+      "evidence": []
+    },
+    {
+      "position": 43,
+      "questionKey": "526TH4I9rXM2",
+      "explanationKey": "3w669oDIbVjD",
+      "setup": "A dev finishes a two-week feature exactly as originally scoped, then learns the underlying business need changed in week one.",
+      "question": "What went wrong in those two weeks?",
+      "correctAnswer": "Nobody checked whether the scope still matched the current need",
+      "wrongAnswers": {
+        "a": "Nothing went wrong, since the ticket was completed as written",
+        "b": "The feature should never have been started in the first place",
+        "e": "The business ought not to have changed course mid-project"
+      },
+      "explanation": "The failure is the absence of a check, not the change itself, and the word nobody matters: this is a process gap rather than one person's mistake. Blaming the business for changing course asks reality to hold still, which is the assumption that made a two-week unchecked stretch feel safe.",
+      "evidence": []
+    },
+    {
+      "position": 44,
+      "questionKey": "0WqZjiUsds5n",
+      "explanationKey": "uECwzw8g9sGK",
+      "setup": "A teammate says that once they start a ticket they do not look up until it is done, because checking in breaks focus.",
+      "question": "What is the risk in that approach?",
+      "correctAnswer": "They can spend days building toward a target that already moved",
+      "wrongAnswers": {
+        "a": "No risk, because protecting focus is worth more than checking in",
+        "b": "The risk applies to remote teams but not to co-located ones",
+        "e": "They may miss minor updates, but rarely anything that matters"
+      },
+      "explanation": "Focus is genuinely valuable and the cost here is paid in whole days rather than in the minutes the check would take. While they do not look up, no correction can arrive, which is the reason the days are at risk. Checking in is not only a courtesy owed to teammates: the risk falls on the person doing the work.",
+      "evidence": []
+    },
+    {
+      "position": 45,
+      "questionKey": "zC66yIZFBCz9",
+      "explanationKey": "cNxkpS4B/SQ+",
+      "setup": "Halfway through building a feature, you realise the original ask may have been a proxy for a different, more specific need.",
+      "question": "What is the better move?",
+      "correctAnswer": "Surface what you are seeing before you finish the build",
+      "wrongAnswers": {
+        "a": "Keep building exactly as specified and mention none of it",
+        "b": "Quietly redesign it around what you believe they really need",
+        "e": "Treat the written ticket as more reliable than your own read"
+      },
+      "explanation": "You have information the requester does not: what the request looks like once someone tries to build it. Surfacing it while the work is still cheap to redirect is the whole value. Quietly redesigning is the dangerous option, because it acts on your guess about their intent without ever letting them confirm it.",
+      "evidence": []
+    },
+    {
+      "position": 46,
+      "questionKey": "P4V896pkIT0/",
+      "explanationKey": "8Dq4tJwjCmZs",
+      "setup": "Checking in mid-task costs a small interruption.",
+      "question": "What does skipping it risk on a multi-day task?",
+      "correctAnswer": "Finding the mismatch after most of the work is already sunk",
+      "wrongAnswers": {
+        "a": "Nothing measurable, since requirements rarely move mid-task",
+        "b": "Only the risk of appearing indecisive to the requester",
+        "e": "It matters most on tasks that have no written ticket at all"
+      },
+      "explanation": "The cost is not that you find out late, it is what you have already spent by then, and that grows every day you do not look. A written ticket does not protect you, because the need can move after it is written. It also explains the asymmetry: the interruption costs the same on day one and on day five, and prevents much more on day one.",
+      "evidence": []
+    },
+    {
+      "position": 47,
+      "questionKey": "Ac+mZuY4ylUm",
+      "explanationKey": "+Z2g7qv0AM0v",
+      "setup": "You're two days into a week-long ticket and nothing seems to be going wrong.",
+      "question": "What's a useful question to check in on?",
+      "correctAnswer": "Is this still the priority, and does the plan still fit?",
+      "wrongAnswers": {
+        "a": "Should I add more to this feature while the ticket is open?",
+        "b": "Has anybody started reviewing the code I have written so far?",
+        "e": "Should I move to a more interesting ticket instead of this?"
+      },
+      "explanation": "Two questions in one, and they fail independently: the work can still be the right priority while the plan has gone stale, or the plan can be sound while something more urgent has appeared. An early code review checks how you are building it, not whether it is still wanted. Nothing seeming off is exactly when the check is cheap, because you are not carrying bad news into it.",
+      "evidence": []
+    },
+    {
+      "position": 48,
+      "questionKey": "50OU0chNM91d",
+      "explanationKey": "ftWpygVRn8gq",
+      "setup": "A feature ships matching the ticket, and the requester says it is not what they needed anymore. A related change was mentioned in a Slack thread the dev never saw.",
+      "question": "What's the fix for next time?",
+      "correctAnswer": "Check back at natural milestones rather than catching every message",
+      "wrongAnswers": {
+        "a": "Nothing, because the developer built precisely what the ticket said",
+        "b": "Stop requesters from changing their minds once a ticket starts",
+        "e": "Require every requirement change to go through the ticket system"
+      },
+      "explanation": "Any fix that depends on catching every message will fail, because the volume guarantees it, so the workable version pulls rather than pushes: check the target at points you choose. Requiring all changes through the ticket system is the tempting process answer and it fails the same way, since people will keep talking in chat.",
+      "evidence": []
+    },
+    {
+      "position": 49,
+      "questionKey": "yZ89AI6CGNqH",
+      "explanationKey": "nAflZV3AaRbM",
+      "setup": "You're building toward a week-old spec, and a related decision was just made in a meeting you were not in.",
+      "question": "What's the healthiest instinct?",
+      "correctAnswer": "Ask whether that decision changes what you are currently building",
+      "wrongAnswers": {
+        "a": "Assume meetings you were not in do not affect your ticket",
+        "b": "Stop work until you have read the notes from every meeting",
+        "e": "Wait until somebody messages you directly about the decision"
+      },
+      "explanation": "One targeted question costs a minute and is aimed at the specific overlap, where reading every set of notes is unbounded and mostly irrelevant. Waiting to be told assumes someone in that meeting knew what you were building.",
+      "evidence": []
+    },
+    {
+      "position": 50,
+      "questionKey": "ZJQJPu568B5o",
+      "explanationKey": "EeBLwDhYlp9E",
+      "setup": "A teammate says the ticket is the contract, and once it is written their job is to build exactly that and nothing more.",
+      "question": "What's missing from that view?",
+      "correctAnswer": "It treats the ticket as the goal, not a snapshot of a need",
+      "wrongAnswers": {
+        "a": "Nothing is missing, since that is a complete description of the job",
+        "b": "It works well provided the tickets are written with enough care",
+        "e": "It works except where non-technical people wrote the ticket"
+      },
+      "explanation": "A ticket is a record of what somebody wanted at a moment, and it stops being accurate the instant the need moves, however well it was written and whoever wrote it. The view is not lazy, it is defensible and it optimises for being blameless rather than for the work being useful, which is the trade worth naming out loud.",
+      "evidence": []
+    }
+  ]
+}
