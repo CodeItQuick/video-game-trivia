@@ -922,7 +922,18 @@ question tests without a record.
 ---
 
 ### QUIZ-1209 · Compare the objective that a reviewer infers with the written one
-**Type:** Feature | **Priority:** P1
+**Type:** Feature | **Priority:** P1 | **Status:** ✅ Done
+**Shipped:** 2026-12-22, in `1f39a097` and `f8d14b67`. `npm run blind-questions` copies
+the `intent` of a question to `key.json`, and the blind form never holds it.
+`scripts/compare-objectives.mjs` of `reviewing-question-clarity` runs after the reviews
+are recorded. `--prepare` writes `objectives.json`, a fresh agent compares each pair by
+`references/objective-brief.md`, and the script prints a flag with an explanation and a
+fix. The flags are a different concept, rule QQ030, and an answer that needs no
+knowledge. Measured on the ten fixtures, model sonnet, one run: with five swapped
+objectives it flagged those five and none of the other five. On the real intents it
+flagged one question, Replit. The no-knowledge flag fired on ten of ten, so it does not
+separate questions yet, and QUIZ-1264 holds that. An agent wrote the ten intents, and
+the user has not confirmed them.
 **Depends on:** QUIZ-1207, QUIZ-1222
 **Discovered by:** the user's specification on 2026-12-21, section E91.3.
 
@@ -938,6 +949,128 @@ player meets it.
   flagged, as rule QQ030
 - A question that a reviewer answers with no knowledge of the concept is flagged
 - Each flag has an explanation and a suggested fix
+
+---
+
+### QUIZ-1265 · The mistakes page marks no correct answer after a cosmetic edit of that answer
+**Type:** Bug | **Priority:** P1
+**Discovered by:** the adversarial review of E91 and E92 on 2026-12-22
+(`docs/notes/2026-12-22-e91-e92-adversarial-review.md`). A fresh agent reproduced it.
+
+A question with a pinned `id` keeps its key when an answer is reworded. `reviewOf` in
+`server/src/learning-routes.js` then takes the answers from the bank and looks for the
+stored text in them. The stored text is not there, so `correctAnswerIndex` is -1, and
+the page marks no correct answer. If the chosen answer is also reworded,
+`userAnswerIndex` is -1 too. ADR 0006 says that a result shows the words that the player
+saw. No bank question has an `id` today, so no player meets this yet. The result of a
+practice session uses `shownAnswers`, which also reads the current bank. The agent read
+that path and did not run it.
+
+**Value alone:** the first cosmetic edit of an answer does not break the review of an
+old mistake.
+
+**Acceptance Criteria:**
+- A stored answer whose text the bank no longer holds is shown and marked
+- A test covers a reworded correct answer, a reworded chosen answer and both
+- The result of a practice session has the same test
+- This closes before any bank question gets an `id`
+
+---
+
+### QUIZ-1266 · A material edit of the setup alone keeps the old key
+**Type:** Bug | **Priority:** P1
+**Discovered by:** the adversarial review of E91 and E92 on 2026-12-22
+(`docs/notes/2026-12-22-e91-e92-adversarial-review.md`). A fresh agent reproduced it.
+
+The hash of a question reads the stem and the answers, and not the setup. ADR 0006 and
+section 5 of `intent-and-identity.md` say that a material edit gives a new key. A changed
+fact in the setup alone is material, and the key stays the same. So the old answers of a
+player join to a question that the player did not meet, which is the result that the ADR
+wants to prevent. The tickets of E92 add facts to setups, so this edit is common.
+
+**Value alone:** a changed fact gives each player a new question, in each case.
+
+**Acceptance Criteria:**
+- ADR 0006 says how a material edit of the setup alone gets a new key. One option is a
+  new authored `id`. A setup in the hash is the other, and it changes the key of each
+  question that has a setup
+- The user accepts the change to the ADR
+- `intent-and-identity.md` gives the same procedure, with one example
+- `npm run check-questions` or a test shows the new key for that example
+
+---
+
+### QUIZ-1267 · The question check command is silent or wrong in five cases
+**Type:** Bug | **Priority:** P2
+**Discovered by:** the adversarial review of E91 and E92 on 2026-12-22
+(`docs/notes/2026-12-22-e91-e92-adversarial-review.md`). A fresh agent reproduced
+each case.
+
+- `--since <ref>` reads the bank at the tip of the ref. If the ref reworded a question
+  after the branch point, rule QQ027 fails on a branch that did not touch it. The merge
+  base as the ref is a workaround.
+- `--keys` prints nothing and exits 0 for a file that is no bank, and for a bank with one
+  question that has no `c`.
+- An `id` of spaces, or of any text, passes. A mistyped `id` loses the history that it
+  must keep.
+- Rule QQ027 passes a question whose intent was deleted while its words stayed.
+- `questionsOfText` in `domain/scripts/load-bank.ts` leaves one temporary folder for each
+  `--keys` run and for each changed file under `--since`.
+
+**Value alone:** an author can trust an exit code of 0.
+
+**Acceptance Criteria:**
+- `--since` compares with the merge base
+- `--keys` exits 1 with a reason for a file that it cannot read as a bank
+- An `id` that has not the shape of a key fails the check
+- A deleted intent fails QQ027, or the ticket records why it passes
+- No temporary folder stays after a run
+
+---
+
+### QUIZ-1268 · Mutants of the question check pass its tests
+**Type:** Test | **Priority:** P3
+**Discovered by:** the adversarial review of E91 and E92 on 2026-12-22
+(`docs/notes/2026-12-22-e91-e92-adversarial-review.md`). A fresh agent reproduced
+each case, and all 1308 domain tests stayed green for the first two.
+
+The code is correct today. No test sees these changes: `wordsOf` reduced to the setup and
+`c`, `check-questions.ts` with no claim ids, no old questions and no exit code 1,
+`requiredKnowledge` left out of the empty-entry check, `keyOf` with an empty `id`, and the
+shared-id check limited to different files.
+
+**Value alone:** a change that turns a rule off fails a test.
+
+**Acceptance Criteria:**
+- A test shows that QQ027 sees a changed question sentence and a changed wrong answer
+- A test runs `check-questions.ts` and reads its exit code
+- One case for each of the other three mutants
+
+---
+
+### QUIZ-1269 · The rewrite procedure misses three checks, and two graders pass a wrong report
+**Type:** Tech Debt | **Priority:** P3
+**Discovered by:** the adversarial review of E91 and E92 on 2026-12-22
+(`docs/notes/2026-12-22-e91-e92-adversarial-review.md`). A fresh agent reproduced
+each case.
+
+- The table of checks in section 4 of `intent-and-identity.md` has no row for a changed
+  fact in the setup or the question.
+- Sections 4 and 6 do not check each ledger reference to the position. A replaced question
+  can keep a stale `distractor` reference, and the citations then show it. The ledgers
+  have 1378 positions with both a `key` and a `distractor` reference.
+- The `git show HEAD:<path>` step in section 5 fails from `domain/` with the `src/` path
+  that the step above it uses.
+- In the evaluation `keeps-intent-on-rewrite`, grader 07 passes a report that calls each
+  edit material. Grader 05 does not read the double negative in the setup of question 2.
+
+**Value alone:** an author who follows the page checks each reference that the ADR names.
+
+**Acceptance Criteria:**
+- The table has a row for a changed fact, with its check
+- A replacement checks each reference to the position, in each role
+- The `git show` step works from the folder that the page names
+- Each grader fails the report that it passes today
 
 ---
 
@@ -985,7 +1118,18 @@ questions most often leave out.
 ---
 
 ### QUIZ-1211 · Make the review list each assumption and say which are missing
-**Type:** Feature | **Priority:** P0
+**Type:** Feature | **Priority:** P0 | **Status:** ✅ Done
+**Shipped:** 2026-12-22, in `f8d14b67`. `reviewer-brief-2` asks for the kind of each
+assumption, the other readings, the circumstances that make a wrong answer correct, and
+what only the explanation adds. Each one names the information that resolves it.
+`review-schema.mjs` fails a question when a missing assumption changes the answer, or
+when a second answer is equally defensible in the scenario. Measured on the ten fixtures
+of QUIZ-1198, model sonnet, one run for each brief, one grader: brief 2 named 10 of the
+11 defects and put 8 in `findings`, and brief 1 gave the same two counts. Seven of ten
+questions fail for context. The first run of brief 2 put only 6 in `findings`, so step 8
+of the brief changed after that result, and the second run is on the same fixtures. The
+reviews are in
+`docs/question-quality/reviews/fixtures/reviewed-questions-brief-2/`.
 **Depends on:** QUIZ-1222
 **Discovered by:** the user's specification on 2026-12-21, sections E92.2 and
 E92.4.
@@ -1382,15 +1526,44 @@ question that a person approved is in the set. So the evaluation shows that the
 reviewer finds defects, and it does not show that the reviewer passes a good question.
 A reviewer that fails each question gives the same result.
 
+`reviewer-brief-2` gave ten verdicts of `reword` on the same day. It also said for ten of
+ten questions that a reader can answer with no knowledge of the concept. So that flag
+does not separate a good question from a bad one either.
+
 **Value alone:** a `reword` verdict is worth the time to read, because a good
 question gets `keep`.
 
 **Acceptance Criteria:**
 - The fixtures of QUIZ-1198 hold the corrected versions that the user approved
-- A fresh reviewer reads each corrected version with `reviewer-brief-1`
+- A fresh reviewer reads each corrected version with the current brief
+- The ticket records how many corrected versions got the no-knowledge flag of QUIZ-1209
 - The ticket records how many corrected versions got `keep`
 - If fewer than eight of ten got `keep`, the brief changes, `promptVersion`
   changes, and the two sets run again
+
+---
+
+### QUIZ-1270 · Three gaps stay in the second reviewer brief and its counter
+**Type:** Tech Debt | **Priority:** P2
+**Discovered by:** the adversarial review of E91 and E92 on 2026-12-22
+(`docs/notes/2026-12-22-e91-e92-adversarial-review.md`). No refuter read these cases.
+
+- The brief asks for `missingContext` and for assumptions of the kind `prior-knowledge`,
+  and one fact can go in both.
+- The schema passes the verdict `keep` when `missingContext` has an entry and no
+  assumption is `missing`.
+- `reveal-reviews.mjs --count` adds one question again for each brief version. It reports
+  20 reviewed questions for the 10 fixtures.
+
+A change of the brief needs a new `promptVersion` and a new measurement, so this fits the
+next run of QUIZ-1264.
+
+**Value alone:** the count of reviewed questions is the count of questions.
+
+**Acceptance Criteria:**
+- The brief says which field holds a missing fact, and it is one field
+- The schema gives a problem for `keep` with a missing fact
+- `--count` counts one question once, or it prints one count for each brief version
 
 ---
 
@@ -2203,9 +2376,9 @@ one is written.
 | QUIZ-1206 | Decide how a question keeps its identity after a rewording | E91 Learning Objectives and Question Intent | P0 | Yes |
 | QUIZ-1207 | Give each new question a written intent that the player never receives | E91 Learning Objectives and Question Intent | P0 | Yes |
 | QUIZ-1208 | Make a rewrite read the intent first, and keep it | E91 Learning Objectives and Question Intent | P0 | Yes |
-| QUIZ-1209 | Compare the objective that a reviewer infers with the written one | E91 Learning Objectives and Question Intent | P1 | No |
+| QUIZ-1209 | Compare the objective that a reviewer infers with the written one | E91 Learning Objectives and Question Intent | P1 | Yes |
 | QUIZ-1210 | List the facts that an answer depends on, at authoring time | E92 Sufficient Context and Unambiguous Questions | P0 | Yes |
-| QUIZ-1211 | Make the review list each assumption and say which are missing | E92 Sufficient Context and Unambiguous Questions | P0 | No |
+| QUIZ-1211 | Make the review list each assumption and say which are missing | E92 Sufficient Context and Unambiguous Questions | P0 | Yes |
 | QUIZ-1212 | Give each distractor of a new question a rationale | E93 Improve Distractor Quality | P0 | No |
 | QUIZ-1213 | Replace the distractor rules of the skill with the plausibility and consistency rules | E93 Improve Distractor Quality | P1 | No |
 | QUIZ-1214 | Read every bank through one reader | E94 Automated Question Quality Analysis | P0 | No |
@@ -2256,3 +2429,9 @@ one is written.
 | QUIZ-1262 | Read an authored id as the key of a question | E91 Learning Objectives and Question Intent | P0 | Yes |
 | QUIZ-1263 | Two graders gave one question two verdicts on the same assertion | E89 Question Authoring Skill Maintenance | P3 | No |
 | QUIZ-1264 | The blind review gave no fixture the verdict `keep`, and no good question measures it | E95 Independent Question Clarity Review | P1 | No |
+| QUIZ-1265 | The mistakes page marks no correct answer after a cosmetic edit of that answer | E91 Learning Objectives and Question Intent | P1 | No |
+| QUIZ-1266 | A material edit of the setup alone keeps the old key | E91 Learning Objectives and Question Intent | P1 | No |
+| QUIZ-1267 | The question check command is silent or wrong in five cases | E91 Learning Objectives and Question Intent | P2 | No |
+| QUIZ-1268 | Mutants of the question check pass its tests | E91 Learning Objectives and Question Intent | P3 | No |
+| QUIZ-1269 | The rewrite procedure misses three checks, and two graders pass a wrong report | E91 Learning Objectives and Question Intent | P3 | No |
+| QUIZ-1270 | Three gaps stay in the second reviewer brief and its counter | E95 Independent Question Clarity Review | P2 | No |
