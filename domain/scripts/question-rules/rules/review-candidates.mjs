@@ -10,16 +10,17 @@ const A_COUNT = String.raw`(?:\d+|two|three|four|five|six|seven|eight|nine|ten)\
 
 const anyOf = words => `(?:${words.join('|')})`;
 const hasWord = (text, words) => new RegExp(String.raw`\b${anyOf(words)}\b`, 'i').test(text);
+const withoutWords = (words, removed) => words.filter(word => !removed.includes(word));
 const seen = ({ setup, question }) => `${setup} ${question}`;
 
 /**
 "a 2026 study" does not say which study. "a seven-team study", "a study of ten projects" and
 "a Stack Overflow survey" each say something that a reader can use.
 */
-function unnamedStudy({ setup, question }, { studyNouns, researchInSetup }) {
-    if (hasWord(setup, researchInSetup)) {return [];}
-    const phrase = new RegExp(String.raw`(?<!\bsuch )\b(?:an?|one) ((?:[\w-]+ ){0,2})${anyOf(studyNouns)}\b(?! (?:of|in|on|with|across) ${A_COUNT})`, 'i').exec(question);
-    const isIdentified = phrase && (/[A-Z]/.test(phrase[1]) || new RegExp(`${A_COUNT}-`, 'i').test(phrase[1]));
+function unnamedStudy({ setup, question }, { studyNouns, studiesNouns, researchInSetup, everydayInSetup }) {
+    if (hasWord(setup, withoutWords(researchInSetup, everydayInSetup))) {return [];}
+    const phrase = new RegExp(String.raw`(?:(?<!\bsuch )\b(?:an?|one) ((?:[\w-]+ ){0,2})${anyOf(studyNouns)}|${A_YEAR.source} ${anyOf(studiesNouns)})\b(?! (?:of|in|on|with|across) ${A_COUNT})`, 'i').exec(question);
+    const isIdentified = phrase?.[1] && (/[A-Z]/.test(phrase[1]) || new RegExp(`${A_COUNT}-`, 'i').test(phrase[1]));
     return phrase && !isIdentified ? [{ field: 'question', message: `'${phrase[0]}' does not say which research it is` }] : [];
 }
 
@@ -37,12 +38,13 @@ function unnamedBenchmark(one, { benchmarkParts }) {
 }
 
 /**
-"the study" speaks of a source as known, and the setup did not introduce one.
+"the study" speaks of a source as known, and the setup did not introduce one. An everyday word such as
+"review" introduces only itself: a code review in the setup does not introduce "the study".
 */
-function sourceNotIntroduced({ setup, question }, { introducedNouns, researchInSetup }) {
-    if (hasWord(setup, researchInSetup)) {return [];}
-    const phrase = new RegExp(String.raw`\bthe (?:[\w-]+ ){0,2}${anyOf(introducedNouns)}\b`, 'i').exec(question);
-    return phrase ? [{ field: 'question', message: `the setup does not introduce '${phrase[0]}'` }] : [];
+function sourceNotIntroduced({ setup, question }, { introducedNouns, researchInSetup, everydayInSetup }) {
+    const phrase = new RegExp(String.raw`\bthe (?:[\w-]+ ){0,2}(${anyOf(introducedNouns)})\b`, 'i').exec(question);
+    const introducing = [...withoutWords(researchInSetup, everydayInSetup), `${phrase?.[1].replace(/s$/i, '')}s?`];
+    return phrase && !hasWord(setup, introducing) ? [{ field: 'question', message: `the setup does not introduce '${phrase[0]}'` }] : [];
 }
 
 /**
@@ -89,7 +91,7 @@ const CHECKS = { QQ011: unnamedStudy, QQ012: unnamedBenchmark, QQ020: sourceNotI
 
 /**
 Runs one rule. When other rules nominate the same question, each message says so, because a review
-starts with those questions. `grep '3 rules'` finds them in the output. QQ024 does not count, because it
+starts with those questions. `grep 'rules nominate'` finds them in the output. QQ024 does not count, because it
 is a fact about the bank and not about one question.
 */
 const nominate = id => (one, settings) => {

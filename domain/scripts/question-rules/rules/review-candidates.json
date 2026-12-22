@@ -10,8 +10,10 @@
     },
     "settings": {
         "studyNouns": ["study", "experiment", "trial", "survey", "review", "analysis", "audit", "paper", "comparison", "replication"],
+        "studiesNouns": ["studies", "experiments", "trials", "surveys", "reviews", "analyses", "audits", "papers", "comparisons", "replications"],
         "introducedNouns": ["study", "experiment", "trial", "survey", "review", "analysis", "audit", "paper", "replication", "data", "measurement", "benchmark", "evaluation", "interviews", "studies", "experiments", "surveys", "audits", "reviews"],
         "researchInSetup": ["study", "studies", "research", "researchers", "experiment", "experiments", "trial", "trials", "survey", "surveys", "surveyed", "review", "reviews", "meta-analysis", "analysis", "audit", "audits", "paper", "papers", "evidence", "interviews", "measured", "benchmark", "benchmarks", "benchmarked", "data", "telemetry", "simulation", "simulations", "authors"],
+        "everydayInSetup": ["review", "reviews", "analysis", "audit", "audits", "data"],
         "benchmarkParts": ["program", "bug", "score", "item", "run", "suite", "result"],
         "scenarioStart": ["you", "your", "a team", "a teammate", "a colleague", "a manager", "a client", "a vendor", "a director", "a developer", "a coach", "a programme", "a company", "a consultant", "a user", "a service", "two", "leadership", "procurement"],
         "pointsBack": ["you", "your", "it", "its", "this", "that", "these", "those", "they", "them", "their", "such", "the", "there", "then", "here", "one", "he", "she", "his", "her", "both", "two", "either", "each", "instead", "next"],

@@ -23,6 +23,15 @@ describe('QQ011, research that the question does not identify', () => {
     });
 
     it.each([
+        ['has a year and a plural', 'Your team adds a linter.', 'What did 2026 studies find?', '2026 studies'],
+        ['has a code review in the setup', 'Your team asks for a review.', 'What did a 2026 study find?', 'a 2026 study'],
+    ])('nominates a question that %s', (_, setup, question, words) => {
+        const issues = issuesOf(study, asked(setup, question));
+
+        expect(issues).toEqual([{ index: 1, field: 'question', message: `'${words}' does not say which research it is` }]);
+    });
+
+    it.each([
         ['names its source', 'Your team adds a linter.', 'What did a 2023 Stack Overflow survey find?'],
         ['gives the number of its subjects', 'Your team adds a linter.', 'What did a study of 171 projects find?'],
         ['gives the number of its subjects in one word', 'Your team adds a linter.', 'What did a seven-team experiment find?'],
@@ -60,7 +69,14 @@ describe('QQ020, a source that nothing introduced', () => {
         expect(issues).toEqual([{ index: 1, field: 'question', message: "the setup does not introduce 'the crash data'" }]);
     });
 
+    it('quotes the source when the setup has a different everyday word', () => {
+        const issues = issuesOf(source, asked('Your team asks for a code review.', 'What did the study show?'));
+
+        expect(issues).toEqual([{ index: 1, field: 'question', message: "the setup does not introduce 'the study'" }]);
+    });
+
     it.each([
+        ['the setup has the same everyday word', 'You collect data on crashes.', 'What did the data show?'],
         ['the setup introduces the source', 'A survey asked 200 developers.', 'What did the survey show?'],
         ['the comparison is an act and not a source', 'Your team compares two detectors.', 'How do you run the comparison?'],
     ])('passes when %s', (_, setup, question) => {
