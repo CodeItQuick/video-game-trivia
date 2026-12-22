@@ -1,6 +1,6 @@
 // The worked examples of SKILL.md, as a file that the gates can read. QUIZ-1203.
 //
-// SKILL.md shows the same five questions. The tests beside question-friction.mjs
+// SKILL.md shows four of the five, and not the scenario question. The tests beside question-friction.mjs
 // and short-form-stats.mjs run the gates on this file, and expect no flag and no
 // warning. If you change an example in SKILL.md, change it here too.
 //
