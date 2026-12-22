@@ -1,13 +1,13 @@
 // The ten reviewed questions of QUIZ-1198, as copies that a bank edit does not change.
 //
 // A search on 2026-12-22 matched each row of the ticket to a bank question. The user
-// did not confirm a match yet: `confirmedByUser` is false, and `matchConfidence` is
-// the confidence of the search. `defects` holds the defect of the ticket, its category
+// confirmed all ten on 2026-12-22: `confirmedByUser` is true. `matchConfidence` is
+// the confidence of the search before that. `defects` holds the defect of the ticket, its category
 // from docs/question-quality/precedence.md, and `visibleBlind`: false when a reader
 // needs the evidence to see the defect. corrected-questions.ts holds a
 // corrected version of each fixture, and the user approved all ten.
-// QUIZ-1209 wrote each `intent` from the old words and the explanation. The user did
-// not confirm those either, and `evidenceClaimIds` is empty because nobody looked.
+// QUIZ-1209 wrote each `intent` from the old words and the explanation. The user
+// confirmed those too, and `evidenceClaimIds` is empty because nobody looked.
 //
 // The file has the shape of a bank, so `npm run blind-questions` reads it.
 const reviewedQuestions = [
@@ -15,7 +15,7 @@ const reviewedQuestions = [
         "fixture": "AI productivity",
         "source": "domain/src/ai-workflow-questions/junior.ts#48",
         "matchConfidence": "medium",
-        "confirmedByUser": false,
+        "confirmedByUser": true,
         "defects": [
             {
                 "text": "A statistical term with no explanation",
@@ -52,7 +52,7 @@ const reviewedQuestions = [
         "fixture": "API documentation",
         "source": "domain/src/context-retrieval-questions/junior.ts#26",
         "matchConfidence": "low",
-        "confirmedByUser": false,
+        "confirmedByUser": true,
         "defects": [
             {
                 "text": "Distractors that have no relation to the question",
@@ -89,7 +89,7 @@ const reviewedQuestions = [
         "fixture": "Recently released API",
         "source": "domain/src/llm-fundamentals-questions/mid.ts#89",
         "matchConfidence": "high",
-        "confirmedByUser": false,
+        "confirmedByUser": true,
         "defects": [
             {
                 "text": "No training cutoff, and too little to diagnose from",
@@ -126,7 +126,7 @@ const reviewedQuestions = [
         "fixture": "Model stability",
         "source": "domain/src/prompting-questions/mid.ts#50",
         "matchConfidence": "medium",
-        "confirmedByUser": false,
+        "confirmedByUser": true,
         "defects": [
             {
                 "text": "An abstract term with no definition",
@@ -168,7 +168,7 @@ const reviewedQuestions = [
         "fixture": "External guardrails",
         "source": "domain/src/agentic-coding-questions/senior.ts#37",
         "matchConfidence": "high",
-        "confirmedByUser": false,
+        "confirmedByUser": true,
         "defects": [
             {
                 "text": "No statement of what was logged",
@@ -205,7 +205,7 @@ const reviewedQuestions = [
         "fixture": "LiveBench",
         "source": "domain/src/llm-evaluation-questions/senior.ts#58",
         "matchConfidence": "high",
-        "confirmedByUser": false,
+        "confirmedByUser": true,
         "defects": [
             {
                 "text": "A benchmark that is not identified",
@@ -247,7 +247,7 @@ const reviewedQuestions = [
         "fixture": "Ambiguous tickets",
         "source": "domain/src/agent-specs-questions/staff.ts#14",
         "matchConfidence": "medium",
-        "confirmedByUser": false,
+        "confirmedByUser": true,
         "defects": [
             {
                 "text": "Answers too short to carry their meaning",
@@ -284,7 +284,7 @@ const reviewedQuestions = [
         "fixture": "Regenerated tests",
         "source": "domain/src/ai-code-review-questions/staff.ts#32",
         "matchConfidence": "high",
-        "confirmedByUser": false,
+        "confirmedByUser": true,
         "defects": [
             {
                 "text": "A scenario with tests that pass, on evidence about tests that fail",
@@ -321,7 +321,7 @@ const reviewedQuestions = [
         "fixture": "Privacy policies",
         "source": "domain/src/ai-governance-questions/staff.ts#10",
         "matchConfidence": "high",
-        "confirmedByUser": false,
+        "confirmedByUser": true,
         "defects": [
             {
                 "text": "Absolute words in the wrong answers only",
@@ -363,7 +363,7 @@ const reviewedQuestions = [
         "fixture": "Replit debugging",
         "source": "domain/src/vibe-coding-questions/staff.ts#57",
         "matchConfidence": "high",
-        "confirmedByUser": false,
+        "confirmedByUser": true,
         "defects": [
             {
                 "text": "A scenario that adds nothing",

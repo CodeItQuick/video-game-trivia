@@ -376,14 +376,18 @@ row, copied from its bank by position, with its defects. Each defect says if a r
 with no key can see it. Three defects are not visible to such a reader: the defect of
 Regenerated tests, the "different population" of Privacy policies and the "claim
 wider than its evidence" of Replit debugging. Each fixture has
-`confirmedByUser: false` and a `matchConfidence`. The search by topic gave more than
+`confirmedByUser` and a `matchConfidence`. The search by topic gave more than
 one candidate for four rows. The alternates are `ai-workflow-questions/mid.ts#83` for
 AI productivity, `context-retrieval-questions/junior.ts#64` for API documentation,
 `prompting-questions/staff.ts#68` for Model stability, and
 `agent-specs-questions/junior.ts#52` and `#1` for Ambiguous tickets. The user approved all
 ten corrected versions on 2026-12-22 (QUIZ-1264, QUIZ-1276). Privacy policies was the last
 one, and the user approved it with its known weak point: its key is the only skeptical
-answer. The user must still confirm each match before this ticket is done.
+answer. The user confirmed the ten matches and their intents on the same day.
+
+**One criterion is open:** the set holds no legitimate exception to a rule. A search of
+`docs/question-quality/` on 2026-12-22 found none, and the `exceptions` list of
+`word-budgets.json` is empty.
 
 **Value alone:** ten known defects have a file that a check can be run against.
 
@@ -934,7 +938,7 @@ knowledge. Measured on the ten fixtures, model sonnet, one run: with five swappe
 objectives it flagged those five and none of the other five. On the real intents it
 flagged one question, Replit. The no-knowledge flag fired on ten of ten, so it does not
 separate questions yet, and QUIZ-1264 holds that. An agent wrote the ten intents, and
-the user has not confirmed them.
+the user confirmed them on 2026-12-22.
 **Depends on:** QUIZ-1207, QUIZ-1222
 **Discovered by:** the user's specification on 2026-12-21, section E91.3.
 
