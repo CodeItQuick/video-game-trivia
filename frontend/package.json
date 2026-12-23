@@ -21,7 +21,7 @@
     "mermaid": "^12.3.0",
     "reka-ui": "^2.7.0",
     "tailwindcss": "^4.1.18",
-    "vue": "^3.5.24",
+    "vue": "^3.5.48",
     "vue-chartjs": "^5.3.4"
   },
   "devDependencies": {
