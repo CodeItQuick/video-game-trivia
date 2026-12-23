@@ -18,12 +18,12 @@
     "lint:frontend": "cd frontend && npm run lint"
   },
   "dependencies": {
-    "@fastify/cors": "^11.2.0",
-    "fastify": "^5.12.6"
+    "@fastify/cors": "^11.4.3",
+    "fastify": "^5.12.10"
   },
   "devDependencies": {
-    "@playwright/test": "^1.62.1",
-    "@types/node": "20.11.17",
+    "@playwright/test": "^1.66.0",
+    "@types/node": "20.19.43",
     "typescript": "~5.9.3"
   }
 }
