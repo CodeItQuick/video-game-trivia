@@ -576,6 +576,10 @@ A line chart showing MMR score over time across the player's quiz history, broke
 
 > **Skipped 2026-08-29.** Not wanted yet. Revisit when more than one person
 > commits, or when a validator gate is missed in review often enough to hurt.
+>
+> **Amended 2026-12-23.** Still skipped for the pull requests of a person.
+> `.github/workflows/dependabot.yml` now builds, lints and tests each Dependabot
+> pull request. It merges one that holds only minor and patch updates from npm.
 
 There is currently no automated CI. PRs can merge with broken tests or a failing TypeScript build.
 
