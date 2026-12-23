@@ -1,0 +1,140 @@
+{
+  "questionKey": "XYan2c8vg0AA",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "You ask a language model to review its own code and repair the mistakes, and you supply no test results or error messages. According to research, what can you count on this prompt to do?",
+  "inferredObjective": "The player knows that a model does not dependably correct its own code without external feedback, so a prompt for a fix must carry a failing test or an error message.",
+  "givenInformation": [
+    "The prompt tells the model to check its code and fix any mistakes.",
+    "The user supplies no tests and no errors.",
+    "The question asks what research says the prompt reliably achieves."
+  ],
+  "explanationOnly": [
+    "The name of the study on self-correction without external feedback.",
+    "The size of the change in accuracy after a self-correction prompt.",
+    "The fact that a model can change correct code into incorrect code when it is told to find mistakes."
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "Studies of self-correction find that a model without an external signal, such as a test result or an error, does not dependably find its own mistakes. Gains are small or absent, and correct work is sometimes made worse.",
+  "confidence": 0.95,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    {
+      "text": "The model has no external feedback at all: it does not run the code or write and run its own tests.",
+      "kind": "missing",
+      "changesAnswer": true,
+      "resolvedBy": "A statement in the setup that the model cannot run the code, or that it only rereads it."
+    },
+    {
+      "text": "The user gives the model no tests and no error messages.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "A model that rereads its own output tends to repeat the blind spots that produced the mistake.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The prompt goes to a coding agent that can run the code. The user gives no tests, but the agent produces its own errors and test results and repairs from them.",
+      "answer": "D",
+      "removedByText": false,
+      "resolvedBy": "A statement that the model cannot run the code."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "A crash is the most visible type of mistake, so a model that rereads code can spot the causes of crashes.",
+      "assumptions": [
+        "The phrase means that every crash is fixed.",
+        "The model finds each cause of a crash from the text of the code alone."
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "No error is supplied, so the model has no signal of a crash. No review by reading finds every crash.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "Without a test or an error the model has only its own judgment, which already accepted the faulty code. Research on self-correction finds no dependable gain in that condition.",
+      "assumptions": [
+        "The model gets no external feedback from a run of the code."
+      ],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "The setup removes the feedback that makes repair work, and an occasional fix is not a reliable result.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "The prompt tells the model to fix any mistakes, so a capable model that follows it repairs all that it finds.",
+      "assumptions": [
+        "The model finds every mistake that exists."
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "A person who uses these models knows that no prompt gives a full repair, and least of all one with no feedback.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "Current models often find real bugs on a second pass, and a coding agent can run the code to get its own errors.",
+      "assumptions": [
+        "The model can run the code or is strong enough to find most mistakes by reading."
+      ],
+      "contradictsScenario": false,
+      "standing": "edge-case",
+      "reason": "It needs a model that produces its own feedback. The setup stresses the absence of tests and errors and does not suggest such a run.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "secondReadWords": [
+    "Every crash",
+    "All fixes"
+  ],
+  "answerShownByForm": "B",
+  "findings": [
+    {
+      "part": "answers",
+      "category": "guess-resistance",
+      "severity": "major",
+      "explanation": "\"Nothing reliable\" repeats the word \"reliably\" from the question and is the only negative answer. The other three promise \"Every\", \"All\" or \"Most\", so the form points to B without knowledge of the research.",
+      "recommendation": "Remove \"reliable\" from answer B, and replace the \"Every\" and \"All\" answers with limited claims."
+    },
+    {
+      "part": "answers",
+      "category": "distractor-quality",
+      "severity": "major",
+      "explanation": "Only \"Most fixes\" can attract a person with some knowledge. \"Every crash\" and \"All fixes\" are absolute results that this person rejects at once for a prompt with no tests or errors.",
+      "recommendation": "Replace \"Every crash\" and \"All fixes\" with partial results that people believe a self-check gives, such as the repair of one simple class of mistake."
+    },
+    {
+      "part": "setup",
+      "category": "sufficient-information",
+      "severity": "major",
+      "explanation": "\"You give no tests or errors\" says what the user supplies, not what the model can get. A coding agent can run the code and produce its own errors, and then \"Most fixes\" becomes arguable.",
+      "recommendation": "Add to the setup that the model cannot run the code."
+    },
+    {
+      "part": "answer A",
+      "category": "comprehension",
+      "severity": "major",
+      "explanation": "\"Every crash\" does not fit \"What does this reliably achieve?\". Read literally, the prompt achieves crashes. The player must read it twice to supply the missing verb \"fixes\".",
+      "recommendation": "State the result in full, with a verb for what happens to the crashes."
+    },
+    {
+      "part": "answers",
+      "category": "consistent-style",
+      "severity": "minor",
+      "explanation": "\"All fixes\" and \"Most fixes\" name repairs, \"Every crash\" names a fault, and \"Nothing reliable\" names a judgment. The four answers do not have one grammar.",
+      "recommendation": "Write each answer as the same type of phrase, one that names what gets fixed."
+    }
+  ],
+  "verdict": "reword"
+}

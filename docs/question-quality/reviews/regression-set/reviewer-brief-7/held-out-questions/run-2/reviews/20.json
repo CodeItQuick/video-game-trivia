@@ -1,0 +1,155 @@
+{
+  "questionKey": "HvDlLKrCqvnl",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "People judge whether assertions written by an LLM are right. Their confidence is the same for every judgment. For which kind of assertion are their judgments wrong most often?",
+  "inferredObjective": "The player knows that reviewers miss wrong LLM-generated assertions more often than they reject right ones, and that reviewer confidence does not warn them of it.",
+  "givenInformation": [
+    "The team reviews assertions that an LLM generated.",
+    "Reviewers feel equally sure about every verdict.",
+    "One of the four kinds of assertion has the lowest reviewer accuracy."
+  ],
+  "explanationOnly": [
+    "The name of the study that measured reviewer accuracy and confidence.",
+    "The accuracy figures for correct and incorrect assertions.",
+    "The tendency to accept plausible generated output, which explains the result."
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "Generated assertions look plausible, and reviewers tend to accept plausible output. That tendency gives the right verdict on a correct assertion and the wrong verdict on an incorrect one. The equal confidence means that reviewers do not notice the misses.",
+  "confidence": 0.82,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    {
+      "text": "A verdict is a judgment of whether the assertion is correct or incorrect.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "LLM-generated assertions usually look plausible even when they are wrong.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "These reviewers lean toward acceptance and not toward rejection of generated assertions.",
+      "kind": "missing",
+      "changesAnswer": true,
+      "resolvedBy": "A statement in the setup that the reviewers tend to accept assertions that look plausible, or a question that asks what studies of developers found."
+    },
+    {
+      "text": "Reviewer confidence is the same for right and wrong verdicts.",
+      "kind": "stated",
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The question asks for a measured result of this one team, and not for the usual pattern among developers.",
+      "answer": "D",
+      "removedByText": false,
+      "resolvedBy": "Words that ask for the usual or the studied pattern, or a fact about how this team leans."
+    },
+    {
+      "reading": "The question asks which form of assertion is hardest to judge, whatever its correctness.",
+      "answer": "B",
+      "removedByText": false,
+      "resolvedBy": "Answers that all divide the assertions in one way, or a question that names correctness as the division."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "Reviewers accept output that looks reasonable. A wrong assertion that looks reasonable passes the review, so the errors collect in the incorrect assertions. Equal confidence hides this.",
+      "assumptions": [
+        "Reviewers lean toward acceptance.",
+        "The incorrect assertions look plausible."
+      ],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "To find an error in plausible code takes more work than to agree with it, and people who review generated code know this pattern.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "A short assertion gives little context, and a reviewer passes it quickly, so an error in it is easy to miss.",
+      "assumptions": [
+        "Short assertions get less attention.",
+        "The lack of context costs more than the simple form gains."
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "A short assertion has less to check and is usually easier to judge than a long one. Nothing in the setup is about length.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "A type check looks authoritative, so a reviewer trusts it and does not see that it checks the wrong thing.",
+      "assumptions": [
+        "A typed assertion is one that checks or declares a type.",
+        "Types make reviewers less careful."
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Type information usually helps a reader to judge code. Nothing in the setup is about types.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "Reviewers who distrust an LLM look for faults and reject assertions that are right, so their errors collect in the correct assertions.",
+      "assumptions": [
+        "These reviewers lean toward rejection."
+      ],
+      "contradictsScenario": false,
+      "standing": "edge-case",
+      "reason": "It needs a team that distrusts generated output strongly, and the setup does not suggest one. The setup does not exclude one either.",
+      "resolvedBy": "A fact about which way the reviewers lean."
+    }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [
+    {
+      "word": "least accurate",
+      "decidedBy": "The share of right verdicts within each kind of assertion.",
+      "isStated": false,
+      "changesAnswer": false,
+      "resolvedBy": "Words that say that accuracy is the share of right verdicts for each kind of assertion."
+    }
+  ],
+  "secondReadWords": [
+    "Typed assertions",
+    "Where"
+  ],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "setup",
+      "category": "sufficient-information",
+      "severity": "major",
+      "explanation": "The question asks where \"reviewers\" are least accurate, after a setup about \"your team\". The setup gives only equal confidence, which does not say if this team accepts or rejects too much. A team that distrusts LLM output is least accurate on correct assertions, so the player must guess the direction of the lean.",
+      "recommendation": "Ask for the usual pattern, for example \"where are developers usually least accurate\", or add to the setup that the reviewers tend to accept assertions that look plausible."
+    },
+    {
+      "part": "answer C",
+      "category": "comprehension",
+      "severity": "major",
+      "explanation": "\"Typed assertions\" has no single meaning. It can be an assertion that checks a type, an assertion in a typed language, or a TypeScript type assertion. A player reads it twice and still cannot tell which one is meant.",
+      "recommendation": "Name the thing, for example \"Assertions that check a type\"."
+    },
+    {
+      "part": "answers",
+      "category": "consistent-style",
+      "severity": "minor",
+      "explanation": "\"Incorrect\" and \"Correct\" divide the assertions by truth, and \"Short\" and \"Typed\" divide them by form. The groups overlap, because a short assertion can also be incorrect. The opposite pair also draws attention to A and D.",
+      "recommendation": "Make the four answers divide the assertions in one way, or replace the two form answers with kinds that a reviewer can confuse with a correctness problem."
+    },
+    {
+      "part": "question",
+      "category": "practical-relevance",
+      "severity": "minor",
+      "explanation": "\"Where are reviewers least accurate?\" asks for a research result to recall. The setup describes a review process, but the player makes no decision about it.",
+      "recommendation": "Ask which verdicts of the team need a second check, and keep the same answers."
+    }
+  ],
+  "verdict": "reword"
+}

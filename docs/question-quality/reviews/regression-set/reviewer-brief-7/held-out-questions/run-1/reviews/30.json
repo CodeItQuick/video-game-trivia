@@ -1,0 +1,127 @@
+{
+  "questionKey": "boc7xKNd/Not",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Among apps that went through a migration (probably from one LLM model or model version to another), what percentage had the model name written directly in the code?",
+  "inferredObjective": "Recall of one statistic from a study: how common hard-coded model names are in apps that migrate. A correct answer shows no ability to do or decide anything.",
+  "givenInformation": [
+    "The player's app has hard-coded model names.",
+    "Most migrating apps hard-coded model names.",
+    "The question asks for the share of migrating apps that did so."
+  ],
+  "explanationOnly": [
+    "The name, date and sample of the study that measured the share.",
+    "What a hard-coded model name costs at migration time, and the alternative, such as a configuration value."
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "The setup says that most migrating apps hard-coded model names. Only 94 percent is clearly most. About 10 percent and none contradict the setup, and about half is not most.",
+  "confidence": 0.96,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    {
+      "text": "Most migrating apps hard-coded model names.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The migration is from one LLM model or model version to another, and a model name is the identifier sent to the LLM API.",
+      "kind": "prior-knowledge",
+      "changesAnswer": false,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The share comes from one specific study with a specific sample of apps, which the text does not name.",
+      "kind": "missing",
+      "changesAnswer": false,
+      "resolvedBy": "The name of the study and the set of apps that it counted."
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "Model names means data model or database class names, and migrating means a schema or framework migration.",
+      "answer": "A",
+      "removedByText": false,
+      "resolvedBy": "The words 'LLM model names' and a statement of what the apps migrate from and to."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "The setup says that most migrating apps did this, and a string literal in the API call is the default way to name a model. A share near all apps fits both.",
+      "assumptions": ["Most in the setup describes a large majority."],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It is the only answer that is clearly more than half, which is what the setup states.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "Teams that plan to migrate can keep the model name in configuration, so few hard-code it.",
+      "assumptions": ["Most migrating apps keep model names in configuration."],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "Ten percent is not most, and the setup says that most migrating apps hard-coded the names.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "Practice varies between teams, and a share a little above half is still a majority that rounds to about half.",
+      "assumptions": ["The real share is slightly above 50 percent, and the author calls that most."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "A writer who says most describes a clear majority, so 94 percent fits the setup better than about half.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "An app that migrates successfully has a configurable model name, so none hard-coded it.",
+      "assumptions": ["Hard-coded names prevent a migration."],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The setup says that most migrating apps hard-coded model names, so the count is not zero.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "secondReadWords": ["migrating apps", "model names"],
+  "answerShownByForm": "A",
+  "findings": [
+    {
+      "part": "setup",
+      "category": "distractor-quality",
+      "severity": "major",
+      "explanation": "The words 'as most migrating apps did' state the result that the question asks for. They contradict 'About 10 percent' and 'None of them' at once. Only 'About half' stays as a wrong answer that a person with some knowledge can pick after the setup.",
+      "recommendation": "Delete 'as most migrating apps did' from the setup, and replace 'None of them' with a share that a practitioner can believe."
+    },
+    {
+      "part": "setup",
+      "category": "comprehension",
+      "severity": "major",
+      "explanation": "'Migrating apps' does not say what the apps migrate from or to, and 'model names' does not say that the models are LLMs. A player can think of a database or framework migration and must read the text twice.",
+      "recommendation": "Say that the apps moved from one LLM model or version to another, and write 'LLM model names'."
+    },
+    {
+      "part": "answers",
+      "category": "guess-resistance",
+      "severity": "major",
+      "explanation": "'About 94 percent' is the only exact figure. 'About 10 percent', 'About half' and 'None of them' are round or absolute. The exact figure looks like a measured result, so the form points to A.",
+      "recommendation": "Give all four answers the same precision, for example all rounded shares."
+    },
+    {
+      "part": "question",
+      "category": "practical-relevance",
+      "severity": "minor",
+      "explanation": "'What share of migrating apps hard-coded model names?' asks for a statistic to recall. The player's own app in the setup is not used, and no decision about that app depends on the number.",
+      "recommendation": "Ask about the consequence of hard-coded model names for the player's app, or what to change before a migration, and move the share to the explanation."
+    },
+    {
+      "part": "question",
+      "category": "sufficient-information",
+      "severity": "minor",
+      "explanation": "The question asks for a measured share but does not say which set of apps was counted. The share is a property of one sample and not of all migrating apps. The answer does not change, because the setup says 'most'.",
+      "recommendation": "Add a short phrase that says that the share comes from one study of migrating apps, and what apps it sampled."
+    }
+  ],
+  "verdict": "replace"
+}

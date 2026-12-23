@@ -1,0 +1,163 @@
+{
+  "questionKey": "dz5T62BtUxbG",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "On a language model for clinical text, one option is a prompt that a person writes in words, and the other is a prompt that training learns as vectors. The question asks which of the two a study from 2023 found to perform better.",
+  "inferredObjective": "The player knows that prompts learned by training (soft prompts) usually beat hand-written prompts on a specialized task with training data.",
+  "givenInformation": [
+    "Two prompt types are compared: human-written prompts and soft prompts.",
+    "Soft prompts are learned as vectors.",
+    "The model is a clinical model.",
+    "The result comes from a study in 2023."
+  ],
+  "explanationOnly": [
+    "The year of the study.",
+    "The name of the study and of the clinical model.",
+    "The size of the difference between the two prompt types."
+  ],
+  "selectedAnswer": "D",
+  "selectedReason": "Soft prompts are optimized on labeled examples of the task, so they usually score higher than hand-written wording on clinical extraction tasks. I recall 2023 work on clinical concept and relation extraction that reported this direction.",
+  "confidence": 0.88,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    {
+      "text": "Soft prompts are trained on labeled examples of the task, and hand-written wording is not optimized in that way.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The learned prompts had favorable training conditions: the model weights were also trained, or the frozen model was very large. A small frozen model with soft prompts can perform poorly.",
+      "kind": "missing",
+      "changesAnswer": true,
+      "resolvedBy": "A statement in the setup of whether the model weights are frozen or trained, and of the model size if they are frozen."
+    },
+    {
+      "text": "\"Worked better\" means a higher score on a clinical extraction task, not lower cost, less labeled data or easier reading by a person.",
+      "kind": "missing",
+      "changesAnswer": true,
+      "resolvedBy": "The task and the measure, for example the F1 score on extraction of clinical concepts."
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "\"Worked better\" means more practical: no training, less labeled data, and text that a person can read and audit.",
+      "answer": "A",
+      "removedByText": false,
+      "resolvedBy": "The measure that the study used, such as extraction accuracy."
+    },
+    {
+      "reading": "The model is small and its weights stay frozen, so the soft prompts alone must adapt it.",
+      "answer": "A",
+      "removedByText": false,
+      "resolvedBy": "Whether the model weights were frozen or trained, and the model size."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "A clinician puts domain knowledge in the wording, and the prompt needs no training data. Soft prompts on a small frozen model can underperform.",
+      "assumptions": [
+        "The model is small and frozen, or labeled data is scarce, or the measure is practicality."
+      ],
+      "contradictsScenario": false,
+      "standing": "edge-case",
+      "reason": "The setup says that the soft prompts were learned, so training data existed. Nothing in the setup suggests a small frozen model or a measure other than performance.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "Clinical text is hard, and a prompt of either type can fail to reach a level that is safe for clinical use.",
+      "assumptions": [
+        "\"Worked\" means that a fixed clinical threshold was met."
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "The question asks which one worked better, and prompts of both types are known to give useful results on clinical language models.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "If the model weights are fully trained, the prompt type can matter little, so the scores can be close.",
+      "assumptions": [
+        "The full training of the model hides the effect of the prompt.",
+        "\"Identical\" means close enough to be equal."
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Identical results are very unlikely between an optimized vector and fixed wording, and published comparisons usually favor the learned prompts.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "Training adjusts the vectors directly for the task. Hand-written wording is limited to real words and to the guesses of its author, and small changes of wording change its result.",
+      "assumptions": [
+        "Labeled task data was available.",
+        "The measure is task performance.",
+        "The model was large enough, or its weights were trained too."
+      ],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "Under the usual reading of \"worked better\" as task performance, optimization on task data gives the learned prompts the advantage, and no other answer is better.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [
+    {
+      "word": "better",
+      "decidedBy": "The criterion is probably the score on a clinical extraction task. The text does not state it. Cost, labeled data or readability as the criterion favors human-written prompts.",
+      "isStated": false,
+      "changesAnswer": true,
+      "resolvedBy": "The task and the measure of the study."
+    }
+  ],
+  "secondReadWords": [
+    "Both identical"
+  ],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "question",
+      "category": "sufficient-information",
+      "severity": "major",
+      "explanation": "\"Worked better\" has no criterion. The text names no task and no measure. If the criterion is task accuracy, learned prompts win. If it is cost, labeled data or readability, human-written prompts win.",
+      "recommendation": "Name the task and the measure, for example \"scored higher at extracting clinical concepts\"."
+    },
+    {
+      "part": "setup",
+      "category": "sufficient-information",
+      "severity": "major",
+      "explanation": "\"On a clinical model\" does not say if the model weights are frozen or trained, or how large the model is. A person who knows soft prompts knows that they can perform poorly on a small frozen model, so this fact can change the answer.",
+      "recommendation": "Add to the setup if the model weights are trained or frozen, and the model size if they are frozen."
+    },
+    {
+      "part": "answers",
+      "category": "distractor-quality",
+      "severity": "major",
+      "explanation": "Only \"Human-written prompts\" is a wrong answer that a person with some knowledge can pick. \"Neither worked\" does not fit a question that asks which worked better, and \"Both identical\" is an absolute result that this person drops at once.",
+      "recommendation": "Replace \"Neither worked\" and \"Both identical\" with plausible conditional results, such as an advantage for one type only under a named condition."
+    },
+    {
+      "part": "answer C",
+      "category": "comprehension",
+      "severity": "major",
+      "explanation": "\"Both identical\" needs a second read. It can mean that the prompts were identical or that their results were identical.",
+      "recommendation": "Say that the results were about equal."
+    },
+    {
+      "part": "question",
+      "category": "practical-relevance",
+      "severity": "minor",
+      "explanation": "\"Which did a 2023 study find\" asks the player to recall the result of an unnamed study. The setup gives a comparison but no decision that depends on it.",
+      "recommendation": "Ask which prompt type to expect to score higher, and move the study to the explanation."
+    },
+    {
+      "part": "answers",
+      "category": "consistent-style",
+      "severity": "minor",
+      "explanation": "Two answers name a prompt type (\"Human-written prompts\", \"Learned prompts\"). The other two are statements about the result (\"Neither worked\", \"Both identical\").",
+      "recommendation": "Give the four answers one grammar."
+    }
+  ],
+  "verdict": "reword"
+}

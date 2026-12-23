@@ -1,28 +1,17 @@
-// QQ011, QQ012, QQ020, QQ022 to QQ024 and QQ026: questions that a paid review reads first. QUIZ-1220.
+// QQ012, QQ020, QQ022 to QQ024 and QQ026: questions that a paid review reads first. QUIZ-1220.
 //
 // No rule here proves a defect. Each one names a question in which a reader found the defect
 // more often than in a random question. QQ014, QQ018, QQ019 and QQ021 have no rule: the
-// signals that were tried found a true defect in about one of four questions, or fewer.
+// signals that were tried found a true defect in about one of four questions, or fewer. QQ011 named
+// research with no name, and QUIZ-1290 removed it: that never changed the answer.
 const base = { a: 'It fell', b: 'It rose', c: 'It stayed the same', e: 'It doubled' };
 const A_YEAR = /\b(?:19|20)\d\d\b/;
 const YEAR = new RegExp(A_YEAR, 'g');
-const A_COUNT = String.raw`(?:\d+|two|three|four|five|six|seven|eight|nine|ten)\b`;
 
 const anyOf = words => `(?:${words.join('|')})`;
 const hasWord = (text, words) => new RegExp(String.raw`\b${anyOf(words)}\b`, 'i').test(text);
 const withoutWords = (words, removed) => words.filter(word => !removed.includes(word));
 const seen = ({ setup, question }) => `${setup} ${question}`;
-
-/**
-"a 2026 study" does not say which study. "a seven-team study", "a study of ten projects" and
-"a Stack Overflow survey" each say something that a reader can use.
-*/
-function unnamedStudy({ setup, question }, { studyNouns, studiesNouns, researchInSetup, everydayInSetup }) {
-    if (hasWord(setup, withoutWords(researchInSetup, everydayInSetup))) {return [];}
-    const phrase = new RegExp(String.raw`(?:(?<!\bsuch )\b(?:an?|one) ((?:[\w-]+ ){0,2})${anyOf(studyNouns)}|${A_YEAR.source} ${anyOf(studiesNouns)})\b(?! (?:of|in|on|with|across) ${A_COUNT})`, 'i').exec(question);
-    const isIdentified = phrase?.[1] && (/[A-Z]/.test(phrase[1]) || new RegExp(`${A_COUNT}-`, 'i').test(phrase[1]));
-    return phrase && !isIdentified ? [{ field: 'question', message: `'${phrase[0]}' does not say which research it is` }] : [];
-}
 
 /**
 A name stands before the phrase, as in "HumanEval, a coding benchmark" and "HumanEval is a coding benchmark", or after it, as in "a benchmark named
@@ -93,7 +82,7 @@ function repeatedTemplate(questions, { templateWords, templateShare, templateMin
     })));
 }
 
-const CHECKS = { QQ011: unnamedStudy, QQ012: unnamedBenchmark, QQ020: sourceNotIntroduced, QQ022: scenarioNotUsed, QQ023: otherPopulation, QQ026: ageOnlyInExplanation };
+const CHECKS = { QQ012: unnamedBenchmark, QQ020: sourceNotIntroduced, QQ022: scenarioNotUsed, QQ023: otherPopulation, QQ026: ageOnlyInExplanation };
 
 /**
 Runs one rule. When other rules nominate the same question, each message says so, because a review
@@ -109,12 +98,6 @@ const nominate = id => (one, settings) => {
 };
 
 export const rules = [{
-    id: 'QQ011',
-    title: 'The question cites research that it does not identify',
-    passes: { ...base, setup: 'Your team adds a linter.', question: 'What did a study of ten projects find about defects?' },
-    fails: { ...base, setup: 'Your team adds a linter.', question: 'What did a 2026 study find about defects?' },
-    checkQuestion: nominate('QQ011'),
-}, {
     id: 'QQ012',
     title: 'The question asks for the result of a benchmark with no name',
     passes: { ...base, setup: 'A benchmark named LiveBench adds new questions each month.', question: 'How did the best models score?' },

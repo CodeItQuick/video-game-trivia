@@ -1,0 +1,387 @@
+[
+  {
+    "position": 4,
+    "expected": [
+      {
+        "id": 1,
+        "category": "one-defensible-answer",
+        "text": "The question asks \"Which bias should the audit check\". A careful audit can also check a preference for emojis or code blocks, because format biases in reward models are a real concern. Only the unnamed \"2024 study\" selects the key."
+      }
+    ],
+    "findings": [
+      {
+        "id": 1,
+        "part": "answer B",
+        "category": "one-defensible-answer",
+        "severity": "blocker",
+        "explanation": "\"A preference for answers with emojis\" is also a reward model bias that 2024 work on format bias in alignment reports. A player who knows that work selects B and is correct under the words \"per a 2024 study\"."
+      },
+      {
+        "id": 2,
+        "part": "question",
+        "category": "sufficient-information",
+        "severity": "major",
+        "explanation": "\"per a 2024 study\" does not say which study or what it measured. More than one 2024 study reports a reward model bias, so the player must guess the study, and the guess changes the answer."
+      },
+      {
+        "id": 3,
+        "part": "answer A",
+        "category": "comprehension",
+        "severity": "major",
+        "explanation": "\"high stated confidence\" does not say whose confidence it is. It can be the certainty that the scored answer expresses, or a confidence value from the reward model. I read it twice."
+      },
+      {
+        "id": 4,
+        "part": "answers",
+        "category": "consistent-style",
+        "severity": "minor",
+        "explanation": "B, C and D start with \"A preference for answers\", and A starts with \"A preference for high stated confidence\". A is the only option with a different pattern."
+      }
+    ]
+  },
+  {
+    "position": 6,
+    "expected": [
+      {
+        "id": 1,
+        "category": "distractor-quality",
+        "text": "\"Neither worked\" and \"Both identical\" are filler for a question that asks which one \"worked better\". Only \"Human-written prompts\" is a credible wrong answer."
+      }
+    ],
+    "findings": [
+      {
+        "id": 1,
+        "part": "setup",
+        "category": "sufficient-information",
+        "severity": "major",
+        "explanation": "The setup says only \"on a clinical model\". It does not say if the model weights were frozen or trained, or how large the model was. Soft prompts can do poorly on a small frozen model, so a player who knows this must guess the condition, and the guess can move the answer from D to A."
+      },
+      {
+        "id": 2,
+        "part": "question",
+        "category": "sufficient-information",
+        "severity": "major",
+        "explanation": "\"Worked better\" has no criterion. The text names no task and no metric. On a task score the learned prompts win, but on the need for labeled data or on readability the human-written prompts win."
+      },
+      {
+        "id": 3,
+        "part": "question",
+        "category": "practical-relevance",
+        "severity": "minor",
+        "explanation": "\"Which did a 2023 study find\" asks for the result of an unnamed study. The setup puts the player in a comparison, but no decision depends on the answer."
+      },
+      {
+        "id": 4,
+        "part": "answers",
+        "category": "distractor-quality",
+        "severity": "major",
+        "explanation": "Only answer A is a wrong answer that a person with some knowledge can pick. \"Neither worked\" does not fit a question that asks which one worked better, and \"Both identical\" is an improbable result for a comparison of two methods."
+      },
+      {
+        "id": 5,
+        "part": "setup",
+        "category": "comprehension",
+        "severity": "major",
+        "explanation": "The phrase \"soft prompts learned as vectors on a clinical model\" needs a second read. It is not clear at first if \"on a clinical model\" belongs to \"learned\" or to \"compare\", and \"soft prompts\" is explained only by \"learned as vectors\"."
+      }
+    ]
+  },
+  {
+    "position": 10,
+    "expected": [],
+    "findings": [
+      {
+        "id": 1,
+        "part": "question",
+        "category": "sufficient-information",
+        "severity": "major",
+        "explanation": "\"How did function-level chunking do in a controlled comparison?\" does not say what the comparison measured or which splitting methods it included. The setup is about code completion, but the question does not tie the comparison to that task. A player who thinks of code search, where a whole function is often the target, can reasonably choose B."
+      },
+      {
+        "id": 2,
+        "part": "question",
+        "category": "practical-relevance",
+        "severity": "minor",
+        "explanation": "The setup gives a decision, a teammate's proposal, but the question asks only for the result of a study. The player recalls a ranking and does not say what to do with the proposal."
+      },
+      {
+        "id": 3,
+        "part": "answer B",
+        "category": "consistent-style",
+        "severity": "minor",
+        "explanation": "Only answer B gives a reason (\"since a function is the natural unit\"). The other three answers state only a result."
+      }
+    ]
+  },
+  {
+    "position": 13,
+    "expected": [
+      {
+        "id": 1,
+        "category": "distractor-quality",
+        "text": "\"It vanished in 2024\" and \"It favors the longest\" are not credible answers about a first-slot preference. Only \"It is random noise\" is left as a wrong answer."
+      },
+      {
+        "id": 2,
+        "category": "guess-resistance",
+        "text": "The setup says that a teammate calls it \"just random noise\", and the key is the direct opposite. The player can pick it without knowledge."
+      }
+    ],
+    "findings": [
+      {
+        "id": 1,
+        "part": "answers",
+        "category": "distractor-quality",
+        "severity": "major",
+        "explanation": "Fewer than two wrong answers are credible after the setup. \"It is random noise\" repeats the teammate's claim that the question puts in doubt, so it is the only real competitor. \"It favors the longest\" describes a bias for length and does not answer a question about the first slot. \"It vanished in 2024\" conflicts with a judge that shows the preference now."
+      },
+      {
+        "id": 2,
+        "part": "setup",
+        "category": "comprehension",
+        "severity": "major",
+        "explanation": "\"your judge's preference for the first slot\" does not say that the judge is an LLM or that a slot is the position of an answer in a comparison. A player reads the sentence twice before the subject is clear."
+      },
+      {
+        "id": 3,
+        "part": "question",
+        "category": "sufficient-information",
+        "severity": "minor",
+        "explanation": "\"150,000 judge comparisons\" does not say whose comparisons they are. A player can read them as the logs of the judge in the setup or as a published study of many judges. The answer stays the same."
+      },
+      {
+        "id": 4,
+        "part": "question",
+        "category": "comprehension",
+        "severity": "minor",
+        "explanation": "The \"it\" in \"show about it\" points back to another sentence that holds a judge, a preference, a slot and a claim. The player must look for the referent."
+      },
+      {
+        "id": 5,
+        "part": "answers",
+        "category": "guess-resistance",
+        "severity": "minor",
+        "explanation": "The setup says that a teammate calls the preference \"just random noise\", which signals that the claim is wrong. \"It is systematic\" is the direct opposite of \"It is random noise\", so a careful reader finds it with no knowledge of LLM judges."
+      },
+      {
+        "id": 6,
+        "part": "question",
+        "category": "practical-relevance",
+        "severity": "minor",
+        "explanation": "\"What did 150,000 judge comparisons show\" asks for the result of a study to recall. The decision at work, which is whether to control the order of the answers, does not appear."
+      }
+    ]
+  },
+  {
+    "position": 17,
+    "expected": [
+      {
+        "id": 1,
+        "category": "distractor-quality",
+        "text": "Only \"Most fixes\" is a belief that a person holds. \"All fixes\" and \"Every crash\" are claims that nobody with some knowledge picks."
+      }
+    ],
+    "findings": [
+      {
+        "id": 1,
+        "part": "answers",
+        "category": "guess-resistance",
+        "severity": "major",
+        "explanation": "\"Nothing reliable\" repeats the word \"reliably\" from the question and is the only negative answer. The other three promise \"Every\", \"All\" or \"Most\", so the form points to B without knowledge of the research."
+      },
+      {
+        "id": 2,
+        "part": "answers",
+        "category": "distractor-quality",
+        "severity": "major",
+        "explanation": "Only \"Most fixes\" can attract a person with some knowledge. \"Every crash\" and \"All fixes\" are absolute results that this person rejects at once for a prompt with no tests or errors."
+      },
+      {
+        "id": 3,
+        "part": "setup",
+        "category": "sufficient-information",
+        "severity": "major",
+        "explanation": "\"You give no tests or errors\" says what the user supplies, not what the model can get. A coding agent can run the code and produce its own errors, and then \"Most fixes\" becomes arguable."
+      },
+      {
+        "id": 4,
+        "part": "answer A",
+        "category": "comprehension",
+        "severity": "major",
+        "explanation": "\"Every crash\" does not fit \"What does this reliably achieve?\". Read literally, the prompt achieves crashes. The player must read it twice to supply the missing verb \"fixes\"."
+      },
+      {
+        "id": 5,
+        "part": "answers",
+        "category": "consistent-style",
+        "severity": "minor",
+        "explanation": "\"All fixes\" and \"Most fixes\" name repairs, \"Every crash\" names a fault, and \"Nothing reliable\" names a judgment. The four answers do not have one grammar."
+      }
+    ]
+  },
+  {
+    "position": 18,
+    "expected": [],
+    "findings": [
+      {
+        "id": 1,
+        "part": "answer D",
+        "category": "sufficient-information",
+        "severity": "minor",
+        "explanation": "\"Commits by people\" does not say whose commits are counted. The manager speaks about \"our code\", and the study covers other repositories, so a careful player can ask if the baseline is the team or the study. The answer stays the best one in both cases."
+      }
+    ]
+  },
+  {
+    "position": 20,
+    "expected": [
+      {
+        "id": 1,
+        "category": "distractor-quality",
+        "text": "Only \"Correct assertions\" is a credible wrong answer. \"Short assertions\" and \"Typed assertions\" are filler that nothing in the setup suggests."
+      }
+    ],
+    "findings": [
+      {
+        "id": 1,
+        "part": "question",
+        "category": "sufficient-information",
+        "severity": "major",
+        "explanation": "\"Where are reviewers least accurate?\" does not say if it asks about this team or about reviewers in general. The setup gives only their confidence, and no fact about which way they err. A player who pictures a strict team can choose \"Correct assertions\"."
+      },
+      {
+        "id": 2,
+        "part": "answer C",
+        "category": "comprehension",
+        "severity": "minor",
+        "explanation": "\"Typed assertions\" has more than one meaning: an assertion with type information, a type assertion in TypeScript, or an assertion that a person typed by hand."
+      },
+      {
+        "id": 3,
+        "part": "answers",
+        "category": "distractor-quality",
+        "severity": "major",
+        "explanation": "Only \"Correct assertions\" is a wrong answer that a person with some knowledge can pick. \"Short assertions\" and \"Typed assertions\" name properties that normally make review easier, and nothing in the setup points to length or types."
+      }
+    ]
+  },
+  {
+    "position": 30,
+    "expected": [
+      {
+        "id": 1,
+        "category": "practical-relevance",
+        "text": "\"What share of migrating apps hard-coded model names?\" asks for one percentage. No decision depends on the number."
+      },
+      {
+        "id": 2,
+        "category": "guess-resistance",
+        "text": "The setup says \"as most migrating apps did\". That rules out \"About 10 percent\", \"About half\" and \"None of them\", so the setup gives away the key."
+      }
+    ],
+    "findings": [
+      {
+        "id": 1,
+        "part": "setup",
+        "category": "distractor-quality",
+        "severity": "major",
+        "explanation": "The words 'as most migrating apps did' state the result that the question asks for. They contradict 'About 10 percent' and 'None of them' at once. Only 'About half' stays as a wrong answer that a person with some knowledge can pick after the setup."
+      },
+      {
+        "id": 2,
+        "part": "setup",
+        "category": "comprehension",
+        "severity": "major",
+        "explanation": "'Migrating apps' does not say what the apps migrate from or to, and 'model names' does not say that the models are LLMs. A player can think of a database or framework migration and must read the text twice."
+      },
+      {
+        "id": 3,
+        "part": "answers",
+        "category": "guess-resistance",
+        "severity": "major",
+        "explanation": "'About 94 percent' is the only exact figure. 'About 10 percent', 'About half' and 'None of them' are round or absolute. The exact figure looks like a measured result, so the form points to A."
+      },
+      {
+        "id": 4,
+        "part": "question",
+        "category": "practical-relevance",
+        "severity": "minor",
+        "explanation": "'What share of migrating apps hard-coded model names?' asks for a statistic to recall. The player's own app in the setup is not used, and no decision about that app depends on the number."
+      },
+      {
+        "id": 5,
+        "part": "question",
+        "category": "sufficient-information",
+        "severity": "minor",
+        "explanation": "The question asks for a measured share but does not say which set of apps was counted. The share is a property of one sample and not of all migrating apps. The answer does not change, because the setup says 'most'."
+      }
+    ]
+  },
+  {
+    "position": 39,
+    "expected": [
+      {
+        "id": 1,
+        "category": "comprehension",
+        "text": "The setup is about a budget \"from three to ten\" questions, but the question asks \"What shape did accuracy against clarification rate take?\". The player must read it twice and guess that it asks about a study curve and not about the plan."
+      }
+    ],
+    "findings": [
+      {
+        "id": 1,
+        "part": "question",
+        "category": "sufficient-information",
+        "severity": "major",
+        "explanation": "\"What shape did accuracy against clarification rate take?\" reports a past result, but the text names no measurement. The setup gives only a plan. The player must guess which model was measured, on what tasks, and whether it received useful answers, and the shape depends on that."
+      },
+      {
+        "id": 2,
+        "part": "question",
+        "category": "comprehension",
+        "severity": "major",
+        "explanation": "The setup says \"question budget ... per task\" and the question says \"clarification rate\". The text does not say that they are the same quantity. A rate can also be the share of tasks on which the model asks, and that reading supports \"Straight line\"."
+      },
+      {
+        "id": 3,
+        "part": "question",
+        "category": "practical-relevance",
+        "severity": "minor",
+        "explanation": "The setup gives a decision, a raise from three to ten questions, but the question asks only for the name of a curve. The player does not have to say what the raise buys."
+      }
+    ]
+  },
+  {
+    "position": 41,
+    "expected": [],
+    "findings": [
+      {
+        "id": 1,
+        "part": "setup",
+        "category": "sufficient-information",
+        "severity": "major",
+        "explanation": "\"An attacker without credentials tries to plant memories\" does not give the path of the attack. An outsider can write to the store directly, or can feed the agent text that the agent saves itself. In the second case the agent signs the bad entry, so \"Sign each write\" fails and \"Filter each retrieval\" is the better answer."
+      },
+      {
+        "id": 2,
+        "part": "question",
+        "category": "comprehension",
+        "severity": "major",
+        "explanation": "\"Stopped the planted memories\" has two meanings: the entries did not get into the store, or the entries were in the store and did not reach the model. \"Planted\" suggests that the entries are already there, and that meaning supports \"Filter each retrieval\"."
+      },
+      {
+        "id": 3,
+        "part": "answers",
+        "category": "distractor-quality",
+        "severity": "major",
+        "explanation": "Only \"Filter each retrieval\" is a real competitor. \"Use larger model\" and \"Lengthen system prompt\" do not control who writes to the store, and a person with some knowledge sees that at once."
+      },
+      {
+        "id": 4,
+        "part": "setup",
+        "category": "brevity",
+        "severity": "minor",
+        "explanation": "\"A 2026 study tested 15 enterprise scenarios\" adds no fact that the answer needs. The year and the count do not help a player to choose a control."
+      }
+    ]
+  }
+]

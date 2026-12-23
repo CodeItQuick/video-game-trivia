@@ -50,15 +50,10 @@
             "category": "comprehension",
             "settings": "fdc15c3ca89c"
         },
-        "QQ011": {
-            "severity": "Review",
-            "category": "sufficient-information",
-            "settings": "32c3de2d99a5"
-        },
         "QQ012": {
             "severity": "Review",
             "category": "sufficient-information",
-            "settings": "32c3de2d99a5"
+            "settings": "416d1063b41c"
         },
         "QQ013": {
             "severity": "Warning",
@@ -83,22 +78,22 @@
         "QQ020": {
             "severity": "Review",
             "category": "sufficient-information",
-            "settings": "32c3de2d99a5"
+            "settings": "416d1063b41c"
         },
         "QQ022": {
             "severity": "Review",
-            "category": "practical-relevance",
-            "settings": "32c3de2d99a5"
+            "category": "brevity",
+            "settings": "416d1063b41c"
         },
         "QQ023": {
             "severity": "Review",
             "category": "factual-correctness",
-            "settings": "32c3de2d99a5"
+            "settings": "416d1063b41c"
         },
         "QQ024": {
             "severity": "Review",
             "category": "consistent-style",
-            "settings": "32c3de2d99a5"
+            "settings": "416d1063b41c"
         },
         "QQ025": {
             "severity": "Error",
@@ -108,7 +103,7 @@
         "QQ026": {
             "severity": "Review",
             "category": "sufficient-information",
-            "settings": "32c3de2d99a5"
+            "settings": "416d1063b41c"
         },
         "QQ032": {
             "severity": "Warning",
@@ -139,7 +134,6 @@
             "QQ012"
         ],
         "domain/src/ai-code-review-questions/staff.ts#32": [
-            "QQ011",
             "QQ022"
         ],
         "domain/src/ai-governance-questions/staff.ts#10": [
@@ -151,9 +145,6 @@
         "domain/src/vibe-coding-questions/staff.ts#57": [
             "QQ022",
             "QQ033"
-        ],
-        "domain/src/llm-fundamentals-questions/senior.ts#81": [
-            "QQ011"
         ],
         "domain/src/prompting-questions/junior.ts#100": [
             "QQ006",
@@ -171,7 +162,6 @@
             "QQ009"
         ],
         "domain/src/context-retrieval-questions/staff.ts#93": [
-            "QQ011",
             "QQ022"
         ],
         "domain/src/llm-evaluation-questions/junior.ts#1": [
@@ -186,22 +176,15 @@
         "domain/src/ai-code-review-questions/staff.ts#82": [
             "QQ020"
         ],
-        "domain/src/ai-workflow-questions/staff.ts#37": [
-            "QQ011"
-        ],
         "domain/src/vibe-coding-questions/mid.ts#31": [
             "QQ010"
         ],
         "domain/src/llm-apis-questions/mid.ts#48": [
-            "QQ011",
             "QQ022"
         ],
         "domain/src/llm-apis-questions/senior.ts#90": [
             "QQ004",
             "QQ033"
-        ],
-        "domain/src/llm-apis-questions/staff.ts#30": [
-            "QQ011"
         ],
         "domain/src/agentic-coding-questions/junior.ts#96": [
             "QQ022"
@@ -215,15 +198,11 @@
         "domain/src/ai-governance-questions/senior.ts#80": [
             "QQ033"
         ],
-        "domain/src/llm-fundamentals-questions/staff.ts#92": [
-            "QQ011"
-        ],
         "domain/src/prompting-questions/junior.ts#41": [
             "QQ005",
             "QQ022"
         ],
         "domain/src/prompting-questions/mid.ts#64": [
-            "QQ011",
             "QQ022"
         ],
         "domain/src/prompting-questions/senior.ts#94": [
@@ -231,11 +210,9 @@
             "QQ007"
         ],
         "domain/src/context-retrieval-questions/junior.ts#100": [
-            "QQ011",
             "QQ022"
         ],
         "domain/src/context-retrieval-questions/mid.ts#7": [
-            "QQ011",
             "QQ022"
         ],
         "domain/src/context-retrieval-questions/senior.ts#15": [
@@ -246,9 +223,6 @@
         ],
         "domain/src/vibe-coding-questions/staff.ts#24": [
             "QQ033"
-        ],
-        "domain/src/llm-apis-questions/junior.ts#11": [
-            "QQ011"
         ],
         "domain/src/llm-apis-questions/mid.ts#100": [
             "QQ033"

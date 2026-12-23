@@ -1,0 +1,133 @@
+{
+  "questionKey": "EGQBepda4are",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "When researchers compared ways to split code into chunks for retrieval-augmented code completion, how did one chunk per function rank against the other ways?",
+  "inferredObjective": "The player knows that the intuitive choice, one chunk per function, is not supported by measured results for code completion, and does not accept the teammate's proposal on intuition alone.",
+  "givenInformation": [
+    "The system does retrieval for code completion.",
+    "A teammate proposes one chunk per function.",
+    "A controlled comparison tested function-level chunking."
+  ],
+  "explanationOnly": [
+    "The name of the study.",
+    "The size of the gap between function-level chunking and the other methods.",
+    "The probable cause: function sizes vary a lot, and a function chunk drops the imports, class fields and other code around it."
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "Function chunks vary a lot in size and leave out code between and around functions, such as imports and class fields. Completion needs that context. I also recall a comparison of chunking methods for retrieval-augmented code completion in which function-level chunking scored below the sliding-window and other structure-aware methods.",
+  "confidence": 0.82,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    {
+      "text": "The comparison measured retrieval for code completion, the same task as in the setup, and not code search or question answering over code.",
+      "kind": "missing",
+      "changesAnswer": true,
+      "resolvedBy": "The question says that the comparison measured code completion."
+    },
+    {
+      "text": "The other methods in the comparison were reasonable ones, such as sliding windows and syntax-tree chunks with a size limit.",
+      "kind": "missing",
+      "changesAnswer": true,
+      "resolvedBy": "The question names the splitting methods that function-level chunking was compared with."
+    },
+    {
+      "text": "Function chunks vary in size and leave out surrounding code that completion needs.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The comparison is any controlled comparison of code chunking, for example one on code search, where a whole function is often the thing to find.",
+      "answer": "B",
+      "removedByText": false,
+      "resolvedBy": "The question says that the comparison measured code completion and names the methods compared."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "Function chunks are uneven in size and lose the imports, fields and neighboring code that completion depends on. Windows and size-limited syntax chunks keep more useful context for the same token budget.",
+      "assumptions": [
+        "The comparison measured code completion.",
+        "The other methods included sliding windows or size-limited syntax chunks."
+      ],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It agrees with the published comparison that I recall for this task, and the loss of surrounding context explains the result.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "A function is a complete unit of meaning, so its embedding is clean and the retrieved text is never cut in the middle of a statement.",
+      "assumptions": [
+        "A complete unit of meaning matters more than size and surrounding context."
+      ],
+      "contradictsScenario": false,
+      "standing": "edge-case",
+      "reason": "It can hold for tasks that look for a whole function, such as code search. The setup is about completion, where surrounding context matters more.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "In a small repository there are few functions, so retrieval finds the right one easily and the clean boundaries pay off.",
+      "assumptions": [
+        "The effect of the splitting method depends on repository size."
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "The lost context and uneven sizes of function chunks do not depend on repository size, and the setup says nothing about size.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "With a strong model and enough retrieved context, the same code reaches the prompt whatever the split, so the differences disappear.",
+      "assumptions": [
+        "The context budget is large enough to hide differences between the methods."
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Splitting methods give different chunk sizes and different context, so an equal result for every method is unlikely, and it disagrees with the comparison that I recall.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [
+    {
+      "word": "How did ... do",
+      "decidedBy": "The measured quality of the output, probably completion accuracy, against the other splitting methods.",
+      "isStated": false,
+      "changesAnswer": true,
+      "resolvedBy": "The question states the outcome that was measured, such as completion accuracy, and the methods compared."
+    }
+  ],
+  "secondReadWords": [
+    "a controlled comparison"
+  ],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "question",
+      "category": "sufficient-information",
+      "severity": "major",
+      "explanation": "\"How did function-level chunking do in a controlled comparison?\" does not say what the comparison measured or which splitting methods it included. The setup is about code completion, but the question does not tie the comparison to that task. A player who thinks of code search, where a whole function is often the target, can reasonably choose B.",
+      "recommendation": "Add to the question that the comparison measured code completion accuracy, and name the other methods, for example sliding windows and syntax-tree chunks."
+    },
+    {
+      "part": "question",
+      "category": "practical-relevance",
+      "severity": "minor",
+      "explanation": "The setup gives a decision, a teammate's proposal, but the question asks only for the result of a study. The player recalls a ranking and does not say what to do with the proposal.",
+      "recommendation": "Tie the question to the proposal, for example by asking what the evidence says about the teammate's idea."
+    },
+    {
+      "part": "answer B",
+      "category": "consistent-style",
+      "severity": "minor",
+      "explanation": "Only answer B gives a reason (\"since a function is the natural unit\"). The other three answers state only a result.",
+      "recommendation": "Remove the reason from answer B, or give each answer a short reason."
+    }
+  ],
+  "verdict": "reword"
+}

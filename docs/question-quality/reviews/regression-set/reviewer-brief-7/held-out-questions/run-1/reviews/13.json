@@ -1,0 +1,156 @@
+{
+  "questionKey": "Jw49/g1nSKqC",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "An LLM judge that compares two outputs tends to prefer the one shown first. A teammate calls that chance. The question asks what a large study of such comparisons found about this tendency.",
+  "inferredObjective": "The player knows that position bias in LLM judges is a systematic effect and not chance, so it needs a control such as a swap of the order.",
+  "givenInformation": [
+    "Your judge prefers the first slot.",
+    "A teammate says that the preference is only random noise.",
+    "A body of 150,000 judge comparisons gave a result about it."
+  ],
+  "explanationOnly": [
+    "The name and year of the study that made the 150,000 comparisons.",
+    "The number of judge models and tasks in the study.",
+    "The size of the bias differs between judges and tasks.",
+    "A swap of the answer order exposes or reduces the bias."
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "Position bias in LLM judges is a known effect, and large-scale work reports that it is not due to chance. The text also points here: the setup presents the noise claim as a teammate's opinion to test, and C is its direct opposite.",
+  "confidence": 0.96,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    {
+      "text": "The judge is an LLM that compares two outputs, and the first slot is the position of the output that it sees first.",
+      "kind": "prior-knowledge",
+      "changesAnswer": false,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The word \"it\" refers to the preference for the first slot, not to the judge or to the teammate's claim.",
+      "kind": "prior-knowledge",
+      "changesAnswer": false,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The 150,000 comparisons come from a study of position bias across LLM judges, and not from the logs of your own judge.",
+      "kind": "missing",
+      "changesAnswer": false,
+      "resolvedBy": "A few words that say whose comparisons they are, for example that a study made them across several LLM judges."
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The 150,000 comparisons are the logs of your own judge, and the question asks what they show about that one judge.",
+      "answer": "C",
+      "removedByText": false,
+      "resolvedBy": "Words that say that the comparisons come from a published study of several LLM judges."
+    },
+    {
+      "reading": "The word \"it\" refers to the judge, so the question asks for any known bias of the judge, such as a bias for length.",
+      "answer": "B",
+      "removedByText": true,
+      "resolvedBy": "The setup is about the preference for the first slot only."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "A judge is not deterministic, and a small sample can show a preference for one slot by chance. A large sample can show that the preference averages out.",
+      "assumptions": [
+        "The preference disappears when the number of comparisons grows."
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Published measurements of LLM judges find a position preference that repeats and exceeds chance. A sample of 150,000 is also large enough to separate a real preference from noise.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "LLM judges are known to favor longer outputs, so an apparent slot preference can come from length when the longer output is often first.",
+      "assumptions": [
+        "The longer output was in the first slot more often.",
+        "The comparisons measured length and not position."
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "Length bias is a separate effect. The question asks about a preference for a slot, and a preference for the longest output does not describe a preference for a slot.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "Position bias repeats across many comparisons and changes with the judge and the task in a pattern. That is a systematic effect, so you must control the order.",
+      "assumptions": [
+        "The comparisons measured position bias in LLM judges."
+      ],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It agrees with the published evidence on position bias, and it is the only answer that both addresses the slot preference and is true.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "Newer judge models improved, so a bias that older models had can be gone in models from 2024.",
+      "assumptions": [
+        "The models of 2024 have no position bias.",
+        "The comparisons cover models from before and after 2024."
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The setup says that your judge has the preference now, and position bias was still reported in models from 2024.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [],
+  "secondReadWords": [
+    "judge",
+    "the first slot",
+    "about it"
+  ],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "answers",
+      "category": "distractor-quality",
+      "severity": "major",
+      "explanation": "Fewer than two wrong answers are credible after the setup. \"It is random noise\" repeats the teammate's claim that the question puts in doubt, so it is the only real competitor. \"It favors the longest\" describes a bias for length and does not answer a question about the first slot. \"It vanished in 2024\" conflicts with a judge that shows the preference now.",
+      "recommendation": "Replace answers B and D with false beliefs about position bias itself, for example that it occurs only in weak judge models."
+    },
+    {
+      "part": "setup",
+      "category": "comprehension",
+      "severity": "major",
+      "explanation": "\"your judge's preference for the first slot\" does not say that the judge is an LLM or that a slot is the position of an answer in a comparison. A player reads the sentence twice before the subject is clear.",
+      "recommendation": "Write \"LLM judge\" and \"the answer shown first\" in place of \"judge\" and \"the first slot\"."
+    },
+    {
+      "part": "question",
+      "category": "sufficient-information",
+      "severity": "minor",
+      "explanation": "\"150,000 judge comparisons\" does not say whose comparisons they are. A player can read them as the logs of the judge in the setup or as a published study of many judges. The answer stays the same.",
+      "recommendation": "Add that the comparisons come from a study across several LLM judges."
+    },
+    {
+      "part": "question",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "The \"it\" in \"show about it\" points back to another sentence that holds a judge, a preference, a slot and a claim. The player must look for the referent.",
+      "recommendation": "Replace \"it\" with \"this preference\"."
+    },
+    {
+      "part": "answers",
+      "category": "guess-resistance",
+      "severity": "minor",
+      "explanation": "The setup says that a teammate calls the preference \"just random noise\", which signals that the claim is wrong. \"It is systematic\" is the direct opposite of \"It is random noise\", so a careful reader finds it with no knowledge of LLM judges.",
+      "recommendation": "Remove the teammate's verdict from the setup, so that the setup states only that the judge prefers the first answer."
+    },
+    {
+      "part": "question",
+      "category": "practical-relevance",
+      "severity": "minor",
+      "explanation": "\"What did 150,000 judge comparisons show\" asks for the result of a study to recall. The decision at work, which is whether to control the order of the answers, does not appear.",
+      "recommendation": "Ask what the result means for the teammate's claim or for the use of the judge, and keep the study for the explanation."
+    }
+  ],
+  "verdict": "reword"
+}

@@ -1,0 +1,127 @@
+{
+  "questionKey": "boc7xKNd/Not",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Among apps that migrated (probably from one LLM model to another), what percentage had the model name written directly in the code?",
+  "inferredObjective": "Recall of one statistic from a study of apps that migrated between models. The useful idea behind it is that hard-coded model names are very common and make a migration harder, but the question does not ask for that idea.",
+  "givenInformation": [
+    "You keep model names hard-coded in your app.",
+    "Most migrating apps also hard-coded model names."
+  ],
+  "explanationOnly": [
+    "The name of the study, its sample of apps and its date.",
+    "The reason that a hard-coded model name makes a migration harder.",
+    "The alternative, such as a model name in configuration."
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "The setup says that most migrating apps hard-coded model names. Only 94 percent is a clear majority. 10 percent and none contradict 'most', and about half is not most.",
+  "confidence": 0.96,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    {
+      "text": "Most migrating apps hard-coded model names.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "'Migrating apps' means apps that moved from one LLM model to another.",
+      "kind": "prior-knowledge",
+      "changesAnswer": false,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The share comes from one particular study with its own sample of apps.",
+      "kind": "missing",
+      "changesAnswer": false,
+      "resolvedBy": "The study, its sample and its date in the text of the question."
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "'Most' is used loosely for a slim majority, so that about half fits.",
+      "answer": "C",
+      "removedByText": true,
+      "resolvedBy": "The word 'most' in the setup, which fits 94 percent better than about half."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "The setup says that most migrating apps did this, and a model name as a string in the API call is the normal way to write such code. 94 percent is the only answer that is clearly most.",
+      "assumptions": ["'Most' in the setup describes the same apps as the question."],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It is the only answer that agrees with 'most migrating apps did'.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "Teams that migrate can be the disciplined ones that keep the model name in configuration, so few hard-code it.",
+      "assumptions": ["Only a small minority of migrating apps hard-coded the name."],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "10 percent is a small minority, and the setup says that most did it.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "Practice is mixed: some teams use configuration and some use string literals, so an even split is plausible, and slightly over half is still a majority.",
+      "assumptions": ["The true share is only just over half."],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "About half is not what 'most' says, and 94 percent fits the setup better.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "An app that migrates can read the model name from configuration, so that no code change is necessary.",
+      "assumptions": ["Every migrating app kept the model name out of the code."],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The setup says that most did it, so the share cannot be zero.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "secondReadWords": ["migrating apps"],
+  "answerShownByForm": "A",
+  "findings": [
+    {
+      "part": "setup",
+      "category": "distractor-quality",
+      "severity": "major",
+      "explanation": "The words 'as most migrating apps did' remove 'About 10 percent' and 'None of them' at once, and they weaken 'About half'. At most one wrong answer stays plausible after the setup is read, so the question tests the word 'most' and not knowledge.",
+      "recommendation": "Delete 'as most migrating apps did' from the setup, and replace 'None of them' with a share that a person with some knowledge can believe."
+    },
+    {
+      "part": "question",
+      "category": "practical-relevance",
+      "severity": "minor",
+      "explanation": "'What share of migrating apps hard-coded model names?' asks for a survey number. No decision about the player's app depends on whether the share is 94 percent or half, and the question does not use the scenario that 'You keep model names hard-coded in your app'.",
+      "recommendation": "Ask about the consequence of the hard-coded name or the action to take in the scenario, and move the percentage to the explanation."
+    },
+    {
+      "part": "setup",
+      "category": "comprehension",
+      "severity": "major",
+      "explanation": "'Migrating apps' does not say what the apps migrate from or to. A player reads it twice, because it can be a cloud, a framework or a database migration until 'model names' suggests a change of LLM. 'Model' is also not defined as an LLM.",
+      "recommendation": "Write 'apps that moved from one LLM to another' in place of 'migrating apps'."
+    },
+    {
+      "part": "question",
+      "category": "sufficient-information",
+      "severity": "minor",
+      "explanation": "The question asks for an exact share of 'migrating apps' as a general fact, but such a number belongs to one study and one sample. The text names neither. The selected answer does not change, because the setup says 'most'.",
+      "recommendation": "Say that the share comes from a study of a stated set of apps."
+    },
+    {
+      "part": "answers",
+      "category": "guess-resistance",
+      "severity": "major",
+      "explanation": "'About 94 percent' is the only precise figure. The others are the round or vague values 'About 10 percent', 'About half' and 'None of them', so the precise one looks like the measured result.",
+      "recommendation": "Give all four answers as percentages with the same precision."
+    }
+  ],
+  "verdict": "replace"
+}

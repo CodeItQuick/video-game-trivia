@@ -44,6 +44,27 @@ the new baseline with `--save`. A change to a ledger can also change QQ033.
 A flag is right only when the question has a serious defect of the category of the rule. The
 set holds no minor defect, so the precision is a low estimate.
 
+## How to measure the blind review
+
+`measure-reviews.mjs` of the skill `reviewing-question-clarity` reads the graded runs of one version
+of the reviewer brief. The section "When the brief changes" of that skill has the steps. The first
+measure is `reviewer-brief-7` on 2026-12-23: 10 held-out questions, picked by a hash, with 3
+good and 7 defective, in two runs.
+
+| `reviewer-brief-7`, 10 held-out questions | Mean (lowest to highest run) |
+|---|---|
+| Known defects found, of 9 | 7 (7 to 7) |
+| Known defects that only a minor finding states | 1.5 (1 to 2) |
+| Serious warnings that state no known defect | 17 (16 to 18) |
+| Defective questions with the verdict `keep`, of 7 | 0 |
+| Good questions with `reword` or `replace`, of 3 | 2, the same two in each run |
+| Questions whose verdict changed between the runs, of 10 | 0 |
+
+The review finds most known defects, and it also rejects good questions. **Limit:** ten
+questions are too few for a number for one category. Four of the six categories with a known
+defect have one or two. A warning that states no known defect can still be true, because the
+set holds only the defects that its readers named as serious.
+
 ## How the questions were picked
 
 A script took two questions for each tier of each of the 12 branches of the AI-Assisted

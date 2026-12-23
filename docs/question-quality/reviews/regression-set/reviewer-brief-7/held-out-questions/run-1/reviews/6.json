@@ -1,0 +1,154 @@
+{
+  "questionKey": "dz5T62BtUxbG",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "On a clinical language model, a 2023 study compared prompts that people wrote with prompt vectors that training produced. The question asks which of the two gave better results in that study.",
+  "inferredObjective": "The player knows that soft prompts, which training optimizes on task data, can beat hand-written prompts on a specialized task.",
+  "givenInformation": [
+    "The comparison is between human-written prompts and soft prompts.",
+    "Soft prompts are learned as vectors.",
+    "The model is a clinical model.",
+    "A 2023 study made a comparison and found a result."
+  ],
+  "explanationOnly": [
+    "The year of the study, 2023.",
+    "The name and the authors of the study."
+  ],
+  "selectedAnswer": "D",
+  "selectedReason": "Training optimizes a soft prompt directly against labeled task data, and a person who writes a prompt searches a much smaller space by hand. I also recall 2023 work on clinical concept and relation extraction that reported better results for soft prompts than for hard prompts.",
+  "confidence": 0.9,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    {
+      "text": "Labeled task data was available to train the soft prompts.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The model weights were trained together with the soft prompt, or the frozen model was large enough for the soft prompt to work well.",
+      "kind": "missing",
+      "changesAnswer": true,
+      "resolvedBy": "A statement of whether the model was frozen or fine-tuned, and of its size."
+    },
+    {
+      "text": "\"Worked better\" means a higher score on a clinical extraction or classification task.",
+      "kind": "missing",
+      "changesAnswer": true,
+      "resolvedBy": "The task and the metric that the study used."
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The model is small and its weights stay frozen, so only the prompt differs between the two conditions.",
+      "answer": "A",
+      "removedByText": false,
+      "resolvedBy": "A statement of whether the model weights were trained and how large the model was."
+    },
+    {
+      "reading": "\"Worked better\" covers the practical cost, such as the need for labeled data, the ability to read the prompt and the transfer to another model.",
+      "answer": "A",
+      "removedByText": false,
+      "resolvedBy": "The task and the metric, for example the F1 score on extraction of clinical concepts."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "A human-written prompt carries clinical knowledge in words that the model saw in training. A soft prompt on a small frozen model has few parameters to train and can perform poorly.",
+      "assumptions": [
+        "The model is small and frozen, or little labeled data is available."
+      ],
+      "contradictsScenario": false,
+      "standing": "edge-case",
+      "reason": "The argument needs a small frozen model or scarce data, and the setup suggests neither. In the usual case with training data, the optimized prompt scores higher.",
+      "resolvedBy": "The size of the model and whether its weights were frozen."
+    },
+    {
+      "answer": "B",
+      "argument": "Clinical text is hard, with abbreviations and rare terms, so a study can find that prompts alone do not reach a useful score.",
+      "assumptions": [
+        "Both methods failed to reach a useful score on the task."
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "The model is a clinical model, and prompt-based methods are known to give usable results on clinical extraction tasks. The question also asks which one worked better.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "If the model already knows the domain, the form of the prompt can matter little, so the two methods can reach the same score.",
+      "assumptions": [
+        "The clinical model is insensitive to the prompt."
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Models are known to be sensitive to the prompt, and an identical result for a hand-written and an optimized prompt is improbable.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "Training tunes the vectors directly for the task and is not limited to words that a person can write. The result is a prompt that fits the task better than a manual guess.",
+      "assumptions": [
+        "Labeled task data was available.",
+        "The model was fine-tuned with the prompt, or was large enough when frozen.",
+        "The measure was the task score."
+      ],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "A prompt that is optimized on task data normally scores higher than a manual prompt on the same task, and the setup gives nothing that points to the exception.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [
+    {
+      "word": "better",
+      "decidedBy": "The score on the task of the study. The text names no task and no metric.",
+      "isStated": false,
+      "changesAnswer": true,
+      "resolvedBy": "The task and the metric, for example the F1 score on extraction of clinical concepts."
+    }
+  ],
+  "secondReadWords": [
+    "soft prompts learned as vectors on a clinical model"
+  ],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "setup",
+      "category": "sufficient-information",
+      "severity": "major",
+      "explanation": "The setup says only \"on a clinical model\". It does not say if the model weights were frozen or trained, or how large the model was. Soft prompts can do poorly on a small frozen model, so a player who knows this must guess the condition, and the guess can move the answer from D to A.",
+      "recommendation": "Add the condition of the study to the setup: whether the model was fine-tuned or frozen, and its size if it was frozen."
+    },
+    {
+      "part": "question",
+      "category": "sufficient-information",
+      "severity": "major",
+      "explanation": "\"Worked better\" has no criterion. The text names no task and no metric. On a task score the learned prompts win, but on the need for labeled data or on readability the human-written prompts win.",
+      "recommendation": "Replace \"worked better\" with the measured outcome, for example a higher score on the named clinical task."
+    },
+    {
+      "part": "question",
+      "category": "practical-relevance",
+      "severity": "minor",
+      "explanation": "\"Which did a 2023 study find\" asks for the result of an unnamed study. The setup puts the player in a comparison, but no decision depends on the answer.",
+      "recommendation": "Give the player a choice to make in the setup, such as which method to use for a task with labeled data, and move the study to the explanation."
+    },
+    {
+      "part": "answers",
+      "category": "distractor-quality",
+      "severity": "major",
+      "explanation": "Only answer A is a wrong answer that a person with some knowledge can pick. \"Neither worked\" does not fit a question that asks which one worked better, and \"Both identical\" is an improbable result for a comparison of two methods.",
+      "recommendation": "Replace B and C with results that depend on a condition, such as one method that wins only with little training data."
+    },
+    {
+      "part": "setup",
+      "category": "comprehension",
+      "severity": "major",
+      "explanation": "The phrase \"soft prompts learned as vectors on a clinical model\" needs a second read. It is not clear at first if \"on a clinical model\" belongs to \"learned\" or to \"compare\", and \"soft prompts\" is explained only by \"learned as vectors\".",
+      "recommendation": "Split the sentence: name the clinical model first, then say that training produces the soft prompt as a list of numbers and not as words."
+    }
+  ],
+  "verdict": "reword"
+}
