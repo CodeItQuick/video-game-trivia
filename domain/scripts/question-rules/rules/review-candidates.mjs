@@ -25,7 +25,7 @@ function unnamedStudy({ setup, question }, { studyNouns, studiesNouns, researchI
 }
 
 /**
-A name stands before the phrase, as in "HumanEval, a coding benchmark", or after it, as in "a benchmark named
+A name stands before the phrase, as in "HumanEval, a coding benchmark" and "HumanEval is a coding benchmark", or after it, as in "a benchmark named
 LiveBench". Another word with a capital, such as JavaScript, does not name the benchmark. After "In JavaScript,", only a second comma makes the phrase a gloss of the name.
 */
 function unnamedBenchmark(one, { benchmarkParts }) {
@@ -36,6 +36,7 @@ function unnamedBenchmark(one, { benchmarkParts }) {
     const after = text.slice(phrase.index + phrase[0].length);
     const isIntroduced = /(?:^|[.?!\s] ?)(?:At|For|In|On|Under|With) [^,.?!]*, $/.test(before);
     const isNamed = (/\b[A-Z][\w-]+(?: \w+){0,2}, $/.test(before) && (!isIntroduced || after.startsWith(',')))
+        || /\b(?!(?:He|Here|It|She|That|There|This|What|Which)\b)[A-Z][\w-]+ (?:is|was) $/.test(before)
         || /^(?:, [A-Z][\w-]+(?: [\w-]+){0,2}[,.?;]| (?:called|named) [A-Z][\w-]+)/.test(after);
     if (isNamed || !hasWord(one.question, ['did', 'was', 'were', 'find', 'found', 'score'])) {return [];}
     const field = one.setup.includes(phrase[0]) ? 'setup' : 'question';

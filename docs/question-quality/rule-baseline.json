@@ -283,9 +283,5 @@
             "QQ033"
         ]
     },
-    "uncorrected": {
-        "LiveBench": [
-            "QQ012"
-        ]
-    }
+    "uncorrected": {}
 }

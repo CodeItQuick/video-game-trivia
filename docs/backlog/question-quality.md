@@ -457,11 +457,13 @@ that nobody tunes on shows whether the rule works on a question it never met.
 ---
 
 ### QUIZ-1200 · Measure the deterministic checks against the set
-**Type:** Feature | **Priority:** P1
-**Progress on 2026-12-23:** `node domain/scripts/measure-rules.mjs` measures the rules on the 106
-questions, and the domain tests compare the result with `docs/question-quality/rule-baseline.json`. One
-criterion is open: nine of the ten corrected fixtures pass the rules for their defect, and
-LiveBench gets a false QQ012. QUIZ-1289 holds that defect of the rule.
+**Type:** Feature | **Priority:** P1 | **Status:** ✅ Done
+**Shipped:** 2026-12-23. `node domain/scripts/measure-rules.mjs` gives the true positives, the false
+positives, the false negatives, the precision and the recall for each defect category, and the precision
+of each rule, on the 106 questions of QUIZ-1199. The held-out part is apart. The domain tests compare
+the result with `docs/question-quality/rule-baseline.json`, which also records the configuration. All
+ten corrected fixtures pass the rules for their defect after QUIZ-1289. QQ024 has no measure, because
+it needs a whole bank. QUIZ-1290 holds two nomination rules with no right flag.
 **Depends on:** QUIZ-1198, QUIZ-1215
 **Discovered by:** the user's specification on 2026-12-21, section E101.3.
 
@@ -560,7 +562,9 @@ holds the list with the other findings.
 ---
 
 ### QUIZ-1289 · QQ012 says that a benchmark has no name when the name is before "is a"
-**Type:** Bug | **Priority:** P3
+**Type:** Bug | **Priority:** P3 | **Status:** ✅ Done
+**Shipped:** 2026-12-23. `rules/review-candidates.mjs` accepts a name before "is a" or "was a", and
+not a word such as "This". On all banks QQ012 gives the same 144 issues as before.
 **Discovered by:** QUIZ-1200 on 2026-12-23, on the corrected version of the fixture LiveBench. Its
 setup says "LiveBench is a public benchmark for language models", and QQ012 says that 'a public benchmark'
 has no name. The rule knows "HumanEval, a coding benchmark" and "a benchmark named LiveBench", and it
@@ -3022,7 +3026,7 @@ nobody looked up a fact. QUIZ-1278 changes only explanations, so these stay.
 | QUIZ-1197 | Give every question skill one quality precedence | E89 Question Authoring Skill Maintenance | P0 | Yes |
 | QUIZ-1198 | Record the ten reviewed questions as fixtures, each with its defect and a corrected version | E101 Question Quality Regression Suite | P0 | Yes |
 | QUIZ-1199 | Keep a set of 100 questions, with a part that no rule is tuned on | E101 Question Quality Regression Suite | P0 | Yes |
-| QUIZ-1200 | Measure the deterministic checks against the set | E101 Question Quality Regression Suite | P1 | No |
+| QUIZ-1200 | Measure the deterministic checks against the set | E101 Question Quality Regression Suite | P1 | Yes |
 | QUIZ-1201 | Measure the semantic review against the set | E101 Question Quality Regression Suite | P1 | No |
 | QUIZ-1202 | Measure reported confusion before and after | E101 Question Quality Regression Suite | P2 | No |
 | QUIZ-1203 | Read the word budgets of three formats from one file | E90 Improve Question Readability and Natural Language | P0 | Yes |
@@ -3103,5 +3107,5 @@ nobody looked up a fact. QUIZ-1278 changes only explanations, so these stay.
 | QUIZ-1283 | Rare inputs still get a wrong result from the question tools | E101 Question Quality Regression Suite | P3 | No |
 | QUIZ-1284 | 129 ledger references name a belief that no wrong answer states | E103 Existing Question Bank Remediation | P2 | No |
 | QUIZ-1285 | Two numeric keys do not hold the number of their claim | E103 Existing Question Bank Remediation | P2 | No |
-| QUIZ-1289 | QQ012 says that a benchmark has no name when the name is before "is a" | E101 Question Quality Regression Suite | P3 | No |
+| QUIZ-1289 | QQ012 says that a benchmark has no name when the name is before "is a" | E101 Question Quality Regression Suite | P3 | Yes |
 | QUIZ-1290 | QQ011 and QQ022 name no question with their own defect in the set | E101 Question Quality Regression Suite | P2 | No |

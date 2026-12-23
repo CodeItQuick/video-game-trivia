@@ -54,6 +54,7 @@ describe('QQ012, a benchmark with no name', () => {
     it.each([
         ['has a name', 'You run a benchmark called LiveBench.', 'How did top models score on it?'],
         ['has a name before it', 'You compare models on HumanEval, a coding benchmark.', 'How did top models score on it?'],
+        ['has a name before "is"', 'LiveBench is a public benchmark for models.', 'How did top models score on it?'],
         ['has a name before its measure', 'You rank models by MMLU accuracy, a knowledge benchmark.', 'How did top models score on it?'],
         ['has a name after it', 'You run a new benchmark, LiveBench, each month.', 'How did top models score on it?'],
         ['has a name before it at the start', 'On MMLU, a broad benchmark, you compare models.', 'How did top models score?'],
@@ -69,6 +70,7 @@ describe('QQ012, a benchmark with no name', () => {
     it.each([
         ['A benchmark ran the same code as JavaScript and as WebAssembly.', 'Which one was faster?'],
         ['In JavaScript, a benchmark compared two loops.', 'What did it find?'],
+        ['This is a public benchmark for models.', 'How did top models score on it?'],
         ['In a 2026 benchmark, Claude Opus built web apps.', 'How did the best models score?'],
     ])('does not take another word with a capital for the name in "%s"', (setup, question) => {
         const issues = issuesOf(benchmark, asked(setup, question));
