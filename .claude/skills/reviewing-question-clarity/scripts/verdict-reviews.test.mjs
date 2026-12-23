@@ -1,0 +1,132 @@
+import assert from 'node:assert/strict';
+import { spawnSync } from 'node:child_process';
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { after, before, test } from 'node:test';
+import { fileURLToPath } from 'node:url';
+import { VALID } from './review.fixture.mjs';
+import { CRITICAL, overlapDefects, RUBRIC, verdictOf } from './verdict-reviews.mjs';
+
+const SCRIPT = fileURLToPath(new URL('./verdict-reviews.mjs', import.meta.url));
+const REVEAL = fileURLToPath(new URL('./reveal-reviews.mjs', import.meta.url));
+const ROW = { position: 3, questionKey: 'one', agreesWithKey: true, selectedAnswer: 'D', verdict: 'keep', contextFailures: [], categories: [], seriousCategories: [] };
+const scored = score => ({ score, dimensions: [{ name: 'Distractor quality', points: 8, of: 10, reasons: ['minor: answer A: Nobody picks it.'] }] });
+const failure = reason => ({ reason, text: 'A fact.', resolvedBy: 'The date.' });
+const blocked = (reasons, investigation) => ({ status: 'blocked', conflicts: [], first: { contextFailures: reasons.map(failure) }, second: { contextFailures: reasons.map(failure) }, investigation });
+const investigation = cause => ({ cause, explanation: 'The study says less.', fix: 'Change the key.' });
+const verdict = (score, others = {}) => verdictOf({ row: ROW, score: scored(score), ...others }, RUBRIC);
+const kindsOf = result => result.critical.map(one => one.kind);
+
+for (const [score, expected, why] of [
+    [100, 'keep', 'The score is 100 of 100, and that gives keep.'],
+    [90, 'keep', 'The score is 90 of 100, and that gives keep.'],
+    [89.9, 'keep', 'The score is 89.9 of 100, and that gives keep with small improvements.'],
+    [80, 'keep', 'The score is 80 of 100, and that gives keep with small improvements.'],
+    [79.9, 'reword', 'The score is 79.9 of 100, and that gives reword. The blind reviewer said keep.'],
+    [70, 'reword', 'The score is 70 of 100, and that gives reword. The blind reviewer said keep.'],
+    [69.9, 'replace', 'The score is 69.9 of 100, and that gives replace. The blind reviewer said keep.'],
+]) {
+    test(`a score of ${score} gives ${expected}, with the reason`, () => {
+        const result = verdict(score);
+
+        assert.equal(result.verdict, expected);
+        assert.equal(result.why, why);
+        assert.deepEqual(result.improvements, ['Distractor quality: minor: answer A: Nobody picks it.']);
+    });
+}
+
+const scope = (fields = {}) => ({ flags: [], overstated: [], notes: [], ...fields });
+const flag = (aspect, standing) => ({ aspect, standing, explanation: 'No.', suggestedFix: 'Yes.' });
+
+for (const [name, others, kind, expected] of [
+    ['two blind reviews that defend a second answer', { second: blocked(['second-answer']) }, 'two-defensible-answers', 'reword'],
+    ['two blind reviews that defend no answer', { second: blocked(['no-answer']) }, 'no-defensible-answer', 'reword'],
+    ['an investigation that finds a wrong key', { second: blocked([], investigation('factual-defect')) }, 'key-is-wrong', 'replace'],
+    ['two blind reviews with a missing fact', { second: blocked(['assumption-missing']) }, 'context-missing', 'reword'],
+    ['evidence with the other direction', { scope: scope({ flags: [flag('direction', 'different')] }) }, 'evidence-contradicts-key', 'replace'],
+    ['a population that is wider than the evidence', { scope: scope({ flags: [flag('population', 'wider')] }) }, 'research-misstated', 'reword'],
+    ['a material overstatement', { scope: scope({ overstated: [{ kind: 'cause', explanation: 'No.', suggestedFix: 'Yes.' }] }) }, 'research-misstated', 'reword'],
+    ['answers whose ranges overlap', { overlaps: [{ kind: 'numeric-ranges-overlap', reason: 'QQ002' }] }, 'numeric-ranges-overlap', 'reword'],
+    ['an explanation that contradicts the key', { explanation: { failures: [{ check: 'agrees-with-key', reason: 'No.', suggestedFix: 'Yes.' }] } }, 'explanation-contradicts-key', 'reword'],
+    ['a premise that only the explanation gives', { explanation: { failures: [{ check: 'adds-no-premise', reason: 'No.', suggestedFix: 'Yes.' }] } }, 'premise-not-disclosed', 'reword'],
+    ['an objective that is not the written one', { objective: { flags: [{ kind: 'different-concept', explanation: 'No.', suggestedFix: 'Yes.' }] } }, 'different-objective', 'reword'],
+]) {
+    test(`${name} overrides 100 points`, () => {
+        const result = verdict(100, others);
+
+        assert.equal(result.verdict, expected);
+        assert.deepEqual([...new Set(kindsOf(result))], [kind]);
+        assert.match(result.why, new RegExp(`A critical defect overrides the score: ${kind}\\.`));
+    });
+}
+
+test('the ten critical defects of the ticket are the ones that the script knows', () => {
+    assert.equal(Object.keys(CRITICAL).length, 10);
+});
+
+test('a critical defect does not make a low score better', () => {
+    const result = verdict(60, { second: blocked(['second-answer']) });
+
+    assert.equal(result.verdict, 'replace');
+    assert.match(result.why, /It also has a critical defect: two-defensible-answers\./);
+});
+
+test('a defect that one blind review states gives no verdict before a second review', () => {
+    const row = { ...ROW, contextFailures: [failure('second-answer')] };
+
+    assert.deepEqual(verdictOf({ row, score: scored(92) }, RUBRIC), { position: 3, questionKey: 'one', missing: 'a second blind review, because the question fails' });
+});
+
+test('a conflict with no investigation gives no verdict', () => {
+    assert.equal(verdict(92, { second: { status: 'to-investigate', conflicts: ['the reviewers chose different answers'] } }).missing, 'an investigation, because the reviewers chose different answers');
+});
+
+test('a factual disagreement that stays open gives escalate, also with a critical defect', () => {
+    const second = { status: 'for-the-user', conflicts: [], investigation: { cause: 'open', explanation: 'Two studies disagree.' } };
+    const result = verdict(95, { second, scope: scope({ flags: [flag('limits', 'wider')] }) });
+
+    assert.equal(result.verdict, 'escalate');
+    assert.match(result.why, /The user decides, because the investigation did not: Two studies disagree\./);
+    assert.deepEqual(kindsOf(result), ['research-misstated']);
+});
+
+test('a cleared conflict and a minor overstatement leave the verdict to the score', () => {
+    const result = verdict(92, { second: { status: 'cleared' }, scope: scope({ notes: [{ kind: 'cause' }] }) });
+
+    assert.equal(result.verdict, 'keep');
+    assert.deepEqual(result.notReviewed, ['objective', 'explanation']);
+});
+
+test('the overlap of two answers is read from the blind labels', async () => {
+    const answers = ['Over 80 percent', 'About 40 percent', 'Over 90 percent', 'About 60 percent'].map((text, index) => ({ label: 'ABCD'[index], text }));
+    const found = await overlapDefects({ setup: '', question: 'How many alerts were real?', answers }, { slots: { A: 'c', B: 'a', C: 'e', D: 'b' } });
+
+    assert.deepEqual(found, [{ kind: 'numeric-ranges-overlap', reason: "QQ002: the answer 'Over 90 percent' overlaps the answer c, 'Over 80 percent'" }]);
+});
+
+let folder;
+
+before(() => {
+    folder = mkdtempSync(join(tmpdir(), 'verdict-reviews-'));
+    mkdirSync(join(folder, 'reviews'));
+    const answers = ['Bug', 'Jitter', 'Coverage', 'Leftover data'].map((text, index) => ({ label: 'ABCD'[index], text }));
+    writeFileSync(join(folder, 'blind.json'), JSON.stringify({ bank: 'demo-questions', file: 'junior.ts', seed: '7', questions: [{ position: 3, questionKey: VALID.questionKey, setup: '', question: 'Why?', answers }] }));
+    writeFileSync(join(folder, 'key.json'), JSON.stringify({ questions: [{ position: 3, questionKey: VALID.questionKey, slots: { A: 'e', B: 'b', C: 'a', D: 'c' }, correct: 'D', tags: [] }] }));
+});
+
+after(() => rmSync(folder, { recursive: true, force: true }));
+
+test('the command gives no verdict to a question that nobody reviewed, and it writes one after the review', () => {
+    const run = () => spawnSync(process.execPath, [SCRIPT, folder], { encoding: 'utf8' });
+    const unreviewed = run();
+    writeFileSync(join(folder, 'reviews', '3.json'), JSON.stringify(VALID));
+    spawnSync(process.execPath, [REVEAL, folder]);
+    const reviewed = run();
+
+    assert.equal(unreviewed.status, 1);
+    assert.match(unreviewed.stderr, /results\.json: does not exist/);
+    assert.equal(reviewed.status, 0);
+    const [written] = JSON.parse(readFileSync(join(folder, 'verdicts.json'), 'utf8')).verdicts;
+    assert.deepEqual([written.verdict, written.score, written.notReviewed], ['keep', 85, ['evidence', 'objective', 'explanation']]);
+});

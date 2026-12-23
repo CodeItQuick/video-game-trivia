@@ -37,8 +37,40 @@ The first command writes `scores.json` to the review folder. The second compares
 of these files. It refuses when the version of the rubric or of the reviewer brief
 differs. It leaves out a dimension that one side did not measure.
 
-A score compares two questions. It does not replace the verdict of a review, and it
-does not decide a conflict between two rules. [precedence.md](precedence.md) does that.
+A score compares two questions. It does not decide a conflict between two rules.
+[precedence.md](precedence.md) does that.
+
+## From a score to a verdict
+
+`verdict-reviews.mjs` gives each reviewed question one of four verdicts. The limits are
+`bands` in `rubric.json`.
+
+| Score | Verdict |
+|---|---|
+| 90 to 100 | `keep` |
+| 80 to 89 | `keep`, with small improvements |
+| 70 to 79 | `reword` |
+| Below 70 | `replace`: a large revision or a new question |
+
+A question with 92 points and two correct answers is not a good question. So a confirmed
+critical defect overrides the score. The verdict is then `reword` or `replace`, also at 100
+points.
+
+| Critical defect | What confirms it |
+|---|---|
+| Two defensible answers | Two blind reviews, or an investigation |
+| No defensible answer | Two blind reviews |
+| A key that is factually wrong: `replace` | An investigation |
+| Missing necessary context | Two blind reviews, or an investigation |
+| Evidence that contradicts the key: `replace` | The evidence scope review: the direction is different |
+| A material misstatement of the research | The evidence scope review: another aspect does not match, or a material overstatement |
+| Numeric ranges that overlap | Rule QQ002 |
+| An explanation that contradicts the key | The explanation review |
+| A premise that the question does not disclose | The explanation review: the explanation adds it |
+| An objective that is not the written one | The comparison of the objectives |
+
+An investigation that does not decide gives `escalate`. A question that needs a second review
+or an investigation has no verdict until it is there.
 
 ## Question clarity: 20 points
 
