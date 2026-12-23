@@ -1,0 +1,10 @@
+{
+    "confidence": 0.95,
+    "minimumChoices": 30,
+    "actions": [
+        { "name": "Monitor", "upTo": 0.3 },
+        { "name": "Investigate", "upTo": 0.35 },
+        { "name": "Revise first", "upTo": 0.45 },
+        { "name": "Critical", "upTo": 1 }
+    ]
+}

@@ -8,6 +8,7 @@ import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 const COMMAND = path.join(import.meta.dirname, '../../scripts/guess-keys.mjs');
 const longKey = { question: 'Which long one?', a: 'one', b: 'two', c: 'a much longer answer', e: 'six' };
 const shortKey = { question: 'Which short one?', a: 'the first', b: 'the second', c: 'it', e: 'the third' };
+const sizes = groups => Object.fromEntries(groups.map(one => [one.name, one.questions]));
 
 describe('node domain/scripts/guess-keys.mjs', { timeout: 30_000 }, () => {
     let root;
@@ -35,8 +36,8 @@ describe('node domain/scripts/guess-keys.mjs', { timeout: 30_000 }, () => {
 
         expect(status).toBe(0);
         expect(total).toHaveLength(13);
-        expect(total[0]).toEqual({ strategy: 'longest', questions: 2, choices: 2, correct: 1 });
-        expect(banks.map(({ bank, results }) => [bank, results[0].correct])).toEqual([['long-questions', 1], ['short-questions', 0]]);
+        expect(total[0]).toMatchObject({ strategy: 'longest', questions: 2, choices: 2, correct: 1 });
+        expect(banks.map(({ name, results }) => [name, results[0].correct])).toEqual([['long-questions', 1], ['short-questions', 0]]);
     });
 
     it('counts a question one time when a file and its folder are targets', () => {
@@ -47,14 +48,39 @@ describe('node domain/scripts/guess-keys.mjs', { timeout: 30_000 }, () => {
         expect(JSON.parse(stdout).total[0].questions).toBe(1);
     });
 
-    it('names the best strategy of each bank in the text output', () => {
+    it('gives no action to a bank with a lucky strategy on one question', () => {
         writeBank('long-questions', [longKey]);
-        writeBank('short-questions', [shortKey]);
 
-        const { stdout } = run('long-questions', 'short-questions');
+        const { stdout, status } = run('long-questions');
 
-        expect(stdout).toMatch(/^longest +2 +2 +1 +50\.0%$/m);
-        expect(stdout).toMatch(/^long-questions +1 +1 +100\.0% +longest$/m);
+        expect(status).toBe(0);
+        expect(stdout).toMatch(/^longest +1 +1 +1 +100\.0% +100\.0% .* \+75\.0 +Too few choices$/m);
+        expect(stdout).toContain('No question carries a pattern of this bank.');
+    });
+
+    it('names each question that carries a pattern of its bank', () => {
+        const keys = Array.from({ length: 40 }, (_, index) => ({ ...longKey, question: `Long ${index}?` }));
+        writeBank('long-questions', [...keys, shortKey]);
+
+        const { stdout } = run('long-questions', '--json');
+        const { questions, banks } = JSON.parse(stdout);
+
+        expect(banks[0].strongest).toMatchObject({ correct: 40, action: 'Critical' });
+        expect(questions).toHaveLength(40);
+        expect(questions.find(one => one.question === 'long-questions/rookie.ts#1').patterns).toContain('longest');
+        expect(questions.map(one => one.question)).not.toContain('long-questions/rookie.ts#41');
+    });
+
+    it('groups the questions by role, by tier and by the first tag', () => {
+        writeBank('security-questions', [{ ...longKey, tags: ['Passwords', 'Hashes'] }]);
+        writeBank('dev-questions', [shortKey]);
+
+        const { stdout } = run('security-questions', 'dev-questions', '--json');
+        const { roles, tiers, topics } = JSON.parse(stdout);
+
+        expect(sizes(roles)).toEqual({ 'backend-developer': 2, 'forward-deployment-engineer': 1 });
+        expect(sizes(tiers)).toEqual({ rookie: 2 });
+        expect(sizes(topics)).toEqual({ 'security: Passwords': 1, 'dev: no tag': 1 });
     });
 
     it('exits 2 for a target that holds no question with a key', () => {

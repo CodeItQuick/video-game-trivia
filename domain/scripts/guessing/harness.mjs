@@ -31,13 +31,29 @@ export function guess(strategy, answers, seed) {
 }
 
 /**
-The number of questions, of choices and of correct choices of each strategy.
+What each strategy did on each question, in the order of the questions: true when it found the key, false
+when it chose a wrong answer, and undefined when it made no choice.
 */
-export function play(strategies, questions, seed) {
+export function outcomesOf(strategies, questions, seed) {
     const blind = questions.map(question => blinded(question, seed));
-    return strategies.map(strategy => {
-        const guesses = blind.map(({ answers, keyAt }) => ({ at: guess(strategy, answers, seed), keyAt }));
-        const choices = guesses.filter(({ at }) => at !== undefined);
-        return { strategy: strategy.name, questions: questions.length, choices: choices.length, correct: choices.filter(({ at, keyAt }) => at === keyAt).length };
+    return strategies.map(strategy => ({
+        strategy: strategy.name,
+        outcomes: blind.map(({ answers, keyAt }) => {
+            const at = guess(strategy, answers, seed);
+            return at === undefined ? undefined : at === keyAt;
+        }),
+    }));
+}
+
+/**
+The number of questions, of choices and of correct choices of each strategy. `positions` names the
+questions to count.
+*/
+export function counted(all, positions) {
+    return all.map(({ strategy, outcomes }) => {
+        const chosen = positions.map(at => outcomes[at]).filter(one => one !== undefined);
+        return { strategy, questions: positions.length, choices: chosen.length, correct: chosen.filter(Boolean).length };
     });
 }
+
+export const play = (strategies, questions, seed) => counted(outcomesOf(strategies, questions, seed), questions.keys().toArray());
