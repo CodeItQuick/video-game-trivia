@@ -1,5 +1,6 @@
 {
     "severity": { "QQ025": "Error" },
+    "category": { "QQ025": "one-defensible-answer" },
     "settings": {
         "patterns": [
             "\\b(of|all|both|none) the (above|below)\\b",

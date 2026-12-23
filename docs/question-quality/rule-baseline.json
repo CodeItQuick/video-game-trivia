@@ -1,0 +1,291 @@
+{
+    "configuration": {
+        "QQ001": {
+            "severity": "Error",
+            "category": "one-defensible-answer",
+            "settings": "7a3890529600"
+        },
+        "QQ002": {
+            "severity": "Error",
+            "category": "one-defensible-answer",
+            "settings": "63141d6d9f7b"
+        },
+        "QQ003": {
+            "severity": "Error",
+            "category": "comprehension",
+            "settings": "63141d6d9f7b"
+        },
+        "QQ004": {
+            "severity": "Warning",
+            "category": "comprehension",
+            "settings": "63141d6d9f7b"
+        },
+        "QQ005": {
+            "severity": "Warning",
+            "category": "guess-resistance",
+            "settings": "7f2e01152421"
+        },
+        "QQ006": {
+            "severity": "Warning",
+            "category": "guess-resistance",
+            "settings": "7f2e01152421"
+        },
+        "QQ007": {
+            "severity": "Warning",
+            "category": "guess-resistance",
+            "settings": "7f2e01152421"
+        },
+        "QQ008": {
+            "severity": "Warning",
+            "category": "guess-resistance",
+            "settings": "beda9ae89836"
+        },
+        "QQ009": {
+            "severity": "Warning",
+            "category": "guess-resistance",
+            "settings": "4cf2a2863519"
+        },
+        "QQ010": {
+            "severity": "Warning",
+            "category": "comprehension",
+            "settings": "fdc15c3ca89c"
+        },
+        "QQ011": {
+            "severity": "Review",
+            "category": "sufficient-information",
+            "settings": "32c3de2d99a5"
+        },
+        "QQ012": {
+            "severity": "Review",
+            "category": "sufficient-information",
+            "settings": "32c3de2d99a5"
+        },
+        "QQ013": {
+            "severity": "Warning",
+            "category": "comprehension",
+            "settings": "fdc15c3ca89c"
+        },
+        "QQ015": {
+            "severity": "Warning",
+            "category": "comprehension",
+            "settings": "fdc15c3ca89c"
+        },
+        "QQ016": {
+            "severity": "Warning",
+            "category": "brevity",
+            "settings": "fdc15c3ca89c"
+        },
+        "QQ017": {
+            "severity": "Review",
+            "category": "comprehension",
+            "settings": "fdc15c3ca89c"
+        },
+        "QQ020": {
+            "severity": "Review",
+            "category": "sufficient-information",
+            "settings": "32c3de2d99a5"
+        },
+        "QQ022": {
+            "severity": "Review",
+            "category": "practical-relevance",
+            "settings": "32c3de2d99a5"
+        },
+        "QQ023": {
+            "severity": "Review",
+            "category": "factual-correctness",
+            "settings": "32c3de2d99a5"
+        },
+        "QQ024": {
+            "severity": "Review",
+            "category": "consistent-style",
+            "settings": "32c3de2d99a5"
+        },
+        "QQ025": {
+            "severity": "Error",
+            "category": "one-defensible-answer",
+            "settings": "2f076bea83d2"
+        },
+        "QQ026": {
+            "severity": "Review",
+            "category": "sufficient-information",
+            "settings": "32c3de2d99a5"
+        },
+        "QQ032": {
+            "severity": "Warning",
+            "category": "comprehension",
+            "settings": "7a3890529600"
+        },
+        "QQ033": {
+            "severity": "Warning",
+            "category": "factual-correctness",
+            "settings": "3b349ecde54f"
+        }
+    },
+    "flags": {
+        "domain/src/context-retrieval-questions/junior.ts#26": [
+            "QQ009"
+        ],
+        "domain/src/prompting-questions/mid.ts#50": [
+            "QQ005",
+            "QQ007",
+            "QQ017"
+        ],
+        "domain/src/agentic-coding-questions/senior.ts#37": [
+            "QQ009"
+        ],
+        "domain/src/llm-evaluation-questions/senior.ts#58": [
+            "QQ002",
+            "QQ004",
+            "QQ012"
+        ],
+        "domain/src/ai-code-review-questions/staff.ts#32": [
+            "QQ011",
+            "QQ022"
+        ],
+        "domain/src/ai-governance-questions/staff.ts#10": [
+            "QQ005",
+            "QQ006",
+            "QQ009",
+            "QQ022"
+        ],
+        "domain/src/vibe-coding-questions/staff.ts#57": [
+            "QQ022",
+            "QQ033"
+        ],
+        "domain/src/llm-fundamentals-questions/senior.ts#81": [
+            "QQ011"
+        ],
+        "domain/src/prompting-questions/junior.ts#100": [
+            "QQ006",
+            "QQ007",
+            "QQ022",
+            "QQ023"
+        ],
+        "domain/src/prompting-questions/mid.ts#26": [
+            "QQ022"
+        ],
+        "domain/src/prompting-questions/staff.ts#68": [
+            "QQ007"
+        ],
+        "domain/src/context-retrieval-questions/mid.ts#74": [
+            "QQ009"
+        ],
+        "domain/src/context-retrieval-questions/staff.ts#93": [
+            "QQ011",
+            "QQ022"
+        ],
+        "domain/src/llm-evaluation-questions/junior.ts#1": [
+            "QQ022"
+        ],
+        "domain/src/llm-evaluation-questions/senior.ts#100": [
+            "QQ033"
+        ],
+        "domain/src/ai-code-review-questions/junior.ts#81": [
+            "QQ015"
+        ],
+        "domain/src/ai-code-review-questions/staff.ts#82": [
+            "QQ020"
+        ],
+        "domain/src/ai-workflow-questions/staff.ts#37": [
+            "QQ011"
+        ],
+        "domain/src/vibe-coding-questions/mid.ts#31": [
+            "QQ010"
+        ],
+        "domain/src/llm-apis-questions/mid.ts#48": [
+            "QQ011",
+            "QQ022"
+        ],
+        "domain/src/llm-apis-questions/senior.ts#90": [
+            "QQ004",
+            "QQ033"
+        ],
+        "domain/src/llm-apis-questions/staff.ts#30": [
+            "QQ011"
+        ],
+        "domain/src/agentic-coding-questions/junior.ts#96": [
+            "QQ022"
+        ],
+        "domain/src/agentic-coding-questions/mid.ts#2": [
+            "QQ033"
+        ],
+        "domain/src/ai-governance-questions/mid.ts#5": [
+            "QQ012"
+        ],
+        "domain/src/ai-governance-questions/senior.ts#80": [
+            "QQ033"
+        ],
+        "domain/src/llm-fundamentals-questions/staff.ts#92": [
+            "QQ011"
+        ],
+        "domain/src/prompting-questions/junior.ts#41": [
+            "QQ005",
+            "QQ022"
+        ],
+        "domain/src/prompting-questions/mid.ts#64": [
+            "QQ011",
+            "QQ022"
+        ],
+        "domain/src/prompting-questions/senior.ts#94": [
+            "QQ006",
+            "QQ007"
+        ],
+        "domain/src/context-retrieval-questions/junior.ts#100": [
+            "QQ011",
+            "QQ022"
+        ],
+        "domain/src/context-retrieval-questions/mid.ts#7": [
+            "QQ011",
+            "QQ022"
+        ],
+        "domain/src/context-retrieval-questions/senior.ts#15": [
+            "QQ012"
+        ],
+        "domain/src/ai-code-review-questions/senior.ts#59": [
+            "QQ012"
+        ],
+        "domain/src/vibe-coding-questions/staff.ts#24": [
+            "QQ033"
+        ],
+        "domain/src/llm-apis-questions/junior.ts#11": [
+            "QQ011"
+        ],
+        "domain/src/llm-apis-questions/mid.ts#100": [
+            "QQ033"
+        ],
+        "domain/src/llm-apis-questions/senior.ts#73": [
+            "QQ022"
+        ],
+        "domain/src/llm-apis-questions/staff.ts#62": [
+            "QQ022"
+        ],
+        "domain/src/agentic-coding-questions/junior.ts#2": [
+            "QQ033"
+        ],
+        "domain/src/agentic-coding-questions/senior.ts#17": [
+            "QQ012",
+            "QQ033"
+        ],
+        "domain/src/agent-specs-questions/junior.ts#12": [
+            "QQ022"
+        ],
+        "domain/src/agent-specs-questions/senior.ts#51": [
+            "QQ022"
+        ],
+        "domain/src/ai-security-questions/staff.ts#52": [
+            "QQ033"
+        ],
+        "domain/src/ai-governance-questions/junior.ts#52": [
+            "QQ005",
+            "QQ006"
+        ],
+        "domain/src/ai-governance-questions/mid.ts#88": [
+            "QQ033"
+        ]
+    },
+    "uncorrected": {
+        "LiveBench": [
+            "QQ012"
+        ]
+    }
+}

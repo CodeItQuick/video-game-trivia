@@ -1,5 +1,6 @@
 {
     "severity": { "QQ005": "Warning", "QQ006": "Warning", "QQ007": "Warning" },
+    "category": { "QQ005": "guess-resistance", "QQ006": "guess-resistance", "QQ007": "guess-resistance" },
     "settings": {
         "qualifiers": [
             "(?<!\\b(?:what|which)\\b.{0,40})(?:may|might|could(?! not))", "(?:it|they|this) can(?!['’]t| (?:not|only|never|always)\\b)",

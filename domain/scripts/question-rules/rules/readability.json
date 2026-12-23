@@ -6,6 +6,13 @@
         "QQ016": "Warning",
         "QQ017": "Review"
     },
+    "category": {
+        "QQ010": "comprehension",
+        "QQ013": "comprehension",
+        "QQ015": "comprehension",
+        "QQ016": "brevity",
+        "QQ017": "comprehension"
+    },
     "settings": {
         "knownAcronyms": [
             "2FA", "ACID", "AI", "AJAX", "AM", "AMD", "API", "ARM", "ASCII", "AST", "AWS", "B2B", "B2C", "BBC", "BDD",

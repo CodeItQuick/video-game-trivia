@@ -458,6 +458,10 @@ that nobody tunes on shows whether the rule works on a question it never met.
 
 ### QUIZ-1200 · Measure the deterministic checks against the set
 **Type:** Feature | **Priority:** P1
+**Progress on 2026-12-23:** `node domain/scripts/measure-rules.mjs` measures the rules on the 106
+questions, and the domain tests compare the result with `docs/question-quality/rule-baseline.json`. One
+criterion is open: nine of the ten corrected fixtures pass the rules for their defect, and
+LiveBench gets a false QQ012. QUIZ-1289 holds that defect of the rule.
 **Depends on:** QUIZ-1198, QUIZ-1215
 **Discovered by:** the user's specification on 2026-12-21, section E101.3.
 
@@ -554,6 +558,38 @@ holds the list with the other findings.
 - A change of the brief has a new version, and the ten corrected fixtures have a run with it
 
 ---
+
+### QUIZ-1289 · QQ012 says that a benchmark has no name when the name is before "is a"
+**Type:** Bug | **Priority:** P3
+**Discovered by:** QUIZ-1200 on 2026-12-23, on the corrected version of the fixture LiveBench. Its
+setup says "LiveBench is a public benchmark for language models", and QQ012 says that 'a public benchmark'
+has no name. The rule knows "HumanEval, a coding benchmark" and "a benchmark named LiveBench", and it
+does not know "is a". No bank question has this form today, so the cost is one false flag on a
+fixture. It also keeps the last criterion of QUIZ-1200 open.
+
+**Value alone:** an author can introduce a benchmark in the plainest way and get no flag.
+
+**Acceptance Criteria:**
+- "LiveBench is a public benchmark" gets no QQ012, and "This is a public benchmark" still gets it
+- `node domain/scripts/measure-rules.mjs` names no corrected fixture with a flag for its defect
+- The number of QQ012 issues on all banks stays 144
+
+### QUIZ-1290 · QQ011 and QQ022 name no question with their own defect in the set
+**Type:** Bug | **Priority:** P2
+**Discovered by:** QUIZ-1200 on 2026-12-23. In the 106 questions, QQ022 flags 17 and QQ011 flags 11.
+No flagged question has the defect category of its rule: `practical-relevance` for QQ022, and
+`sufficient-information` for QQ011. Most have another defect, but most questions of the set do.
+QUIZ-1220 sampled the rules on 2026-12-22 and called 20 of 30 and 14 to 17 of 20 true. That judge
+knew the rule, and the two readers of the set did not.
+
+**Limit:** the set holds no minor defect. A reader that called this defect minor does not count.
+
+**Value alone:** a paid review does not start with questions that a rule picks for no reason.
+
+**Acceptance Criteria:**
+- Somebody reads the flagged questions of the tuning part, and says for each if the defect is there
+- Each of the two rules then stays, changes or goes, and the reason is in this ticket
+- Nobody reads the held-out part for this. Its count is measured after the decision
 
 ## E90 — Improve Question Readability and Natural Language
 
@@ -2283,7 +2319,14 @@ different from the others, and one at random.
 ---
 
 ### QUIZ-1230 · Report leakage with an interval, a sample size and the questions that cause it
-**Type:** Feature | **Priority:** P1
+**Type:** Feature | **Priority:** P1 | **Status:** ✅ Done
+**Shipped:** 2026-12-23. `node domain/scripts/guess-keys.mjs` gives the accuracy, the coverage, the
+difference from chance, a Wilson interval and an action for each strategy, and for each role, bank,
+tier and topic. The interval holds for all twelve strategies together (Bonferroni). It does not
+correct for the number of groups, and the report says so. An action needs 30 choices and an interval that is above
+chance. For one bank, the report names the questions. `domain/scripts/guessing/thresholds.json` holds
+the actions. Result with the seed `guess-1`: 26 of 28 banks have a pattern. 14 are Critical, 11 are
+Revise first and 1 is Investigate. "Longest" is the strongest strategy of most of them.
 **Depends on:** QUIZ-1229
 **Discovered by:** the user's specification on 2026-12-21, section E99.3.
 
@@ -3010,7 +3053,7 @@ nobody looked up a fact. QUIZ-1278 changes only explanations, so these stay.
 | QUIZ-1227 | Flag a cause, a certainty or a population that the evidence does not support | E96 Evidence and Scenario Alignment | P1 | Yes |
 | QUIZ-1228 | Check a numeric answer against the number in the ledger | E96 Evidence and Scenario Alignment | P1 | Yes |
 | QUIZ-1229 | Guess each key from the answers alone, with thirteen strategies | E99 Answer Leakage and Guessability Evaluation | P1 | Yes |
-| QUIZ-1230 | Report leakage with an interval, a sample size and the questions that cause it | E99 Answer Leakage and Guessability Evaluation | P1 | No |
+| QUIZ-1230 | Report leakage with an interval, a sample size and the questions that cause it | E99 Answer Leakage and Guessability Evaluation | P1 | Yes |
 | QUIZ-1231 | Prove that the key appears in each position equally | E99 Answer Leakage and Guessability Evaluation | P2 | No |
 | QUIZ-1232 | Score a reviewed question from 0 to 100 on one rubric | E98 Question Quality Scoring and Revision | P1 | Yes |
 | QUIZ-1233 | Give a verdict from the score, and fail on a mandatory defect | E98 Question Quality Scoring and Revision | P1 | No |
@@ -3060,3 +3103,5 @@ nobody looked up a fact. QUIZ-1278 changes only explanations, so these stay.
 | QUIZ-1283 | Rare inputs still get a wrong result from the question tools | E101 Question Quality Regression Suite | P3 | No |
 | QUIZ-1284 | 129 ledger references name a belief that no wrong answer states | E103 Existing Question Bank Remediation | P2 | No |
 | QUIZ-1285 | Two numeric keys do not hold the number of their claim | E103 Existing Question Bank Remediation | P2 | No |
+| QUIZ-1289 | QQ012 says that a benchmark has no name when the name is before "is a" | E101 Question Quality Regression Suite | P3 | No |
+| QUIZ-1290 | QQ011 and QQ022 name no question with their own defect in the set | E101 Question Quality Regression Suite | P2 | No |

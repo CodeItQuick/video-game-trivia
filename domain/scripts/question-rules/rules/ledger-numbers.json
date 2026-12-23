@@ -2,6 +2,7 @@
     "severity": {
         "QQ033": "Warning"
     },
+    "category": { "QQ033": "factual-correctness" },
     "settings": {
         "tolerance": {
             "fraction": 0.2,
