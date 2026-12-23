@@ -2113,10 +2113,10 @@ branch, and GitHub does not find it on `main`, so no pull request runs it yet.
 
 **Acceptance Criteria:**
 - `.github/workflows/dependabot.yml` is on `main`
-- One Dependabot pull request with only minor or patch npm updates passes the `test` job, and the `merge` job merges it
-- A pull request with a failed `test` job stays open
+- One Dependabot pull request with only minor or patch npm updates passes every check, and the `merge` job merges it
+- A pull request with a failed check stays open
 - A pull request with a major update stays open
-- The pull request of a person runs neither job
+- The pull request of a person runs none of the jobs
 
 ---
 

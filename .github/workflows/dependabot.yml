@@ -1,8 +1,12 @@
 name: Dependabot
 
-# Tests each Dependabot pull request, then merges it if every npm update in it
-# is minor or patch. A major update and a GitHub Actions update wait for a person.
-# On every other pull request both jobs are skipped: there is no CI for those (QUIZ-044).
+# Runs every check on each Dependabot pull request, then merges it if every npm
+# update in it is minor or patch. A major update and a GitHub Actions update wait
+# for a person. On every other pull request all jobs are skipped: there is no CI
+# for those (QUIZ-044).
+#
+# Each check is a job of its own, so the pull request shows it by name, and one
+# failure does not hide the others. The `&` names in the first job are reused below.
 on:
   pull_request:
     branches: [main]
@@ -15,41 +19,108 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  test:
-    if: github.event.pull_request.user.login == 'dependabot[bot]'
+  build-domain:
+    if: &by-dependabot github.event.pull_request.user.login == 'dependabot[bot]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - &checkout
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - &node
+        uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - &install
+        name: Install the packages of all four folders
+        run: for dir in . domain server frontend; do (cd "$dir" && npm ci) || exit 1; done
+      - run: npm run build
+        working-directory: domain
+
+  build-frontend:
+    if: *by-dependabot
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - *checkout
+      - *node
+      - *install
+      - run: npm run build
+        working-directory: frontend
+
+  lint-domain:
+    if: *by-dependabot
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - *checkout
+      - *node
+      - *install
+      - run: npm run lint:domain
+
+  lint-server:
+    if: *by-dependabot
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - *checkout
+      - *node
+      - *install
+      - run: npm run lint:server
+
+  lint-frontend:
+    if: *by-dependabot
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - *checkout
+      - *node
+      - *install
+      - run: npm run lint:frontend
+
+  # A GitHub runner is slow, and some of the domain and server tests pass the
+  # 5 second limit under load (QUIZ-810).
+  test-domain:
+    if: *by-dependabot
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - *checkout
+      - *node
+      - *install
+      - run: npm run test:domain -- --testTimeout=30000 --hookTimeout=30000
+
+  # The server tests and the browser tests load the committed server/src/domain/dist,
+  # which is also what a deployment serves.
+  test-server:
+    if: *by-dependabot
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - *checkout
+      - *node
+      - *install
+      - run: npm run test:server -- --testTimeout=30000 --hookTimeout=30000
+
+  test-frontend:
+    if: *by-dependabot
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - *checkout
+      - *node
+      - *install
+      - run: npm run test:frontend
+
+  e2e:
+    if: *by-dependabot
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
-      - uses: actions/checkout@v7
-        with:
-          persist-credentials: false
-      - uses: actions/setup-node@v7
-        with:
-          node-version: 24
-
-      - run: npm ci
-      - run: npm ci
-        working-directory: domain
-      - run: npm ci
-        working-directory: server
-      - run: npm ci
-        working-directory: frontend
-
-      # The domain build writes server/src/domain/dist, which the server tests load.
-      - run: npm run build
-        working-directory: domain
-      - run: npm run build
-        working-directory: frontend
-
-      - run: npm run lint:domain
-      - run: npm run lint:server
-      - run: npm run lint:frontend
-
-      # A GitHub runner is slow, and some of these tests pass the 5 second limit under load (QUIZ-810).
-      - run: npm run test:domain -- --testTimeout=30000 --hookTimeout=30000
-      - run: npm run test:server -- --testTimeout=30000 --hookTimeout=30000
-      - run: npm run test:frontend
-
+      - *checkout
+      - *node
+      - *install
       - run: npx playwright install --with-deps chromium
       - run: npm run e2e
         env:
@@ -57,8 +128,8 @@ jobs:
           NODE_ENV: dev
 
   merge:
-    # `needs` holds the merge until the tests pass, so no branch rule is necessary.
-    needs: test
+    # `needs` holds the merge until every check passes, so no branch rule is necessary.
+    needs: [build-domain, build-frontend, lint-domain, lint-server, lint-frontend, test-domain, test-server, test-frontend, e2e]
     # GITHUB_TOKEN cannot merge a change to a workflow file, so only npm updates.
     if: startsWith(github.head_ref, 'dependabot/npm_and_yarn/')
     runs-on: ubuntu-latest
