@@ -17,7 +17,7 @@ in that order. The user decided this on 2026-12-21.
 
 **Rules for all 15 epics:**
 
-- A check is a command that exits 1. There is no CI (QUIZ-044).
+- A check is a command that exits 1. CI runs only the ones in the domain build (QUIZ-044).
 - A deterministic check calls no LLM, and gives the same result for the same
   input. Each script has a `*.test.mjs` beside it, as `validate-ledger.test.mjs`
   has.

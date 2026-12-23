@@ -1,9 +1,8 @@
-name: Dependabot
+name: Checks
 
-# Runs every check on each Dependabot pull request, then merges it if every npm
-# update in it is minor or patch. A major update and a GitHub Actions update wait
-# for a person. On every other pull request all jobs are skipped: there is no CI
-# for those (QUIZ-044).
+# Runs every check on each pull request into main. The last job then merges a
+# Dependabot pull request if every npm update in it is minor or patch. A major
+# update, a GitHub Actions update and the pull request of a person wait for a person.
 #
 # Each check is a job of its own, so the pull request shows it by name, and one
 # failure does not hide the others. The `&` names in the first job are reused below.
@@ -15,12 +14,11 @@ permissions:
   contents: read
 
 concurrency:
-  group: dependabot-${{ github.event.pull_request.number }}
+  group: checks-${{ github.event.pull_request.number }}
   cancel-in-progress: true
 
 jobs:
   build-domain:
-    if: &by-dependabot github.event.pull_request.user.login == 'dependabot[bot]'
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
@@ -39,7 +37,6 @@ jobs:
         working-directory: domain
 
   build-frontend:
-    if: *by-dependabot
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
@@ -50,7 +47,6 @@ jobs:
         working-directory: frontend
 
   lint-domain:
-    if: *by-dependabot
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
@@ -60,7 +56,6 @@ jobs:
       - run: npm run lint:domain
 
   lint-server:
-    if: *by-dependabot
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
@@ -70,7 +65,6 @@ jobs:
       - run: npm run lint:server
 
   lint-frontend:
-    if: *by-dependabot
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
@@ -82,7 +76,6 @@ jobs:
   # A GitHub runner is slow, and some of the domain and server tests pass the
   # 5 second limit under load (QUIZ-810).
   test-domain:
-    if: *by-dependabot
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
@@ -94,7 +87,6 @@ jobs:
   # The server tests and the browser tests load the committed server/src/domain/dist,
   # which is also what a deployment serves.
   test-server:
-    if: *by-dependabot
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
@@ -104,7 +96,6 @@ jobs:
       - run: npm run test:server -- --testTimeout=30000 --hookTimeout=30000
 
   test-frontend:
-    if: *by-dependabot
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
@@ -114,7 +105,6 @@ jobs:
       - run: npm run test:frontend
 
   e2e:
-    if: *by-dependabot
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
@@ -131,7 +121,7 @@ jobs:
     # `needs` holds the merge until every check passes, so no branch rule is necessary.
     needs: [build-domain, build-frontend, lint-domain, lint-server, lint-frontend, test-domain, test-server, test-frontend, e2e]
     # GITHUB_TOKEN cannot merge a change to a workflow file, so only npm updates.
-    if: startsWith(github.head_ref, 'dependabot/npm_and_yarn/')
+    if: github.event.pull_request.user.login == 'dependabot[bot]' && startsWith(github.head_ref, 'dependabot/npm_and_yarn/')
     runs-on: ubuntu-latest
     permissions:
       contents: write

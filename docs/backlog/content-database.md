@@ -214,6 +214,9 @@ This is safe today because the content is in the code. After E83, a seed from a
 branch changes the questions on the live site. **E83 is blocked until this is
 done.**
 
+**Changed 2026-12-23.** Only `main` deploys now (`server/vercel.json`), so no new
+preview exists. The old previews still run against the production database.
+
 The person changes the Neon and Vercel settings. An agent does not.
 
 **Value alone:** a preview cannot change player data on the live site, which is

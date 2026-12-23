@@ -1,4 +1,4 @@
-# Dependabot opens pull requests into main. .github/workflows/dependabot.yml tests
+# Dependabot opens pull requests into main. .github/workflows/checks.yml tests
 # each one, and merges it if it holds only minor and patch updates from npm.
 version: 2
 updates:
