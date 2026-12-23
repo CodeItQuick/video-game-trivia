@@ -1,0 +1,100 @@
+{
+  "questionKey": "gczL9SThsTSy",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Tests that a language model writes for code that was just changed",
+      "inEvidence": "Tests an LLM generates for changed code; eight models on 22,374 program variants",
+      "standing": "match",
+      "explanation": "The question is about \"new tests\" that \"a language model then writes\" for changed code, which is the artifact the claim studied: \"Tests an LLM generates for changed code\". One project's discount code is a specific case of a program variant.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "A change that alters behavior (discount from 10 to 15 percent), the new code is checked and correct, the model reads the new code and older project documents, and several new tests fail",
+      "inEvidence": "Semantic-altering changes; the failing new tests are compared against the original program",
+      "standing": "match",
+      "explanation": "The 10 to 15 percent change is a \"semantic-altering change\", and the check that the code \"gives 15 percent\" rules out a code bug, so the failing tests are in the situation the claim measured. The older project documents are a detail the boundary does not name; the finding about tests for changed code still applies to the case and still supports the correct answer.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The failing tests expect the result from before the change",
+      "inEvidence": "Over 99 percent of the failing new tests passed on the original program",
+      "standing": "match",
+      "explanation": "A failing test that \"passed on the original program\" is a test that asserts the old behavior, which is what the correct answer says: \"The tests expect the result from before the change\".",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "The failures come from tests that assert the old behavior, not from a bug in the new code or from rounding",
+      "inEvidence": "Tests keep asserting the old behavior; the failing tests pass on the original program",
+      "standing": "match",
+      "explanation": "The claim says the generated tests \"keep asserting the old behavior\", so the failures point to the tests and not to the changed code. The question has the same direction.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "No limits stated; the question applies the finding to one project with a language model",
+      "inEvidence": "Eight models, 22,374 program variants, 2026, one study; pass rates fell from 100 to 66 percent and branch coverage from 76 to 60 percent",
+      "standing": "match",
+      "explanation": "The limits (one study, eight models, program variants) do not change the answer: a player who learns that LLM tests for changed code tend to assert the old result would apply it to LLM-written tests after a behavior change, which is where the evidence goes. The coverage figures are about another measure and do not bear on the cause of the failures.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "\"What is the most likely cause of the failures?\"",
+      "inEvidence": "Grade moderate; over 99 percent of the failing tests passed on the original program",
+      "standing": "match",
+      "explanation": "The question asks for the \"most likely\" cause, which fits a moderate grade and a rate of \"over 99 percent\". It does not say the cause is certain.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "benchmark",
+    "basis": "Eight models on 22,374 program variants in 2026, one study. Pass rates fell from 100 to 66 percent and branch coverage from 76 to 60 percent"
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The failures are caused by tests that expect the result from before the change",
+      "inEvidence": "The benchmark ran the failing tests on the original program and found that over 99 percent passed there",
+      "severity": "none",
+      "explanation": "The claim does not rest on a correlation: running each failing test on the original program directly shows that it asserts the old behavior, which is the cause the question names.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "The most likely cause of the failures in one project",
+      "inEvidence": "A rate across failing tests: over 99 percent passed on the original program",
+      "severity": "none",
+      "explanation": "The question asks for \"the most likely cause\", and the correct answer is what the rate makes most likely, so it does not state the rate as certain for this one case.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "\"most likely cause\"",
+      "inEvidence": "Over 99 percent of the failing new tests passed on the original program",
+      "severity": "none",
+      "explanation": "The question keeps the likelihood with \"most likely\" and does not say the tests always assert the old behavior.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "Why the tests of one model failed in one project",
+      "inEvidence": "A benchmark rate across eight models and 22,374 program variants",
+      "severity": "none",
+      "explanation": "The question uses the benchmark result to name the most likely cause, not the certain cause, and its correct answer is what the evidence makes most likely.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "\"A language model\" writing tests in a software project",
+      "inEvidence": "Eight models in one study",
+      "severity": "none",
+      "explanation": "The finding covers eight models, not one tool, and the question speaks of a language model in general without naming a tool the study did not cover.",
+      "suggestedFix": ""
+    }
+  ]
+}

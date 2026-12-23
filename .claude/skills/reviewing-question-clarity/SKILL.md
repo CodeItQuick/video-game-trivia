@@ -372,14 +372,26 @@ this review.
 
 The script writes `scope-results.json`. It exits 1 when a question fails. A question
 fails when one of the population, the conditions, the outcome, the direction, the limits
-or the certainty is `wider` than the evidence or `different` from it. Read the ledger row,
-then give the fix to `sharpening-quiz-questions`. If the row is the weak part, use
-`evidence-based-practice-questions`.
+or the certainty is `wider` than the evidence or `different` from it. It fails also when
+it overstates the finding materially in one of five ways (QUIZ-1227): it states an
+association as a cause, a rate as certain for one person, a likelihood as a certainty, a
+benchmark difference as the diagnosis of one failure, or a finding about one tool,
+students or a consumer product as true of all tools, professionals or an enterprise
+product. A `minor` overstatement is printed and does not fail. Each result names the
+design of the research: `experimental`, `observational`, `benchmark`, `mixed` or
+`unknown`. Read the ledger row, then give the fix to `sharpening-quiz-questions`. If the
+row is the weak part, use `evidence-based-practice-questions`.
 
-A change to the brief is a new `SCOPE_PROMPT_VERSION`. Run question 8 of both files in
-`docs/question-quality/fixtures/` two times before you keep it. `evidence-scope-brief-1`
-failed the defective version in 2 of 2 runs on 2026-12-22, for its conditions, and
-passed the corrected version in 2 of 2.
+A change to the brief is a new `SCOPE_PROMPT_VERSION`. Run question 8 of
+`reviewed-questions.ts` and `corrected-questions.ts` in `docs/question-quality/fixtures/`
+two times, and questions 9 and 10 of both and the three of `overstated-questions.ts` one
+time, before you keep it. Version 2 was measured on 2026-12-22, in
+`docs/question-quality/reviews/fixtures/*-scope-2*`. The corrected questions passed in all
+4 runs, and the defective and overstated ones failed in all 7. The cause fixture failed on
+a material `cause`, and the individual fixture on a material `individual` and
+`likelihood`. The diagnosis fixture failed on its population, its limits and its certainty,
+and its `diagnosis` was `minor`, because the same answer is the most likely cause. Version 1
+also failed the same 6 questions in 7 runs, with no design and no named overstatement.
 
 ## Explanation review
 

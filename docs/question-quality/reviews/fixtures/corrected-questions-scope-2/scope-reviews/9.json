@@ -1,0 +1,100 @@
+{
+  "questionKey": "FmBRqLK3Sg/U",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Six US companies that develop AI models, and the public privacy policies of their consumer chat products",
+      "inEvidence": "\"All six US frontier AI developers\" and their privacy policies, in a \"policy analysis of 2025 consumer products\"",
+      "standing": "match",
+      "explanation": "The setup names six US AI model developers and their consumer chat policies, which is the set the claim studied: \"six US frontier AI developers\" and \"consumer products\".",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "In 2025, a colleague reads the public privacy policy of each consumer chat product to tabulate how chats are stored and used",
+      "inEvidence": "\"Policy analysis of 2025 consumer products\" that \"grades what providers do with data as written\"",
+      "standing": "match",
+      "explanation": "Reading the written policies of 2025 consumer chat products is the situation that was studied; the colleague's table is a specific case of the same document analysis.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The policies leave out important facts about the use of chats",
+      "inEvidence": "\"their privacy policies often lack essential information\"",
+      "standing": "match",
+      "explanation": "The correct answer restates the measured outcome, missing essential information in the policies, and does not turn it into a claim about actual data practice.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Information is absent from the policies; no cause or effect is stated",
+      "inEvidence": "Policies \"lack essential information\"; developers \"appear to train on users' chat data by default\" and \"some retain it indefinitely\"",
+      "standing": "match",
+      "explanation": "The answer points the same way as the finding (information is lacking), and the wrong answers about default exclusion from training and a set time limit run against \"train on users' chat data by default\" and \"retain it indefinitely\".",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "Only consumer chat products and their public privacy policies",
+      "inEvidence": "\"enterprise or API terms were not analyzed\"; the analysis grades data use \"as written\"",
+      "standing": "match",
+      "explanation": "The setup confines itself to consumer chat products and written policies, so a player would not carry the result to enterprise or API terms or to observed behavior.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "\"What do you expect to find\" with the answer that the policies leave out important facts",
+      "inEvidence": "Grade \"moderate\"; policies \"often\" lack essential information",
+      "standing": "match",
+      "explanation": "The question asks for an expectation, which fits a moderate finding that policies \"often\" lack information; it does not assert that every policy omits facts.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "observational",
+    "basis": "\"Policy analysis of 2025 consumer products. It grades what providers do with data as written\""
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "No cause is stated; the answer describes what the policies contain",
+      "inEvidence": "An observational document analysis that reports what the policies say and omit",
+      "severity": "none",
+      "explanation": "The question states a finding about the content of the policies and uses no \"because\" or predicted effect of a change.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "The six policies as a set",
+      "inEvidence": "All six developers were analyzed; policies \"often\" lack essential information",
+      "severity": "none",
+      "explanation": "The question is about the same set of six policies that was studied and asks what to expect, so it does not apply a group rate to one case as a certainty.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "\"What do you expect to find\"",
+      "inEvidence": "Policies \"often lack essential information\"",
+      "severity": "none",
+      "explanation": "The question asks what to expect and the correct answer is what the evidence makes most likely.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "No single failure is explained",
+      "inEvidence": "Not a benchmark or corpus difference",
+      "severity": "none",
+      "explanation": "The question does not use an aggregate difference to explain why one system failed one task.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "Consumer chat products of six US AI developers in 2025",
+      "inEvidence": "\"2025 consumer products\"; \"enterprise or API terms were not analyzed\"",
+      "severity": "none",
+      "explanation": "The setup keeps to consumer products of the six US developers and does not extend the finding to enterprise or API terms or to other providers.",
+      "suggestedFix": ""
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "bank": "fixtures",
+  "file": "corrected-questions.ts",
+  "promptVersion": "evidence-scope-brief-2",
+  "withoutClaim": [],
+  "results": [
+    {
+      "position": 8,
+      "questionKey": "gczL9SThsTSy",
+      "claimIds": [
+        "ai_code_review-69"
+      ],
+      "design": {
+        "kind": "benchmark",
+        "basis": "Eight models on 22,374 program variants in 2026, one study. Pass rates fell from 100 to 66 percent and branch coverage from 76 to 60 percent"
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    }
+  ]
+}

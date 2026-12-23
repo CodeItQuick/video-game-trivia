@@ -1,0 +1,100 @@
+{
+  "questionKey": "4B7LZ2/hNgUX",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "The published privacy policies of six frontier AI developers",
+      "inEvidence": "The privacy policies of \"All six US frontier AI developers\"",
+      "standing": "match",
+      "explanation": "The question names the same six frontier developers and their policies. Leaving out \"US\" does not change which documents the player thinks were studied.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "Procurement compares AI vendors by reading their published privacy policies, which implies an organization buying an AI product",
+      "inEvidence": "\"Policy analysis of 2025 consumer products\" and \"enterprise or API terms were not analyzed\"",
+      "standing": "wider",
+      "explanation": "A procurement team buying for an organization is the enterprise or API situation that the boundary says was not analyzed. The finding covers the consumer policies, so the scenario stretches it to the terms that procurement usually signs.",
+      "suggestedFix": "Change the setup to a consumer case, for example: \"A team compares consumer AI chat apps by reading their published privacy policies.\""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "Whether the policies contained essential details",
+      "inEvidence": "\"their privacy policies often lack essential information\"",
+      "standing": "match",
+      "explanation": "The correct answer \"Policies often lacked essential details\" restates the measured outcome. The wrong answers about training, retention details and 30-day deletion contradict the other parts of the claim (\"train on users' chat data by default\", \"some retain it indefinitely\"), so none of them is supported.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "The policies lacked details, rather than gave complete details",
+      "inEvidence": "The policies \"often lack essential information\"",
+      "standing": "match",
+      "explanation": "The question points the same way as the finding and states no cause.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "No limit is stated, and the procurement setup invites the player to apply the finding to vendor terms in general",
+      "inEvidence": "\"2025 consumer products\", \"grades what providers do with data as written\", \"enterprise or API terms were not analyzed\"",
+      "standing": "wider",
+      "explanation": "The limit to consumer products and the exclusion of enterprise and API terms change how a procurement player uses the answer: the player would expect the same gaps in enterprise terms, which the evidence does not cover.",
+      "suggestedFix": "Name the consumer products in the setup or the question, for example: \"What did an analysis of six frontier developers' consumer privacy policies find?\""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "\"often lacked essential details\", stated as what an analysis found",
+      "inEvidence": "\"often lack essential information\", grade moderate",
+      "standing": "match",
+      "explanation": "The question keeps \"often\" and frames the answer as a finding of an analysis, which fits a moderate grade.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "observational",
+    "basis": "\"Policy analysis of 2025 consumer products\"; \"It grades what providers do with data as written\""
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "What an analysis of the policies found",
+      "inEvidence": "A descriptive policy analysis with no causal claim",
+      "severity": "none",
+      "explanation": "The question states the finding as what the research found and predicts no effect of a change.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "Policies \"often\" lacked essential details",
+      "inEvidence": "The policies \"often lack essential information\"",
+      "severity": "none",
+      "explanation": "The question does not say that one particular vendor's policy lacks details; it keeps the claim about the set.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "\"often lacked\"",
+      "inEvidence": "\"often lack\"",
+      "severity": "none",
+      "explanation": "The frequency word of the claim is kept, and the answer does not turn it into always.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "No single failure is explained",
+      "inEvidence": "A policy analysis, not a benchmark",
+      "severity": "none",
+      "explanation": "The question does not use the finding to explain why one system failed one task.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "Procurement comparing AI vendors, which implies enterprise purchasing",
+      "inEvidence": "\"2025 consumer products\"; \"enterprise or API terms were not analyzed\"",
+      "severity": "minor",
+      "explanation": "The setup moves a finding about consumer product policies into a procurement setting. The correct answer is still what the analysis found about the published policies, and a player would still read vendor policies with care, so the belief and the action stay close to the exact finding.",
+      "suggestedFix": "Change the setup to a consumer case, for example: \"A team compares consumer AI chat apps by reading their published privacy policies.\""
+    }
+  ]
+}

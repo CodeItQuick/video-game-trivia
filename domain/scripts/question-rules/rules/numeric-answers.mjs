@@ -65,7 +65,7 @@ function valueOf(match) {
         const [count, name] = groups.part === 'half' ? ['one', 'half'] : groups.part.split(/[ -]/);
         return { ...at, number: 100 * numberOf(count) / PARTS[name.replace(/s$/, '')], factor: 1, scale: 1, unit: 'percent', isPart: true };
     }
-    if (groups.count) {return { ...at, number: 100 * numberOf(groups.count) / numberOf(groups.total), factor: 1, scale: 1, unit: 'percent' };}
+    if (groups.count) {return { ...at, number: 100 * numberOf(groups.count) / numberOf(groups.total), factor: 1, scale: 1, unit: 'percent', isCount: true };}
     const [, unit, factor] = UNITS.find(([name]) => name.test(groups.unit)) ?? [undefined, groups.money, 1];
     const sign = /[-−]/.test(groups.sign) ? -1 : 1;
     return { ...at, number: sign * numberOf(groups.digits ?? groups.word), factor, scale: SCALES[groups.scale ?? groups.letter] ?? 1, unit };
@@ -136,9 +136,9 @@ function pairOf(value, next, answer, settings) {
 }
 
 /**
-Each quantity of an answer: one number, or a range of two.
+Each quantity of an answer: one number, or a range of two. QQ033 reads a claim with it also.
 */
-function quantitiesOf(answer, settings) {
+export function quantitiesOf(answer, settings) {
     const values = answer.matchAll(VALUE).map(match => valueOf(match)).toArray();
     const quantities = [];
     while (values.length > 0) {
@@ -146,7 +146,7 @@ function quantitiesOf(answer, settings) {
         const pair = values.length > 0 ? pairOf(value, values[0], answer, settings) : undefined;
         if (pair) {values.shift();}
         const operator = operatorBefore(answer.slice(0, value.start), settings);
-        quantities.push(pair ?? { unit: value.unit, isPart: value.isPart, start: operator.start, ...single(value, operator, answer.slice(value.end), settings) });
+        quantities.push(pair ?? { unit: value.unit, isPart: value.isPart, isCount: value.isCount, start: operator.start, ...single(value, operator, answer.slice(value.end), settings) });
     }
     return quantities.map(one => ({ ...one, text: answer.slice(one.start, one.end).trim() }));
 }

@@ -1,6 +1,6 @@
 # Evidence scope brief
 
-Version: `evidence-scope-brief-1`. `SCOPE_PROMPT_VERSION` in
+Version: `evidence-scope-brief-2`. `SCOPE_PROMPT_VERSION` in
 `scripts/evidence-scope.mjs` holds the same text. If you change the brief below,
 change both.
 
@@ -61,13 +61,60 @@ Use these rules:
   If you need a fact that the claim does not give, say which one.
 - Do not invent a defect to look thorough. Six times `match` is a valid result.
 
+Then name the `design` of the research, from the claim and the boundary only:
+
+- `experimental`: the researchers assigned the conditions, as in a controlled
+  experiment or a randomized trial.
+- `observational`: the researchers measured what happened, as in logs, surveys, a
+  field study, an analysis of documents or a correlation.
+- `benchmark`: the researchers scored systems on a fixed set of tasks.
+- `mixed`: the claims rest on more than one of these designs.
+- `unknown`: the claim and the boundary do not say.
+
+Put the words that show the design in `basis`.
+
+Then check five ways in which a question can overstate a finding:
+
+1. `cause`: the question states as a cause what an observational finding shows only
+   as an association or a correlation.
+2. `individual`: the question states a result about a group, an average or a rate as
+   certain for one person, one team or one case.
+3. `likelihood`: the question states a higher likelihood, or a frequent result, as a
+   certainty or as what always happens.
+4. `diagnosis`: the question uses a difference that a benchmark or a corpus measured
+   across many tasks to say why one system failed one task.
+5. `generalization`: the question applies a finding about one tool, one model,
+   students or a consumer product to all tools, to professionals or to an
+   enterprise product.
+
+Give each way one `severity`:
+
+- `none`: the question does not overstate the finding in this way.
+- `minor`: the question overstates the finding, but a player who learns it would
+  believe and do the same as a player who learns the exact finding.
+- `material`: a player would believe or do something that the evidence does not
+  support, or the correct answer depends on the overstatement.
+
+Use these rules also:
+
+- A question that asks what is likely, what to expect or what is the most likely
+  cause, and whose correct answer is what the evidence makes most likely, does not
+  overstate the `individual`, the `likelihood` or the `diagnosis`.
+- A question that states a finding as what the research found, such as "Projects
+  with more reviews had fewer defects", does not overstate the `cause`. A question
+  that predicts the effect of a change, or says "because" or "drives", does.
+- An experimental design can support a cause. Judge the `cause` against the design
+  and the words of the claim, and not against your own idea of the field.
+- Five times `none` is a valid result.
+
 Write one JSON object to `<OUTPUT FILE, AS AN ABSOLUTE PATH>`. Use exactly these
-fields, no other field, and one entry in `checks` for each of the six aspects:
+fields, no other field, one entry in `checks` for each of the six aspects and one
+entry in `overstatements` for each of the five ways:
 
 ```json
 {
   "questionKey": "<the questionKey of the question>",
-  "promptVersion": "evidence-scope-brief-1",
+  "promptVersion": "evidence-scope-brief-2",
   "checks": [
     {
       "aspect": "population",
@@ -77,12 +124,23 @@ fields, no other field, and one entry in `checks` for each of the six aspects:
       "explanation": "<why, with the words that show it>",
       "suggestedFix": ""
     }
+  ],
+  "design": { "kind": "<experimental, observational, benchmark, mixed or unknown>", "basis": "<the words of the claim or the boundary>" },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "<what the question says or implies>",
+      "inEvidence": "<what the claim, the boundary and the design support>",
+      "severity": "none",
+      "explanation": "<why, with the words that show it>",
+      "suggestedFix": ""
+    }
   ]
 }
 ```
 
 `suggestedFix` is the smallest change that brings the question inside the evidence.
-It is `""` for a `match`. Then report in one sentence that the file is written. Do
+It is `""` for a `match` and for `none`. Then report in one sentence that the file is written. Do
 not put the review in your report.
 
 ---

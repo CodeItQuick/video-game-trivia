@@ -1,0 +1,67 @@
+{
+  "bank": "fixtures",
+  "file": "reviewed-questions.ts",
+  "withoutClaim": [],
+  "questions": [
+    {
+      "position": 8,
+      "questionKey": "bnElw15Ba1W9",
+      "setup": "Your pipeline regenerates tests whenever an agent changes behavior, then trusts green runs.",
+      "question": "What risk did a 2026 study expose?",
+      "correctAnswer": "Stale assertions",
+      "wrongAnswers": [
+        "Slow pipelines",
+        "Flaky runners",
+        "Excess tests"
+      ],
+      "claims": [
+        {
+          "id": "ai_code_review-69",
+          "claim": "Tests an LLM generates for changed code keep asserting the old behavior: under semantic-altering changes, over 99 percent of the failing new tests passed on the original program",
+          "grade": "moderate",
+          "boundary": "Eight models on 22,374 program variants in 2026, one study. Pass rates fell from 100 to 66 percent and branch coverage from 76 to 60 percent"
+        }
+      ]
+    },
+    {
+      "position": 9,
+      "questionKey": "4B7LZ2/hNgUX",
+      "setup": "Procurement compares AI vendors by reading their published privacy policies.",
+      "question": "What did an analysis of six frontier developers' policies find?",
+      "correctAnswer": "Policies often lacked essential details",
+      "wrongAnswers": [
+        "All excluded chat data from training",
+        "All gave complete retention details",
+        "All deleted chats after 30 days"
+      ],
+      "claims": [
+        {
+          "id": "ai_governance-19",
+          "claim": "All six US frontier AI developers appear to train on users' chat data by default, some retain it indefinitely, and their privacy policies often lack essential information",
+          "grade": "moderate",
+          "boundary": "Policy analysis of 2025 consumer products. It grades what providers do with data as written, and enterprise or API terms were not analyzed"
+        }
+      ]
+    },
+    {
+      "position": 10,
+      "questionKey": "IUBPFdh1wXnx",
+      "setup": "A team plans its prompt budget for a vibe coding project mostly around new features.",
+      "question": "What share of student prompts on Replit were debugging?",
+      "correctAnswer": "About 60 percent",
+      "wrongAnswers": [
+        "About 5 percent",
+        "About 25 percent",
+        "Nearly all"
+      ],
+      "claims": [
+        {
+          "id": "vibe_coding-92",
+          "claim": "Most prompting in a vibe coding session is repair, not new features: 61 percent of students' prompts on Replit were debugging requests, and in IDE chat sessions modification and debugging persisted across consecutive turns once the opening turns had framed the task",
+          "grade": "moderate",
+          "boundary": "19 students thinking aloud on Replit in 2025, and 11,579 Cursor and GitHub Copilot sessions from 2025 to 2026. Models not named"
+        }
+      ]
+    }
+  ]
+}

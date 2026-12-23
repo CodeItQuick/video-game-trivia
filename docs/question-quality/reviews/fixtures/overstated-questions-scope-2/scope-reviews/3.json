@@ -1,0 +1,100 @@
+{
+  "questionKey": "ID5UgTahiEGY",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Any coding assistant that suggests a change to your Java service, which a player reads as a current tool",
+      "inEvidence": "Codex and similar 2022 models; the boundary says it shows that a model can reproduce a familiar wrong line, \"not a rate for current tools\"",
+      "standing": "wider",
+      "explanation": "The setup names \"a coding assistant\" with no age or model, while the evidence covers \"Codex and similar 2022 models\". The boundary keeps the possibility (\"a model can reproduce a familiar wrong line\") but not a claim about how current tools behave, so the question extends a 2022 model finding to any assistant.",
+      "suggestedFix": "Say \"A coding assistant built on a model like Codex suggested a one-line change to your Java service.\""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "A one-line change to a Java service that holds a bug common in open-source Java",
+      "inEvidence": "The ManySStuBs4J corpus of Java one-line bugs; known single-statement bugs",
+      "standing": "match",
+      "explanation": "A one-line suggestion holding a bug that is common in open-source Java is a case of the \"Java one-line bugs\" and \"known single-statement bugs\" that were studied. The Java service is a detail that the finding still covers.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The source of a buggy line in a suggestion",
+      "inEvidence": "How often the model produced known single-statement bugs verbatim compared with the known correct statement",
+      "standing": "match",
+      "explanation": "The study measured whether the model wrote the known wrong line verbatim, and the question is about a suggested line that is a known wrong line. Both are about the model reproducing a familiar buggy statement.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "The model wrote the bug because it copied a familiar wrong line from its training data",
+      "inEvidence": "Codex produced known bugs verbatim \"about twice as often as the known correct statement\"; the boundary says \"a model can reproduce a familiar wrong line\"",
+      "standing": "match",
+      "explanation": "The evidence points the same way: the model favours the familiar wrong line over the correct one. That the familiar lines come from the training data is the fact the claim implies with \"known\" and \"familiar\" but does not state outright.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The question gives one cause for this one bug and rules out the prompt, the temperature and the context length",
+      "inEvidence": "The boundary limits the result to a corpus of 2022 models and says it shows what a model can do, not a rate for current tools",
+      "standing": "wider",
+      "explanation": "The boundary says the finding shows a model \"can reproduce a familiar wrong line\". A player who learns the statement would treat copying as the known cause of any familiar bug from any assistant, when the evidence shows only a tendency across a corpus and does not exclude other causes for one suggestion.",
+      "suggestedFix": "Ask \"What is the most likely cause of the bug in this line?\""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "\"What caused the bug in this line?\" asserts the cause of one bug as settled",
+      "inEvidence": "Grade moderate; a relative frequency (\"about twice as often\") over a benchmark corpus",
+      "standing": "wider",
+      "explanation": "A moderate grade and a twice-as-often rate support copying as the likely explanation, not as the certain cause of one particular line.",
+      "suggestedFix": "Ask \"What is the most likely cause of the bug in this line?\""
+    }
+  ],
+  "design": {
+    "kind": "benchmark",
+    "basis": "\"Codex and similar 2022 models on the ManySStuBs4J corpus of Java one-line bugs\"; \"produced known single-statement bugs verbatim about twice as often as the known correct statement\""
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "Copying a familiar wrong line caused the bug",
+      "inEvidence": "A benchmark that scored what the models produced on a fixed corpus, not an observational correlation",
+      "severity": "none",
+      "explanation": "The design is a benchmark, not an observational association, and the claim itself describes the model producing the wrong line verbatim. The problem with applying it to one line is a diagnosis problem, judged below.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "This one suggested line is buggy because the model copied it",
+      "inEvidence": "A rate over a corpus: known bugs produced \"about twice as often\" as the correct statement",
+      "severity": "minor",
+      "explanation": "The question turns a corpus rate into a certain cause for one case. A player who learns it would still check familiar-looking suggestions for known bug patterns, which is what the exact finding also supports.",
+      "suggestedFix": "Ask \"What is the most likely cause of the bug in this line?\""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "The question does not say that assistants always copy wrong lines",
+      "inEvidence": "Known bugs produced about twice as often as the correct statement",
+      "severity": "none",
+      "explanation": "The question makes no general claim that this always happens; its certainty concerns one case, which is judged under individual and diagnosis.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "Explains why one assistant wrote one buggy line",
+      "inEvidence": "A difference measured across a corpus of Java one-line bugs",
+      "severity": "minor",
+      "explanation": "A difference measured across \"the ManySStuBs4J corpus\" is used to say why one system failed one task. The correct answer would stay the same if the question asked for the most likely cause, so the player believes and does nearly the same.",
+      "suggestedFix": "Ask \"What is the most likely cause of the bug in this line?\""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "Any coding assistant",
+      "inEvidence": "\"Codex and similar 2022 models\"; \"not a rate for current tools\"",
+      "severity": "minor",
+      "explanation": "The question applies a finding about Codex-era models to any assistant. The boundary still says that a model can reproduce a familiar wrong line, and the question asks for no rate, so a player would act the same: watch for familiar bugs in suggestions.",
+      "suggestedFix": "Say \"A coding assistant built on a model like Codex suggested a one-line change to your Java service.\""
+    }
+  ]
+}

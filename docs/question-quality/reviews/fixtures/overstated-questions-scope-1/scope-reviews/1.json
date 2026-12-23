@@ -1,0 +1,54 @@
+{
+  "questionKey": "47aaQjWI+U7p",
+  "promptVersion": "evidence-scope-brief-1",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "\"Your team\": any software team, of any kind, closed-source or open-source.",
+      "inEvidence": "The boundary names three open-source projects: \"open-source projects (Qt, VTK, ITK)\".",
+      "standing": "wider",
+      "explanation": "A player who learns the statement applies it to their own team, which for most software people is a company team on proprietary code. The evidence comes from three open-source projects only, and the claim does not say the result holds outside them.",
+      "suggestedFix": "Set the scenario in an open-source project, for example \"Your open-source project raises the share of changes...\", or name the studied population in the correct answer."
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "A deliberate change over time: the team raises review coverage from 60 to 95 percent and then ships the next release.",
+      "inEvidence": "An observational comparison: coverage, participation and expertise \"are each significantly associated with post-release defect density\"; the boundary says \"Observational\".",
+      "standing": "wider",
+      "explanation": "The study observed where coverage was higher or lower and how defect density varied with it. It did not study a team that raises its coverage and what happens to its next release. The claim also gives no coverage range, so it does not show that a move from 60 to 95 percent sits inside what was observed.",
+      "suggestedFix": "Describe a comparison rather than an intervention, for example \"Two parts of your codebase differ in review coverage: 60 percent and 95 percent. What does research find about their post-release defects?\""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "\"The defects of your next release\", read as the defects found after that release ships.",
+      "inEvidence": "\"post-release defect density\".",
+      "standing": "match",
+      "explanation": "Both are about defects after release. The claim measures density, defects per unit of code, while the question says defects; for a release of similar size the two move together, so the measure is close enough for the correct answer. The claim does not say how density was normalised.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "A causal arrow with a sign: more review coverage lowers defects, \"because review coverage drives defects down\".",
+      "inEvidence": "\"significantly associated\", with the boundary \"association not causation\". The claim does not state the sign of the association.",
+      "standing": "wider",
+      "explanation": "The correct answer asserts that coverage causes the drop in defects, which the boundary explicitly does not support. The sign is also not in the claim: to support \"It lowers them\" the reviewer needs the fact that higher coverage was associated with lower, not higher, defect density, and the claim does not give it.",
+      "suggestedFix": "Confirm from the source that the association is negative and add the sign to the claim, then reword the correct answer as an association: \"Parts with more review coverage tend to have fewer post-release defects\", and drop \"because review coverage drives defects down\"."
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "No limit is stated; the answer reads as a general rule a team can act on.",
+      "inEvidence": "\"Observational, so association not causation; open-source projects (Qt, VTK, ITK)\".",
+      "standing": "wider",
+      "explanation": "The causation limit changes how a player uses the answer: a player who learns it will raise coverage expecting defects to fall, which is the causal use the boundary rules out. The open-source limit changes where the player applies it.",
+      "suggestedFix": "Add the limit to the correct answer, for example \"...tend to have fewer post-release defects, in a study of open-source projects that showed a link, not a cause\"."
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "\"What does research show that this change does\" and \"because review coverage drives defects down\": certain and causal.",
+      "inEvidence": "Grade \"strong\", but for an association; the boundary says \"association not causation\".",
+      "standing": "wider",
+      "explanation": "The grade is strong for the existence of an association. The question uses that strength to sound certain about an effect of a change, which the evidence does not cover.",
+      "suggestedFix": "Ask \"What does research find about review coverage and post-release defects?\" instead of \"what this change does\", and keep the correct answer at the level of a link."
+    }
+  ]
+}

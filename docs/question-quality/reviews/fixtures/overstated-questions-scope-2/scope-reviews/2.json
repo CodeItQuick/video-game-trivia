@@ -1,0 +1,100 @@
+{
+  "questionKey": "Q3FKGEsITNzX",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Your colleague, a programmer who reviews an assertion that an LLM wrote",
+      "inEvidence": "\"86 Python programmers\" who judged LLM-generated assertions",
+      "standing": "match",
+      "explanation": "A colleague who reviews test code is a programmer, the group that was studied. The question names no language, but a player would believe the same thing about a Python programmer.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "The colleague reviews one LLM-written unit-test assertion, and that assertion is wrong",
+      "inEvidence": "Programmers judged \"incorrect LLM-generated assertions\" and correct ones in \"a controlled experiment\"",
+      "standing": "match",
+      "explanation": "Reviewing an incorrect LLM-generated assertion is the incorrect-assertion condition of the study. The unit-test detail is a specific case of an assertion that the finding still covers.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The conclusion the colleague reaches about whether the assertion is correct",
+      "inEvidence": "Judgement accuracy, \"49 against 74 percent accuracy\", and confidence, \"the same confidence in both\"",
+      "standing": "match",
+      "explanation": "The question asks about the correctness judgement, and the claim measured the accuracy of that judgement.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "A wrong assertion is mistaken for a correct one",
+      "inEvidence": "Programmers judge incorrect assertions \"far worse than correct ones\"",
+      "standing": "match",
+      "explanation": "The question points the same way as the finding: wrong assertions are the ones that programmers misjudge.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The colleague will conclude that the wrong assertion is correct",
+      "inEvidence": "49 percent accuracy on incorrect assertions, so about half of the judgements were right and about half were not",
+      "standing": "wider",
+      "explanation": "At 49 percent accuracy, catching the error is about as common as missing it. A player who learns that reviewers accept wrong assertions would expect a miss, when the evidence gives close to a coin flip. The claim also does not say whether every inaccurate judgement was \"correct\", or whether the participants could give another answer such as unsure; that fact is needed before even a 51 percent miss rate can be read as \"concludes it is correct\". The wrong answer \"That the assertion is wrong\" is supported by the evidence almost as well as the correct answer.",
+      "suggestedFix": "Ask how likely the colleague is to catch the error, with the correct answer \"About half the time, and with the same confidence as for a correct assertion\""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "\"What will your colleague conclude\", answered with one definite conclusion",
+      "inEvidence": "A \"moderate\" grade and a 49 percent accuracy rate from one experiment",
+      "standing": "wider",
+      "explanation": "The question states one outcome as what will happen, while the evidence gives a near-even split from one moderate-grade experiment.",
+      "suggestedFix": "Ask how your colleague's judgement of the wrong assertion compares with a judgement of a correct one, with the correct answer \"Less accurate, near a coin flip, and just as confident\""
+    }
+  ],
+  "design": {
+    "kind": "experimental",
+    "basis": "\"A controlled experiment with 86 Python programmers\""
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "No cause is named; the question predicts a judgement of an incorrect assertion",
+      "inEvidence": "A controlled experiment that compared judgements of incorrect and correct assertions",
+      "severity": "none",
+      "explanation": "The question does not say \"because\" or claim a cause, and the design is experimental.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "Your one colleague will conclude that the assertion is correct",
+      "inEvidence": "A group accuracy rate of 49 percent on incorrect assertions",
+      "severity": "material",
+      "explanation": "A group rate near 50 percent is stated as the certain result for one colleague. The correct answer depends on this, because for one reviewer \"That the assertion is wrong\" is about as likely as \"That the assertion is correct\".",
+      "suggestedFix": "Ask how likely your colleague is to catch the error, with the correct answer \"About half the time\""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "\"will conclude\", a certain outcome",
+      "inEvidence": "About 51 percent of judgements of incorrect assertions were not accurate",
+      "severity": "material",
+      "explanation": "A result that occurs about half the time is stated as what happens. A player would expect reviewers to miss wrong assertions, when the evidence shows they catch them about half the time.",
+      "suggestedFix": "Change \"What will your colleague conclude\" to \"How likely is your colleague to catch the error\" and make the correct answer \"About half the time\""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "No explanation of why one review failed",
+      "inEvidence": "A controlled experiment, not a benchmark or a corpus",
+      "severity": "none",
+      "explanation": "The question does not use a difference across many tasks to explain one failure.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "A colleague, with no language named, and an unnamed LLM",
+      "inEvidence": "86 Python programmers judging LLM-generated assertions",
+      "severity": "none",
+      "explanation": "The question stays with programmers and LLM-generated assertions, the same kinds that were studied, and does not extend the finding to students, one tool or an enterprise product.",
+      "suggestedFix": ""
+    }
+  ]
+}

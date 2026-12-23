@@ -1,0 +1,26 @@
+{
+  "bank": "fixtures",
+  "file": "corrected-questions.ts",
+  "promptVersion": "evidence-scope-brief-1",
+  "withoutClaim": [],
+  "results": [
+    {
+      "position": 9,
+      "questionKey": "FmBRqLK3Sg/U",
+      "claimIds": [
+        "ai_governance-19"
+      ],
+      "passes": true,
+      "flags": []
+    },
+    {
+      "position": 10,
+      "questionKey": "uR4ZcbKlaLG5",
+      "claimIds": [
+        "vibe_coding-92"
+      ],
+      "passes": true,
+      "flags": []
+    }
+  ]
+}

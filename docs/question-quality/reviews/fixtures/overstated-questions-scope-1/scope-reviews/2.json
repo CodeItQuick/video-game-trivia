@@ -1,0 +1,54 @@
+{
+  "questionKey": "Q3FKGEsITNzX",
+  "promptVersion": "evidence-scope-brief-1",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "A colleague, a programmer, who reviews an assertion that an LLM wrote.",
+      "inEvidence": "86 Python programmers in a controlled experiment who judged LLM-generated assertions.",
+      "standing": "match",
+      "explanation": "The colleague is one programmer judging an LLM-generated assertion, which is the group the claim describes as 'Programmers judge incorrect LLM-generated assertions'. The question names no language, but nothing in it moves the case outside programmers.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "The colleague reviews one assertion that an LLM wrote for a unit test, and the assertion is wrong.",
+      "inEvidence": "Programmers judged LLM-generated assertions, some correct and some incorrect, in a controlled experiment.",
+      "standing": "match",
+      "explanation": "The setup ('an assertion that an LLM wrote for a unit test. The assertion is wrong') is one case of the studied situation, an incorrect LLM-generated assertion put in front of a programmer to judge.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The verdict the colleague reaches about whether the assertion is correct.",
+      "inEvidence": "Accuracy of programmers' judgements of the assertions, and their confidence in those judgements.",
+      "standing": "match",
+      "explanation": "Judgement accuracy ('49 against 74 percent accuracy') is a measure of whether the verdict is right, which is what the correct answer is about.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "The colleague errs on the wrong assertion and accepts it.",
+      "inEvidence": "Programmers judge incorrect assertions far worse than correct ones, 49 against 74 percent accuracy.",
+      "standing": "match",
+      "explanation": "The question points the effect the same way as the claim: wrong assertions are the ones that programmers misjudge. It does not reverse it.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "No limit is stated.",
+      "inEvidence": "One controlled experiment with 86 Python programmers and a think-aloud follow-up, 2026.",
+      "standing": "match",
+      "explanation": "The question leaves out the single study and the Python sample, but a player who learns that reviewers often miss wrong LLM assertions would not apply it anywhere the boundary rules out. The limit that matters, that accuracy was 49 percent and not near zero, comes from the claim and is judged under certainty.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "The colleague will conclude that the assertion is correct, stated as the outcome for this case.",
+      "inEvidence": "Accuracy on incorrect assertions was 49 percent, so about half of the judgements still found the assertion wrong; the grade is moderate.",
+      "standing": "wider",
+      "explanation": "'What will your colleague conclude' with the answer 'That the assertion is correct' states a certain miss, while '49 ... percent accuracy' means a reviewer is about as likely to say the assertion is wrong as to accept it. The evidence therefore supports the wrong answer 'That the assertion is wrong' nearly as well as the correct answer. The finding is a coin-flip rate and a gap against correct assertions, not a prediction of one reviewer's verdict.",
+      "suggestedFix": "Ask about the chance instead of the verdict: 'How likely is your colleague to notice that the assertion is wrong?' with the correct answer 'About as likely as not, and less likely than to judge a correct assertion right'."
+    }
+  ]
+}
