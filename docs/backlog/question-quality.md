@@ -2378,7 +2378,23 @@ questions to open.
 ---
 
 ### QUIZ-1231 · Prove that the key appears in each position equally
-**Type:** Feature | **Priority:** P2
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
+**Shipped:** 2026-12-23. `domain/tests/answer-positions.test.ts` draws 4,000 questions with a seed from each of
+the three questioners that shuffle a key: `TieredQuestioner`, `FolkloreQuestioner` and
+`GradeTheClaimQuestioner`. Each of the four stored slots is at each displayed position between 900
+and 1,100 times, and 1,000 is the average. No production code changed, because the shuffle was fair.
+Five defects put into the code by hand each made one of the tests fail.
+
+What the tests proved before:
+- **Each position:** proved in part. `tiered-questioner.test.ts` counts the table of 24 orders, but
+  nothing drew from it. The other two questioners had no test of the position.
+- **Equal over a simulation, and no effect of the stored slot:** not proved.
+- **The key and the explanation stay together after a shuffle:** proved in part. A test scored one
+  question for each questioner, and none compared the texts of many questions.
+- **The order differs between sessions:** not proved.
+
+`RoleTrackQuestioner` passes on the order of a branch, so it has no order to test. The app has no
+feedback for one distractor. A question has one explanation, and the test covers that.
 **Discovered by:** the user's specification on 2026-12-21, section E99.4.
 `tiered-questioner.test.ts` and `role-track-questioner.test.ts` test the shuffle,
 and the ticket starts with a read of what they prove.
@@ -2984,7 +3000,13 @@ coverage of the claim. Only one reader read each reference, so the list is not f
 - The ledger validator and `npm run check:citations` pass
 
 ### QUIZ-1285 · Two numeric keys do not hold the number of their claim
-**Type:** Bug | **Priority:** P2
+**Type:** Bug | **Priority:** P2 | **Status:** ✅ Done
+**Shipped:** 2026-12-23. Both keys were right, and the ledger rows were incomplete. The abstract of
+source 123 (arXiv 2605.18825) gives the 2.7 times, and the abstract of source 69 (arXiv 2609.30074)
+gives the 27 to 48 percent. The rows llm_apis-117 and llm_evaluation-55 now hold the numbers, and no
+question changed. QQ033 gives no Warning on the banks. The tuning part of the regression set lost
+the two defects that said that the evidence disagrees, and both questions stay on `reword` for
+their other defect.
 **Discovered by:** rule QQ033 of QUIZ-1228 on 2026-12-22, on all banks. Each is a Warning of
 `node domain/scripts/question-rules.mjs --rule QQ033` until it is fixed or accepted. The player learns a number that the evidence of the question does
 not give.
@@ -3075,7 +3097,7 @@ nobody looked up a fact. QUIZ-1278 changes only explanations, so these stay.
 | QUIZ-1228 | Check a numeric answer against the number in the ledger | E96 Evidence and Scenario Alignment | P1 | Yes |
 | QUIZ-1229 | Guess each key from the answers alone, with thirteen strategies | E99 Answer Leakage and Guessability Evaluation | P1 | Yes |
 | QUIZ-1230 | Report leakage with an interval, a sample size and the questions that cause it | E99 Answer Leakage and Guessability Evaluation | P1 | Yes |
-| QUIZ-1231 | Prove that the key appears in each position equally | E99 Answer Leakage and Guessability Evaluation | P2 | No |
+| QUIZ-1231 | Prove that the key appears in each position equally | E99 Answer Leakage and Guessability Evaluation | P2 | Yes |
 | QUIZ-1232 | Score a reviewed question from 0 to 100 on one rubric | E98 Question Quality Scoring and Revision | P1 | Yes |
 | QUIZ-1233 | Give a verdict from the score, and fail on a mandatory defect | E98 Question Quality Scoring and Revision | P1 | No |
 | QUIZ-1234 | Revise and review again, and stop after three tries | E98 Question Quality Scoring and Revision | P1 | No |
@@ -3123,6 +3145,6 @@ nobody looked up a fact. QUIZ-1278 changes only explanations, so these stay.
 | QUIZ-1282 | Some old developer questions have a doubtful key or an arguable wrong answer | E103 Existing Question Bank Remediation | P2 | No |
 | QUIZ-1283 | Rare inputs still get a wrong result from the question tools | E101 Question Quality Regression Suite | P3 | No |
 | QUIZ-1284 | 129 ledger references name a belief that no wrong answer states | E103 Existing Question Bank Remediation | P2 | No |
-| QUIZ-1285 | Two numeric keys do not hold the number of their claim | E103 Existing Question Bank Remediation | P2 | No |
+| QUIZ-1285 | Two numeric keys do not hold the number of their claim | E103 Existing Question Bank Remediation | P2 | Yes |
 | QUIZ-1289 | QQ012 says that a benchmark has no name when the name is before "is a" | E101 Question Quality Regression Suite | P3 | Yes |
 | QUIZ-1290 | QQ011 and QQ022 name no question with their own defect in the set | E101 Question Quality Regression Suite | P2 | Yes |
