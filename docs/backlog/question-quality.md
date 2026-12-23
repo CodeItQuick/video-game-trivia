@@ -429,6 +429,10 @@ that is good as a whole is rare.
 
 ### QUIZ-1199 · Keep a set of 100 questions, with a part that no rule is tuned on
 **Type:** Feature | **Priority:** P0
+**Progress on 2026-12-23:** the set exists, and one criterion is open: the user accepts the list.
+`docs/question-quality/regression-set.md` describes the 106 questions and names the 13 where two
+readers differ. `tuning-questions.ts` and `held-out-questions.ts` hold 48 each, beside the ten
+fixtures. `domain/tests/regression-set.test.mjs` checks the coverage.
 **Depends on:** QUIZ-1198
 **Discovered by:** the user's specification on 2026-12-21, section E101.1.
 
