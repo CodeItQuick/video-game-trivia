@@ -1,0 +1,100 @@
+{
+  "questionKey": "v6Dn/TGIkF3O",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Any fixed-parameter eviction policy. The text does not name a prefix cache or LLM serving.",
+      "inEvidence": "Eviction policies for a prefix cache, studied across \"heterogeneous serving workloads with open models\".",
+      "standing": "wider",
+      "explanation": "The setup says only \"A fixed-parameter eviction policy\", so a player can apply the 2.7 times to any cache. The claim is about reuse \"from a prefix cache\".",
+      "suggestedFix": "Change the setup to \"A fixed-parameter eviction policy for an LLM prefix cache works well on your benchmark workload.\""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "The policy works well on a benchmark workload, and then the workload does not match it.",
+      "inEvidence": "Fixed-parameter policies can degrade \"when the workload does not match them\".",
+      "standing": "match",
+      "explanation": "A policy that suits a benchmark workload and then meets a different one is a specific case of the mismatch in the claim.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "\"Degradation of up to 2.7 times\", with no metric named.",
+      "inEvidence": "Policies \"can degrade by up to 2.7 times\". The abstract gives no metric.",
+      "standing": "match",
+      "explanation": "The answer repeats the measure of the claim and does not add a metric.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Workload mismatch goes with worse performance of the fixed-parameter policy.",
+      "inEvidence": "Policies with fixed parameters can degrade when the workload does not match them.",
+      "standing": "match",
+      "explanation": "The direction is the same: mismatch, then degradation.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "An upper bound from one 2026 study.",
+      "inEvidence": "One 2026 study, open models, no metric given for the 2.7 times.",
+      "standing": "match",
+      "explanation": "The words \"a 2026 study\" and \"up to\" keep the limits that change how a player uses the number. The missing serving context is judged under population.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "What one study found, with an upper bound.",
+      "inEvidence": "Grade moderate, one study, \"can degrade by up to 2.7 times\".",
+      "standing": "match",
+      "explanation": "The question asks \"What did a 2026 study find\" and does not present the result as settled or as certain to occur.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "unknown",
+    "basis": "\"One 2026 study across heterogeneous serving workloads with open models\" does not say how the conditions were set or measured."
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "A report of what a study found under workload mismatch.",
+      "inEvidence": "Fixed-parameter policies can degrade when the workload does not match them.",
+      "severity": "none",
+      "explanation": "The question states the result as a finding and adds no causal word beyond the claim.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "\"What did a 2026 study find\", not what will happen to your policy.",
+      "inEvidence": "An upper bound across serving workloads.",
+      "severity": "none",
+      "explanation": "The question does not say that the reader's policy will degrade by this amount.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "\"Degradation of up to 2.7 times\".",
+      "inEvidence": "\"can degrade by up to 2.7 times\".",
+      "severity": "none",
+      "explanation": "\"Up to\" keeps the number as a maximum and not as the usual result.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "No failure of one system is explained.",
+      "inEvidence": "A range of degradation across serving workloads.",
+      "severity": "none",
+      "explanation": "The question asks for a study result and not for the cause of one failure.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "The finding is about fixed-parameter eviction policies in general.",
+      "inEvidence": "The finding is about prefix cache eviction in LLM serving with open models.",
+      "severity": "minor",
+      "explanation": "The text does not name the prefix cache. A player still learns to distrust a fixed policy on a new workload, but can attach the 2.7 times to other caches.",
+      "suggestedFix": "Name the LLM prefix cache in the setup."
+    }
+  ]
+}

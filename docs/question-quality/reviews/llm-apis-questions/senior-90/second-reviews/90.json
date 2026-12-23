@@ -1,0 +1,61 @@
+{
+  "questionKey": "v6Dn/TGIkF3O",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A cache eviction policy with fixed parameters does well on the benchmark workload. According to an unnamed study from 2026, what happens to such a policy when the real workload differs?",
+  "inferredObjective": "Knows that an eviction policy with fixed parameters that is tuned on one workload can lose a large amount of performance on a different workload.",
+  "givenInformation": ["The eviction policy has fixed parameters", "It works well on the benchmark workload", "The question is about workload mismatch", "A 2026 study reported a finding"],
+  "explanationOnly": ["The name and authors of the study", "The system, the metric and the baseline that the study measured", "Why fixed parameters fail when the access pattern changes"],
+  "selectedAnswer": "C",
+  "selectedReason": "A fixed-parameter policy tuned to one workload is expected to lose performance on another, and C is the only answer that reports a real, specific loss.",
+  "confidence": 0.9,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "The study is one particular unnamed 2026 study", "kind": "missing", "changesAnswer": false, "resolvedBy": "The name of the study, or a question about the behavior in place of the study" },
+    { "text": "The finding is about the loss of a fixed-parameter policy, not about an adaptive policy", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The 2.7 times refers to some metric and baseline", "kind": "missing", "changesAnswer": false, "resolvedBy": "The metric (for example latency or miss rate) and what it is compared with" }
+  ],
+  "otherReadings": [
+    { "reading": "The question asks what the study found for an adaptive policy under mismatch", "answer": "D", "removedByText": false, "resolvedBy": "The question names the fixed-parameter policy as the subject of the finding" }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "A bad eviction policy under a new load could cause memory pressure and a failure.", "assumptions": ["Eviction failure stops the cache"], "contradictsScenario": false, "standing": "wrong", "reason": "An eviction policy that fits a workload badly lowers the hit rate. It does not normally crash the cache.", "resolvedBy": "" },
+    { "answer": "B", "argument": "A policy could generalize and even gain a little on a different workload.", "assumptions": ["The new workload is easier to cache"], "contradictsScenario": false, "standing": "wrong", "reason": "Mismatch of tuned parameters is expected to cost performance, not add it.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Fixed parameters that are tuned on one access pattern can be far from optimal on another.", "assumptions": ["The study measured a loss under mismatch"], "contradictsScenario": false, "standing": "defensible", "reason": "It agrees with how tuned cache policies behave when the workload changes.", "resolvedBy": "" },
+    { "answer": "D", "argument": "A robust policy can keep its performance across workloads.", "assumptions": ["The policy is insensitive to its parameters"], "contradictsScenario": false, "standing": "wrong", "reason": "A policy with fixed parameters is sensitive to the workload, so no change is not expected.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "secondReadWords": ["workload mismatch", "A 2026 study"],
+  "answerShownByForm": "C",
+  "findings": [
+    {
+      "part": "question",
+      "category": "sufficient-information",
+      "severity": "minor",
+      "explanation": "\"What did a 2026 study find\" does not identify the study, and the question does not say which policy or which metric the finding is about. A player cannot know which study is meant.",
+      "recommendation": "Ask what happens to the fixed-parameter policy when the workload differs from the benchmark, and move the study and its number to the explanation."
+    },
+    {
+      "part": "question",
+      "category": "practical-relevance",
+      "severity": "major",
+      "explanation": "\"What did a 2026 study find\" asks the player to recall the result of one publication. The work decision (whether to trust benchmark-tuned eviction parameters on a production workload) is not asked.",
+      "recommendation": "Ask what the player must expect or do when the production workload differs from the benchmark."
+    },
+    {
+      "part": "answers",
+      "category": "distractor-quality",
+      "severity": "major",
+      "explanation": "After the setup, a person with some knowledge rejects \"A crash of the cache\", \"A small 5 percent gain\" and \"No change in performance\" at once. None is a plausible result of a mismatch.",
+      "recommendation": "Replace the wrong answers with plausible outcomes or behaviors under mismatch, such as a small loss of a few percent."
+    },
+    {
+      "part": "answer C",
+      "category": "guess-resistance",
+      "severity": "major",
+      "explanation": "\"Degradation of up to 2.7 times\" is the only precise, hedged figure (\"up to\", a decimal), and the setup-then-mismatch form points to the only large loss. A reader who never worked with software picks it.",
+      "recommendation": "Give the answers the same level of precision and include another answer that states a loss."
+    }
+  ],
+  "verdict": "reword"
+}

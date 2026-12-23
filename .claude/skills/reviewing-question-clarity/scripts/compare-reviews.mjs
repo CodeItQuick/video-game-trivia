@@ -110,21 +110,28 @@ function print(row, folder) {
     }
 }
 
-function run(folder) {
+/** The comparisons of a folder, from the reviews and the investigations on disk, or the problems. */
+export function secondResults(folder) {
     const { blind, key, rows, problems } = readRecorded(folder);
-    if (problems.length > 0) fail(problems);
+    if (problems.length > 0) return { problems };
     const positions = new Set(rows.filter(row => secondReviewReasons(row).length > 0).map(row => row.position));
     const questions = blind.questions.filter(one => positions.has(one.position));
     const second = readEach(join(folder, 'second-reviews'), questions, reviewProblems);
     const investigations = join(folder, 'investigations');
     const names = existsSync(investigations) ? readdirSync(investigations) : [];
     const unasked = names.filter(name => !questions.some(one => `${one.position}.json` === name));
-    if (unasked.length > 0) fail(unasked.map(name => `${join(investigations, name)}: this question has no second review, so nothing reads the investigation`));
+    if (unasked.length > 0) return { problems: unasked.map(name => `${join(investigations, name)}: this question has no second review, so nothing reads the investigation`) };
     const investigated = questions.filter(one => existsSync(join(investigations, `${one.position}.json`)));
     const found = readEach(investigations, investigated, investigationProblems);
-    if (second.problems.length + found.problems.length > 0) fail([...second.problems, ...found.problems]);
+    if (second.problems.length + found.problems.length > 0) return { problems: [...second.problems, ...found.problems] };
     const secondRows = reveal(blind, { questions: key.questions.filter(one => positions.has(one.position)) }, second.values);
     const results = secondRows.map(row => compareReviews(rows.find(one => one.position === row.position), row, found.values[row.position]));
+    return { problems: [], blind, secondRows, secondReviews: second.values, results };
+}
+
+function run(folder) {
+    const { problems, blind, results } = secondResults(folder);
+    if (problems.length > 0) fail(problems);
     writeFileSync(join(folder, 'second-results.json'), JSON.stringify({ bank: blind.bank, file: blind.file, results }, undefined, 2) + '\n');
     for (const row of results) print(row, folder);
     const left = results.filter(row => row.status === 'to-investigate').length;

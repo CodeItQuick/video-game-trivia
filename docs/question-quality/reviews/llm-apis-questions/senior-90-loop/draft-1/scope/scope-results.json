@@ -1,0 +1,23 @@
+{
+  "bank": "senior-90-loop",
+  "file": "draft-1.ts",
+  "promptVersion": "evidence-scope-brief-2",
+  "withoutClaim": [],
+  "results": [
+    {
+      "position": 1,
+      "questionKey": "OJWbrPK/VrZ/",
+      "claimIds": [
+        "llm_apis-117"
+      ],
+      "design": {
+        "kind": "unknown",
+        "basis": "\"One 2026 study across heterogeneous serving workloads with open models\" does not say how the conditions were assigned or how the policies were scored."
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    }
+  ]
+}

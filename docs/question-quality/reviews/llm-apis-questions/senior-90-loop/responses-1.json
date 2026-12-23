@@ -1,0 +1,68 @@
+{
+  "responses": [
+    {
+      "finding": "F1",
+      "action": "changed",
+      "explanation": "The setup now names the prefix cache of a language model server, and the question asks for a prediction after the workload changes. The unnamed study is only in the explanation."
+    },
+    {
+      "finding": "F2",
+      "action": "changed",
+      "explanation": "The setup limits the policy to the prefix cache of a language model server. The 2.7 times is no longer in an answer."
+    },
+    {
+      "finding": "F3",
+      "action": "changed",
+      "explanation": "The question no longer asks what a study found. The setup gives the cache, the policy, the benchmark result and the production workload that the answer needs."
+    },
+    {
+      "finding": "F4",
+      "action": "changed",
+      "explanation": "The key no longer has a figure, so it needs no metric for one. The ledger row says that the abstract gives no metric, so the question says only performance, and the explanation states this limit."
+    },
+    {
+      "finding": "F5",
+      "action": "changed",
+      "explanation": "A player does not have to identify a study. The key follows from the fixed parameters and the different workload in the setup."
+    },
+    {
+      "finding": "F6",
+      "action": "changed",
+      "explanation": "The three wrong answers are new. They state the beliefs that a benchmark result carries over, that only the number of requests matters, and that a drop is only the warm-up of the cache."
+    },
+    {
+      "finding": "F7",
+      "action": "changed",
+      "explanation": "The player now predicts the result of a launch with the benchmark parameters, and no answer asks for the number. The assessment type stays a prediction, as the intent requires."
+    },
+    {
+      "finding": "F8",
+      "action": "changed",
+      "explanation": "The setup names the prefix cache of a language model server, which is the population of the claim."
+    },
+    {
+      "finding": "F9",
+      "action": "changed",
+      "explanation": "The setup names the prefix cache, and the explanation says that the 2.7 times comes from one study with open models and is not a forecast for another server."
+    },
+    {
+      "finding": "F10",
+      "action": "changed",
+      "explanation": "No answer has a figure. Two answers predict a drop with the word can, two predict no change at first, and the four have a similar length."
+    }
+  ],
+  "context": [
+    {
+      "fact": "the parameters of the policy are fixed",
+      "words": "A policy with fixed parameters"
+    },
+    {
+      "fact": "the policy works well on the benchmark workload",
+      "words": "The policy works well on your benchmark workload."
+    },
+    {
+      "fact": "the workload is different from the benchmark",
+      "words": "The production workload has a different mix of system prompts, user queries and tool outputs."
+    }
+  ]
+}

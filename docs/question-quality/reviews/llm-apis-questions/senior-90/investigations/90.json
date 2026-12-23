@@ -1,0 +1,7 @@
+{
+  "questionKey": "v6Dn/TGIkF3O",
+  "cause": "fact-missing",
+  "sameObjective": true,
+  "explanation": "The question asks for the result of one 2026 study that it does not describe. Both reviewers list the study, the metric and the baseline as missing, and only one says that the answer depends on them. The setup also does not say that the cache is the prefix cache of a language model, and the claim is only about that cache.",
+  "fix": "Say that the policy evicts from the prefix cache of a language model, and ask what happens when the workload changes, not what one unnamed study found."
+}

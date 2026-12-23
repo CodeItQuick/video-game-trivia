@@ -2467,7 +2467,14 @@ with its earlier version.
 ---
 
 ### QUIZ-1233 · Give a verdict from the score, and fail on a mandatory defect
-**Type:** Feature | **Priority:** P1
+**Type:** Feature | **Priority:** P1 | **Status:** ✅ Done
+**Shipped:** 2026-12-23. `verdict-reviews.mjs` of `reviewing-question-clarity` writes one verdict and
+its reason for each reviewed question. The limits are `bands` in `rubric.json`. Ten critical
+defects override the score, and `rubric.md` says what confirms each one. A question that needs
+a second review or an investigation has no verdict. An adversarial review in fresh agents found
+three defects of the script, and each has a fix and a test. One was a comparison older than its
+reviews, which hid a critical defect. The recorded folders have no `verdicts.json`, because 44 of
+the 90 scored questions need a second review first.
 **Depends on:** QUIZ-1232
 **Discovered by:** the user's specification on 2026-12-21, sections E98.2 and
 E98.3.
@@ -2494,7 +2501,15 @@ score alone hides that.
 ---
 
 ### QUIZ-1234 · Revise and review again, and stop after three tries
-**Type:** Feature | **Priority:** P1
+**Type:** Feature | **Priority:** P1 | **Status:** ✅ Done
+**Shipped:** 2026-12-23. `revision-loop.mjs` and `references/author-brief.md` of
+`reviewing-question-clarity` keep the original, give the findings to a fresh author, and compare
+each draft with the original. Three failed drafts go to the user. One real loop ran in fresh
+agents: `llm-apis-questions/senior.ts` #90 went from 67 to 93 points in one draft, and it is in the
+bank. The records are in `docs/question-quality/reviews/llm-apis-questions/senior-90-loop`. Its
+reviewer says that general reasoning still gives the answer. The adversarial review found that the
+loop accepted a draft whose setup or explanation changed after its review. That and four other
+defects have a fix and a test. No real loop needed a second draft, so only tests cover that path.
 **Depends on:** QUIZ-1208, QUIZ-1233
 **Discovered by:** the user's specification on 2026-12-21, section E98.4.
 
@@ -2515,6 +2530,38 @@ loop, or it reaches a person with its history.
 - The loop stops after three failed tries, and the question goes to the user
 - A revision with a lower score never replaces an approved question
 - The original question is kept for comparison
+
+---
+
+### QUIZ-1291 · Make the score script refuse a wrong scope folder and two versions of the evidence brief
+**Type:** Bug | **Priority:** P2 | **Status:** ✅ Done
+**Shipped:** 2026-12-23. `score-reviews.mjs` refuses a `--scope` folder with no result for the
+questions, and keeps `scores.json`. `scores.json` holds `scopePromptVersion`. `--compare` leaves out
+the evidence for two versions of that brief, and names each question that only one side holds.
+The check of the second reviews and the rule for a cleared conflict moved from
+`verdict-reviews.mjs` to `scoreFolder`, so both scripts give one score. All 65 recorded folders
+were scored again: no score changed, and 37 files got the version.
+**Depends on:** QUIZ-1232
+**Discovered by:** the adversarial review of E98 on 2026-12-23. A second fresh agent reproduced
+each defect.
+
+`score-reviews.mjs` reads a `--scope` folder with no `scope-results.json` as "no review exists". A
+typing error took `vibe-coding-questions/staff-1` from 96 to 81 points, with exit 0, and replaced
+its `scores.json`. `verdict-reviews.mjs` refuses such a folder already.
+
+`--compare` does not know the version of the evidence scope brief. Version 2 takes points for an
+overstatement, and version 1 does not look for one. 41 recorded folders have version 1, and 7
+have version 2. The revision loop compares through the same function.
+
+**Value alone:** a lower score always has a cause in the question, and not in the command.
+
+**Acceptance Criteria:**
+- A `--scope` folder with no result exits 1, and `scores.json` stays as it is
+- `scores.json` names the version of the evidence scope brief
+- A comparison of two versions of that brief is refused, or leaves out the evidence dimension and
+  says so
+- `--compare` names each position that only one side holds
+- A conflict that an investigation cleared gives the same score as in `verdict-reviews.mjs`
 
 ---
 
@@ -3099,8 +3146,9 @@ nobody looked up a fact. QUIZ-1278 changes only explanations, so these stay.
 | QUIZ-1230 | Report leakage with an interval, a sample size and the questions that cause it | E99 Answer Leakage and Guessability Evaluation | P1 | Yes |
 | QUIZ-1231 | Prove that the key appears in each position equally | E99 Answer Leakage and Guessability Evaluation | P2 | Yes |
 | QUIZ-1232 | Score a reviewed question from 0 to 100 on one rubric | E98 Question Quality Scoring and Revision | P1 | Yes |
-| QUIZ-1233 | Give a verdict from the score, and fail on a mandatory defect | E98 Question Quality Scoring and Revision | P1 | No |
-| QUIZ-1234 | Revise and review again, and stop after three tries | E98 Question Quality Scoring and Revision | P1 | No |
+| QUIZ-1233 | Give a verdict from the score, and fail on a mandatory defect | E98 Question Quality Scoring and Revision | P1 | Yes |
+| QUIZ-1234 | Revise and review again, and stop after three tries | E98 Question Quality Scoring and Revision | P1 | Yes |
+| QUIZ-1291 | Make the score script refuse a wrong scope folder and two versions of the evidence brief | E98 Question Quality Scoring and Revision | P2 | Yes |
 | QUIZ-1235 | Teach the authoring skill six assessment types, with three examples each | E97 Question Diversity and Practical Application | P1 | Yes |
 | QUIZ-1236 | Report the type distribution of a bank against its target | E97 Question Diversity and Practical Application | P1 | No |
 | QUIZ-1237 | Write the rules for a workplace scenario and for a calibration question | E97 Question Diversity and Practical Application | P1 | No |

@@ -8,14 +8,16 @@
 // `--scope`. No agent gives a number: the worst finding of a dimension decides its points, so
 // the same reviews always give the same score.
 //
-// The second form compares two scores.json. It refuses when the rubric versions differ.
+// The second form compares two scores.json. It refuses when the rubric versions differ, and it
+// leaves out the evidence when the versions of the evidence scope brief differ.
 //
 // docs/question-quality/rubric.json holds the weights, and rubric.md defines each dimension.
 
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-import { parseArgs } from 'node:util';
+import { isDeepStrictEqual, parseArgs } from 'node:util';
+import { secondResults } from './compare-reviews.mjs';
 import { readRecorded } from './reveal-reviews.mjs';
 import { CATEGORIES, contextFailures } from './review-schema.mjs';
 
@@ -78,24 +80,61 @@ export function scoreOf(question, { version, dimensions, kept }) {
     return { position, questionKey, rubricVersion: version, score: Math.round(sum(scored.map(one => one.points)) * 10) / 10, verdict, dimensions: scored };
 }
 
-/** The scores of a review folder, or the problems. */
-export function scoreFolder(folder, rubric, scopeFolder = join(folder, 'scope')) {
+/**
+ * The rows of second-results.json, or the problems. A review or an investigation that changed
+ * after the comparison is a problem, because an old `cleared` can hide a critical defect.
+ */
+function secondOf(folder) {
+    const file = join(folder, 'second-results.json');
+    if (!existsSync(file)) return { problems: [], results: [] };
+    const now = secondResults(folder);
+    if (now.problems.length > 0) return now;
+    if (!isDeepStrictEqual(readJson(file).results, now.results)) return { problems: [`${file}: does not agree with the reviews. Run compare-reviews.mjs again.`] };
+    return now;
+}
+
+/**
+ * The row and the review that count after an investigation cleared a conflict. The rejected
+ * claims take no points: a disagreement with the key, and a factual defect.
+ */
+export function clearedReview(first, second) {
+    const fails = ({ row }) => row.contextFailures.length > 0;
+    const isSecond = fails(first) || (!first.row.agreesWithKey && !fails(second));
+    const { row, review } = isSecond ? second : first;
+    return { row: { ...row, agreesWithKey: true }, review: { ...review, findings: review.findings.filter(one => one.category !== 'factual-correctness') } };
+}
+
+/**
+ * The scores of a review folder, or the problems. A folder with no evidence scope review gets a
+ * score, but a `scopeFolder` that the caller names must hold a result for one of the questions.
+ * `seconds` holds the comparisons with the second blind reviews.
+ */
+export function scoreFolder(folder, rubric, scopeFolder) {
     const { blind, key, reviews, rows, problems } = readRecorded(folder);
     if (problems.length > 0) return { problems };
-    const scopeFile = join(scopeFolder, 'scope-results.json');
-    const scopes = existsSync(scopeFile) ? readJson(scopeFile).results : [];
-    const scores = rows.map(row => scoreOf({
-        row,
-        review: reviews[row.position],
-        correct: key.questions.find(one => one.position === row.position).correct,
-        scope: scopes.find(one => one.questionKey === row.questionKey),
-    }, rubric));
-    return { problems: [], record: { bank: blind.bank, file: blind.file, rubricVersion: rubric.version, promptVersion: reviews[rows[0].position].promptVersion, scores } };
+    const seconds = secondOf(folder);
+    if (seconds.problems.length > 0) return { problems: seconds.problems };
+    const scopeFile = join(scopeFolder ?? join(folder, 'scope'), 'scope-results.json');
+    const scope = existsSync(scopeFile) ? readJson(scopeFile) : { results: [] };
+    if (scopeFolder && !scope.results.some(one => rows.some(row => row.questionKey === one.questionKey))) {
+        return { problems: [`${scopeFile}: holds no result for a question of ${folder}. Give the folder of its evidence scope review.`] };
+    }
+    const scores = rows.map(row => {
+        const same = one => one.questionKey === row.questionKey;
+        const first = { row, review: reviews[row.position] };
+        const isCleared = seconds.results.find(same)?.status === 'cleared';
+        const counted = isCleared ? clearedReview(first, { row: seconds.secondRows.find(same), review: seconds.secondReviews[row.position] }) : first;
+        return scoreOf({ ...counted, correct: key.questions.find(same).correct, scope: scope.results.find(same) }, rubric);
+    });
+    const versions = { rubricVersion: rubric.version, promptVersion: reviews[rows[0].position].promptVersion, scopePromptVersion: scope.promptVersion };
+    return { problems: [], record: { bank: blind.bank, file: blind.file, ...versions, scores }, seconds: seconds.results };
 }
 
 /**
  * The change of each question that both records hold, by position. A dimension that one side
- * did not measure is left out of both sums. Two versions give no comparison.
+ * did not measure is left out of both sums, and so is the evidence when the two sides have two
+ * versions of the evidence scope brief. Two versions of the rubric or of the blind brief give no
+ * comparison. `unpaired` names the questions that only one side holds.
  */
 export function compareScores(before, after) {
     for (const field of ['rubricVersion', 'promptVersion']) {
@@ -103,19 +142,21 @@ export function compareScores(before, after) {
     }
     const pairs = after.scores.flatMap(now => before.scores.filter(one => one.position === now.position).map(then => ({ then, now })));
     if (pairs.length === 0) return { problems: ['the two folders have no position in common'] };
+    const isOtherScope = before.scopePromptVersion !== after.scopePromptVersion;
     const changes = pairs.map(({ then, now }) => {
         const both = now.dimensions.map((one, index) => ({ name: one.name, of: one.of, before: then.dimensions[index], after: one }));
-        const measured = both.filter(one => !one.before.isUnmeasured && !one.after.isUnmeasured);
+        const measured = both.filter(one => !one.before.isUnmeasured && !one.after.isUnmeasured && !(isOtherScope && one.name === EVIDENCE));
         return {
             position: now.position,
             before: sum(measured.map(one => one.before.points)),
             after: sum(measured.map(one => one.after.points)),
             of: sum(measured.map(one => one.of)),
             changed: measured.filter(one => one.before.points !== one.after.points).map(one => `${one.name} ${one.before.points} to ${one.after.points}`),
-            notCompared: both.filter(one => !measured.includes(one)).map(one => one.name),
+            notCompared: both.filter(one => !measured.includes(one)).map(one => `${one.name}, because ${one.before.isUnmeasured || one.after.isUnmeasured ? 'one side has no review of it' : `the two sides have ${before.scopePromptVersion} and ${after.scopePromptVersion}`}`),
         };
     });
-    return { problems: [], changes };
+    const only = (side, scores, others) => scores.filter(one => !others.some(other => other.position === one.position)).map(one => ({ position: one.position, side }));
+    return { problems: [], changes, unpaired: [...only('before', before.scores, after.scores), ...only('after', after.scores, before.scores)] };
 }
 
 function printScores(folder, { rubricVersion, scores }) {
@@ -139,12 +180,13 @@ function compareFolders(folders) {
     const files = folders.map(folder => join(folder, 'scores.json'));
     const absent = files.filter(file => !existsSync(file));
     if (absent.length > 0) return fail(absent.map(file => `${file}: does not exist. Score the folder first.`));
-    const { problems, changes } = compareScores(readJson(files[0]), readJson(files[1]));
+    const { problems, changes, unpaired } = compareScores(readJson(files[0]), readJson(files[1]));
     if (problems.length > 0) return fail(problems);
     for (const one of changes) {
         console.log(`#${one.position}  ${one.before} to ${one.after} of ${one.of}  ${one.changed.join(', ') || 'no dimension changed'}`);
-        if (one.notCompared.length > 0) console.log(`      Not compared, because one side has no review of it: ${one.notCompared.join(', ')}`);
+        if (one.notCompared.length > 0) console.log(`      Not compared: ${one.notCompared.join(', ')}`);
     }
+    for (const { position, side } of unpaired) console.log(`#${position}  not compared, because only the folder ${side} holds it`);
 }
 
 function scoreFolders(folders, scope) {

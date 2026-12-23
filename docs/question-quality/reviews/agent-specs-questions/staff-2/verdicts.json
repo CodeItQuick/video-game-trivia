@@ -1,0 +1,20 @@
+{
+  "bank": "agent-specs-questions",
+  "file": "staff.ts",
+  "rubricVersion": "rubric-1",
+  "promptVersion": "reviewer-brief-7",
+  "verdicts": [
+    {
+      "position": 2,
+      "questionKey": "a3CipnAI3boz",
+      "score": 96,
+      "verdict": "keep",
+      "why": "The score is 96 of 100, and that gives keep.",
+      "critical": [],
+      "improvements": [
+        "Question clarity: minor: setup: The sentence 'In a 2026 benchmark, the best agent found 44 percent of the flaws that maintainers of open-source projects had raised' is not necessary for the answer. It also tells the player to think about missed flaws, so a reader with no software knowledge can match it to answer C."
+      ],
+      "notReviewed": []
+    }
+  ]
+}

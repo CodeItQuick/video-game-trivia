@@ -1,0 +1,70 @@
+{
+  "bank": "llm-apis-questions",
+  "file": "senior.ts",
+  "seed": "quiz-1234",
+  "promptVersion": "reviewer-brief-7",
+  "date": "2026-12-23T12:17:21.324Z",
+  "results": [
+    {
+      "bank": "llm-apis-questions",
+      "file": "senior.ts",
+      "position": 90,
+      "questionKey": "v6Dn/TGIkF3O",
+      "tags": [
+        "Caching & Reuse",
+        "Cache Eviction"
+      ],
+      "selectedAnswer": "C",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "A",
+      "confidence": 0.96,
+      "verdict": "reword",
+      "contextFailures": [
+        {
+          "reason": "assumption-missing",
+          "text": "The 2026 study in question is the one that reported a loss of up to 2.7 times. The text does not identify it.",
+          "resolvedBy": "The name of the study, or a question that does not depend on one study."
+        }
+      ],
+      "missingFacts": [
+        {
+          "text": "The 2026 study in question is the one that reported a loss of up to 2.7 times. The text does not identify it.",
+          "resolvedBy": "The name of the study, or a question that does not depend on one study."
+        },
+        {
+          "text": "The figure of 2.7 times measures a particular metric, such as miss ratio, latency or throughput.",
+          "resolvedBy": "The metric that the study measured."
+        },
+        {
+          "text": "The degradation is relative to a particular baseline, such as a policy tuned for the new workload.",
+          "resolvedBy": "The baseline of the comparison."
+        }
+      ],
+      "otherReadings": [
+        {
+          "reading": "The mismatch is between the benchmark and production, so the question asks what happens to this policy in production.",
+          "answer": "C",
+          "removedByText": true,
+          "resolvedBy": "The setup names the benchmark workload as the one where the policy works well."
+        }
+      ],
+      "inferredObjective": "The player knows that an eviction policy with fixed parameters can lose much of its performance when the workload changes, and recalls the size of the loss that one study reported.",
+      "answerableWithoutKnowledge": true,
+      "categories": [
+        "distractor-quality",
+        "guess-resistance",
+        "practical-relevance",
+        "sufficient-information"
+      ],
+      "seriousCategories": [
+        "distractor-quality",
+        "guess-resistance",
+        "practical-relevance",
+        "sufficient-information"
+      ]
+    }
+  ]
+}

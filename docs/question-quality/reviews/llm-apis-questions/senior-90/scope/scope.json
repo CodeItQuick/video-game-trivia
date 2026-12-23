@@ -1,0 +1,27 @@
+{
+  "bank": "llm-apis-questions",
+  "file": "senior.ts",
+  "withoutClaim": [],
+  "questions": [
+    {
+      "position": 90,
+      "questionKey": "v6Dn/TGIkF3O",
+      "setup": "A fixed-parameter eviction policy works well on your benchmark workload.",
+      "question": "What did a 2026 study find under workload mismatch?",
+      "correctAnswer": "Degradation of up to 2.7 times",
+      "wrongAnswers": [
+        "No change in performance",
+        "A small 5 percent gain",
+        "A crash of the cache"
+      ],
+      "claims": [
+        {
+          "id": "llm_apis-117",
+          "claim": "Parts of a prompt differ by up to 756 times in how often they are reused from a prefix cache: system prompts, user queries, tool outputs, responses and reasoning each behave differently. Eviction policies with fixed parameters can degrade by up to 2.7 times when the workload does not match them",
+          "grade": "moderate",
+          "boundary": "One 2026 study across heterogeneous serving workloads with open models. The abstract gives no metric for the 2.7 times"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "bank": "llm-apis-questions",
+  "file": "senior.ts",
+  "seed": "quiz-1234",
+  "questions": [
+    {
+      "position": 90,
+      "questionKey": "v6Dn/TGIkF3O",
+      "slots": {
+        "A": "e",
+        "B": "b",
+        "C": "c",
+        "D": "a"
+      },
+      "correct": "C",
+      "tags": [
+        "Caching & Reuse",
+        "Cache Eviction"
+      ],
+      "intent": {
+        "learningObjective": "Predict that a cache eviction policy with fixed parameters gets worse when the workload changes.",
+        "assessmentType": "prediction",
+        "intendedAudience": "a senior developer",
+        "requiredKnowledge": [
+          "what a prefix cache is",
+          "what an eviction policy does"
+        ],
+        "essentialContext": [
+          "the parameters of the policy are fixed",
+          "the policy works well on the benchmark workload",
+          "the workload is different from the benchmark"
+        ],
+        "misconceptionTested": "a policy that wins a benchmark also wins on each other workload",
+        "evidenceClaimIds": [
+          "llm_apis-117"
+        ]
+      }
+    }
+  ]
+}

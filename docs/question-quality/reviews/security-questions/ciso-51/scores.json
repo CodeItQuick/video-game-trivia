@@ -3,6 +3,7 @@
   "file": "ciso.ts",
   "rubricVersion": "rubric-1",
   "promptVersion": "reviewer-brief-7",
+  "scopePromptVersion": "evidence-scope-brief-1",
   "scores": [
     {
       "position": 51,

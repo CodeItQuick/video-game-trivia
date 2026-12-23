@@ -43,7 +43,7 @@ language rules only, and those checks run again.
 | 3 | `keying-a-bank-to-its-ledger` | The link from a question to its evidence | A ledger at L2 or better, and a bank | A `Questions` reference for each keyed claim, and the area in `ENABLED_AREAS` | `validate-citation-wiring.mjs` | Step 4 |
 | 4 | `sharpening-quiz-questions` | The words of a question and its answers | One bank file, and the claim that each question keys | The revised `RawQuestion` text of that file | The scripts of step 5 | Step 5 |
 | 5 | No skill | The deterministic checks | One bank file or folder | A count of flags for each check | See the list below | Step 6 |
-| 6 | `reviewing-question-clarity` | The blind review of a question | The blind form of a question, with no key | A review with a verdict: keep, reword, replace or escalate | The review itself | Step 4 for a reword or a replace, the user for an escalate, or the end for a keep |
+| 6 | `reviewing-question-clarity` | The blind review of a question | The blind form of a question, with no key | A review, a score and a verdict: keep, reword, replace or escalate | `verdict-reviews.mjs` | The revision loop for a reword or a replace, the user for an escalate, or the end for a keep |
 
 `reviewing-question-clarity` gives each question to a fresh agent that does not
 know the key. A question gets a second blind review when the first answer is not the
@@ -59,7 +59,12 @@ Before the explanation review, the "Evidence scope review" of the same skill als
 compares each question with the claim and the boundary of its ledger row.
 
 [The rubric](rubric.md) turns the two reviews into a score from 0 to 100. `score-reviews.mjs` of
-the same skill writes it, and compares a question with its earlier version.
+the same skill writes it, and compares a question with its earlier version. `verdict-reviews.mjs`
+gives the verdict from the score and from the critical defects.
+
+**The revision loop is steps 4 to 6 with a limit.** An author agent answers each finding, new agents
+review the draft, and `revision-loop.mjs` compares it with the original. After three failed
+drafts, the question goes to the user, and the bank keeps the original.
 
 `adding-a-quiz` is not on this route. It wires a bank into the app, and it does
 not change a question.

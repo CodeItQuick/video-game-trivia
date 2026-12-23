@@ -10,5 +10,6 @@
         { "name": "Natural language", "points": 5, "categories": ["consistent-style"] },
         { "name": "Resistance to guesses", "points": 5, "categories": ["guess-resistance"] }
     ],
-    "kept": { "minor": 0.8, "major": 0.4, "blocker": 0 }
+    "kept": { "minor": 0.8, "major": 0.4, "blocker": 0 },
+    "bands": { "keep": 90, "keepWithImprovements": 80, "reword": 70 }
 }

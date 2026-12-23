@@ -3,15 +3,16 @@ import { spawnSync } from 'node:child_process';
 import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { after, before, test } from 'node:test';
+import { afterEach, beforeEach, test } from 'node:test';
 import { fileURLToPath } from 'node:url';
 import { defending, defense, VALID } from './review.fixture.mjs';
-import { compareScores, rubricProblems, scoreOf } from './score-reviews.mjs';
+import { clearedReview, compareScores, rubricProblems, scoreOf } from './score-reviews.mjs';
 
 const SCRIPT = fileURLToPath(new URL('./score-reviews.mjs', import.meta.url));
 const REVEAL = fileURLToPath(new URL('./reveal-reviews.mjs', import.meta.url));
+const COMPARE = fileURLToPath(new URL('./compare-reviews.mjs', import.meta.url));
 const RUBRIC = JSON.parse(readFileSync(new URL('../../../../docs/question-quality/rubric.json', import.meta.url), 'utf8'));
-const ROW = { position: 3, questionKey: 'one', agreesWithKey: true, selectedAnswer: 'D', verdict: 'keep' };
+const ROW = { position: 3, questionKey: 'one', agreesWithKey: true, selectedAnswer: 'D', verdict: 'keep', contextFailures: [] };
 const PASSES = { questionKey: 'one', passes: true, flags: [], overstated: [], notes: [] };
 const finding = (category, severity, explanation = 'It is wrong.') => ({ part: 'setup', category, severity, explanation, recommendation: '' });
 const score = (review = {}, { row = {}, scope = PASSES } = {}) => scoreOf({ row: { ...ROW, ...row }, review: { ...VALID, ...review }, correct: 'D', scope }, RUBRIC);
@@ -95,7 +96,7 @@ test('a comparison leaves out a dimension that one side did not measure', () => 
     const then = scoreOf({ row: ROW, review: { ...VALID, findings: [finding('comprehension', 'major')] }, correct: 'D', scope: undefined }, RUBRIC);
 
     assert.deepEqual(compareScores(recordOf([then]), recordOf([score()])).changes, [
-        { position: 3, before: 73, after: 85, of: 85, changed: ['Question clarity 8 to 20'], notCompared: ['Evidence alignment'] },
+        { position: 3, before: 73, after: 85, of: 85, changed: ['Question clarity 8 to 20'], notCompared: ['Evidence alignment, because one side has no review of it'] },
     ]);
 });
 
@@ -106,9 +107,32 @@ test('a comparison of two rubric versions is refused', () => {
     assert.equal(changes, undefined);
 });
 
+test('a comparison leaves out the evidence when the versions of its brief differ', () => {
+    const overstated = score({}, { scope: { ...PASSES, overstated: [{ kind: 'cause', explanation: 'It is a link.' }] } });
+    const [change] = compareScores(recordOf([score()], { scopePromptVersion: 'brief-1' }), recordOf([overstated], { scopePromptVersion: 'brief-2' })).changes;
+
+    assert.deepEqual([change.before, change.after, change.of], [85, 85, 85]);
+    assert.deepEqual(change.notCompared, ['Evidence alignment, because the two sides have brief-1 and brief-2']);
+});
+
+test('a comparison names each question that only one side holds', () => {
+    const at = position => ({ ...score(), position });
+
+    assert.deepEqual(compareScores(recordOf([at(1), at(2)]), recordOf([at(2), at(4)])).unpaired, [{ position: 1, side: 'before' }, { position: 4, side: 'after' }]);
+});
+
+test('a review that an investigation rejected takes no points', () => {
+    const finding = { category: 'factual-correctness', severity: 'blocker' };
+    const odd = { row: { ...ROW, agreesWithKey: false }, review: { name: 'odd', findings: [finding] } };
+    const clean = { row: ROW, review: { name: 'clean', findings: [] } };
+
+    assert.equal(clearedReview(odd, clean).review.name, 'clean');
+    assert.deepEqual(clearedReview({ ...odd, row: ROW }, clean), { row: { ...ROW, agreesWithKey: true }, review: { name: 'odd', findings: [] } });
+});
+
 let folder;
 
-before(() => {
+beforeEach(() => {
     folder = mkdtempSync(join(tmpdir(), 'score-reviews-'));
     mkdirSync(join(folder, 'reviews'));
     const question = { position: 3, questionKey: VALID.questionKey, setup: '', question: 'Why?', answers: [] };
@@ -118,7 +142,7 @@ before(() => {
     spawnSync(process.execPath, [REVEAL, folder]);
 });
 
-after(() => rmSync(folder, { recursive: true, force: true }));
+afterEach(() => rmSync(folder, { recursive: true, force: true }));
 
 test('the command writes scores.json, and refuses to compare it with another version', () => {
     const other = join(folder, 'other');
@@ -133,4 +157,34 @@ test('the command writes scores.json, and refuses to compare it with another ver
     assert.equal(record.scores[0].score, 85);
     assert.equal(compared.status, 1);
     assert.match(compared.stderr, /the rubricVersion differs/);
+});
+
+test('the command refuses a scope folder with no result, and keeps scores.json', () => {
+    writeFileSync(join(folder, 'scores.json'), 'earlier');
+    const { status, stderr } = spawnSync(process.execPath, [SCRIPT, folder, '--scope', join(folder, 'typo')], { encoding: 'utf8' });
+
+    assert.equal(status, 1);
+    assert.match(stderr, /scope-results\.json: holds no result for a question/);
+    assert.equal(readFileSync(join(folder, 'scores.json'), 'utf8'), 'earlier');
+});
+
+test('scores.json names the version of the evidence scope brief', () => {
+    const scope = join(folder, 'scope');
+    mkdirSync(scope);
+    writeFileSync(join(scope, 'scope-results.json'), JSON.stringify({ promptVersion: 'evidence-scope-brief-2', results: [{ ...PASSES, questionKey: VALID.questionKey }] }));
+    spawnSync(process.execPath, [SCRIPT, folder]);
+    const record = JSON.parse(readFileSync(join(folder, 'scores.json'), 'utf8'));
+
+    assert.deepEqual([record.scopePromptVersion, record.scores[0].score], ['evidence-scope-brief-2', 100]);
+});
+
+test('a conflict that an investigation cleared gives the points of the review that counts', () => {
+    const investigation = { questionKey: VALID.questionKey, cause: 'odd-review', sameObjective: true, explanation: 'The first reader misread it.', fix: '' };
+    for (const name of ['second-reviews', 'investigations']) mkdirSync(join(folder, name));
+    writeFileSync(join(folder, 'reviews', '3.json'), JSON.stringify({ ...VALID, selectedAnswer: 'B', answerDefenses: defending(defense('B', 'defensible'), defense('D')), strongestCompetitor: 'D' }));
+    writeFileSync(join(folder, 'second-reviews', '3.json'), JSON.stringify(VALID));
+    writeFileSync(join(folder, 'investigations', '3.json'), JSON.stringify(investigation));
+    for (const script of [REVEAL, COMPARE, SCRIPT]) assert.equal(spawnSync(process.execPath, [script, folder]).status, 0);
+
+    assert.equal(JSON.parse(readFileSync(join(folder, 'scores.json'), 'utf8')).scores[0].score, 85);
 });

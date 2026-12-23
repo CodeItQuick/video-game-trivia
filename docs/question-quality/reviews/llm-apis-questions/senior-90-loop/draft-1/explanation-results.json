@@ -1,0 +1,15 @@
+{
+  "bank": "senior-90-loop",
+  "file": "draft-1.ts",
+  "results": [
+    {
+      "position": 1,
+      "questionKey": "OJWbrPK/VrZ/",
+      "explanationKey": "JcSp3ZmAr6Za",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "e",
+      "failures": []
+    }
+  ]
+}
