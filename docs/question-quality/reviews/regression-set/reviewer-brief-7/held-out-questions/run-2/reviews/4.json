@@ -1,0 +1,114 @@
+{
+  "questionKey": "Nwfa6CORFFHw",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A team is about to use a reward model to preference-tune a language model. Which unwanted preference of the reward model, reported by one 2024 study, must the team look for first?",
+  "inferredObjective": "The player knows that a reward model can score answers on style and not on correctness, and knows which style bias one particular 2024 study reported.",
+  "givenInformation": [
+    "A team audits a reward model.",
+    "The audit happens before the reward model is used for preference tuning.",
+    "The bias to check comes from a 2024 study."
+  ],
+  "explanationOnly": [
+    "The name and the authors of the 2024 study.",
+    "The size of the bias that the study measured."
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "Published 2024 work on expressed uncertainty reports that preference data and reward models penalize hedged answers, so tuning teaches the model to sound certain when it is wrong. This bias damages calibration, so an audit before tuning has a clear reason to check it.",
+  "confidence": 0.62,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    {
+      "text": "The 2024 study is the one about expressed certainty and uncertainty, and not the one about format bias.",
+      "kind": "missing",
+      "changesAnswer": true,
+      "resolvedBy": "The subject of the study, or what it measured: expressions of certainty or format features such as emojis and lists."
+    },
+    {
+      "text": "Preference tuning amplifies the biases of the reward model, so the audit looks for features that are not quality.",
+      "kind": "prior-knowledge",
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The 2024 study is the work on format bias in alignment, which reports that reward models and preference data favor patterns such as lists, bold text and emojis.",
+      "answer": "B",
+      "removedByText": false,
+      "resolvedBy": "The subject of the study, or the harm that the team wants to prevent, for example overconfident wrong answers."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "Human raters and reward models score hedged answers lower than certain ones. If the team tunes against this reward, the model learns to state wrong answers with certainty. A 2024 study reports this bias.",
+      "assumptions": ["The study is the one about expressed uncertainty."],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "The bias is documented in 2024 work, it applies to reward models, and it makes the tuned model less trustworthy.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "A 2024 study on format bias reports that reward models favor answers with emojis, lists and bold text, and that a policy can exploit this. A team that audits a reward model before tuning must check for it.",
+      "assumptions": ["The study is the one about format bias."],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "The bias is also documented in 2024 work on reward models, and nothing in the text says that a different study is meant.",
+      "resolvedBy": "The subject of the study, or the harm that the audit must prevent."
+    },
+    {
+      "answer": "C",
+      "argument": "Reward models favor surface format, and a code block is a surface format. A model can learn to add code blocks where none are necessary.",
+      "assumptions": ["The format bias extends to code blocks, and the study measured it."],
+      "contradictsScenario": false,
+      "standing": "edge-case",
+      "reason": "Code blocks are a plausible member of the format family, but I know of no 2024 study that is known for this bias. In code tasks a code block is also often correct.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "Reward models are trained mostly on English data, so they judge other languages less well. A multilingual product must check this.",
+      "assumptions": ["The product serves more than one language."],
+      "contradictsScenario": false,
+      "standing": "edge-case",
+      "reason": "The scenario does not mention more than one language. The multilingual work that I know reports lower accuracy outside English, which is not the same as a preference for English answers.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [],
+  "secondReadWords": ["per a 2024 study", "high stated confidence"],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "answers",
+      "category": "one-defensible-answer",
+      "severity": "blocker",
+      "explanation": "Answers A and B are both defensible. 2024 work reports a bias against expressed uncertainty, and other 2024 work on format bias reports that reward models favor emojis. A player who knows the format work picks B with a good reason.",
+      "recommendation": "Replace answer B with a preference that no reward model study reports. As an alternative, add the harm to the setup, for example that the team fears overconfident wrong answers after tuning."
+    },
+    {
+      "part": "question",
+      "category": "sufficient-information",
+      "severity": "major",
+      "explanation": "\"per a 2024 study\" does not say which study or what it measured. Several 2024 studies report reward model biases, and the choice of study changes the answer from A to B.",
+      "recommendation": "Say what the study measured, for example how raters score hedged answers against certain ones, in words that do not repeat answer A."
+    },
+    {
+      "part": "question",
+      "category": "practical-relevance",
+      "severity": "minor",
+      "explanation": "A real audit checks several biases. \"Which bias should the audit check, per a 2024 study?\" asks the player to recall one paper, and the setup gives no symptom or goal that makes one check matter more.",
+      "recommendation": "Give the setup one goal or symptom that makes one bias the check to do."
+    },
+    {
+      "part": "answer A",
+      "category": "comprehension",
+      "severity": "major",
+      "explanation": "\"high stated confidence\" needs a second read. It can mean an answer that sounds certain, or an answer that reports a high confidence number.",
+      "recommendation": "Use \"A preference for answers that sound certain\". This also gives the answer the same form as the other three."
+    }
+  ],
+  "verdict": "reword"
+}

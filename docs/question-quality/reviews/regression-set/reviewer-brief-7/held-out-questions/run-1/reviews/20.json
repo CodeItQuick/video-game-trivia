@@ -1,0 +1,140 @@
+{
+  "questionKey": "HvDlLKrCqvnl",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "People judge whether assertions written by an LLM are right. Their confidence is the same for every judgment. For which kind of assertion do they judge wrongly most often?",
+  "inferredObjective": "The player knows that human reviewers tend to accept plausible but wrong LLM output, and that reviewer confidence does not warn about it.",
+  "givenInformation": [
+    "The team reviews assertions that an LLM generated.",
+    "Reviewers feel equally sure about every verdict.",
+    "The question asks for the kind of assertion with the lowest reviewer accuracy."
+  ],
+  "explanationOnly": [
+    "The name of the study that measured reviewer accuracy.",
+    "The accuracy figures for correct and for incorrect assertions.",
+    "The confidence ratings that the reviewers gave."
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "A wrong assertion from an LLM usually looks plausible, and a reviewer tends to accept plausible output. A reviewer who leans to acceptance is right on correct assertions and wrong on incorrect ones. Equal confidence means that the reviewer gets no signal of the error.",
+  "confidence": 0.82,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    {
+      "text": "Reviewers err more often by acceptance of a wrong assertion than by rejection of a right one.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "Accuracy is the share of right verdicts within each kind of assertion.",
+      "kind": "prior-knowledge",
+      "changesAnswer": false,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The assertions are test assertions that a reviewer judges as correct or incorrect.",
+      "kind": "prior-knowledge",
+      "changesAnswer": false,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The question asks for a general research result, or for the result of this team. The text gives no accuracy data for either one.",
+      "kind": "missing",
+      "changesAnswer": true,
+      "resolvedBy": "A statement that the question asks what studies of reviewers found, or a fact about the team, such as that most of its verdicts are approvals."
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The question asks about this particular team, whose reviewers can be too strict and reject right assertions.",
+      "answer": "D",
+      "removedByText": false,
+      "resolvedBy": "A fact about which way the reviewers lean, or a statement that the question asks about reviewers in general."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "LLM output looks plausible, so reviewers approve it by default. That default is right for correct assertions and wrong for incorrect ones. The equal confidence hides the misses.",
+      "assumptions": [
+        "Reviewers lean to acceptance of generated code."
+      ],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "Acceptance of plausible generated output is a known pattern in review, and it puts the errors on the incorrect assertions.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "A short assertion gives little context, so a reviewer can skim it and miss that it checks too little.",
+      "assumptions": [
+        "Length drives review errors more than correctness does."
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "A short assertion is usually easier to check than a long one, and nothing in the setup points to length.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "Types can give a false sense of safety, so a reviewer checks the value in a typed assertion less carefully.",
+      "assumptions": [
+        "The assertions differ in the use of types.",
+        "Types lower the care of the reviewer."
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Type information normally helps a reviewer, and the setup does not mention types.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "Reviewers who distrust LLM output look for faults and reject assertions that are right. Their errors then fall on the correct assertions.",
+      "assumptions": [
+        "Reviewers lean to rejection of LLM output."
+      ],
+      "contradictsScenario": false,
+      "standing": "edge-case",
+      "reason": "It is correct only for a team that rejects too much, and the setup does not suggest such a team.",
+      "resolvedBy": "A fact about which way the reviewers lean."
+    }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [
+    {
+      "word": "least accurate",
+      "decidedBy": "The share of right verdicts for each kind of assertion. The text gives no measurement and does not say whose reviewers were measured.",
+      "isStated": false,
+      "changesAnswer": true,
+      "resolvedBy": "A statement that the question asks what studies of reviewers found, or a fact about which way this team errs."
+    }
+  ],
+  "secondReadWords": [
+    "Typed assertions",
+    "Where"
+  ],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "question",
+      "category": "sufficient-information",
+      "severity": "major",
+      "explanation": "\"Where are reviewers least accurate?\" does not say if it asks about this team or about reviewers in general. The setup gives only their confidence, and no fact about which way they err. A player who pictures a strict team can choose \"Correct assertions\".",
+      "recommendation": "Say in the question that it asks what studies of reviewers found, or add one fact to the setup that shows that the reviewers approve most assertions."
+    },
+    {
+      "part": "answer C",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "\"Typed assertions\" has more than one meaning: an assertion with type information, a type assertion in TypeScript, or an assertion that a person typed by hand.",
+      "recommendation": "Name the property directly, for example \"Assertions on types\"."
+    },
+    {
+      "part": "answers",
+      "category": "distractor-quality",
+      "severity": "major",
+      "explanation": "Only \"Correct assertions\" is a wrong answer that a person with some knowledge can pick. \"Short assertions\" and \"Typed assertions\" name properties that normally make review easier, and nothing in the setup points to length or types.",
+      "recommendation": "Change \"Short assertions\" to a kind that is plausibly hard to review, such as long or complex assertions."
+    }
+  ],
+  "verdict": "reword"
+}

@@ -1,0 +1,131 @@
+{
+  "questionKey": "tc91KRHgjf5w",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A study gives the rate at which commits from AI assistants introduce static analysis issues. A manager concludes from that rate alone that the assistants made the code worse than it was. The question asks which missing number is the first one necessary to check that conclusion.",
+  "inferredObjective": "The player sees that a rate without a baseline does not support a claim of change, and names the correct baseline: the same rate for commits that people write.",
+  "givenInformation": [
+    "A study ran static analysis on commits that AI coding assistants wrote.",
+    "For each of five assistants, more than 15 percent of the commits introduced at least one issue.",
+    "The manager reads only this result.",
+    "The manager claims that the assistants make the code of the team worse than before."
+  ],
+  "explanationOnly": [
+    "The number of assistants in the study is five.",
+    "The exact threshold is 15 percent."
+  ],
+  "selectedAnswer": "D",
+  "selectedReason": "\"Worse than before\" is a comparison, and the study gives only one side of it. The other side is the rate at which commits by people introduce the same type of issue. Without that rate, 15 percent can be higher, equal or lower than the earlier state.",
+  "confidence": 0.95,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    {
+      "text": "The manager's statement compares the code with assistants to the code before assistants.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "Before the assistants, people wrote the commits.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The rate for people is measured with the same static analysis on comparable commits.",
+      "kind": "prior-knowledge",
+      "changesAnswer": false,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The commits by people in answer D come from the manager's team or from the repositories of the study.",
+      "kind": "missing",
+      "changesAnswer": false,
+      "resolvedBy": "Words in answer D that name whose commits are counted"
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The question asks if the issues are serious enough to matter, so \"worse\" means more harm in production.",
+      "answer": "C",
+      "removedByText": true,
+      "resolvedBy": "The words \"worse than before\" ask for a comparison with an earlier state, and a production failure rate for assistant issues alone gives no earlier state."
+    },
+    {
+      "reading": "The question asks if the study applies to the manager's team, because the manager says \"our code\".",
+      "answer": "B",
+      "removedByText": true,
+      "resolvedBy": "The setup says that each of the five assistants is above 15 percent, so the mix of assistants does not change the result, and it still gives no comparison with before."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "An issue that a later commit removes does no lasting harm. If most issues are removed soon, the code base does not become worse over time.",
+      "assumptions": [
+        "\"Worse\" means the issues that stay in the code",
+        "The removal rate for issues from people is already known"
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "The removal rate describes only assistant issues. Without the rate for people, it cannot show a change from before, unless all issues are removed.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "The manager speaks about \"our code\", and the study covers five assistants. The result is about the team only if the team's assistant is in the data.",
+      "assumptions": [
+        "The assistants differ enough that the result does not apply to the team's assistant"
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "Each of the five assistants is above 15 percent, so the share of one assistant in the sample changes little. The number also gives no earlier state to compare with.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "Static analysis reports many issues that never hurt a user. The share that causes a production failure shows if the issues matter.",
+      "assumptions": [
+        "\"Worse\" means more production failures",
+        "The production failure rate before the assistants is already known"
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "The number measures the severity of assistant issues only. A claim of \"worse than before\" still needs the same measure for the earlier code.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "The claim is a comparison and the study gives one side. The rate for commits by people is the other side, and the claim cannot be tested without it.",
+      "assumptions": [
+        "People wrote the commits before the assistants",
+        "The same analysis is used for both groups"
+      ],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It is the only answer that supplies a baseline for \"worse than before\". The other numbers refine the assistant side and leave the comparison empty.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [
+    {
+      "word": "first",
+      "decidedBy": "The number without which the statement \"worse than before\" cannot be tested at all. The setup gives this criterion through the manager's quoted comparison.",
+      "isStated": true,
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "answer D",
+      "category": "sufficient-information",
+      "severity": "minor",
+      "explanation": "\"Commits by people\" does not say whose commits are counted. The manager speaks about \"our code\", and the study covers other repositories, so a careful player can ask if the baseline is the team or the study. The answer stays the best one in both cases.",
+      "recommendation": "Name the group in answer D, for example with \"commits by people in the same projects\"."
+    }
+  ],
+  "verdict": "keep"
+}

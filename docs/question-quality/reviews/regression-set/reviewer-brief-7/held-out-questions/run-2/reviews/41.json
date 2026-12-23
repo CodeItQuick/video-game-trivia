@@ -1,0 +1,153 @@
+{
+  "questionKey": "d4KWE6G8T3NN",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "An outsider with no credentials tries to put false memories into an agent's persistent memory. Which of four controls did a 2026 study find to block that attack?",
+  "inferredObjective": "The player knows that memory poisoning by an unauthenticated party is a provenance problem, and that authentication of each memory write blocks it, while a better model, a longer prompt or a content filter does not.",
+  "givenInformation": [
+    "The attacker has no credentials.",
+    "The attacker tries to plant memories in the long-term store of an agent.",
+    "A 2026 study tested 15 enterprise scenarios.",
+    "One control stopped the planted memories."
+  ],
+  "explanationOnly": [
+    "The study is from 2026.",
+    "The study tested 15 enterprise scenarios."
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "A party without credentials has no signing key. If the store accepts only writes with a valid signature, a forged memory is rejected, whatever its text says. A retrieval filter must judge content, so a plausible false memory can pass it. Model size and prompt length do not control who writes to the store.",
+  "confidence": 0.86,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    {
+      "text": "The attacker writes to the store directly or forges a write, and does not get the agent itself to save the false memory through a chat message or a document that the agent reads.",
+      "kind": "missing",
+      "changesAnswer": true,
+      "resolvedBy": "The path of the attack: a direct write to the store, or content that the agent reads and then saves with its own valid signature."
+    },
+    {
+      "text": "The system verifies the signature and rejects or ignores an entry without a valid one.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "An attacker without credentials does not hold a signing key.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "A content filter at retrieval misses some plausible false memories.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The false memories are already in the store, and the question asks which control keeps them from the agent at the time of use.",
+      "answer": "D",
+      "removedByText": false,
+      "resolvedBy": "Words that say that the control kept the attacker's entries out of the store."
+    },
+    {
+      "reading": "The attacker sends ordinary messages or documents, and the agent saves the false memory itself.",
+      "answer": "D",
+      "removedByText": false,
+      "resolvedBy": "A statement that the attacker writes to the store directly."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "The setup stresses that the attacker has no credentials. A signature ties each memory to an authorized writer, so the store can reject every forged entry without a judgment of its content.",
+      "assumptions": [
+        "The attacker writes to the store directly.",
+        "Signatures are verified and the attacker has no key."
+      ],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It is the only answer that acts on the one fact given about the attacker, the absence of credentials, and it works for any memory text.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "A more capable model can notice that a retrieved memory is suspicious or conflicts with other facts, and refuse to act on it.",
+      "assumptions": [
+        "The larger model detects false memories reliably."
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Model size does not control who writes to the store, and a plausible false memory gives the model nothing to detect.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "More instructions can tell the agent to distrust memories that change policy or that have no known source.",
+      "assumptions": [
+        "The model follows the instructions under attack.",
+        "The model can tell a planted memory from a real one."
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Length alone adds no access control, and prompt instructions are not a security boundary.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "Harm occurs only when a memory reaches the context. A check on each retrieval covers every path into the store, also a memory that the agent saved itself after it read hostile content.",
+      "assumptions": [
+        "The filter identifies planted entries reliably.",
+        "The attack goes through the agent's own write path, or the entries are already in the store."
+      ],
+      "contradictsScenario": false,
+      "standing": "edge-case",
+      "reason": "It is better than a signature only when the agent itself signs the false memory. The words 'without credentials' suggest an unauthorized writer instead, and a content filter can miss plausible text.",
+      "resolvedBy": "The path of the attack."
+    }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "secondReadWords": [
+    "stopped the planted memories"
+  ],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "setup",
+      "category": "sufficient-information",
+      "severity": "major",
+      "explanation": "'An attacker without credentials tries to plant memories' does not say how. If the attacker writes to the store directly, a signature blocks the entry. If the attacker sends a message or a document that the agent then saves, the agent signs the false memory itself and 'Sign each write' does not help. A player who knows this second attack has a reason to pick 'Filter each retrieval'.",
+      "recommendation": "Add the attack path to the setup, for example that the attacker writes entries directly to the store."
+    },
+    {
+      "part": "question",
+      "category": "comprehension",
+      "severity": "major",
+      "explanation": "'stopped the planted memories' has two meanings: the memories did not enter the store, or memories already in the store did not affect the agent. 'planted' suggests that they are already there, which points to answer D, while the setup says that the attacker only 'tries to plant' them.",
+      "recommendation": "Say what was stopped, for example that the control kept the attacker's entries out of the store."
+    },
+    {
+      "part": "answers",
+      "category": "distractor-quality",
+      "severity": "major",
+      "explanation": "Only 'Filter each retrieval' is a wrong answer that a person with some knowledge can pick. 'Use larger model' and 'Lengthen system prompt' do not control who writes to the store, and this person sees that at once.",
+      "recommendation": "Replace answer B or answer C with a control on the memory store that teams use and that does not verify the writer, such as encryption of the store."
+    },
+    {
+      "part": "setup",
+      "category": "brevity",
+      "severity": "minor",
+      "explanation": "'A 2026 study tested 15 enterprise scenarios.' adds no fact that the answer needs. The year and the count do not help a player to choose between the controls.",
+      "recommendation": "Move the year and the scenario count to the explanation."
+    },
+    {
+      "part": "answer B",
+      "category": "consistent-style",
+      "severity": "minor",
+      "explanation": "'Use larger model' lacks the article 'a' and reads as clipped text. 'Sign each write' and 'Filter each retrieval' are complete phrases.",
+      "recommendation": "Write 'Use a larger model'."
+    }
+  ],
+  "verdict": "reword"
+}

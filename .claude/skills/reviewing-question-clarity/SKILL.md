@@ -293,6 +293,13 @@ before you keep it:
    A fifth grader read the reviews of `reviewer-brief-7` on 2026-12-22: 10 of 11, with 9 in `findings`.
 4. Count the verdict `keep` in each set. See the table.
 
+5. Measure it on the regression set, two runs or more for each version:
+
+   - Pick the questions of `docs/question-quality/fixtures/held-out-questions.ts` by position, and use the same positions and the same `--seed` for each run and each version. Do steps 2 to 5 for each run, in the folder `docs/question-quality/reviews/regression-set/<version>/held-out-questions/run-<n>`.
+   - Do not read the held-out questions. Let a script write each filled brief to a file, and tell each agent to read only that file.
+   - Run `node .claude/skills/reviewing-question-clarity/scripts/measure-reviews.mjs --prepare <run folder>`. Give `references/grader-brief.md` to one fresh agent for each run. It reads `grading.json` and writes `grades.json`.
+   - Run the same script on the folder of the version, or on the folders of the old and the new version. The last lines then show the change in known defects found, apart from the change in warnings that state no known defect. Keep a new brief only when the first number grows by more than the spread between the runs.
+
 A change to `references/objective-brief.md` is a new `OBJECTIVE_PROMPT_VERSION`.
 Swap the written objective of some questions in a copy of `objectives.json`, and
 count how many swaps the new brief flags. `objective-brief-1` flagged 5 of 5, and

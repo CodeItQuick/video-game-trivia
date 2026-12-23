@@ -1,0 +1,135 @@
+{
+  "questionKey": "JdglrxN2nW4o",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "In some unnamed measurement of a code model that can ask clarifying questions, how did accuracy change as the model asked more often: linearly, down then up, fast then slow, or not at all?",
+  "inferredObjective": "The player knows that more clarifying questions give diminishing accuracy gains, so a jump from three to ten questions per task buys little.",
+  "givenInformation": [
+    "The model is a 7B code model.",
+    "The plan raises the question budget from three to ten per task.",
+    "Somebody plotted accuracy against clarification rate."
+  ],
+  "explanationOnly": [
+    "The name of the study, its benchmark and its models",
+    "The accuracy values at each clarification rate",
+    "The reason that the first questions remove most of the ambiguity"
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "The first clarifying questions remove most of the ambiguity in a task, and later ones add less. That gives a curve that rises fast and then flattens, which is a log shape. It also makes the setup useful, because it argues against a jump to ten questions.",
+  "confidence": 0.75,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    {
+      "text": "The question refers to a measurement in which accuracy rose with the clarification rate and the gain became smaller.",
+      "kind": "missing",
+      "changesAnswer": true,
+      "resolvedBy": "The study or experiment that the past tense 'did' refers to, with the models and tasks that it measured"
+    },
+    {
+      "text": "'Clarification rate' measures the same thing as the question budget per task, or moves with it.",
+      "kind": "missing",
+      "changesAnswer": true,
+      "resolvedBy": "A definition of clarification rate: the share of tasks or turns with a question, or the number of questions per task"
+    },
+    {
+      "text": "The first clarifying questions carry most of the useful information.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The question asks about a small 7B model that cannot use the answers to its questions, so more questions do not change its accuracy.",
+      "answer": "D",
+      "removedByText": false,
+      "resolvedBy": "A statement that the measured models gained accuracy from clarification, or the size of the measured models"
+    },
+    {
+      "reading": "Clarification rate is the share of tasks on which the model asks at all, so each extra task with a question adds an equal gain.",
+      "answer": "A",
+      "removedByText": false,
+      "resolvedBy": "A definition of clarification rate in the text"
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "If clarification rate is the share of underspecified tasks on which the model asks, and each question repairs one task with the same chance, accuracy rises in proportion to the rate.",
+      "assumptions": [
+        "Clarification rate is a share of tasks, not a number of questions per task",
+        "The gain for each clarified task is constant"
+      ],
+      "contradictsScenario": false,
+      "standing": "edge-case",
+      "reason": "The setup counts questions per task, and repeated questions on one task usually give less each time. A constant gain needs a definition of the rate that the setup does not suggest.",
+      "resolvedBy": "A definition of clarification rate"
+    },
+    {
+      "answer": "B",
+      "argument": "A few poor questions distract a small model and lower its accuracy, and only many questions give enough detail to recover the loss.",
+      "assumptions": [
+        "The first questions do harm",
+        "Later questions do more good than the first ones"
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "The first questions usually remove the largest ambiguity, so an early fall and a late rise is the reverse of the usual pattern. If too many questions do harm, the curve is an inverted U, which is not offered.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "The first answers settle the main ambiguity in the requirement, and each later question finds less that is still open. Accuracy rises fast and then flattens, so the move from three to ten gives little.",
+      "assumptions": [
+        "The measured models can use the answers that they get",
+        "Clarification rate moves with the number of questions"
+      ],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "Diminishing returns is the usual pattern for added information on a fixed task, and it is the only offered shape that explains why the size of the budget matters.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "A 7B code model often does not use new dialogue turns well, so more questions leave its accuracy unchanged.",
+      "assumptions": [
+        "The measured models do not gain from the answers to their questions"
+      ],
+      "contradictsScenario": false,
+      "standing": "edge-case",
+      "reason": "It is correct only if the model ignores the clarifications. Answers to questions about an ambiguous task normally help at least at the start.",
+      "resolvedBy": "The measured effect of clarification for a model of this size"
+    }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "secondReadWords": [
+    "clarification rate",
+    "question budget",
+    "did ... take"
+  ],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "question",
+      "category": "sufficient-information",
+      "severity": "major",
+      "explanation": "'What shape did accuracy against clarification rate take?' uses the past tense for a measurement that the text never introduces. The player does not know which experiment, models or tasks gave the curve, and must guess that the measured models gained from clarification. If they did not, the answer is the flat line.",
+      "recommendation": "Add one phrase that says what was measured, for example that a study varied how often code models asked clarifying questions on underspecified tasks."
+    },
+    {
+      "part": "question",
+      "category": "comprehension",
+      "severity": "major",
+      "explanation": "The setup speaks of a 'question budget' per task, and the question speaks of 'clarification rate'. The text does not define the rate or connect the two. It can be the share of tasks with a question or the number of questions per task, and the first meaning supports a straight line. 'Question budget' also needs a second read, because it does not say that the model asks the questions.",
+      "recommendation": "Use one term in both places, such as clarifying questions asked per task, and say that the model asks them."
+    },
+    {
+      "part": "question",
+      "category": "practical-relevance",
+      "severity": "minor",
+      "explanation": "The setup gives a decision, a raise 'from three to ten per task', but the question asks only for the remembered shape of a plot. The player does not have to say what the raise gains.",
+      "recommendation": "Ask what the raise from three to ten is likely to do to accuracy, and let the answers state the effect."
+    }
+  ],
+  "verdict": "reword"
+}

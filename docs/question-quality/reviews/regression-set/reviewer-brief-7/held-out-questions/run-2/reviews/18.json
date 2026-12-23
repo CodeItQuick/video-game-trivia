@@ -1,0 +1,125 @@
+{
+  "questionKey": "tc91KRHgjf5w",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A study says that more than 15 percent of the commits from each of five AI assistants introduce a static analysis issue. A manager concludes that the assistants make our code worse than it was. Which missing number is the first one that you need to check that conclusion?",
+  "inferredObjective": "The player sees that a rate for one group does not support a claim of 'worse' without the rate for the comparison group, which is code that people write.",
+  "givenInformation": [
+    "Static analysis ran on commits that AI coding assistants wrote.",
+    "For each of five assistants, more than 15 percent of the commits introduced at least one issue.",
+    "The manager reads only this result.",
+    "The manager claims that the assistants make our code worse than before."
+  ],
+  "explanationOnly": [
+    "The number of assistants is five.",
+    "The exact rate is more than 15 percent."
+  ],
+  "selectedAnswer": "D",
+  "selectedReason": "'Worse than before' is a comparison. The result gives the rate for assistant commits only. The rate for commits by people is the other side of the comparison, and without it 15 percent can be better, equal or worse.",
+  "confidence": 0.96,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    {
+      "text": "The claim compares code from assistants with an earlier state.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "Before the assistants, people wrote the commits.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The rate for people comes from the same static analysis and from comparable projects.",
+      "kind": "missing",
+      "changesAnswer": false,
+      "resolvedBy": "A phrase in answer D that names whose commits are counted, for example people in the same projects."
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "First check that the study applies to our team, because the manager says 'our code'.",
+      "answer": "B",
+      "removedByText": true,
+      "resolvedBy": "The question asks for the number that tests the statement, and the statement says 'worse than before'. The share from our assistant gives no comparison with before."
+    },
+    {
+      "reading": "'Worse' means more harm to users, so the severity of the issues comes first.",
+      "answer": "C",
+      "removedByText": true,
+      "resolvedBy": "The statement says 'worse than before'. A failure rate for assistant issues alone still has no earlier value to compare with."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "An issue that a later commit removes does no lasting harm. If most issues go away, the code base does not get worse over time.",
+      "assumptions": [
+        "The manager means the lasting state of the code.",
+        "The rate at which issues from people are removed is already known."
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "The share of removed issues describes assistant code only. It does not show if the code is worse than the code that people wrote before.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "The manager speaks about our code, and the study looks at other code. If none of the commits come from our assistant, the result can fail to apply to us.",
+      "assumptions": [
+        "The five assistants differ enough that the result does not transfer."
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The setup says that each of the five assistants passed 15 percent, so the mix of assistants matters little. The share also gives no comparison with the time before.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "Static analysis reports many trivial issues. The share that causes a production failure shows if the issues matter at all.",
+      "assumptions": [
+        "'Worse' means more production failures.",
+        "The failure rate for code by people is already known."
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "This number measures how serious the issues are. It still covers one group only, so it cannot show 'worse than before'.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "A claim of 'worse than before' needs the rate from before. People wrote the commits before, so their rate of the same issues is the baseline.",
+      "assumptions": [
+        "People wrote the commits before the assistants came.",
+        "The same type of issue is counted for both groups."
+      ],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It is the only answer that gives the second side of the comparison in the statement. The words 'such an issue' keep the measure the same.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [
+    {
+      "word": "first",
+      "decidedBy": "The number without which the statement 'worse than before' cannot be tested at all. The other numbers refine the result after the comparison exists.",
+      "isStated": true,
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "answer D",
+      "category": "sufficient-information",
+      "severity": "minor",
+      "explanation": "'Commits by people' does not say which people. The manager speaks about 'our code', and the study covers other code, so the baseline can be the people in the study or the people on the team. The answer stays the best one in both cases.",
+      "recommendation": "Name the group in a few words, for example 'commits by people in the same projects'."
+    }
+  ],
+  "verdict": "keep"
+}

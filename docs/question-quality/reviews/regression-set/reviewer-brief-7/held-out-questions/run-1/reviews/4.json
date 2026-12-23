@@ -1,0 +1,130 @@
+{
+  "questionKey": "Nwfa6CORFFHw",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A team will use a reward model to tune a language model on preferences. Which unwanted preference of the reward model, reported by some study from 2024, must the team test for first?",
+  "inferredObjective": "The player knows that reward models and the preference data behind them can reward how certain an answer sounds, and not only how correct it is, so an audit must test for that.",
+  "givenInformation": [
+    "A team audits a reward model.",
+    "The audit occurs before the reward model is used for preference tuning.",
+    "A 2024 study reports the bias that the question asks for."
+  ],
+  "explanationOnly": [
+    "The year of the study. It does not identify the study, so it does not help the player to select an answer."
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "Work from 2024 on expressed uncertainty reports that preference data and reward models penalize hedged answers and favor confident ones. This bias also has the most serious effect, because tuning on it teaches the model to be overconfident. Emoji preference is a close second, because 2024 work on format bias reports it too.",
+  "confidence": 0.68,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    {
+      "text": "The 2024 study is one about expressed certainty and uncertainty, not one about format bias.",
+      "kind": "missing",
+      "changesAnswer": true,
+      "resolvedBy": "The subject or the name of the study, or what it measured in the reward model."
+    },
+    {
+      "text": "A reward model can prefer a surface feature of an answer over its correctness, and tuning then amplifies that feature.",
+      "kind": "prior-knowledge",
+      "changesAnswer": false,
+      "resolvedBy": ""
+    },
+    {
+      "text": "\"Stated confidence\" means the certainty that the text of the scored answer expresses, not a confidence score of the reward model.",
+      "kind": "prior-knowledge",
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The question asks for a format bias of reward models that a 2024 study reported, such as a preference for lists, bold text or emojis.",
+      "answer": "B",
+      "removedByText": false,
+      "resolvedBy": "A statement in the question that the study measured how answers express certainty, or an option B that no 2024 study supports."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "2024 work on expressed uncertainty found that the preference data and reward models used for alignment disfavor hedged text. A reward model with this bias teaches the tuned model to sound certain when it is wrong, so the audit must check it.",
+      "assumptions": [
+        "The study is the one about expressed uncertainty.",
+        "Stated confidence is a property of the scored answer."
+      ],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "The bias is reported in 2024 work, it applies to reward models, and it harms the result of preference tuning.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "2024 work on format bias in alignment found that reward models and preference data favor responses with lists, bold text and emojis. A policy can exploit that preference with no gain in quality, so the audit must check it.",
+      "assumptions": [
+        "The study is the one about format bias."
+      ],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "Emoji preference is also a reward model bias that 2024 work reports. The text gives no fact that makes it a worse answer to \"per a 2024 study\".",
+      "resolvedBy": "The subject of the study, or a different option B."
+    },
+    {
+      "answer": "C",
+      "argument": "Reward models react to format, and a code block is a visible format element that can look like effort. An audit can compare the scores of the same content with and without code blocks.",
+      "assumptions": [
+        "The study on format bias included code blocks as a main result."
+      ],
+      "contradictsScenario": false,
+      "standing": "edge-case",
+      "reason": "The check is sensible for a coding assistant, but the scenario names no coding use, and I know of no 2024 study with code blocks as the main result.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "Most preference data is in English, so a reward model can score other languages less reliably. A team with users in many languages must check that.",
+      "assumptions": [
+        "The tuned model serves more than one language."
+      ],
+      "contradictsScenario": false,
+      "standing": "edge-case",
+      "reason": "The scenario does not mention more than one language, so this check matters only in circumstances that it does not suggest.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [],
+  "secondReadWords": [
+    "high stated confidence"
+  ],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "answer B",
+      "category": "one-defensible-answer",
+      "severity": "blocker",
+      "explanation": "\"A preference for answers with emojis\" is also a reward model bias that 2024 work on format bias in alignment reports. A player who knows that work selects B and is correct under the words \"per a 2024 study\".",
+      "recommendation": "Replace the emoji option with a preference that no published study reports for reward models."
+    },
+    {
+      "part": "question",
+      "category": "sufficient-information",
+      "severity": "major",
+      "explanation": "\"per a 2024 study\" does not say which study or what it measured. More than one 2024 study reports a reward model bias, so the player must guess the study, and the guess changes the answer.",
+      "recommendation": "Replace \"per a 2024 study\" with the subject of the study, for example that it examined how answers express certainty, or remove the phrase and state the harm that the audit must prevent."
+    },
+    {
+      "part": "answer A",
+      "category": "comprehension",
+      "severity": "major",
+      "explanation": "\"high stated confidence\" does not say whose confidence it is. It can be the certainty that the scored answer expresses, or a confidence value from the reward model. I read it twice.",
+      "recommendation": "Name the owner of the confidence: \"A preference for answers that sound certain\"."
+    },
+    {
+      "part": "answers",
+      "category": "consistent-style",
+      "severity": "minor",
+      "explanation": "B, C and D start with \"A preference for answers\", and A starts with \"A preference for high stated confidence\". A is the only option with a different pattern.",
+      "recommendation": "Start option A with \"A preference for answers\" too."
+    }
+  ],
+  "verdict": "reword"
+}
