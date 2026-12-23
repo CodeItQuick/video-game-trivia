@@ -16,6 +16,7 @@ const reviewedQuestions = [
         "source": "domain/src/ai-workflow-questions/junior.ts#48",
         "matchConfidence": "medium",
         "confirmedByUser": true,
+        "verdict": "reword",
         "defects": [
             {
                 "text": "A statistical term with no explanation",
@@ -53,6 +54,7 @@ const reviewedQuestions = [
         "source": "domain/src/context-retrieval-questions/junior.ts#26",
         "matchConfidence": "low",
         "confirmedByUser": true,
+        "verdict": "reword",
         "defects": [
             {
                 "text": "Distractors that have no relation to the question",
@@ -90,6 +92,7 @@ const reviewedQuestions = [
         "source": "domain/src/llm-fundamentals-questions/mid.ts#89",
         "matchConfidence": "high",
         "confirmedByUser": true,
+        "verdict": "reword",
         "defects": [
             {
                 "text": "No training cutoff, and too little to diagnose from",
@@ -127,6 +130,7 @@ const reviewedQuestions = [
         "source": "domain/src/prompting-questions/mid.ts#50",
         "matchConfidence": "medium",
         "confirmedByUser": true,
+        "verdict": "reword",
         "defects": [
             {
                 "text": "An abstract term with no definition",
@@ -169,6 +173,7 @@ const reviewedQuestions = [
         "source": "domain/src/agentic-coding-questions/senior.ts#37",
         "matchConfidence": "high",
         "confirmedByUser": true,
+        "verdict": "reword",
         "defects": [
             {
                 "text": "No statement of what was logged",
@@ -206,6 +211,7 @@ const reviewedQuestions = [
         "source": "domain/src/llm-evaluation-questions/senior.ts#58",
         "matchConfidence": "high",
         "confirmedByUser": true,
+        "verdict": "reword",
         "defects": [
             {
                 "text": "A benchmark that is not identified",
@@ -248,6 +254,7 @@ const reviewedQuestions = [
         "source": "domain/src/agent-specs-questions/staff.ts#14",
         "matchConfidence": "medium",
         "confirmedByUser": true,
+        "verdict": "reword",
         "defects": [
             {
                 "text": "Answers too short to carry their meaning",
@@ -285,6 +292,7 @@ const reviewedQuestions = [
         "source": "domain/src/ai-code-review-questions/staff.ts#32",
         "matchConfidence": "high",
         "confirmedByUser": true,
+        "verdict": "reword",
         "defects": [
             {
                 "text": "A scenario with tests that pass, on evidence about tests that fail",
@@ -322,6 +330,7 @@ const reviewedQuestions = [
         "source": "domain/src/ai-governance-questions/staff.ts#10",
         "matchConfidence": "high",
         "confirmedByUser": true,
+        "verdict": "reword",
         "defects": [
             {
                 "text": "Absolute words in the wrong answers only",
@@ -364,6 +373,7 @@ const reviewedQuestions = [
         "source": "domain/src/vibe-coding-questions/staff.ts#57",
         "matchConfidence": "high",
         "confirmedByUser": true,
+        "verdict": "reword",
         "defects": [
             {
                 "text": "A scenario that adds nothing",

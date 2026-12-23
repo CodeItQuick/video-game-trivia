@@ -1,0 +1,144 @@
+{
+  "bank": "security-questions",
+  "file": "penetration-tester.ts",
+  "rubricVersion": "rubric-1",
+  "promptVersion": "reviewer-brief-7",
+  "scores": [
+    {
+      "position": 30,
+      "questionKey": "S7wjlxpdhtVk",
+      "rubricVersion": "rubric-1",
+      "score": 74,
+      "verdict": "reword",
+      "dimensions": [
+        {
+          "name": "Question clarity",
+          "points": 20,
+          "of": 20,
+          "reasons": []
+        },
+        {
+          "name": "Sufficient context",
+          "points": 6,
+          "of": 15,
+          "reasons": [
+            "major: setup: The setup says that length policies 'gave stronger and more usable passwords' and does not say than what. The studies are also not identified. The player must guess the baseline and the experiments, and a different baseline makes a different range plausible.",
+            "major: assumption-missing: The studies are the experiments that compared 12-character and 16-character minimums with an 8-character composition policy.",
+            "major: assumption-missing: The comparison baseline is a short policy of about 8 characters with required character classes.",
+            "major: comparison-undecided: stronger and more usable: The baseline policy that the length policies were compared with"
+          ]
+        },
+        {
+          "name": "Exactly one defensible answer",
+          "points": 20,
+          "of": 20,
+          "reasons": []
+        },
+        {
+          "name": "Distractor quality",
+          "points": 10,
+          "of": 10,
+          "reasons": []
+        },
+        {
+          "name": "Practical relevance",
+          "points": 8,
+          "of": 10,
+          "reasons": [
+            "minor: question: 'Which minimum lengths did the studied policies use?' asks the player to recall a parameter of an experiment. The setup gives the player a new standard, but the question does not ask for the minimum that this standard must set."
+          ]
+        },
+        {
+          "name": "Evidence alignment",
+          "points": 0,
+          "of": 15,
+          "isUnmeasured": true,
+          "reasons": [
+            "No evidence scope review of these words exists, so nothing shows that the key agrees with its evidence."
+          ]
+        },
+        {
+          "name": "Natural language",
+          "points": 5,
+          "of": 5,
+          "reasons": []
+        },
+        {
+          "name": "Resistance to guesses",
+          "points": 5,
+          "of": 5,
+          "reasons": []
+        }
+      ]
+    },
+    {
+      "position": 87,
+      "questionKey": "RX84iBGQ0b/V",
+      "rubricVersion": "rubric-1",
+      "score": 52,
+      "verdict": "replace",
+      "dimensions": [
+        {
+          "name": "Question clarity",
+          "points": 8,
+          "of": 20,
+          "reasons": [
+            "major: setup: \"One lower limit for the common phishing susceptibility\" needs a second read. It can mean the minimum that most studies find, or the best result that training reaches. The second reading leads to answer A."
+          ]
+        },
+        {
+          "name": "Sufficient context",
+          "points": 0,
+          "of": 15,
+          "reasons": [
+            "blocker: question: The question asks which limit \"the review\" gives, but the setup says only \"a systematic review\". It does not say what the review measured or which programmes it covers. A person who knows that long programmes report about 3 percent and that other studies report 10 percent or more cannot know which figure this review gives.",
+            "major: assumption-missing: The unnamed review reports a minimum near 10 percent and not near 3 percent.",
+            "major: assumption-missing: Susceptibility means the share of people who click or give data in one test, and not the share who report or open a message.",
+            "major: comparison-undecided: lower limit: The minimum of the range that the unnamed review calls common."
+          ]
+        },
+        {
+          "name": "Exactly one defensible answer",
+          "points": 20,
+          "of": 20,
+          "reasons": []
+        },
+        {
+          "name": "Distractor quality",
+          "points": 10,
+          "of": 10,
+          "reasons": []
+        },
+        {
+          "name": "Practical relevance",
+          "points": 4,
+          "of": 10,
+          "reasons": [
+            "major: question: \"Which lower limit does the review give?\" asks for a number to recall. The setup has a real decision, the removal of the email filtering, but the question does not use it. With thousands of messages, one in 100 and one in 10 both argue to keep the filtering, so the number does not change the decision."
+          ]
+        },
+        {
+          "name": "Evidence alignment",
+          "points": 0,
+          "of": 15,
+          "isUnmeasured": true,
+          "reasons": [
+            "No evidence scope review of these words exists, so nothing shows that the key agrees with its evidence."
+          ]
+        },
+        {
+          "name": "Natural language",
+          "points": 5,
+          "of": 5,
+          "reasons": []
+        },
+        {
+          "name": "Resistance to guesses",
+          "points": 5,
+          "of": 5,
+          "reasons": []
+        }
+      ]
+    }
+  ]
+}

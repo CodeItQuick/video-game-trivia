@@ -1,0 +1,67 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "staff.ts",
+  "rubricVersion": "rubric-1",
+  "promptVersion": "reviewer-brief-7",
+  "scores": [
+    {
+      "position": 5,
+      "questionKey": "H0kXMGv7TX+/",
+      "rubricVersion": "rubric-1",
+      "score": 96,
+      "verdict": "keep",
+      "dimensions": [
+        {
+          "name": "Question clarity",
+          "points": 16,
+          "of": 20,
+          "reasons": [
+            "minor: setup: The sentence \"A 2026 study scored the apps of six such platforms\" and the figure \"no platform scored above 60 percent on engineering quality\" are not necessary for the answer. The one-person demo and the many customers on the first day decide it."
+          ]
+        },
+        {
+          "name": "Sufficient context",
+          "points": 15,
+          "of": 15,
+          "reasons": []
+        },
+        {
+          "name": "Exactly one defensible answer",
+          "points": 20,
+          "of": 20,
+          "reasons": []
+        },
+        {
+          "name": "Distractor quality",
+          "points": 10,
+          "of": 10,
+          "reasons": []
+        },
+        {
+          "name": "Practical relevance",
+          "points": 10,
+          "of": 10,
+          "reasons": []
+        },
+        {
+          "name": "Evidence alignment",
+          "points": 15,
+          "of": 15,
+          "reasons": []
+        },
+        {
+          "name": "Natural language",
+          "points": 5,
+          "of": 5,
+          "reasons": []
+        },
+        {
+          "name": "Resistance to guesses",
+          "points": 5,
+          "of": 5,
+          "reasons": []
+        }
+      ]
+    }
+  ]
+}

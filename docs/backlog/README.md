@@ -45,6 +45,20 @@ then a summary table for the tickets in that file. This file is the index.
 
 ---
 
+## Initiatives
+
+An initiative is a group of open epics with one purpose. The **Initiative** field on
+the Dev Drills project shows it. The sync script does not set that field, so set it
+by hand when an epic is filed. E84 only moves the lessons: no open epic improves them.
+
+| Initiative | Epics |
+|------------|-------|
+| Content in the database | E82, E83, E84, E85 |
+| Better questions | E75, E76, E97, E98, E99, E100, E101, E102, E103 |
+| Automated maintenance | E104 |
+
+---
+
 ## Epics
 
 | ID | Epic | Description | File |

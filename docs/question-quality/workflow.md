@@ -58,6 +58,9 @@ question until that review approves its present words and evidence claims.
 Before the explanation review, the "Evidence scope review" of the same skill also sees the key. It
 compares each question with the claim and the boundary of its ledger row.
 
+[The rubric](rubric.md) turns the two reviews into a score from 0 to 100. `score-reviews.mjs` of
+the same skill writes it, and compares a question with its earlier version.
+
 `adding-a-quiz` is not on this route. It wires a bank into the app, and it does
 not change a question.
 
@@ -75,6 +78,7 @@ Run each command from the repository root. `S` is
 | Answer shape | `node $S/option-parallelism.mjs <bank>` | A key with a different grammar from the wrong answers |
 | Stem | `node $S/stem-stats.mjs <bank>` | A question sentence that is too long |
 | Rules | `node domain/scripts/question-rules.mjs [<bank> ...]` | Each rule with an id, such as QQ001 for two answers that are the same |
+| Guesses | `node domain/scripts/guess-keys.mjs [<bank> ...]` | How often thirteen guessing strategies find the key from the answers alone. It never exits 1 |
 | Ledger | `node .claude/skills/evidence-based-practice-questions/scripts/validate-ledger.mjs docs/research/practice/<area>.md` | The ledger and its references |
 | Citations | `npm run check:citations` | Each reference resolves to a question |
 | Build | `cd domain && npm test -- --run && npm run build && npm run lint` | The `RawQuestion` shape |

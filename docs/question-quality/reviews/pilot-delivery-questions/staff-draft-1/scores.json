@@ -1,0 +1,140 @@
+{
+  "bank": "pilot-delivery-questions",
+  "file": "staff.ts",
+  "rubricVersion": "rubric-1",
+  "promptVersion": "reviewer-brief-7",
+  "scores": [
+    {
+      "position": 24,
+      "questionKey": "POJ3G2JWmOG3",
+      "rubricVersion": "rubric-1",
+      "score": 52,
+      "verdict": "replace",
+      "dimensions": [
+        {
+          "name": "Question clarity",
+          "points": 8,
+          "of": 20,
+          "reasons": [
+            "major: setup: The sentence 'The survey reported their share as a lower limit' needs a second read. It does not say why the number is a lower limit, and 'Which lower limit' in the question is an unusual way to ask for 'at least what percentage'.",
+            "minor: setup: The year '2019' and '398 responses' do not help a player to choose an answer."
+          ]
+        },
+        {
+          "name": "Sufficient context",
+          "points": 0,
+          "of": 15,
+          "reasons": [
+            "blocker: question: The question asks 'Which lower limit did the survey report', but the text does not name the survey or say how it counted a respondent. The share can be per respondent for any requirement, or per quality attribute. A person who knows requirements work can defend 7, 22 or 75 percent, and can get the question wrong without a gap in practical knowledge.",
+            "major: assumption-missing: The share is a noticeable minority and not a large majority. The text does not name the survey or say how it counted a respondent, so a person who knows the subject cannot derive the number."
+          ]
+        },
+        {
+          "name": "Exactly one defensible answer",
+          "points": 20,
+          "of": 20,
+          "reasons": []
+        },
+        {
+          "name": "Distractor quality",
+          "points": 10,
+          "of": 10,
+          "reasons": []
+        },
+        {
+          "name": "Practical relevance",
+          "points": 4,
+          "of": 10,
+          "reasons": [
+            "major: question: The question asks for one published percentage to recall. No decision at work depends on whether the floor is 7 or 22 percent, and the setup already gives away the useful lesson, that people leave important quality requirements undocumented."
+          ]
+        },
+        {
+          "name": "Evidence alignment",
+          "points": 0,
+          "of": 15,
+          "isUnmeasured": true,
+          "reasons": [
+            "No evidence scope review of these words exists, so nothing shows that the key agrees with its evidence."
+          ]
+        },
+        {
+          "name": "Natural language",
+          "points": 5,
+          "of": 5,
+          "reasons": []
+        },
+        {
+          "name": "Resistance to guesses",
+          "points": 5,
+          "of": 5,
+          "reasons": []
+        }
+      ]
+    },
+    {
+      "position": 65,
+      "questionKey": "T1ASzURvhC1f",
+      "rubricVersion": "rubric-1",
+      "score": 80,
+      "verdict": "reword",
+      "dimensions": [
+        {
+          "name": "Question clarity",
+          "points": 20,
+          "of": 20,
+          "reasons": []
+        },
+        {
+          "name": "Sufficient context",
+          "points": 15,
+          "of": 15,
+          "reasons": []
+        },
+        {
+          "name": "Exactly one defensible answer",
+          "points": 20,
+          "of": 20,
+          "reasons": []
+        },
+        {
+          "name": "Distractor quality",
+          "points": 10,
+          "of": 10,
+          "reasons": []
+        },
+        {
+          "name": "Practical relevance",
+          "points": 8,
+          "of": 10,
+          "reasons": [
+            "minor: question: The question asks for a number range to recall. The setup has a funder who 'expects smooth progress', but the question does not use the funder and no decision depends on the answer."
+          ]
+        },
+        {
+          "name": "Evidence alignment",
+          "points": 0,
+          "of": 15,
+          "isUnmeasured": true,
+          "reasons": [
+            "No evidence scope review of these words exists, so nothing shows that the key agrees with its evidence."
+          ]
+        },
+        {
+          "name": "Natural language",
+          "points": 5,
+          "of": 5,
+          "reasons": []
+        },
+        {
+          "name": "Resistance to guesses",
+          "points": 2,
+          "of": 5,
+          "reasons": [
+            "major: answers: 'Levels 4-7' covers four levels. The other answers cover two, two and one. The widest band is the most likely to contain the stall, and it is also the middle of the scale, so a player can pick it with no knowledge. 'Level 1' is singular, but the question asks for 'levels', which also weakens that answer."
+          ]
+        }
+      ]
+    }
+  ]
+}

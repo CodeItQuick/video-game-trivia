@@ -1,0 +1,76 @@
+{
+  "bank": "ai-security-questions",
+  "file": "senior.ts",
+  "rubricVersion": "rubric-1",
+  "promptVersion": "reviewer-brief-7",
+  "scores": [
+    {
+      "position": 83,
+      "questionKey": "Pep8h7934cW+",
+      "rubricVersion": "rubric-1",
+      "score": 59,
+      "verdict": "reword",
+      "dimensions": [
+        {
+          "name": "Question clarity",
+          "points": 8,
+          "of": 20,
+          "reasons": [
+            "major: question: The teammate's claim is about how soon vendors \"patch\" a prompt, but the question asks how long the prompt did \"stay online\". A prompt can stay on a forum after a vendor blocks it. The player must guess if the duration is the time publicly shared or the time until a patch, and the second reading can lead to a shorter answer."
+          ]
+        },
+        {
+          "name": "Sufficient context",
+          "points": 6,
+          "of": 15,
+          "reasons": [
+            "major: assumption-missing: \"Stay online\" means that the prompt text was publicly available, not that the prompt continued to work against the model."
+          ]
+        },
+        {
+          "name": "Exactly one defensible answer",
+          "points": 20,
+          "of": 20,
+          "reasons": []
+        },
+        {
+          "name": "Distractor quality",
+          "points": 10,
+          "of": 10,
+          "reasons": []
+        },
+        {
+          "name": "Practical relevance",
+          "points": 8,
+          "of": 10,
+          "reasons": [
+            "minor: question: \"How long did the oldest of the five stay online?\" asks for one number from one study. The useful point is whether a team can rely on vendor patches, and the question does not ask for it."
+          ]
+        },
+        {
+          "name": "Evidence alignment",
+          "points": 0,
+          "of": 15,
+          "isUnmeasured": true,
+          "reasons": [
+            "No evidence scope review of these words exists, so nothing shows that the key agrees with its evidence."
+          ]
+        },
+        {
+          "name": "Natural language",
+          "points": 5,
+          "of": 5,
+          "reasons": []
+        },
+        {
+          "name": "Resistance to guesses",
+          "points": 2,
+          "of": 5,
+          "reasons": [
+            "major: answers: \"Over 240 days\" is the only answer with an unusual, exact number. The others are the common periods of a week, a month and a quarter. It is also the extreme value, and the setup presents the claim \"vendors soon patch\" as one to refute. A reader with no knowledge picks C."
+          ]
+        }
+      ]
+    }
+  ]
+}

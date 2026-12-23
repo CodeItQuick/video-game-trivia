@@ -1,0 +1,67 @@
+{
+  "bank": "ai-code-review-questions",
+  "file": "senior.ts",
+  "rubricVersion": "rubric-1",
+  "promptVersion": "reviewer-brief-7",
+  "scores": [
+    {
+      "position": 81,
+      "questionKey": "njSUgVEaCU3d",
+      "rubricVersion": "rubric-1",
+      "score": 99,
+      "verdict": "keep",
+      "dimensions": [
+        {
+          "name": "Question clarity",
+          "points": 20,
+          "of": 20,
+          "reasons": []
+        },
+        {
+          "name": "Sufficient context",
+          "points": 15,
+          "of": 15,
+          "reasons": []
+        },
+        {
+          "name": "Exactly one defensible answer",
+          "points": 20,
+          "of": 20,
+          "reasons": []
+        },
+        {
+          "name": "Distractor quality",
+          "points": 10,
+          "of": 10,
+          "reasons": []
+        },
+        {
+          "name": "Practical relevance",
+          "points": 10,
+          "of": 10,
+          "reasons": []
+        },
+        {
+          "name": "Evidence alignment",
+          "points": 15,
+          "of": 15,
+          "reasons": []
+        },
+        {
+          "name": "Natural language",
+          "points": 5,
+          "of": 5,
+          "reasons": []
+        },
+        {
+          "name": "Resistance to guesses",
+          "points": 4,
+          "of": 5,
+          "reasons": [
+            "minor: answers: The setup says that the claim is about merges with no conflict that are 'safe to merge'. Only answer B names a result 'after such a merge'. A careful reader can find it by the match of the words, without the knowledge that git compares text only."
+          ]
+        }
+      ]
+    }
+  ]
+}

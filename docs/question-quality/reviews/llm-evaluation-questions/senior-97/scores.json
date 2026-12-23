@@ -1,0 +1,67 @@
+{
+  "bank": "llm-evaluation-questions",
+  "file": "senior.ts",
+  "rubricVersion": "rubric-1",
+  "promptVersion": "reviewer-brief-7",
+  "scores": [
+    {
+      "position": 97,
+      "questionKey": "78caFV3xHPZS",
+      "rubricVersion": "rubric-1",
+      "score": 96,
+      "verdict": "keep",
+      "dimensions": [
+        {
+          "name": "Question clarity",
+          "points": 16,
+          "of": 20,
+          "reasons": [
+            "minor: setup: The sentence \"A 2021 audit estimated that at least 3.3 percent of the labels in ten common test sets are wrong\" adds no fact that the answer needs. It also puts a second error rate, 3.3 percent, next to the 3 percent of the player's own test set, which is the only one that the calculation uses."
+          ]
+        },
+        {
+          "name": "Sufficient context",
+          "points": 15,
+          "of": 15,
+          "reasons": []
+        },
+        {
+          "name": "Exactly one defensible answer",
+          "points": 20,
+          "of": 20,
+          "reasons": []
+        },
+        {
+          "name": "Distractor quality",
+          "points": 10,
+          "of": 10,
+          "reasons": []
+        },
+        {
+          "name": "Practical relevance",
+          "points": 10,
+          "of": 10,
+          "reasons": []
+        },
+        {
+          "name": "Evidence alignment",
+          "points": 15,
+          "of": 15,
+          "reasons": []
+        },
+        {
+          "name": "Natural language",
+          "points": 5,
+          "of": 5,
+          "reasons": []
+        },
+        {
+          "name": "Resistance to guesses",
+          "points": 5,
+          "of": 5,
+          "reasons": []
+        }
+      ]
+    }
+  ]
+}

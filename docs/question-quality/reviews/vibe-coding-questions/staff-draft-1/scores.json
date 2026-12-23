@@ -1,0 +1,277 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "staff.ts",
+  "rubricVersion": "rubric-1",
+  "promptVersion": "reviewer-brief-7",
+  "scores": [
+    {
+      "position": 1,
+      "questionKey": "a8DpdwfbN20o",
+      "rubricVersion": "rubric-1",
+      "score": 66,
+      "verdict": "reword",
+      "dimensions": [
+        {
+          "name": "Question clarity",
+          "points": 16,
+          "of": 20,
+          "reasons": [
+            "minor: setup: 'from user-facing requirements only' needs a second read. It does not say what the model did not get, such as a technical design or the tests."
+          ]
+        },
+        {
+          "name": "Sufficient context",
+          "points": 6,
+          "of": 15,
+          "reasons": [
+            "major: setup: The setup says only 'A 2026 benchmark'. Several benchmarks of web apps can fit that description, and their scores differ with the size and difficulty of the tasks. A player who knows the subject cannot tell which one it is, and must guess how hard the tasks are.",
+            "major: assumption-missing: The benchmark is one in which the tasks are of moderate size, so that a strong model neither fails nor passes almost all of them."
+          ]
+        },
+        {
+          "name": "Exactly one defensible answer",
+          "points": 20,
+          "of": 20,
+          "reasons": []
+        },
+        {
+          "name": "Distractor quality",
+          "points": 10,
+          "of": 10,
+          "reasons": []
+        },
+        {
+          "name": "Practical relevance",
+          "points": 4,
+          "of": 10,
+          "reasons": [
+            "major: question: 'In what share of tasks did Claude Opus 4.6 succeed?' asks for one score of one model version. No decision at work is in the question, and the number goes out of date with the next model. A player who plans well for failed first tries can still miss the number."
+          ]
+        },
+        {
+          "name": "Evidence alignment",
+          "points": 0,
+          "of": 15,
+          "isUnmeasured": true,
+          "reasons": [
+            "No evidence scope review of these words exists, so nothing shows that the key agrees with its evidence."
+          ]
+        },
+        {
+          "name": "Natural language",
+          "points": 5,
+          "of": 5,
+          "reasons": []
+        },
+        {
+          "name": "Resistance to guesses",
+          "points": 5,
+          "of": 5,
+          "reasons": []
+        }
+      ]
+    },
+    {
+      "position": 5,
+      "questionKey": "CGt1l4UY3jBp",
+      "rubricVersion": "rubric-1",
+      "score": 48,
+      "verdict": "replace",
+      "dimensions": [
+        {
+          "name": "Question clarity",
+          "points": 20,
+          "of": 20,
+          "reasons": []
+        },
+        {
+          "name": "Sufficient context",
+          "points": 0,
+          "of": 15,
+          "reasons": [
+            "blocker: setup: The setup says that \"a study scored six AI app builder platforms on the engineering quality\", but it does not say which study or which checks make up the score. The strictness of the rubric decides if the ceiling is near 60 or near 80 percent.",
+            "major: assumption-missing: The rubric of the study is strict enough that the best platform reaches about 60 percent and not about 80 percent."
+          ]
+        },
+        {
+          "name": "Exactly one defensible answer",
+          "points": 0,
+          "of": 20,
+          "reasons": [
+            "blocker: question: \"Which score for engineering quality did the study report?\" has no answer that the given facts or working knowledge establish. 60 percent and 80 percent are both plausible ceilings, and only a person who read this study can separate them. A player who knows AI app builders well can get it wrong.",
+            "major: no-answer: C: It is the best estimate, but it depends on a rubric that the text does not describe. The given facts do not exclude 80 percent."
+          ]
+        },
+        {
+          "name": "Distractor quality",
+          "points": 10,
+          "of": 10,
+          "reasons": []
+        },
+        {
+          "name": "Practical relevance",
+          "points": 8,
+          "of": 10,
+          "reasons": [
+            "minor: question: The question asks for one percentage from one study. No decision at work depends on whether the player remembers 60 or 80."
+          ]
+        },
+        {
+          "name": "Evidence alignment",
+          "points": 0,
+          "of": 15,
+          "isUnmeasured": true,
+          "reasons": [
+            "No evidence scope review of these words exists, so nothing shows that the key agrees with its evidence."
+          ]
+        },
+        {
+          "name": "Natural language",
+          "points": 5,
+          "of": 5,
+          "reasons": []
+        },
+        {
+          "name": "Resistance to guesses",
+          "points": 5,
+          "of": 5,
+          "reasons": []
+        }
+      ]
+    },
+    {
+      "position": 15,
+      "questionKey": "BAEEwhq3QBQv",
+      "rubricVersion": "rubric-1",
+      "score": 52,
+      "verdict": "reword",
+      "dimensions": [
+        {
+          "name": "Question clarity",
+          "points": 8,
+          "of": 20,
+          "reasons": [
+            "major: setup: \"One functional score that none of 16 models exceeded\" needs a second read, because it describes a maximum through a negative. \"Functional score\" is also not defined: it can be the share of passed tests or the share of fully working apps, and the second meaning makes 5 percent more believable."
+          ]
+        },
+        {
+          "name": "Sufficient context",
+          "points": 0,
+          "of": 15,
+          "reasons": [
+            "blocker: question: \"Which functional score did the benchmark report?\" has an answer only in the report of RAL-Bench. An engineer who knows that whole applications are much harder than single functions still cannot separate 45 percent from 75 percent or 5 percent, because the setup gives no fact that fixes the size of the drop.",
+            "major: assumption-missing: The ceiling that RAL-Bench reported is 45 percent, and not another low or middle value."
+          ]
+        },
+        {
+          "name": "Exactly one defensible answer",
+          "points": 20,
+          "of": 20,
+          "reasons": []
+        },
+        {
+          "name": "Distractor quality",
+          "points": 10,
+          "of": 10,
+          "reasons": []
+        },
+        {
+          "name": "Practical relevance",
+          "points": 4,
+          "of": 10,
+          "reasons": [
+            "major: question: The question asks for one number to recall from one named study. The setup gives a colleague with a wrong expectation, but the question does not use that expectation, and no decision at work depends on the exact percentage."
+          ]
+        },
+        {
+          "name": "Evidence alignment",
+          "points": 0,
+          "of": 15,
+          "isUnmeasured": true,
+          "reasons": [
+            "No evidence scope review of these words exists, so nothing shows that the key agrees with its evidence."
+          ]
+        },
+        {
+          "name": "Natural language",
+          "points": 5,
+          "of": 5,
+          "reasons": []
+        },
+        {
+          "name": "Resistance to guesses",
+          "points": 5,
+          "of": 5,
+          "reasons": []
+        }
+      ]
+    },
+    {
+      "position": 24,
+      "questionKey": "lXtZtx5RcdQ+",
+      "rubricVersion": "rubric-1",
+      "score": 52,
+      "verdict": "replace",
+      "dimensions": [
+        {
+          "name": "Question clarity",
+          "points": 8,
+          "of": 20,
+          "reasons": [
+            "major: setup: 'One lower limit for the share of session time' needs a second read. It does not say if the limit is a floor for each session or for the time of all seven sessions together, and the first reading makes a low figure such as 5 percent more plausible."
+          ]
+        },
+        {
+          "name": "Sufficient context",
+          "points": 0,
+          "of": 15,
+          "reasons": [
+            "blocker: question: 'Which lower limit did the study report' depends on the result of a study that the text does not name, and the setup gives no data that leads to it. A person who does vibe coding every day can only estimate the figure, and can choose 5 percent with good reason.",
+            "major: assumption-missing: The study is one whose reported lower limit is 20 percent. The text does not name the study or give data that leads to the figure."
+          ]
+        },
+        {
+          "name": "Exactly one defensible answer",
+          "points": 20,
+          "of": 20,
+          "reasons": []
+        },
+        {
+          "name": "Distractor quality",
+          "points": 10,
+          "of": 10,
+          "reasons": []
+        },
+        {
+          "name": "Practical relevance",
+          "points": 4,
+          "of": 10,
+          "reasons": [
+            "major: question: The question asks for one percentage to recall from a study of seven sessions. No decision at work depends on whether the reported floor was 5 or 20 percent."
+          ]
+        },
+        {
+          "name": "Evidence alignment",
+          "points": 0,
+          "of": 15,
+          "isUnmeasured": true,
+          "reasons": [
+            "No evidence scope review of these words exists, so nothing shows that the key agrees with its evidence."
+          ]
+        },
+        {
+          "name": "Natural language",
+          "points": 5,
+          "of": 5,
+          "reasons": []
+        },
+        {
+          "name": "Resistance to guesses",
+          "points": 5,
+          "of": 5,
+          "reasons": []
+        }
+      ]
+    }
+  ]
+}

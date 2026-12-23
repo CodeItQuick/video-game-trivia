@@ -1,0 +1,80 @@
+{
+  "bank": "security-questions",
+  "file": "ciso.ts",
+  "rubricVersion": "rubric-1",
+  "promptVersion": "reviewer-brief-7",
+  "scores": [
+    {
+      "position": 51,
+      "questionKey": "U2GvdElm6Jdl",
+      "rubricVersion": "rubric-1",
+      "score": 38,
+      "verdict": "replace",
+      "dimensions": [
+        {
+          "name": "Question clarity",
+          "points": 8,
+          "of": 20,
+          "reasons": [
+            "major: setup: \"states one level that knowledge gaps are commonly above after such training\" needs a second read. The word \"level\" does not say that it is a percentage floor, and \"above\" is far from its object."
+          ]
+        },
+        {
+          "name": "Sufficient context",
+          "points": 6,
+          "of": 15,
+          "reasons": [
+            "major: setup: \"Knowledge gaps\" has no unit. The percentage can be the share of items that staff get wrong or the share of staff with at least one gap. The second reading makes 80 percent credible.",
+            "major: assumption-missing: The unnamed review gives 30 percent as its level.",
+            "major: assumption-missing: The percentage is the share of knowledge items that staff get wrong, and not the share of staff who have some gap.",
+            "major: comparison-undecided: commonly above: The figure that the unnamed review reports."
+          ]
+        },
+        {
+          "name": "Exactly one defensible answer",
+          "points": 0,
+          "of": 20,
+          "reasons": [
+            "blocker: question: \"Which level does the review state\" depends only on the text of an unnamed review. A person who runs awareness training can estimate that the gap is substantial, but cannot establish 30 percent over 10 percent, or over 80 percent if the figure counts staff. No answer is fully correct from the given facts.",
+            "major: no-answer: B: It is the most plausible figure, but neither the given facts nor the usual knowledge of this work establishes it. Only the unnamed review does."
+          ]
+        },
+        {
+          "name": "Distractor quality",
+          "points": 10,
+          "of": 10,
+          "reasons": []
+        },
+        {
+          "name": "Practical relevance",
+          "points": 4,
+          "of": 10,
+          "reasons": [
+            "major: question: The question asks for one number to recall from a review. The setup says that you measure what staff do not know, but no decision depends on the number, and the measurement is not used."
+          ]
+        },
+        {
+          "name": "Evidence alignment",
+          "points": 0,
+          "of": 15,
+          "isUnmeasured": true,
+          "reasons": [
+            "No evidence scope review of these words exists, so nothing shows that the key agrees with its evidence."
+          ]
+        },
+        {
+          "name": "Natural language",
+          "points": 5,
+          "of": 5,
+          "reasons": []
+        },
+        {
+          "name": "Resistance to guesses",
+          "points": 5,
+          "of": 5,
+          "reasons": []
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,80 @@
+{
+  "bank": "api-design-questions",
+  "file": "principal-api-architect.ts",
+  "rubricVersion": "rubric-1",
+  "promptVersion": "reviewer-brief-7",
+  "scores": [
+    {
+      "position": 68,
+      "questionKey": "cbULYzHr/7uJ",
+      "rubricVersion": "rubric-1",
+      "score": 67,
+      "verdict": "reword",
+      "dimensions": [
+        {
+          "name": "Question clarity",
+          "points": 16,
+          "of": 20,
+          "reasons": [
+            "minor: setup: \"Naive HTTP/2 stream prioritization\" does not say what is naive. A player who does not know the browser schemes reads it twice."
+          ]
+        },
+        {
+          "name": "Sufficient context",
+          "points": 6,
+          "of": 15,
+          "reasons": [
+            "major: question: \"How much slower\" has no baseline. The text does not say if the comparison is with complex prioritization schemes, with HTTP/1.1 or with no prioritization, and the percentage depends on that.",
+            "major: question: \"How much slower was the median visual load?\" reads as one typical result. The text does not say if the figure is the slowdown that naive schemes can reach or the typical one over all networks and browsers. A typical value makes \"About 10%\" reasonable.",
+            "major: assumption-missing: The slowdown is relative to the better, more complex prioritization schemes, and not to HTTP/1.1 or to no prioritization.",
+            "major: assumption-missing: The figure is the slowdown that naive schemes can reach in the tests, and not an average over all networks, pages and browsers.",
+            "major: comparison-undecided: slower: The baseline of the comparison: the visual load time with a better prioritization scheme."
+          ]
+        },
+        {
+          "name": "Exactly one defensible answer",
+          "points": 20,
+          "of": 20,
+          "reasons": []
+        },
+        {
+          "name": "Distractor quality",
+          "points": 10,
+          "of": 10,
+          "reasons": []
+        },
+        {
+          "name": "Practical relevance",
+          "points": 8,
+          "of": 10,
+          "reasons": [
+            "minor: question: The question asks for one percentage from one set of tests. No decision at work depends on the exact number, only on the fact that the effect is large."
+          ]
+        },
+        {
+          "name": "Evidence alignment",
+          "points": 0,
+          "of": 15,
+          "isUnmeasured": true,
+          "reasons": [
+            "No evidence scope review of these words exists, so nothing shows that the key agrees with its evidence."
+          ]
+        },
+        {
+          "name": "Natural language",
+          "points": 5,
+          "of": 5,
+          "reasons": []
+        },
+        {
+          "name": "Resistance to guesses",
+          "points": 2,
+          "of": 5,
+          "reasons": [
+            "major: answers: \"Over 25%\" is the only answer with \"Over\" and an open range. The three others use \"About\" and lie close together between 2% and 10%. The form points to answer B."
+          ]
+        }
+      ]
+    }
+  ]
+}

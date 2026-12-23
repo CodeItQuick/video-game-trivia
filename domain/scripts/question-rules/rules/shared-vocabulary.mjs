@@ -19,14 +19,14 @@ The form in which two words are compared: "cache", "cached", "caches" and "cachi
 It knows endings and not meanings. It misses "failure" against "fail" and "write" against "wrote",
 and it joins some different words, such as "string" and "str".
 */
-const stem = word => word.length < 4 ? word : word
+export const stem = word => word.length < 4 ? word : word
     .replace(/ie[sd]$/, 'y')
     .replace(/(?<!s)s$/, '')
     .replace(/(?<=..)(?:ing|ed)$/, '')
     .replace(/e$/, '')
     .replace(/(.)\1$/, '$1');
 
-const wordsOf = text => text.toLowerCase().replaceAll('’', "'").replaceAll(/'s\b/g, '')
+export const wordsOf = text => text.toLowerCase().replaceAll('’', "'").replaceAll(/'s\b/g, '')
     .match(/(?:[\p{L}\p{N}']|(?<=\d)\.(?=\d))+/gu) ?? [];
 
 // One set for each list, because the runner gives the same list for each of 11,000 questions.

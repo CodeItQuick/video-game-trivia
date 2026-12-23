@@ -1,0 +1,69 @@
+{
+  "bank": "security-questions",
+  "file": "security-analyst.ts",
+  "rubricVersion": "rubric-1",
+  "promptVersion": "reviewer-brief-7",
+  "scores": [
+    {
+      "position": 33,
+      "questionKey": "fuL/V61uM4qz",
+      "rubricVersion": "rubric-1",
+      "score": 95,
+      "verdict": "keep",
+      "dimensions": [
+        {
+          "name": "Question clarity",
+          "points": 16,
+          "of": 20,
+          "reasons": [
+            "minor: answer C: Answer C says 'The target', but the setup names no target. It says only that 'Leadership expected a rate near zero'. The player must connect the two terms."
+          ]
+        },
+        {
+          "name": "Sufficient context",
+          "points": 15,
+          "of": 15,
+          "reasons": []
+        },
+        {
+          "name": "Exactly one defensible answer",
+          "points": 20,
+          "of": 20,
+          "reasons": []
+        },
+        {
+          "name": "Distractor quality",
+          "points": 10,
+          "of": 10,
+          "reasons": []
+        },
+        {
+          "name": "Practical relevance",
+          "points": 10,
+          "of": 10,
+          "reasons": []
+        },
+        {
+          "name": "Evidence alignment",
+          "points": 15,
+          "of": 15,
+          "reasons": []
+        },
+        {
+          "name": "Natural language",
+          "points": 5,
+          "of": 5,
+          "reasons": []
+        },
+        {
+          "name": "Resistance to guesses",
+          "points": 4,
+          "of": 5,
+          "reasons": [
+            "minor: setup: The setup says that susceptibility after training is 'commonly above 10 percent', and answer C says that 'such rates are common after training'. A reader with no knowledge of the subject can match the two phrases. The same sentence also removes answer B at once, because B says that such rates are 'rare'."
+          ]
+        }
+      ]
+    }
+  ]
+}

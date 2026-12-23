@@ -1,0 +1,76 @@
+{
+  "bank": "llm-evaluation-questions",
+  "file": "junior.ts",
+  "rubricVersion": "rubric-1",
+  "promptVersion": "reviewer-brief-7",
+  "scores": [
+    {
+      "position": 24,
+      "questionKey": "Jwoo1dHthEYZ",
+      "rubricVersion": "rubric-1",
+      "score": 70,
+      "verdict": "reword",
+      "dimensions": [
+        {
+          "name": "Question clarity",
+          "points": 16,
+          "of": 20,
+          "reasons": [
+            "minor: question: 'What share of the votes was of poor quality?' can mean the normal share of poor votes in the arena, or the share that was enough to cause the move of five places. The question does not link the share to the move.",
+            "minor: setup: 'Poor-quality votes' has no definition. A player does not know if it means careless votes, hostile votes, or votes that disagree with experts."
+          ]
+        },
+        {
+          "name": "Sufficient context",
+          "points": 6,
+          "of": 15,
+          "reasons": [
+            "major: question: The question asks 'What share of the votes was of poor quality?', but the setup gives only the size of the move. A player who knows that close ranks are fragile can expect a small share, but cannot derive 10 percent over 30 percent without a memory of the one analysis.",
+            "major: assumption-missing: The data is from the 2024 analysis in which about 10 percent of the votes were poor."
+          ]
+        },
+        {
+          "name": "Exactly one defensible answer",
+          "points": 20,
+          "of": 20,
+          "reasons": []
+        },
+        {
+          "name": "Distractor quality",
+          "points": 10,
+          "of": 10,
+          "reasons": []
+        },
+        {
+          "name": "Practical relevance",
+          "points": 8,
+          "of": 10,
+          "reasons": [
+            "minor: question: The question asks for one statistic to recall. The useful point is that a small share of bad votes can move a rank, and no decision about the leaderboard or the teammate's claim depends on the answer as asked."
+          ]
+        },
+        {
+          "name": "Evidence alignment",
+          "points": 0,
+          "of": 15,
+          "isUnmeasured": true,
+          "reasons": [
+            "No evidence scope review of these words exists, so nothing shows that the key agrees with its evidence."
+          ]
+        },
+        {
+          "name": "Natural language",
+          "points": 5,
+          "of": 5,
+          "reasons": []
+        },
+        {
+          "name": "Resistance to guesses",
+          "points": 5,
+          "of": 5,
+          "reasons": []
+        }
+      ]
+    }
+  ]
+}

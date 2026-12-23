@@ -1544,7 +1544,7 @@ About 72 questions, 18 a tier, to a bank of 400, as QUIZ-344 did. Close the epic
 
 ### QUIZ-1144 · Research fresh claims for Concurrency Locks & Deadlock and Async & Message Passing
 **Type:** Research | **Priority:** P3
-**Depends on:** the Consensus search quota, which ran out on 2026-12-21
+**Depends on:** the Consensus search quota, which ran out on 2026-12-21 and resets on 2026-12-25
 
 **Discovered by:** QUIZ-1090 on 2026-12-21. Round 5 ran out of claims with an unasked fact in Locks & Deadlock and in Async & Message Passing, two questions short in each, so four questions went to Races & Atomicity, Memory Model & Lock-Free and Performance & Scaling. The categories end at 68, 65, 68, 65, 66 and 68. A deepening pass aimed at those two lines can add the claims that even the split. Revisit when the Consensus quota resets.
 
@@ -1807,7 +1807,7 @@ About 72 questions, 18 a tier, to a bank of 400, as QUIZ-344 did. Close the epic
 
 ### QUIZ-1145 · Research fresh Frontend claims and fill the last four slots
 **Type:** Research | **Priority:** P3
-**Depends on:** the Consensus search quota, which ran out on 2026-12-21
+**Depends on:** the Consensus search quota, which ran out on 2026-12-21 and resets on 2026-12-25
 
 **Discovered by:** QUIZ-1103 on 2026-12-21. Round 5 ran out of facts that no question asks in Rendering & Runtime Performance, JavaScript & the DOM, CSS & Layout and Frameworks & Tooling, and a bounded fill from Accessibility and Load & Field Performance stopped at 396. senior-frontend and principal-frontend hold 98 each, two short of 100. The four thin categories end at 63, 62, 60 and 61 against 75 for the other two. Many late rewrites fell back to asking what limits a study, which is the sign that the ledger is spent. A deepening pass aimed at the four thin lines can add the claims that fill the slots and even the split. Revisit when the Consensus quota resets.
 

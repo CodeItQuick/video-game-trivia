@@ -1,0 +1,74 @@
+{
+  "bank": "frontend-questions",
+  "file": "ui-developer.ts",
+  "rubricVersion": "rubric-1",
+  "promptVersion": "reviewer-brief-7",
+  "scores": [
+    {
+      "position": 94,
+      "questionKey": "OrLftP7xnNpi",
+      "rubricVersion": "rubric-1",
+      "score": 64,
+      "verdict": "replace",
+      "dimensions": [
+        {
+          "name": "Question clarity",
+          "points": 20,
+          "of": 20,
+          "reasons": []
+        },
+        {
+          "name": "Sufficient context",
+          "points": 0,
+          "of": 15,
+          "reasons": [
+            "blocker: question: \"That library lag study\" points to \"A study\" in the setup, and the setup gives no name, year, method or site list. More than one study measured outdated client-side libraries, with different samples. A person who knows the subject cannot derive the number and must guess which study is meant.",
+            "major: assumption-missing: The study is the well-known 2017 crawl of about 133,000 websites, and not another study of library lag."
+          ]
+        },
+        {
+          "name": "Exactly one defensible answer",
+          "points": 20,
+          "of": 20,
+          "reasons": []
+        },
+        {
+          "name": "Distractor quality",
+          "points": 10,
+          "of": 10,
+          "reasons": []
+        },
+        {
+          "name": "Practical relevance",
+          "points": 4,
+          "of": 10,
+          "reasons": [
+            "major: question: \"How many websites did that library lag study measure?\" asks for one number to recall. No decision at work depends on it, and a player who knows how to manage library updates gains no advantage.",
+            "minor: setup: \"You check its sample before you use the result\" promises a judgment about the evidence, but the question uses none of it. The player does not judge if the sample fits a use."
+          ]
+        },
+        {
+          "name": "Evidence alignment",
+          "points": 0,
+          "of": 15,
+          "isUnmeasured": true,
+          "reasons": [
+            "No evidence scope review of these words exists, so nothing shows that the key agrees with its evidence."
+          ]
+        },
+        {
+          "name": "Natural language",
+          "points": 5,
+          "of": 5,
+          "reasons": []
+        },
+        {
+          "name": "Resistance to guesses",
+          "points": 5,
+          "of": 5,
+          "reasons": []
+        }
+      ]
+    }
+  ]
+}

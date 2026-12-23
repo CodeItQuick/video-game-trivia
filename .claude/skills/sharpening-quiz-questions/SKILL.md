@@ -53,6 +53,9 @@ to a reviewed question. This skill is step 4.
 - **Next:** the checks of step 5 on that page. After them comes the blind review of
   `reviewing-question-clarity`, which reads each new or changed question with no key.
 
+**`docs/question-quality/rubric.md` shows a poor, an acceptable and an excellent example
+of each quality.** The review scores the question on it, so read it before you write.
+
 **When two rules conflict, `docs/question-quality/precedence.md` decides.** The
 order is: factual correctness, exactly one defensible answer, sufficient
 information, comprehension, practical relevance, distractor quality, resistance

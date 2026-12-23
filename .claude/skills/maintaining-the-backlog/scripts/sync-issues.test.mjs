@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readTickets, readEpics, planSync, lineUp, schedule, planDates, applySync } from './sync-issues.mjs';
+import { readTickets, readEpics, planSync, lineUp, schedule, planDates, planStatus, applySync } from './sync-issues.mjs';
 
 const BACKLOG = `## E1 — Bug Fixes
 
@@ -324,4 +324,36 @@ test('applySync reports a failed action and runs the rest', () => {
 
     assert.deepEqual(calls, ['close', 'reopen']);
     assert.deepEqual(failures, [{ id: 'QUIZ-887', error: 'HTTP 404' }, { id: 'QUIZ-888', error: 'HTTP 404' }]);
+});
+
+const story = { ...open, epic: 'E1' };
+const onBoard = (epicStatus, storyStatus) => [
+    { id: 'epic-item', title: 'E1 · Bug Fixes', ...(epicStatus && { status: epicStatus }) },
+    { id: 'story-item', title: 'QUIZ-886 · The test fails on some draws', status: storyStatus },
+];
+
+for (const status of ['Next', 'Todo', undefined]) {
+    test(`planStatus starts an epic with the status ${status} when one of its tickets is in progress`, () => {
+        assert.deepEqual(planStatus([story, { ...done, epic: 'E1' }], onBoard(status, 'In progress')), [{ action: 'start', id: 'E1', item: 'epic-item' }]);
+    });
+}
+
+for (const status of ['In progress', 'Blocked', 'Done']) {
+    test(`planStatus leaves an epic with the status ${status}`, () => {
+        assert.deepEqual(planStatus([story], onBoard(status, 'In progress')), []);
+    });
+}
+
+test('planStatus leaves an epic with no ticket in progress', () => {
+    assert.deepEqual(planStatus([story, { ...done, epic: 'E1' }], onBoard('Next', 'Todo')), []);
+});
+
+test('applySync sets the status of a started epic to In progress', () => {
+    const calls = [];
+    const project = { id: 'project', statusField: 'field', inProgress: 'option' };
+
+    const failures = applySync([{ action: 'start', id: 'E1', item: 'epic-item' }], args => { calls.push(args); return ''; }, 'o/r', project);
+
+    assert.deepEqual(failures, []);
+    assert.deepEqual(calls, [['project', 'item-edit', '--project-id', 'project', '--id', 'epic-item', '--field-id', 'field', '--single-select-option-id', 'option']]);
 });

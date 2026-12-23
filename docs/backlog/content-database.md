@@ -6,7 +6,8 @@ Postgres. See `README.md` for the index of all theme files, and
 measurements and the rejected options.
 
 **Work the epics in order:** E82, E83, E84, E85. Each one is useful if the next
-one never starts.
+one never starts. The user decided on 2026-12-23 that the question epics (E75, E76
+and E97 to E103) come before these four.
 
 **Rules for all four epics:**
 

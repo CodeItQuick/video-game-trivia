@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Mirrors the backlog to GitHub issues, one way: the markdown is the source.
 //
-//   node sync-issues.mjs [folder] [--apply] [--only QUIZ-nnn] [--epic E75,E76] [--count N] [--window YYYY-MM-DD[..YYYY-MM-DD]]
+//   node sync-issues.mjs [folder] [--apply] [--only QUIZ-nnn] [--epic E75,E76] [--count N] [--window YYYY-MM-DD[..YYYY-MM-DD]] [--status-only]
 //
 // Without --apply it prints what it would do and changes nothing. An open ticket
 // with no issue gets one. A done or skipped ticket closes its open issue, with
@@ -14,6 +14,11 @@
 // --count N takes only the next N open tickets, in ticket order. --window puts
 // those tickets and their epics in one date window, new issues and old ones
 // alike, as the Start date and Target date fields.
+//
+// GitHub moves a ticket to In progress when a pull request links it, and it has no
+// rule for the epic of the ticket. So each run also moves an epic from Todo or Next to
+// In progress when one of its tickets is there. No epic moves back. --status-only
+// does this and nothing else.
 
 import { execFileSync } from 'node:child_process';
 import { pathToFileURL } from 'node:url';
@@ -28,6 +33,8 @@ const PROJECT = {
     id: 'PVT_kwHOAJ0Ju84Bwojz',
     startField: 'PVTF_lAHOAJ0Ju84BwojzzhukCVc',
     endField: 'PVTF_lAHOAJ0Ju84BwojzzhukCVg',
+    statusField: 'PVTSSF_lAHOAJ0Ju84BwojzzhukCGg',
+    inProgress: '47fc9ee4',
 };
 const ADD_SUB_ISSUE = 'mutation($p:ID!,$c:ID!){addSubIssue(input:{issueId:$p,subIssueId:$c}){subIssue{number}}}';
 const EPIC_COLOR = '5319E7';
@@ -132,6 +139,19 @@ export function planDates(tickets, issues, window) {
         .map(id => ({ action: 'date', id, number: byId.get(id).number, start: window.start, end: window.end }));
 }
 
+/**
+ * Moves each epic that waits, and that has a ticket in progress on the board, to In progress.
+ * A Blocked epic is a decision of a person, so it stays.
+ */
+export function planStatus(tickets, items) {
+    const byId = new Map(items.map(item => [item.title.split(' ')[0], item]));
+    const started = tickets.filter(t => byId.get(t.id)?.status === 'In progress').map(t => t.epic);
+    return [...new Set(started)]
+        .map(id => ({ id, item: byId.get(id) }))
+        .filter(({ item }) => item && [undefined, 'Todo', 'Next'].includes(item.status))
+        .map(({ id, item }) => ({ action: 'start', id, item: item.id }));
+}
+
 /** Runs each action through gh. Returns the actions that failed. */
 export function applySync(actions, gh, repo, project) {
     const created = new Map();
@@ -176,6 +196,7 @@ export function applySync(actions, gh, repo, project) {
                 if (a.start) setDates(item, a);
             }
             if (a.action === 'date') setDates(addToProject(`https://github.com/${repo}/issues/${a.number}`).trim(), a);
+            if (a.action === 'start') gh(['project', 'item-edit', '--project-id', project.id, '--id', a.item, '--field-id', project.statusField, '--single-select-option-id', project.inProgress], undefined);
             if (a.action === 'close') gh(['issue', 'close', String(a.number), '-R', repo, '--comment', a.comment], undefined);
             if (a.action === 'reopen') gh(['issue', 'reopen', String(a.number), '-R', repo], undefined);
         } catch (error) {
@@ -207,7 +228,10 @@ export function main(argv) {
     const tickets = count ? lineUp(matching, Number(count)) : matching;
     const issues = JSON.parse(runGh(['issue', 'list', '-R', REPO, '--state', 'all', '--limit', '5000', '--json', 'number,title,state']));
     const planned = planSync(tickets, issues, epics);
-    const actions = window ? [...schedule(planned, window), ...planDates(tickets, issues, window)] : planned;
+    const board = JSON.parse(runGh(['project', 'item-list', PROJECT.number, '--owner', PROJECT.owner, '--limit', '5000', '--format', 'json'])).items;
+    const statuses = planStatus(matching, board);
+    const synced = window ? [...schedule(planned, window), ...planDates(tickets, issues, window)] : planned;
+    const actions = args.includes('--status-only') ? statuses : [...synced, ...statuses];
 
     for (const a of actions) {
         const target = a.number ? ` #${a.number}` : '';

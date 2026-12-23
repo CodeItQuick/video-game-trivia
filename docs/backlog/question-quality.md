@@ -428,7 +428,12 @@ that is good as a whole is rare.
 ---
 
 ### QUIZ-1199 · Keep a set of 100 questions, with a part that no rule is tuned on
-**Type:** Feature | **Priority:** P0
+**Type:** Feature | **Priority:** P0 | **Status:** ✅ Done
+**Shipped:** 2026-12-23. `docs/question-quality/regression-set.md` describes the 106 questions and
+says that no rule is tuned on the held-out part. `tuning-questions.ts` and
+`held-out-questions.ts` hold 48 each, beside the ten fixtures. Two fresh agents judged each of the
+96, and agreed on "good" or "not good" for 87. The user accepted all verdicts on the same day.
+`domain/tests/regression-set.test.mjs` checks the coverage.
 **Depends on:** QUIZ-1198
 **Discovered by:** the user's specification on 2026-12-21, section E101.1.
 
@@ -2243,7 +2248,15 @@ longest answer is correct in 40% of a bank.
 of chance.
 
 ### QUIZ-1229 · Guess each key from the answers alone, with thirteen strategies
-**Type:** Feature | **Priority:** P1
+**Type:** Feature | **Priority:** P1 | **Status:** ✅ Done
+**Shipped:** 2026-12-23. `node domain/scripts/guess-keys.mjs [bank ...] [--seed] [--json]` plays
+thirteen strategies on one bank or on all banks. `domain/scripts/guessing/harness.mjs` holds
+the key, and `strategies.mjs` gets the four answers only. A strategy that sees no
+difference between the answers makes no choice. On all 11,345 questions with the seed
+`guess-1`, "longest" is correct in 40.8%, "most punctuation" in 52.5% of 1,019 choices, and
+"random" in 24.9%. "Longest" is the best strategy of 25 of the 28 banks. It is above 50% on
+`observability-questions` and `devops-questions`. QUIZ-1230 adds the interval, so read
+these numbers as a first look.
 **Depends on:** QUIZ-1214
 **Discovered by:** the user's specification on 2026-12-21, sections E99.1 and
 E99.2.
@@ -2329,7 +2342,18 @@ first and whether a revision helped.
 scores on one rubric.
 
 ### QUIZ-1232 · Score a reviewed question from 0 to 100 on one rubric
-**Type:** Feature | **Priority:** P1
+**Type:** Feature | **Priority:** P1 | **Status:** ✅ Done
+**Shipped:** 2026-12-23. `docs/question-quality/rubric.md` defines the eight dimensions, each with
+three examples, and `rubric.json` holds the version and the weights. `score-reviews.mjs` of
+`reviewing-question-clarity` turns the recorded reviews into 0 to 100, with a reason for each
+lost point, and no agent gives a number. `--compare` refuses two rubric versions.
+`domain/tests/question-rubric.test.mjs` fails when the weights do not sum to 100. Each of the
+65 review folders of `reviewer-brief-7` has a `scores.json`. A question with no evidence scope
+review gets 85 at most, and the score says why. Reviews of an older brief have no score,
+because they do not fit the present schema. Measured in fresh agents, model sonnet, one run
+each: the new review skill gave the scores of the script, and the old one made its own weights
+and scores. Two rewrites with the new authoring skill and two with the old one showed no
+visible difference. Both link to the same rubric.
 **Depends on:** QUIZ-1223, QUIZ-1225
 **Discovered by:** the user's specification on 2026-12-21, section E98.1.
 
@@ -2954,7 +2978,7 @@ nobody looked up a fact. QUIZ-1278 changes only explanations, so these stay.
 | QUIZ-1196 | Show the question workflow on one page, with the inputs and outputs of each skill | E89 Question Authoring Skill Maintenance | P0 | Yes |
 | QUIZ-1197 | Give every question skill one quality precedence | E89 Question Authoring Skill Maintenance | P0 | Yes |
 | QUIZ-1198 | Record the ten reviewed questions as fixtures, each with its defect and a corrected version | E101 Question Quality Regression Suite | P0 | Yes |
-| QUIZ-1199 | Keep a set of 100 questions, with a part that no rule is tuned on | E101 Question Quality Regression Suite | P0 | No |
+| QUIZ-1199 | Keep a set of 100 questions, with a part that no rule is tuned on | E101 Question Quality Regression Suite | P0 | Yes |
 | QUIZ-1200 | Measure the deterministic checks against the set | E101 Question Quality Regression Suite | P1 | No |
 | QUIZ-1201 | Measure the semantic review against the set | E101 Question Quality Regression Suite | P1 | No |
 | QUIZ-1202 | Measure reported confusion before and after | E101 Question Quality Regression Suite | P2 | No |
@@ -2985,10 +3009,10 @@ nobody looked up a fact. QUIZ-1278 changes only explanations, so these stay.
 | QUIZ-1226 | Check an explanation against its key and its answers | E96 Evidence and Scenario Alignment | P0 | Yes |
 | QUIZ-1227 | Flag a cause, a certainty or a population that the evidence does not support | E96 Evidence and Scenario Alignment | P1 | Yes |
 | QUIZ-1228 | Check a numeric answer against the number in the ledger | E96 Evidence and Scenario Alignment | P1 | Yes |
-| QUIZ-1229 | Guess each key from the answers alone, with thirteen strategies | E99 Answer Leakage and Guessability Evaluation | P1 | No |
+| QUIZ-1229 | Guess each key from the answers alone, with thirteen strategies | E99 Answer Leakage and Guessability Evaluation | P1 | Yes |
 | QUIZ-1230 | Report leakage with an interval, a sample size and the questions that cause it | E99 Answer Leakage and Guessability Evaluation | P1 | No |
 | QUIZ-1231 | Prove that the key appears in each position equally | E99 Answer Leakage and Guessability Evaluation | P2 | No |
-| QUIZ-1232 | Score a reviewed question from 0 to 100 on one rubric | E98 Question Quality Scoring and Revision | P1 | No |
+| QUIZ-1232 | Score a reviewed question from 0 to 100 on one rubric | E98 Question Quality Scoring and Revision | P1 | Yes |
 | QUIZ-1233 | Give a verdict from the score, and fail on a mandatory defect | E98 Question Quality Scoring and Revision | P1 | No |
 | QUIZ-1234 | Revise and review again, and stop after three tries | E98 Question Quality Scoring and Revision | P1 | No |
 | QUIZ-1235 | Teach the authoring skill six assessment types, with three examples each | E97 Question Diversity and Practical Application | P1 | Yes |

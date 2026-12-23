@@ -1,0 +1,77 @@
+{
+  "bank": "concurrency-questions",
+  "file": "principal-systems-engineer.ts",
+  "rubricVersion": "rubric-1",
+  "promptVersion": "reviewer-brief-7",
+  "scores": [
+    {
+      "position": 15,
+      "questionKey": "miIFdYw+GCLU",
+      "rubricVersion": "rubric-1",
+      "score": 56,
+      "verdict": "reword",
+      "dimensions": [
+        {
+          "name": "Question clarity",
+          "points": 8,
+          "of": 20,
+          "reasons": [
+            "major: question: In \"What share of studied bugs does it not fix?\", \"it\" can refer to the study in the sentence before or to transactional memory. The negative form also makes the player invert a known fix rate, so the player reads the question twice."
+          ]
+        },
+        {
+          "name": "Sufficient context",
+          "points": 0,
+          "of": 15,
+          "reasons": [
+            "blocker: setup: \"A study covered three programs' bugs\" does not identify the study. Published studies of real concurrency bugs give different shares for transactional memory: about 30 percent unfixed in one, and about 60 percent not clearly helped in another. A player who knows the second one can pick B with good reason.",
+            "major: question: \"Not fix\" has no criterion. The share changes if the study counts each bug that a transaction can correct, or only the bugs that a transaction corrects directly with no extra concern. The stricter count moves the answer toward B.",
+            "major: assumption-missing: The study is the one that applied transactional memory to about 60 bugs in three programs, and not another study of real concurrency bugs with a different result.",
+            "major: assumption-missing: A bug counts as fixed when transactional memory can be used to correct it, also when the fix needs programmer work or is not the simplest fix."
+          ]
+        },
+        {
+          "name": "Exactly one defensible answer",
+          "points": 20,
+          "of": 20,
+          "reasons": []
+        },
+        {
+          "name": "Distractor quality",
+          "points": 10,
+          "of": 10,
+          "reasons": []
+        },
+        {
+          "name": "Practical relevance",
+          "points": 8,
+          "of": 10,
+          "reasons": [
+            "minor: question: The question asks for a percentage from one study. The useful knowledge for the teammate is which types of bug remain, such as order violations. An engineer who knows that can still miss the number."
+          ]
+        },
+        {
+          "name": "Evidence alignment",
+          "points": 0,
+          "of": 15,
+          "isUnmeasured": true,
+          "reasons": [
+            "No evidence scope review of these words exists, so nothing shows that the key agrees with its evidence."
+          ]
+        },
+        {
+          "name": "Natural language",
+          "points": 5,
+          "of": 5,
+          "reasons": []
+        },
+        {
+          "name": "Resistance to guesses",
+          "points": 5,
+          "of": 5,
+          "reasons": []
+        }
+      ]
+    }
+  ]
+}
