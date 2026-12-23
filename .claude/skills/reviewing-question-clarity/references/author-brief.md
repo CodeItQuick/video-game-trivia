@@ -1,6 +1,6 @@
 # Author brief
 
-Version: `author-brief-1`. The loop of `scripts/revision-loop.mjs` uses it.
+Version: `author-brief-2`. The loop of `scripts/revision-loop.mjs` uses it.
 
 Give a fresh agent the text between the two lines, with each placeholder filled by an
 absolute path. Give it nothing else. The author sees the key and the findings. So an
@@ -44,13 +44,18 @@ with one question. Then run this command, and correct each Error:
 
 `node domain/scripts/question-rules.mjs <draft-<n>.ts>`
 
-Then write one response for each finding to `<responses-<n>.json>`, and nothing else:
+Then write one response for each finding, and one entry in `context` for each fact of
+`essentialContext`, to `<responses-<n>.json>`. `words` is
+a quote of the draft that states the fact. Write nothing else:
 
 ```json
 {
   "responses": [
     { "finding": "F1", "action": "changed", "explanation": "The setup now says who measured the time." },
     { "finding": "F2", "action": "not-changed", "explanation": "The answer needs this fact, and sufficient information is above brevity." }
+  ],
+  "context": [
+    { "fact": "the parameters of the policy are fixed", "words": "A policy with fixed parameters" }
   ]
 }
 ```

@@ -3,13 +3,14 @@ import { spawnSync } from 'node:child_process';
 import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { after, before, test } from 'node:test';
+import { afterEach, beforeEach, test } from 'node:test';
 import { fileURLToPath } from 'node:url';
-import { VALID } from './review.fixture.mjs';
-import { CRITICAL, overlapDefects, RUBRIC, verdictOf } from './verdict-reviews.mjs';
+import { defending, defense, VALID } from './review.fixture.mjs';
+import { clearedReview, CRITICAL, overlapDefects, RUBRIC, verdictOf } from './verdict-reviews.mjs';
 
 const SCRIPT = fileURLToPath(new URL('./verdict-reviews.mjs', import.meta.url));
 const REVEAL = fileURLToPath(new URL('./reveal-reviews.mjs', import.meta.url));
+const COMPARE = fileURLToPath(new URL('./compare-reviews.mjs', import.meta.url));
 const ROW = { position: 3, questionKey: 'one', agreesWithKey: true, selectedAnswer: 'D', verdict: 'keep', contextFailures: [], categories: [], seriousCategories: [] };
 const scored = score => ({ score, dimensions: [{ name: 'Distractor quality', points: 8, of: 10, reasons: ['minor: answer A: Nobody picks it.'] }] });
 const failure = reason => ({ reason, text: 'A fact.', resolvedBy: 'The date.' });
@@ -92,9 +93,10 @@ test('a factual disagreement that stays open gives escalate, also with a critica
 });
 
 test('a cleared conflict and a minor overstatement leave the verdict to the score', () => {
-    const result = verdict(92, { second: { status: 'cleared' }, scope: scope({ notes: [{ kind: 'cause' }] }) });
+    const result = verdict(92, { second: { status: 'cleared', investigation: { explanation: 'One reader misread it.' } }, scope: scope({ notes: [{ kind: 'cause' }] }) });
 
     assert.equal(result.verdict, 'keep');
+    assert.match(result.why, /An investigation cleared the conflict, so the rejected claims take no points: One reader misread it\./);
     assert.deepEqual(result.notReviewed, ['objective', 'explanation']);
 });
 
@@ -105,9 +107,18 @@ test('the overlap of two answers is read from the blind labels', async () => {
     assert.deepEqual(found, [{ kind: 'numeric-ranges-overlap', reason: "QQ002: the answer 'Over 90 percent' overlaps the answer c, 'Over 80 percent'" }]);
 });
 
+test('a review that an investigation rejected takes no points', () => {
+    const finding = { category: 'factual-correctness', severity: 'blocker' };
+    const odd = { row: { ...ROW, agreesWithKey: false }, review: { name: 'odd', findings: [finding] } };
+    const clean = { row: ROW, review: { name: 'clean', findings: [] } };
+
+    assert.equal(clearedReview(odd, clean).review.name, 'clean');
+    assert.deepEqual(clearedReview({ ...odd, row: ROW }, clean), { row: { ...ROW, agreesWithKey: true }, review: { name: 'odd', findings: [] } });
+});
+
 let folder;
 
-before(() => {
+beforeEach(() => {
     folder = mkdtempSync(join(tmpdir(), 'verdict-reviews-'));
     mkdirSync(join(folder, 'reviews'));
     const answers = ['Bug', 'Jitter', 'Coverage', 'Leftover data'].map((text, index) => ({ label: 'ABCD'[index], text }));
@@ -115,7 +126,7 @@ before(() => {
     writeFileSync(join(folder, 'key.json'), JSON.stringify({ questions: [{ position: 3, questionKey: VALID.questionKey, slots: { A: 'e', B: 'b', C: 'a', D: 'c' }, correct: 'D', tags: [] }] }));
 });
 
-after(() => rmSync(folder, { recursive: true, force: true }));
+afterEach(() => rmSync(folder, { recursive: true, force: true }));
 
 test('the command gives no verdict to a question that nobody reviewed, and it writes one after the review', () => {
     const run = () => spawnSync(process.execPath, [SCRIPT, folder], { encoding: 'utf8' });
@@ -129,4 +140,32 @@ test('the command gives no verdict to a question that nobody reviewed, and it wr
     assert.equal(reviewed.status, 0);
     const [written] = JSON.parse(readFileSync(join(folder, 'verdicts.json'), 'utf8')).verdicts;
     assert.deepEqual([written.verdict, written.score, written.notReviewed], ['keep', 85, ['evidence', 'objective', 'explanation']]);
+});
+
+test('the command reads both blind reviews, and refuses a comparison that is older than a review', () => {
+    const run = script => spawnSync(process.execPath, [script, folder], { encoding: 'utf8' });
+    mkdirSync(join(folder, 'second-reviews'));
+    const finding = { part: 'answers', category: 'one-defensible-answer', severity: 'major', explanation: 'B is correct too.', recommendation: 'Change B.' };
+    const two = { ...VALID, verdict: 'reword', findings: [finding], answerDefenses: defending(defense('B', 'defensible', { resolvedBy: 'The clock.' }), defense('D', 'defensible', { resolvedBy: 'The clock.' })) };
+    for (const name of ['reviews', 'second-reviews']) writeFileSync(join(folder, name, '3.json'), JSON.stringify(two));
+    run(REVEAL);
+    run(COMPARE);
+    const blockedRun = run(SCRIPT);
+    const [written] = JSON.parse(readFileSync(join(folder, 'verdicts.json'), 'utf8')).verdicts;
+    writeFileSync(join(folder, 'second-reviews', '3.json'), JSON.stringify(VALID));
+    const stale = run(SCRIPT);
+
+    assert.equal(blockedRun.status, 0);
+    assert.deepEqual([written.verdict, written.critical[0].kind], ['reword', 'two-defensible-answers']);
+    assert.equal(stale.status, 1);
+    assert.match(stale.stderr, /second-results\.json: does not agree with the reviews/);
+});
+
+test('the command refuses a scope folder that holds no result', () => {
+    writeFileSync(join(folder, 'reviews', '3.json'), JSON.stringify(VALID));
+    spawnSync(process.execPath, [REVEAL, folder]);
+    const { status, stderr } = spawnSync(process.execPath, [SCRIPT, folder, '--scope', join(folder, 'typo')], { encoding: 'utf8' });
+
+    assert.equal(status, 1);
+    assert.match(stderr, /scope-results\.json: does not exist/);
 });

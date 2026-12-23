@@ -9,7 +9,7 @@
       "questionKey": "v6Dn/TGIkF3O",
       "score": 67,
       "verdict": "replace",
-      "why": "The score is 67 of 100, and that gives replace. A critical defect overrides the score: context-missing, research-misstated. The blind reviewer said reword.",
+      "why": "The score is 67 of 100, and that gives replace. It also has a critical defect: context-missing, research-misstated. The blind reviewer said reword.",
       "critical": [
         {
           "kind": "context-missing",

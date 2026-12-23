@@ -17,8 +17,8 @@ import { join, relative, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { parseArgs } from 'node:util';
 import { checkBanks, loadRules } from '../../../../domain/scripts/question-rules/engine.mjs';
-import { placed, readBankFile } from '../../../../domain/scripts/read-bank.mjs';
-import { questionKey } from '../../../../domain/src/question-key.ts';
+import { explanationKeyOf } from '../../../../domain/scripts/checks/explanation-check.ts';
+import { placed, readBankFile, wordsOf } from '../../../../domain/scripts/read-bank.mjs';
 import { schemaProblems } from './review-schema.mjs';
 import { compareScores } from './score-reviews.mjs';
 import { verdictFolder } from './verdict-reviews.mjs';
@@ -36,14 +36,13 @@ export const RESPONSES_SCHEMA = {
             type: 'array',
             items: { type: 'object', properties: { finding: text, action: { type: 'string', enum: ['changed', 'not-changed'] }, explanation: text } },
         },
+        context: { type: 'array', items: { type: 'object', properties: { fact: text, words: text } } },
     },
 };
 
 const readJson = file => JSON.parse(readFileSync(file, 'utf8'));
 const save = (file, value) => writeFileSync(file, `${JSON.stringify(value, null, 2)}\n`);
 const inRepository = file => relative(REPOSITORY, file).replaceAll('\\', '/');
-const slotsOf = raw => [raw.a, raw.b, raw.c, '', raw.e, ''];
-const keyOf = raw => questionKey({ id: () => raw.id, message: () => raw.question, answer: slot => slotsOf(raw)[slot] });
 
 /** Each defect that the author has to answer, with an id. */
 export function findingsOf({ critical, improvements }) {
@@ -62,6 +61,14 @@ export function responseProblems(given, findings) {
     ];
 }
 
+/** The necessary facts that the author does not show in the words of the draft. */
+export function contextProblems({ context }, facts, { setup = '', question }) {
+    return [
+        ...facts.filter(fact => !context.some(one => one.fact === fact)).map(fact => `context does not say where the draft states '${fact}'`),
+        ...context.filter(({ words }) => ![setup, question].some(part => part.includes(words))).map(({ words }) => `context quotes '${words}', and the draft does not say that`),
+    ];
+}
+
 /** The fields of the intent that a draft changed, and may not. */
 export const changedIntent = (original, draft) => KEPT.filter(name => JSON.stringify(original.intent?.[name]) !== JSON.stringify(draft.intent?.[name]));
 
@@ -71,26 +78,34 @@ function defectsByName({ critical }, { dimensions }) {
     return new Map([...critical.map(one => [one.kind, one.reason]), ...lost.map(one => [one.name, one.reasons.join(' ')])]);
 }
 
-/** What a draft resolved, kept and introduced. A dimension that lost fewer points counts as kept. */
+/**
+ * What a draft resolved, kept and introduced. A dimension that loses more points than before
+ * counts as introduced. A kept one holds both reasons, because the defect can be another one.
+ */
 export function defectChanges(before, after) {
     const then = defectsByName(before.verdict, before.score);
     const now = defectsByName(after.verdict, after.score);
+    const pointsOf = ({ score }, name) => score.dimensions.find(one => one.name === name)?.points;
+    const isIntroduced = name => !then.has(name) || pointsOf(after, name) < pointsOf(before, name);
     const pick = (from, isPicked) => [...from].filter(([name]) => isPicked(name)).map(([defect, reason]) => ({ defect, reason }));
-    return { resolved: pick(then, name => !now.has(name)), kept: pick(now, name => then.has(name)), introduced: pick(now, name => !then.has(name)) };
+    return {
+        resolved: pick(then, name => !now.has(name)),
+        kept: pick(now, name => !isIntroduced(name)).map(one => ({ ...one, reasonBefore: then.get(one.defect) })),
+        introduced: pick(now, isIntroduced),
+    };
 }
 
 /**
  * The reasons that a draft is not accepted. `scores` holds the points of both versions, without
  * a dimension that one side did not measure. A lower score never replaces the original.
  */
-export function failuresOf({ intent, errors, verdict, scores, hasClaim, explanationStatus }) {
+export function failuresOf({ intent, errors, verdict, scores, explanation }) {
     return [
         ...intent.map(name => `the draft changed ${name} of the intent`),
         ...errors.map(one => `${one.rule} ${one.field}: ${one.message}`),
         ...(verdict.verdict === 'keep' ? [] : [`the verdict is ${verdict.verdict}: ${verdict.why}`]),
         ...(scores.after >= scores.before ? [] : [`the score fell from ${scores.before} to ${scores.after} of ${scores.of}`]),
-        ...(hasClaim ? [] : ['the question names no claim, so nothing checked it against evidence']),
-        ...(explanationStatus === 'approved' ? [] : [`the explanation is not approved: ${explanationStatus}`]),
+        ...(explanation.status === 'approved' ? [] : explanation.failures.map(one => `the explanation fails ${one.check}: ${one.reason} Fix: ${one.suggestedFix}`)),
     ];
 }
 
@@ -117,6 +132,17 @@ async function judged(folder, position) {
     return { verdict, score, scores: { ...scores, scores: [score] } };
 }
 
+/** Stops when a review file shows other words than the question. The question key leaves out the setup. */
+function sameWords(folder, position, raw) {
+    const entryOf = name => readJson(join(folder, name)).questions.find(one => one.position === position);
+    const { slots } = entryOf('key.json');
+    const answersOf = one => one.answers ? Object.fromEntries(one.answers.map(({ label, text: words }) => [slots[label], words]))
+        : { c: one.correctAnswer, a: one.wrongAnswers[0], b: one.wrongAnswers[1], e: one.wrongAnswers[2] };
+    const shown = ['blind.json', join('scope', 'scope.json'), 'objectives.json'].filter(name => existsSync(join(folder, name)));
+    const other = shown.filter(name => entryOf(name) && wordsOf({ ...entryOf(name), ...answersOf(entryOf(name)) }) !== wordsOf(raw));
+    if (other.length > 0) fail(other.map(name => `${join(folder, name)}: holds other words than the question. Review the present words.`));
+}
+
 function readOne(file) {
     if (!existsSync(file)) fail([`${file}: does not exist`]);
     const { questions } = readBankFile(file);
@@ -129,8 +155,10 @@ async function start(reviewFolder, position, bankFile, folder) {
     const { verdict } = await judged(reviewFolder, position);
     if (!['reword', 'replace'].includes(verdict.verdict)) fail([`#${position}: the verdict is ${verdict.verdict}, so nothing is to revise`]);
     const raw = readBankFile(bankFile).questions[position - 1];
-    if (!raw || keyOf(raw) !== verdict.questionKey) fail([`${bankFile} #${position}: is not the question that ${reviewFolder} reviewed`]);
+    if (!raw) fail([`${bankFile}: holds no question ${position}`]);
+    sameWords(reviewFolder, position, raw);
     if (!raw.intent) fail([`${bankFile} #${position}: has no intent. Write it from the present words first, so that the loop can keep the objective.`]);
+    if (!raw.intent.evidenceClaimIds?.length) fail([`${bankFile} #${position}: names no claim in its intent, so no draft can pass the evidence check. Add the claim first.`]);
     mkdirSync(folder, { recursive: true });
     save(join(folder, 'loop.json'), { bankFile: inRepository(bankFile), position, reviewFolder: inRepository(reviewFolder) });
     const original = { source: `${inRepository(bankFile)}#${position}`, ...raw };
@@ -145,27 +173,28 @@ async function draftResult(folder, number, original, before) {
     const reviews = join(folder, `draft-${number}`);
     const responses = join(folder, `responses-${number}.json`);
     if (!existsSync(responses)) fail([`${responses}: does not exist`]);
-    const wrong = responseProblems(readJson(responses), readJson(join(folder, `findings-${number}.json`)));
+    const given = readJson(responses);
+    const unanswered = responseProblems(given, readJson(join(folder, `findings-${number}.json`)));
+    const wrong = unanswered.length > 0 ? unanswered : contextProblems(given, original.intent.essentialContext, draft);
     if (wrong.length > 0) fail(wrong.map(one => `${responses}: ${one}`));
 
     const after = await judged(reviews, 1);
-    if (after.verdict.questionKey !== keyOf(draft)) fail([`${reviews}: reviewed other words than ${draftFile}`]);
-    const missing = after.verdict.notReviewed.filter(name => name !== 'evidence' || (draft.intent?.evidenceClaimIds ?? []).length > 0);
-    if (missing.length > 0) fail(missing.map(name => `${reviews}: has no review of the ${name}`));
+    sameWords(reviews, 1, draft);
+    if (after.verdict.notReviewed.length > 0) fail(after.verdict.notReviewed.map(name => `${reviews}: has no review of the ${name}`));
     const { problems, changes } = compareScores(before.scores, after.scores);
     if (problems.length > 0) fail(problems);
 
     const questions = placed(draftFile, [draft]);
     const { issues } = checkBanks(await loadRules(), questions, { isAsked: () => true, pathInRepository: inRepository });
     const [{ before: earlier, after: later, of }] = changes;
-    const explanations = readJson(join(reviews, 'explanation-results.json')).results;
+    const explanation = readJson(join(reviews, 'explanation-results.json')).results.findLast(one => one.explanationKey === explanationKeyOf(draft));
+    if (!explanation) fail([`${reviews}: has no review of the present explanation`]);
     const failures = failuresOf({
         intent: changedIntent(original, draft),
         errors: issues.filter(one => one.severity === 'Error' && !one.accepted),
         verdict: after.verdict,
         scores: { before: earlier, after: later, of },
-        hasClaim: !after.verdict.notReviewed.includes('evidence'),
-        explanationStatus: explanations.findLast(one => one.questionKey === after.verdict.questionKey).status,
+        explanation,
     });
     return { result: { draft: number, before: earlier, after: later, of, verdict: after.verdict.verdict, failures, ...defectChanges(before, after) }, after };
 }
@@ -175,7 +204,7 @@ async function check(folder) {
     const loop = readJson(join(folder, 'loop.json'));
     const original = readOne(join(folder, 'original.ts'));
     const before = await judged(join(REPOSITORY, loop.reviewFolder), loop.position);
-    if (before.verdict.questionKey !== keyOf(original)) fail([`${folder}: original.ts is not the question that ${loop.reviewFolder} reviewed`]);
+    sameWords(join(REPOSITORY, loop.reviewFolder), loop.position, original);
     if (existsSync(join(folder, `draft-${MOST_DRAFTS + 1}.ts`))) fail([`${folder}: holds more than ${MOST_DRAFTS} drafts, and the loop stops there`]);
     const drafts = [];
     let last;

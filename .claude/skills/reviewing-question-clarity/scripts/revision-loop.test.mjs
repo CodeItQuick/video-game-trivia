@@ -5,10 +5,10 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterEach, beforeEach, test } from 'node:test';
 import { fileURLToPath } from 'node:url';
+import { explanationKeyOf } from '../../../../domain/scripts/checks/explanation-check.ts';
 import { questionKey } from '../../../../domain/src/question-key.ts';
-import { CHECKS } from './explanation-reviews.mjs';
 import { VALID } from './review.fixture.mjs';
-import { changedIntent, defectChanges, failuresOf, findingsOf, responseProblems, statusOf } from './revision-loop.mjs';
+import { changedIntent, contextProblems, defectChanges, failuresOf, findingsOf, responseProblems, statusOf } from './revision-loop.mjs';
 
 const script = name => fileURLToPath(new URL(`./${name}`, import.meta.url));
 
@@ -21,11 +21,21 @@ test('each defect of the verdict gets an id for the author', () => {
 test('the author has to answer each finding one time', () => {
     const answer = finding => ({ finding, action: 'changed', explanation: 'Done.' });
 
-    assert.deepEqual(responseProblems({ responses: [answer('F1'), answer('F3')] }, [{ id: 'F1' }, { id: 'F2' }]), [
+    assert.deepEqual(responseProblems({ context: [], responses: [answer('F1'), answer('F3')] }, [{ id: 'F1' }, { id: 'F2' }]), [
         'the finding F2 does not have exactly one response',
         "a response names 'F3', which is no finding",
     ]);
-    assert.deepEqual(responseProblems({ responses: [answer('F1'), answer('F2')] }, [{ id: 'F1' }, { id: 'F2' }]), []);
+    assert.deepEqual(responseProblems({ context: [], responses: [answer('F1'), answer('F2')] }, [{ id: 'F1' }, { id: 'F2' }]), []);
+});
+
+test('the author has to quote the draft for each necessary fact', () => {
+    const draft = { setup: 'Your test passes alone.', question: 'Why does it fail later?' };
+
+    assert.deepEqual(contextProblems({ context: [{ fact: 'alone', words: 'passes alone' }] }, ['alone'], draft), []);
+    assert.deepEqual(contextProblems({ context: [{ fact: 'alone', words: 'passes on CI' }] }, ['alone', 'later'], draft), [
+        "context does not say where the draft states 'later'",
+        "context quotes 'passes on CI', and the draft does not say that",
+    ]);
 });
 
 test('a draft keeps the objective and the necessary context, and can change its wrong answers', () => {
@@ -44,19 +54,26 @@ test('a draft names what it resolved, kept and introduced', () => {
     const { resolved, kept, introduced } = defectChanges(side(['context-missing'], ['Distractor quality']), side([], ['Distractor quality', 'Natural language']));
 
     assert.deepEqual(resolved, [{ defect: 'context-missing', reason: 'It is.' }]);
-    assert.deepEqual(kept.map(one => one.defect), ['Distractor quality']);
+    assert.deepEqual(kept, [{ defect: 'Distractor quality', reason: 'major: It is.', reasonBefore: 'major: It is.' }]);
     assert.deepEqual(introduced.map(one => one.defect), ['Natural language']);
 });
 
-const GOOD = { intent: [], errors: [], verdict: { verdict: 'keep', why: '' }, scores: { before: 88, after: 88, of: 100 }, hasClaim: true, explanationStatus: 'approved' };
+test('a dimension that loses more points than before is an introduced defect', () => {
+    const worse = side([], ['Distractor quality']);
+    worse.score.dimensions[0].points = 0;
+    const { kept, introduced } = defectChanges(side([], ['Distractor quality']), worse);
+
+    assert.deepEqual([kept.length, introduced.map(one => one.defect)], [0, ['Distractor quality']]);
+});
+
+const GOOD = { intent: [], errors: [], verdict: { verdict: 'keep', why: '' }, scores: { before: 88, after: 88, of: 100 }, explanation: { status: 'approved', failures: [] } };
 
 for (const [name, change, failure] of [
     ['a lower score', { scores: { before: 88, after: 86, of: 100 } }, 'the score fell from 88 to 86 of 100'],
     ['a verdict that is not keep', { verdict: { verdict: 'reword', why: 'Low.' } }, 'the verdict is reword: Low.'],
     ['a changed objective', { intent: ['learningObjective'] }, 'the draft changed learningObjective of the intent'],
     ['an Error of a rule', { errors: [{ rule: 'QQ001', field: 'a', message: 'the same answer' }] }, 'QQ001 a: the same answer'],
-    ['an explanation with a defect', { explanationStatus: 'revise' }, 'the explanation is not approved: revise'],
-    ['no claim', { hasClaim: false }, 'the question names no claim, so nothing checked it against evidence'],
+    ['an explanation with a defect', { explanation: { status: 'revise', failures: [{ check: 'states-limits', reason: 'No limit.', suggestedFix: 'Name it.' }] } }, 'the explanation fails states-limits: No limit. Fix: Name it.'],
 ]) {
     test(`a draft with ${name} is not accepted`, () => {
         assert.deepEqual(failuresOf({ ...GOOD, ...change }), [failure]);
@@ -109,13 +126,13 @@ function reviewed(folder, raw, findings, verdict) {
     run('reveal-reviews.mjs', folder);
     save(join(folder, 'scope', 'scope-results.json'), { results: [{ questionKey: key, flags: [], overstated: [], notes: [] }] });
     save(join(folder, 'objective-results.json'), { results: [{ questionKey: key, flags: [] }] });
-    save(join(folder, 'explanation-results.json'), { results: [{ questionKey: key, status: 'approved', failures: [], checks: CHECKS }] });
+    save(join(folder, 'explanation-results.json'), { results: [{ questionKey: key, explanationKey: explanationKeyOf(raw), status: 'approved', failures: [] }] });
 }
 
-function startLoop() {
+function startLoop(original = ORIGINAL) {
     const bank = join(root, 'junior.ts');
     const loop = join(root, 'loop');
-    saveBank(bank, ORIGINAL);
+    saveBank(bank, original);
     reviewed(join(root, 'original-review'), ORIGINAL, [major, unclear, { ...major, category: 'practical-relevance' }], 'reword');
     const started = run('revision-loop.mjs', '--start', join(root, 'original-review'), '--position', '1', '--bank', bank, '--out', loop);
     return { bank, loop, started };
@@ -124,7 +141,7 @@ function startLoop() {
 function addDraft(loop, number, raw, findings, verdict) {
     saveBank(join(loop, `draft-${number}.ts`), raw);
     const asked = JSON.parse(readFileSync(join(loop, `findings-${number}.json`), 'utf8'));
-    save(join(loop, `responses-${number}.json`), { responses: asked.map(({ id }) => ({ finding: id, action: 'changed', explanation: 'Done.' })) });
+    save(join(loop, `responses-${number}.json`), { context: [{ fact: 'it passes alone', words: 'Your test passes alone.' }], responses: asked.map(({ id }) => ({ finding: id, action: 'changed', explanation: 'Done.' })) });
     reviewed(join(loop, `draft-${number}`), raw, findings, verdict);
 }
 
@@ -165,6 +182,28 @@ test('the command stops after three failed drafts, and refuses a fourth', () => 
     assert.equal(existsSync(join(loop, 'findings-4.json')), false);
     assert.equal(fourth.status, 1);
     assert.match(fourth.stderr, /holds more than 3 drafts/);
+});
+
+for (const [name, change, message] of [
+    ['setup', { setup: 'Your test passes alone. It never fails.' }, /blind\.json: holds other words than the question/],
+    ['explanation', { explanation: 'Another text.' }, /has no review of the present explanation/],
+]) {
+    test(`a draft whose ${name} changed after the review is not accepted`, () => {
+        const { loop } = startLoop();
+        addDraft(loop, 1, DRAFT, [], 'keep');
+        saveBank(join(loop, 'draft-1.ts'), { ...DRAFT, ...change });
+        const checked = run('revision-loop.mjs', loop);
+
+        assert.equal(checked.status, 1);
+        assert.match(checked.stderr, message);
+    });
+}
+
+test('a question whose intent names no claim does not start a loop', () => {
+    const { started } = startLoop({ ...ORIGINAL, intent: { ...ORIGINAL.intent, evidenceClaimIds: [] } });
+
+    assert.equal(started.status, 1);
+    assert.match(started.stderr, /names no claim in its intent/);
 });
 
 test('a draft with no review of its explanation is not a failed draft', () => {

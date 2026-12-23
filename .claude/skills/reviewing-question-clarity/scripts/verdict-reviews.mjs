@@ -13,10 +13,11 @@
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-import { parseArgs } from 'node:util';
+import { isDeepStrictEqual, parseArgs } from 'node:util';
 import { loadRules } from '../../../../domain/scripts/question-rules/engine.mjs';
+import { secondResults } from './compare-reviews.mjs';
 import { readRecorded, secondReviewReasons } from './reveal-reviews.mjs';
-import { scoreFolder } from './score-reviews.mjs';
+import { scoreFolder, scoreOf } from './score-reviews.mjs';
 
 const RUBRIC_FILE = fileURLToPath(new URL('../../../../docs/question-quality/rubric.json', import.meta.url));
 export const RUBRIC = JSON.parse(readFileSync(RUBRIC_FILE, 'utf8'));
@@ -106,34 +107,67 @@ export function verdictOf({ row, score, second, scope, objective, explanation, o
         `The score is ${score.score} of 100, and that gives ${byScore}${byScore === 'keep' && score.score < bands.keep ? ' with small improvements' : ''}.`,
         ...(critical.length > 0 ? [`${byScore === worst ? 'It also has a critical defect' : 'A critical defect overrides the score'}: ${[...new Set(critical.map(one => one.kind))].join(', ')}.`] : []),
         ...(isOpen ? [`The user decides, because the investigation did not: ${second.investigation.explanation}`] : []),
+        ...(second?.status === 'cleared' ? [`An investigation cleared the conflict, so the rejected claims take no points: ${second.investigation.explanation}`] : []),
         ...(row.verdict === verdict ? [] : [`The blind reviewer said ${row.verdict}.`]),
     ];
     const notReviewed = Object.entries({ evidence: scope, objective, explanation }).filter(([, one]) => !one).map(([name]) => name);
     return { position, questionKey, score: score.score, verdict, why: why.join(' '), critical, improvements: lost, notReviewed };
 }
 
+/**
+ * The rows of second-results.json, or the problems. A review or an investigation that changed
+ * after the comparison is a problem, because an old `cleared` can hide a critical defect.
+ */
+function secondOf(folder) {
+    const file = join(folder, 'second-results.json');
+    if (!existsSync(file)) return { problems: [], results: [] };
+    const now = secondResults(folder);
+    if (now.problems.length > 0) return now;
+    if (!isDeepStrictEqual(readJson(file).results, now.results)) return { problems: [`${file}: does not agree with the reviews. Run compare-reviews.mjs again.`] };
+    return now;
+}
+
+/**
+ * The row and the review that count after an investigation cleared a conflict. The rejected
+ * claims take no points: a disagreement with the key, and a factual defect.
+ */
+export function clearedReview(first, second) {
+    const fails = ({ row }) => row.contextFailures.length > 0;
+    const isSecond = fails(first) || (!first.row.agreesWithKey && !fails(second));
+    const { row, review } = isSecond ? second : first;
+    return { row: { ...row, agreesWithKey: true }, review: { ...review, findings: review.findings.filter(one => one.category !== 'factual-correctness') } };
+}
+
 /** The verdicts of a review folder, or the problems. */
 export async function verdictFolder(folder, scopeFolder = join(folder, 'scope')) {
     const { problems, record } = scoreFolder(folder, RUBRIC, scopeFolder);
     if (problems.length > 0) return { problems };
-    const { blind, key, rows } = readRecorded(folder);
+    const { blind, key, rows, reviews } = readRecorded(folder);
+    const seconds = secondOf(folder);
+    if (seconds.problems.length > 0) return { problems: seconds.problems };
     const files = {
-        second: join(folder, 'second-results.json'),
         scope: join(scopeFolder, 'scope-results.json'),
         objective: join(folder, 'objective-results.json'),
         explanation: join(folder, 'explanation-results.json'),
     };
     const results = Object.fromEntries(Object.entries(files).map(([name, file]) => [name, readResults(file)]));
     const verdicts = [];
+    const scores = [];
     for (const row of rows) {
         const same = one => one.questionKey === row.questionKey;
         // A later run of the explanation review adds a row for the new text, so the last one counts.
         const later = Object.fromEntries(Object.entries(results).map(([name, all]) => [name, all.findLast(same)]));
         const overlaps = await overlapDefects(blind.questions.find(same), key.questions.find(same));
-        verdicts.push(verdictOf({ row, score: record.scores.find(same), ...later, overlaps }, RUBRIC));
+        const second = seconds.results.find(same);
+        const isCleared = second?.status === 'cleared';
+        const score = isCleared
+            ? scoreOf({ ...clearedReview({ row, review: reviews[row.position] }, { row: seconds.secondRows.find(same), review: seconds.secondReviews[row.position] }), correct: key.questions.find(same).correct, scope: later.scope }, RUBRIC)
+            : record.scores.find(same);
+        scores.push(score);
+        verdicts.push(verdictOf({ row, score, second, ...later, overlaps }, RUBRIC));
     }
     const { bank, file, rubricVersion, promptVersion } = record;
-    return { problems: [], scores: record, record: { bank, file, rubricVersion, promptVersion, verdicts } };
+    return { problems: [], scores: { ...record, scores }, record: { bank, file, rubricVersion, promptVersion, verdicts } };
 }
 
 function print(folder, { verdicts }) {
@@ -154,6 +188,10 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
     const { values, positionals } = parseArgs({ allowPositionals: true, options: { scope: { type: 'string' } } });
     if (positionals.length === 0 || (values.scope && positionals.length > 1)) {
         console.error('usage: node verdict-reviews.mjs <review folder> [...] [--scope <folder>], with one review folder for --scope');
+        process.exit(1);
+    }
+    if (values.scope && !existsSync(join(values.scope, 'scope-results.json'))) {
+        console.error(`${join(values.scope, 'scope-results.json')}: does not exist. Give the folder of the evidence scope review.`);
         process.exit(1);
     }
     for (const folder of positionals) {

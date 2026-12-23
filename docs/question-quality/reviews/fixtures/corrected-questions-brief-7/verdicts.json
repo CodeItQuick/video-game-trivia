@@ -1,0 +1,129 @@
+{
+  "bank": "fixtures",
+  "file": "corrected-questions.ts",
+  "rubricVersion": "rubric-1",
+  "promptVersion": "reviewer-brief-7",
+  "verdicts": [
+    {
+      "position": 1,
+      "questionKey": "CYezYcYUDdU6",
+      "score": 84,
+      "verdict": "keep",
+      "why": "The score is 84 of 100, and that gives keep with small improvements.",
+      "critical": [],
+      "improvements": [
+        "Evidence alignment: No evidence scope review of these words exists, so nothing shows that the key agrees with its evidence.",
+        "Resistance to guesses: minor: setup: The setup contrasts \"a set task\" with \"their normal work on company code\" and says that \"a vendor\" shows the experiment. A careful reader with no software knowledge can infer from general doubt about sales evidence that the real gain is smaller, and can pick C without the research that the question asks about."
+      ],
+      "notReviewed": [
+        "evidence",
+        "objective",
+        "explanation"
+      ]
+    },
+    {
+      "position": 2,
+      "questionKey": "PHPkEQrZ/AoU",
+      "score": 83,
+      "verdict": "keep",
+      "why": "The score is 83 of 100, and that gives keep with small improvements.",
+      "critical": [],
+      "improvements": [
+        "Distractor quality: minor: answers: A careful reader without software knowledge can find the answer. The setup says that the assistant does not know the library, and \"the library documentation\" is plainly the fullest source about it. Answer A, \"the documentation of a similar library\", is visibly the weaker version of answer C, so it attracts few players. Answers B and D stay plausible.",
+        "Evidence alignment: No evidence scope review of these words exists, so nothing shows that the key agrees with its evidence."
+      ],
+      "notReviewed": [
+        "evidence",
+        "objective",
+        "explanation"
+      ]
+    },
+    {
+      "position": 3,
+      "questionKey": "X9kbBbMFAdnF",
+      "score": 85,
+      "verdict": "keep",
+      "why": "The score is 85 of 100, and that gives keep with small improvements.",
+      "critical": [],
+      "improvements": [
+        "Evidence alignment: No evidence scope review of these words exists, so nothing shows that the key agrees with its evidence."
+      ],
+      "notReviewed": [
+        "evidence",
+        "objective",
+        "explanation"
+      ]
+    },
+    {
+      "position": 4,
+      "questionKey": "B1ghrfjTfTvT",
+      "score": 81,
+      "verdict": "keep",
+      "why": "The score is 81 of 100, and that gives keep with small improvements.",
+      "critical": [],
+      "improvements": [
+        "Question clarity: minor: question: \"How often do you expect the stated facts to change with the wording now?\" asks for a rate, but each answer gives a comparison with the old model (\"As often as before\", \"More often\", \"Less often\"). The player learns only from the answers that a comparison is wanted.",
+        "Evidence alignment: No evidence scope review of these words exists, so nothing shows that the key agrees with its evidence."
+      ],
+      "notReviewed": [
+        "evidence",
+        "objective",
+        "explanation"
+      ]
+    },
+    {
+      "position": 5,
+      "questionKey": "AMOAu1A+j9VE",
+      "missing": "a second blind review, because the question fails"
+    },
+    {
+      "position": 6,
+      "questionKey": "MM4VmNnskih0",
+      "score": 83,
+      "verdict": "keep",
+      "why": "The score is 83 of 100, and that gives keep with small improvements.",
+      "critical": [],
+      "improvements": [
+        "Practical relevance: minor: question: \"How did the best models at that time compare with this target?\" asks for a leaderboard result from June 2024. The manager's target gives a decision, but the question does not ask what to do about the target, so the player recalls or estimates a historical score.",
+        "Evidence alignment: No evidence scope review of these words exists, so nothing shows that the key agrees with its evidence."
+      ],
+      "notReviewed": [
+        "evidence",
+        "objective",
+        "explanation"
+      ]
+    },
+    {
+      "position": 7,
+      "questionKey": "Hw5dQgwrnxk7",
+      "missing": "a second blind review, because the question fails"
+    },
+    {
+      "position": 8,
+      "questionKey": "gczL9SThsTSy",
+      "score": 82,
+      "verdict": "keep",
+      "why": "The score is 82 of 100, and that gives keep with small improvements.",
+      "critical": [],
+      "improvements": [
+        "Sufficient context: minor: setup: The setup says that the model reads \"the older project documents\", but it does not say that these documents cover the discount. The player must infer it. The inference is easy, because no other answer uses the documents.",
+        "Evidence alignment: No evidence scope review of these words exists, so nothing shows that the key agrees with its evidence."
+      ],
+      "notReviewed": [
+        "evidence",
+        "objective",
+        "explanation"
+      ]
+    },
+    {
+      "position": 9,
+      "questionKey": "FmBRqLK3Sg/U",
+      "missing": "a second blind review, because the question fails"
+    },
+    {
+      "position": 10,
+      "questionKey": "uR4ZcbKlaLG5",
+      "missing": "a second blind review, because the question fails"
+    }
+  ]
+}

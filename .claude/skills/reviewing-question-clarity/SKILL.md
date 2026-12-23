@@ -235,7 +235,9 @@ script counts, and not the `verdict` field of one blind review.
 
 **A confirmed critical defect overrides the score.** One blind review does not confirm it.
 Two blind reviews, an investigation, a review that sees the evidence, or rule QQ002 does.
-`CRITICAL` in the script lists the ten defects, and `rubric.md` says what confirms each one.
+An investigation that
+clears a conflict also gives back the points that the rejected claims took. `CRITICAL` in the
+script lists the ten defects, and `rubric.md` says what confirms each one.
 
 **Each new or changed question gets a blind review.** A question inside its word budget, or
 with no flag from a script, gets one too. The verdict script reads reviews only, so it gives no
