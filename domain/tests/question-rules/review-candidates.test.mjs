@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import { issuesOf, loadRules } from '../../scripts/question-rules/engine.mjs';
 
-const [study, benchmark, source, scenario, population, template, age] = await loadRules(
-    ['QQ011', 'QQ012', 'QQ020', 'QQ022', 'QQ023', 'QQ024', 'QQ026'],
+const [benchmark, source, scenario, population, template, age] = await loadRules(
+    ['QQ012', 'QQ020', 'QQ022', 'QQ023', 'QQ024', 'QQ026'],
 );
 const base = { question: 'What does the cache return first?', a: 'An old value', b: 'An error', c: 'A new value', e: 'An empty list' };
 const asked = (setup, question, explanation = '') => ({ ...base, setup, question, explanation });
@@ -10,38 +10,9 @@ const others = count => Array.from({ length: count }, (_, index) => ({ ...base, 
 const repeated = count => Array.from({ length: count }, (_, index) => ({ ...base, question: `What did a ${2010 + index} study find?` }));
 
 it('gives each rule the severity Review, so that no nomination blocks a question', () => {
-    const severities = [study, benchmark, source, scenario, population, template, age].map(rule => rule.severity);
+    const severities = [benchmark, source, scenario, population, template, age].map(rule => rule.severity);
 
-    expect(severities).toEqual(['Review', 'Review', 'Review', 'Review', 'Review', 'Review', 'Review']);
-});
-
-describe('QQ011, research that the question does not identify', () => {
-    it('quotes the words that do not identify the study', () => {
-        const issues = issuesOf(study, asked('Your pipeline trusts green runs.', 'What did a 2026 study expose?'));
-
-        expect(issues).toEqual([{ index: 1, field: 'question', message: "'a 2026 study' does not say which research it is" }]);
-    });
-
-    it.each([
-        ['has a year and a plural', 'Your team adds a linter.', 'What did 2026 studies find?', '2026 studies'],
-        ['has a code review in the setup', 'Your team asks for a review.', 'What did a 2026 study find?', 'a 2026 study'],
-    ])('nominates a question that %s', (_, setup, question, words) => {
-        const issues = issuesOf(study, asked(setup, question));
-
-        expect(issues).toEqual([{ index: 1, field: 'question', message: `'${words}' does not say which research it is` }]);
-    });
-
-    it.each([
-        ['names its source', 'Your team adds a linter.', 'What did a 2023 Stack Overflow survey find?'],
-        ['gives the number of its subjects', 'Your team adds a linter.', 'What did a study of 171 projects find?'],
-        ['gives the number of its subjects in one word', 'Your team adds a linter.', 'What did a seven-team experiment find?'],
-        ['has its study in the setup', 'Researchers followed 33 developers.', 'What did a second study find?'],
-        ['points to a study of the setup', 'A detector reported 640 races.', 'What decides the share that such a study reports?'],
-    ])('passes a question that %s', (_, setup, question) => {
-        const issues = issuesOf(study, asked(setup, question));
-
-        expect(issues).toEqual([]);
-    });
+    expect(severities).toEqual(['Review', 'Review', 'Review', 'Review', 'Review', 'Review']);
 });
 
 describe('QQ012, a benchmark with no name', () => {
@@ -188,8 +159,8 @@ describe('a question that more than one rule nominates', () => {
     const manyDefects = asked('Your team adds a linter.', 'What risk did a 2026 study of linters expose?', 'The participants were students.');
 
     it.each([
-        ['QQ011', study, "'a 2026 study' does not say which research it is (3 rules nominate this question: QQ011, QQ022, QQ023)"],
-        ['QQ023', population, "the evidence is about 'students', and the question does not say so (3 rules nominate this question: QQ011, QQ022, QQ023)"],
+        ['QQ022', scenario, "the question 'What risk did a 2026 study of linters expose?' asks for a measured result and does not point back to the setup (2 rules nominate this question: QQ022, QQ023)"],
+        ['QQ023', population, "the evidence is about 'students', and the question does not say so (2 rules nominate this question: QQ022, QQ023)"],
     ])('shows the other rules in the message of %s', (_, rule, message) => {
         const issues = issuesOf(rule, manyDefects);
 

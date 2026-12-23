@@ -579,7 +579,18 @@ fixture. It also keeps the last criterion of QUIZ-1200 open.
 - The number of QQ012 issues on all banks stays 144
 
 ### QUIZ-1290 · QQ011 and QQ022 name no question with their own defect in the set
-**Type:** Bug | **Priority:** P2
+**Type:** Bug | **Priority:** P2 | **Status:** ✅ Done
+**Shipped:** 2026-12-23. QQ011 is removed. QQ022 stays, with the category `brevity`.
+One fresh agent judged the 58 questions of the tuning part and the ten fixtures. It did not know
+that a rule existed. It read no held-out question.
+**QQ022:** 5 of its 9 flagged questions do not need their setup, against 6 of the 49 others. So the
+rule finds its defect. A setup that adds nothing is `brevity` in the reviewer brief, and the rule had
+the wrong category. The precision stays low, because the set holds no minor defect.
+**QQ011:** all 6 flagged questions cite research with no name. So do 26 of the 52 others. In none of
+the 6 can the missing name change the answer, and in 9 of the 52 others it can. The rule sends a paid
+review to the wrong questions.
+**Held-out part, after the decision:** QQ022 is right on 0 of 8 flags for `brevity`, and that part has
+no known defect of this category.
 **Discovered by:** QUIZ-1200 on 2026-12-23. In the 106 questions, QQ022 flags 17 and QQ011 flags 11.
 No flagged question has the defect category of its rule: `practical-relevance` for QQ022, and
 `sufficient-information` for QQ011. Most have another defect, but most questions of the set do.
@@ -1624,7 +1635,7 @@ QQ020, QQ022, QQ023, QQ024 and QQ026, each with severity Review. One agent, who 
 blind, read a sample for each rule and judged 14 to 17 of 20 true, and 20 of 30 for QQ022.
 QQ024 is a count. QQ020, QQ023 and QQ026 find one part of their defect. A question that
 two rules or more nominate says so in its message: 233 questions. The review of the epic made
-QQ011 and QQ020 wider, to 619 and 280 questions.
+QQ011 and QQ020 wider, to 619 and 280 questions. QUIZ-1290 removed QQ011 on 2026-12-23.
 Four ids have no rule, because no signal found a true defect in more than about one of
 four questions: QQ014 (3 of 11), QQ018 (5 of 20), QQ019 (5 of 20, and 8 of 40 by chance)
 and QQ021 (2 of 20). The blind review finds those defects. The precision against the set
@@ -3108,4 +3119,4 @@ nobody looked up a fact. QUIZ-1278 changes only explanations, so these stay.
 | QUIZ-1284 | 129 ledger references name a belief that no wrong answer states | E103 Existing Question Bank Remediation | P2 | No |
 | QUIZ-1285 | Two numeric keys do not hold the number of their claim | E103 Existing Question Bank Remediation | P2 | No |
 | QUIZ-1289 | QQ012 says that a benchmark has no name when the name is before "is a" | E101 Question Quality Regression Suite | P3 | Yes |
-| QUIZ-1290 | QQ011 and QQ022 name no question with their own defect in the set | E101 Question Quality Regression Suite | P2 | No |
+| QUIZ-1290 | QQ011 and QQ022 name no question with their own defect in the set | E101 Question Quality Regression Suite | P2 | Yes |
