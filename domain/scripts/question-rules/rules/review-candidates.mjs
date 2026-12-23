@@ -7,7 +7,6 @@
 const base = { a: 'It fell', b: 'It rose', c: 'It stayed the same', e: 'It doubled' };
 const A_YEAR = /\b(?:19|20)\d\d\b/;
 const YEAR = new RegExp(A_YEAR, 'g');
-const A_COUNT = String.raw`(?:\d+|two|three|four|five|six|seven|eight|nine|ten)\b`;
 
 const anyOf = words => `(?:${words.join('|')})`;
 const hasWord = (text, words) => new RegExp(String.raw`\b${anyOf(words)}\b`, 'i').test(text);
