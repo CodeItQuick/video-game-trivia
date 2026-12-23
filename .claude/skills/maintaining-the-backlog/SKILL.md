@@ -269,6 +269,11 @@ ones alike. For an epic that takes two days, give one window over both days,
 such as `E75`. If the plan is what you expect, run it again with `--apply`. Issues are public, so ask the user before
 the first `--apply` of a session.
 
+GitHub moves a ticket to In progress when a pull request links it, and never moves
+its epic. A run of the script moves the epic. After you open a pull request that
+closes a ticket, run the script with `--status-only`, which does this and nothing
+else. Then run it again with `--status-only --apply`.
+
 Report what changed and which statuses you verified against the code rather than
 assumed. **Do not start the work a ticket describes in this pass.** The default
 outcome is a corrected backlog and nothing else.
