@@ -2,8 +2,8 @@
 // Do not read this file to write a rule. Run the finished rule on it, and count the result.
 //
 // Each entry is a copy of a bank question, so a bank edit does not change it. `readers` holds the
-// verdicts of two fresh agents, and `verdict` is the proposal. `acceptedByUser` is false until the
-// user accepts it. docs/question-quality/regression-set.md says how the set was made and used.
+// verdicts of two fresh agents, and the user accepted each `verdict` on 2026-12-23.
+// docs/question-quality/regression-set.md says how the set was made and used.
 const heldOutQuestions = [
     {
         "source": "domain/src/llm-fundamentals-questions/junior.ts#33",
@@ -13,7 +13,7 @@ const heldOutQuestions = [
             "good",
             "good"
         ],
-        "acceptedByUser": false,
+        "acceptedByUser": true,
         "defects": [],
         "setup": "You know a model answers \"Who wrote book X?\" but not \"Which book did author Y write?\".",
         "question": "What simple step helps it with the second question?",
@@ -36,7 +36,7 @@ const heldOutQuestions = [
             "reword",
             "reword"
         ],
-        "acceptedByUser": false,
+        "acceptedByUser": true,
         "defects": [
             {
                 "text": "The three wrong answers are absolute: \"No errors\", \"Errors only in\" and \"Errors only when\". The key is the only answer without a limit word, so its form shows it.",
@@ -66,7 +66,7 @@ const heldOutQuestions = [
             "reword",
             "reword"
         ],
-        "acceptedByUser": false,
+        "acceptedByUser": true,
         "defects": [
             {
                 "text": "The question asks for one number from one study, \"About 58 percent\". No decision in the audit depends on the exact number, so it tests recall.",
@@ -96,7 +96,7 @@ const heldOutQuestions = [
             "reword",
             "reword"
         ],
-        "acceptedByUser": false,
+        "acceptedByUser": true,
         "defects": [
             {
                 "text": "The question asks \"Which bias should the audit check\". A careful audit can also check a preference for emojis or code blocks, because format biases in reward models are a real concern. Only the unnamed \"2024 study\" selects the key.",
@@ -126,7 +126,7 @@ const heldOutQuestions = [
             "reword",
             "reword"
         ],
-        "acceptedByUser": false,
+        "acceptedByUser": true,
         "defects": [
             {
                 "text": "The key \"Mostly robust to it\" is the only qualified answer. The others say \"Strongly\", \"Strongly\" and \"wildly\", so a player can pick the key from its form.",
@@ -156,7 +156,7 @@ const heldOutQuestions = [
             "reword",
             "reword"
         ],
-        "acceptedByUser": false,
+        "acceptedByUser": true,
         "defects": [
             {
                 "text": "\"Neither worked\" and \"Both identical\" are filler for a question that asks which one \"worked better\". Only \"Human-written prompts\" is a credible wrong answer.",
@@ -186,7 +186,7 @@ const heldOutQuestions = [
             "reword",
             "reword"
         ],
-        "acceptedByUser": false,
+        "acceptedByUser": true,
         "defects": [
             {
                 "text": "The key \"Yes, measurably\" is the only plain yes. The others are \"Never\", \"Only on base models\" and \"Only in Japanese\", so the form shows the key.",
@@ -222,7 +222,7 @@ const heldOutQuestions = [
             "reword",
             "reword"
         ],
-        "acceptedByUser": false,
+        "acceptedByUser": true,
         "defects": [
             {
                 "text": "\"Where did retrieval lose its edge\" does not say that \"where\" means the context length or the number of examples. The player reads it again after the answers.",
@@ -264,7 +264,7 @@ const heldOutQuestions = [
             "reword",
             "reword"
         ],
-        "acceptedByUser": false,
+        "acceptedByUser": true,
         "defects": [
             {
                 "text": "\"The license file\" is an answer that nobody picks, and \"The changelog\" is weak. Only \"The parameter tables\" is a credible wrong answer.",
@@ -294,7 +294,7 @@ const heldOutQuestions = [
             "good",
             "good"
         ],
-        "acceptedByUser": false,
+        "acceptedByUser": true,
         "defects": [],
         "setup": "You are building retrieval for code completion. A teammate proposes splitting the code into one chunk per function.",
         "question": "How did function-level chunking do in a controlled comparison?",
@@ -317,7 +317,7 @@ const heldOutQuestions = [
             "reword",
             "reword"
         ],
-        "acceptedByUser": false,
+        "acceptedByUser": true,
         "defects": [
             {
                 "text": "\"All methods scored the same\" and \"Latency became the only metric that mattered\" are not beliefs that people hold. Only \"The ranking stayed the same\" is credible.",
@@ -347,7 +347,7 @@ const heldOutQuestions = [
             "reword",
             "reword"
         ],
-        "acceptedByUser": false,
+        "acceptedByUser": true,
         "defects": [
             {
                 "text": "The key says \"much faster\", but the claim reports no speed and no comparison with static graphs. It says only that structure beats similarity-only retrieval.",
@@ -377,7 +377,7 @@ const heldOutQuestions = [
             "reword",
             "reword"
         ],
-        "acceptedByUser": false,
+        "acceptedByUser": true,
         "defects": [
             {
                 "text": "\"It vanished in 2024\" and \"It favors the longest\" are not credible answers about a first-slot preference. Only \"It is random noise\" is left as a wrong answer.",
@@ -413,7 +413,7 @@ const heldOutQuestions = [
             "reword",
             "reword"
         ],
-        "acceptedByUser": false,
+        "acceptedByUser": true,
         "defects": [
             {
                 "text": "\"Response length\" and \"Refusal rate\" are not credible leak checks. Only \"Answer shuffling\" is, and it does not check continuations.",
@@ -443,7 +443,7 @@ const heldOutQuestions = [
             "good",
             "good"
         ],
-        "acceptedByUser": false,
+        "acceptedByUser": true,
         "defects": [],
         "setup": "A paper reports that a membership attack detects training data, using member and non-member sets collected afterwards.",
         "question": "What usually explains such reported success?",
@@ -466,7 +466,7 @@ const heldOutQuestions = [
             "good",
             "good"
         ],
-        "acceptedByUser": false,
+        "acceptedByUser": true,
         "defects": [],
         "setup": "A judge reads a candidate answer and then decides whether that answer is correct.",
         "question": "Which judge change most cut its false positives?",
@@ -489,7 +489,7 @@ const heldOutQuestions = [
             "reword",
             "reword"
         ],
-        "acceptedByUser": false,
+        "acceptedByUser": true,
         "defects": [
             {
                 "text": "Only \"Most fixes\" is a belief that a person holds. \"All fixes\" and \"Every crash\" are claims that nobody with some knowledge picks.",
@@ -519,7 +519,7 @@ const heldOutQuestions = [
             "good",
             "good"
         ],
-        "acceptedByUser": false,
+        "acceptedByUser": true,
         "defects": [],
         "setup": "A study ran static analysis on commits that AI coding assistants wrote. For each of five assistants, more than 15 percent of the commits introduced at least one issue. Your manager reads only this result and says: \"The assistants make our code worse than before.\"",
         "question": "Which number do you need first to test this statement?",
@@ -583,7 +583,7 @@ const heldOutQuestions = [
             "good",
             "good"
         ],
-        "acceptedByUser": false,
+        "acceptedByUser": true,
         "defects": [],
         "setup": "You give an AI reviewer the whole repository instead of just the diff, hoping for better reviews.",
         "question": "What did a 2026 benchmark find?",
@@ -606,7 +606,7 @@ const heldOutQuestions = [
             "reword",
             "reword"
         ],
-        "acceptedByUser": false,
+        "acceptedByUser": true,
         "defects": [
             {
                 "text": "Only \"Correct assertions\" is a credible wrong answer. \"Short assertions\" and \"Typed assertions\" are filler that nothing in the setup suggests.",
@@ -636,7 +636,7 @@ const heldOutQuestions = [
             "good",
             "good"
         ],
-        "acceptedByUser": false,
+        "acceptedByUser": true,
         "defects": [],
         "setup": "A study read 2,547 ChatGPT conversations that developers chose to share on GitHub. Most had only one to three turns, where a developer writes and ChatGPT replies. Your manager wants to limit each chat at your company to three turns.",
         "question": "Which data shows best if this limit fits the daily work of your team?",
@@ -700,7 +700,7 @@ const heldOutQuestions = [
             "reword",
             "good"
         ],
-        "acceptedByUser": false,
+        "acceptedByUser": true,
         "defects": [
             {
                 "text": "\"Generic was higher\" and \"Several were lower\" say the same thing. A player can remove both, and only \"Both were equal\" is left against the key.",
@@ -730,7 +730,7 @@ const heldOutQuestions = [
             "good",
             "reword"
         ],
-        "acceptedByUser": false,
+        "acceptedByUser": true,
         "defects": [
             {
                 "text": "The setup is \"Your 2025 course\", and then the question asks about \"the authors\". No study is mentioned, so the player must read again to find who the authors are.",
@@ -760,7 +760,7 @@ const heldOutQuestions = [
             "reword",
             "reword"
         ],
-        "acceptedByUser": false,
+        "acceptedByUser": true,
         "defects": [
             {
                 "text": "\"Weak gain evidence\" can mean weak evidence of a gain or evidence of a weak gain. The player reads it twice.",
@@ -790,7 +790,7 @@ const heldOutQuestions = [
             "replace",
             "replace"
         ],
-        "acceptedByUser": false,
+        "acceptedByUser": true,
         "defects": [
             {
                 "text": "\"How long did the build take?\" asks for one number from one case report. No decision at work depends on it.",
@@ -826,7 +826,7 @@ const heldOutQuestions = [
             "reword",
             "reword"
         ],
-        "acceptedByUser": false,
+        "acceptedByUser": true,
         "defects": [
             {
                 "text": "\"Nowhere at all\" contradicts the question, which says that the agents lost coherence. \"First session only\" is not a real belief, so fewer than two wrong answers are credible.",
@@ -856,7 +856,7 @@ const heldOutQuestions = [
             "replace",
             "replace"
         ],
-        "acceptedByUser": false,
+        "acceptedByUser": true,
         "defects": [
             {
                 "text": "\"Which kind of tool did those studies use?\" asks for a detail of the study method. It tests no skill and no decision.",
@@ -892,7 +892,7 @@ const heldOutQuestions = [
             "good",
             "good"
         ],
-        "acceptedByUser": false,
+        "acceptedByUser": true,
         "defects": [],
         "setup": "A 2025 study of seven vibe coding sessions found that builders waited for the model for more than 20 percent of the time. Your team measures its own sessions and finds 24 percent. A vendor offers a model that answers in half the time, and promises sessions of half the length. The rest of the work does not change.",
         "question": "How much shorter do you expect a session to become?",
@@ -957,7 +957,7 @@ const heldOutQuestions = [
             "good",
             "good"
         ],
-        "acceptedByUser": false,
+        "acceptedByUser": true,
         "defects": [],
         "setup": "Your agent turns on tool calling and a strict JSON Schema for its reply. It runs an open-weight model.",
         "question": "What did a 2026 study see these models do?",
@@ -980,7 +980,7 @@ const heldOutQuestions = [
             "replace",
             "reword"
         ],
-        "acceptedByUser": false,
+        "acceptedByUser": true,
         "defects": [
             {
                 "text": "\"What share of migrating apps hard-coded model names?\" asks for one percentage. No decision depends on the number.",
@@ -1016,7 +1016,7 @@ const heldOutQuestions = [
             "reword",
             "reword"
         ],
-        "acceptedByUser": false,
+        "acceptedByUser": true,
         "defects": [
             {
                 "text": "\"Single-document question answering\", \"Single-document summarization\" and \"Short factual lookups\" are all simple tasks. \"Cross-document reasoning\" is the only hard one and the only one with more than one document, so the contrast shows the key.",
@@ -1046,7 +1046,7 @@ const heldOutQuestions = [
             "reword",
             "reword"
         ],
-        "acceptedByUser": false,
+        "acceptedByUser": true,
         "defects": [
             {
                 "text": "\"Across 3.8K issues\" comes from nowhere. The text does not name the study or its three tools, so the player reads the issues as their own bug reports and must guess the source.",
@@ -1076,7 +1076,7 @@ const heldOutQuestions = [
             "reword",
             "good"
         ],
-        "acceptedByUser": false,
+        "acceptedByUser": true,
         "defects": [
             {
                 "text": "The setup says \"Benchmarks from 2023 to 2025\", but \"About 25 percent\" is the safest agent of one benchmark. In the other two, the safest agents failed far more often, so the player learns a pooled result that the evidence does not give.",
@@ -1106,7 +1106,7 @@ const heldOutQuestions = [
             "good",
             "reword"
         ],
-        "acceptedByUser": false,
+        "acceptedByUser": true,
         "defects": [],
         "setup": "Your coding agent sometimes runs for hundreds of turns. You cap turns near the 75th percentile of normal runs.",
         "question": "What happens to cost and solve rate?",
@@ -1129,7 +1129,7 @@ const heldOutQuestions = [
             "reword",
             "reword"
         ],
-        "acceptedByUser": false,
+        "acceptedByUser": true,
         "defects": [
             {
                 "text": "\"How did it do\" does not ask for a share, and no text says whether \"Under a third\" counts tasks completed or tasks blocked. A player who reads it as blocked can defend \"Nearly every one\", because an overcautious model blocks risky-looking tasks too.",
@@ -1165,7 +1165,7 @@ const heldOutQuestions = [
             "reword",
             "reword"
         ],
-        "acceptedByUser": false,
+        "acceptedByUser": true,
         "defects": [
             {
                 "text": "\"Your team cites step-by-step participation surfacing hidden errors to justify its coding-agent review process\" packs a finding into a noun phrase. The player must read it twice to find what the team claims.",
@@ -1195,7 +1195,7 @@ const heldOutQuestions = [
             "reword",
             "good"
         ],
-        "acceptedByUser": false,
+        "acceptedByUser": true,
         "defects": [
             {
                 "text": "The setup has \"numbered\" steps and the question asks about \"prose reproduction steps\". The evidence is about steps in prose, so the player can learn that a numbered list does not help, which the claim does not say.",
@@ -1225,7 +1225,7 @@ const heldOutQuestions = [
             "good",
             "good"
         ],
-        "acceptedByUser": false,
+        "acceptedByUser": true,
         "defects": [],
         "setup": "You raise a model's reasoning effort so it will spot ambiguous requirements before it codes.",
         "question": "How much does extra reasoning effort help ambiguity spotting?",
@@ -1248,7 +1248,7 @@ const heldOutQuestions = [
             "reword",
             "reword"
         ],
-        "acceptedByUser": false,
+        "acceptedByUser": true,
         "defects": [
             {
                 "text": "The setup is about a budget \"from three to ten\" questions, but the question asks \"What shape did accuracy against clarification rate take?\". The player must read it twice and guess that it asks about a study curve and not about the plan.",
@@ -1278,7 +1278,7 @@ const heldOutQuestions = [
             "reword",
             "reword"
         ],
-        "acceptedByUser": false,
+        "acceptedByUser": true,
         "defects": [
             {
                 "text": "\"Tiny sample\" and \"Private code\" are not confounds, and the setup gives 114 repositories. Only \"Model choice\" is a credible wrong answer, so the player can find the key by elimination.",
@@ -1308,7 +1308,7 @@ const heldOutQuestions = [
             "good",
             "good"
         ],
-        "acceptedByUser": false,
+        "acceptedByUser": true,
         "defects": [],
         "setup": "An attacker without credentials tries to plant memories in your agent's long-term store. A 2026 study tested 15 enterprise scenarios.",
         "question": "Which control stopped the planted memories?",
@@ -1331,7 +1331,7 @@ const heldOutQuestions = [
             "good",
             "good"
         ],
-        "acceptedByUser": false,
+        "acceptedByUser": true,
         "defects": [],
         "setup": "Your team writes some AI apps from scratch and copies others from public model hubs. A 2026 scan of over 970,000 public AI apps on model hubs found hundreds with flaws that let an attacker inject and run code. A teammate concludes that hub apps have this flaw more often than the apps that your team writes.",
         "question": "Which number does the teammate still need to test this conclusion?",
@@ -1394,7 +1394,7 @@ const heldOutQuestions = [
             "reword",
             "reword"
         ],
-        "acceptedByUser": false,
+        "acceptedByUser": true,
         "defects": [
             {
                 "text": "\"At most, how much had that miscount inflated rates?\" asks for a number from one study. No decision depends on it, and a player who knows the subject can only guess the size.",
@@ -1424,7 +1424,7 @@ const heldOutQuestions = [
             "reword",
             "reword"
         ],
-        "acceptedByUser": false,
+        "acceptedByUser": true,
         "defects": [
             {
                 "text": "The setup says \"You switch to Claude Haiku\" with no version and no study. A player learns that spotlighting always halves attacks on Haiku, but the claim reports one measured result.",
@@ -1466,7 +1466,7 @@ const heldOutQuestions = [
             "reword",
             "reword"
         ],
-        "acceptedByUser": false,
+        "acceptedByUser": true,
         "defects": [
             {
                 "text": "The wrong answers use \"cannot\", \"always\" and \"all\", and only the key says \"can\". A player can pick the key from its form.",
@@ -1496,7 +1496,7 @@ const heldOutQuestions = [
             "reword",
             "reword"
         ],
-        "acceptedByUser": false,
+        "acceptedByUser": true,
         "defects": [
             {
                 "text": "\"What share of AI submissions did that academic staff report?\" can mean the share they flagged as AI or the share of submissions they said were AI. The player reads it twice.",
@@ -1526,7 +1526,7 @@ const heldOutQuestions = [
             "good",
             "good"
         ],
-        "acceptedByUser": false,
+        "acceptedByUser": true,
         "defects": [],
         "setup": "A teammate cites an Austrian survey to claim that human oversight makes AI systems safer.",
         "question": "What did that safeguard survey actually measure?",
@@ -1549,7 +1549,7 @@ const heldOutQuestions = [
             "reword",
             "reword"
         ],
-        "acceptedByUser": false,
+        "acceptedByUser": true,
         "defects": [
             {
                 "text": "The setup does not say that the staff know or suspect that AI wrote the messages. If they do not know, \"As equally trustworthy\" is defensible.",

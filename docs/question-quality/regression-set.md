@@ -3,9 +3,8 @@
 106 questions, each with a verdict and its defects. A rule or a reviewer is measured
 against them. QUIZ-1199 made the set on 2026-12-23.
 
-**The user did not accept the verdicts yet.** Until then each one is a proposal, and
-`acceptedByUser` is `false`. The ten fixtures are the exception: the user confirmed
-their defects on 2026-12-22, but not the verdict `reword`.
+**The user accepted the verdicts on 2026-12-23**, all of them and with no change. The
+user confirmed the defects of the ten fixtures on 2026-12-22.
 
 | File in `fixtures/` | Questions | Use |
 |---|---|---|
@@ -71,9 +70,10 @@ answer" is `guess-resistance`. "Known to disagree with the evidence" is
 
 ## The 13 questions where the readers differ
 
-Read these first. Each `proposed` verdict is a decision of the author of the set.
+The author of the set proposed each verdict below, and the user accepted it. They are
+the least certain labels, so look here first when a measurement surprises you.
 
-| Question | Part | Readers | Proposed | Defects |
+| Question | Part | Readers | Verdict | Defects |
 |---|---|---|---|---|
 | `ai-workflow/mid#43` | Held out | reword, good | reword | distractor-quality |
 | `ai-workflow/mid#69` | Tuning | reword, good | good | None |
@@ -88,8 +88,3 @@ Read these first. Each `proposed` verdict is a decision of the author of the set
 | `agent-specs/senior#100` | Tuning | reword, replace | reword | distractor-quality |
 | `ai-security/mid#52` | Tuning | reword, good | good | None |
 | `ai-governance/staff#83` | Tuning | good, reword | reword | guess-resistance |
-
-## To accept the list
-
-Say "I accept the verdicts", with each change that you want. Then `acceptedByUser` becomes
-`true` in the two files, and QUIZ-1199 closes.

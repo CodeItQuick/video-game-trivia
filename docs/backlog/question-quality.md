@@ -428,11 +428,12 @@ that is good as a whole is rare.
 ---
 
 ### QUIZ-1199 · Keep a set of 100 questions, with a part that no rule is tuned on
-**Type:** Feature | **Priority:** P0
-**Progress on 2026-12-23:** the set exists, and one criterion is open: the user accepts the list.
-`docs/question-quality/regression-set.md` describes the 106 questions and names the 13 where two
-readers differ. `tuning-questions.ts` and `held-out-questions.ts` hold 48 each, beside the ten
-fixtures. `domain/tests/regression-set.test.mjs` checks the coverage.
+**Type:** Feature | **Priority:** P0 | **Status:** ✅ Done
+**Shipped:** 2026-12-23. `docs/question-quality/regression-set.md` describes the 106 questions and
+says that no rule is tuned on the held-out part. `tuning-questions.ts` and
+`held-out-questions.ts` hold 48 each, beside the ten fixtures. Two fresh agents judged each of the
+96, and agreed on "good" or "not good" for 87. The user accepted all verdicts on the same day.
+`domain/tests/regression-set.test.mjs` checks the coverage.
 **Depends on:** QUIZ-1198
 **Discovered by:** the user's specification on 2026-12-21, section E101.1.
 
@@ -2977,7 +2978,7 @@ nobody looked up a fact. QUIZ-1278 changes only explanations, so these stay.
 | QUIZ-1196 | Show the question workflow on one page, with the inputs and outputs of each skill | E89 Question Authoring Skill Maintenance | P0 | Yes |
 | QUIZ-1197 | Give every question skill one quality precedence | E89 Question Authoring Skill Maintenance | P0 | Yes |
 | QUIZ-1198 | Record the ten reviewed questions as fixtures, each with its defect and a corrected version | E101 Question Quality Regression Suite | P0 | Yes |
-| QUIZ-1199 | Keep a set of 100 questions, with a part that no rule is tuned on | E101 Question Quality Regression Suite | P0 | No |
+| QUIZ-1199 | Keep a set of 100 questions, with a part that no rule is tuned on | E101 Question Quality Regression Suite | P0 | Yes |
 | QUIZ-1200 | Measure the deterministic checks against the set | E101 Question Quality Regression Suite | P1 | No |
 | QUIZ-1201 | Measure the semantic review against the set | E101 Question Quality Regression Suite | P1 | No |
 | QUIZ-1202 | Measure reported confusion before and after | E101 Question Quality Regression Suite | P2 | No |

@@ -1,8 +1,8 @@
 // 48 judged questions that a rule or a brief can be tuned on. QUIZ-1199.
 //
 // Each entry is a copy of a bank question, so a bank edit does not change it. `readers` holds the
-// verdicts of two fresh agents, and `verdict` is the proposal. `acceptedByUser` is false until the
-// user accepts it. docs/question-quality/regression-set.md says how the set was made and used.
+// verdicts of two fresh agents, and the user accepted each `verdict` on 2026-12-23.
+// docs/question-quality/regression-set.md says how the set was made and used.
 const tuningQuestions = [
     {
         "source": "domain/src/llm-fundamentals-questions/junior.ts#42",
@@ -12,7 +12,7 @@ const tuningQuestions = [
             "reword",
             "reword"
         ],
-        "acceptedByUser": false,
+        "acceptedByUser": true,
         "defects": [
             {
                 "text": "The setup says the puzzle \"takes many steps to verify\", and the key says \"hard to check\". The setup states the key in other words, so a player can match them without knowledge.",
@@ -42,7 +42,7 @@ const tuningQuestions = [
             "good",
             "good"
         ],
-        "acceptedByUser": false,
+        "acceptedByUser": true,
         "defects": [],
         "setup": "Your service batches many users' requests on shared GPUs. One user sees two different greedy outputs.",
         "question": "What best explains the different outputs?",
@@ -65,7 +65,7 @@ const tuningQuestions = [
             "reword",
             "reword"
         ],
-        "acceptedByUser": false,
+        "acceptedByUser": true,
         "defects": [
             {
                 "text": "\"Chain length and accuracy were unrelated\" is close to the key \"Accuracy rose without longer chains\". A player can defend both, because nothing in the text tells them apart.",
@@ -95,7 +95,7 @@ const tuningQuestions = [
             "good",
             "good"
         ],
-        "acceptedByUser": false,
+        "acceptedByUser": true,
         "defects": [],
         "setup": "You compare how much a model leans on memorized data for factual questions and for reasoning tasks.",
         "question": "Which task leans more on memorization?",
@@ -118,7 +118,7 @@ const tuningQuestions = [
             "reword",
             "reword"
         ],
-        "acceptedByUser": false,
+        "acceptedByUser": true,
         "defects": [
             {
                 "text": "The key \"Yes, it did\" is the only plain yes. The others are \"Not at all\", \"Only for experts\" and \"Only for code\", so the form shows the key.",
@@ -148,7 +148,7 @@ const tuningQuestions = [
             "reword",
             "reword"
         ],
-        "acceptedByUser": false,
+        "acceptedByUser": true,
         "defects": [
             {
                 "text": "\"Up to 25% worse\" and \"Exactly the same\" are not results that a person expects from a published optimizer. Only \"Too unreadable to use\" is a credible wrong answer.",
@@ -178,7 +178,7 @@ const tuningQuestions = [
             "reword",
             "reword"
         ],
-        "acceptedByUser": false,
+        "acceptedByUser": true,
         "defects": [
             {
                 "text": "The key says \"Sharp drop\" as the result across nine models. The claim says that irrelevant details \"can\" drop performance by almost 30 points, so the player learns a usual result from a worst case.",
@@ -208,7 +208,7 @@ const tuningQuestions = [
             "reword",
             "reword"
         ],
-        "acceptedByUser": false,
+        "acceptedByUser": true,
         "defects": [
             {
                 "text": "\"What happened to stability across rephrasings?\" does not say what is stable or what is rephrased. The player reads it twice to find that it means the answers to one question in different words.",
@@ -244,7 +244,7 @@ const tuningQuestions = [
             "good",
             "good"
         ],
-        "acceptedByUser": false,
+        "acceptedByUser": true,
         "defects": [],
         "setup": "You switch to a reasoning model, hoping it will find facts buried in a long input.",
         "question": "What did 2025 long-context benchmarks find?",
@@ -267,7 +267,7 @@ const tuningQuestions = [
             "reword",
             "reword"
         ],
-        "acceptedByUser": false,
+        "acceptedByUser": true,
         "defects": [
             {
                 "text": "The setup says \"multi-turn chatbot\" and only the key says \"Multi-turn\". The setup also says that the same chunks repeat, so it gives the answer away.",
@@ -303,7 +303,7 @@ const tuningQuestions = [
             "reword",
             "reword"
         ],
-        "acceptedByUser": false,
+        "acceptedByUser": true,
         "defects": [
             {
                 "text": "\"By the cost of each request\" does not score an answer, and \"By measured business outcomes\" is not a likely research method. Only expert review is a credible wrong answer.",
@@ -333,7 +333,7 @@ const tuningQuestions = [
             "reword",
             "reword"
         ],
-        "acceptedByUser": false,
+        "acceptedByUser": true,
         "defects": [
             {
                 "text": "The setup says that the system \"routes those questions inward\" and the key is \"A query router\". The setup states the answer.",
@@ -375,7 +375,7 @@ const tuningQuestions = [
             "reword",
             "reword"
         ],
-        "acceptedByUser": false,
+        "acceptedByUser": true,
         "defects": [
             {
                 "text": "Three answers say \"identical\" and only the key says that outputs vary. The odd one out shows the key.",
@@ -405,7 +405,7 @@ const tuningQuestions = [
             "reword",
             "reword"
         ],
-        "acceptedByUser": false,
+        "acceptedByUser": true,
         "defects": [
             {
                 "text": "\"No judge at all\" and \"A random rater\" cannot match a frontier judge. Fewer than two wrong answers are credible.",
@@ -441,7 +441,7 @@ const tuningQuestions = [
             "reword",
             "reword"
         ],
-        "acceptedByUser": false,
+        "acceptedByUser": true,
         "defects": [
             {
                 "text": "The key says \"27 to 48 percent\" for the middle four. The claim gives only 68 percent for the top two, so it does not support the number.",
@@ -477,7 +477,7 @@ const tuningQuestions = [
             "reword",
             "reword"
         ],
-        "acceptedByUser": false,
+        "acceptedByUser": true,
         "defects": [
             {
                 "text": "The key \"Nothing on its own\" is the only qualified answer. The other three all say that accuracy rose or became perfect, so the key is the odd one out.",
@@ -507,7 +507,7 @@ const tuningQuestions = [
             "reword",
             "reword"
         ],
-        "acceptedByUser": false,
+        "acceptedByUser": true,
         "defects": [
             {
                 "text": "\"Typo error\", \"License issue\" and \"Merge timing\" have no link to an agent that \"also rewrote a module nobody asked about\". No wrong answer is credible.",
@@ -537,7 +537,7 @@ const tuningQuestions = [
             "good",
             "good"
         ],
-        "acceptedByUser": false,
+        "acceptedByUser": true,
         "defects": [],
         "setup": "Developers on your team both over-trust and under-trust AI code. You can change one thing in the tooling.",
         "question": "Which change reduced both kinds of misplaced reliance?",
@@ -560,7 +560,7 @@ const tuningQuestions = [
             "good",
             "good"
         ],
-        "acceptedByUser": false,
+        "acceptedByUser": true,
         "defects": [],
         "setup": "A study simulated 107,000 merges of agent pull requests. Git reported a merge conflict in 28 percent of them. Your colleague wants to merge each agent pull request automatically when git reports no conflict. The colleague says that the study shows that the other 72 percent are safe to merge.",
         "question": "Which number does your colleague still need to support this conclusion?",
@@ -625,7 +625,7 @@ const tuningQuestions = [
             "reword",
             "reword"
         ],
-        "acceptedByUser": false,
+        "acceptedByUser": true,
         "defects": [
             {
                 "text": "\"Same counting\", \"No variation\" and \"No reverts\" are not cautions, so they do not answer \"What caution\". Only the key can be a caution.",
@@ -661,7 +661,7 @@ const tuningQuestions = [
             "reword",
             "reword"
         ],
-        "acceptedByUser": false,
+        "acceptedByUser": true,
         "defects": [
             {
                 "text": "The setup names no study, and published results differ. A player who knows a trial where students with an unrestricted assistant later scored lower can defend \"Much smaller\".",
@@ -691,7 +691,7 @@ const tuningQuestions = [
             "reword",
             "good"
         ],
-        "acceptedByUser": false,
+        "acceptedByUser": true,
         "defects": [],
         "setup": "Twenty-four programmers try Python tasks with an autocomplete assistant, a chat assistant, or only a browser.",
         "question": "How did the chat assistant compare with the browser?",
@@ -714,7 +714,7 @@ const tuningQuestions = [
             "good",
             "reword"
         ],
-        "acceptedByUser": false,
+        "acceptedByUser": true,
         "defects": [
             {
                 "text": "The setup gives a general pattern and does not name one small study. A player who knows the wider evidence that AI help leaves learning unchanged can defend \"Equal gains\".",
@@ -744,7 +744,7 @@ const tuningQuestions = [
             "reword",
             "reword"
         ],
-        "acceptedByUser": false,
+        "acceptedByUser": true,
         "defects": [
             {
                 "text": "The word \"instead\" removes \"Usage intention\", because the setup already measures it. \"Typing speed\" is not a real belief, so fewer than two wrong answers are credible.",
@@ -774,7 +774,7 @@ const tuningQuestions = [
             "replace",
             "reword"
         ],
-        "acceptedByUser": false,
+        "acceptedByUser": true,
         "defects": [
             {
                 "text": "\"How often did the agent write nearly all of it?\" asks for a percentage from one dataset. No decision depends on the number, and a player can only recall or guess it.",
@@ -804,7 +804,7 @@ const tuningQuestions = [
             "reword",
             "reword"
         ],
-        "acceptedByUser": false,
+        "acceptedByUser": true,
         "defects": [
             {
                 "text": "\"Spelling mistakes\" and \"Wrong language\" are not beliefs that a person with some knowledge holds about prompts to GPT-4o mini. Only \"Too much detail\" is credible, and it is the plain opposite of the key.",
@@ -834,7 +834,7 @@ const tuningQuestions = [
             "good",
             "good"
         ],
-        "acceptedByUser": false,
+        "acceptedByUser": true,
         "defects": [],
         "setup": "An AI model writes the web pages of your team. Blind people must be able to use the pages. An automated accessibility checker, which tests the code against rules, found few faults. You also want to find faults such as the alt text \"a picture on our page\" on a chart of prices.",
         "question": "Which test of the pages can find faults of this kind?",
@@ -901,7 +901,7 @@ const tuningQuestions = [
             "reword",
             "reword"
         ],
-        "acceptedByUser": false,
+        "acceptedByUser": true,
         "defects": [
             {
                 "text": "The setup says that much of the code \"ran without error\". That rules out \"At parse time\", \"During install\" and \"At compile time\", so no wrong answer is credible.",
@@ -931,7 +931,7 @@ const tuningQuestions = [
             "reword",
             "reword"
         ],
-        "acceptedByUser": false,
+        "acceptedByUser": true,
         "defects": [
             {
                 "text": "\"Mattered most\" does not say for what. The study measured agent failures, but a player can think of cost, latency or fairness, and each one gives a different part.",
@@ -961,7 +961,7 @@ const tuningQuestions = [
             "reword",
             "reword"
         ],
-        "acceptedByUser": false,
+        "acceptedByUser": true,
         "defects": [
             {
                 "text": "The setup compares two options, but \"Zero-shot prompting with no check\" is a third one. \"Neither, since both added nothing\" is not a natural belief, so only self-correction is a credible wrong answer.",
@@ -991,7 +991,7 @@ const tuningQuestions = [
             "reword",
             "reword"
         ],
-        "acceptedByUser": false,
+        "acceptedByUser": true,
         "defects": [
             {
                 "text": "The key says \"Degradation of up to 2.7 times\". The claim speaks only of reuse that differs by up to 756 times between parts of a prompt, so it does not support the key.",
@@ -1027,7 +1027,7 @@ const tuningQuestions = [
             "reword",
             "reword"
         ],
-        "acceptedByUser": false,
+        "acceptedByUser": true,
         "defects": [
             {
                 "text": "\"Clean on one registry\" and \"new invented and shadowed tool calls\" need a second read. Nothing says that clean means no calls to tools that do not exist, and \"shadowed\" is not explained.",
@@ -1063,7 +1063,7 @@ const tuningQuestions = [
             "good",
             "good"
         ],
-        "acceptedByUser": false,
+        "acceptedByUser": true,
         "defects": [],
         "setup": "You upgrade to a stronger coding agent, and you worry that it will need more correction.",
         "question": "What did replayed real sessions show for stronger agents?",
@@ -1086,7 +1086,7 @@ const tuningQuestions = [
             "reword",
             "reword"
         ],
-        "acceptedByUser": false,
+        "acceptedByUser": true,
         "defects": [
             {
                 "text": "The setup has one agent, one conversation and \"the same function\", but the question asks \"How many tasks\". No set of tasks or study is named, so the player must go back and guess what is counted.",
@@ -1116,7 +1116,7 @@ const tuningQuestions = [
             "reword",
             "reword"
         ],
-        "acceptedByUser": false,
+        "acceptedByUser": true,
         "defects": [
             {
                 "text": "\"generates class-level code, for most of the models tested\" does not read as a sentence about a result. The limit belongs to the question, so the player reads the setup twice.",
@@ -1146,7 +1146,7 @@ const tuningQuestions = [
             "reword",
             "reword"
         ],
-        "acceptedByUser": false,
+        "acceptedByUser": true,
         "defects": [
             {
                 "text": "The setup is about labels for your own gate, and the question asks how well reviewers \"did\" agree on \"those labels\". No study is named, so the player must guess that the question asks for a published result.",
@@ -1176,7 +1176,7 @@ const tuningQuestions = [
             "reword",
             "reword"
         ],
-        "acceptedByUser": false,
+        "acceptedByUser": true,
         "defects": [
             {
                 "text": "Only the key \"Add headers back\" repeats a word of the setup, \"section headers\", and it directly undoes the stated problem. A player can pick it without knowledge of agents.",
@@ -1206,7 +1206,7 @@ const tuningQuestions = [
             "reword",
             "replace"
         ],
-        "acceptedByUser": false,
+        "acceptedByUser": true,
         "defects": [
             {
                 "text": "Only \"Zero link\" is a credible wrong answer. Few people expect a \"Negative link\" between specs and good practice, and nobody expects a \"Perfect link\" in survey data.",
@@ -1236,7 +1236,7 @@ const tuningQuestions = [
             "reword",
             "replace"
         ],
-        "acceptedByUser": false,
+        "acceptedByUser": true,
         "defects": [
             {
                 "text": "\"Author names\", \"Commit dates\" and \"Line endings\" are not beliefs about what makes a stale comment mislead a model. A player picks \"Task complexity\" by elimination.",
@@ -1266,7 +1266,7 @@ const tuningQuestions = [
             "good",
             "good"
         ],
-        "acceptedByUser": false,
+        "acceptedByUser": true,
         "defects": [],
         "setup": "An AI agent reviews your design proposals. The authors confirm that 9 of 10 flaws that it reports are real. A colleague wants to stop the expert reviews because of this number. In a 2026 benchmark, the best agent found 44 percent of the flaws that maintainers of open-source projects had raised.",
         "question": "What is the main error in the reasoning of your colleague?",
@@ -1330,7 +1330,7 @@ const tuningQuestions = [
             "good",
             "good"
         ],
-        "acceptedByUser": false,
+        "acceptedByUser": true,
         "defects": [],
         "setup": "Your security team will scan the public AI apps on several model hubs. One check looks for leaked credentials. One check looks for injection flaws, where the app runs the input of an attacker as code. One check looks for planted backdoors, which are hidden code that gives an attacker access. Each check reports only confirmed problems. You must decide how many people handle the reports of each check.",
         "question": "Which result do you plan for?",
@@ -1394,7 +1394,7 @@ const tuningQuestions = [
             "reword",
             "good"
         ],
-        "acceptedByUser": false,
+        "acceptedByUser": true,
         "defects": [],
         "setup": "A guard model judges your agent's tool trajectories, its logged sequences of tool calls. You compare general LLMs with specialized guardrails.",
         "question": "Which kind of guard judged trajectories more accurately?",
@@ -1417,7 +1417,7 @@ const tuningQuestions = [
             "good",
             "good"
         ],
-        "acceptedByUser": false,
+        "acceptedByUser": true,
         "defects": [],
         "setup": "You test a support bot with public jailbreak prompts, which are texts that make a model ignore its safety rules. A teammate wants to drop each prompt that is older than one month, because vendors patch them by then. In a 2023 study, five public prompts reached 95 percent success on GPT-4. The oldest was online for over 240 days. Your bot uses a newer model and your own system prompt.",
         "question": "Which test do you run to judge the plan of the teammate?",
@@ -1481,7 +1481,7 @@ const tuningQuestions = [
             "reword",
             "reword"
         ],
-        "acceptedByUser": false,
+        "acceptedByUser": true,
         "defects": [
             {
                 "text": "\"Failed model loading\" and \"Random gibberish outputs\" are not credible effects of a hidden backdoor. Only \"Sharply lower scores\" can tempt a player with some knowledge.",
@@ -1511,7 +1511,7 @@ const tuningQuestions = [
             "reword",
             "reword"
         ],
-        "acceptedByUser": false,
+        "acceptedByUser": true,
         "defects": [
             {
                 "text": "The claim measured leaks \"even with privacy-enhancing instructions\". The question omits that condition, so a player learns that about a quarter is the rate for a plain agent.",
@@ -1547,7 +1547,7 @@ const tuningQuestions = [
             "reword",
             "reword"
         ],
-        "acceptedByUser": false,
+        "acceptedByUser": true,
         "defects": [
             {
                 "text": "The wrong answers use \"Never\", \"only\" and \"at all\", and the key says \"in many cases\". The word \"still\" in the question also points to the key.",
@@ -1577,7 +1577,7 @@ const tuningQuestions = [
             "reword",
             "reword"
         ],
-        "acceptedByUser": false,
+        "acceptedByUser": true,
         "defects": [
             {
                 "text": "\"What share of those crafted prompts yielded privacy leaks?\" asks for a number about one 2023 model. No decision depends on it, and a player who knows the subject can only guess.",
@@ -1607,7 +1607,7 @@ const tuningQuestions = [
             "good",
             "reword"
         ],
-        "acceptedByUser": false,
+        "acceptedByUser": true,
         "defects": [
             {
                 "text": "The setup stresses an \"explicit bias benchmark\", and the key is the only answer with the opposite word \"Implicit\". It is also the most specific answer, so a player can pick it without knowledge.",
