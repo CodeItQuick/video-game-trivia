@@ -1,0 +1,31 @@
+{
+  "bank": "senior-90-loop",
+  "file": "draft-1.ts",
+  "seed": "1798028403983",
+  "questions": [
+    {
+      "position": 1,
+      "questionKey": "OJWbrPK/VrZ/",
+      "setup": "A policy with fixed parameters evicts entries from the prefix cache of your language model server. The policy works well on your benchmark workload. The production workload has a different mix of system prompts, user queries and tool outputs. You plan to launch with the same parameters.",
+      "question": "What do you predict for the performance of the policy in production?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "It can drop, and stay low while the workload is different"
+        },
+        {
+          "label": "B",
+          "text": "It stays the same, because the policy keeps its parameters"
+        },
+        {
+          "label": "C",
+          "text": "It stays the same until the number of requests increases"
+        },
+        {
+          "label": "D",
+          "text": "It can drop at first, and recover when the cache is full"
+        }
+      ]
+    }
+  ]
+}

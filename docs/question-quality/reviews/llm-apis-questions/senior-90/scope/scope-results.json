@@ -1,0 +1,41 @@
+{
+  "bank": "llm-apis-questions",
+  "file": "senior.ts",
+  "promptVersion": "evidence-scope-brief-2",
+  "withoutClaim": [],
+  "results": [
+    {
+      "position": 90,
+      "questionKey": "v6Dn/TGIkF3O",
+      "claimIds": [
+        "llm_apis-117"
+      ],
+      "design": {
+        "kind": "unknown",
+        "basis": "\"One 2026 study across heterogeneous serving workloads with open models\" does not say how the conditions were set or measured."
+      },
+      "passes": false,
+      "flags": [
+        {
+          "aspect": "population",
+          "inQuestion": "Any fixed-parameter eviction policy. The text does not name a prefix cache or LLM serving.",
+          "inEvidence": "Eviction policies for a prefix cache, studied across \"heterogeneous serving workloads with open models\".",
+          "standing": "wider",
+          "explanation": "The setup says only \"A fixed-parameter eviction policy\", so a player can apply the 2.7 times to any cache. The claim is about reuse \"from a prefix cache\".",
+          "suggestedFix": "Change the setup to \"A fixed-parameter eviction policy for an LLM prefix cache works well on your benchmark workload.\""
+        }
+      ],
+      "overstated": [],
+      "notes": [
+        {
+          "kind": "generalization",
+          "inQuestion": "The finding is about fixed-parameter eviction policies in general.",
+          "inEvidence": "The finding is about prefix cache eviction in LLM serving with open models.",
+          "severity": "minor",
+          "explanation": "The text does not name the prefix cache. A player still learns to distrust a fixed policy on a new workload, but can attach the 2.7 times to other caches.",
+          "suggestedFix": "Name the LLM prefix cache in the setup."
+        }
+      ]
+    }
+  ]
+}

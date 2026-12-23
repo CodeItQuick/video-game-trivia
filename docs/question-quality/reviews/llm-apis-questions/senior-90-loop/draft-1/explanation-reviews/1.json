@@ -1,0 +1,15 @@
+{
+  "explanationKey": "JcSp3ZmAr6Za",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "e",
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"A different mix can therefore make the parameters a poor match\" and \"can degrade by up to 2.7 times under such a mismatch\" support a drop that lasts while the workload differs.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It discusses the displayed fixed parameters, mix of system prompts, user queries and tool outputs, request count and full cache. The 2026 study is supporting research, not presented as part of the question, and no answer is named by letter or position.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It gives a cause: the parts of a prompt \"are reused at very different rates\", so a new mix can make fixed parameters a poor match, and the policy \"still evicts with the same parameters\".", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "\"A full cache does not repair it, because the policy still evicts with the same parameters\" tells a player why performance does not recover when the cache fills.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The study result is marked by \"It found that\" and matches the evidence. The points about request count, a full cache and testing are written as reasoning and advice, not as study results.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It gives \"One 2026 study\", \"with open models\", and that the metric is not named, so \"do not use 2.7 as a forecast for your server\".", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "\"Test the policy on production traffic before you trust the benchmark result.\"", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup already gives the fixed parameters, the good benchmark result and the different production mix. The explanation adds only subject knowledge and research.", "suggestedFix": "" }
+  ]
+}

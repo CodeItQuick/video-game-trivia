@@ -1,0 +1,44 @@
+{
+  "bank": "senior-90-loop",
+  "file": "draft-1.ts",
+  "questions": [
+    {
+      "position": 1,
+      "questionKey": "OJWbrPK/VrZ/",
+      "setup": "A policy with fixed parameters evicts entries from the prefix cache of your language model server. The policy works well on your benchmark workload. The production workload has a different mix of system prompts, user queries and tool outputs. You plan to launch with the same parameters.",
+      "question": "What do you predict for the performance of the policy in production?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "It can drop, and stay low while the workload is different"
+        },
+        {
+          "label": "B",
+          "text": "It stays the same, because the policy keeps its parameters"
+        },
+        {
+          "label": "C",
+          "text": "It stays the same until the number of requests increases"
+        },
+        {
+          "label": "D",
+          "text": "It can drop at first, and recover when the cache is full"
+        }
+      ],
+      "written": {
+        "learningObjective": "Predict that a cache eviction policy with fixed parameters gets worse when the workload changes.",
+        "assessmentType": "prediction",
+        "requiredKnowledge": [
+          "what a prefix cache is",
+          "what an eviction policy does"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player knows that a fixed eviction policy that works on one workload can lose performance on a different workload, and that the loss does not go away by itself.",
+        "selectedReason": "The parameters fit the reuse pattern of the benchmark. A different mix can have a different reuse pattern, and fixed parameters do not adjust, so a drop can last as long as the mismatch lasts.",
+        "answerableWithoutKnowledge": true
+      }
+    }
+  ],
+  "withoutIntent": []
+}

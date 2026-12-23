@@ -1,0 +1,78 @@
+{
+  "questionKey": "v6Dn/TGIkF3O",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A cache eviction policy with fixed settings does well on the workload you benchmarked. According to an unnamed study from 2026, what happens to it when the real workload differs from the one the settings suit?",
+  "inferredObjective": "The player knows that an eviction policy with fixed parameters can lose much of its performance when the workload changes, and recalls the size of the loss that one study reported.",
+  "givenInformation": [
+    "The eviction policy has fixed parameters.",
+    "It works well on your benchmark workload.",
+    "The question concerns a workload mismatch.",
+    "The source is a study from 2026."
+  ],
+  "explanationOnly": [
+    "The name and authors of the study.",
+    "The kind of cache and the eviction policy that the study tested.",
+    "Why fixed parameters do badly when access patterns change."
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "Parameters tuned to one workload usually do worse on a different one. C is the only answer that states a plausible, material loss. A crash is not a normal result of a poor eviction choice.",
+  "confidence": 0.96,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "The 2026 study in question is the one that reported a loss of up to 2.7 times. The text does not identify it.", "kind": "missing", "changesAnswer": true, "resolvedBy": "The name of the study, or a question that does not depend on one study." },
+    { "text": "The figure of 2.7 times measures a particular metric, such as miss ratio, latency or throughput.", "kind": "missing", "changesAnswer": false, "resolvedBy": "The metric that the study measured." },
+    { "text": "The degradation is relative to a particular baseline, such as a policy tuned for the new workload.", "kind": "missing", "changesAnswer": false, "resolvedBy": "The baseline of the comparison." },
+    { "text": "Workload mismatch means that the workload in use differs from the one that the fixed parameters suit.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The mismatch is between the benchmark and production, so the question asks what happens to this policy in production.", "answer": "C", "removedByText": true, "resolvedBy": "The setup names the benchmark workload as the one where the policy works well." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "A severe mismatch can cause so many misses that the backend overloads and the cache service fails.", "assumptions": ["The policy or its implementation has a fault that a changed workload triggers."], "contradictsScenario": false, "standing": "wrong", "reason": "An eviction policy that chooses badly lowers the hit rate. It does not normally crash the cache.", "resolvedBy": "" },
+    { "answer": "B", "argument": "The new workload can be easier than the benchmark, so the fixed policy does slightly better.", "assumptions": ["The mismatch moves toward a pattern that suits the parameters better."], "contradictsScenario": false, "standing": "wrong", "reason": "A workload that the parameters were not set for is far more likely to hurt than to help.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Fixed parameters encode assumptions about reuse and recency. When those fail, the policy evicts entries that it needs, and performance can fall by a large factor.", "assumptions": ["The study measured a loss of up to 2.7 times in some metric."], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only answer that agrees with how tuned fixed parameters behave on a different workload.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Some eviction policies are robust across workloads, so a mismatch has no measurable effect.", "assumptions": ["The parameters have little influence on the result."], "contradictsScenario": false, "standing": "wrong", "reason": "A study of a fixed-parameter policy under mismatch that matters enough to ask about shows a sensitivity, and the parameters of an eviction policy do affect results.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [],
+  "secondReadWords": ["workload mismatch", "Degradation of up to 2.7 times"],
+  "answerShownByForm": "C",
+  "findings": [
+    {
+      "part": "question",
+      "category": "sufficient-information",
+      "severity": "major",
+      "explanation": "\"What did a 2026 study find\" does not identify the study, the cache or the policy. A person who knows the subject cannot know which result is meant.",
+      "recommendation": "Ask what behavior to expect from the policy when the workload changes, or add the system and the policy that the study tested."
+    },
+    {
+      "part": "answer C",
+      "category": "sufficient-information",
+      "severity": "minor",
+      "explanation": "\"Degradation of up to 2.7 times\" names no metric and no baseline.",
+      "recommendation": "Name the metric that degraded and what it is compared with."
+    },
+    {
+      "part": "question",
+      "category": "practical-relevance",
+      "severity": "major",
+      "explanation": "\"What did a 2026 study find\" asks for recall of one result and its figure. No decision at work depends on the number 2.7.",
+      "recommendation": "Ask what the player must do or expect before they adopt the fixed-parameter policy for a workload that differs from the benchmark."
+    },
+    {
+      "part": "answers",
+      "category": "distractor-quality",
+      "severity": "major",
+      "explanation": "\"A crash of the cache\", \"A small 5 percent gain\" and \"No change in performance\" are all implausible once the question says \"workload mismatch\". A player with some knowledge drops all three at once.",
+      "recommendation": "Replace at least two wrong answers with plausible effects or explanations of a mismatch."
+    },
+    {
+      "part": "answers",
+      "category": "guess-resistance",
+      "severity": "major",
+      "explanation": "C is the only answer with a precise decimal figure and the hedge \"up to\", which reads as a reported research result. It is also the only moderate negative outcome.",
+      "recommendation": "Give the answers the same level of precision, with more than one realistic negative outcome."
+    }
+  ],
+  "verdict": "reword"
+}

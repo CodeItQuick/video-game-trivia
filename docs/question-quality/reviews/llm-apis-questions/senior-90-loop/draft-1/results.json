@@ -1,0 +1,46 @@
+{
+  "bank": "senior-90-loop",
+  "file": "draft-1.ts",
+  "seed": "1798028403983",
+  "promptVersion": "reviewer-brief-7",
+  "date": "2026-12-23T12:20:49.320Z",
+  "results": [
+    {
+      "bank": "senior-90-loop",
+      "file": "draft-1.ts",
+      "position": 1,
+      "questionKey": "OJWbrPK/VrZ/",
+      "tags": [
+        "Caching & Reuse",
+        "Cache Eviction"
+      ],
+      "selectedAnswer": "A",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "D",
+      "confidence": 0.97,
+      "verdict": "reword",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [
+        {
+          "reading": "The question asks about the start period, when the production cache is still cold.",
+          "answer": "D",
+          "removedByText": true,
+          "resolvedBy": "The setup says that the policy evicts entries and gives a different workload mix as the change, not a cold start."
+        }
+      ],
+      "inferredObjective": "The player knows that a fixed eviction policy that works on one workload can lose performance on a different workload, and that the loss does not go away by itself.",
+      "answerableWithoutKnowledge": true,
+      "categories": [
+        "distractor-quality",
+        "guess-resistance"
+      ],
+      "seriousCategories": [
+        "distractor-quality"
+      ]
+    }
+  ]
+}

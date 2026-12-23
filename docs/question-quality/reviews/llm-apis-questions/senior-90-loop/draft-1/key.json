@@ -1,0 +1,63 @@
+{
+  "bank": "senior-90-loop",
+  "file": "draft-1.ts",
+  "seed": "1798028403983",
+  "questions": [
+    {
+      "position": 1,
+      "questionKey": "OJWbrPK/VrZ/",
+      "slots": {
+        "A": "c",
+        "B": "a",
+        "C": "b",
+        "D": "e"
+      },
+      "correct": "A",
+      "tags": [
+        "Caching & Reuse",
+        "Cache Eviction"
+      ],
+      "intent": {
+        "learningObjective": "Predict that a cache eviction policy with fixed parameters gets worse when the workload changes.",
+        "assessmentType": "prediction",
+        "intendedAudience": "a senior developer",
+        "requiredKnowledge": [
+          "what a prefix cache is",
+          "what an eviction policy does"
+        ],
+        "essentialContext": [
+          "the parameters of the policy are fixed",
+          "the policy works well on the benchmark workload",
+          "the workload is different from the benchmark"
+        ],
+        "misconceptionTested": "a policy that wins a benchmark also wins on each other workload",
+        "evidenceClaimIds": [
+          "llm_apis-117"
+        ],
+        "distractors": [
+          {
+            "optionId": "a",
+            "misconception": "A policy that wins a benchmark with some parameters performs as well with them on each other workload.",
+            "whyPlausible": "The policy and its parameters do not change at launch, and a benchmark result is often the only measurement that a team has.",
+            "whyIncorrect": "The performance depends on the match between the parameters and the workload, and the production mix is different.",
+            "isInvented": true
+          },
+          {
+            "optionId": "b",
+            "misconception": "Only the number of requests puts pressure on a cache, so a different mix of content does no harm.",
+            "whyPlausible": "More requests do fill a cache faster, and teams often plan a launch around the request rate.",
+            "whyIncorrect": "The mix is different from the first day, and a mismatch with the workload can lower the performance with no increase in requests.",
+            "isInvented": true
+          },
+          {
+            "optionId": "e",
+            "misconception": "A drop after launch is only the warm-up of an empty cache, and it ends without a change to the policy.",
+            "whyPlausible": "An empty cache does give few hits at first, and the hits increase as the cache fills.",
+            "whyIncorrect": "A full cache is where the policy must choose what to evict, and it still chooses with parameters that do not match the workload.",
+            "isInvented": true
+          }
+        ]
+      }
+    }
+  ]
+}

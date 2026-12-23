@@ -1,0 +1,13 @@
+{
+  "questionKey": "OJWbrPK/VrZ/",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "Both objectives say that an eviction policy with fixed parameters can lose performance when the workload changes, and both ask the player to predict or know that loss. The reviewer adds that the loss does not go away by itself, which is a narrower statement of the same concept. The text tests this concept, and the written type, prediction, fits.",
+  "flags": [
+    {
+      "kind": "no-knowledge",
+      "explanation": "General reasoning gives the answer. 'A policy with fixed parameters', 'works well on your benchmark workload' and 'a different mix' lead any reader to expect a possible drop that stays while the mismatch stays. 'It stays the same, because the policy keeps its parameters' and 'until the number of requests increases' ignore the stated change of mix, and only A allows a lasting loss. The player does not need to know what a prefix cache or an eviction policy does.",
+      "suggestedFix": "The written objective is the weak part, because common sense already predicts it. Narrow it to a result that depends on how the eviction policy treats the reuse pattern of the new mix, so that the usual guess is wrong."
+    }
+  ]
+}

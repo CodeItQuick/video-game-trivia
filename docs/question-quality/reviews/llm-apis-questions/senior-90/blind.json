@@ -1,0 +1,31 @@
+{
+  "bank": "llm-apis-questions",
+  "file": "senior.ts",
+  "seed": "quiz-1234",
+  "questions": [
+    {
+      "position": 90,
+      "questionKey": "v6Dn/TGIkF3O",
+      "setup": "A fixed-parameter eviction policy works well on your benchmark workload.",
+      "question": "What did a 2026 study find under workload mismatch?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "A crash of the cache"
+        },
+        {
+          "label": "B",
+          "text": "A small 5 percent gain"
+        },
+        {
+          "label": "C",
+          "text": "Degradation of up to 2.7 times"
+        },
+        {
+          "label": "D",
+          "text": "No change in performance"
+        }
+      ]
+    }
+  ]
+}

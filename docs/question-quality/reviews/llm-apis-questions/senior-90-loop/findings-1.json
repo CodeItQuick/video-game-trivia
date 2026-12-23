@@ -1,0 +1,42 @@
+[
+  {
+    "id": "F1",
+    "finding": "Critical, context-missing: Investigation: The question asks for the result of one 2026 study that it does not describe. Both reviewers list the study, the metric and the baseline as missing, and only one says that the answer depends on them. The setup also does not say that the cache is the prefix cache of a language model, and the claim is only about that cache. Fix: Say that the policy evicts from the prefix cache of a language model, and ask what happens when the workload changes, not what one unnamed study found."
+  },
+  {
+    "id": "F2",
+    "finding": "Critical, research-misstated: The population is wider: The setup says only \"A fixed-parameter eviction policy\", so a player can apply the 2.7 times to any cache. The claim is about reuse \"from a prefix cache\". Fix: Change the setup to \"A fixed-parameter eviction policy for an LLM prefix cache works well on your benchmark workload.\""
+  },
+  {
+    "id": "F3",
+    "finding": "Sufficient context: major: question: \"What did a 2026 study find\" does not identify the study, the cache or the policy. A person who knows the subject cannot know which result is meant."
+  },
+  {
+    "id": "F4",
+    "finding": "Sufficient context: minor: answer C: \"Degradation of up to 2.7 times\" names no metric and no baseline."
+  },
+  {
+    "id": "F5",
+    "finding": "Sufficient context: major: assumption-missing: The 2026 study in question is the one that reported a loss of up to 2.7 times. The text does not identify it."
+  },
+  {
+    "id": "F6",
+    "finding": "Distractor quality: major: answers: \"A crash of the cache\", \"A small 5 percent gain\" and \"No change in performance\" are all implausible once the question says \"workload mismatch\". A player with some knowledge drops all three at once."
+  },
+  {
+    "id": "F7",
+    "finding": "Practical relevance: major: question: \"What did a 2026 study find\" asks for recall of one result and its figure. No decision at work depends on the number 2.7."
+  },
+  {
+    "id": "F8",
+    "finding": "Evidence alignment: major: population of the question against its evidence, 'wider': The setup says only \"A fixed-parameter eviction policy\", so a player can apply the 2.7 times to any cache. The claim is about reuse \"from a prefix cache\"."
+  },
+  {
+    "id": "F9",
+    "finding": "Evidence alignment: minor: The question overstates the evidence a little (generalization): The text does not name the prefix cache. A player still learns to distrust a fixed policy on a new workload, but can attach the 2.7 times to other caches."
+  },
+  {
+    "id": "F10",
+    "finding": "Resistance to guesses: major: answers: C is the only answer with a precise decimal figure and the hedge \"up to\", which reads as a reported research result. It is also the only moderate negative outcome."
+  }
+]

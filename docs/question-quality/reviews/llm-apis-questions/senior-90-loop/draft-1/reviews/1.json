@@ -1,0 +1,57 @@
+{
+  "questionKey": "OJWbrPK/VrZ/",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A cache eviction policy with fixed settings does well on a benchmark. It will run unchanged on production traffic that has a different mix of inputs. The question asks how well it will do there.",
+  "inferredObjective": "The player knows that a fixed eviction policy that works on one workload can lose performance on a different workload, and that the loss does not go away by itself.",
+  "givenInformation": [
+    "The eviction policy has fixed parameters.",
+    "The policy evicts entries from the prefix cache of a language model server.",
+    "The policy works well on the benchmark workload.",
+    "The production workload has a different mix of system prompts, user queries and tool outputs.",
+    "The launch uses the same parameters."
+  ],
+  "explanationOnly": [
+    "Measurements that show how eviction policy rankings or best parameter values change between workloads.",
+    "The name of any study of adaptive or self-tuning eviction.",
+    "The effect of each traffic type on prefix reuse."
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "The parameters fit the reuse pattern of the benchmark. A different mix can have a different reuse pattern, and fixed parameters do not adjust, so a drop can last as long as the mismatch lasts.",
+  "confidence": 0.97,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "The parameters are not tuned again and do not adapt in production.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The hit rate of an eviction policy depends on the reuse pattern of the workload.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "Performance means the benefit of the cache, for example the hit rate or the latency.", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The question asks about the start period, when the production cache is still cold.", "answer": "D", "removedByText": true, "resolvedBy": "The setup says that the policy evicts entries and gives a different workload mix as the change, not a cold start." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Fixed parameters that suit one reuse pattern can suit another pattern badly, and nothing changes them while that pattern continues.", "assumptions": ["Performance depends on the workload.", "Nothing adjusts the parameters."], "contradictsScenario": false, "standing": "defensible", "reason": "The statement is hedged with \"can\" and agrees with each given fact.", "resolvedBy": "" },
+    { "answer": "B", "argument": "The code and the parameters do not change, so the eviction behavior does not change.", "assumptions": ["Performance depends only on the policy and its parameters."], "contradictsScenario": true, "standing": "wrong", "reason": "Performance depends also on the requests, and the setup says that the mix of requests is different.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Cache pressure comes from the request count, so the results hold while the load is the same.", "assumptions": ["Only the request count changes the hit rate.", "The mix has no effect."], "contradictsScenario": true, "standing": "wrong", "reason": "The mix changes which prefixes are used again, at any request count.", "resolvedBy": "" },
+    { "answer": "D", "argument": "A new deployment has a low hit rate until the cache holds the common prefixes, and then the rate goes up.", "assumptions": ["The drop comes from a cold cache and not from the parameters."], "contradictsScenario": true, "standing": "wrong", "reason": "A full cache is the state in which eviction operates, so it does not repair parameters that do not fit the workload.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "answers",
+      "category": "distractor-quality",
+      "severity": "major",
+      "explanation": "B (\"It stays the same, because the policy keeps its parameters\") and C (\"It stays the same until the number of requests increases\") ignore the different mix that the setup describes, and so leave the problem unsolved in a way that a player with some knowledge sees at once. Only D is a wrong answer that such a player can pick.",
+      "recommendation": "Replace at least one of B or C with a wrong prediction that takes the changed mix into account but draws a wrong conclusion from it."
+    },
+    {
+      "part": "setup",
+      "category": "guess-resistance",
+      "severity": "minor",
+      "explanation": "\"Fixed parameters\", \"works well on your benchmark workload\" and \"different mix\" let a careful reader without software experience choose \"It can drop, and stay low while the workload is different\".",
+      "recommendation": "Make the wrong answers need knowledge of cache behavior to reject, and keep the facts of the setup."
+    }
+  ],
+  "verdict": "reword"
+}

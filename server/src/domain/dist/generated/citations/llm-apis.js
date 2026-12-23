@@ -3918,25 +3918,6 @@ exports.citations = {
             ]
         }
     ],
-    "What did a 2026 study find under workload mismatch?": [
-        {
-            "area": "llm_apis",
-            "claimId": "llm_apis-117",
-            "claim": "Parts of a prompt differ by up to 756 times in how often they are reused from a prefix cache: system prompts, user queries, tool outputs, responses and reasoning each behave differently. Eviction policies with fixed parameters can degrade by up to 2.7 times when the workload does not match them",
-            "grade": "moderate",
-            "boundary": "One 2026 study across heterogeneous serving workloads with open models. The abstract gives no metric for the 2.7 times",
-            "role": "key",
-            "sources": [
-                {
-                    "n": 123,
-                    "title": "Not All Tokens Are Worth Caching: Learning Semantic-Aware Eviction for LLM Prefix Caches",
-                    "url": "https://consensus.app/papers/details/9ce3c2426c0356119745c72f01d0380b/?utm_source=claude_desktop",
-                    "authors": "Shao-Ke Fang et al.",
-                    "year": 2026
-                }
-            ]
-        }
-    ],
     "What did a 2026 study find was the main delay?": [
         {
             "area": "llm_apis",
@@ -6320,6 +6301,25 @@ exports.citations = {
                     "url": "https://consensus.app/papers/details/1eabd136edba5e72a22c51a0ac39abdb/?utm_source=claude_desktop",
                     "authors": "Wenxuan Wang et al.",
                     "year": 2024
+                }
+            ]
+        }
+    ],
+    "What do you predict for the performance of the policy in production?": [
+        {
+            "area": "llm_apis",
+            "claimId": "llm_apis-117",
+            "claim": "Parts of a prompt differ by up to 756 times in how often they are reused from a prefix cache: system prompts, user queries, tool outputs, responses and reasoning each behave differently. Eviction policies with fixed parameters can degrade by up to 2.7 times when the workload does not match them",
+            "grade": "moderate",
+            "boundary": "One 2026 study across heterogeneous serving workloads with open models. The abstract gives no metric for the 2.7 times",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 123,
+                    "title": "Not All Tokens Are Worth Caching: Learning Semantic-Aware Eviction for LLM Prefix Caches",
+                    "url": "https://consensus.app/papers/details/9ce3c2426c0356119745c72f01d0380b/?utm_source=claude_desktop",
+                    "authors": "Shao-Ke Fang et al.",
+                    "year": 2026
                 }
             ]
         }

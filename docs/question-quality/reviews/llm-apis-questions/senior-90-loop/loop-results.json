@@ -1,0 +1,49 @@
+{
+  "bankFile": "domain/src/llm-apis-questions/senior.ts",
+  "position": 90,
+  "reviewFolder": "docs/question-quality/reviews/llm-apis-questions/senior-90",
+  "status": "accepted",
+  "drafts": [
+    {
+      "draft": 1,
+      "before": 67,
+      "after": 93,
+      "of": 100,
+      "verdict": "keep",
+      "failures": [],
+      "resolved": [
+        {
+          "defect": "context-missing",
+          "reason": "Investigation: The question asks for the result of one 2026 study that it does not describe. Both reviewers list the study, the metric and the baseline as missing, and only one says that the answer depends on them. The setup also does not say that the cache is the prefix cache of a language model, and the claim is only about that cache. Fix: Say that the policy evicts from the prefix cache of a language model, and ask what happens when the workload changes, not what one unnamed study found."
+        },
+        {
+          "defect": "research-misstated",
+          "reason": "The population is wider: The setup says only \"A fixed-parameter eviction policy\", so a player can apply the 2.7 times to any cache. The claim is about reuse \"from a prefix cache\". Fix: Change the setup to \"A fixed-parameter eviction policy for an LLM prefix cache works well on your benchmark workload.\""
+        },
+        {
+          "defect": "Sufficient context",
+          "reason": "major: question: \"What did a 2026 study find\" does not identify the study, the cache or the policy. A person who knows the subject cannot know which result is meant. minor: answer C: \"Degradation of up to 2.7 times\" names no metric and no baseline. major: assumption-missing: The 2026 study in question is the one that reported a loss of up to 2.7 times. The text does not identify it."
+        },
+        {
+          "defect": "Practical relevance",
+          "reason": "major: question: \"What did a 2026 study find\" asks for recall of one result and its figure. No decision at work depends on the number 2.7."
+        },
+        {
+          "defect": "Evidence alignment",
+          "reason": "major: population of the question against its evidence, 'wider': The setup says only \"A fixed-parameter eviction policy\", so a player can apply the 2.7 times to any cache. The claim is about reuse \"from a prefix cache\". minor: The question overstates the evidence a little (generalization): The text does not name the prefix cache. A player still learns to distrust a fixed policy on a new workload, but can attach the 2.7 times to other caches."
+        }
+      ],
+      "kept": [
+        {
+          "defect": "Distractor quality",
+          "reason": "major: answers: B (\"It stays the same, because the policy keeps its parameters\") and C (\"It stays the same until the number of requests increases\") ignore the different mix that the setup describes, and so leave the problem unsolved in a way that a player with some knowledge sees at once. Only D is a wrong answer that such a player can pick."
+        },
+        {
+          "defect": "Resistance to guesses",
+          "reason": "minor: setup: \"Fixed parameters\", \"works well on your benchmark workload\" and \"different mix\" let a careful reader without software experience choose \"It can drop, and stay low while the workload is different\"."
+        }
+      ],
+      "introduced": []
+    }
+  ]
+}

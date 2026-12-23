@@ -1,0 +1,27 @@
+{
+  "bank": "senior-90-loop",
+  "file": "draft-1.ts",
+  "withoutClaim": [],
+  "questions": [
+    {
+      "position": 1,
+      "questionKey": "OJWbrPK/VrZ/",
+      "setup": "A policy with fixed parameters evicts entries from the prefix cache of your language model server. The policy works well on your benchmark workload. The production workload has a different mix of system prompts, user queries and tool outputs. You plan to launch with the same parameters.",
+      "question": "What do you predict for the performance of the policy in production?",
+      "correctAnswer": "It can drop, and stay low while the workload is different",
+      "wrongAnswers": [
+        "It stays the same, because the policy keeps its parameters",
+        "It stays the same until the number of requests increases",
+        "It can drop at first, and recover when the cache is full"
+      ],
+      "claims": [
+        {
+          "id": "llm_apis-117",
+          "claim": "Parts of a prompt differ by up to 756 times in how often they are reused from a prefix cache: system prompts, user queries, tool outputs, responses and reasoning each behave differently. Eviction policies with fixed parameters can degrade by up to 2.7 times when the workload does not match them",
+          "grade": "moderate",
+          "boundary": "One 2026 study across heterogeneous serving workloads with open models. The abstract gives no metric for the 2.7 times"
+        }
+      ]
+    }
+  ]
+}
