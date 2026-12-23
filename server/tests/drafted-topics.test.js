@@ -1,7 +1,7 @@
 import { createRequire } from 'node:module';
 import { describe, it, expect, beforeEach } from 'vitest';
 import { readyApp } from './support/app.js';
-import { sitQuestions } from './support/sittings.js';
+import { QUIZ, sitQuestions } from './support/sittings.js';
 import { UNDER_CONVERSION } from './support/under-conversion.js';
 import { byCodeUnit } from './support/sorting.js';
 
@@ -16,7 +16,6 @@ const require = createRequire(thisModuleUrl);
 const { MAX_DRAFTED_TAGS, bankQuestions } = require('../src/domain/dist/questioners/player-questioner.js');
 const { TESTING_CATEGORIES } = require('../src/domain/dist/software-testing-questions/testing-categories');
 
-const QUIZ = 'concurrency';
 // A fresh app for each test, read through this holder.
 const server = {};
 
