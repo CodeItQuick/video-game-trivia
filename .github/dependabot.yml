@@ -1,5 +1,5 @@
-# Dependabot opens pull requests into main. No CI runs here, so run the tests,
-# the build and the lint on a branch before you merge one.
+# Dependabot opens pull requests into main. .github/workflows/dependabot.yml tests
+# each one, and merges it if it holds only minor and patch updates from npm.
 version: 2
 updates:
   - package-ecosystem: npm
@@ -18,6 +18,12 @@ updates:
     groups:
       # Small updates come together. Each major update gets its own pull request.
       npm-minor-and-patch:
+        update-types:
+          - minor
+          - patch
+      # A group covers version updates only, unless it says this.
+      npm-security-minor-and-patch:
+        applies-to: security-updates
         update-types:
           - minor
           - patch

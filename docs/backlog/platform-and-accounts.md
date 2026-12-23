@@ -576,6 +576,10 @@ A line chart showing MMR score over time across the player's quiz history, broke
 
 > **Skipped 2026-08-29.** Not wanted yet. Revisit when more than one person
 > commits, or when a validator gate is missed in review often enough to hurt.
+>
+> **Amended 2026-12-23.** Still skipped for the pull requests of a person.
+> `.github/workflows/dependabot.yml` now builds, lints and tests each Dependabot
+> pull request. It merges one that holds only minor and patch updates from npm.
 
 There is currently no automated CI. PRs can merge with broken tests or a failing TypeScript build.
 
@@ -2093,6 +2097,59 @@ that every device must see. Migration `012_users.sql` (QUIZ-952) adds a
 
 ---
 
+## E104 — Automated Dependency Updates
+
+Filed on 2026-12-23, from the user's statement that this is the work in progress.
+The work had no ticket, so the roadmap board could not show it. This epic keeps
+the packages current with little work by hand. QUIZ-044 stays skipped: the pull
+requests of a person still have no CI.
+
+### QUIZ-1286 · Test and merge the minor and patch updates of Dependabot
+**Type:** Feature | **Priority:** P1
+**Discovered by:** the user on 2026-12-23. Commit `2d12d54f` holds the workflow on a
+branch, and GitHub does not find it on `main`, so no pull request runs it yet.
+
+**Value alone:** a small update reaches `main` after its tests pass, with no work by hand.
+
+**Acceptance Criteria:**
+- `.github/workflows/dependabot.yml` is on `main`
+- One Dependabot pull request with only minor or patch npm updates passes the `test` job, and the `merge` job merges it
+- A pull request with a failed `test` job stays open
+- A pull request with a major update stays open
+- The pull request of a person runs neither job
+
+---
+
+### QUIZ-1287 · Clear the Dependabot pull requests that are open
+**Type:** Feature | **Priority:** P2
+**Discovered by:** a count on 2026-12-23. 25 Dependabot pull requests were open. Some
+overlap: 244 and 277 both update `@fastify/static` in `server`, 255 and 276 both update
+`vite` in `frontend`, and 269 has a conflict.
+
+**Value alone:** each pull request that stays open needs a decision, and none is a duplicate.
+
+**Acceptance Criteria:**
+- Each of the 25 pull requests is merged, closed, or named in this ticket with the reason that it stays open
+- No two open pull requests update the same package in the same folder
+- The tests, the builds and the linters pass on `main` after the last merge
+
+---
+
+### QUIZ-1288 · Decide how a major update is handled
+**Type:** Spike | **Priority:** P2
+**Discovered by:** the design of the workflow on 2026-12-23. It leaves each major update
+and each GitHub Actions update for a person, and no rule says what that person does.
+Examples are `vite` 7 to 8 in `frontend` and `@fastify/static` 9 to 11 in `server`.
+
+**Value alone:** the user knows what to do with each major update, and how soon.
+
+**Acceptance Criteria:**
+- A written rule says who looks at a major update, how soon, and what they check before a merge
+- The rule covers the GitHub Actions updates
+- The rule is applied to the major updates that are open on that day, and this ticket records each result
+
+---
+
 ## Summary Table
 
 | ID | Title                                                                                                                         | Epic                                           | Priority | Complete? |
@@ -2152,3 +2209,6 @@ that every device must see. Migration `012_users.sql` (QUIZ-952) adds a
 | QUIZ-144 | Stop asking for a name at all                                                                                                 | E6 Candidate Experience                        | P2 | Yes       |
 | QUIZ-145 | A branch card promises a hit target it does not have                                                                          | E6 Candidate Experience                        | P3 | No        |
 | QUIZ-191 | Check that the deployed bundle matches the frontend source                                                                    | E10 Infrastructure                             | P2 | No        |
+| QUIZ-1286 | Test and merge the minor and patch updates of Dependabot                                                                      | E104 Automated Dependency Updates              | P1 | No        |
+| QUIZ-1287 | Clear the Dependabot pull requests that are open                                                                              | E104 Automated Dependency Updates              | P2 | No        |
+| QUIZ-1288 | Decide how a major update is handled                                                                                          | E104 Automated Dependency Updates              | P2 | No        |

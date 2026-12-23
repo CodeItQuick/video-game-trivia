@@ -2,7 +2,7 @@ import { createRequire } from 'node:module';
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
 import { readyApp } from './support/app.js';
 import { recordWrongAnswers } from './support/answered-questions.js';
-import { sitQuestions } from './support/sittings.js';
+import { QUIZ, sitQuestions } from './support/sittings.js';
 
 /**
 QUIZ-079. A question answered wrongly comes back, ahead of the unseen ones
@@ -18,8 +18,6 @@ const answeredStore = answeredQuestions.createAnsweredQuestions();
 const { questionKey } = require('../src/domain/dist/question-key.js');
 const { REQUEUE_LIMIT, bankQuestions } = require('../src/domain/dist/questioners/player-questioner.js');
 const { QuestionerFactory } = require('../src/domain/dist/questioners/questioner-factory.js');
-
-const QUIZ = 'concurrency';
 
 /**
 Questions from the tier a new player starts in. A requeued question stays in

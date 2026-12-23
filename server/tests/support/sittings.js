@@ -6,6 +6,11 @@ own. Answer 1 is a guess: whether it scores does not change when the quiz ends.
 const MAX_QUESTIONS = 200;
 
 /**
+The quiz that the topic and requeue tests sit.
+*/
+export const QUIZ = 'concurrency';
+
+/**
 Starts a sitting, sat by `playerId` when one is given.
 */
 export async function startSitting(app, questionerType, playerId) {
