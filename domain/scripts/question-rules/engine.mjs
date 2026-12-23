@@ -23,7 +23,7 @@ export function configured(name, rules, config) {
         for (const one of accepted) {
             if (!one.file || !one.question || !one.reason?.trim()) {throw new Error(`${name}.json: an accepted question of ${rule.id} needs a file, a question and a reason`);}
         }
-        return { ...rule, severity, accepted, settings: config.settings ?? {} };
+        return { ...rule, severity, category: config.category?.[rule.id], accepted, settings: config.settings ?? {} };
     });
 }
 

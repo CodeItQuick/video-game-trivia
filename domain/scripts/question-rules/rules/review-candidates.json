@@ -8,6 +8,15 @@
         "QQ024": "Review",
         "QQ026": "Review"
     },
+    "category": {
+        "QQ011": "sufficient-information",
+        "QQ012": "sufficient-information",
+        "QQ020": "sufficient-information",
+        "QQ022": "practical-relevance",
+        "QQ023": "factual-correctness",
+        "QQ024": "consistent-style",
+        "QQ026": "sufficient-information"
+    },
     "settings": {
         "studyNouns": ["study", "experiment", "trial", "survey", "review", "analysis", "audit", "paper", "comparison", "replication"],
         "studiesNouns": ["studies", "experiments", "trials", "surveys", "reviews", "analyses", "audits", "papers", "comparisons", "replications"],

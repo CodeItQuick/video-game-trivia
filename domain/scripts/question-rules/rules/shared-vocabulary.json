@@ -1,5 +1,6 @@
 {
     "severity": { "QQ009": "Warning" },
+    "category": { "QQ009": "guess-resistance" },
     "settings": {
         "restatement": { "minimumWords": 2, "minimumPercent": 60, "minimumLead": 30 },
         "stopWords": [

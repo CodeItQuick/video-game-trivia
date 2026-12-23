@@ -27,6 +27,23 @@ if a rule works on a question that it never met. So:
 at reports on all banks, so an author possibly met one of these questions. The held-out
 part is clean only for a change after 2026-12-23.
 
+## How to measure the rules
+
+`node domain/scripts/measure-rules.mjs` runs each question rule on the set. It gives the true and
+false positives and the false negatives of each defect category, and the precision of each
+rule. The two parts are apart. It compares the result with `rule-baseline.json`, and
+exits 1 on a regression:
+
+- a rule does not find a defect that it found before
+- a rule flags a good question that it did not flag before
+- a rule flags a corrected fixture for the defect of its original
+
+The domain tests run the same comparison. After a change to a rule, read the changes, and then save
+the new baseline with `--save`. A change to a ledger can also change QQ033.
+
+A flag is right only when the question has a serious defect of the category of the rule. The
+set holds no minor defect, so the precision is a low estimate.
+
 ## How the questions were picked
 
 A script took two questions for each tier of each of the 12 branches of the AI-Assisted

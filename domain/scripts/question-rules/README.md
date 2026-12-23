@@ -6,7 +6,7 @@ three new files, all with the same name:
 | File | Holds |
 |---|---|
 | `domain/scripts/question-rules/rules/<name>.mjs` | The rules of one ticket, with two examples each |
-| `domain/scripts/question-rules/rules/<name>.json` | The severity, the word lists, the thresholds and the accepted questions |
+| `domain/scripts/question-rules/rules/<name>.json` | The severity, the defect category of [precedence.md](../../../docs/question-quality/precedence.md), the word lists, the thresholds and the accepted questions |
 | `domain/tests/question-rules/<name>.test.mjs` | The edge cases |
 
 `<name>` is `qq025` for one rule, or a subject such as `numeric-answers` for the rules of one
@@ -19,10 +19,12 @@ ticket. Put a function that two of your rules share in the same file.
 3. Read a sample of the issues. If an issue is false, change the rule and not the bank.
 4. Run it on the fixtures: `node domain/scripts/question-rules.mjs --rule QQ099 docs/question-quality/fixtures/*.ts`.
    No issue on `rule-exceptions.ts` can repeat a false flag that the file names.
-5. Run the tests: `cd domain && npx vitest run tests/question-rules`.
-6. Run the linter: `cd domain && npx eslint --quiet scripts tests/question-rules`.
+5. Measure it on the regression set: `node domain/scripts/measure-rules.mjs`. If it flags a good question,
+   read that question first. When you accept the result, run it again with `--save`.
+6. Run the tests: `cd domain && npx vitest run tests/question-rules`.
+7. Run the linter: `cd domain && npx eslint --quiet scripts tests/question-rules`.
 
-Steps 5 and 6 need `npm ci` in `domain/`. The command itself needs no package.
+Steps 6 and 7 need `npm ci` in `domain/`. The command itself needs no package.
 
 ## Template: `rules/qq099.mjs`
 
@@ -51,6 +53,7 @@ export const rules = [{
 ```json
 {
     "severity": { "QQ099": "Warning" },
+    "category": { "QQ099": "distractor-quality" },
     "settings": { "mark": "?" },
     "accepted": []
 }

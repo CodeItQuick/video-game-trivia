@@ -1,5 +1,6 @@
 {
     "severity": { "QQ002": "Error", "QQ003": "Error", "QQ004": "Warning" },
+    "category": { "QQ002": "one-defensible-answer", "QQ003": "comprehension", "QQ004": "comprehension" },
     "settings": {
         "above": ["over", "above", "more than", "greater than", "higher than", "beyond", ">"],
         "below": ["under", "below", "less than", "fewer than", "lower than", "<"],

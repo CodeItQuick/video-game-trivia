@@ -1,5 +1,6 @@
 {
     "severity": { "QQ008": "Warning" },
+    "category": { "QQ008": "guess-resistance" },
     "settings": { "formats": ["standard", "scenario"], "threshold": 0.25, "shortThreshold": 0.35, "shortCutoff": 10 },
     "accepted": []
 }
