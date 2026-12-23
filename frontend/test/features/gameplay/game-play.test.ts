@@ -479,7 +479,7 @@ describe('GamePlay – gameOver event', () => {
 
   it('emits gameOver with the final MMR from the backend', async () => {
     const wrapper = await mountAndAnswerWithGameOver({ currentPlayerMMR: 3500 });
-    const [finalMMR] = wrapper.emitted('gameOver')![0] as [number];
+    const [finalMMR] = wrapper.emitted('gameOver')![0] as [number, number];
     expect(finalMMR).toBe(3500);
   });
 

@@ -572,16 +572,17 @@ A line chart showing MMR score over time across the player's quiz history, broke
 ---
 
 ### QUIZ-044 · Set up a CI pipeline with test and build gates
-**Type:** Feature | **Priority:** P1 | **Status:** ⏭️ Skipped
+**Type:** Feature | **Priority:** P1
 
 > **Skipped 2026-08-29.** Not wanted yet. Revisit when more than one person
 > commits, or when a validator gate is missed in review often enough to hurt.
 >
-> **Amended 2026-12-23.** Still skipped for the pull requests of a person.
-> `.github/workflows/dependabot.yml` now builds, lints and tests each Dependabot
-> pull request. It merges one that holds only minor and patch updates from npm.
+> **Reopened 2026-12-23.** The user wants the checks on every pull request, in place
+> of the Vercel previews. `.github/workflows/checks.yml` builds, lints and tests each
+> one. Two criteria are open: `main` has no rule that blocks a merge, and `README.md`
+> has no badge.
 
-There is currently no automated CI. PRs can merge with broken tests or a failing TypeScript build.
+Before 2026-12-23 there was no automated CI. PRs can merge with broken tests or a failing TypeScript build.
 
 **Acceptance Criteria:**
 - GitHub Actions (or equivalent) workflow runs on every PR
@@ -2101,8 +2102,8 @@ that every device must see. Migration `012_users.sql` (QUIZ-952) adds a
 
 Filed on 2026-12-23, from the user's statement that this is the work in progress.
 The work had no ticket, so the roadmap board could not show it. This epic keeps
-the packages current with little work by hand. QUIZ-044 stays skipped: the pull
-requests of a person still have no CI.
+the packages current with little work by hand. The same checks run on the pull
+requests of a person (QUIZ-044).
 
 ### QUIZ-1286 · Test and merge the minor and patch updates of Dependabot
 **Type:** Feature | **Priority:** P1
@@ -2112,11 +2113,11 @@ branch, and GitHub does not find it on `main`, so no pull request runs it yet.
 **Value alone:** a small update reaches `main` after its tests pass, with no work by hand.
 
 **Acceptance Criteria:**
-- `.github/workflows/dependabot.yml` is on `main`
-- One Dependabot pull request with only minor or patch npm updates passes the `test` job, and the `merge` job merges it
-- A pull request with a failed `test` job stays open
+- `.github/workflows/checks.yml` is on `main`
+- One Dependabot pull request with only minor or patch npm updates passes every check, and the `merge` job merges it
+- A pull request with a failed check stays open
 - A pull request with a major update stays open
-- The pull request of a person runs neither job
+- The pull request of a person runs the checks, and the `merge` job skips it
 
 ---
 
@@ -2172,7 +2173,7 @@ Examples are `vite` 7 to 8 in `frontend` and `@fastify/static` 9 to 11 in `serve
 | QUIZ-041 | Implement User Profile page with real data                                                                                    | E9 User Profile                                | P2 | No        |
 | QUIZ-042 | Add MMR trend chart to User Profile                                                                                           | E9 User Profile                                | P3 | No        |
 | QUIZ-043 | Add environment config for API host addresses                                                                                 | E10 Infrastructure                             | P1 | No        |
-| QUIZ-044 | Set up CI pipeline with test and build gates                                                                                  | E10 Infrastructure                             | P1 | Skipped   |
+| QUIZ-044 | Set up CI pipeline with test and build gates                                                                                  | E10 Infrastructure                             | P1 | No        |
 | QUIZ-045 | Add database migration tooling                                                                                                | E10 Infrastructure                             | P1 | No        |
 | QUIZ-046 | Add production-ready logging and error tracking                                                                               | E10 Infrastructure                             | P2 | No        |
 | QUIZ-052 | Add Playwright end-to-end tests against the dev servers                                                                       | E10 Infrastructure                             | P1 | Yes       |

@@ -10,8 +10,8 @@ const seedAnswers = path.resolve('e2e/support/seed-answers.cjs').replaceAll('\\'
  * 5173 and Fastify serves the API on 3000, which is what `App.vue` points at
  * when `import.meta.env.DEV` is true.
  *
- * These are not a deployment gate — CI is deliberately skipped (QUIZ-044), so
- * they run locally, on demand, with `npm run e2e`.
+ * `.github/workflows/checks.yml` runs these on each pull request (QUIZ-044).
+ * Run them locally with `npm run e2e`.
  */
 export default defineConfig({
     testDir: './e2e',

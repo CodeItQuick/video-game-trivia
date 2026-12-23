@@ -1,0 +1,138 @@
+name: Checks
+
+# Runs every check on each pull request into main. The last job then merges a
+# Dependabot pull request if every npm update in it is minor or patch. A major
+# update, a GitHub Actions update and the pull request of a person wait for a person.
+#
+# Each check is a job of its own, so the pull request shows it by name, and one
+# failure does not hide the others. The `&` names in the first job are reused below.
+on:
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: checks-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  build-domain:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - &checkout
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - &node
+        uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - &install
+        name: Install the packages of all four folders
+        run: for dir in . domain server frontend; do (cd "$dir" && npm ci) || exit 1; done
+      - run: npm run build
+        working-directory: domain
+
+  build-frontend:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - *checkout
+      - *node
+      - *install
+      - run: npm run build
+        working-directory: frontend
+
+  lint-domain:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - *checkout
+      - *node
+      - *install
+      - run: npm run lint:domain
+
+  lint-server:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - *checkout
+      - *node
+      - *install
+      - run: npm run lint:server
+
+  lint-frontend:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - *checkout
+      - *node
+      - *install
+      - run: npm run lint:frontend
+
+  # A GitHub runner is slow, and some of the domain and server tests pass the
+  # 5 second limit under load (QUIZ-810).
+  test-domain:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - *checkout
+      - *node
+      - *install
+      - run: npm run test:domain -- --testTimeout=30000 --hookTimeout=30000
+
+  # The server tests and the browser tests load the committed server/src/domain/dist,
+  # which is also what a deployment serves.
+  test-server:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - *checkout
+      - *node
+      - *install
+      - run: npm run test:server -- --testTimeout=30000 --hookTimeout=30000
+
+  test-frontend:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - *checkout
+      - *node
+      - *install
+      - run: npm run test:frontend
+
+  e2e:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - *checkout
+      - *node
+      - *install
+      - run: npx playwright install --with-deps chromium
+      - run: npm run e2e
+        env:
+          # start:server sets this with the Windows `set`, which does nothing on Linux.
+          NODE_ENV: dev
+
+  merge:
+    # `needs` holds the merge until every check passes, so no branch rule is necessary.
+    needs: [build-domain, build-frontend, lint-domain, lint-server, lint-frontend, test-domain, test-server, test-frontend, e2e]
+    # GITHUB_TOKEN cannot merge a change to a workflow file, so only npm updates.
+    if: github.event.pull_request.user.login == 'dependabot[bot]' && startsWith(github.head_ref, 'dependabot/npm_and_yarn/')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      # Fails if the first commit is not a signed Dependabot commit.
+      - uses: dependabot/fetch-metadata@v3
+        id: metadata
+      - if: contains(fromJSON('["version-update:semver-minor", "version-update:semver-patch"]'), steps.metadata.outputs.update-type)
+        run: gh pr merge --merge --match-head-commit "$HEAD_SHA" "$PR_URL"
+        env:
+          GH_TOKEN: ${{ github.token }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          PR_URL: ${{ github.event.pull_request.html_url }}
