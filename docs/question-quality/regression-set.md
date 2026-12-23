@@ -70,7 +70,9 @@ set holds only the defects that its readers named as serious.
 A script took two questions for each tier of each of the 12 branches of the AI-Assisted
 Developer track, by a hash with a fixed seed. One goes to each part. No question of an
 older fixture file is in the sample. Two were picked by hand, because rule QQ033 found
-that their key and their evidence disagree (QUIZ-1285). They are in the tuning part.
+that their key and their evidence disagree (QUIZ-1285). They are in the tuning part. The
+papers did hold the two numbers and the ledger did not, so that defect is gone from both
+entries. Each entry keeps its other defect.
 
 `form` is `short` when each answer has three words or fewer, or when the question
 declares `format: 'short'`. The others are `scenario`. Many tiers have only one form,

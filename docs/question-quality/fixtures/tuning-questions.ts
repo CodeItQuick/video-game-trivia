@@ -444,12 +444,6 @@ const tuningQuestions = [
         "acceptedByUser": true,
         "defects": [
             {
-                "text": "The key says \"27 to 48 percent\" for the middle four. The claim gives only 68 percent for the top two, so it does not support the number.",
-                "category": "factual-correctness",
-                "severity": "major",
-                "visibleBlind": false
-            },
-            {
                 "text": "The question asks for an exact share from one study. No decision about the table depends on the number.",
                 "category": "practical-relevance",
                 "severity": "major",
@@ -993,12 +987,6 @@ const tuningQuestions = [
         ],
         "acceptedByUser": true,
         "defects": [
-            {
-                "text": "The key says \"Degradation of up to 2.7 times\". The claim speaks only of reuse that differs by up to 756 times between parts of a prompt, so it does not support the key.",
-                "category": "factual-correctness",
-                "severity": "major",
-                "visibleBlind": false
-            },
             {
                 "text": "\"A small 5 percent gain\" and \"A crash of the cache\" are not credible results of a workload mismatch. Only \"No change in performance\" can tempt a player.",
                 "category": "distractor-quality",

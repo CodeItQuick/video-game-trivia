@@ -2175,7 +2175,7 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
         {
             "area": "llm_evaluation",
             "claimId": "llm_evaluation-55",
-            "claim": "A ranked table from a small prompt set is less certain than it looks: under a cluster bootstrap only the bottom of an eight-model table held, and the top two kept their rank in 68 percent of replicates",
+            "claim": "A ranked table from a small prompt set is less certain than it looks: under a cluster bootstrap only the bottom of an eight-model table held, the top two kept their rank in 68 percent of replicates, and the middle four in 27 to 48 percent",
             "grade": "moderate",
             "boundary": "Eight open models, 2026. Nominal differences among the top anatomy models did not survive multiplicity control, 2025",
             "role": "key",
@@ -8647,7 +8647,7 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
         {
             "area": "llm_evaluation",
             "claimId": "llm_evaluation-55",
-            "claim": "A ranked table from a small prompt set is less certain than it looks: under a cluster bootstrap only the bottom of an eight-model table held, and the top two kept their rank in 68 percent of replicates",
+            "claim": "A ranked table from a small prompt set is less certain than it looks: under a cluster bootstrap only the bottom of an eight-model table held, the top two kept their rank in 68 percent of replicates, and the middle four in 27 to 48 percent",
             "grade": "moderate",
             "boundary": "Eight open models, 2026. Nominal differences among the top anatomy models did not survive multiplicity control, 2025",
             "role": "key",
@@ -10362,7 +10362,7 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
         {
             "area": "llm_evaluation",
             "claimId": "llm_evaluation-55",
-            "claim": "A ranked table from a small prompt set is less certain than it looks: under a cluster bootstrap only the bottom of an eight-model table held, and the top two kept their rank in 68 percent of replicates",
+            "claim": "A ranked table from a small prompt set is less certain than it looks: under a cluster bootstrap only the bottom of an eight-model table held, the top two kept their rank in 68 percent of replicates, and the middle four in 27 to 48 percent",
             "grade": "moderate",
             "boundary": "Eight open models, 2026. Nominal differences among the top anatomy models did not survive multiplicity control, 2025",
             "role": "key",
@@ -10880,7 +10880,7 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
         {
             "area": "llm_evaluation",
             "claimId": "llm_evaluation-55",
-            "claim": "A ranked table from a small prompt set is less certain than it looks: under a cluster bootstrap only the bottom of an eight-model table held, and the top two kept their rank in 68 percent of replicates",
+            "claim": "A ranked table from a small prompt set is less certain than it looks: under a cluster bootstrap only the bottom of an eight-model table held, the top two kept their rank in 68 percent of replicates, and the middle four in 27 to 48 percent",
             "grade": "moderate",
             "boundary": "Eight open models, 2026. Nominal differences among the top anatomy models did not survive multiplicity control, 2025",
             "role": "key",
