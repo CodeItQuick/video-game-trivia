@@ -21,8 +21,8 @@ that a competent reader misreads, cannot answer, or can answer from its form.
 
 - **Owns:** the blind review of a question.
 - **Input:** one bank file, and the positions of its new or changed questions.
-- **Output:** one review for each question, as JSON, a `results.json` that joins the reviews to the key, a `second-results.json` for the questions with a second review, an `objective-results.json` for the questions with an intent, a `scope-results.json` for the questions with a claim, an `explanation-results.json`, and a `scores.json` with 0 to 100 for each question.
-- **Next:** `sharpening-quiz-questions` for a `reword` or a `replace`, the user for an `escalate` or an open disagreement, and the end for a `keep` that agrees with the key.
+- **Output:** one review for each question, as JSON, a `results.json` that joins the reviews to the key, a `second-results.json` for the questions with a second review, an `objective-results.json` for the questions with an intent, a `scope-results.json` for the questions with a claim, an `explanation-results.json`, and a `verdicts.json` with a score from 0 to 100 and a verdict for each question.
+- **Next:** the revision loop of this skill for a `reword` or a `replace`, the user for an `escalate`, and the end for a `keep`.
 
 **Not for:** the words of a question (`sharpening-quiz-questions`), the link from
 a question to its evidence (`keying-a-bank-to-its-ledger`), or a survey bank,
@@ -208,39 +208,54 @@ fix. Do not repair a comparison yourself. Send it to a new agent.
 | `vocabulary`, `reading`, `research-trivia` (rule QQ030) | The question tests a term, careful reading or a study result by accident |
 | `no-knowledge` | A person who does not know the subject can choose the answer |
 
-### 8. Act on each result
+### 8. Review the evidence
 
-| Result | What to do |
-|---|---|
-| The reviewer chose the key, the verdict is `keep`, and no line below fits | Nothing. |
-| The reviewer chose the key, and the verdict is `reword` | Give the findings to `sharpening-quiz-questions`. Review the new words in a new run. |
-| The verdict is `replace` | Give the findings to the Triage of `sharpening-quiz-questions`. |
-| The verdict is `escalate` | Give the review to the user. |
-| The status is `blocked` | Make the change that the line names, with `sharpening-quiz-questions`. An added fact is a material edit. Review the new words in a new run. |
-| The status is `for-the-user` | Give the user both reviews and the investigation. |
-| The comparison has a flag other than `no-knowledge` | Give the flag to `sharpening-quiz-questions`. If the written objective is the weak part, change the intent, and report the old one. |
-| The status is `agreed` or `cleared` | Use the lines above for the verdict of the first review. |
+Run the [evidence scope review](#evidence-scope-review), with new agents that see the key.
+Without it, a question gets 85 points at most.
 
-### 9. Review the evidence and the explanation
+### 9. Give the verdict, and act on it
+
+```
+node .claude/skills/reviewing-question-clarity/scripts/verdict-reviews.mjs docs/question-quality/reviews/<area>-questions/<file>
+```
+
+The script scores each question on `docs/question-quality/rubric.md`, and it writes
+`verdicts.json` with one verdict and its reason for each question. Do not give a number or a
+verdict yourself: two agents give two answers, and the script gives one. The verdict of the
+script counts, and not the `verdict` field of one blind review.
+
+| Verdict | When | What to do |
+|---|---|---|
+| `keep` | 90 points or more | Nothing |
+| `keep`, "with small improvements" | 80 to 89 points | Read the list of improvements. A change is optional, and new words need a new review |
+| `reword` | 70 to 79 points, or a critical defect | Start the [revision loop](#revision-loop) |
+| `replace` | Below 70 points, or a key that is wrong or that the evidence contradicts | Start the revision loop with a large revision. If the objective itself is weak, use the Triage of `sharpening-quiz-questions` |
+| `escalate` | An investigation stays open | Give the user both reviews and the investigation |
+| None yet | A second review or an investigation is missing | Do step 6. The script exits 1 |
+
+**A confirmed critical defect overrides the score.** One blind review does not confirm it.
+Two blind reviews, an investigation, a review that sees the evidence, or rule QQ002 does.
+`CRITICAL` in the script lists the ten defects, and `rubric.md` says what confirms each one.
+
+**Each new or changed question gets a blind review.** A question inside its word budget, or
+with no flag from a script, gets one too. The verdict script reads reviews only, so it gives no
+verdict to a question that nobody reviewed.
+
+A flag of step 7 other than `different-concept` and `no-knowledge` is not in the score. Give it to
+`sharpening-quiz-questions`. If the written objective is the weak part, change the intent, and
+report the old one.
+
+### 10. Review the explanation, and keep the results
 
 Do this when the words of the question no longer change. Run the
-[evidence scope review](#evidence-scope-review), then the
-[explanation review](#explanation-review). Each one uses new agents that see the key.
-Rule QQ031 of `npm run check-questions -- --since main` fails until the explanation is approved.
+[explanation review](#explanation-review), then run the script of step 9 again. Rule QQ031 of
+`npm run check-questions -- --since main` fails until the explanation is approved.
 
-### 10. Score and keep the results
+To write `scores.json` with the points of each dimension, run `score-reviews.mjs` on the folder.
+With `--compare <folder before> <folder after>`, it shows what a rewrite changed.
 
-```
-node .claude/skills/reviewing-question-clarity/scripts/score-reviews.mjs docs/question-quality/reviews/<area>-questions/<file>
-```
-
-The script gives each question 0 to 100 on `docs/question-quality/rubric.md`, and it
-writes `scores.json` with a reason for each lost point. Do not give a number yourself:
-two agents give two numbers, and the script gives one. To show what a rewrite changed,
-run it on both folders, then run it with `--compare <folder before> <folder after>`.
-
-Commit the folder: `blind.json`, `key.json`, `reviews/`, `results.json`, `scores.json`,
-and the files of steps 6 and 7. The counts read each `results.json`:
+Commit the folder: `blind.json`, `key.json`, `reviews/`, `results.json`, `verdicts.json`,
+`scores.json` if you wrote it, and the files of steps 6 to 8. The counts read each `results.json`:
 
 ```
 node .claude/skills/reviewing-question-clarity/scripts/reveal-reviews.mjs --count docs/question-quality/reviews
@@ -253,6 +268,41 @@ questions where the reviewer chose an answer that is not the key, and the
 questions with a verdict that is not `keep`. A topic is a tag of the question. A
 defect category is one of the nine requirements of
 `docs/question-quality/precedence.md`.
+
+## Revision loop
+
+A question with a `reword` or a `replace` goes to an author agent, and each draft gets new
+reviews. The loop stops after three failed drafts, and then the user gets the question with its
+history. The bank file does not change before a draft is accepted.
+
+`L` is a new folder, `docs/question-quality/reviews/<area>-questions/<file>-<position>-loop`.
+
+1. If the question has no `intent`, write one from the present words first
+   (`sharpening-quiz-questions/references/intent-and-identity.md`). The loop keeps it.
+2. Start the loop. It writes `original.ts` and `findings-1.json`.
+
+   ```
+   node .claude/skills/reviewing-question-clarity/scripts/revision-loop.mjs --start <review folder> --position <n> --bank domain/src/<area>-questions/<file>.ts --out <L>
+   ```
+
+3. Spawn one fresh agent with `references/author-brief.md`. It writes `draft-<n>.ts` and
+   `responses-<n>.json`, with one response for each finding.
+4. Do steps 2 to 8 and the explanation review on `draft-<n>.ts`, in the folder `<L>/draft-<n>`. Each
+   reviewer is a new agent, and its prompt names no finding, no draft and no earlier review.
+   Use a neutral output path, because "draft-2" tells the reviewer about the loop.
+5. Run `node .claude/skills/reviewing-question-clarity/scripts/revision-loop.mjs <L>`.
+
+| Status | What to do |
+|---|---|
+| `accepted` | Copy the question to its index in the bank, without `source`. Then run the checks of step 5 of `workflow.md` |
+| `try-again` | Do 3 to 5 again with the next number. The script wrote the new findings |
+| `for-the-user` | Change nothing in the bank. Give the user the folder and the reason of each failure |
+
+The script accepts a draft only when the verdict is `keep`, the score is not lower than the
+score of the original, the intent is the same, no rule gives an Error, the evidence review
+exists and the explanation is approved. `loop-results.json` holds both scores and the defects that
+each draft resolved, kept and introduced. A missing review is an error, and not a failed
+draft. Do not delete a failed draft to get one more try.
 
 ## The review
 
@@ -411,7 +461,7 @@ also failed the same 6 questions in 7 runs, with no design and no named overstat
 
 ## Explanation review
 
-This review is part of step 9, when the words of the question no longer change. It
+This review is part of step 10, when the words of the question no longer change. It
 finds an explanation that contradicts the key, or that belongs to an earlier version
 of the question. The reviewer sees the key. So never give this review to the agent of
 a blind review, and never give a blind reviewer `explanations.json`.
