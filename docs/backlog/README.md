@@ -29,7 +29,7 @@ then a summary table for the tickets in that file. This file is the index.
 |------|-------|-------|
 | [fixes-and-tech-debt.md](fixes-and-tech-debt.md) | Bug fixes, tech debt and refactors of the domain | E1, E2, E61, E62 |
 | [quizzes-and-banks.md](quizzes-and-banks.md) | The first question banks, the quizzes, bank licensing and topic selection | E3, E4, E12, E15 |
-| [platform-and-accounts.md](platform-and-accounts.md) | Persistence, candidate and HR features, security, profile, infrastructure, replayability and accounts | E5, E6, E7, E8, E9, E10, E11, E14 |
+| [platform-and-accounts.md](platform-and-accounts.md) | Persistence, candidate and HR features, security, profile, infrastructure, replayability, accounts and dependency updates | E5, E6, E7, E8, E9, E10, E11, E14, E104 |
 | [role-tracks.md](role-tracks.md) | Role tracks, the AI-Assisted Developer track and the track page | E13, E24, E25, E45, E47, E63, E69, E78, E79, E80, E81 |
 | [bank-depth-backend.md](bank-depth-backend.md) | The backend banks at 400 questions each. All epics are complete | E16, E17, E18, E19, E20, E21, E22, E23 |
 | [bank-depth-ai.md](bank-depth-ai.md) | The twelve AI banks at 400 questions each. All epics are complete | E26, E27, E28, E29, E30, E31, E32, E33, E34, E35, E36, E37 |
@@ -152,6 +152,7 @@ then a summary table for the tickets in that file. This file is the index.
 | E101 | Question Quality Regression Suite | Keep a fixed set of good and bad questions, and measure each tool change against it. | [question-quality.md](question-quality.md) |
 | E102 | Question Generation Pipeline and CI Integration | Run each question check from one npm command, and fail the domain build on a blocking defect. | [question-quality.md](question-quality.md) |
 | E103 | Existing Question Bank Remediation | Measure every bank, rank its questions, and fix one bank as the pilot. | [question-quality.md](question-quality.md) |
+| E104 | Automated Dependency Updates | Test and merge small Dependabot updates without work by hand, and decide on the major ones. | [platform-and-accounts.md](platform-and-accounts.md) |
 
 ---
 
