@@ -361,9 +361,9 @@ exports.citations = {
         {
             "area": "llm_apis",
             "claimId": "llm_apis-117",
-            "claim": "Parts of a prompt differ by up to 756 times in how often they are reused from a prefix cache: system prompts, user queries, tool outputs, responses and reasoning each behave differently",
+            "claim": "Parts of a prompt differ by up to 756 times in how often they are reused from a prefix cache: system prompts, user queries, tool outputs, responses and reasoning each behave differently. Eviction policies with fixed parameters can degrade by up to 2.7 times when the workload does not match them",
             "grade": "moderate",
-            "boundary": "One 2026 study across heterogeneous serving workloads with open models",
+            "boundary": "One 2026 study across heterogeneous serving workloads with open models. The abstract gives no metric for the 2.7 times",
             "role": "key",
             "sources": [
                 {
@@ -3922,9 +3922,9 @@ exports.citations = {
         {
             "area": "llm_apis",
             "claimId": "llm_apis-117",
-            "claim": "Parts of a prompt differ by up to 756 times in how often they are reused from a prefix cache: system prompts, user queries, tool outputs, responses and reasoning each behave differently",
+            "claim": "Parts of a prompt differ by up to 756 times in how often they are reused from a prefix cache: system prompts, user queries, tool outputs, responses and reasoning each behave differently. Eviction policies with fixed parameters can degrade by up to 2.7 times when the workload does not match them",
             "grade": "moderate",
-            "boundary": "One 2026 study across heterogeneous serving workloads with open models",
+            "boundary": "One 2026 study across heterogeneous serving workloads with open models. The abstract gives no metric for the 2.7 times",
             "role": "key",
             "sources": [
                 {
@@ -6290,9 +6290,9 @@ exports.citations = {
         {
             "area": "llm_apis",
             "claimId": "llm_apis-117",
-            "claim": "Parts of a prompt differ by up to 756 times in how often they are reused from a prefix cache: system prompts, user queries, tool outputs, responses and reasoning each behave differently",
+            "claim": "Parts of a prompt differ by up to 756 times in how often they are reused from a prefix cache: system prompts, user queries, tool outputs, responses and reasoning each behave differently. Eviction policies with fixed parameters can degrade by up to 2.7 times when the workload does not match them",
             "grade": "moderate",
-            "boundary": "One 2026 study across heterogeneous serving workloads with open models",
+            "boundary": "One 2026 study across heterogeneous serving workloads with open models. The abstract gives no metric for the 2.7 times",
             "role": "key",
             "sources": [
                 {
@@ -8904,9 +8904,9 @@ exports.citations = {
         {
             "area": "llm_apis",
             "claimId": "llm_apis-117",
-            "claim": "Parts of a prompt differ by up to 756 times in how often they are reused from a prefix cache: system prompts, user queries, tool outputs, responses and reasoning each behave differently",
+            "claim": "Parts of a prompt differ by up to 756 times in how often they are reused from a prefix cache: system prompts, user queries, tool outputs, responses and reasoning each behave differently. Eviction policies with fixed parameters can degrade by up to 2.7 times when the workload does not match them",
             "grade": "moderate",
-            "boundary": "One 2026 study across heterogeneous serving workloads with open models",
+            "boundary": "One 2026 study across heterogeneous serving workloads with open models. The abstract gives no metric for the 2.7 times",
             "role": "key",
             "sources": [
                 {
