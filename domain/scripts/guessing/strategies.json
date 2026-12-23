@@ -1,0 +1,6 @@
+{
+    "exceptions": ["except", "excluding", "apart from", "other than", "unless", "but not", "but only", "only if", "only when", "only for", "even if", "even when"],
+    "finiteVerbs": ["is", "are", "was", "were", "has", "have", "had", "does", "do", "did", "will", "would", "can", "could", "may", "might", "must", "should", "isn't", "aren't", "doesn't", "don't", "won't", "can't", "cannot"],
+    "subjects": ["a", "an", "the", "it", "they", "you", "we", "this", "that", "these", "those", "each", "every", "no", "nothing", "nobody", "most", "some", "all", "both", "neither"],
+    "connectors": ["because", "since", "so", "which", "where", "when", "while", "if", "although", "that"]
+}

@@ -2243,7 +2243,15 @@ longest answer is correct in 40% of a bank.
 of chance.
 
 ### QUIZ-1229 · Guess each key from the answers alone, with thirteen strategies
-**Type:** Feature | **Priority:** P1
+**Type:** Feature | **Priority:** P1 | **Status:** ✅ Done
+**Shipped:** 2026-12-23. `node domain/scripts/guess-keys.mjs [bank ...] [--seed] [--json]` plays
+thirteen strategies on one bank or on all banks. `domain/scripts/guessing/harness.mjs` holds
+the key, and `strategies.mjs` gets the four answers only. A strategy that sees no
+difference between the answers makes no choice. On all 11,345 questions with the seed
+`guess-1`, "longest" is correct in 40.8%, "most punctuation" in 52.5% of 1,019 choices, and
+"random" in 24.9%. "Longest" is the best strategy of 25 of the 28 banks. It is above 50% on
+`observability-questions` and `devops-questions`. QUIZ-1230 adds the interval, so read
+these numbers as a first look.
 **Depends on:** QUIZ-1214
 **Discovered by:** the user's specification on 2026-12-21, sections E99.1 and
 E99.2.
@@ -2985,7 +2993,7 @@ nobody looked up a fact. QUIZ-1278 changes only explanations, so these stay.
 | QUIZ-1226 | Check an explanation against its key and its answers | E96 Evidence and Scenario Alignment | P0 | Yes |
 | QUIZ-1227 | Flag a cause, a certainty or a population that the evidence does not support | E96 Evidence and Scenario Alignment | P1 | Yes |
 | QUIZ-1228 | Check a numeric answer against the number in the ledger | E96 Evidence and Scenario Alignment | P1 | Yes |
-| QUIZ-1229 | Guess each key from the answers alone, with thirteen strategies | E99 Answer Leakage and Guessability Evaluation | P1 | No |
+| QUIZ-1229 | Guess each key from the answers alone, with thirteen strategies | E99 Answer Leakage and Guessability Evaluation | P1 | Yes |
 | QUIZ-1230 | Report leakage with an interval, a sample size and the questions that cause it | E99 Answer Leakage and Guessability Evaluation | P1 | No |
 | QUIZ-1231 | Prove that the key appears in each position equally | E99 Answer Leakage and Guessability Evaluation | P2 | No |
 | QUIZ-1232 | Score a reviewed question from 0 to 100 on one rubric | E98 Question Quality Scoring and Revision | P1 | No |

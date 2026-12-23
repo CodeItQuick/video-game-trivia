@@ -9,10 +9,10 @@ const base = { question: 'What happens to the errors after the change?', a: 'The
 
 const matches = (answer, pattern) => answer.match(pattern) ?? [];
 
-const qualifiersIn = (answer, { qualifiers }) => matches(answer, new RegExp(String.raw`\b(?:${qualifiers.join('|')})(?!\w)`, 'gi'));
+export const qualifiersIn = (answer, { qualifiers }) => matches(answer, new RegExp(String.raw`\b(?:${qualifiers.join('|')})(?!\w)`, 'gi'));
 
 // "Almost all" and "not always" are moderate, so a softener removes the absolute sense.
-const absolutesIn = (answer, { absolutes, softeners }) =>
+export const absolutesIn = (answer, { absolutes, softeners }) =>
     matches(answer, new RegExp(String.raw`(?<!\b(?:${softeners.join('|')}) )\b(?:${absolutes.join('|')})(?!\w)`, 'gi'));
 
 const quoted = words => words.map(word => `'${word}'`).join(', ');

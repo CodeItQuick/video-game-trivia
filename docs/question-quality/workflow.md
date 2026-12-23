@@ -75,6 +75,7 @@ Run each command from the repository root. `S` is
 | Answer shape | `node $S/option-parallelism.mjs <bank>` | A key with a different grammar from the wrong answers |
 | Stem | `node $S/stem-stats.mjs <bank>` | A question sentence that is too long |
 | Rules | `node domain/scripts/question-rules.mjs [<bank> ...]` | Each rule with an id, such as QQ001 for two answers that are the same |
+| Guesses | `node domain/scripts/guess-keys.mjs [<bank> ...]` | How often thirteen guessing strategies find the key from the answers alone. It never exits 1 |
 | Ledger | `node .claude/skills/evidence-based-practice-questions/scripts/validate-ledger.mjs docs/research/practice/<area>.md` | The ledger and its references |
 | Citations | `npm run check:citations` | Each reference resolves to a question |
 | Build | `cd domain && npm test -- --run && npm run build && npm run lint` | The `RawQuestion` shape |
