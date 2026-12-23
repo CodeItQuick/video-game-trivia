@@ -21,7 +21,7 @@ that a competent reader misreads, cannot answer, or can answer from its form.
 
 - **Owns:** the blind review of a question.
 - **Input:** one bank file, and the positions of its new or changed questions.
-- **Output:** one review for each question, as JSON, a `results.json` that joins the reviews to the key, a `second-results.json` for the questions with a second review, an `objective-results.json` for the questions with an intent, a `scope-results.json` for the questions with a claim, and an `explanation-results.json`.
+- **Output:** one review for each question, as JSON, a `results.json` that joins the reviews to the key, a `second-results.json` for the questions with a second review, an `objective-results.json` for the questions with an intent, a `scope-results.json` for the questions with a claim, an `explanation-results.json`, and a `scores.json` with 0 to 100 for each question.
 - **Next:** `sharpening-quiz-questions` for a `reword` or a `replace`, the user for an `escalate` or an open disagreement, and the end for a `keep` that agrees with the key.
 
 **Not for:** the words of a question (`sharpening-quiz-questions`), the link from
@@ -228,10 +228,19 @@ Do this when the words of the question no longer change. Run the
 [explanation review](#explanation-review). Each one uses new agents that see the key.
 Rule QQ031 of `npm run check-questions -- --since main` fails until the explanation is approved.
 
-### 10. Keep the results
+### 10. Score and keep the results
 
-Commit the folder: `blind.json`, `key.json`, `reviews/`, `results.json`, and the
-files of steps 6 and 7. The counts read each `results.json`:
+```
+node .claude/skills/reviewing-question-clarity/scripts/score-reviews.mjs docs/question-quality/reviews/<area>-questions/<file>
+```
+
+The script gives each question 0 to 100 on `docs/question-quality/rubric.md`, and it
+writes `scores.json` with a reason for each lost point. Do not give a number yourself:
+two agents give two numbers, and the script gives one. To show what a rewrite changed,
+run it on both folders, then run it with `--compare <folder before> <folder after>`.
+
+Commit the folder: `blind.json`, `key.json`, `reviews/`, `results.json`, `scores.json`,
+and the files of steps 6 and 7. The counts read each `results.json`:
 
 ```
 node .claude/skills/reviewing-question-clarity/scripts/reveal-reviews.mjs --count docs/question-quality/reviews
@@ -438,7 +447,7 @@ changed, it approved one and gave `revise` to the other.
 Give the user:
 
 - the bank file, the positions and the seed,
-- for each question: the verdict, and whether the reviewer chose the key,
+- for each question: the verdict, the score with its lost points, and whether the reviewer chose the key,
 - each conflict of step 6, with its cause and its status,
 - each blocked question, with the change that resolves it,
 - each question for the user, with both reviews,

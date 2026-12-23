@@ -1,0 +1,74 @@
+{
+  "bank": "concurrency-questions",
+  "file": "systems-engineer.ts",
+  "rubricVersion": "rubric-1",
+  "promptVersion": "reviewer-brief-7",
+  "scores": [
+    {
+      "position": 33,
+      "questionKey": "PAmgKDkHlhDz",
+      "rubricVersion": "rubric-1",
+      "score": 66,
+      "verdict": "replace",
+      "dimensions": [
+        {
+          "name": "Question clarity",
+          "points": 20,
+          "of": 20,
+          "reasons": []
+        },
+        {
+          "name": "Sufficient context",
+          "points": 6,
+          "of": 15,
+          "reasons": [
+            "major: setup: \"A tool\" does not say which tool or when it ran. More than one tool searched the kernel for deadlocks, and each has its own count, so the player must guess which result the question means.",
+            "minor: question: \"did it find\" does not say if the count is of reported deadlocks or of deadlocks that kernel developers confirmed. The two counts of a study differ.",
+            "major: assumption-missing: The tool is the static analyzer from the study that I recall, and not another deadlock detector for the kernel."
+          ]
+        },
+        {
+          "name": "Exactly one defensible answer",
+          "points": 20,
+          "of": 20,
+          "reasons": []
+        },
+        {
+          "name": "Distractor quality",
+          "points": 10,
+          "of": 10,
+          "reasons": []
+        },
+        {
+          "name": "Practical relevance",
+          "points": 0,
+          "of": 10,
+          "reasons": [
+            "blocker: question: \"How many previously unknown interrupt deadlocks did it find?\" asks for the result count of one study. An engineer who knows how to prevent an interrupt deadlock cannot derive the number, and can get the question wrong. No decision at work depends on 75 instead of 20."
+          ]
+        },
+        {
+          "name": "Evidence alignment",
+          "points": 0,
+          "of": 15,
+          "isUnmeasured": true,
+          "reasons": [
+            "No evidence scope review of these words exists, so nothing shows that the key agrees with its evidence."
+          ]
+        },
+        {
+          "name": "Natural language",
+          "points": 5,
+          "of": 5,
+          "reasons": []
+        },
+        {
+          "name": "Resistance to guesses",
+          "points": 5,
+          "of": 5,
+          "reasons": []
+        }
+      ]
+    }
+  ]
+}

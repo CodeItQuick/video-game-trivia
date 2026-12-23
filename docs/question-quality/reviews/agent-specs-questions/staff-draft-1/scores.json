@@ -1,0 +1,72 @@
+{
+  "bank": "agent-specs-questions",
+  "file": "staff.ts",
+  "rubricVersion": "rubric-1",
+  "promptVersion": "reviewer-brief-7",
+  "scores": [
+    {
+      "position": 2,
+      "questionKey": "UklQz3Zj/KxI",
+      "rubricVersion": "rubric-1",
+      "score": 70,
+      "verdict": "reword",
+      "dimensions": [
+        {
+          "name": "Question clarity",
+          "points": 20,
+          "of": 20,
+          "reasons": []
+        },
+        {
+          "name": "Sufficient context",
+          "points": 6,
+          "of": 15,
+          "reasons": [
+            "major: assumption-missing: The benchmark was hard enough, and its match rule strict enough, that the best agent stayed below half. The text does not name the benchmark or say how a match was scored."
+          ]
+        },
+        {
+          "name": "Exactly one defensible answer",
+          "points": 20,
+          "of": 20,
+          "reasons": []
+        },
+        {
+          "name": "Distractor quality",
+          "points": 10,
+          "of": 10,
+          "reasons": []
+        },
+        {
+          "name": "Practical relevance",
+          "points": 4,
+          "of": 10,
+          "reasons": [
+            "major: question: \"What share of these flaws did the best agent find?\" asks for the result of one benchmark that the text does not name. A person who does design review with agents can exclude the extreme values, but must guess how hard the benchmark was to choose between 45 and 80 percent. No decision at work depends on the number itself. The useful knowledge is that the best agent misses more than half of the flaws, so an expert must still review the design."
+          ]
+        },
+        {
+          "name": "Evidence alignment",
+          "points": 0,
+          "of": 15,
+          "isUnmeasured": true,
+          "reasons": [
+            "No evidence scope review of these words exists, so nothing shows that the key agrees with its evidence."
+          ]
+        },
+        {
+          "name": "Natural language",
+          "points": 5,
+          "of": 5,
+          "reasons": []
+        },
+        {
+          "name": "Resistance to guesses",
+          "points": 5,
+          "of": 5,
+          "reasons": []
+        }
+      ]
+    }
+  ]
+}

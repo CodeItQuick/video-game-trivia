@@ -1,0 +1,69 @@
+{
+  "bank": "pilot-delivery-questions",
+  "file": "staff.ts",
+  "rubricVersion": "rubric-1",
+  "promptVersion": "reviewer-brief-7",
+  "scores": [
+    {
+      "position": 65,
+      "questionKey": "Mb4krT8KeBbB",
+      "rubricVersion": "rubric-1",
+      "score": 93,
+      "verdict": "keep",
+      "dimensions": [
+        {
+          "name": "Question clarity",
+          "points": 16,
+          "of": 20,
+          "reasons": [
+            "minor: answer B: \"The other robots\" refers to robots that the setup never mentions. The setup speaks of \"a robot\" and names no supplier, so the player must infer that the rollout needs more robots."
+          ]
+        },
+        {
+          "name": "Sufficient context",
+          "points": 12,
+          "of": 15,
+          "reasons": [
+            "minor: setup: \"The plan has tasks and time for navigation, repairs and the link to the pharmacy software\" does not say if these are the only topics in the plan. The player must infer that the plan does not cover decisions between departments. The best answer does not change."
+          ]
+        },
+        {
+          "name": "Exactly one defensible answer",
+          "points": 20,
+          "of": 20,
+          "reasons": []
+        },
+        {
+          "name": "Distractor quality",
+          "points": 10,
+          "of": 10,
+          "reasons": []
+        },
+        {
+          "name": "Practical relevance",
+          "points": 10,
+          "of": 10,
+          "reasons": []
+        },
+        {
+          "name": "Evidence alignment",
+          "points": 15,
+          "of": 15,
+          "reasons": []
+        },
+        {
+          "name": "Natural language",
+          "points": 5,
+          "of": 5,
+          "reasons": []
+        },
+        {
+          "name": "Resistance to guesses",
+          "points": 5,
+          "of": 5,
+          "reasons": []
+        }
+      ]
+    }
+  ]
+}

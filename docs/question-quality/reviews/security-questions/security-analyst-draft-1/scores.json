@@ -1,0 +1,78 @@
+{
+  "bank": "security-questions",
+  "file": "security-analyst.ts",
+  "rubricVersion": "rubric-1",
+  "promptVersion": "reviewer-brief-7",
+  "scores": [
+    {
+      "position": 33,
+      "questionKey": "4Ja8TwuxqkMe",
+      "rubricVersion": "rubric-1",
+      "score": 52,
+      "verdict": "replace",
+      "dimensions": [
+        {
+          "name": "Question clarity",
+          "points": 8,
+          "of": 20,
+          "reasons": [
+            "major: setup: 'States one level that susceptibility is commonly above after such training' needs a second read, because the clause ends on 'above' with the level left out."
+          ]
+        },
+        {
+          "name": "Sufficient context",
+          "points": 0,
+          "of": 15,
+          "reasons": [
+            "blocker: setup: 'A systematic review' is not identified, and reviews and benchmarks report different residual rates. A player who knows the subject and remembers a mature programme at a few percent can pick 3 percent with good reason.",
+            "major: setup: 'Phishing susceptibility' has no measure. A click rate for one test, a rate of submitted credentials and a share of staff who fail at least once give very different levels.",
+            "major: assumption-missing: The unnamed review is one that reports 10 percent as the floor, and not another review with another figure.",
+            "major: assumption-missing: Susceptibility means the share of recipients who click or give data in one simulated phishing test, and not a share over many tests or a report rate.",
+            "major: comparison-undecided: commonly above: The figure that the unnamed review prints as its floor"
+          ]
+        },
+        {
+          "name": "Exactly one defensible answer",
+          "points": 20,
+          "of": 20,
+          "reasons": []
+        },
+        {
+          "name": "Distractor quality",
+          "points": 10,
+          "of": 10,
+          "reasons": []
+        },
+        {
+          "name": "Practical relevance",
+          "points": 4,
+          "of": 10,
+          "reasons": [
+            "major: question: 'Which level does the review state' asks for a printed figure. The setup gives a real problem, a leadership target near zero, but the question does not ask for a decision about it. A player who knows that training leaves a residual risk must still guess the number."
+          ]
+        },
+        {
+          "name": "Evidence alignment",
+          "points": 0,
+          "of": 15,
+          "isUnmeasured": true,
+          "reasons": [
+            "No evidence scope review of these words exists, so nothing shows that the key agrees with its evidence."
+          ]
+        },
+        {
+          "name": "Natural language",
+          "points": 5,
+          "of": 5,
+          "reasons": []
+        },
+        {
+          "name": "Resistance to guesses",
+          "points": 5,
+          "of": 5,
+          "reasons": []
+        }
+      ]
+    }
+  ]
+}

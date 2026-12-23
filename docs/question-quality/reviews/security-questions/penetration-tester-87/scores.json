@@ -1,0 +1,67 @@
+{
+  "bank": "security-questions",
+  "file": "penetration-tester.ts",
+  "rubricVersion": "rubric-1",
+  "promptVersion": "reviewer-brief-7",
+  "scores": [
+    {
+      "position": 87,
+      "questionKey": "v9ILLQF8dpWX",
+      "rubricVersion": "rubric-1",
+      "score": 96,
+      "verdict": "keep",
+      "dimensions": [
+        {
+          "name": "Question clarity",
+          "points": 16,
+          "of": 20,
+          "reasons": [
+            "minor: setup: The sentence 'A systematic review found that phishing susceptibility, which studies measure in different ways, commonly stays above 10 percent after training' adds no fact that the answer needs. It also puts a third percentage between the two that the player must use."
+          ]
+        },
+        {
+          "name": "Sufficient context",
+          "points": 15,
+          "of": 15,
+          "reasons": []
+        },
+        {
+          "name": "Exactly one defensible answer",
+          "points": 20,
+          "of": 20,
+          "reasons": []
+        },
+        {
+          "name": "Distractor quality",
+          "points": 10,
+          "of": 10,
+          "reasons": []
+        },
+        {
+          "name": "Practical relevance",
+          "points": 10,
+          "of": 10,
+          "reasons": []
+        },
+        {
+          "name": "Evidence alignment",
+          "points": 15,
+          "of": 15,
+          "reasons": []
+        },
+        {
+          "name": "Natural language",
+          "points": 5,
+          "of": 5,
+          "reasons": []
+        },
+        {
+          "name": "Resistance to guesses",
+          "points": 5,
+          "of": 5,
+          "reasons": []
+        }
+      ]
+    }
+  ]
+}

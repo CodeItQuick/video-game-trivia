@@ -1,0 +1,134 @@
+# The scoring rubric
+
+Version: `rubric-1`. A reviewed question gets a score from 0 to 100 on this page.
+QUIZ-1232 wrote it on 2026-12-23. [rubric.json](rubric.json) holds the version, the
+points and the part of the points that a defect keeps. If you change one of them, or
+a definition below, give both files a new version.
+
+## How a score is made
+
+No agent gives a number. A script reads the blind review and the evidence scope
+review, and it puts each finding in one dimension by its category.
+
+| Level | When | Points kept |
+|---|---|---|
+| Excellent | The dimension has no finding | All |
+| Acceptable | The worst finding is `minor` | 80% |
+| Poor | The worst finding is `major` | 40% |
+| Poor | The worst finding is a `blocker` | None |
+
+The worst finding decides, so two findings about one defect take the points one time.
+The score lists the reason of each finding.
+
+- A reviewer that chose an answer that is not the key is a `blocker` for "Exactly one
+  defensible answer".
+- A missing assumption, an undecided comparison and a second defensible answer are
+  `major`, also when the reviewer wrote no finding for them.
+- A question with no evidence scope review gets no points for "Evidence alignment",
+  and the score says so. Its highest score is 85.
+
+```
+R=.claude/skills/reviewing-question-clarity/scripts
+node $R/score-reviews.mjs docs/question-quality/reviews/<area>-questions/<file>
+node $R/score-reviews.mjs --compare <folder before> <folder after>
+```
+
+The first command writes `scores.json` to the review folder. The second compares two
+of these files. It refuses when the version of the rubric or of the reviewer brief
+differs. It leaves out a dimension that one side did not measure.
+
+A score compares two questions. It does not replace the verdict of a review, and it
+does not decide a conflict between two rules. [precedence.md](precedence.md) does that.
+
+## Question clarity: 20 points
+
+A player understands the setup, the question and each answer on the first read, and
+no sentence is there without a use.
+
+- **Poor:** "What happens to stability across rephrased questions?" Nothing says what
+  is stable, so the player reads it twice.
+- **Acceptable:** "Your prompt budget is fixed. What do you cut first?" The player
+  understands it, but "budget" can be a number of tokens or a cost.
+- **Excellent:** "You ask a model the same question in five wordings. How often do its
+  answers agree?"
+
+## Sufficient context: 15 points
+
+The setup and the question give each fact that the answer needs. A fact that a person
+who does this work knows does not have to be there.
+
+- **Poor:** "Why does the model write calls to the old API?" The answer needs the
+  training cutoff and the release date, and the text gives neither.
+- **Acceptable:** "The API changed last month. Why does the model write the old
+  calls?" The cutoff is missing, but each likely cutoff gives the same answer.
+- **Excellent:** "The API changed in June. The training data of the model ends in
+  March. Why does it write the old calls?"
+
+## Exactly one defensible answer: 20 points
+
+A person who knows the subject can defend the key, and no other answer.
+
+- **Poor:** "What makes a review better?" with the answers "Smaller changes" and "More
+  time for each change". Both are true.
+- **Acceptable:** "What helps most when a review has 2,000 lines?" with the same two
+  answers. The second one is correct only in a case that the setup does not suggest.
+- **Excellent:** "Reviewers skim your changes of 2,000 lines, and the deadline does
+  not move. What do you change?" Only "Smaller changes" fits the facts.
+
+## Distractor quality: 10 points
+
+Each wrong answer is a belief that a real person holds, and it answers the same
+question as the key.
+
+- **Poor:** The question asks why a test fails only in the full run. The wrong answers
+  are "The font is too small", "Monday" and "A faster disk".
+- **Acceptable:** Two wrong answers are real beliefs, "The test is too slow" and "The
+  runner has a defect". The third is one that nobody picks.
+- **Excellent:** The wrong answers are "The test is too slow", "The runner has a
+  defect" and "An assertion is wrong". Each one is a common first guess.
+
+## Practical relevance: 10 points
+
+The question asks for a decision or a diagnosis that a person makes at work.
+
+- **Poor:** "What percent of prompts did a 2026 study count as debugging?" No decision
+  depends on the number.
+- **Acceptable:** "You plan a project with an agent. What share of the prompts goes to
+  repair?" The setup has a decision, but the question asks for the number.
+- **Excellent:** "You plan a project with an agent, and the plan has no time for
+  repair. What do you change?"
+
+## Evidence alignment: 15 points
+
+The question and the key say what the evidence says: the same population, conditions,
+outcome, direction, limits and certainty.
+
+- **Poor:** The study measured students on one tool. The question says "Developers
+  spend most of their prompts on repair".
+- **Acceptable:** The question says "In a study of students, most prompts were
+  repair", and the setup is about a professional team. The study is named, and a player
+  can carry its result a little too far.
+- **Excellent:** The setup is a course, the tool is named, and the key says "Most of
+  the prompts", as the study does.
+
+## Natural language: 5 points
+
+The question reads as a colleague says it, and the four answers have one grammar and
+one level of detail.
+
+- **Poor:** The answers are "Caching", "You must first add an index to the table", "No"
+  and "It depends, because of the locks".
+- **Acceptable:** Three answers are percentages, and the fourth is "Nearly all".
+- **Excellent:** The answers are "Add an index", "Add a cache", "Split the table" and
+  "Shorten the transaction".
+
+## Resistance to guesses: 5 points
+
+The form of the answers does not show the key. Length, a qualifier, an absolute word
+and a word of the setup are parts of the form.
+
+- **Poor:** Three answers start with "All", and the key says "They often keep data for
+  training".
+- **Acceptable:** The key repeats one word of the setup, and no wrong answer does.
+- **Excellent:** The four answers have a similar length and the same grammar, and each
+  one has the same number of qualifiers.

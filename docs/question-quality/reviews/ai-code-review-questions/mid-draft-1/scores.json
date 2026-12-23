@@ -1,0 +1,77 @@
+{
+  "bank": "ai-code-review-questions",
+  "file": "mid.ts",
+  "rubricVersion": "rubric-1",
+  "promptVersion": "reviewer-brief-7",
+  "scores": [
+    {
+      "position": 84,
+      "questionKey": "idMDbYGHS8hC",
+      "rubricVersion": "rubric-1",
+      "score": 62,
+      "verdict": "reword",
+      "dimensions": [
+        {
+          "name": "Question clarity",
+          "points": 8,
+          "of": 20,
+          "reasons": [
+            "major: question: The words \"What share of commits from each assistant\" ask for five values on the first read, but each answer gives one range. The player reads the question again to see that one range holds for all five assistants.",
+            "minor: setup: The words \"between 2024 and 2026\" and the exact count of 302,600 do not help the player choose a range."
+          ]
+        },
+        {
+          "name": "Sufficient context",
+          "points": 6,
+          "of": 15,
+          "reasons": [
+            "major: question: The words \"introduced an issue\" do not say what counts as an issue or how the researchers found it. If code smells count, a rate over 15 percent is plausible. If only bugs or vulnerabilities count, a lower range is plausible. The player must guess the definition.",
+            "major: assumption-missing: An issue is any problem that static analysis reports, code smells included, and not only a bug or a security vulnerability.",
+            "major: assumption-missing: The researchers found the issues with static analysis tools, and not with bug reports or human review."
+          ]
+        },
+        {
+          "name": "Exactly one defensible answer",
+          "points": 20,
+          "of": 20,
+          "reasons": []
+        },
+        {
+          "name": "Distractor quality",
+          "points": 10,
+          "of": 10,
+          "reasons": []
+        },
+        {
+          "name": "Practical relevance",
+          "points": 8,
+          "of": 10,
+          "reasons": [
+            "minor: question: The setup gives a decision about static analysis, but the question asks only for a percentage from one study. The rate informs the decision, but the player does not make the decision."
+          ]
+        },
+        {
+          "name": "Evidence alignment",
+          "points": 0,
+          "of": 15,
+          "isUnmeasured": true,
+          "reasons": [
+            "No evidence scope review of these words exists, so nothing shows that the key agrees with its evidence."
+          ]
+        },
+        {
+          "name": "Natural language",
+          "points": 5,
+          "of": 5,
+          "reasons": []
+        },
+        {
+          "name": "Resistance to guesses",
+          "points": 5,
+          "of": 5,
+          "reasons": []
+        }
+      ]
+    }
+  ]
+}

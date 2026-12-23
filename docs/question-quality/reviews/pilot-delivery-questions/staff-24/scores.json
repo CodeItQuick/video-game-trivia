@@ -1,0 +1,67 @@
+{
+  "bank": "pilot-delivery-questions",
+  "file": "staff.ts",
+  "rubricVersion": "rubric-1",
+  "promptVersion": "reviewer-brief-7",
+  "scores": [
+    {
+      "position": 24,
+      "questionKey": "uYblW0j5rtAC",
+      "rubricVersion": "rubric-1",
+      "score": 99,
+      "verdict": "keep",
+      "dimensions": [
+        {
+          "name": "Question clarity",
+          "points": 20,
+          "of": 20,
+          "reasons": []
+        },
+        {
+          "name": "Sufficient context",
+          "points": 15,
+          "of": 15,
+          "reasons": []
+        },
+        {
+          "name": "Exactly one defensible answer",
+          "points": 20,
+          "of": 20,
+          "reasons": []
+        },
+        {
+          "name": "Distractor quality",
+          "points": 10,
+          "of": 10,
+          "reasons": []
+        },
+        {
+          "name": "Practical relevance",
+          "points": 10,
+          "of": 10,
+          "reasons": []
+        },
+        {
+          "name": "Evidence alignment",
+          "points": 15,
+          "of": 15,
+          "reasons": []
+        },
+        {
+          "name": "Natural language",
+          "points": 5,
+          "of": 5,
+          "reasons": []
+        },
+        {
+          "name": "Resistance to guesses",
+          "points": 4,
+          "of": 5,
+          "reasons": [
+            "minor: setup: The setup says that the document \"says nothing about reliability\", and answer A gives the reason \"the document can omit a need\". A careful reader with no software experience connects the two and picks the answer that asks the customer."
+          ]
+        }
+      ]
+    }
+  ]
+}

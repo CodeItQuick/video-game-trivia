@@ -1,0 +1,14 @@
+{
+    "version": "rubric-1",
+    "dimensions": [
+        { "name": "Question clarity", "points": 20, "categories": ["comprehension", "brevity"] },
+        { "name": "Sufficient context", "points": 15, "categories": ["sufficient-information"] },
+        { "name": "Exactly one defensible answer", "points": 20, "categories": ["one-defensible-answer"] },
+        { "name": "Distractor quality", "points": 10, "categories": ["distractor-quality"] },
+        { "name": "Practical relevance", "points": 10, "categories": ["practical-relevance"] },
+        { "name": "Evidence alignment", "points": 15, "categories": ["factual-correctness"] },
+        { "name": "Natural language", "points": 5, "categories": ["consistent-style"] },
+        { "name": "Resistance to guesses", "points": 5, "categories": ["guess-resistance"] }
+    ],
+    "kept": { "minor": 0.8, "major": 0.4, "blocker": 0 }
+}

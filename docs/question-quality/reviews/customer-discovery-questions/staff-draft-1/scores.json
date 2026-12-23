@@ -1,0 +1,75 @@
+{
+  "bank": "customer-discovery-questions",
+  "file": "staff.ts",
+  "rubricVersion": "rubric-1",
+  "promptVersion": "reviewer-brief-7",
+  "scores": [
+    {
+      "position": 73,
+      "questionKey": "pscrHW569MWZ",
+      "rubricVersion": "rubric-1",
+      "score": 62,
+      "verdict": "replace",
+      "dimensions": [
+        {
+          "name": "Question clarity",
+          "points": 16,
+          "of": 20,
+          "reasons": [
+            "minor: setup: \"Your colleague plans a causal model of requirements change\" is not used. The question asks only about the review, so the answer is the same without this sentence."
+          ]
+        },
+        {
+          "name": "Sufficient context",
+          "points": 6,
+          "of": 15,
+          "reasons": [
+            "major: setup: \"A 2012 systematic review\" does not identify the review. More than one review can match, and the count depends on which review it is.",
+            "major: assumption-missing: The review is the one that kept only a handful of papers on the causes of requirements change."
+          ]
+        },
+        {
+          "name": "Exactly one defensible answer",
+          "points": 20,
+          "of": 20,
+          "reasons": []
+        },
+        {
+          "name": "Distractor quality",
+          "points": 10,
+          "of": 10,
+          "reasons": []
+        },
+        {
+          "name": "Practical relevance",
+          "points": 0,
+          "of": 10,
+          "reasons": [
+            "blocker: question: \"How many papers with such data did the review find?\" asks for a count to recall. A person who manages requirements well does not know the count of one review and can get the question wrong. No decision depends on whether the count is 5 or 20."
+          ]
+        },
+        {
+          "name": "Evidence alignment",
+          "points": 0,
+          "of": 15,
+          "isUnmeasured": true,
+          "reasons": [
+            "No evidence scope review of these words exists, so nothing shows that the key agrees with its evidence."
+          ]
+        },
+        {
+          "name": "Natural language",
+          "points": 5,
+          "of": 5,
+          "reasons": []
+        },
+        {
+          "name": "Resistance to guesses",
+          "points": 5,
+          "of": 5,
+          "reasons": []
+        }
+      ]
+    }
+  ]
+}

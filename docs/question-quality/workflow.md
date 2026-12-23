@@ -58,6 +58,9 @@ question until that review approves its present words and evidence claims.
 Before the explanation review, the "Evidence scope review" of the same skill also sees the key. It
 compares each question with the claim and the boundary of its ledger row.
 
+[The rubric](rubric.md) turns the two reviews into a score from 0 to 100. `score-reviews.mjs` of
+the same skill writes it, and compares a question with its earlier version.
+
 `adding-a-quiz` is not on this route. It wires a bank into the app, and it does
 not change a question.
 

@@ -2337,7 +2337,18 @@ first and whether a revision helped.
 scores on one rubric.
 
 ### QUIZ-1232 · Score a reviewed question from 0 to 100 on one rubric
-**Type:** Feature | **Priority:** P1
+**Type:** Feature | **Priority:** P1 | **Status:** ✅ Done
+**Shipped:** 2026-12-23. `docs/question-quality/rubric.md` defines the eight dimensions, each with
+three examples, and `rubric.json` holds the version and the weights. `score-reviews.mjs` of
+`reviewing-question-clarity` turns the recorded reviews into 0 to 100, with a reason for each
+lost point, and no agent gives a number. `--compare` refuses two rubric versions.
+`domain/tests/question-rubric.test.mjs` fails when the weights do not sum to 100. Each of the
+65 review folders of `reviewer-brief-7` has a `scores.json`. A question with no evidence scope
+review gets 85 at most, and the score says why. Reviews of an older brief have no score,
+because they do not fit the present schema. Measured in fresh agents, model sonnet, one run
+each: the new review skill gave the scores of the script, and the old one made its own weights
+and scores. Two rewrites with the new authoring skill and two with the old one showed no
+visible difference. Both link to the same rubric.
 **Depends on:** QUIZ-1223, QUIZ-1225
 **Discovered by:** the user's specification on 2026-12-21, section E98.1.
 
@@ -2996,7 +3007,7 @@ nobody looked up a fact. QUIZ-1278 changes only explanations, so these stay.
 | QUIZ-1229 | Guess each key from the answers alone, with thirteen strategies | E99 Answer Leakage and Guessability Evaluation | P1 | Yes |
 | QUIZ-1230 | Report leakage with an interval, a sample size and the questions that cause it | E99 Answer Leakage and Guessability Evaluation | P1 | No |
 | QUIZ-1231 | Prove that the key appears in each position equally | E99 Answer Leakage and Guessability Evaluation | P2 | No |
-| QUIZ-1232 | Score a reviewed question from 0 to 100 on one rubric | E98 Question Quality Scoring and Revision | P1 | No |
+| QUIZ-1232 | Score a reviewed question from 0 to 100 on one rubric | E98 Question Quality Scoring and Revision | P1 | Yes |
 | QUIZ-1233 | Give a verdict from the score, and fail on a mandatory defect | E98 Question Quality Scoring and Revision | P1 | No |
 | QUIZ-1234 | Revise and review again, and stop after three tries | E98 Question Quality Scoring and Revision | P1 | No |
 | QUIZ-1235 | Teach the authoring skill six assessment types, with three examples each | E97 Question Diversity and Practical Application | P1 | Yes |

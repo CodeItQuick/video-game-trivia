@@ -1,0 +1,148 @@
+{
+  "bank": "ai-security-questions",
+  "file": "junior.ts",
+  "rubricVersion": "rubric-1",
+  "promptVersion": "reviewer-brief-7",
+  "scores": [
+    {
+      "position": 25,
+      "questionKey": "cTlmmqou0J6l",
+      "rubricVersion": "rubric-1",
+      "score": 64,
+      "verdict": "replace",
+      "dimensions": [
+        {
+          "name": "Question clarity",
+          "points": 20,
+          "of": 20,
+          "reasons": []
+        },
+        {
+          "name": "Sufficient context",
+          "points": 6,
+          "of": 15,
+          "reasons": [
+            "major: question: The text does not say what the scan counted as \"leaked credentials\". A count of all exposed secrets and a count of confirmed live keys can fall in different ranges, for example A and B.",
+            "major: assumption-missing: The scan counted each app with an exposed credential, and not only credentials that it proved to be live or of one type."
+          ]
+        },
+        {
+          "name": "Exactly one defensible answer",
+          "points": 20,
+          "of": 20,
+          "reasons": []
+        },
+        {
+          "name": "Distractor quality",
+          "points": 4,
+          "of": 10,
+          "reasons": [
+            "major: answers: After \"over 970,000 such apps\", the answers \"10 to 99\" and \"Under 10\" mean almost no leaks. A person with some knowledge drops both, so only \"100 to 999\" remains as a plausible wrong answer. The scale of the setup points to \"Over 1,000\"."
+          ]
+        },
+        {
+          "name": "Practical relevance",
+          "points": 4,
+          "of": 10,
+          "reasons": [
+            "major: question: \"How many hub apps leaked credentials?\" asks for one statistic of one scan. The setup says that the team forks an app, but the question does not use the fork. No decision of the team depends on whether the count is 500 or 5,000."
+          ]
+        },
+        {
+          "name": "Evidence alignment",
+          "points": 0,
+          "of": 15,
+          "isUnmeasured": true,
+          "reasons": [
+            "No evidence scope review of these words exists, so nothing shows that the key agrees with its evidence."
+          ]
+        },
+        {
+          "name": "Natural language",
+          "points": 5,
+          "of": 5,
+          "reasons": []
+        },
+        {
+          "name": "Resistance to guesses",
+          "points": 5,
+          "of": 5,
+          "reasons": []
+        }
+      ]
+    },
+    {
+      "position": 77,
+      "questionKey": "n+R4Wz5Qayv+",
+      "rubricVersion": "rubric-1",
+      "score": 37,
+      "verdict": "replace",
+      "dimensions": [
+        {
+          "name": "Question clarity",
+          "points": 8,
+          "of": 20,
+          "reasons": [
+            "major: setup: 'sought backdoors, hidden entry points' reads first as the start of a list of two targets. The player reads it again to see that the second term defines the first."
+          ]
+        },
+        {
+          "name": "Sufficient context",
+          "points": 6,
+          "of": 15,
+          "reasons": [
+            "major: setup: The setup says that the scan 'sought backdoors', but not what it counted as one. A count of confirmed malicious apps and a count of flagged apps can fall in different ranges.",
+            "major: assumption-missing: The scan confirmed some dozens of backdoored apps, not a handful and not some hundreds.",
+            "major: assumption-missing: The count holds only confirmed malicious backdoors, not each app that has a suspicious pattern or an exposed remote entry point."
+          ]
+        },
+        {
+          "name": "Exactly one defensible answer",
+          "points": 0,
+          "of": 20,
+          "reasons": [
+            "blocker: answers: No answer is defensible from the given facts and working knowledge. 'Under 10', '10 to 99' and '100 to 999' all agree with the belief that backdoors are rare. A player who knows the subject can still miss the marked range unless that player read this scan.",
+            "major: no-answer: C: It is the most plausible estimate, but neither the given facts nor common practice knowledge separates it from A or B."
+          ]
+        },
+        {
+          "name": "Distractor quality",
+          "points": 10,
+          "of": 10,
+          "reasons": []
+        },
+        {
+          "name": "Practical relevance",
+          "points": 4,
+          "of": 10,
+          "reasons": [
+            "major: question: 'How many of those hub apps carried backdoors?' asks for one statistic to recall. The setup says 'You run an AI demo app from a model hub', but no decision about that app depends on the choice between dozens and hundreds."
+          ]
+        },
+        {
+          "name": "Evidence alignment",
+          "points": 0,
+          "of": 15,
+          "isUnmeasured": true,
+          "reasons": [
+            "No evidence scope review of these words exists, so nothing shows that the key agrees with its evidence."
+          ]
+        },
+        {
+          "name": "Natural language",
+          "points": 4,
+          "of": 5,
+          "reasons": [
+            "minor: answers: The ranges leave a gap: no answer covers 1,000 to 10,000. The other three ranges are adjacent, so 'Over 10,000' looks detached from the set."
+          ]
+        },
+        {
+          "name": "Resistance to guesses",
+          "points": 5,
+          "of": 5,
+          "reasons": []
+        }
+      ]
+    }
+  ]
+}

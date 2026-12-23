@@ -1,0 +1,76 @@
+{
+  "bank": "ai-security-questions",
+  "file": "mid.ts",
+  "rubricVersion": "rubric-1",
+  "promptVersion": "reviewer-brief-7",
+  "scores": [
+    {
+      "position": 97,
+      "questionKey": "o2bIu2LYa0xK",
+      "rubricVersion": "rubric-1",
+      "score": 44,
+      "verdict": "replace",
+      "dimensions": [
+        {
+          "name": "Question clarity",
+          "points": 20,
+          "of": 20,
+          "reasons": []
+        },
+        {
+          "name": "Sufficient context",
+          "points": 0,
+          "of": 15,
+          "reasons": [
+            "blocker: question: \"How many of those apps had code-execution flaws?\" depends on what the scan counted. The text does not say if the count is of apps that a tool flagged or of apps with a confirmed exploit, and it does not say which flaw types the scan covered. A person who knows AI security but did not read this scan can defend \"100 to 999\" as well as \"Over 1,000\".",
+            "major: assumption-missing: The count includes each app that the scan flagged, and not only the apps for which the researchers confirmed an exploit.",
+            "major: assumption-missing: The scan looked for a broad set of code-execution flaws, and not for one narrow pattern or one known vulnerability."
+          ]
+        },
+        {
+          "name": "Exactly one defensible answer",
+          "points": 0,
+          "of": 20,
+          "reasons": [
+            "blocker: The blind reviewer chose C, and the key is D."
+          ]
+        },
+        {
+          "name": "Distractor quality",
+          "points": 10,
+          "of": 10,
+          "reasons": []
+        },
+        {
+          "name": "Practical relevance",
+          "points": 4,
+          "of": 10,
+          "reasons": [
+            "major: question: The question asks for one statistic of one scan. The team in the setup must decide how to fork the app safely, and that decision is the same for 50, 500 or 5,000 vulnerable apps. The scenario of the fork has no effect on the answer."
+          ]
+        },
+        {
+          "name": "Evidence alignment",
+          "points": 0,
+          "of": 15,
+          "isUnmeasured": true,
+          "reasons": [
+            "No evidence scope review of these words exists, so nothing shows that the key agrees with its evidence."
+          ]
+        },
+        {
+          "name": "Natural language",
+          "points": 5,
+          "of": 5,
+          "reasons": []
+        },
+        {
+          "name": "Resistance to guesses",
+          "points": 5,
+          "of": 5,
+          "reasons": []
+        }
+      ]
+    }
+  ]
+}
