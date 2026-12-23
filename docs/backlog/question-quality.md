@@ -2534,7 +2534,13 @@ loop, or it reaches a person with its history.
 ---
 
 ### QUIZ-1291 · Make the score script refuse a wrong scope folder and two versions of the evidence brief
-**Type:** Bug | **Priority:** P2
+**Type:** Bug | **Priority:** P2 | **Status:** ✅ Done
+**Shipped:** 2026-12-23. `score-reviews.mjs` refuses a `--scope` folder with no result for the
+questions, and keeps `scores.json`. `scores.json` holds `scopePromptVersion`. `--compare` leaves out
+the evidence for two versions of that brief, and names each question that only one side holds.
+The check of the second reviews and the rule for a cleared conflict moved from
+`verdict-reviews.mjs` to `scoreFolder`, so both scripts give one score. All 65 recorded folders
+were scored again: no score changed, and 37 files got the version.
 **Depends on:** QUIZ-1232
 **Discovered by:** the adversarial review of E98 on 2026-12-23. A second fresh agent reproduced
 each defect.
@@ -3142,7 +3148,7 @@ nobody looked up a fact. QUIZ-1278 changes only explanations, so these stay.
 | QUIZ-1232 | Score a reviewed question from 0 to 100 on one rubric | E98 Question Quality Scoring and Revision | P1 | Yes |
 | QUIZ-1233 | Give a verdict from the score, and fail on a mandatory defect | E98 Question Quality Scoring and Revision | P1 | Yes |
 | QUIZ-1234 | Revise and review again, and stop after three tries | E98 Question Quality Scoring and Revision | P1 | Yes |
-| QUIZ-1291 | Make the score script refuse a wrong scope folder and two versions of the evidence brief | E98 Question Quality Scoring and Revision | P2 | No |
+| QUIZ-1291 | Make the score script refuse a wrong scope folder and two versions of the evidence brief | E98 Question Quality Scoring and Revision | P2 | Yes |
 | QUIZ-1235 | Teach the authoring skill six assessment types, with three examples each | E97 Question Diversity and Practical Application | P1 | Yes |
 | QUIZ-1236 | Report the type distribution of a bank against its target | E97 Question Diversity and Practical Application | P1 | No |
 | QUIZ-1237 | Write the rules for a workplace scenario and for a calibration question | E97 Question Diversity and Practical Application | P1 | No |

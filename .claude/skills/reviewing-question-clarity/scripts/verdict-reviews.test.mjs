@@ -6,7 +6,7 @@ import { join } from 'node:path';
 import { afterEach, beforeEach, test } from 'node:test';
 import { fileURLToPath } from 'node:url';
 import { defending, defense, VALID } from './review.fixture.mjs';
-import { clearedReview, CRITICAL, overlapDefects, RUBRIC, verdictOf } from './verdict-reviews.mjs';
+import { CRITICAL, overlapDefects, RUBRIC, verdictOf } from './verdict-reviews.mjs';
 
 const SCRIPT = fileURLToPath(new URL('./verdict-reviews.mjs', import.meta.url));
 const REVEAL = fileURLToPath(new URL('./reveal-reviews.mjs', import.meta.url));
@@ -107,15 +107,6 @@ test('the overlap of two answers is read from the blind labels', async () => {
     assert.deepEqual(found, [{ kind: 'numeric-ranges-overlap', reason: "QQ002: the answer 'Over 90 percent' overlaps the answer c, 'Over 80 percent'" }]);
 });
 
-test('a review that an investigation rejected takes no points', () => {
-    const finding = { category: 'factual-correctness', severity: 'blocker' };
-    const odd = { row: { ...ROW, agreesWithKey: false }, review: { name: 'odd', findings: [finding] } };
-    const clean = { row: ROW, review: { name: 'clean', findings: [] } };
-
-    assert.equal(clearedReview(odd, clean).review.name, 'clean');
-    assert.deepEqual(clearedReview({ ...odd, row: ROW }, clean), { row: { ...ROW, agreesWithKey: true }, review: { name: 'odd', findings: [] } });
-});
-
 let folder;
 
 beforeEach(() => {
@@ -167,5 +158,5 @@ test('the command refuses a scope folder that holds no result', () => {
     const { status, stderr } = spawnSync(process.execPath, [SCRIPT, folder, '--scope', join(folder, 'typo')], { encoding: 'utf8' });
 
     assert.equal(status, 1);
-    assert.match(stderr, /scope-results\.json: does not exist/);
+    assert.match(stderr, /scope-results\.json: holds no result for a question/);
 });

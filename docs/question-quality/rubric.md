@@ -35,7 +35,12 @@ node $R/score-reviews.mjs --compare <folder before> <folder after>
 
 The first command writes `scores.json` to the review folder. The second compares two
 of these files. It refuses when the version of the rubric or of the reviewer brief
-differs. It leaves out a dimension that one side did not measure.
+differs. It leaves out a dimension that one side did not measure. It leaves out the evidence
+when the two sides have two versions of the evidence scope brief, because version 1 does not
+look for an overstatement. It names each question that only one side holds.
+
+A `--scope` folder with no result for a question of the review folder is an error, and
+`scores.json` stays as it is.
 
 A score compares two questions. It does not decide a conflict between two rules.
 [precedence.md](precedence.md) does that.
