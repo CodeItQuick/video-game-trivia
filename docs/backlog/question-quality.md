@@ -3078,16 +3078,17 @@ player most.
 **Shipped:** 2026-12-24. The pilot is `domain/src/vibe-coding-questions/mid.ts`. The user chose it in place of
 `llm-fundamentals-questions/junior.ts`. 13 of its 100 questions went through the reviews.
 
-- **Replaced:** 8, with new words and no `id`: 36, 40, 41, 48, 56, 61, 62 and 92. Each one has a blind review, an
-  evidence check and an approved explanation, and scores from 92 to 99.
+- **Replaced:** 13, with new words and no `id`: 8, 36, 40, 41, 47, 48, 52, 56, 59, 61, 62, 89 and 92. Each one has a
+  blind review, an evidence check and an approved explanation, and scores from 90 to 100.
 - **Reworded with the same key:** 0. **Kept with no change:** 87.
-- **Sent to the user:** 5, and the originals stay: 8, 47, 52, 59 and 89. Three drafts of each one failed. In 8 and
-  47 the setup does not hold a fact that the answer needs. In 52, 59 and 89 the question says more than its evidence.
-- **Cost:** 64 agents, about 5.8 million tokens, and about 32 minutes of agent time in total.
+- **Sent to the user:** 5, after three failed drafts of each one: 8, 47, 52, 59 and 89. The user asked for new angles.
+  A different question about the same claim passed for each of the five, in one or two drafts.
+- **Cost:** 88 agents, about 8.0 million tokens, and about 42 minutes of agent time in total.
+- **Known limit:** the reviewers still say that a careful reader without the knowledge can find the key of 8 and 52.
 
-The files of the bank with a defect flag went from 66 questions to 58, and those of `mid.ts` from 19 to 11. The longest
-answer is the key in 41.8% of the choices, from 42.1%. It is 44.2% in `mid.ts`, from 45.3%. In Prototype to Production
-it rose from 52.6% to 53.9%. 13 questions have a type, from 5. The topics did not change.
+The files of the bank with a defect flag went from 66 questions to 53, and those of `mid.ts` from 19 to 6. The longest
+answer is the key in 41.5% of the choices, from 42.1%. It is 42.7% in `mid.ts`, from 45.3%. In Prototype to Production
+it rose from 52.6% to 53.9%. 18 questions have a type, from 5. The topics did not change.
 `docs/question-quality/remediation.md` is the procedure for the next file, and QUIZ-1294 to QUIZ-1321 are the other banks.
 **Depends on:** QUIZ-1206, QUIZ-1234, QUIZ-1249
 **Discovered by:** the user's specification on 2026-12-21, sections E103.3 and
