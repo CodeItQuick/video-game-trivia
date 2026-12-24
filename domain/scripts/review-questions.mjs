@@ -76,8 +76,9 @@ function textOf({ counts, waiting, prepared, unfinished, withError }) {
     ].join('\n');
 }
 
-const rowOf = ({ question, status, why, isReviewed, hasEvidence, promptVersion, questionKey, folder }) => ({
+const rowOf = ({ question, status, why, isReviewed, hasEvidence, promptVersion, questionKey, folder, dimensions }) => ({
     question: placeText(question), bank: question.bank, status, why, isReviewed, hasEvidence, promptVersion, questionKey, folder: folder && inRepository(folder),
+    dimensions: dimensions?.map(({ name, points, of, isUnmeasured }) => ({ name, points, of, isUnmeasured })),
 });
 
 function byFolder(statuses) {

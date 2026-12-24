@@ -26,7 +26,7 @@ describe('node domain/scripts/questions.mjs', { timeout: 60_000 }, () => {
 
         expect(Object.keys(scripts).filter(name => name.startsWith('questions:'))).toEqual([
             'questions:lint', 'questions:validate-skills', 'questions:validate-evidence', 'questions:review:blind',
-            'questions:guessability', 'questions:regression', 'questions:check',
+            'questions:guessability', 'questions:regression', 'questions:report', 'questions:check',
         ]);
     });
 

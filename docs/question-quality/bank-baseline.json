@@ -1,0 +1,2435 @@
+{
+  "agent-specs-questions": {
+    "questions": 400,
+    "withoutIntent": 399,
+    "withEvidence": 400,
+    "withBlindReview": 3,
+    "statuses": {
+      "pending": 400
+    },
+    "types": {
+      "evidence-interpretation": 1,
+      "unclassified": 399
+    },
+    "rules": {
+      "QQ004 Review": 2,
+      "QQ004 Warning": 2,
+      "QQ005 Warning": 5,
+      "QQ006 Warning": 2,
+      "QQ009 Warning": 20,
+      "QQ010 Warning": 15,
+      "QQ012 Review": 2,
+      "QQ013 Warning": 1,
+      "QQ017 Review": 4,
+      "QQ020 Review": 4,
+      "QQ022 Review": 25,
+      "QQ033 Review": 24
+    },
+    "words": {
+      "setup": 6541,
+      "question": 3273,
+      "answers": 3680,
+      "explanation": 14804
+    },
+    "guesses": {
+      "longest": {
+        "choices": 400,
+        "correct": 156
+      },
+      "shortest": {
+        "choices": 400,
+        "correct": 72
+      },
+      "most qualified": {
+        "choices": 74,
+        "correct": 18
+      },
+      "least absolute": {
+        "choices": 100,
+        "correct": 30
+      },
+      "most complete grammar": {
+        "choices": 66,
+        "correct": 13
+      },
+      "most technical terms": {
+        "choices": 327,
+        "correct": 115
+      },
+      "most punctuation": {
+        "choices": 4,
+        "correct": 1
+      },
+      "unique exception": {
+        "choices": 1,
+        "correct": 1
+      },
+      "most specific": {
+        "choices": 19,
+        "correct": 8
+      },
+      "most moderate number": {
+        "choices": 7,
+        "correct": 2
+      },
+      "most similar": {
+        "choices": 202,
+        "correct": 55
+      },
+      "most different": {
+        "choices": 202,
+        "correct": 48
+      },
+      "random": {
+        "choices": 400,
+        "correct": 105
+      }
+    }
+  },
+  "agentic-coding-questions": {
+    "questions": 400,
+    "withoutIntent": 399,
+    "withEvidence": 400,
+    "withBlindReview": 2,
+    "statuses": {
+      "pending": 400
+    },
+    "types": {
+      "prediction": 1,
+      "unclassified": 399
+    },
+    "rules": {
+      "QQ004 Review": 3,
+      "QQ004 Warning": 1,
+      "QQ005 Warning": 17,
+      "QQ006 Warning": 8,
+      "QQ007 Warning": 3,
+      "QQ009 Warning": 30,
+      "QQ012 Review": 5,
+      "QQ017 Review": 2,
+      "QQ022 Review": 19,
+      "QQ033 Review": 43
+    },
+    "words": {
+      "setup": 6255,
+      "question": 3026,
+      "answers": 4140,
+      "explanation": 13371
+    },
+    "guesses": {
+      "longest": {
+        "choices": 395,
+        "correct": 144
+      },
+      "shortest": {
+        "choices": 395,
+        "correct": 74
+      },
+      "most qualified": {
+        "choices": 105,
+        "correct": 28
+      },
+      "least absolute": {
+        "choices": 148,
+        "correct": 60
+      },
+      "most complete grammar": {
+        "choices": 92,
+        "correct": 9
+      },
+      "most technical terms": {
+        "choices": 343,
+        "correct": 96
+      },
+      "most punctuation": {
+        "choices": 5,
+        "correct": 4
+      },
+      "unique exception": {
+        "choices": 3,
+        "correct": 0
+      },
+      "most specific": {
+        "choices": 21,
+        "correct": 7
+      },
+      "most moderate number": {
+        "choices": 5,
+        "correct": 1
+      },
+      "most similar": {
+        "choices": 199,
+        "correct": 46
+      },
+      "most different": {
+        "choices": 199,
+        "correct": 42
+      },
+      "random": {
+        "choices": 400,
+        "correct": 108
+      }
+    }
+  },
+  "agile-questions": {
+    "questions": 400,
+    "withoutIntent": 400,
+    "withEvidence": 400,
+    "withBlindReview": 0,
+    "statuses": {
+      "pending": 400
+    },
+    "types": {
+      "unclassified": 400
+    },
+    "rules": {
+      "QQ004 Review": 5,
+      "QQ005 Warning": 10,
+      "QQ006 Warning": 11,
+      "QQ007 Warning": 6,
+      "QQ009 Warning": 30,
+      "QQ010 Warning": 7,
+      "QQ013 Warning": 1,
+      "QQ015 Warning": 5,
+      "QQ017 Review": 1,
+      "QQ020 Review": 21,
+      "QQ022 Review": 2,
+      "QQ023 Review": 1,
+      "QQ033 Review": 6
+    },
+    "words": {
+      "setup": 5648,
+      "question": 1830,
+      "answers": 3880,
+      "explanation": 16952
+    },
+    "guesses": {
+      "longest": {
+        "choices": 398,
+        "correct": 183
+      },
+      "shortest": {
+        "choices": 398,
+        "correct": 60
+      },
+      "most qualified": {
+        "choices": 40,
+        "correct": 17
+      },
+      "least absolute": {
+        "choices": 169,
+        "correct": 62
+      },
+      "most complete grammar": {
+        "choices": 177,
+        "correct": 32
+      },
+      "most technical terms": {
+        "choices": 345,
+        "correct": 137
+      },
+      "most punctuation": {
+        "choices": 9,
+        "correct": 6
+      },
+      "unique exception": {
+        "choices": 5,
+        "correct": 0
+      },
+      "most specific": {
+        "choices": 11,
+        "correct": 5
+      },
+      "most moderate number": {
+        "choices": 2,
+        "correct": 1
+      },
+      "most similar": {
+        "choices": 223,
+        "correct": 38
+      },
+      "most different": {
+        "choices": 223,
+        "correct": 80
+      },
+      "random": {
+        "choices": 400,
+        "correct": 104
+      }
+    }
+  },
+  "ai-code-review-questions": {
+    "questions": 400,
+    "withoutIntent": 398,
+    "withEvidence": 400,
+    "withBlindReview": 5,
+    "statuses": {
+      "pending": 400
+    },
+    "types": {
+      "evidence-interpretation": 2,
+      "unclassified": 398
+    },
+    "rules": {
+      "QQ004 Warning": 1,
+      "QQ005 Warning": 9,
+      "QQ006 Warning": 10,
+      "QQ007 Warning": 1,
+      "QQ009 Warning": 31,
+      "QQ010 Warning": 1,
+      "QQ012 Review": 5,
+      "QQ015 Warning": 3,
+      "QQ017 Review": 5,
+      "QQ020 Review": 4,
+      "QQ022 Review": 29,
+      "QQ023 Review": 2,
+      "QQ033 Review": 33
+    },
+    "words": {
+      "setup": 5541,
+      "question": 3006,
+      "answers": 3532,
+      "explanation": 15918
+    },
+    "guesses": {
+      "longest": {
+        "choices": 395,
+        "correct": 173
+      },
+      "shortest": {
+        "choices": 395,
+        "correct": 56
+      },
+      "most qualified": {
+        "choices": 61,
+        "correct": 17
+      },
+      "least absolute": {
+        "choices": 107,
+        "correct": 43
+      },
+      "most complete grammar": {
+        "choices": 67,
+        "correct": 2
+      },
+      "most technical terms": {
+        "choices": 306,
+        "correct": 108
+      },
+      "most punctuation": {
+        "choices": 4,
+        "correct": 1
+      },
+      "unique exception": {
+        "choices": 0,
+        "correct": 0
+      },
+      "most specific": {
+        "choices": 28,
+        "correct": 9
+      },
+      "most moderate number": {
+        "choices": 19,
+        "correct": 11
+      },
+      "most similar": {
+        "choices": 182,
+        "correct": 33
+      },
+      "most different": {
+        "choices": 182,
+        "correct": 59
+      },
+      "random": {
+        "choices": 400,
+        "correct": 95
+      }
+    }
+  },
+  "ai-governance-questions": {
+    "questions": 400,
+    "withoutIntent": 400,
+    "withEvidence": 400,
+    "withBlindReview": 1,
+    "statuses": {
+      "pending": 400
+    },
+    "types": {
+      "unclassified": 400
+    },
+    "rules": {
+      "QQ004 Review": 12,
+      "QQ005 Warning": 36,
+      "QQ006 Warning": 22,
+      "QQ007 Warning": 10,
+      "QQ009 Warning": 36,
+      "QQ010 Warning": 3,
+      "QQ012 Review": 9,
+      "QQ013 Warning": 2,
+      "QQ015 Warning": 3,
+      "QQ020 Review": 11,
+      "QQ022 Review": 29,
+      "QQ033 Review": 22
+    },
+    "words": {
+      "setup": 6046,
+      "question": 3372,
+      "answers": 6932,
+      "explanation": 17041
+    },
+    "guesses": {
+      "longest": {
+        "choices": 400,
+        "correct": 136
+      },
+      "shortest": {
+        "choices": 400,
+        "correct": 74
+      },
+      "most qualified": {
+        "choices": 104,
+        "correct": 43
+      },
+      "least absolute": {
+        "choices": 204,
+        "correct": 71
+      },
+      "most complete grammar": {
+        "choices": 167,
+        "correct": 33
+      },
+      "most technical terms": {
+        "choices": 358,
+        "correct": 106
+      },
+      "most punctuation": {
+        "choices": 45,
+        "correct": 18
+      },
+      "unique exception": {
+        "choices": 18,
+        "correct": 1
+      },
+      "most specific": {
+        "choices": 78,
+        "correct": 14
+      },
+      "most moderate number": {
+        "choices": 3,
+        "correct": 2
+      },
+      "most similar": {
+        "choices": 347,
+        "correct": 86
+      },
+      "most different": {
+        "choices": 347,
+        "correct": 86
+      },
+      "random": {
+        "choices": 400,
+        "correct": 103
+      }
+    }
+  },
+  "ai-security-questions": {
+    "questions": 400,
+    "withoutIntent": 396,
+    "withEvidence": 400,
+    "withBlindReview": 5,
+    "statuses": {
+      "pending": 400
+    },
+    "types": {
+      "evidence-interpretation": 2,
+      "practical-application": 1,
+      "research-calibration": 1,
+      "unclassified": 396
+    },
+    "rules": {
+      "QQ004 Review": 5,
+      "QQ005 Warning": 12,
+      "QQ006 Warning": 15,
+      "QQ009 Warning": 27,
+      "QQ010 Warning": 16,
+      "QQ012 Review": 15,
+      "QQ022 Review": 30,
+      "QQ033 Review": 78
+    },
+    "words": {
+      "setup": 7677,
+      "question": 3225,
+      "answers": 4065,
+      "explanation": 17180
+    },
+    "guesses": {
+      "longest": {
+        "choices": 399,
+        "correct": 110
+      },
+      "shortest": {
+        "choices": 399,
+        "correct": 100
+      },
+      "most qualified": {
+        "choices": 169,
+        "correct": 36
+      },
+      "least absolute": {
+        "choices": 140,
+        "correct": 45
+      },
+      "most complete grammar": {
+        "choices": 73,
+        "correct": 17
+      },
+      "most technical terms": {
+        "choices": 269,
+        "correct": 70
+      },
+      "most punctuation": {
+        "choices": 21,
+        "correct": 2
+      },
+      "unique exception": {
+        "choices": 1,
+        "correct": 0
+      },
+      "most specific": {
+        "choices": 39,
+        "correct": 6
+      },
+      "most moderate number": {
+        "choices": 112,
+        "correct": 16
+      },
+      "most similar": {
+        "choices": 288,
+        "correct": 53
+      },
+      "most different": {
+        "choices": 288,
+        "correct": 78
+      },
+      "random": {
+        "choices": 400,
+        "correct": 89
+      }
+    }
+  },
+  "ai-workflow-questions": {
+    "questions": 400,
+    "withoutIntent": 399,
+    "withEvidence": 400,
+    "withBlindReview": 2,
+    "statuses": {
+      "pending": 400
+    },
+    "types": {
+      "evidence-interpretation": 1,
+      "unclassified": 399
+    },
+    "rules": {
+      "QQ004 Warning": 1,
+      "QQ006 Warning": 1,
+      "QQ007 Warning": 3,
+      "QQ009 Warning": 25,
+      "QQ010 Warning": 2,
+      "QQ013 Warning": 1,
+      "QQ015 Warning": 6,
+      "QQ017 Review": 7,
+      "QQ020 Review": 2,
+      "QQ022 Review": 14,
+      "QQ023 Review": 7,
+      "QQ033 Review": 11
+    },
+    "words": {
+      "setup": 6403,
+      "question": 2946,
+      "answers": 3867,
+      "explanation": 14846
+    },
+    "guesses": {
+      "longest": {
+        "choices": 395,
+        "correct": 166
+      },
+      "shortest": {
+        "choices": 395,
+        "correct": 68
+      },
+      "most qualified": {
+        "choices": 37,
+        "correct": 2
+      },
+      "least absolute": {
+        "choices": 35,
+        "correct": 13
+      },
+      "most complete grammar": {
+        "choices": 48,
+        "correct": 6
+      },
+      "most technical terms": {
+        "choices": 306,
+        "correct": 91
+      },
+      "most punctuation": {
+        "choices": 20,
+        "correct": 8
+      },
+      "unique exception": {
+        "choices": 1,
+        "correct": 0
+      },
+      "most specific": {
+        "choices": 50,
+        "correct": 14
+      },
+      "most moderate number": {
+        "choices": 17,
+        "correct": 6
+      },
+      "most similar": {
+        "choices": 217,
+        "correct": 69
+      },
+      "most different": {
+        "choices": 217,
+        "correct": 49
+      },
+      "random": {
+        "choices": 400,
+        "correct": 98
+      }
+    }
+  },
+  "api-design-questions": {
+    "questions": 400,
+    "withoutIntent": 399,
+    "withEvidence": 400,
+    "withBlindReview": 1,
+    "statuses": {
+      "pending": 400
+    },
+    "types": {
+      "practical-application": 1,
+      "unclassified": 399
+    },
+    "rules": {
+      "QQ004 Review": 1,
+      "QQ004 Warning": 3,
+      "QQ005 Warning": 10,
+      "QQ006 Warning": 8,
+      "QQ009 Warning": 23,
+      "QQ010 Warning": 3,
+      "QQ012 Review": 6,
+      "QQ013 Warning": 2,
+      "QQ020 Review": 4,
+      "QQ022 Review": 99,
+      "QQ023 Review": 1,
+      "QQ026 Review": 15,
+      "QQ033 Review": 14
+    },
+    "words": {
+      "setup": 5792,
+      "question": 3298,
+      "answers": 3508,
+      "explanation": 13061
+    },
+    "guesses": {
+      "longest": {
+        "choices": 389,
+        "correct": 129
+      },
+      "shortest": {
+        "choices": 389,
+        "correct": 74
+      },
+      "most qualified": {
+        "choices": 98,
+        "correct": 26
+      },
+      "least absolute": {
+        "choices": 120,
+        "correct": 43
+      },
+      "most complete grammar": {
+        "choices": 87,
+        "correct": 9
+      },
+      "most technical terms": {
+        "choices": 290,
+        "correct": 86
+      },
+      "most punctuation": {
+        "choices": 5,
+        "correct": 1
+      },
+      "unique exception": {
+        "choices": 0,
+        "correct": 0
+      },
+      "most specific": {
+        "choices": 100,
+        "correct": 28
+      },
+      "most moderate number": {
+        "choices": 65,
+        "correct": 20
+      },
+      "most similar": {
+        "choices": 189,
+        "correct": 51
+      },
+      "most different": {
+        "choices": 189,
+        "correct": 40
+      },
+      "random": {
+        "choices": 400,
+        "correct": 93
+      }
+    }
+  },
+  "code-quality-questions": {
+    "questions": 400,
+    "withoutIntent": 400,
+    "withEvidence": 397,
+    "withBlindReview": 0,
+    "statuses": {
+      "pending": 400
+    },
+    "types": {
+      "unclassified": 400
+    },
+    "rules": {
+      "QQ004 Review": 2,
+      "QQ005 Warning": 17,
+      "QQ006 Warning": 17,
+      "QQ007 Warning": 5,
+      "QQ009 Warning": 28,
+      "QQ012 Review": 1,
+      "QQ013 Warning": 1,
+      "QQ015 Warning": 6,
+      "QQ017 Review": 2,
+      "QQ020 Review": 13,
+      "QQ022 Review": 1,
+      "QQ023 Review": 2,
+      "QQ033 Review": 8
+    },
+    "words": {
+      "setup": 5078,
+      "question": 1854,
+      "answers": 4469,
+      "explanation": 19896
+    },
+    "guesses": {
+      "longest": {
+        "choices": 399,
+        "correct": 167
+      },
+      "shortest": {
+        "choices": 399,
+        "correct": 76
+      },
+      "most qualified": {
+        "choices": 55,
+        "correct": 26
+      },
+      "least absolute": {
+        "choices": 127,
+        "correct": 51
+      },
+      "most complete grammar": {
+        "choices": 158,
+        "correct": 31
+      },
+      "most technical terms": {
+        "choices": 346,
+        "correct": 107
+      },
+      "most punctuation": {
+        "choices": 10,
+        "correct": 7
+      },
+      "unique exception": {
+        "choices": 3,
+        "correct": 0
+      },
+      "most specific": {
+        "choices": 12,
+        "correct": 3
+      },
+      "most moderate number": {
+        "choices": 11,
+        "correct": 3
+      },
+      "most similar": {
+        "choices": 287,
+        "correct": 53
+      },
+      "most different": {
+        "choices": 287,
+        "correct": 121
+      },
+      "random": {
+        "choices": 400,
+        "correct": 93
+      }
+    }
+  },
+  "concurrency-questions": {
+    "questions": 400,
+    "withoutIntent": 398,
+    "withEvidence": 400,
+    "withBlindReview": 2,
+    "statuses": {
+      "pending": 400
+    },
+    "types": {
+      "conceptual-understanding": 1,
+      "prediction": 1,
+      "unclassified": 398
+    },
+    "rules": {
+      "QQ004 Review": 10,
+      "QQ004 Warning": 15,
+      "QQ005 Warning": 24,
+      "QQ006 Warning": 31,
+      "QQ007 Warning": 8,
+      "QQ009 Warning": 31,
+      "QQ010 Warning": 29,
+      "QQ012 Review": 1,
+      "QQ016 Warning": 9,
+      "QQ017 Review": 6,
+      "QQ022 Review": 22,
+      "QQ026 Review": 6,
+      "QQ033 Review": 15
+    },
+    "words": {
+      "setup": 6551,
+      "question": 3309,
+      "answers": 4426,
+      "explanation": 16597
+    },
+    "guesses": {
+      "longest": {
+        "choices": 400,
+        "correct": 183
+      },
+      "shortest": {
+        "choices": 400,
+        "correct": 52
+      },
+      "most qualified": {
+        "choices": 126,
+        "correct": 46
+      },
+      "least absolute": {
+        "choices": 229,
+        "correct": 102
+      },
+      "most complete grammar": {
+        "choices": 188,
+        "correct": 29
+      },
+      "most technical terms": {
+        "choices": 343,
+        "correct": 119
+      },
+      "most punctuation": {
+        "choices": 11,
+        "correct": 8
+      },
+      "unique exception": {
+        "choices": 1,
+        "correct": 0
+      },
+      "most specific": {
+        "choices": 86,
+        "correct": 37
+      },
+      "most moderate number": {
+        "choices": 19,
+        "correct": 6
+      },
+      "most similar": {
+        "choices": 266,
+        "correct": 59
+      },
+      "most different": {
+        "choices": 266,
+        "correct": 66
+      },
+      "random": {
+        "choices": 400,
+        "correct": 97
+      }
+    }
+  },
+  "context-retrieval-questions": {
+    "questions": 400,
+    "withoutIntent": 400,
+    "withEvidence": 400,
+    "withBlindReview": 2,
+    "statuses": {
+      "pending": 400
+    },
+    "types": {
+      "unclassified": 400
+    },
+    "rules": {
+      "QQ004 Review": 10,
+      "QQ004 Warning": 1,
+      "QQ005 Warning": 63,
+      "QQ006 Warning": 49,
+      "QQ007 Warning": 37,
+      "QQ009 Warning": 36,
+      "QQ010 Warning": 32,
+      "QQ012 Review": 21,
+      "QQ013 Warning": 1,
+      "QQ015 Warning": 2,
+      "QQ022 Review": 55,
+      "QQ024 Review": 34,
+      "QQ033 Review": 14
+    },
+    "words": {
+      "setup": 5514,
+      "question": 3317,
+      "answers": 9014,
+      "explanation": 12915
+    },
+    "guesses": {
+      "longest": {
+        "choices": 400,
+        "correct": 190
+      },
+      "shortest": {
+        "choices": 400,
+        "correct": 42
+      },
+      "most qualified": {
+        "choices": 116,
+        "correct": 70
+      },
+      "least absolute": {
+        "choices": 314,
+        "correct": 137
+      },
+      "most complete grammar": {
+        "choices": 269,
+        "correct": 54
+      },
+      "most technical terms": {
+        "choices": 384,
+        "correct": 189
+      },
+      "most punctuation": {
+        "choices": 111,
+        "correct": 54
+      },
+      "unique exception": {
+        "choices": 43,
+        "correct": 3
+      },
+      "most specific": {
+        "choices": 93,
+        "correct": 36
+      },
+      "most moderate number": {
+        "choices": 0,
+        "correct": 0
+      },
+      "most similar": {
+        "choices": 385,
+        "correct": 91
+      },
+      "most different": {
+        "choices": 385,
+        "correct": 98
+      },
+      "random": {
+        "choices": 400,
+        "correct": 96
+      }
+    }
+  },
+  "customer-discovery-questions": {
+    "questions": 400,
+    "withoutIntent": 399,
+    "withEvidence": 400,
+    "withBlindReview": 1,
+    "statuses": {
+      "pending": 400
+    },
+    "types": {
+      "evidence-interpretation": 1,
+      "unclassified": 399
+    },
+    "rules": {
+      "QQ005 Warning": 10,
+      "QQ006 Warning": 7,
+      "QQ009 Warning": 27,
+      "QQ010 Warning": 4,
+      "QQ020 Review": 3,
+      "QQ022 Review": 19,
+      "QQ023 Review": 25,
+      "QQ026 Review": 1,
+      "QQ033 Review": 4
+    },
+    "words": {
+      "setup": 6191,
+      "question": 3174,
+      "answers": 3134,
+      "explanation": 12658
+    },
+    "guesses": {
+      "longest": {
+        "choices": 398,
+        "correct": 122
+      },
+      "shortest": {
+        "choices": 398,
+        "correct": 76
+      },
+      "most qualified": {
+        "choices": 38,
+        "correct": 12
+      },
+      "least absolute": {
+        "choices": 100,
+        "correct": 37
+      },
+      "most complete grammar": {
+        "choices": 76,
+        "correct": 5
+      },
+      "most technical terms": {
+        "choices": 282,
+        "correct": 71
+      },
+      "most punctuation": {
+        "choices": 2,
+        "correct": 1
+      },
+      "unique exception": {
+        "choices": 0,
+        "correct": 0
+      },
+      "most specific": {
+        "choices": 16,
+        "correct": 5
+      },
+      "most moderate number": {
+        "choices": 10,
+        "correct": 4
+      },
+      "most similar": {
+        "choices": 155,
+        "correct": 38
+      },
+      "most different": {
+        "choices": 155,
+        "correct": 37
+      },
+      "random": {
+        "choices": 400,
+        "correct": 94
+      }
+    }
+  },
+  "databases-questions": {
+    "questions": 400,
+    "withoutIntent": 399,
+    "withEvidence": 400,
+    "withBlindReview": 1,
+    "statuses": {
+      "pending": 400
+    },
+    "types": {
+      "evidence-interpretation": 1,
+      "unclassified": 399
+    },
+    "rules": {
+      "QQ004 Review": 10,
+      "QQ004 Warning": 5,
+      "QQ005 Warning": 9,
+      "QQ006 Warning": 20,
+      "QQ007 Warning": 6,
+      "QQ009 Warning": 29,
+      "QQ010 Warning": 39,
+      "QQ012 Review": 1,
+      "QQ013 Warning": 2,
+      "QQ015 Warning": 88,
+      "QQ017 Review": 8,
+      "QQ020 Review": 48,
+      "QQ022 Review": 55,
+      "QQ023 Review": 3,
+      "QQ033 Review": 11
+    },
+    "words": {
+      "setup": 6564,
+      "question": 2907,
+      "answers": 3628,
+      "explanation": 23531
+    },
+    "guesses": {
+      "longest": {
+        "choices": 400,
+        "correct": 177
+      },
+      "shortest": {
+        "choices": 400,
+        "correct": 65
+      },
+      "most qualified": {
+        "choices": 51,
+        "correct": 16
+      },
+      "least absolute": {
+        "choices": 212,
+        "correct": 88
+      },
+      "most complete grammar": {
+        "choices": 202,
+        "correct": 18
+      },
+      "most technical terms": {
+        "choices": 324,
+        "correct": 123
+      },
+      "most punctuation": {
+        "choices": 9,
+        "correct": 6
+      },
+      "unique exception": {
+        "choices": 0,
+        "correct": 0
+      },
+      "most specific": {
+        "choices": 35,
+        "correct": 12
+      },
+      "most moderate number": {
+        "choices": 1,
+        "correct": 0
+      },
+      "most similar": {
+        "choices": 214,
+        "correct": 39
+      },
+      "most different": {
+        "choices": 214,
+        "correct": 66
+      },
+      "random": {
+        "choices": 400,
+        "correct": 105
+      }
+    }
+  },
+  "dev-questions": {
+    "questions": 549,
+    "withoutIntent": 549,
+    "withEvidence": 0,
+    "withBlindReview": 0,
+    "statuses": {
+      "pending": 549
+    },
+    "types": {
+      "unclassified": 549
+    },
+    "rules": {
+      "QQ005 Warning": 6,
+      "QQ006 Warning": 16,
+      "QQ007 Warning": 99,
+      "QQ009 Warning": 57,
+      "QQ010 Warning": 7,
+      "QQ013 Warning": 2,
+      "QQ015 Warning": 36,
+      "QQ020 Review": 2,
+      "QQ024 Review": 289
+    },
+    "words": {
+      "setup": 8163,
+      "question": 4456,
+      "answers": 18588,
+      "explanation": 33188
+    },
+    "guesses": {
+      "longest": {
+        "choices": 549,
+        "correct": 169
+      },
+      "shortest": {
+        "choices": 549,
+        "correct": 129
+      },
+      "most qualified": {
+        "choices": 55,
+        "correct": 7
+      },
+      "least absolute": {
+        "choices": 319,
+        "correct": 130
+      },
+      "most complete grammar": {
+        "choices": 368,
+        "correct": 31
+      },
+      "most technical terms": {
+        "choices": 538,
+        "correct": 191
+      },
+      "most punctuation": {
+        "choices": 146,
+        "correct": 97
+      },
+      "unique exception": {
+        "choices": 7,
+        "correct": 0
+      },
+      "most specific": {
+        "choices": 99,
+        "correct": 14
+      },
+      "most moderate number": {
+        "choices": 0,
+        "correct": 0
+      },
+      "most similar": {
+        "choices": 524,
+        "correct": 140
+      },
+      "most different": {
+        "choices": 524,
+        "correct": 144
+      },
+      "random": {
+        "choices": 549,
+        "correct": 137
+      }
+    }
+  },
+  "devops-questions": {
+    "questions": 400,
+    "withoutIntent": 400,
+    "withEvidence": 352,
+    "withBlindReview": 0,
+    "statuses": {
+      "pending": 400
+    },
+    "types": {
+      "unclassified": 400
+    },
+    "rules": {
+      "QQ004 Review": 5,
+      "QQ005 Warning": 18,
+      "QQ006 Warning": 13,
+      "QQ007 Warning": 8,
+      "QQ009 Warning": 41,
+      "QQ013 Warning": 1,
+      "QQ015 Warning": 9,
+      "QQ017 Review": 1,
+      "QQ020 Review": 51,
+      "QQ022 Review": 4,
+      "QQ033 Review": 9
+    },
+    "words": {
+      "setup": 4890,
+      "question": 2078,
+      "answers": 4749,
+      "explanation": 21486
+    },
+    "guesses": {
+      "longest": {
+        "choices": 400,
+        "correct": 201
+      },
+      "shortest": {
+        "choices": 400,
+        "correct": 50
+      },
+      "most qualified": {
+        "choices": 45,
+        "correct": 22
+      },
+      "least absolute": {
+        "choices": 143,
+        "correct": 53
+      },
+      "most complete grammar": {
+        "choices": 215,
+        "correct": 39
+      },
+      "most technical terms": {
+        "choices": 350,
+        "correct": 134
+      },
+      "most punctuation": {
+        "choices": 12,
+        "correct": 10
+      },
+      "unique exception": {
+        "choices": 0,
+        "correct": 0
+      },
+      "most specific": {
+        "choices": 1,
+        "correct": 0
+      },
+      "most moderate number": {
+        "choices": 3,
+        "correct": 2
+      },
+      "most similar": {
+        "choices": 294,
+        "correct": 42
+      },
+      "most different": {
+        "choices": 294,
+        "correct": 140
+      },
+      "random": {
+        "choices": 400,
+        "correct": 95
+      }
+    }
+  },
+  "frontend-questions": {
+    "questions": 396,
+    "withoutIntent": 392,
+    "withEvidence": 396,
+    "withBlindReview": 4,
+    "statuses": {
+      "pending": 396
+    },
+    "types": {
+      "practical-application": 3,
+      "prediction": 1,
+      "unclassified": 392
+    },
+    "rules": {
+      "QQ004 Review": 10,
+      "QQ004 Warning": 7,
+      "QQ005 Warning": 8,
+      "QQ006 Warning": 11,
+      "QQ007 Warning": 9,
+      "QQ009 Warning": 25,
+      "QQ010 Warning": 30,
+      "QQ012 Review": 3,
+      "QQ013 Warning": 3,
+      "QQ016 Warning": 38,
+      "QQ017 Review": 3,
+      "QQ020 Review": 1,
+      "QQ022 Review": 28,
+      "QQ023 Review": 2,
+      "QQ026 Review": 5,
+      "QQ033 Review": 15
+    },
+    "words": {
+      "setup": 6324,
+      "question": 3542,
+      "answers": 4592,
+      "explanation": 16301
+    },
+    "guesses": {
+      "longest": {
+        "choices": 386,
+        "correct": 151
+      },
+      "shortest": {
+        "choices": 386,
+        "correct": 65
+      },
+      "most qualified": {
+        "choices": 98,
+        "correct": 24
+      },
+      "least absolute": {
+        "choices": 113,
+        "correct": 37
+      },
+      "most complete grammar": {
+        "choices": 104,
+        "correct": 12
+      },
+      "most technical terms": {
+        "choices": 297,
+        "correct": 74
+      },
+      "most punctuation": {
+        "choices": 10,
+        "correct": 9
+      },
+      "unique exception": {
+        "choices": 0,
+        "correct": 0
+      },
+      "most specific": {
+        "choices": 66,
+        "correct": 18
+      },
+      "most moderate number": {
+        "choices": 70,
+        "correct": 27
+      },
+      "most similar": {
+        "choices": 275,
+        "correct": 54
+      },
+      "most different": {
+        "choices": 275,
+        "correct": 78
+      },
+      "random": {
+        "choices": 396,
+        "correct": 110
+      }
+    }
+  },
+  "llm-apis-questions": {
+    "questions": 400,
+    "withoutIntent": 399,
+    "withEvidence": 400,
+    "withBlindReview": 2,
+    "statuses": {
+      "approved": 1,
+      "pending": 399
+    },
+    "types": {
+      "prediction": 1,
+      "unclassified": 399
+    },
+    "rules": {
+      "QQ004 Review": 4,
+      "QQ004 Warning": 5,
+      "QQ005 Warning": 38,
+      "QQ006 Warning": 34,
+      "QQ007 Warning": 27,
+      "QQ009 Warning": 29,
+      "QQ010 Warning": 7,
+      "QQ012 Review": 20,
+      "QQ015 Warning": 23,
+      "QQ020 Review": 1,
+      "QQ022 Review": 160,
+      "QQ024 Review": 116,
+      "QQ033 Review": 31
+    },
+    "words": {
+      "setup": 6054,
+      "question": 3673,
+      "answers": 9106,
+      "explanation": 16056
+    },
+    "guesses": {
+      "longest": {
+        "choices": 397,
+        "correct": 165
+      },
+      "shortest": {
+        "choices": 397,
+        "correct": 63
+      },
+      "most qualified": {
+        "choices": 122,
+        "correct": 58
+      },
+      "least absolute": {
+        "choices": 242,
+        "correct": 116
+      },
+      "most complete grammar": {
+        "choices": 210,
+        "correct": 31
+      },
+      "most technical terms": {
+        "choices": 364,
+        "correct": 153
+      },
+      "most punctuation": {
+        "choices": 97,
+        "correct": 41
+      },
+      "unique exception": {
+        "choices": 27,
+        "correct": 1
+      },
+      "most specific": {
+        "choices": 145,
+        "correct": 65
+      },
+      "most moderate number": {
+        "choices": 20,
+        "correct": 7
+      },
+      "most similar": {
+        "choices": 367,
+        "correct": 88
+      },
+      "most different": {
+        "choices": 367,
+        "correct": 92
+      },
+      "random": {
+        "choices": 400,
+        "correct": 100
+      }
+    }
+  },
+  "llm-evaluation-questions": {
+    "questions": 400,
+    "withoutIntent": 396,
+    "withEvidence": 400,
+    "withBlindReview": 5,
+    "statuses": {
+      "pending": 400
+    },
+    "types": {
+      "evidence-interpretation": 2,
+      "practical-application": 2,
+      "unclassified": 396
+    },
+    "rules": {
+      "QQ004 Review": 10,
+      "QQ005 Warning": 20,
+      "QQ006 Warning": 30,
+      "QQ007 Warning": 5,
+      "QQ009 Warning": 25,
+      "QQ010 Warning": 47,
+      "QQ012 Review": 16,
+      "QQ022 Review": 38,
+      "QQ033 Review": 32
+    },
+    "words": {
+      "setup": 5555,
+      "question": 3124,
+      "answers": 4522,
+      "explanation": 14294
+    },
+    "guesses": {
+      "longest": {
+        "choices": 400,
+        "correct": 191
+      },
+      "shortest": {
+        "choices": 400,
+        "correct": 53
+      },
+      "most qualified": {
+        "choices": 67,
+        "correct": 27
+      },
+      "least absolute": {
+        "choices": 200,
+        "correct": 88
+      },
+      "most complete grammar": {
+        "choices": 137,
+        "correct": 20
+      },
+      "most technical terms": {
+        "choices": 352,
+        "correct": 139
+      },
+      "most punctuation": {
+        "choices": 10,
+        "correct": 5
+      },
+      "unique exception": {
+        "choices": 3,
+        "correct": 0
+      },
+      "most specific": {
+        "choices": 62,
+        "correct": 26
+      },
+      "most moderate number": {
+        "choices": 15,
+        "correct": 5
+      },
+      "most similar": {
+        "choices": 272,
+        "correct": 70
+      },
+      "most different": {
+        "choices": 272,
+        "correct": 76
+      },
+      "random": {
+        "choices": 400,
+        "correct": 105
+      }
+    }
+  },
+  "llm-fundamentals-questions": {
+    "questions": 400,
+    "withoutIntent": 400,
+    "withEvidence": 400,
+    "withBlindReview": 2,
+    "statuses": {
+      "pending": 400
+    },
+    "types": {
+      "unclassified": 400
+    },
+    "rules": {
+      "QQ004 Review": 4,
+      "QQ005 Warning": 88,
+      "QQ006 Warning": 49,
+      "QQ007 Warning": 25,
+      "QQ009 Warning": 27,
+      "QQ010 Warning": 8,
+      "QQ012 Review": 11,
+      "QQ013 Warning": 1,
+      "QQ020 Review": 6,
+      "QQ022 Review": 35,
+      "QQ024 Review": 48,
+      "QQ033 Review": 11
+    },
+    "words": {
+      "setup": 5907,
+      "question": 3212,
+      "answers": 11118,
+      "explanation": 13078
+    },
+    "guesses": {
+      "longest": {
+        "choices": 400,
+        "correct": 142
+      },
+      "shortest": {
+        "choices": 400,
+        "correct": 76
+      },
+      "most qualified": {
+        "choices": 139,
+        "correct": 100
+      },
+      "least absolute": {
+        "choices": 284,
+        "correct": 132
+      },
+      "most complete grammar": {
+        "choices": 306,
+        "correct": 39
+      },
+      "most technical terms": {
+        "choices": 381,
+        "correct": 145
+      },
+      "most punctuation": {
+        "choices": 189,
+        "correct": 60
+      },
+      "unique exception": {
+        "choices": 49,
+        "correct": 6
+      },
+      "most specific": {
+        "choices": 76,
+        "correct": 26
+      },
+      "most moderate number": {
+        "choices": 3,
+        "correct": 1
+      },
+      "most similar": {
+        "choices": 395,
+        "correct": 77
+      },
+      "most different": {
+        "choices": 395,
+        "correct": 130
+      },
+      "random": {
+        "choices": 400,
+        "correct": 94
+      }
+    }
+  },
+  "observability-questions": {
+    "questions": 400,
+    "withoutIntent": 400,
+    "withEvidence": 382,
+    "withBlindReview": 0,
+    "statuses": {
+      "pending": 400
+    },
+    "types": {
+      "unclassified": 400
+    },
+    "rules": {
+      "QQ005 Warning": 40,
+      "QQ006 Warning": 4,
+      "QQ007 Warning": 108,
+      "QQ009 Warning": 32,
+      "QQ010 Warning": 7,
+      "QQ012 Review": 1,
+      "QQ013 Warning": 1,
+      "QQ015 Warning": 7,
+      "QQ020 Review": 12,
+      "QQ022 Review": 1
+    },
+    "words": {
+      "setup": 4078,
+      "question": 2792,
+      "answers": 13038,
+      "explanation": 18005
+    },
+    "guesses": {
+      "longest": {
+        "choices": 400,
+        "correct": 221
+      },
+      "shortest": {
+        "choices": 400,
+        "correct": 53
+      },
+      "most qualified": {
+        "choices": 114,
+        "correct": 45
+      },
+      "least absolute": {
+        "choices": 166,
+        "correct": 40
+      },
+      "most complete grammar": {
+        "choices": 338,
+        "correct": 107
+      },
+      "most technical terms": {
+        "choices": 391,
+        "correct": 146
+      },
+      "most punctuation": {
+        "choices": 180,
+        "correct": 132
+      },
+      "unique exception": {
+        "choices": 19,
+        "correct": 1
+      },
+      "most specific": {
+        "choices": 14,
+        "correct": 3
+      },
+      "most moderate number": {
+        "choices": 0,
+        "correct": 0
+      },
+      "most similar": {
+        "choices": 397,
+        "correct": 53
+      },
+      "most different": {
+        "choices": 397,
+        "correct": 170
+      },
+      "random": {
+        "choices": 400,
+        "correct": 120
+      }
+    }
+  },
+  "pilot-delivery-questions": {
+    "questions": 400,
+    "withoutIntent": 398,
+    "withEvidence": 400,
+    "withBlindReview": 2,
+    "statuses": {
+      "pending": 400
+    },
+    "types": {
+      "practical-application": 1,
+      "prediction": 1,
+      "unclassified": 398
+    },
+    "rules": {
+      "QQ004 Review": 2,
+      "QQ005 Warning": 10,
+      "QQ006 Warning": 8,
+      "QQ009 Warning": 29,
+      "QQ010 Warning": 7,
+      "QQ013 Warning": 1,
+      "QQ020 Review": 1,
+      "QQ022 Review": 15,
+      "QQ023 Review": 10,
+      "QQ026 Review": 3,
+      "QQ033 Review": 7
+    },
+    "words": {
+      "setup": 6849,
+      "question": 3199,
+      "answers": 3471,
+      "explanation": 14475
+    },
+    "guesses": {
+      "longest": {
+        "choices": 395,
+        "correct": 158
+      },
+      "shortest": {
+        "choices": 395,
+        "correct": 58
+      },
+      "most qualified": {
+        "choices": 45,
+        "correct": 17
+      },
+      "least absolute": {
+        "choices": 95,
+        "correct": 36
+      },
+      "most complete grammar": {
+        "choices": 86,
+        "correct": 12
+      },
+      "most technical terms": {
+        "choices": 322,
+        "correct": 84
+      },
+      "most punctuation": {
+        "choices": 4,
+        "correct": 0
+      },
+      "unique exception": {
+        "choices": 1,
+        "correct": 0
+      },
+      "most specific": {
+        "choices": 18,
+        "correct": 4
+      },
+      "most moderate number": {
+        "choices": 17,
+        "correct": 4
+      },
+      "most similar": {
+        "choices": 123,
+        "correct": 30
+      },
+      "most different": {
+        "choices": 123,
+        "correct": 28
+      },
+      "random": {
+        "choices": 400,
+        "correct": 92
+      }
+    }
+  },
+  "prompting-questions": {
+    "questions": 400,
+    "withoutIntent": 400,
+    "withEvidence": 400,
+    "withBlindReview": 2,
+    "statuses": {
+      "pending": 400
+    },
+    "types": {
+      "unclassified": 400
+    },
+    "rules": {
+      "QQ004 Review": 3,
+      "QQ005 Warning": 38,
+      "QQ006 Warning": 29,
+      "QQ007 Warning": 20,
+      "QQ009 Warning": 28,
+      "QQ010 Warning": 8,
+      "QQ012 Review": 12,
+      "QQ015 Warning": 2,
+      "QQ017 Review": 17,
+      "QQ020 Review": 1,
+      "QQ022 Review": 87,
+      "QQ023 Review": 2,
+      "QQ024 Review": 88,
+      "QQ033 Review": 11
+    },
+    "words": {
+      "setup": 5844,
+      "question": 3314,
+      "answers": 4188,
+      "explanation": 13494
+    },
+    "guesses": {
+      "longest": {
+        "choices": 399,
+        "correct": 176
+      },
+      "shortest": {
+        "choices": 399,
+        "correct": 66
+      },
+      "most qualified": {
+        "choices": 82,
+        "correct": 44
+      },
+      "least absolute": {
+        "choices": 208,
+        "correct": 84
+      },
+      "most complete grammar": {
+        "choices": 141,
+        "correct": 24
+      },
+      "most technical terms": {
+        "choices": 329,
+        "correct": 123
+      },
+      "most punctuation": {
+        "choices": 55,
+        "correct": 29
+      },
+      "unique exception": {
+        "choices": 7,
+        "correct": 0
+      },
+      "most specific": {
+        "choices": 36,
+        "correct": 11
+      },
+      "most moderate number": {
+        "choices": 18,
+        "correct": 3
+      },
+      "most similar": {
+        "choices": 262,
+        "correct": 78
+      },
+      "most different": {
+        "choices": 262,
+        "correct": 68
+      },
+      "random": {
+        "choices": 400,
+        "correct": 109
+      }
+    }
+  },
+  "security-questions": {
+    "questions": 400,
+    "withoutIntent": 396,
+    "withEvidence": 400,
+    "withBlindReview": 4,
+    "statuses": {
+      "pending": 400
+    },
+    "types": {
+      "evidence-interpretation": 2,
+      "practical-application": 1,
+      "prediction": 1,
+      "unclassified": 396
+    },
+    "rules": {
+      "QQ004 Review": 8,
+      "QQ005 Warning": 15,
+      "QQ006 Warning": 4,
+      "QQ007 Warning": 12,
+      "QQ009 Warning": 27,
+      "QQ010 Warning": 6,
+      "QQ012 Review": 1,
+      "QQ013 Warning": 1,
+      "QQ015 Warning": 33,
+      "QQ017 Review": 8,
+      "QQ020 Review": 63,
+      "QQ022 Review": 14,
+      "QQ023 Review": 2,
+      "QQ033 Review": 24
+    },
+    "words": {
+      "setup": 6258,
+      "question": 2558,
+      "answers": 4520,
+      "explanation": 24160
+    },
+    "guesses": {
+      "longest": {
+        "choices": 399,
+        "correct": 156
+      },
+      "shortest": {
+        "choices": 399,
+        "correct": 60
+      },
+      "most qualified": {
+        "choices": 97,
+        "correct": 26
+      },
+      "least absolute": {
+        "choices": 142,
+        "correct": 35
+      },
+      "most complete grammar": {
+        "choices": 167,
+        "correct": 57
+      },
+      "most technical terms": {
+        "choices": 340,
+        "correct": 117
+      },
+      "most punctuation": {
+        "choices": 21,
+        "correct": 14
+      },
+      "unique exception": {
+        "choices": 3,
+        "correct": 0
+      },
+      "most specific": {
+        "choices": 17,
+        "correct": 5
+      },
+      "most moderate number": {
+        "choices": 11,
+        "correct": 3
+      },
+      "most similar": {
+        "choices": 268,
+        "correct": 67
+      },
+      "most different": {
+        "choices": 268,
+        "correct": 66
+      },
+      "random": {
+        "choices": 400,
+        "correct": 110
+      }
+    }
+  },
+  "software-testing-questions": {
+    "questions": 400,
+    "withoutIntent": 400,
+    "withEvidence": 394,
+    "withBlindReview": 0,
+    "statuses": {
+      "pending": 400
+    },
+    "types": {
+      "unclassified": 400
+    },
+    "rules": {
+      "QQ004 Review": 1,
+      "QQ005 Warning": 5,
+      "QQ006 Warning": 6,
+      "QQ009 Warning": 36,
+      "QQ013 Warning": 1,
+      "QQ015 Warning": 3,
+      "QQ020 Review": 10,
+      "QQ022 Review": 1,
+      "QQ033 Review": 5
+    },
+    "words": {
+      "setup": 6127,
+      "question": 2149,
+      "answers": 3658,
+      "explanation": 19552
+    },
+    "guesses": {
+      "longest": {
+        "choices": 399,
+        "correct": 172
+      },
+      "shortest": {
+        "choices": 399,
+        "correct": 75
+      },
+      "most qualified": {
+        "choices": 34,
+        "correct": 7
+      },
+      "least absolute": {
+        "choices": 53,
+        "correct": 22
+      },
+      "most complete grammar": {
+        "choices": 62,
+        "correct": 10
+      },
+      "most technical terms": {
+        "choices": 317,
+        "correct": 107
+      },
+      "most punctuation": {
+        "choices": 0,
+        "correct": 0
+      },
+      "unique exception": {
+        "choices": 0,
+        "correct": 0
+      },
+      "most specific": {
+        "choices": 6,
+        "correct": 3
+      },
+      "most moderate number": {
+        "choices": 7,
+        "correct": 3
+      },
+      "most similar": {
+        "choices": 192,
+        "correct": 30
+      },
+      "most different": {
+        "choices": 192,
+        "correct": 69
+      },
+      "random": {
+        "choices": 400,
+        "correct": 95
+      }
+    }
+  },
+  "solution-scoping-questions": {
+    "questions": 400,
+    "withoutIntent": 399,
+    "withEvidence": 400,
+    "withBlindReview": 1,
+    "statuses": {
+      "pending": 400
+    },
+    "types": {
+      "evidence-interpretation": 1,
+      "unclassified": 399
+    },
+    "rules": {
+      "QQ004 Review": 1,
+      "QQ005 Warning": 15,
+      "QQ006 Warning": 3,
+      "QQ009 Warning": 32,
+      "QQ010 Warning": 4,
+      "QQ013 Warning": 1,
+      "QQ015 Warning": 2,
+      "QQ020 Review": 5,
+      "QQ022 Review": 35,
+      "QQ023 Review": 5,
+      "QQ026 Review": 3,
+      "QQ033 Review": 5
+    },
+    "words": {
+      "setup": 5805,
+      "question": 3179,
+      "answers": 3170,
+      "explanation": 11979
+    },
+    "guesses": {
+      "longest": {
+        "choices": 395,
+        "correct": 125
+      },
+      "shortest": {
+        "choices": 395,
+        "correct": 72
+      },
+      "most qualified": {
+        "choices": 47,
+        "correct": 22
+      },
+      "least absolute": {
+        "choices": 96,
+        "correct": 36
+      },
+      "most complete grammar": {
+        "choices": 69,
+        "correct": 9
+      },
+      "most technical terms": {
+        "choices": 267,
+        "correct": 76
+      },
+      "most punctuation": {
+        "choices": 8,
+        "correct": 3
+      },
+      "unique exception": {
+        "choices": 0,
+        "correct": 0
+      },
+      "most specific": {
+        "choices": 14,
+        "correct": 3
+      },
+      "most moderate number": {
+        "choices": 23,
+        "correct": 11
+      },
+      "most similar": {
+        "choices": 149,
+        "correct": 41
+      },
+      "most different": {
+        "choices": 149,
+        "correct": 33
+      },
+      "random": {
+        "choices": 400,
+        "correct": 90
+      }
+    }
+  },
+  "system-design-questions": {
+    "questions": 400,
+    "withoutIntent": 400,
+    "withEvidence": 400,
+    "withBlindReview": 0,
+    "statuses": {
+      "pending": 400
+    },
+    "types": {
+      "unclassified": 400
+    },
+    "rules": {
+      "QQ004 Review": 3,
+      "QQ004 Warning": 1,
+      "QQ005 Warning": 10,
+      "QQ006 Warning": 14,
+      "QQ007 Warning": 2,
+      "QQ009 Warning": 40,
+      "QQ010 Warning": 15,
+      "QQ013 Warning": 2,
+      "QQ015 Warning": 26,
+      "QQ017 Review": 2,
+      "QQ020 Review": 11,
+      "QQ033 Review": 3
+    },
+    "words": {
+      "setup": 5330,
+      "question": 1917,
+      "answers": 4052,
+      "explanation": 22589
+    },
+    "guesses": {
+      "longest": {
+        "choices": 400,
+        "correct": 190
+      },
+      "shortest": {
+        "choices": 400,
+        "correct": 69
+      },
+      "most qualified": {
+        "choices": 35,
+        "correct": 12
+      },
+      "least absolute": {
+        "choices": 73,
+        "correct": 33
+      },
+      "most complete grammar": {
+        "choices": 79,
+        "correct": 14
+      },
+      "most technical terms": {
+        "choices": 299,
+        "correct": 121
+      },
+      "most punctuation": {
+        "choices": 5,
+        "correct": 3
+      },
+      "unique exception": {
+        "choices": 3,
+        "correct": 0
+      },
+      "most specific": {
+        "choices": 9,
+        "correct": 6
+      },
+      "most moderate number": {
+        "choices": 3,
+        "correct": 0
+      },
+      "most similar": {
+        "choices": 221,
+        "correct": 34
+      },
+      "most different": {
+        "choices": 221,
+        "correct": 108
+      },
+      "random": {
+        "choices": 400,
+        "correct": 103
+      }
+    }
+  },
+  "systems-integration-questions": {
+    "questions": 400,
+    "withoutIntent": 399,
+    "withEvidence": 400,
+    "withBlindReview": 1,
+    "statuses": {
+      "pending": 400
+    },
+    "types": {
+      "practical-application": 1,
+      "unclassified": 399
+    },
+    "rules": {
+      "QQ005 Warning": 11,
+      "QQ006 Warning": 4,
+      "QQ007 Warning": 1,
+      "QQ009 Warning": 41,
+      "QQ010 Warning": 30,
+      "QQ012 Review": 1,
+      "QQ017 Review": 3,
+      "QQ020 Review": 2,
+      "QQ022 Review": 28,
+      "QQ023 Review": 2,
+      "QQ026 Review": 2,
+      "QQ033 Review": 10
+    },
+    "words": {
+      "setup": 6152,
+      "question": 3266,
+      "answers": 3506,
+      "explanation": 12357
+    },
+    "guesses": {
+      "longest": {
+        "choices": 396,
+        "correct": 182
+      },
+      "shortest": {
+        "choices": 396,
+        "correct": 55
+      },
+      "most qualified": {
+        "choices": 77,
+        "correct": 25
+      },
+      "least absolute": {
+        "choices": 120,
+        "correct": 38
+      },
+      "most complete grammar": {
+        "choices": 83,
+        "correct": 8
+      },
+      "most technical terms": {
+        "choices": 321,
+        "correct": 93
+      },
+      "most punctuation": {
+        "choices": 2,
+        "correct": 2
+      },
+      "unique exception": {
+        "choices": 1,
+        "correct": 0
+      },
+      "most specific": {
+        "choices": 57,
+        "correct": 18
+      },
+      "most moderate number": {
+        "choices": 25,
+        "correct": 12
+      },
+      "most similar": {
+        "choices": 156,
+        "correct": 46
+      },
+      "most different": {
+        "choices": 156,
+        "correct": 28
+      },
+      "random": {
+        "choices": 400,
+        "correct": 84
+      }
+    }
+  },
+  "vibe-coding-questions": {
+    "questions": 400,
+    "withoutIntent": 395,
+    "withEvidence": 400,
+    "withBlindReview": 6,
+    "statuses": {
+      "pending": 400
+    },
+    "types": {
+      "evidence-interpretation": 1,
+      "practical-application": 3,
+      "prediction": 1,
+      "unclassified": 395
+    },
+    "rules": {
+      "QQ004 Review": 1,
+      "QQ004 Warning": 1,
+      "QQ005 Warning": 13,
+      "QQ006 Warning": 2,
+      "QQ007 Warning": 10,
+      "QQ009 Warning": 22,
+      "QQ010 Warning": 22,
+      "QQ012 Review": 13,
+      "QQ017 Review": 15,
+      "QQ020 Review": 2,
+      "QQ022 Review": 1,
+      "QQ023 Review": 8,
+      "QQ033 Review": 20
+    },
+    "words": {
+      "setup": 6570,
+      "question": 3100,
+      "answers": 3849,
+      "explanation": 15970
+    },
+    "guesses": {
+      "longest": {
+        "choices": 392,
+        "correct": 165
+      },
+      "shortest": {
+        "choices": 392,
+        "correct": 59
+      },
+      "most qualified": {
+        "choices": 60,
+        "correct": 21
+      },
+      "least absolute": {
+        "choices": 91,
+        "correct": 37
+      },
+      "most complete grammar": {
+        "choices": 60,
+        "correct": 5
+      },
+      "most technical terms": {
+        "choices": 310,
+        "correct": 100
+      },
+      "most punctuation": {
+        "choices": 25,
+        "correct": 13
+      },
+      "unique exception": {
+        "choices": 1,
+        "correct": 0
+      },
+      "most specific": {
+        "choices": 37,
+        "correct": 11
+      },
+      "most moderate number": {
+        "choices": 56,
+        "correct": 21
+      },
+      "most similar": {
+        "choices": 174,
+        "correct": 35
+      },
+      "most different": {
+        "choices": 174,
+        "correct": 48
+      },
+      "random": {
+        "choices": 400,
+        "correct": 104
+      }
+    }
+  }
+}

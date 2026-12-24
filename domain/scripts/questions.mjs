@@ -6,33 +6,20 @@
 //
 // docs/question-quality/commands.md lists the commands, their targets and their exit codes. This
 // file holds no check. It gives the targets and the flags to the script of each check.
-import { execFile } from 'node:child_process';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import process from 'node:process';
-import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
 import { parseBanks } from '../../.claude/skills/evidence-based-practice-questions/scripts/validate-ledger.mjs';
 import { changedFiles, defaultReference, mergeBase } from './bank-history.mjs';
 import { isRuleChanged, skillsToCheck } from './changes.mjs';
+import { REPOSITORY, runScript as run } from './run-script.mjs';
 
-const REPOSITORY = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 const SKILLS = '.claude/skills';
 const LEDGERS = 'docs/research/practice';
 const TS_NODE = ['domain/node_modules/ts-node/dist/bin.js', '--transpile-only', '--project', 'domain/scripts/tsconfig.json'];
 
 const passed = output => ({ exitCode: 0, output });
-
-function run(...command) {
-    return new Promise(resolve => {
-        // Node warns on each TypeScript module of `domain`, and the warning is not about the questions.
-        execFile(process.execPath, ['--disable-warning=MODULE_TYPELESS_PACKAGE_JSON', ...command], { cwd: REPOSITORY, maxBuffer: 256 * 1024 * 1024 }, (error, output, errors) => {
-            // The code of an error that is not an exit code, such as ENOENT, is a text.
-            const failed = Number.isSafeInteger(error?.code) ? error.code : 2;
-            resolve({ exitCode: error ? failed : 0, output, errors });
-        });
-    });
-}
 
 const inRepository = target => path.relative(REPOSITORY, path.resolve(target)).replaceAll('\\', '/');
 const isInside = (file, places) => places.some(place => file === place || file.startsWith(`${place}/`));
@@ -73,6 +60,7 @@ const CHECKS = {
         return run(`${SKILLS}/sharpening-quiz-questions/scripts/validate-question-skills.mjs`, ...(targets.length > 0 ? targets : skills), ...(json ? ['--json'] : []));
     },
     'review:blind': options => run('domain/scripts/review-questions.mjs', ...options.targets, ...flags(options), '--batch', options.batch, ...(options.again ? ['--again'] : [])),
+    'report': options => run('domain/scripts/question-report.mjs', ...options.targets, ...flags(options)),
     'regression': ({ targets, changed, json }) => {
         if (changed && !isRuleChanged(changed)) {return passed('No rule changed\n');}
         return run('domain/scripts/measure-rules.mjs', ...targets, ...(json ? ['--json'] : []));
@@ -104,6 +92,7 @@ const COMMANDS = {
     'review:blind': () => [['blind review', CHECKS['review:blind']]],
     'guessability': () => [['guesses', CHECKS.guesses]],
     'regression': () => [['regression', CHECKS.regression]],
+    'report': () => [['report', CHECKS.report]],
     'check': options => [
         ['rules', () => CHECKS.rules(asText(options))],
         ['guesses', () => CHECKS.guesses(asText(options))],
@@ -117,7 +106,7 @@ const COMMANDS = {
 };
 
 // One check of one command prints as the script prints it, so `--json` is the JSON of that script.
-const WITH_OWN_OUTPUT = new Set(['lint', 'validate-skills', 'review:blind', 'guessability', 'regression']);
+const WITH_OWN_OUTPUT = new Set(['lint', 'validate-skills', 'review:blind', 'guessability', 'regression', 'report']);
 
 /**
 Runs the checks four at a time, because each one is a process of its own.

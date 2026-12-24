@@ -19,7 +19,7 @@ const readJson = file => JSON.parse(readFileSync(file, 'utf8'));
 const readIf = file => existsSync(file) ? readJson(file) : undefined;
 
 /**
-The verdicts of a folder. The skill reads only the reviews of the present brief, so a review of an
+The verdicts of a folder, with the points of each dimension. The skill reads only the reviews of the present brief, so a review of an
 older brief counts with the verdicts that the skill stored at that time.
 */
 async function verdictsOf(folder, results) {
@@ -27,8 +27,9 @@ async function verdictsOf(folder, results) {
         const stored = readIf(path.join(folder, 'verdicts.json'));
         return stored?.promptVersion === results.promptVersion ? stored.verdicts : [];
     }
-    const { problems, record } = await verdictFolder(folder);
-    return problems.length > 0 ? [] : record.verdicts;
+    const { problems, record, scores } = await verdictFolder(folder);
+    const dimensionsOf = position => scores.scores.find(one => one.position === position).dimensions;
+    return problems.length > 0 ? [] : record.verdicts.map(one => ({ ...one, dimensions: dimensionsOf(one.position) }));
 }
 
 /**
@@ -130,7 +131,7 @@ export function statusesOf(questions, { reviews, claimsOf, explanations }) {
         const last = own.findLast(one => one.isFinished);
         const common = { question, hasEvidence: claims.length > 0, unfinished: own.findLast(one => !one.isFinished)?.folder };
         if (last) {
-            return { ...common, ...finished(last, raw, claims, explanations), isReviewed: true, promptVersion: last.promptVersion, folder: last.folder, questionKey: last.questionKey };
+            return { ...common, ...finished(last, raw, claims, explanations), isReviewed: true, promptVersion: last.promptVersion, folder: last.folder, questionKey: last.questionKey, dimensions: last.verdict?.dimensions };
         }
         const why = places.has(place) ? 'its words changed after the review' : 'no blind review of it is finished';
         return { ...common, status: 'pending', why, isReviewed: false };

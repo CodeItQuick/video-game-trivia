@@ -29,7 +29,8 @@ Put `--` before the targets and the flags, because npm keeps the flags that come
 | `questions:review:blind` | `domain/scripts/review-questions.mjs`, which runs `blind-questions.ts` | A bank | Never. It prepares work for agents |
 | `questions:guessability` | `domain/scripts/guess-keys.mjs` | A bank | Never. The report is work for a person |
 | `questions:regression` | `domain/scripts/measure-rules.mjs` | A rule file or the folder of the rules | A rule lost a defect, or flags a good question that it did not flag before |
-| `questions:check` | All of the above, and `check-questions.ts` | A bank | One of the checks exits 1 |
+| `questions:report` | `domain/scripts/question-report.mjs` | A bank | Never. The report is no gate |
+| `questions:check` | Each command above but the report, and `check-questions.ts` | A bank | One of the checks exits 1 |
 
 With `--changed`, `questions:validate-skills` reads only the changed skills, and
 `questions:regression` runs only when a rule changed. The citations and the wiring are always checked whole.
@@ -63,6 +64,17 @@ points of the evidence away until that review runs.
 
 `questions:check` lists each new or changed question that is pending. That list does not fail the check, because
 the review comes after the checks.
+
+## The report and the baseline
+
+`questions:report` joins the results of the rules, the guesses and the reviews to one page for all banks.
+It gives the review status of the questions, the mean score of each dimension, the defects by rule, the
+assessment types, the guesses, the words, the evidence, and one line for each bank. It changes no bank file.
+
+[bank-baseline.json](bank-baseline.json) holds the counts of each bank on 2026-12-24, before any question
+of E103 changed. The report lists each count that is different now. It compares whole banks only, so a file or
+`--changed` gives no comparison. `node domain/scripts/question-report.mjs --save` writes a new baseline.
+Save one only when a round of changes ends, because the old numbers are then only in git.
 
 ## Exit codes
 
