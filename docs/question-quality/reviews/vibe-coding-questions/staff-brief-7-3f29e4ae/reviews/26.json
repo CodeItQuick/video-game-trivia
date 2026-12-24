@@ -1,0 +1,36 @@
+{
+  "questionKey": "MADobFZV4GDK",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A quarter of the generated cloud templates deployed on the first and only try. The colleague concludes that the model is unable to produce the rest. Which unmeasured figure shows if that conclusion is true?",
+  "inferredObjective": "The player distinguishes a first-attempt success rate from what a model achieves when it gets the deployment error and can try again.",
+  "givenInformation": [
+    "The model wrote 150 cloud templates.",
+    "Each template was deployed one time, exactly as the model wrote it.",
+    "About 25 percent deployed without an error.",
+    "The colleague says that this model cannot produce the others, so engineers must write them by hand."
+  ],
+  "explanationOnly": ["The number of templates, 150"],
+  "selectedAnswer": "D",
+  "selectedReason": "The test measured one attempt without feedback. \"Cannot produce\" is a claim about all attempts of this model. The success rate after the model sees the error and corrects the template tests that claim directly.",
+  "confidence": 0.97,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "The model got no error message and no second attempt in the test.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "A failed deployment returns an error that a model can use for a correction.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The question asks if handwritten templates are really better than generated ones.", "answer": "C", "removedByText": true, "resolvedBy": "The question points at the other templates, and the claim about them is that this model cannot produce them." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "A syntax check separates broken files from files with small configuration faults, so it shows how near the failures were.", "assumptions": ["A file with valid syntax counts as a template that the model can produce."], "contradictsScenario": false, "standing": "wrong", "reason": "Valid syntax does not mean that a template deploys, so the number does not show if the model can reach a working template.", "resolvedBy": "" },
+    { "answer": "B", "argument": "If a newer model succeeds, engineers do not need to write the templates by hand.", "assumptions": ["The claim is about AI models in general."], "contradictsScenario": true, "standing": "wrong", "reason": "The colleague speaks of \"this model\", and a result of another model does not test that.", "resolvedBy": "" },
+    { "answer": "C", "argument": "The conclusion sends the work to engineers, and their own first-attempt rate can also be low.", "assumptions": ["The disputed part is the quality of the work of the engineers."], "contradictsScenario": false, "standing": "wrong", "reason": "It gives a fair baseline for 25 percent, but it leaves open if the model can produce the failed templates.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Real work with a model includes the error and a retry, and this is the condition that the test left out.", "assumptions": ["The team can return the deployment error to the model."], "contradictsScenario": false, "standing": "defensible", "reason": "A high share disproves \"cannot produce\", and a share near 25 percent supports it.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [],
+  "verdict": "keep"
+}

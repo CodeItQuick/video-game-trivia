@@ -1,0 +1,35 @@
+{
+  "questionKey": "H717HRqUeQCK",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "The manager compares the failure rate of vibe-coded and hand-written apps, but has only stories about the first kind. Which data would check the claim?",
+  "inferredObjective": "The player sees that a comparative claim needs a comparison group and a measure of the claimed outcome.",
+  "givenInformation": [
+    "There are 500 first-hand accounts, all from people who vibe code.",
+    "Most accounts call the app fast to build, unreliable and hard to change.",
+    "The manager claims that vibe-coded apps fail more often than hand-written apps."
+  ],
+  "explanationOnly": [
+    "People with strong experiences are more likely to publish an account."
+  ],
+  "selectedAnswer": "D",
+  "selectedReason": "The claim is about how often two kinds of app fail. Only failure counts from similar apps of both kinds measure that outcome with a comparison group.",
+  "confidence": 0.97,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "The counts cover equal periods and use for both kinds.", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" },
+    { "text": "A rating by a builder is an opinion and not a count of failures.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Counts replace opinions with facts for the very apps that the manager talks about.", "assumptions": ["The rate of hand-written apps is known"], "contradictsScenario": false, "standing": "wrong", "reason": "No figure for hand-written apps exists in the data, so more often cannot be tested.", "resolvedBy": "" },
+    { "answer": "B", "argument": "A second sample of 500 shows if the pattern repeats.", "assumptions": ["The problem is sample size"], "contradictsScenario": false, "standing": "wrong", "reason": "It repeats both weaknesses: one kind of app and self-reported quality.", "resolvedBy": "" },
+    { "answer": "C", "argument": "It adds the missing group, and a builder knows how reliable the app is.", "assumptions": ["Builders of both kinds rate on the same scale"], "contradictsScenario": false, "standing": "wrong", "reason": "The two groups of builders can have different expectations, and the claim is about failures, which can be counted directly.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Same kind of app, two methods of construction, one measured outcome: this is the claim as a test.", "assumptions": ["Similar apps have similar use"], "contradictsScenario": false, "standing": "defensible", "reason": "It has the comparison group and the outcome that the manager names.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [],
+  "verdict": "keep"
+}

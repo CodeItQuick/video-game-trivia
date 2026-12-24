@@ -1,0 +1,15 @@
+{
+  "explanationKey": "uxnsf3yaV3br",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "a",
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "It states that \"a forecast of a few points is unsafe\" because first-try rates of frontier models ran from 11.7 to 67.7 percent. The note that the cheaper model can be close keeps the forecast unproven and does not make it safe.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It treats the list of leading models, the forecast of a few points, the specification and the old repositories, all of which the player sees. The benchmark figures are clearly from E2E-SWE.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "The wide spread among 13 frontier models on whole repositories is the reason why \"a place on a list of leading models does not promise a similar rate\".", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "It says \"Similar scores on short tasks do not promise similar rates on a whole repository\", and the spread on whole repositories before it shows why short-task scores are the wrong basis.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The benchmark is named and gets only the range that the evidence holds. The judgment follows with \"So\", and the sentence on short tasks says what scores do not promise, without a claim that the benchmark measured short tasks.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It gives the year, the one benchmark and the 13 models, and it warns that the cheaper model \"can also be close to your present one\", so the player does not read the range as a predicted drop. The other studies in the boundary are not used.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns to measure the cheaper model \"on your own specifications before the switch\".", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup gives the whole-repository task, the list of leading models and the forecast. That a model does not learn from old repositories by itself is subject knowledge, not a scenario fact.", "suggestedFix": "" }
+  ]
+}

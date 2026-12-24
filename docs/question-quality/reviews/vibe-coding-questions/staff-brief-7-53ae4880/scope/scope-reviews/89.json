@@ -1,0 +1,100 @@
+{
+  "questionKey": "f8uhMqKWrEd5",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Students in a first programming course who can use an AI assistant.",
+      "inEvidence": "15 CS1 students with ChatGPT, and students in a Replit think-aloud study.",
+      "standing": "match",
+      "explanation": "A first programming course is the CS1 group of the boundary.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "Students solve exercises with the assistant, and some hand in programs that run but give wrong results.",
+      "inEvidence": "Novices with an AI assistant hand over the task and rarely verify the solution that comes back.",
+      "standing": "match",
+      "explanation": "Work on course tasks with an assistant is the studied situation. The wrong programs are a detail of the scenario and not a finding that the question asserts.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "A feature that must work for students with the typical habits of beginners finds the wrong programs.",
+      "inEvidence": "The habit was measured: novices \"rarely verify the solution\". No feature was tested.",
+      "standing": "match",
+      "explanation": "The question does not report a measured effect of a feature. It asks which feature works without a check by the student, and the measured habit decides that.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Students do not start a check on their own, so the check must start by itself at the hand-in.",
+      "inEvidence": "Novices rarely verify what the assistant returns.",
+      "standing": "match",
+      "explanation": "The button, the help page and the tests in the text all need an action that the finding says is rare. The answer needs none.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "Only beginners in a course are described.",
+      "inEvidence": "A small study of 15 students, with about a third of cases pasting the full task, and one think-aloud study.",
+      "standing": "match",
+      "explanation": "The question does not extend the habit to professionals and gives no rate. The small sample does not change which feature is independent of the habit.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "\"Many beginners have typical habits with an AI assistant\".",
+      "inEvidence": "Moderate grade, with \"often\" and \"rarely\" in the claim.",
+      "standing": "match",
+      "explanation": "\"Many\" and \"typical\" have the same strength as \"often\" and \"rarely\".",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "observational",
+    "basis": "\"15 CS1 students with ChatGPT in 2024, about a third of cases pasting the full task, and a 2025 Replit think-aloud study of students\""
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "An automatic test run finds wrong programs.",
+      "inEvidence": "Observed habits of novices with an assistant.",
+      "severity": "none",
+      "explanation": "The question does not say that the assistant causes the habits or the wrong programs. The habit is only a condition that the feature must handle.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "The feature must work for the students with the habits.",
+      "inEvidence": "Novices as a group often skip verification.",
+      "severity": "none",
+      "explanation": "The setup limits the case to students who have the habits. It does not claim that each student has them.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "\"Many beginners\" and \"some hand in programs\".",
+      "inEvidence": "Novices \"often\" hand over the task and \"rarely\" verify.",
+      "severity": "none",
+      "explanation": "The frequent habit stays a frequent habit and does not become a rule for all.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "No reason is given for one wrong program.",
+      "inEvidence": "A study of student behavior, without a benchmark of systems.",
+      "severity": "none",
+      "explanation": "The question asks for a feature and not for the reason of a failure.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "An unnamed AI assistant in a first course.",
+      "inEvidence": "ChatGPT in one study and Replit in the other, both with students.",
+      "severity": "none",
+      "explanation": "The finding about students is applied to students, and two different tools are behind it.",
+      "suggestedFix": ""
+    }
+  ]
+}

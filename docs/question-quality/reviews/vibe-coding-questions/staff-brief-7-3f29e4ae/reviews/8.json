@@ -1,0 +1,42 @@
+{
+  "questionKey": "x1P3GJlX6Eni",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A proposal claims research support for four benefits of vibe coding. Which benefit does the research published by early 2026 hardly cover?",
+  "inferredObjective": "The player knows that studies of vibe coding cover early work such as prototypes and ideas, and leave long-term change and maintenance mostly unstudied.",
+  "givenInformation": [
+    "The time is early 2026",
+    "The team wants to vibe code an order system",
+    "Vibe coding here means that people describe the system and accept the code with little review",
+    "The proposal makes four promises and claims support from published studies for each one"
+  ],
+  "explanationOnly": [],
+  "selectedAnswer": "B",
+  "selectedReason": "Published work on vibe coding concentrates on prototypes, idea exploration and early feedback. Evidence about later changes to a system that was built this way is thin.",
+  "confidence": 0.95,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "Studies of vibe coding up to early 2026 say little about long-term maintenance.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The same studies do cover the use of vibe coding to explore several designs.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "A trial version of an order system is more complex than the small apps in most studies, so the evidence transfers badly.", "assumptions": ["Only studies of order systems count"], "contradictsScenario": false, "standing": "wrong", "reason": "A fast first version from an idea is the most reported benefit of vibe coding.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Most studies watch short sessions or first builds, so they cannot show how the code accepts new order rules months later.", "assumptions": ["Few studies follow a system over time"], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only promise about life after the first build, where the published evidence is thin.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Studies report fast prototypes, but a side-by-side comparison of several designs is a narrower claim with less direct data.", "assumptions": ["Reports of design exploration do not count as support"], "contradictsScenario": false, "standing": "edge-case", "reason": "Exploration of alternatives is a reported use of vibe coding, so the evidence is better here than for later rule changes.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Studies look at developers more than at customers, so the value of an early demonstration is less certain.", "assumptions": ["The promise is about customer value"], "contradictsScenario": false, "standing": "wrong", "reason": "The promise is only that a clickable version exists early, and that is the known strength of the method.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "answers",
+      "category": "distractor-quality",
+      "severity": "major",
+      "explanation": "A (\"a first trial version\"), C (\"several screen designs\") and D (\"a clickable version to customers early\") all describe early prototypes, and A and D are almost one promise. B alone speaks of \"later\". A person with some knowledge knows that prototypes are the usual strength of vibe coding and drops A and D at once. Only C stays as a wrong answer that this person can pick, and B is visible as the odd one out.",
+      "recommendation": "Replace A or D with a promise that is not about a prototype, that sounds doubtful, and that published studies of vibe coding do cover."
+    }
+  ],
+  "verdict": "reword"
+}

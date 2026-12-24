@@ -1,0 +1,230 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "staff.ts",
+  "promptVersion": "evidence-scope-brief-2",
+  "withoutClaim": [],
+  "results": [
+    {
+      "position": 50,
+      "questionKey": "bBBY7hToJXOe",
+      "claimIds": [
+        "vibe_coding-44"
+      ],
+      "design": {
+        "kind": "benchmark",
+        "basis": "\"FullStack-Bench with frontend, backend and database tests, 2026, and six app builder platforms in 2026\""
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 51,
+      "questionKey": "hTViTu6PWKP2",
+      "claimIds": [
+        "vibe_coding-65"
+      ],
+      "design": {
+        "kind": "benchmark",
+        "basis": "\"300 artifacts from three coding agents across Python, JavaScript and Java\", with a score of \"68.3 percent of artifacts ran out of the box in a clean environment\""
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 52,
+      "questionKey": "zQIM4DeiviWx",
+      "claimIds": [
+        "vibe_coding-06"
+      ],
+      "design": {
+        "kind": "observational",
+        "basis": "\"A 2025 grey literature review of 101 practitioner sources, a 2025 Replit think-aloud study with students, and a 2025 hackathon observing limited engagement\""
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 54,
+      "questionKey": "N6Iyq4kcn5ON",
+      "claimIds": [
+        "vibe_coding-72"
+      ],
+      "design": {
+        "kind": "observational",
+        "basis": "\"A 2024 qualitative study of 22 analysts\" and \"a 2024 formative study of 8 users\""
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 64,
+      "questionKey": "DtHqSDeb6AzR",
+      "claimIds": [
+        "vibe_coding-10"
+      ],
+      "design": {
+        "kind": "observational",
+        "basis": "\"A 2026 survey of 85 users with 39 interviews, a 2025 hackathon, and a 2026 first-person account\""
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": [
+        {
+          "kind": "cause",
+          "inQuestion": "The work of the developer \"most likely explains\" why app A is still in use.",
+          "inEvidence": "A dependence on technical expertise that surveys, interviews and accounts report. No study compared apps with and without a developer.",
+          "severity": "minor",
+          "explanation": "\"Explains why\" gives a cause, and the design does not test one. But the claim says that maintenance is \"dependent on technical expertise\", so a player who learns the exact finding also plans for a developer.",
+          "suggestedFix": "Ask \"Which step of owner A agrees best with what users report about apps that stay in use?\""
+        }
+      ]
+    },
+    {
+      "position": 75,
+      "questionKey": "TZysmuRpMOTc",
+      "claimIds": [
+        "vibe_coding-71"
+      ],
+      "design": {
+        "kind": "mixed",
+        "basis": "\"Four small within-subjects studies from 2023 to 2025\", and \"a 2025 survey in which step formatting helped business users only partly\""
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 78,
+      "questionKey": "pjsnqNjQalGp",
+      "claimIds": [
+        "vibe_coding-61"
+      ],
+      "design": {
+        "kind": "observational",
+        "basis": "\"2,636 sessions from 917 introductory students in a 2026 prompt-centered course with injected bugs\". The bugs were injected, but the words name no assignment of students to the two fault types"
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 81,
+      "questionKey": "TM0rRcI1ulGX",
+      "claimIds": [
+        "vibe_coding-80"
+      ],
+      "design": {
+        "kind": "benchmark",
+        "basis": "\"DPIaC-Eval with 153 cloud scenarios in 2025, and FDE-Bench with 136 Docker, Compose and Kubernetes tasks\""
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 89,
+      "questionKey": "f8uhMqKWrEd5",
+      "claimIds": [
+        "vibe_coding-45"
+      ],
+      "design": {
+        "kind": "observational",
+        "basis": "\"15 CS1 students with ChatGPT in 2024, about a third of cases pasting the full task, and a 2025 Replit think-aloud study of students\""
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 90,
+      "questionKey": "aqo+igsHa8Fw",
+      "claimIds": [
+        "vibe_coding-73"
+      ],
+      "design": {
+        "kind": "observational",
+        "basis": "\"A 2026 analysis of 300 LLM-generated UIs, and a 2025 evaluation of ChatGPT and Claude output in which expert review found semantic structure barriers\""
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 91,
+      "questionKey": "mjBu+Dvgk664",
+      "claimIds": [
+        "vibe_coding-74"
+      ],
+      "design": {
+        "kind": "benchmark",
+        "basis": "\"One 2026 molecular dynamics evaluation of eight state-of-the-art models, a 2025 benchmark of open-source LLMs writing scientific analysis code\""
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 92,
+      "questionKey": "n8caJuUAkHX6",
+      "claimIds": [
+        "vibe_coding-76"
+      ],
+      "design": {
+        "kind": "benchmark",
+        "basis": "\"A 2026 benchmark of 102 AI-generated web applications with mainstream vision-language models, and a 2025 agent-based tester on 120 human-built academic websites\""
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 100,
+      "questionKey": "Jj58Nff7x8y2",
+      "claimIds": [
+        "vibe_coding-103"
+      ],
+      "design": {
+        "kind": "unknown",
+        "basis": "\"One 2026 paper with four studies of seven mobile UI types, with ChatGPT, Sabiá and GitHub Copilot\" does not say how the conditions were assigned."
+      },
+      "passes": false,
+      "flags": [
+        {
+          "aspect": "conditions",
+          "inQuestion": "A colleague sends finished screens back to the model with \"improve the accessibility\", and the answer speaks of \"changes for accessibility\" in general.",
+          "inEvidence": "\"Explicit requests for accessibility often added problems\". The boundary does not say if the request was part of the first prompt or a later request to change a finished screen.",
+          "standing": "wider",
+          "explanation": "The request to the model fits the finding. But the answer names all changes for accessibility, also those of a developer after an audit, and the evidence covers only explicit requests to AI models. The missing fact is whether the paper studied requests to revise existing screens.",
+          "suggestedFix": "Change the answer to \"It is an outdated number, because a request to an AI model for accessibility often adds faults\"."
+        }
+      ],
+      "overstated": [],
+      "notes": [
+        {
+          "kind": "generalization",
+          "inQuestion": "\"Changes for accessibility often add faults\", without the agent of the change.",
+          "inEvidence": "Explicit requests to ChatGPT, Sabiá and GitHub Copilot.",
+          "severity": "minor",
+          "explanation": "The words include changes by people, which the evidence did not study. The setup shows a change by a model, so most players read it that way and still repeat the audit.",
+          "suggestedFix": "Name the model in the answer: \"because a request to an AI model for accessibility often adds faults\"."
+        }
+      ]
+    }
+  ]
+}

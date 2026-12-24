@@ -1,0 +1,60 @@
+{
+  "questionKey": "DtHqSDeb6AzR",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Two non-programmers had the same outages and the same broken data connection after each update, and the AI tool could not repair them. Owner A did one more thing and the app survived. What was it?",
+  "inferredObjective": "The player knows that a prompt-built app in production needs continuous engineering work, and that more prompts or more capacity do not replace it.",
+  "givenInformation": [
+    "Neither owner can program.",
+    "Both used the same cloud tool, and both prototypes worked in its preview.",
+    "Both released apps often went offline.",
+    "Each update broke the connection to the stored bookings.",
+    "Repairs through the AI tool failed for both.",
+    "Owner B gave up after two months.",
+    "Owner A took one more step, and app A is in use after a year."
+  ],
+  "explanationOnly": [
+    "The difference between a prototype environment and a production environment.",
+    "The real cases on which the two owners are based."
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "Both problems are operation and deployment faults that the owner and the AI tool could not repair. Only a person with the skill can remove both and keep them away through later updates.",
+  "confidence": 0.95,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "The owner and the AI tool cannot repair the two problems.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "A developer can repair hosting faults and a broken database connection.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The limits of the current plan do not cause both problems.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The outages come from the limits of a small plan, so more capacity removes them.", "answer": "B", "removedByText": true, "resolvedBy": "The setup says that each update also broke the connection to the stored bookings, and more capacity does not explain that." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "A developer finds the cause of both faults, repairs the release process and reacts when the app fails again.", "assumptions": ["The developer has access to the app and its hosting"], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only step that addresses both problems and supplies the skill that the owner and the tool lack.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Small plans put apps to sleep and limit database connections, so a larger plan can stop the outages.", "assumptions": ["Plan limits cause the faults"], "contradictsScenario": false, "standing": "wrong", "reason": "A larger plan can help with the outages, but the connection breaks at each update, which points to configuration.", "resolvedBy": "" },
+    { "answer": "C", "argument": "A trial before each release finds a broken connection before the customers do.", "assumptions": ["The preview behaves like the released app"], "contradictsScenario": true, "standing": "wrong", "reason": "The prototypes worked well in the preview and failed after the release, so the preview does not show these faults. A trial also repairs nothing.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Customers stay with an app that gives them what they ask for.", "assumptions": ["The app is reliable enough to use"], "contradictsScenario": true, "standing": "wrong", "reason": "Each new feature is an update, and each update broke the connection. The outages also continue.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [
+    { "word": "most likely", "decidedBy": "Which step removes both stated problems", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "answers",
+      "category": "distractor-quality",
+      "severity": "major",
+      "explanation": "Only answer B attracts a person with some knowledge. \"New features that the customers asked for\" leaves the outages and the broken connection in place. \"A trial of each update in the preview\" does nothing for the outages, and the setup already says that the apps \"worked well in its preview\" and failed after the release.",
+      "recommendation": "Replace answer D with a step that seems to address both problems, for example a move of the same app to another host or a new build with another AI tool."
+    },
+    {
+      "part": "setup",
+      "category": "guess-resistance",
+      "severity": "minor",
+      "explanation": "\"Two shop owners who cannot program\" and \"asked the AI tool for repairs, without success\" together leave a person who can program as the obvious missing part, so a reader without software knowledge finds answer A.",
+      "recommendation": "Remove \"who cannot program\" from the setup, because the failed repairs already carry the needed fact."
+    }
+  ],
+  "verdict": "reword"
+}

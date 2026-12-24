@@ -1,0 +1,13 @@
+{
+  "questionKey": "AJKVyUKvv79M",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "Both objectives say that a yes to vibe coding does not show that a person never reads the code. The reviewer adds the strict and the loose meaning, which is the reason for the same distinction. The player shows what the idea does and does not cover, so conceptual understanding fits.",
+  "flags": [
+    {
+      "kind": "no-knowledge",
+      "explanation": "The blind reviewer marked the question as answerable without knowledge. The setup says that the survey \"does not define the term\", and the sentence to judge is about what the developers do, so \"Their habits\" follows from general reasoning.",
+      "suggestedFix": "Remove \"It does not define the term\" from the setup and show only the survey question, so that the player must know that the term covers different practices."
+    }
+  ]
+}

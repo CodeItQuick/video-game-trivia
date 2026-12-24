@@ -1,0 +1,15 @@
+{
+  "explanationKey": "tZhRXRRqu1Qo",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "a",
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"This topic addresses the missing context\" refers to how a model answers from the text that it gets, which is the marked topic.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It discusses the high general knowledge, the files that the chat does not hold, and each displayed topic in plain words.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It connects the fault to a wrong idea: the students \"write as if the model knows their files\", but a model has only its training and the text that it gets.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "\"Special phrases do not supply a missing file\" tells a player who chose the careful phrases why they leave the fault in place.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The findings on familiarity and on model knowledge match the evidence. The last sentence says that the studies \"do not prove that one lesson improves the prompts\", so the teaching choice reads as a conclusion.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "\"Three small studies of students\" gives the size and the population, and the text adds that they show only a link.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "A player learns to teach how the model uses its input when prompts omit context, and to put the needed material into the chat.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup already gives the high scores, the poor prompts and the references to files and decisions that are nowhere in the chat.", "suggestedFix": "" }
+  ]
+}

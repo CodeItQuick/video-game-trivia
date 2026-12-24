@@ -1,0 +1,86 @@
+{
+  "questionKey": "+/g2bAB2bhvz",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Success needed both the feature tests and the regression tests. If the regression tests are dropped for the same attempts, how can the count of 30 change, and why?",
+  "inferredObjective": "The player understands what regression tests add to a success criterion, and that a removed condition can only keep or raise the pass count.",
+  "givenInformation": [
+    "There are 100 feature requests, and 30 attempts succeed.",
+    "Success needs a pass in both groups.",
+    "Group 1 tests the new feature.",
+    "Group 2 holds the product tests that passed before the agent started.",
+    "The same attempts are scored again without group 2."
+  ],
+  "explanationOnly": [
+    "That the requests use everyday words."
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "Every earlier success still passes group 1. An attempt that built the feature but broke old behavior now also counts, so the number can only stay or grow.",
+  "confidence": 0.96,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    {
+      "text": "An agent can break tests that passed before it started.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "Group 1 gives the same results at the second scoring.",
+      "kind": "stated",
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The question follows only the 30 attempts that already succeeded, and these all stay successes.",
+      "answer": "D",
+      "removedByText": true,
+      "resolvedBy": "The answers speak of the number, all 100 attempts are scored again, and the reason in D is false."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "The second criterion is weaker. Attempts that failed only because of a regression become successes.",
+      "assumptions": ["Some failures can come from group 2 alone."],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "The direction and the reason both follow from the rule that both groups must pass.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "Old tests passed already, so they look like easy points. Without them only the difficult tests remain.",
+      "assumptions": ["The score adds up passed tests."],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The score is all-or-nothing per attempt, so the loss of a condition cannot turn a success into a failure.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "A less strict score raises the count, and unfinished work is a frequent reason for a failed attempt.",
+      "assumptions": ["Group 2 is the group that detects incomplete features."],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "Group 1 tests the new feature and still counts, so an incomplete feature continues to fail.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "Group 2 was green at the start, so it seems to measure the old state and not the work of the agent.",
+      "assumptions": ["The agent never breaks existing behavior."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "A pass before the start does not guarantee a pass after the change. Regressions are the reason to run these tests.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [],
+  "verdict": "keep"
+}

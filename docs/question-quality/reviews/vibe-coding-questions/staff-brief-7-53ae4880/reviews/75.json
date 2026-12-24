@@ -1,0 +1,42 @@
+{
+  "questionKey": "TZysmuRpMOTc",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A within-person test compared how many errors people find with raw code and with visible steps. Which of four statements claims something that this test does not support?",
+  "inferredObjective": "The player separates a result about how well people detect errors from a claim about how many errors the AI makes, and reads what a random order rules out.",
+  "givenInformation": [
+    "Each person used both displays in random order.",
+    "One display was raw code in a chat reply, the other was visible steps with results.",
+    "The analyses were equally difficult and had equally many errors.",
+    "On average, people found clearly more errors with the steps."
+  ],
+  "explanationOnly": [
+    "The name and the size of the study.",
+    "The term counterbalancing for the random order."
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "The test measured what people found, and the number of errors was held equal. It says nothing about how many errors an AI makes when it shows its steps.",
+  "confidence": 0.96,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "Both sets of analyses contained the same number of errors.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "A random order spreads the effect of practice over both displays.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "\"Clearly more\" means a difference that chance does not explain.", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The test did not report on practice, so a statement about practice goes further than the test.", "answer": "B", "removedByText": true, "resolvedBy": "The setup says that each person used the displays in random order." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "It moves from the errors that people detect to the errors that the AI produces, and the test fixed the second number.", "assumptions": ["The question asks for the unsupported statement"], "contradictsScenario": false, "standing": "defensible", "reason": "The number of errors was equal by design, so no result of the test can support this claim.", "resolvedBy": "" },
+    { "answer": "B", "argument": "No separate result for the first and the second display is given, so a careful reader can call this statement unproven.", "assumptions": ["The random order does not balance practice"], "contradictsScenario": true, "standing": "wrong", "reason": "The random order gives each display the same share of first and second places, so practice does not favor the steps. The statement stays inside the test.", "resolvedBy": "" },
+    { "answer": "C", "argument": "The test counted errors and did not report which ones people missed, so a claim about some errors can seem too specific.", "assumptions": ["A lower count can occur without harder detection"], "contradictsScenario": true, "standing": "wrong", "reason": "People found fewer errors in the raw code with equal difficulty and equal numbers, which is what harder to notice means here.", "resolvedBy": "" },
+    { "answer": "D", "argument": "It is a causal claim, and many comparisons support only a correlation.", "assumptions": ["The test was only an observation"], "contradictsScenario": true, "standing": "wrong", "reason": "The same people used both displays in random order with equal material, so the causal claim is supported.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [
+    { "word": "further", "decidedBy": "The evidence that the described test gives for each statement", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [],
+  "verdict": "keep"
+}

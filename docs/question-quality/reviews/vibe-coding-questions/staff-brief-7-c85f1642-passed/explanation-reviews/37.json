@@ -1,0 +1,15 @@
+{
+  "explanationKey": "5raLnv1InO/X",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "b",
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"A script that the parser accepts can still be scientifically wrong\" is the reason that the marked answer gives for the shortfall.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The loop, the parser errors, the 80 scripts and the lab are those of the setup. The 91 percent and the LAMMPS name are given as details of the evaluation and agree with \"about nine of ten\".", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It explains the stop rule: the loop \"stops as soon as the parser accepts a script\", so a well-formed script with wrong science leaves the loop unchanged.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A player who expects each attempt to improve the science reads that the loop \"returns nothing about the science\" and that such a script gets \"no new attempt\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The parser rate and the 1 of 80 result match the evidence. The judgment of the loop follows as an argument, and the text says that the evaluation \"did not test such a loop\".", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "One 2026 evaluation, eight models, the most complex prompt and \"molecular dynamics\" are all stated, which covers the domain limit of the evidence.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "\"The lab needs a check of the science\" tells the player what to add when a loop returns only form errors.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The content and the end of the loop come from the setup: it \"returns parser errors to the model until the parser accepts\". On repeated errors, the text says only that the case shows nothing about them.", "suggestedFix": "" }
+  ]
+}

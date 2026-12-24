@@ -1,0 +1,45 @@
+{
+  "questionKey": "/3FFnt+jiG/K",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A test compared SQL text alone with a screen of plain-word steps that staff can open and change. A colleague wants the steps without the ability to change them. Which condition did the test omit, so that its result does not support this cheaper screen?",
+  "inferredObjective": "The player sees that two features changed together in a test, so the result cannot be credited to one of them.",
+  "givenInformation": [
+    "The two groups are similar sales staff without SQL knowledge, and they checked the same queries.",
+    "The first group saw SQL and the result, and found about half of the errors.",
+    "The second group also saw steps in everyday words and was able to open and change each step. It found most of the errors.",
+    "The planned screen shows the steps as fixed text, for the same staff and the same AI model."
+  ],
+  "explanationOnly": ["The exact share of errors that each group found"],
+  "selectedAnswer": "D",
+  "selectedReason": "The second group got two things together: the steps and the control over them. The plan keeps only the steps. No group had that condition, so the gain can come from the control that the plan removes.",
+  "confidence": 0.98,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "The second group had both the steps and the ability to change them.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "Fixed text means that the staff cannot open or change a step.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "An effect of two combined features does not show the effect of one feature.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The question asks for any limit on how far the test result generalizes, for example to other models or users.", "answer": "B", "removedByText": true, "resolvedBy": "The setup says that the plan has the same staff and the same AI model." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Without queries written by people, the test does not show if generated queries are a good base for the sales staff at all.", "assumptions": ["The plan depends on a choice between generated and handwritten queries."], "contradictsScenario": true, "standing": "wrong", "reason": "The plan changes the screen, not the source of the queries. These staff also cannot write SQL.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Another model can make other kinds of errors, so a result from one model can fail to transfer.", "assumptions": ["The planned screen gets queries from another model."], "contradictsScenario": true, "standing": "wrong", "reason": "The setup keeps the same AI model for the plan.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Experts give an upper limit, which shows how many errors a reader can find at all.", "assumptions": ["The plan needs an upper limit, or it serves experts."], "contradictsScenario": true, "standing": "wrong", "reason": "The plan serves the same staff, and an expert score says nothing about fixed text.", "resolvedBy": "" },
+    { "answer": "D", "argument": "The fixed-text screen is exactly the condition that no group had, so its error rate is unknown.", "assumptions": ["Control over the steps can contribute to the errors that people find."], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only gap between the tested screen and the planned screen.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "secondReadWords": ["the control over them"],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "answers",
+      "category": "distractor-quality",
+      "severity": "major",
+      "explanation": "Fewer than two wrong answers can attract a person with some knowledge. The setup says \"the same staff and the same AI model\", which removes C and B directly. A asks who writes the queries, and the plan does not touch that. Only D mentions the steps, which are the subject of the plan.",
+      "recommendation": "Replace at least two wrong answers with gaps that concern the steps or the screen, for example a gap about the time that the staff needed or about their trust in the steps."
+    }
+  ],
+  "verdict": "reword"
+}

@@ -1,0 +1,15 @@
+{
+  "explanationKey": "MwKE7kjG2P81",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "b",
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"Only several sessions of the same developer show if a person stays in one group\" asks for the same data as the marked answer.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The two groups, the two percentages, the size of the change, the name of the agent and the experience are all displayed. The size of the dataset is background on the source.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It names the gap in the lead's claim: \"The groups are sessions and not people.\" The developer who delegates in the morning and writes by hand in the afternoon shows why the percentages cannot settle it.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "Years of experience is the tempting choice because it describes people. The text answers that it \"can describe two camps only after somebody shows that the camps exist\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The dataset is credited only with \"two large groups of sessions\". The developer with two habits is worded as a possibility with \"can\", and not as an observation.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It states one 2026 dataset, open-source sessions and the share of about 85 percent for Claude Code.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns to ask for repeated data on each person before a pattern in sessions becomes a claim about people.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup already says that the percentages count sessions and that the lead speaks of developers. The morning and afternoon case is an illustration.", "suggestedFix": "" }
+  ]
+}

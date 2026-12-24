@@ -1,0 +1,7 @@
+{
+  "questionKey": "xOKRUPDICKP0",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "Both objectives separate what a parser reports from scientific correctness, and the reviewer adds only the general rule that a loop improves what its check measures. The answers say what the parser check does and does not cover, so conceptual-understanding fits. The player needs to know that a parser checks form, which the written knowledge names and the setup does not state.",
+  "flags": []
+}

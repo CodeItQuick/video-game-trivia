@@ -1,0 +1,35 @@
+{
+  "questionKey": "QD/IujdmB/tJ",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Only the build logs are available. Which behavior in a log is the best sign that the app of that model works?",
+  "inferredObjective": "The player knows that self-testing during a build is the process signal that goes with working apps, while speed, few errors and early plans are weak signals.",
+  "givenInformation": [
+    "Twelve models built the same apps from the same specifications",
+    "There is a build log for each model",
+    "Nobody tested the apps",
+    "The team can test the apps of four models",
+    "The team wants models whose apps are likely to work"
+  ],
+  "explanationOnly": [],
+  "selectedAnswer": "D",
+  "selectedReason": "A model that runs its work and checks the result finds and repairs its faults before it reports success. The other patterns do not show that anything was verified.",
+  "confidence": 0.95,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "The logs show when a model runs and checks its app.", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" },
+    { "text": "Frequent self-checks go with a higher rate of working apps.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Few errors in the log can mean that the model writes correct code at the first attempt.", "assumptions": ["The model runs the code often enough to meet its errors"], "contradictsScenario": false, "standing": "edge-case", "reason": "A log with few errors also comes from a model that never ran the app. The pattern counts only together with evidence of checks, which D names.", "resolvedBy": "" },
+    { "answer": "B", "argument": "A detailed plan shows that the model read the whole specification and organized the work.", "assumptions": ["The model follows the plan correctly"], "contradictsScenario": false, "standing": "wrong", "reason": "A plan exists before any code. It gives no evidence that the built app does what the plan says.", "resolvedBy": "" },
+    { "answer": "C", "argument": "A capable model needs fewer steps, so a short path to a complete version is a sign of strength.", "assumptions": ["Complete means correct"], "contradictsScenario": false, "standing": "wrong", "reason": "A short build leaves little room for tests and repair, and the completeness is only the claim of the model.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Repeated runs and checks give the model feedback, and it corrects faults that the other patterns leave hidden.", "assumptions": ["The model acts on what its checks show"], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only pattern with direct contact between the built app and its behavior.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [],
+  "verdict": "keep"
+}

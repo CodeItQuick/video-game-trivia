@@ -1,0 +1,15 @@
+{
+  "explanationKey": "07FPG4WOJFw6",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "e",
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"A test run at the moment of the upload needs no decision of the student\" supports the run that starts at the hand-in.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "\"The button, the page and the tests below the program\" are the three displayed alternatives, named by their content.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "The reason is that students rarely verify, so a check that waits for them \"misses many of them\", while the marked feature does not wait.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A player who chose the tests from the assistant learns that these tests still need the student to start a check, which these students rarely do.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The studies are credited only with the habits, whole tasks and rare verification. The judgment on the features starts with \"So\" and is not given as a tested result.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It names 15 students of a first programming course in 2024 and the 2025 study with students. That population is also the one in the setup.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns to start a check automatically for people who do not verify, and to expect that it \"finds only the faults that its tests cover\".", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup says that typical beginner habits apply to these students. What the habits are is the subject knowledge under test, and not a missing scenario fact.", "suggestedFix": "" }
+  ]
+}

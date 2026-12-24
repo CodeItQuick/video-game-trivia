@@ -1,0 +1,15 @@
+{
+  "explanationKey": "isEzNnFlpR8p",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "a",
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"They keep control of design and implementation\" followed by \"Developer A does this\" supports Developer A for the marked reason.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It uses the displayed facts: A types almost nothing, B types more, the agent chose the structure of B's other half, and the tests pass. \"Developer A\" and \"Developer B\" are names from the setup and not answer letters.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It names the trait of experienced developers, control of design and implementation, and shows that A has it \"although the agent types almost everything\".", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A player who chose B for his typing reads \"Developer B types more, but the agent decides the structure of half of the feature\" and \"the share of typed code does not show who has control\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The first two sentences report the 2025 observations and survey in the terms of the evidence. The application to the two developers and the sentence that starts with \"So\" read as the author's reasoning.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It gives the sample sizes (13 and 99), the year 2025, and the population of experienced developers. The missing model names change nothing in the use of the answer.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns to look at who decides the design and not at who types, and that passed tests \"do not make the design decision for the developer\".", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup says that A chooses the data model and sends back changes, and that B keeps the agent's structure. The explanation adds only the research finding.", "suggestedFix": "" }
+  ]
+}

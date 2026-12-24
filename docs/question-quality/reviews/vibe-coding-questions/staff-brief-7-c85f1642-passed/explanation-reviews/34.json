@@ -1,0 +1,15 @@
+{
+  "explanationKey": "nNknKcDLMDCD",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "b",
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"The users get the first version almost every time. That is the old process\" leads to an almost unchanged share of working apps, as the marked answer says.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It discusses the five versions, the first version that builds and the faulty versions of the displayed text. The benchmark percentages are named as benchmark results and not as facts of the case.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It gives the mechanism: almost every first version builds, so the rule selects it, and \"most faulty versions pass\" the build.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "The belief that the build filters out faults is answered directly: \"The build removes the few versions that do not compile, and most faulty versions pass it.\"", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The two benchmarks are reported with the numbers of the evidence, \"Here\" starts the reasoning on the case, and the last sentence says \"The benchmarks did not test this process.\"", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "The years 2025 and 2026, the platforms OpenHarmony and Android, and \"the best of 12 models\" are present. The absence of a test of the five-version process is stated too.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "\"Five chances help only when the selection can recognize a version that works\" is a rule that a team can apply to any generate-and-select process.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "That almost every app builds, that half fail the task and that the versions are separate are all in the setup.", "suggestedFix": "" }
+  ]
+}

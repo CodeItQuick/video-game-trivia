@@ -1,0 +1,41 @@
+{
+  "questionKey": "4NAUSaGcC6e0",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Three statements about the rule are supported by the trial and one claims something that the trial did not observe. Find that one.",
+  "inferredObjective": "The player keeps a conclusion inside the conditions that an experiment tested.",
+  "givenInformation": [
+    "The halves are random.",
+    "One half must explain each AI change before it accepts the change.",
+    "The finished apps of both halves work equally well.",
+    "The repair test ran with the AI tool off.",
+    "Many more learners failed the repair in the free half."
+  ],
+  "explanationOnly": [
+    "An explanation makes learners understand the code, which helps when no tool is present."
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "Repairs were measured only after the tool was switched off. The trial has no result for repairs with the tool on.",
+  "confidence": 0.96,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "The repair test ran only without the AI tool.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "Random halves allow a causal statement about the rule.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "Goes further means that the statement adds the deepest insight that the trial supports.", "answer": "D", "removedByText": true, "resolvedBy": "The question says further than this trial, which points past its evidence." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "No difference in a small trial is not proof of no effect, so a flat statement can go too far.", "assumptions": ["The trial was too small to detect a difference"], "contradictsScenario": true, "standing": "wrong", "reason": "The setup states that the finished apps work equally well, and the sentence only reports that in the past tense.", "resolvedBy": "" },
+    { "answer": "B", "argument": "It carries the result over to a condition, tool on, that nobody measured.", "assumptions": ["No repair test with the tool on"], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only statement without an observation behind it.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Helped is a causal word, and a trial can show only a difference.", "assumptions": ["The halves differ in more than the rule"], "contradictsScenario": true, "standing": "wrong", "reason": "The halves are random, so the higher failure rate of the free half supports the causal word.", "resolvedBy": "" },
+    { "answer": "D", "argument": "It speaks about what tests can show in general, which sounds broader than one trial.", "assumptions": ["The sentence is about all tests"], "contradictsScenario": false, "standing": "wrong", "reason": "It combines two stated results: equal finished apps and unequal repairs.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [
+    { "word": "further", "decidedBy": "The conditions and results that the setup reports for the trial", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [],
+  "verdict": "keep"
+}

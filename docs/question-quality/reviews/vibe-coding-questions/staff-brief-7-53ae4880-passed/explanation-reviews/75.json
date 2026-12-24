@@ -1,0 +1,15 @@
+{
+  "explanationKey": "C41No+MPXQMh",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "e",
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"The test says nothing about an AI that makes fewer\" confirms that the marked conclusion goes beyond the test.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The equal number of errors, the random order and the two displays are in the setup. The four studies and the survey are presented as outside research.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It separates what was measured, \"how many errors people find\", from what the conclusion claims, and it notes that the error count was equal for both displays.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "\"The order was random, so practice helped both displays equally\" shows why the conclusion on practice stays inside the test.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The logic of the described test comes first. The published studies follow with their own result, \"easier to find\", and no advice is credited to them.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It states small studies with 12 to 24 people, the years 2023 to 2025, research prototypes, and the partial help for business users.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns what to expect from a display with steps: errors are easier to find, but the AI does not make fewer, and business users can get only partial help.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "Equal difficulty, equal errors and random order, the three facts that the reasoning uses, are all in the setup.", "suggestedFix": "" }
+  ]
+}

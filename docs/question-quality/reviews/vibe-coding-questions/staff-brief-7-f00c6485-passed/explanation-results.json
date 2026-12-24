@@ -1,0 +1,57 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "staff.ts",
+  "results": [
+    {
+      "position": 100,
+      "questionKey": "dbvsFAyC+uds",
+      "explanationKey": "4qfLDzRcCHSO",
+      "promptVersion": "explanation-brief-1",
+      "status": "revise",
+      "strongestDistractor": "a",
+      "failures": [
+        {
+          "check": "separates-inference",
+          "reason": "\"A larger number of old examples did not give the older methods better screens\" stands among the results of the paper and reads as one of them. The evidence compares only the accessibility of the screens. It says nothing about the number of training examples.",
+          "suggestedFix": "Mark the sentence as reasoning, for example: \"Even if the models saw more examples of the older methods, those screens were less accessible in the paper.\""
+        }
+      ]
+    },
+    {
+      "position": 51,
+      "questionKey": "AojnoJ8Uy0mP",
+      "explanationKey": "LJahTqEjl6TP",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "a",
+      "failures": []
+    },
+    {
+      "position": 64,
+      "questionKey": "eWyDnPZuet1S",
+      "explanationKey": "FoNYq4I+6Mfo",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "b",
+      "failures": []
+    },
+    {
+      "position": 92,
+      "questionKey": "+Ebq4QiVp0SY",
+      "explanationKey": "MssPIdZgISKn",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "b",
+      "failures": []
+    },
+    {
+      "position": 100,
+      "questionKey": "dbvsFAyC+uds",
+      "explanationKey": "YV/ZP5Ni77ll",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "a",
+      "failures": []
+    }
+  ]
+}

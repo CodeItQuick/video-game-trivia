@@ -1,0 +1,111 @@
+{
+  "questionKey": "QvEAO8cgB4lJ",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "The leader of a general benchmark wins only five of twelve comparisons on specialized frameworks. The question asks which of four conclusions these twelve results do not support.",
+  "inferredObjective": "The player can see that results on specialized frameworks limit the use of a general ranking, but do not show that the ranking is wrong for general work.",
+  "givenInformation": [
+    "Model A leads a public benchmark of general coding tasks.",
+    "Twelve teams compare A with the same nine rivals.",
+    "Each team uses tasks from its own specialized framework.",
+    "Careful tests score the tasks.",
+    "Model A leads in five teams.",
+    "Four other models lead in the other seven teams."
+  ],
+  "explanationOnly": [],
+  "selectedAnswer": "D",
+  "selectedReason": "The teams measured specialized frameworks and no general coding. Their results cannot show that the order of the public benchmark is wrong for general coding.",
+  "confidence": 0.9,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    {
+      "text": "To go further than the results means to claim something that the results do not support.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The tasks of the teams do not represent general coding.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "A conclusion goes further than the results when it speaks about a case outside the twelve teams, such as a thirteenth framework.",
+      "answer": "B",
+      "removedByText": false,
+      "resolvedBy": "Question words that ask which conclusion the results do not support."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "The word \"normal\" makes a general rule from one leader and twelve teams.",
+      "assumptions": ["Twelve comparisons are too few to call a loss normal."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Model A lost seven of twelve comparisons, so a loss is an ordinary outcome in these data.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "Nobody tested a thirteenth framework, so each statement about it goes past the twelve results.",
+      "assumptions": ["Each step outside the sample counts as further than the results."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Five different models lead somewhere, so the data give no safe forecast for a new framework. The advice to measure follows from that, and it claims no result.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "The word \"often\" covers all models, and the data give full positions for none of them.",
+      "assumptions": ["The first places alone do not show how often the leader changes."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Five models share twelve first places, so a leader in one framework is not first in many others.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "The teams did not measure general coding, so they have no evidence about the order there.",
+      "assumptions": ["A specialized framework is a different subject from general coding."],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It is the only conclusion about a quantity that the twelve teams did not measure and that their data cannot suggest.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [
+    {
+      "word": "further",
+      "decidedBy": "If the twelve results support the conclusion. The question does not say if support or the size of the sample is the limit.",
+      "isStated": false,
+      "changesAnswer": true,
+      "resolvedBy": "Question words that name support by the results as the criterion."
+    }
+  ],
+  "secondReadWords": [
+    "goes further than the results",
+    "share the first places"
+  ],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "question",
+      "category": "comprehension",
+      "severity": "major",
+      "explanation": "The words \"goes further than the results of the twelve teams\" have two meanings: not supported by the results, or about a case outside the twelve. With the second meaning, answer B fits, because it speaks of \"a thirteenth framework\".",
+      "recommendation": "Ask \"Which conclusion do the results of the twelve teams not support?\""
+    },
+    {
+      "part": "setup",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "The words \"share the first places in the other seven teams\" can mean that four models tie in each team, or that each team has one of the four as its leader.",
+      "recommendation": "Write that one of four other models leads in each of the other seven teams."
+    }
+  ],
+  "verdict": "reword"
+}

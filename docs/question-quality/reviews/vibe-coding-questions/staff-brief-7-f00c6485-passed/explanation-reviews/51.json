@@ -1,0 +1,15 @@
+{
+  "explanationKey": "LJahTqEjl6TP",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "a",
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"The machine of the agent can already hold these missing parts, so an app starts there and fails on a new machine\" supports the start on the machines where the agent built the apps.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It discusses the displayed options in words: the best of three attempts, the processor and memory, and the new container. The 300 artifacts and 68.3 percent are given as a study, not as part of the scenario.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It gives the mechanism: missing dependencies and configuration are already present on the build machine and absent on a new one.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "\"A new attempt does not add a missing package, so the best of three attempts changes little\" tells a player who picked the retries why they do not explain the gap.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The first two sentences report the study, and their numbers match the evidence. The next sentence changes to \"can already hold\", which reads as reasoning, and the last sentence is plain advice.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It names one 2026 study, 300 artifacts and three coding agents. The languages and the low Java rate do not change the diagnosis for these web apps.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "\"Before you accept a success rate, ask on which machine the apps started\" is an action for work.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup already gives the new virtual machines, the same code and the same start steps. That packages stay on a build machine is subject knowledge.", "suggestedFix": "" }
+  ]
+}

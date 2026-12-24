@@ -1,0 +1,39 @@
+{
+  "questionKey": "I4WRpPGkmjWl",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Beginners approve nearly all AI functions, and nearly all of those functions are good. Which experiment separates approval based on understanding from approval by habit?",
+  "inferredObjective": "The player sees that a high approval rate says nothing when faults are rare, and that known faults are necessary to measure the discrimination of a reviewer.",
+  "givenInformation": [
+    "Beginners approve or reject functions from an AI model",
+    "The model rarely makes a fault in such functions",
+    "The beginners approved 97 of 100 functions",
+    "The manager concludes that the beginners understand the code that they approve"
+  ],
+  "explanationOnly": [
+    "The period of one month"
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "A reviewer who understands the code approves the sound functions and rejects the faulty ones. A reviewer who approves everything gives the same rate for both. Only planted faults give enough faulty functions to see this difference.",
+  "confidence": 0.95,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "Faults are rare in the normal flow, so the present approvals cannot separate the two explanations", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The planted faults are visible to a person who understands the function", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" },
+    { "text": "The beginners do not know that faults were planted", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The question asks if the approvals were correct, not if they came from understanding", "answer": "C", "removedByText": true, "resolvedBy": "The question asks if the approvals depend on an understanding of the code" }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "With faults in a known half, approval rates for the sound and the faulty functions can be compared directly. A difference shows that the content of the code drives the decision.", "assumptions": ["The comparison is between the faulty half and the sound half"], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only test where understanding and blind approval predict different results.", "resolvedBy": "" },
+    { "answer": "B", "argument": "If independent reviewers reach the same decisions, the decisions look reliable and not random.", "assumptions": ["Agreement between beginners is a sign of understanding"], "contradictsScenario": true, "standing": "wrong", "reason": "Two groups that approve nearly everything agree too, so agreement does not show understanding.", "resolvedBy": "" },
+    { "answer": "C", "argument": "An expert finds the faults that the beginners let through, which measures how good the approvals were.", "assumptions": ["Missed faults are frequent enough to judge the beginners"], "contradictsScenario": true, "standing": "wrong", "reason": "The model rarely makes a fault, so a clean result is expected even if nobody read the code.", "resolvedBy": "" },
+    { "answer": "D", "argument": "The beginners know best what they followed, and a rating for each function gives detail that the approval count does not give.", "assumptions": ["Beginners judge their own understanding accurately"], "contradictsScenario": false, "standing": "wrong", "reason": "A self-rating is a belief and not a performance, and beginners often rate themselves too high.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [],
+  "verdict": "keep"
+}

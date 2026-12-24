@@ -1,0 +1,15 @@
+{
+  "explanationKey": "AKAnMq+GJZyA",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "a",
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"The new prompts repeat the task and add detail, but no prompt mentions the two spaces\" matches a student who explains again and does not examine the failure.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The two spaces, the three prompts and their unchanged goal are in the setup. The two groups of students are clearly from studies and not from the scenario.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It points to the sign in the prompts, which is added detail with no word about the spaces, and links it to a habit seen in beginners.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "For the vague description of a known cause, it says that \"A student who found the cause has a reason to write about spaces\", and no prompt does so.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "Each result has its own study and group, and both match the evidence. The reading of this student's prompts is separate and rests on the displayed words.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It gives 120 beginning coders with a 2023 code model and more than 900 first-course students with GPT-4o mini in 2026, so the beginner population and the model age are visible.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "A player who helps beginners learns what to expect: they make the intent clearer and do \"not trace the code or the failed tests\". The advice to read the failed test is only implied, but the point is clear.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup quotes all three prompts, names the failed test and says that the page shows the code and each failed test.", "suggestedFix": "" }
+  ]
+}

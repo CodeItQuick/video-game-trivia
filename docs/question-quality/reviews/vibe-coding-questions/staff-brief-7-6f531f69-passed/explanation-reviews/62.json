@@ -1,0 +1,15 @@
+{
+  "explanationKey": "ahMXbGz1wLu5",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "a",
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"A rule cannot decide if a heading fits the topic below it\" supports the check of headings against topics as the one that can still find a fault.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "Descriptions, labels, gray text on white and headings are all in the displayed answers, and \"The checker reports no faults\" is in the setup. The evaluations are given as outside findings.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It gives the reason that the match \"depends on the meaning of the text\", which a fixed rule cannot judge.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "The player who chose the image descriptions reads that a rule can test if a description exists and that a clean report means that this point is \"already covered\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The two evaluations are named as such and their results match the evidence. The sentence that starts with \"These are faults in what the code tells a person\" only explains the term semantic barriers, and \"So ask for accessibility\" marks the advice.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It gives the year 2025, ChatGPT and Claude, WCAG 2.1 and the five AI design tools. No other part of the boundary changes the decision to check by hand.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "\"ask for accessibility, and still check the meaning by hand\" is a direct action for a release.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup already says that the checker uses fixed rules on the code and now finds no faults. What such rules can test is subject knowledge.", "suggestedFix": "" }
+  ]
+}

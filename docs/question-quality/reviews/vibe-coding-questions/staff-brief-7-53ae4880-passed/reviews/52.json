@@ -1,0 +1,41 @@
+{
+  "questionKey": "zQIM4DeiviWx",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Colleagues who can read code build tools from prompts and tick a vague \"I checked the tool\" box. Given the habits of people who build like this, what does the tick usually stand for?",
+  "inferredObjective": "The player knows that people who build from prompts mostly judge the running result and seldom read or test the code, even when they are able to, so a vague sign-off proves little.",
+  "givenInformation": [
+    "The builders make internal tools from prompts.",
+    "All of them can read code.",
+    "They work like most people who build in this way.",
+    "The form asks for a tick and does not define the check."
+  ],
+  "explanationOnly": [
+    "Studies of vibe coding sessions that report how people evaluate the output.",
+    "A form that asks for a specific check gives better evidence."
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "The common practice in prompt-based building is to run the output and look at whether it seems right. Code reading and tests are the exception, and the form does not ask for them.",
+  "confidence": 0.93,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    { "text": "The builders follow the usual habits of prompt-based building.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "Most people who build from prompts evaluate by running the result and not by reading code.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The ability to read code is the clue, so the builders used it before a release.", "answer": "C", "removedByText": true, "resolvedBy": "The setup says that they work like most people who build in this way." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "A developer who can read code often skims the latest diff before a release, because it is short.", "assumptions": ["The builders keep the review habits of ordinary development"], "contradictsScenario": true, "standing": "wrong", "reason": "The setup gives them the habits of prompt builders, who mostly accept changes without a review of the diff.", "resolvedBy": "" },
+    { "answer": "B", "argument": "It is the fastest check that honestly permits the tick, and it is what people in this workflow already do after each prompt.", "assumptions": ["Running the result is the dominant check in this workflow"], "contradictsScenario": false, "standing": "defensible", "reason": "It matches the known practice, and nothing in the form demands more.", "resolvedBy": "" },
+    { "answer": "C", "argument": "People with limited time and code skills focus on the risky parts, for example data deletion.", "assumptions": ["The builders identify risky parts by themselves"], "contradictsScenario": true, "standing": "wrong", "reason": "This is what a careful reviewer does. The question asks for the typical builder, and the form gives no push toward it.", "resolvedBy": "" },
+    { "answer": "D", "argument": "A prompt can produce tests cheaply, so a builder can add them before a release.", "assumptions": ["Tests are a normal part of building from prompts"], "contradictsScenario": true, "standing": "wrong", "reason": "Tests are uncommon in this way of work, more so for internal tools without a test rule.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [
+    { "word": "most likely", "decidedBy": "The frequency of each check among people who build from prompts", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [],
+  "verdict": "keep"
+}

@@ -1,0 +1,100 @@
+{
+  "questionKey": "tOrehyRT7/qx",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Models from a list of leading models.",
+      "inEvidence": "'13 frontier models in 2026'.",
+      "standing": "match",
+      "explanation": "'Leading' and 'frontier' name the same class of models.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "A model builds a whole small repository from a specification.",
+      "inEvidence": "Whole-repository generation in E2E-SWE, and whole-app outcomes in the other sources.",
+      "standing": "match",
+      "explanation": "The unit of work is a whole repository in both.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The share of repositories that pass all tests at the first try.",
+      "inEvidence": "'Whole-repository pass@1'.",
+      "standing": "match",
+      "explanation": "A pass at the first try is the measure pass@1, and 60 percent is inside the range of 11.7 to 67.7 percent.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "A change of model can change the pass rate by much more than a few points.",
+      "inEvidence": "'The model tier decides much of a whole-app outcome', with a range of 56 points.",
+      "standing": "match",
+      "explanation": "The wide range contradicts the forecast of 'a few points'.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The player learns not to assume that the rate stays close for a cheaper leading model.",
+      "inEvidence": "The benchmarks name specific models and years. Paid models did better than free ones in one study.",
+      "standing": "match",
+      "explanation": "The question states no rate for the cheaper model, so no limit of the benchmarks changes the use of the answer.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "The forecast is 'unsafe', because the models 'can differ widely'.",
+      "inEvidence": "Grade moderate, with a measured wide range.",
+      "standing": "match",
+      "explanation": "'Can' leaves open that the cheaper model is close to the present one.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "benchmark",
+    "basis": "'E2E-SWE with 13 models in 2026, ViBench in 2026', and a count of requested functions that each model built"
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The choice of the model can change the pass rate.",
+      "inEvidence": "Models scored on the same tasks had very different pass rates.",
+      "severity": "none",
+      "explanation": "The benchmark compares models directly, and the answer says only that they 'can differ'.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "The forecast for one cheaper model is called unsafe.",
+      "inEvidence": "A range across 13 models.",
+      "severity": "none",
+      "explanation": "The answer does not say that this model will be worse. It says that the forecast has no safe basis.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "Leading models 'can' differ widely.",
+      "inEvidence": "Pass rates from 11.7 to 67.7 percent.",
+      "severity": "none",
+      "explanation": "The word 'can' states a possibility that the range shows.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The question judges a forecast, not a failed task.",
+      "inEvidence": "Scores across many tasks.",
+      "severity": "none",
+      "explanation": "No single failure is explained by the scores.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "Leading models on whole repositories.",
+      "inEvidence": "13 frontier models, with two more sources.",
+      "severity": "none",
+      "explanation": "The evidence covers many models, and the answer names whole repositories as its limit.",
+      "suggestedFix": ""
+    }
+  ]
+}

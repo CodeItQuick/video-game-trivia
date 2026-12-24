@@ -1,0 +1,101 @@
+{
+  "questionKey": "eiPFAXbF+BJR",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A team builds an app quickly with AI, but the app must connect to existing company systems. Which first deliverable tries out the riskiest part of the schedule?",
+  "inferredObjective": "The player knows that AI makes screens fast, that integration with existing systems holds the schedule risk, and that a thin end-to-end slice tests it early.",
+  "givenInformation": [
+    "The app has 12 screens and is vibe coded.",
+    "It must use the existing sign-in, order data and deployment pipeline.",
+    "The release is in eight weeks.",
+    "The manager wants a first result after week one."
+  ],
+  "explanationOnly": [
+    "The exact number of weeks to the release."
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "Screens with sample data are the fast part of AI work. Access, real data and the pipeline depend on systems that the team does not control, and only C makes real contact with them.",
+  "confidence": 0.95,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    {
+      "text": "Integration with existing systems delays an AI-built app more often than its screens do.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "A working connection reveals problems that a document does not.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The largest delay comes from wrong requirements, so early feedback from users is the best test.",
+      "answer": "A",
+      "removedByText": true,
+      "resolvedBy": "The setup gives the required company systems as the constraint and mentions no doubt about what the users need."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "The manager sees the whole product, and users find wrong ideas before the team builds the back end.",
+      "assumptions": ["Unclear user needs are the main schedule risk."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Sample data hides every connection to the company systems, and the screens are the part that AI produces quickly.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "Teams must do the hardest part first, and the most complex screen shows the limits of the AI model.",
+      "assumptions": ["The complexity of the interface is the hardest part."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "The screen uses sample data, so sign-in, real orders and deployment stay untested.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "A thin slice through the real systems shows access problems, data surprises and pipeline rules while seven weeks remain.",
+      "assumptions": ["The company systems are the uncertain part."],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It is the only result that runs against the existing systems, which the app must use.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "It covers all company systems, and the reviewers can find wrong calls before the team writes code.",
+      "assumptions": ["The reviewers know the real behavior of each system."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "It addresses the correct risk but only on paper. Missing permissions and unexpected data appear when a call really runs.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [
+    {
+      "word": "most likely",
+      "decidedBy": "Experience that work on external and existing systems is less predictable than generated screens. The setup points to it with the systems that the app must use.",
+      "isStated": false,
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "answer C",
+      "category": "sufficient-information",
+      "severity": "minor",
+      "explanation": "The setup names three company systems, but answer C names only 'real order data' and the pipeline. A careful player asks whether the existing sign-in is a part of the result. C stays the best answer in both cases.",
+      "recommendation": "Add the existing sign-in to answer C, or remove it from the setup."
+    }
+  ],
+  "verdict": "keep"
+}

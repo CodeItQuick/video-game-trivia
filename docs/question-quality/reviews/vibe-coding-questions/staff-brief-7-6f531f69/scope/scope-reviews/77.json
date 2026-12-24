@@ -1,0 +1,100 @@
+{
+  "questionKey": "x5HBbhr5/1b6",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "The finding is about students, and the proposed rule is for \"your developers\"",
+      "inEvidence": "\"students restricted to LLM-written code on a frontend framework\"",
+      "standing": "match",
+      "explanation": "The setup keeps the two groups apart. It asks for a test of the rule for developers and does not apply the student result to them.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "In the study the LLM wrote all the code, but the developers also edit code themselves",
+      "inEvidence": "Students built a frontend \"through an LLM alone\"",
+      "standing": "match",
+      "explanation": "The setup reports the study condition correctly and shows the difference. That difference is the reason for the correct comparison.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "\"end with code that ran\", and a goal of code that runs",
+      "inEvidence": "\"more likely to end with runnable code\"",
+      "standing": "match",
+      "explanation": "The goal of the team is the measure of the study, and quality or speed do not enter.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Fix requests went with more runnable code, but nothing is known against corrections by hand",
+      "inEvidence": "Fix queries went with a higher chance of runnable code among students who could not edit",
+      "standing": "match",
+      "explanation": "The study had no group that corrected code by hand. The correct answer names that missing comparison.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The rule \"Always let the LLM fix the error\" needs its own test",
+      "inEvidence": "\"restricted to LLM-written code\" and \"One study only\"",
+      "standing": "match",
+      "explanation": "The most important limit of the boundary is the subject of the question.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "\"In a study\" and \"more likely\", with a rule that is still a proposal",
+      "inEvidence": "Grade moderate, one 2025 study",
+      "standing": "match",
+      "explanation": "The question treats the rule as untested, which agrees with a single study.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "observational",
+    "basis": "\"more likely to end with runnable code when their queries asked it to fix errors\": the students chose their queries, and the claim names no assigned conditions"
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "Students who asked for a fix \"were more likely to end with code that ran\"",
+      "inEvidence": "An association between the type of query and the runnable result",
+      "severity": "none",
+      "explanation": "The setup reports the association in the words of a finding. The causal rule belongs to the colleague, and the question asks for its test.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "A rule for a team that must be tested first",
+      "inEvidence": "A likelihood across students",
+      "severity": "none",
+      "explanation": "The question promises no result for this team or for one developer.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "\"more likely\" in the setup, \"Always\" only in the rule of the colleague",
+      "inEvidence": "\"more likely\"",
+      "severity": "none",
+      "explanation": "The word \"Always\" is the statement under test, and the question does not support it.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "No reason is given for one program that does not run",
+      "inEvidence": "One study of student sessions, no benchmark",
+      "severity": "none",
+      "explanation": "The question is about the design of a comparison.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "The step from students to developers is the step that the player must check",
+      "inEvidence": "Students on one frontend framework, models not compared",
+      "severity": "none",
+      "explanation": "The question warns against this generalization and asks for evidence from the developers.",
+      "suggestedFix": ""
+    }
+  ]
+}

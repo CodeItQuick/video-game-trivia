@@ -1,0 +1,39 @@
+{
+  "questionKey": "zqSfn/v9NDTN",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "The data splits sessions into two extremes, and a lead turns that into two kinds of people. Which additional data shows if the people really divide that way?",
+  "inferredObjective": "The player sees that the unit of the data is a session and the unit of the claim is a developer, and asks for repeated measures of each developer.",
+  "givenInformation": [
+    "Each data point is one session with a coding agent.",
+    "The agent wrote virtually all committed code in 41 percent of the sessions.",
+    "The person wrote all committed code in 25 percent of the sessions.",
+    "The lead claims that developers form two camps."
+  ],
+  "explanationOnly": [
+    "The name of the dataset",
+    "The share of sessions between the two extremes, and what it says about mixed work"
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "The same developer can delegate in one session and write by hand in the next. Only the share for several sessions of one person shows if that person stays at one extreme.",
+  "confidence": 0.96,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "The percentages count sessions and not developers.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "One developer can have more than one session.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The question asks what explains why a developer is in one camp.", "answer": "A", "removedByText": true, "resolvedBy": "The question asks for a test of the claim that the camps exist." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "If seniors write by hand and juniors delegate, experience gives a real basis for two groups.", "assumptions": ["The camps exist, and experience separates them."], "contradictsScenario": false, "standing": "wrong", "reason": "Experience can explain a group, but it does not show that one person behaves the same way from session to session.", "resolvedBy": "" },
+    { "answer": "B", "argument": "A camp is a stable habit of a person. Repeated sessions of each person show a stable habit or a mix.", "assumptions": ["Developers have several sessions in the data."], "contradictsScenario": false, "standing": "defensible", "reason": "It moves the measure from the session to the developer, which is the unit of the claim.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Some agents work autonomously and others only suggest code, so the tool can cause the split.", "assumptions": ["The tool decides the share of the agent."], "contradictsScenario": false, "standing": "wrong", "reason": "It tests a rival cause for a session result, and the sessions still have no link to a person.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Small changes are easy to write by hand and large ones go to the agent, so size can produce the split.", "assumptions": ["Size drives the choice to delegate."], "contradictsScenario": false, "standing": "wrong", "reason": "Size can suggest that the task matters, but it leaves open if the same developers are at both extremes.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [],
+  "verdict": "keep"
+}

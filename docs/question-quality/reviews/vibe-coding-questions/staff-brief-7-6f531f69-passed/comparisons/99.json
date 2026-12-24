@@ -1,0 +1,13 @@
+{
+  "questionKey": "YZgLHYd74Sm0",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "The written objective limits a rate of first deployments to what it measures and excludes total work time. The reviewer states this more widely, as a conclusion that needs a baseline that nobody measured. Both ask the player to find the statement that goes past the trial data.",
+  "flags": [
+    {
+      "kind": "no-knowledge",
+      "explanation": "The blind reviewer marked the question as answerable without knowledge. Only one answer brings in \"templates written by hand\" and \"more time\", and the setup mentions neither. A player can match the answers with the setup and does not need to know that a repair can be small or large.",
+      "suggestedFix": "Give the setup a time for templates written by hand and ask which missing measurement decides if the model saves time, so that the player must think of the size of the repairs."
+    }
+  ]
+}

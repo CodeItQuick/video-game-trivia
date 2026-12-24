@@ -1,0 +1,7 @@
+{
+  "questionKey": "LFe1UZDqbWcD",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "Both objectives read the shared memory growth as a limit of functional tests and not as a property of generated code. The player draws a conclusion about a rule from a shown comparison, which fits evidence interpretation. To reject the other answers, the player must know that steady growth is a risk and that more functional tests do not show it.",
+  "flags": []
+}

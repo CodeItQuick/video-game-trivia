@@ -1,0 +1,15 @@
+{
+  "explanationKey": "65sn3FmMY84B",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "a",
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"If the author accepts the word of the AI that the change works, no person checks the behavior\" states the gap of the marked answer.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The author's behavior check, the reviewer's design check and the three timing or design worries all appear in the displayed question. The session counts are attributed to a study.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It names the reason: \"the check of the behavior rests only on the author\", so nobody else covers it when the author delegates it.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "For a lost design check it says \"The AI can select a design, but the reviewer still judges it\", which shows that this check keeps a person.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The delegation of diagnosis, comprehension and validation is the finding, in the terms of the evidence. \"In this process\" and the conditional \"If the author accepts\" mark the author's own reasoning.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It gives the tools (Cursor and GitHub Copilot), the 899 developers, the public repositories and the period 2025 to 2026. The question asks only what can happen, so no further limit changes the answer.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns to expect that authors hand validation to the AI, and that a check held by one author then disappears without a change of the rules.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup says that the author checks the behavior, that the reviewer \"judges only its design\" and that \"No other check exists\". The explanation relies on nothing more about the process.", "suggestedFix": "" }
+  ]
+}

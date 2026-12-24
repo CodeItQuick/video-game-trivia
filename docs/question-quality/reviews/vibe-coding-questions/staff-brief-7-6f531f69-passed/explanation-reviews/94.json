@@ -1,0 +1,15 @@
+{
+  "explanationKey": "O7MJQ/Y2VCtR",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "a",
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"Short talks about the newest version put the two hours into these rounds\" supports the talks during the build.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It speaks of the owner, the two hours, \"the two plans before the first prompt\" and \"the talk after the last feature\", which the player sees. It refers to answers by content.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It says that vibe coding is a loop with an evaluation in each round, and that this evaluation \"needs the owner\" because the owner knows best if a version fits the shop.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "The plan to complete the page of wishes first is rejected because it treats the work \"as one good description and one result\", which is not how the loop runs.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The sources are credited with the loop only. The text then says that they \"describe how people work, and they do not measure which plan gives the best app\".", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It names the 2025 review of 47 sources and the two studies of recorded sessions, and it states their descriptive nature.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns to spread scarce customer time over the rounds of the build and to show the current version each time.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup gives the owner, the full page of wishes and the limit of two hours. That an owner can judge the fit for the shop is general knowledge.", "suggestedFix": "" }
+  ]
+}

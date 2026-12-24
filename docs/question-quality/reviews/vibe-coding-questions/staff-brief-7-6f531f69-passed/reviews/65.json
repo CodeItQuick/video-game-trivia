@@ -1,0 +1,38 @@
+{
+  "questionKey": "Z1qMSZUii7hs",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A beginner and a near graduate ask an AI tool to repair the same wrong total. What is typically different in the request of the near graduate?",
+  "inferredObjective": "The player knows that programming knowledge shows in a repair prompt as context about the relevant code, and not only as a symptom.",
+  "givenInformation": [
+    "Both students build the same shop in the same tool.",
+    "One is in a first programming course, the other is near a computer science degree.",
+    "The total is wrong after a discount in both shops.",
+    "Both see the fault and ask for a repair."
+  ],
+  "explanationOnly": [
+    "Beginners mostly describe what they see on the page."
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "The advanced student can read the code and can guess where the discount is applied, so the request can name the function, the data or the suspected cause. The beginner can describe only the symptom.",
+  "confidence": 0.93,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    { "text": "The tool lets the students see the generated code.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "An advanced student uses knowledge of code in the request.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Advanced students learned about clean code and want the repair to follow conventions.", "assumptions": ["Style matters to the student at this moment"], "contradictsScenario": false, "standing": "wrong", "reason": "The task is a wrong total, and style rules do not help to repair it.", "resolvedBy": "" },
+    { "answer": "B", "argument": "An experienced user knows that a modern tool finds the fault alone, so a short request saves time.", "assumptions": ["The student trusts the tool to search"], "contradictsScenario": false, "standing": "edge-case", "reason": "Some experts delegate this way, but a request with only the goal is also what a beginner must write, so it is not the likely difference.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Knowledge of code lets the student point to the discount calculation and shorten the search.", "assumptions": ["The code is visible"], "contradictsScenario": false, "standing": "defensible", "reason": "It is the difference that follows directly from the one stated difference, programming education.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Someone with more knowledge sees that a tangled page is cheaper to generate again.", "assumptions": ["The page is beyond repair"], "contradictsScenario": true, "standing": "wrong", "reason": "Both students ask for a repair, and one wrong calculation does not suggest a new page.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [
+    { "word": "most likely", "decidedBy": "The effect of the different programming education on a repair request", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [],
+  "verdict": "keep"
+}

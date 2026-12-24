@@ -1,0 +1,15 @@
+{
+  "explanationKey": "aH3cXG4jXqGK",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "b",
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"The opposite order separates them\" supports the test that puts editor task 2 first.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The tired testers, the harder task, more testers and another tool are all displayed. The Wix ADI study is marked as the source of the numbers.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It says that task 2 \"came last and also needed more changes\", so the first numbers mix two causes, and it says what the reversed order can show.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "For a larger group it says \"more testers give a more exact number\", but task 2 stays at the end and \"both explanations still fit\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The argument about the order comes first and claims no source. The study sentences then report only the finished onboarding and the 67 and 33 percent.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It names twelve novices, Wix ADI and 2025, so the player sees one small study of one tool.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns to change the task order when position and difficulty rise together in a usability test.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup gives the sequence of the work, the counts and the fact that task 2 \"needs more changes\".", "suggestedFix": "" }
+  ]
+}

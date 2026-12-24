@@ -1,0 +1,100 @@
+{
+  "questionKey": "/3FFnt+jiG/K",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Sales staff without SQL knowledge who look for errors in generated database queries",
+      "inEvidence": "Non-experts who catch errors in a generated database query, with text-to-SQL models of 2024",
+      "standing": "match",
+      "explanation": "Sales staff without SQL knowledge are one specific case of the \"non-experts\" in the claim.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "One group saw only SQL and the result. The other group saw steps in everyday words that it was able to open and change. The planned screen has fixed steps",
+      "inEvidence": "Interactive step-by-step explanations against a lower baseline and two earlier correction methods. A 2023 study used editable step explanations",
+      "standing": "match",
+      "explanation": "The tested screen has the studied feature, \"interactive step-by-step explanations\". The question presents the fixed text as a case without a test, and does not apply the finding to it.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The share of the errors that each group found: about half against most",
+      "inEvidence": "How many errors non-experts catch, with accuracy from 48 to 85 percent",
+      "standing": "match",
+      "explanation": "\"About half\" and \"most\" agree with 48 and 85 percent, and the claim speaks of errors that people catch.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "The interactive steps go with more errors found, and the part of the control in that gain is not known",
+      "inEvidence": "Accuracy rose with the interactive explanations",
+      "standing": "match",
+      "explanation": "The gain has the same direction, and the claim gives no separate result for the steps without the interaction.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The result covers the steps together with the control, not the steps alone",
+      "inEvidence": "Research prototypes with interactive or editable steps, and models of 2024",
+      "standing": "match",
+      "explanation": "The answer teaches a limit of the evidence. The plan keeps the same staff and the same model, so the other limits do not change the answer.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "The plan for fixed text is \"without support\" from this test",
+      "inEvidence": "Moderate grade, with no result for fixed steps",
+      "standing": "match",
+      "explanation": "The question says that support is absent. It does not say that fixed text fails.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "experimental",
+    "basis": "\"SQLucid, a 2024 user study\" that compares accuracy with interactive explanations \"against 56 and 67 percent for two earlier correction methods\""
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The test does not separate the effect of the steps from the effect of the control",
+      "inEvidence": "A user study compared the display methods",
+      "severity": "none",
+      "explanation": "The correct answer warns against a causal conclusion about one part of the screen.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "Results are given for two groups",
+      "inEvidence": "Accuracy percentages for groups of participants",
+      "severity": "none",
+      "explanation": "The text says \"the first group\" and \"the second group\" and predicts nothing for one person.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "The second group found \"most of the errors\"",
+      "inEvidence": "85 percent accuracy",
+      "severity": "none",
+      "explanation": "\"Most\" leaves room for the missed errors, as 85 percent does.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "No failure of a system is explained",
+      "inEvidence": "Differences between display methods",
+      "severity": "none",
+      "explanation": "The question asks about a gap in a test, not about the reason for one failure.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "The plan is for \"the same staff and the same AI model\"",
+      "inEvidence": "Research prototypes with models of 2024",
+      "severity": "none",
+      "explanation": "The scenario stays with one staff group and one model, and the answer refuses to extend the result to a new screen.",
+      "suggestedFix": ""
+    }
+  ]
+}

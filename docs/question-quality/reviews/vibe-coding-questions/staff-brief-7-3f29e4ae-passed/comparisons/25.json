@@ -1,0 +1,13 @@
+{
+  "questionKey": "+my+lKJ4Nziy",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "Both objectives ask for the test that separates the effect of an error type from the effect of one program. The player chooses a next test, so practical-application fits, although evidence-interpretation is also possible.",
+  "flags": [
+    {
+      "kind": "no-knowledge",
+      "explanation": "The setup says \"one program only, the one with a type error\", and the colleague speaks of \"type errors\" in general. General reasoning about one example and a class selects \"Several other programs with type errors\", without knowledge of compilers or AI explanations.",
+      "suggestedFix": "Accept general test design as the knowledge and add \"that one program cannot represent a type of error\" to requiredKnowledge. If the quiz must test software knowledge, the written objective is the weak part, because it names only a rule of test design."
+    }
+  ]
+}

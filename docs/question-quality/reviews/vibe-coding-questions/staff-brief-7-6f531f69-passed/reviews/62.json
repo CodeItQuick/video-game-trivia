@@ -1,0 +1,39 @@
+{
+  "questionKey": "kcEYAyLQI2s0",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "An automated accessibility scan is clean. Which manual check looks at something that such a scan cannot judge?",
+  "inferredObjective": "The player knows which accessibility faults a rule-based checker detects and which ones need human judgment of meaning.",
+  "givenInformation": [
+    "The page is a long generated help page.",
+    "The checker tests the code against fixed rules.",
+    "It found 24 faults before and finds none now.",
+    "A tester does one check by hand."
+  ],
+  "explanationOnly": [
+    "The count of 24 faults.",
+    "Automated tools find only a part of accessibility problems."
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "A rule can compute contrast and can see that a text description or a label exists. It cannot decide if a heading fits the topic of the text below it.",
+  "confidence": 0.95,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    { "text": "The checker has the usual rules for contrast, text descriptions and form labels.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The checker does not judge the meaning of the text.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The check of the images also judges if the description is useful.", "answer": "B", "removedByText": true, "resolvedBy": "The answer says whether each image has a description, which is presence only." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Checkers sometimes cannot compute contrast, and a human eye sees pale text at once.", "assumptions": ["The background is an image or a gradient"], "contradictsScenario": true, "standing": "wrong", "reason": "The background is plain white, so the ratio follows from two color values and is a standard rule.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Missing image descriptions are a very common fault, so a second look is sensible.", "assumptions": ["The checker missed an image"], "contradictsScenario": true, "standing": "wrong", "reason": "The absence of the attribute is the simplest thing for a fixed rule to find, and the checker reports nothing.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Screen reader users move by headings. A valid heading with the wrong topic misleads them and passes each rule.", "assumptions": ["The checker cannot read meaning"], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only check that needs an understanding of the content.", "resolvedBy": "" },
+    { "answer": "D", "argument": "A placeholder can look like a label, so a tester who reads the code can find a field without one.", "assumptions": ["The checker has no label rule"], "contradictsScenario": true, "standing": "wrong", "reason": "The presence of a label in the code is a standard rule, so a clean result already covers it.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [],
+  "verdict": "keep"
+}

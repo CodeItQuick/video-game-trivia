@@ -1,0 +1,43 @@
+{
+  "questionKey": "N6Iyq4kcn5ON",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Skilled analysts see the request, the script and the final numbers, yet they go elsewhere to complete their check. Which extra panel supplies what they go elsewhere for?",
+  "inferredObjective": "The player knows that analysts verify an analysis through the data at each stage, not through the code alone, and designs a review tool for that habit.",
+  "givenInformation": [
+    "The tool shows the request, the script and the final numbers.",
+    "The reviewers are experienced data analysts.",
+    "They read the scripts easily.",
+    "They often leave the tool to finish a check.",
+    "One panel can be added."
+  ],
+  "explanationOnly": [
+    "Studies of how analysts verify AI-generated analyses.",
+    "Examples of faults that intermediate tables show, such as lost rows after a join."
+  ],
+  "selectedAnswer": "D",
+  "selectedReason": "The tool has the code and the end result but no data between them. Analysts normally run the script in a notebook and inspect the tables after a filter or a join, so that is the check that takes them out of the tool.",
+  "confidence": 0.9,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    { "text": "The analysts do not need help to understand the script.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "Data analysts usually validate an analysis by a look at intermediate data.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "Analysis scripts work in steps that each produce a table.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The analysts leave the tool to ask an assistant what the script does.", "answer": "B", "removedByText": true, "resolvedBy": "The setup says that the analysts read such scripts easily." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "An independent second solution is a real check. If the two scripts disagree on the numbers, the analyst knows where to look.", "assumptions": ["Analysts usually ask for a second solution to verify the first"], "contradictsScenario": false, "standing": "wrong", "reason": "It adds more code to compare and is not the ordinary habit of analysts. They look at the data of the script that they have.", "resolvedBy": "" },
+    { "answer": "B", "argument": "An explanation in plain words lets the analyst compare the intent of each step with the request quickly.", "assumptions": ["The meaning of the code is the obstacle"], "contradictsScenario": true, "standing": "wrong", "reason": "The analysts read the scripts easily, so an explanation repeats what they already see.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Passing tests give evidence that each function behaves correctly, which the final numbers do not show.", "assumptions": ["Analysts write unit tests for one-time scripts"], "contradictsScenario": false, "standing": "wrong", "reason": "Unit tests are a habit of software developers. They also say little about faults that come from the real data.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Row counts and values after each step show a bad join or a wrong filter at once, and the tool has no such data.", "assumptions": ["The analysts run the script elsewhere to see these tables"], "contradictsScenario": false, "standing": "defensible", "reason": "It fills the exact gap between the script and the final numbers, and it matches the normal check of an analyst.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [
+    { "word": "most likely", "decidedBy": "The usual verification habit of experienced analysts, limited by what the tool already shows", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [],
+  "verdict": "keep"
+}

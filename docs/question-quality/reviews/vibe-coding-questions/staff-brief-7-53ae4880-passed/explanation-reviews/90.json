@@ -1,0 +1,15 @@
+{
+  "explanationKey": "S0/OojFnRNJX",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "e",
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"So the expert tests pages from the 140\" names the group of the marked answer.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The release rule, the 140 pages, the pages with reports and the sample from all 200 are in the displayed text. The 300 interfaces belong clearly to a separate analysis.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It locates the risk of the rule: \"a page that passes the checker and still fails its users\". Only the unreported pages can show that.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "The sample from all 200 \"looks fair, but it spends part of the 20 tests on pages that the rule holds back\", which is the exact weakness of that choice.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The analysis is used only to show that faults of meaning escape checkers of form. The choice of the sample is argued from the rule itself.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "The year, the 300 generated interfaces and the three commercial models are given. The choice of the sample does not depend on a narrower limit.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns to spend scarce expert tests on the items that a rule lets through, and to expect useless image descriptions behind a clean report.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The counts, the proposed rule and the 20 available tests are all stated before the answers.", "suggestedFix": "" }
+  ]
+}

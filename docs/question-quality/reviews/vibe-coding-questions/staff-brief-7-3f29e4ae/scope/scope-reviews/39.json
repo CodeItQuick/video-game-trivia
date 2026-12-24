@@ -1,0 +1,100 @@
+{
+  "questionKey": "I4WRpPGkmjWl",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Beginner programmers who read functions from an AI model.",
+      "inEvidence": "\"Beginning programmers\", 32 CS1 students.",
+      "standing": "match",
+      "explanation": "Both are beginners who face LLM-generated code. The manager in the setup does not make them professionals with experience.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "The beginners read code that they did not write, and then approve or reject it.",
+      "inEvidence": "\"Comprehension of code the builder did not write\", on 160 task instances.",
+      "standing": "match",
+      "explanation": "The core situation, a beginner who reads generated code, is the studied one. The approval step is a detail of the scenario.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "Approval decisions, and whether planted faults show that these decisions depend on understanding.",
+      "inEvidence": "The share of task instances in which the students understood what the code does (32.5 percent).",
+      "standing": "wider",
+      "explanation": "The study measured comprehension. The claim says nothing about approvals, about fault detection or about planted faults as a test. The missing fact is that the rejection of planted faults shows understanding.",
+      "suggestedFix": "Make the correct answer a direct check of comprehension, for example \"Ask the beginners to say what each approved function does, and check the answers\"."
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "A high approval rate can exist without understanding.",
+      "inEvidence": "Low comprehension, \"with automation bias among the causes\".",
+      "standing": "match",
+      "explanation": "Automation bias is trust in the output without a check, so it supports the doubt about the statement of the manager.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The question covers code from a model, not code that the beginners wrote with help.",
+      "inEvidence": "The boundary excludes comprehension of one's own AI-assisted code.",
+      "standing": "match",
+      "explanation": "The setup stays on the correct side of that limit, because the beginners only read and judge the functions.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "The question asks for a test and leaves the result open.",
+      "inEvidence": "Moderate grade, one study of 32 students.",
+      "standing": "match",
+      "explanation": "The question does not say that these beginners fail to understand. It only treats the statement of the manager as untested.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "observational",
+    "basis": "\"understood what LLM-generated code does in only 32.5 percent of task instances\", \"32 CS1 students on 160 task instances\". No assigned conditions are named."
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The question asks whether approvals depend on understanding, and gives no cause.",
+      "inEvidence": "A comprehension rate, with automation bias named among the causes.",
+      "severity": "none",
+      "explanation": "The dependence is the open point of the test, not a stated result.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "The beginners of one company approved 97 of 100 functions.",
+      "inEvidence": "An average rate over 160 task instances.",
+      "severity": "none",
+      "explanation": "The question does not apply the 32.5 percent to this group. It asks how to find out.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "No statement that beginners always or never understand the code.",
+      "inEvidence": "Understanding in 32.5 percent of the instances.",
+      "severity": "none",
+      "explanation": "\"Which test shows whether\" keeps both results possible.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "No single failure is explained.",
+      "inEvidence": "A rate across tasks.",
+      "severity": "none",
+      "explanation": "The question asks for a method and not for the reason of a failed task.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "\"Beginner programmers\" with a manager.",
+      "inEvidence": "Students of a first programming course.",
+      "severity": "none",
+      "explanation": "The setup keeps the group at beginners and does not extend the result to experienced developers.",
+      "suggestedFix": ""
+    }
+  ]
+}

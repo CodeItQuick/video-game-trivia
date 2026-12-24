@@ -1,0 +1,44 @@
+{
+  "questionKey": "srucOoqQCmOu",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A weaker model writes a backend against a fixed API. Does a framework with few rules or one with many conventions give more correct API responses?",
+  "inferredObjective": "The player knows that each convention of a framework is one more constraint that a weaker model can break, and uses that to select a stack for generated code.",
+  "givenInformation": [
+    "The model is mid-tier, and weaker than the leading models.",
+    "The API description is fixed.",
+    "API tests count the correct responses.",
+    "Both frameworks are old and popular.",
+    "Framework A sets few rules, and framework B expects many conventions for files, names and data classes."
+  ],
+  "explanationOnly": [
+    "The benchmark that compared backend frameworks for generated code",
+    "The names of real minimal and convention-heavy frameworks",
+    "The size of the difference between the two kinds of framework"
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "A weaker model loses responses when files, names or data classes do not agree with each other. A framework with few rules has fewer places for such an error, and the age and popularity of both frameworks remove a difference in training data.",
+  "confidence": 0.83,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    { "text": "A weaker model breaks structural conventions often enough to lose API tests.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The model saw much code of both frameworks in training.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The tests measure behavior only, and not the structure of the code.", "kind": "stated", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The question asks which framework gives code that people can maintain.", "answer": "A", "removedByText": true, "resolvedBy": "The question names API tests as the measure." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Conventions remove decisions, and popular convention-heavy frameworks have many uniform examples that a model can copy.", "assumptions": ["The model follows the conventions without error."], "contradictsScenario": false, "standing": "wrong", "reason": "The model is a weaker one, and a convention helps only when all files obey it. One wrong name or data class can fail many API responses.", "resolvedBy": "" },
+    { "answer": "B", "argument": "With few structural rules, the model spends its effort on the behavior that the API tests check, and fewer cross-file errors stop the server.", "assumptions": ["Structural errors are a frequent cause of failed responses for a weaker model."], "contradictsScenario": false, "standing": "defensible", "reason": "The scenario equalizes popularity and the API, so the number of rules is the difference that remains, and it adds errors for a weak model.", "resolvedBy": "" },
+    { "answer": "C", "argument": "A framework with conventions supplies much behavior itself, so the model writes less code and has fewer lines to get wrong.", "assumptions": ["Framework B needs less code for the same API."], "contradictsScenario": false, "standing": "edge-case", "reason": "The setup says that B expects files, names and data classes. That is more structure to write, and it does not suggest less code.", "resolvedBy": "" },
+    { "answer": "D", "argument": "The same contract and the same tests judge both backends, so the framework is only an implementation detail.", "assumptions": ["The model has equal success in each framework."], "contradictsScenario": false, "standing": "wrong", "reason": "Equal tests make the comparison fair. They do not make the generated code equally correct.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [
+    { "word": "more", "decidedBy": "The number of API tests that the generated backend passes", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [],
+  "verdict": "keep"
+}

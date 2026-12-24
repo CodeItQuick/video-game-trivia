@@ -1,0 +1,46 @@
+{
+  "questionKey": "782pfnekizZr",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "An automated tester reports 40 bugs in an app that looked fine by hand, and a coding tool acts on all of them without triage. What does the typical change do?",
+  "inferredObjective": "The player knows that bug reports of AI testing agents contain many false alarms and need triage before a tool acts on them.",
+  "givenInformation": [
+    "You tried each feature and found no fault.",
+    "An AI testing agent, based on a 2025 model, filed 40 reports about different parts.",
+    "Nobody read the reports.",
+    "The coding tool changes the code for each report."
+  ],
+  "explanationOnly": [],
+  "selectedAnswer": "A",
+  "selectedReason": "AI testing agents of that generation report many false bugs, and the manual check found no fault. Most changes then touch code that had no fault.",
+  "confidence": 0.85,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    { "text": "More than half of the reports of this agent are false alarms.", "kind": "missing", "changesAnswer": true, "resolvedBy": "The share of correct reports of this agent, for example from a sample of its earlier reports." },
+    { "text": "The coding tool does not reject a false report.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The manual check covered only the normal use of each feature, so the agent found edge cases that the check missed.", "answer": "B", "removedByText": false, "resolvedBy": "A statement about how often the reports of this agent are correct." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Every feature worked by hand, and agents of this period often misread correct behavior as a bug. Unread reports become changes to sound code.", "assumptions": ["Most reports are false."], "contradictsScenario": false, "standing": "defensible", "reason": "It fits both the clean manual check and the known weak precision of such agents.", "resolvedBy": "" },
+    { "answer": "B", "argument": "One manual pass over the features rarely covers odd input, small screens or access control. An agent that tests many parts finds rare faults there.", "assumptions": ["Most reports are correct.", "The manual check was shallow."], "contradictsScenario": false, "standing": "defensible", "reason": "The text gives no precision for the agent, and generated apps often have rare faults that a quick manual try does not show.", "resolvedBy": "The share of correct reports of the agent." },
+    { "answer": "C", "argument": "Coding tools often patch the visible symptom when they receive only a bug report.", "assumptions": ["Most reports are correct.", "The tool usually patches symptoms."], "contradictsScenario": false, "standing": "wrong", "reason": "It needs real faults and also a poor repair for most of them, and nothing in the scenario suggests both.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Forty changes without review can cause regressions.", "assumptions": ["Most reports are correct.", "Most repairs break something else."], "contradictsScenario": false, "standing": "wrong", "reason": "Regressions occur, but a regression from more than half of the repairs is not expected.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [
+    { "word": "most", "decidedBy": "The share of the 40 reports that describe a real fault", "isStated": false, "changesAnswer": true, "resolvedBy": "The share of correct reports of this agent." }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "setup",
+      "category": "sufficient-information",
+      "severity": "major",
+      "explanation": "The question asks about \"most of these 40 code changes\", so the answer depends on the share of false reports. The setup gives only \"based on a 2025 model\" and a manual try of each feature. A person who knows that a manual try misses edge cases can defend answer B.",
+      "recommendation": "Add one fact about the reliability of the agent, for example that a check of its earlier reports found few real faults, or that the reports concern the features exactly as you tried them."
+    }
+  ],
+  "verdict": "reword"
+}

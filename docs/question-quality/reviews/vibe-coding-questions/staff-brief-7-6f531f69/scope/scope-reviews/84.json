@@ -1,0 +1,100 @@
+{
+  "questionKey": "NAUumLGTowW7",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Commercial and open-source AI models in a chip design benchmark.",
+      "inEvidence": "\"a 2026 Verilog benchmark where open-source models lost up to 23.9 percent and commercial models stayed near parity\"",
+      "standing": "match",
+      "explanation": "Verilog is a language for chip design, and the two groups of models are the same.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "The same tasks were given in English and in translations.",
+      "inEvidence": "Requests in English and in other languages on function-level benchmarks.",
+      "standing": "match",
+      "explanation": "The only changed condition is the language of the request, as in the claim.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The number of tasks that the models solved.",
+      "inEvidence": "Accuracy, as pass@1 and as a percentage loss.",
+      "standing": "match",
+      "explanation": "Solved tasks are the plain form of the accuracy that the benchmark scored.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "The translations lower the results of the open-source models and hardly change those of the commercial models.",
+      "inEvidence": "Open-source models lost up to 23.9 percent, and commercial models stayed near parity.",
+      "standing": "match",
+      "explanation": "Both groups move in the same way as in the boundary. The answer places the loss in how the open-source models handle the language, and near parity elsewhere supports that.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The statement is about the models in one benchmark.",
+      "inEvidence": "Function-level benchmarks with models of 2024 to 2026.",
+      "standing": "match",
+      "explanation": "The question does not carry the loss to whole applications or to later models.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "\"Which explanation ... fits both groups of results?\"",
+      "inEvidence": "Moderate grade.",
+      "standing": "match",
+      "explanation": "The question asks for a fit with the results and does not call the explanation proven.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "benchmark",
+    "basis": "\"Function-level benchmarks: nine code models in 2024, three reasoning models on HumanEval-XL in 2026, and a 2026 Verilog benchmark\""
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The weaker handling of other languages explains the loss.",
+      "inEvidence": "The same tasks were scored in different languages, so the language is the changed condition.",
+      "severity": "none",
+      "explanation": "The claim itself says that another language \"costs accuracy\". The answer adds only that this cost belongs to the open-source models.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "\"The open-source models\" as a group.",
+      "inEvidence": "Open-source models lost \"up to 23.9 percent\".",
+      "severity": "none",
+      "explanation": "The question speaks about the group and predicts nothing for one model.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "The group solved \"clearly fewer tasks\" from the translations.",
+      "inEvidence": "A loss of up to 23.9 percent.",
+      "severity": "none",
+      "explanation": "The setup reports a lower count and does not say that each translated task fails.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The explanation covers the total results of two groups.",
+      "inEvidence": "Differences measured across the tasks.",
+      "severity": "none",
+      "explanation": "The question explains a difference across the benchmark and not why one model failed one task.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "\"The open-source models\" of the described benchmark.",
+      "inEvidence": "The open-source models of the 2026 Verilog benchmark.",
+      "severity": "none",
+      "explanation": "The definite article ties the answer to the benchmark in the setup.",
+      "suggestedFix": ""
+    }
+  ]
+}

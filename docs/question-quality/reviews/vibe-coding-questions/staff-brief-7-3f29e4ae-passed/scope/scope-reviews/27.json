@@ -1,0 +1,100 @@
+{
+  "questionKey": "QGquMZB7Ks0+",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Generated Android screens in the scan, and hand-written XML screens in the live app",
+      "inEvidence": "Generated native Android screens from ChatGPT, Sabiá and GitHub Copilot",
+      "standing": "match",
+      "explanation": "The scan covers the studied screens. The hand-written screens are outside the finding, and the correct answer says that exactly this comparison is absent.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "The same model generated the screens with Compose and with XML layouts. The live screens were corrected after accessibility tests",
+      "inEvidence": "Generated screens with Jetpack Compose against other layout methods",
+      "standing": "match",
+      "explanation": "XML layouts are an example of the \"other layout methods\". The question does not carry the result over to the corrected screens, it asks for the evidence on them.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The number of accessibility faults",
+      "inEvidence": "702 accessibility issues, and which screens were more accessible",
+      "standing": "match",
+      "explanation": "Faults that a scan finds and issues that the studies counted are the same type of measure.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Fewer faults in the generated Compose screens",
+      "inEvidence": "\"Jetpack Compose screens were more accessible\"",
+      "standing": "match",
+      "explanation": "Compose has the advantage in both texts.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The scan says nothing about screens that developers wrote and corrected",
+      "inEvidence": "Studies of generated screens in seven mobile UI types",
+      "standing": "match",
+      "explanation": "The answer keeps the player from a use of the finding outside generated screens.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "The plan \"still needs\" a comparison",
+      "inEvidence": "Moderate grade, from one paper",
+      "standing": "match",
+      "explanation": "The question does not say if the new screens will be better or worse than the live ones.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "unknown",
+    "basis": "\"One 2026 paper with four studies of seven mobile UI types\" does not say if the researchers assigned the toolkits or only analyzed the screens"
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The colleague expects fewer faults from Compose, and the scan result is stated as a finding",
+      "inEvidence": "\"The layout toolkit matters\", with a difference between the screens",
+      "severity": "none",
+      "explanation": "\"A scan found fewer accessibility faults\" reports a result. The correct answer does not accept the predicted effect of the colleague.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "The result of 40 generated screens and the plan for one app",
+      "inEvidence": "A difference across four studies",
+      "severity": "none",
+      "explanation": "The question asks for data on this one app, and does not derive its result from the group.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "Fewer faults in one scan",
+      "inEvidence": "More accessible screens across 702 issues",
+      "severity": "none",
+      "explanation": "No text says that a Compose screen always has fewer faults.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "No fault of a screen is traced to the toolkit",
+      "inEvidence": "A difference between groups of screens",
+      "severity": "none",
+      "explanation": "The task is to find the absent comparison, not the source of a fault.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "From generated screens to the live product of a company",
+      "inEvidence": "Generated screens from three AI tools",
+      "severity": "none",
+      "explanation": "Only the colleague makes this step, and the correct answer shows that it has no evidence yet.",
+      "suggestedFix": ""
+    }
+  ]
+}

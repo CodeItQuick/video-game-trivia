@@ -1,0 +1,136 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "staff.ts",
+  "seed": "1798128691289",
+  "promptVersion": "reviewer-brief-7",
+  "date": "2026-12-24T16:13:08.567Z",
+  "results": [
+    {
+      "bank": "vibe-coding-questions",
+      "file": "staff.ts",
+      "position": 51,
+      "questionKey": "AojnoJ8Uy0mP",
+      "tags": [
+        "Whole-App Generation",
+        "Clean Machine Start"
+      ],
+      "selectedAnswer": "B",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "D",
+      "confidence": 0.93,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [
+        {
+          "reading": "The gap comes from random start failures, so repeated attempts explain it.",
+          "answer": "D",
+          "removedByText": true,
+          "resolvedBy": "The setup stresses a new virtual machine for each app and equal steps, which points to the environment. A start with fixed code and steps is mostly repeatable."
+        }
+      ],
+      "inferredObjective": "The player knows that a build machine holds undeclared packages, files and settings, so a start on that machine hides missing dependencies that a clean machine shows.",
+      "answerableWithoutKnowledge": false,
+      "categories": [],
+      "seriousCategories": []
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "staff.ts",
+      "position": 64,
+      "questionKey": "eWyDnPZuet1S",
+      "tags": [
+        "Prototype to Production",
+        "Deployment Gap"
+      ],
+      "selectedAnswer": "B",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "C",
+      "confidence": 0.97,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [
+        {
+          "reading": "Any activity that did not occur in the hackathon goes further, so a revision after comments also counts.",
+          "answer": "C",
+          "removedByText": true,
+          "resolvedBy": "The question asks for one plan, and daily use departs from invented data and from the prototype purpose by far more than a revision does."
+        }
+      ],
+      "inferredObjective": "The player separates evidence that non-programmers can prototype from evidence that their prototype is safe and dependable in real use.",
+      "answerableWithoutKnowledge": true,
+      "categories": [
+        "distractor-quality"
+      ],
+      "seriousCategories": []
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "staff.ts",
+      "position": 92,
+      "questionKey": "+Ebq4QiVp0SY",
+      "tags": [
+        "Checking Unread Code",
+        "Agent Reports"
+      ],
+      "selectedAnswer": "C",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "D",
+      "confidence": 0.94,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [
+        {
+          "reading": "The wish to skip work means that the plan must save at least one of the two checks.",
+          "answer": "A",
+          "removedByText": true,
+          "resolvedBy": "The setup limits the wish to work that the agent made unnecessary and says that the time is enough."
+        }
+      ],
+      "inferredObjective": "The player knows that a vision-language testing agent both reports bugs that do not exist and misses real ones, so neither of its outputs replaces a check.",
+      "answerableWithoutKnowledge": true,
+      "categories": [
+        "guess-resistance"
+      ],
+      "seriousCategories": []
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "staff.ts",
+      "position": 100,
+      "questionKey": "dbvsFAyC+uds",
+      "tags": [
+        "Prototype to Production",
+        "Layout Toolkit"
+      ],
+      "selectedAnswer": "B",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "D",
+      "confidence": 0.74,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [],
+      "inferredObjective": "The player knows that the choice of the UI toolkit changes the accessibility of generated screens, and that Compose gives the better first output.",
+      "answerableWithoutKnowledge": false,
+      "categories": [
+        "consistent-style"
+      ],
+      "seriousCategories": []
+    }
+  ]
+}

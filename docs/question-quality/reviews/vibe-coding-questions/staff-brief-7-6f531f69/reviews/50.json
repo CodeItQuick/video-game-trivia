@@ -1,0 +1,47 @@
+{
+  "questionKey": "kz8xS+99xU4Q",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "An AI-built club site looks finished, but only its surface was tested. Two weeks remain. For which possible problem do you reserve the largest block of time in the plan until an investigation shows the real state?",
+  "inferredObjective": "The player knows that a polished AI-built interface can lack a working backend, and that this gap is the largest risk for the schedule.",
+  "givenInformation": [
+    "An agent built the site from one request.",
+    "Members can register for courses there.",
+    "The pages look finished and each button reacts.",
+    "Nobody tested more than that.",
+    "The launch is in two weeks, and registrations must not get lost."
+  ],
+  "explanationOnly": ["The animations are smooth.", "The club is a sports club."],
+  "selectedAnswer": "B",
+  "selectedReason": "The test covered only the surface, so it is unknown if a registration is stored at all. Missing server and database code is the largest possible piece of work, and it hits the stated need directly.",
+  "confidence": 0.94,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    { "text": "Agents often deliver a finished interface with a missing or fake backend.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "Nobody knows yet if the registrations are stored.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The backend exists because members \"can register\", so the remaining risk is in the unusual cases.", "answer": "D", "removedByText": true, "resolvedBy": "The setup says that nobody tested more than the look of the pages and the reaction of the buttons." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Many members can register at the same moment, and a slow site can lose their input.", "assumptions": ["The registration works for one member"], "contradictsScenario": false, "standing": "wrong", "reason": "A sports club has modest traffic, and speed matters only after the registration is stored at all.", "resolvedBy": "" },
+    { "answer": "B", "argument": "A button that reacts proves nothing about storage. If the backend is absent, its construction takes most of the two weeks.", "assumptions": ["The interface can exist without a backend"], "contradictsScenario": false, "standing": "defensible", "reason": "It is the largest unknown, and it decides if registrations get lost.", "resolvedBy": "" },
+    { "answer": "C", "argument": "The site holds member data, and AI-built logins often have security gaps.", "assumptions": ["The site has a real login"], "contradictsScenario": false, "standing": "wrong", "reason": "The setup names no login, and its stated need is that registrations do not get lost.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Two members who take the last place can overwrite each other, which loses a registration.", "assumptions": ["The normal registration already works"], "contradictsScenario": false, "standing": "wrong", "reason": "Nobody confirmed the normal case. A repair of a rare case is also smaller than a missing backend.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [
+    { "word": "the most time", "decidedBy": "The size of the possible work and its effect on the need that registrations must not get lost.", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": ["keep the most time free until you know more"],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "question",
+      "category": "comprehension",
+      "severity": "major",
+      "explanation": "\"For which work do you keep the most time free until you know more?\" needs a second read. \"Keep time free\" can sound like a delay of the work, and \"until you know more\" does not say about what. The answers name problems, such as \"Slow pages\", and not work, so they do not fit \"which work\".",
+      "recommendation": "Ask \"For which possible problem do you reserve the most time in the plan?\" and delete \"until you know more\"."
+    }
+  ],
+  "verdict": "reword"
+}

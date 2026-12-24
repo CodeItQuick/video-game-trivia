@@ -1,0 +1,15 @@
+{
+  "explanationKey": "RCOUtpyl+IJv",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "a",
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"A written description of each function shows directly what the beginner understood\" supports the marked test.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The written description, the rating, the later faults and the second group are the four displayed tests, each named by its content. The 32.5 percent is attributed to a 2025 study.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It says why the test works: the description exposes the understanding, \"and a person can compare it with the code\".", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "The self-rating is answered with \"A rating reports a feeling, and trust in the AI can raise it\", so the player sees why it can be high without understanding.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The finding covers comprehension and trust as a cause, as the evidence does. \"So an approval by a beginner does not show understanding\" is marked as a conclusion, and the comparison of tests is plain reasoning without a claim that the study ran them.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "The population and the size are visible in \"32 students of a first programming course\" and \"160 task instances\", with the year 2025. The case is also about beginners.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns to ask for a description that somebody checks, and not to trust approvals, ratings or low fault counts as signs of understanding.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The fact that rules out the fault count, \"The model rarely makes a fault\", is already in the setup. The shared trust of a second group is offered only as a possibility.", "suggestedFix": "" }
+  ]
+}

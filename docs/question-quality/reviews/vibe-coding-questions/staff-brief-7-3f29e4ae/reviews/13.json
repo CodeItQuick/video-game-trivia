@@ -1,0 +1,50 @@
+{
+  "questionKey": "j5lK2d8lsmeh",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "You select ten of sixty students for prompt-only app work, and you have only their computer science and writing results. Which result is the better predictor, and by how much does it lead?",
+  "inferredObjective": "The player knows that computer science skill predicts prompt-only work better than writing skill, while writing still helps.",
+  "givenInformation": [
+    "Sixty students apply, and ten can join.",
+    "They build small apps through prompts only.",
+    "The aim is the ten who are likely to perform best.",
+    "Only results in computer science and in writing are available."
+  ],
+  "explanationOnly": [
+    "The study that correlated both skills with vibe coding performance",
+    "The strength of each correlation"
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "The work still needs a precise specification, a split into steps and a diagnosis of wrong behavior. Computer science trains these skills, and clear writing helps to a smaller degree.",
+  "confidence": 0.75,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    { "text": "Computer science results predict performance in prompt-only work more strongly than writing results do.", "kind": "missing", "changesAnswer": true, "resolvedBy": "The strength of the relation between each result and app performance, for example from an earlier group of students" },
+    { "text": "Performance means apps that work as asked.", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "All applicants have enough computer science skill for small apps, so the quality of the prompt text separates them.", "answer": "A", "removedByText": false, "resolvedBy": "A statement about how each result related to performance in an earlier group" }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The students touch no code, and a prompt is a written text. For small apps the model supplies the technical skill, so clear writing is what separates students.", "assumptions": ["Small apps need little technical diagnosis."], "contradictsScenario": false, "standing": "edge-case", "reason": "It holds when the apps are so simple that no technical diagnosis is necessary. The words 'small apps' and 'only through prompts' lean that way, but wrong output still needs a diagnosis.", "resolvedBy": "" },
+    { "answer": "B", "argument": "A person with computer science skill knows what to ask for, finds the fault and splits the work. Writing helps to express it.", "assumptions": ["Technical understanding limits results more than expression does."], "contradictsScenario": false, "standing": "defensible", "reason": "It agrees with experience of prompt-only work, and it keeps a role for the writing results.", "resolvedBy": "" },
+    { "answer": "C", "argument": "The model understands rough language, so only technical understanding separates the students.", "assumptions": ["Clear expression has no effect on the result."], "contradictsScenario": false, "standing": "wrong", "reason": "All work goes through written prompts, so a clear text has some value.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Both skills are necessary, and with no measured weights an equal weight is a sound default for a selection.", "assumptions": ["No evidence favors one of the two results."], "contradictsScenario": false, "standing": "edge-case", "reason": "It is a sound default for a person who has no evidence, and the text gives none. It is not best when the player knows that one skill predicts more.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [
+    { "word": "best", "decidedBy": "The performance of the students in the project, with no stated measure", "isStated": false, "changesAnswer": false, "resolvedBy": "A sentence that says how the project scores an app" },
+    { "word": "more", "decidedBy": "The strength with which each result predicts performance", "isStated": false, "changesAnswer": true, "resolvedBy": "The relation of each result to performance in an earlier group" }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "setup",
+      "category": "sufficient-information",
+      "severity": "major",
+      "explanation": "The setup gives no evidence about how strongly each result predicts performance. The words 'only through prompts' and 'small apps' support the writing results, and general experience supports the computer science results. A player who does not know one specific study must guess the relative weight.",
+      "recommendation": "Add one fact that separates the two skills, for example that most failed apps of an earlier group had faults that the students did not know how to diagnose."
+    }
+  ],
+  "verdict": "reword"
+}

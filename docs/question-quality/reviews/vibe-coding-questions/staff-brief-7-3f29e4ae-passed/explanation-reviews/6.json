@@ -1,0 +1,15 @@
+{
+  "explanationKey": "0twj0XIPV7Fz",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "b",
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"that version is the one thing that nobody questioned\" identifies the older code as the cause that the attempts leave open.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It follows the displayed case: the restore, the three attempts, the more exact prompt and the version before feature 4. ViBench is presented as an outside measurement.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It explains that \"Each attempt starts from the version before feature 4\", so a fault in that version comes back each time.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "The bad answer by chance gets its own sentence: \"Three attempts make one bad answer by chance a weak explanation.\" The restore and the new prompt are covered too.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The result of seven of nine models is attributed to ViBench and agrees with the evidence, including the compounding of errors. \"So test the version before feature 4\" is visibly advice, and the text denies that the attempts prove a fault.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "The year, the nine models and the setting of models that extend their own apps are present. The count of 105 artifacts does not alter the diagnosis.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns to test the restored base after repeated failures, and not to write one more prompt.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup says that nobody tested the app, that the earlier version is restored and that the prompt is more exact. The explanation uses only these facts.", "suggestedFix": "" }
+  ]
+}

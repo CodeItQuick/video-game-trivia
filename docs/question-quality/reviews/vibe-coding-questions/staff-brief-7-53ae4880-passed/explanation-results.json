@@ -1,0 +1,108 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "staff.ts",
+  "results": [
+    {
+      "position": 78,
+      "questionKey": "pjsnqNjQalGp",
+      "explanationKey": "gqSiZu0M0zMM",
+      "promptVersion": "explanation-brief-1",
+      "status": "revise",
+      "strongestDistractor": "e",
+      "failures": [
+        {
+          "check": "states-lesson",
+          "reason": "Each sentence describes what the students did or why another answer does not fit. The text ends with \"More trust does not fit\", and no sentence says what a player does with a wrong generated program at work.",
+          "suggestedFix": "Add one short sentence of advice: before a repair, compare the program with its prompt, and then change the part that has the fault."
+        }
+      ]
+    },
+    {
+      "position": 78,
+      "questionKey": "pjsnqNjQalGp",
+      "explanationKey": "DsdWcJ98Q8Mw",
+      "promptVersion": "explanation-brief-1",
+      "status": "revise",
+      "strongestDistractor": "e",
+      "failures": [
+        {
+          "check": "answers-distractor",
+          "reason": "The strongest wrong answer is more trust in the AI with program 2. It is attractive because the AI obeyed the prompt in program 2 and disobeyed a correct prompt in program 1. The explanation rejects it only \"because the students saw a wrong program from the AI in both cases\". That reason does not remove the difference: the AI made the error in program 1 only, so a player can still think that trust was higher with program 2.",
+          "suggestedFix": "Replace the reason in the trust sentence: more trust does not fit, because a new run of the correct prompt of program 1 is not needed to fix its code, and trust in the AI cannot repair program 2 while its prompt is wrong. The location of the fault explains both repairs, and the setup reports nothing about trust."
+        }
+      ]
+    },
+    {
+      "position": 50,
+      "questionKey": "bBBY7hToJXOe",
+      "explanationKey": "KSiaveI1+2mO",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "a",
+      "failures": []
+    },
+    {
+      "position": 52,
+      "questionKey": "zQIM4DeiviWx",
+      "explanationKey": "KCO7Qum5dNqR",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "a",
+      "failures": []
+    },
+    {
+      "position": 54,
+      "questionKey": "N6Iyq4kcn5ON",
+      "explanationKey": "auRg3pRtz5Gf",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "b",
+      "failures": []
+    },
+    {
+      "position": 75,
+      "questionKey": "TZysmuRpMOTc",
+      "explanationKey": "C41No+MPXQMh",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "e",
+      "failures": []
+    },
+    {
+      "position": 78,
+      "questionKey": "pjsnqNjQalGp",
+      "explanationKey": "C9+NU3PeDVs0",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "e",
+      "failures": []
+    },
+    {
+      "position": 89,
+      "questionKey": "f8uhMqKWrEd5",
+      "explanationKey": "07FPG4WOJFw6",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "e",
+      "failures": []
+    },
+    {
+      "position": 90,
+      "questionKey": "aqo+igsHa8Fw",
+      "explanationKey": "S0/OojFnRNJX",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "e",
+      "failures": []
+    },
+    {
+      "position": 91,
+      "questionKey": "mjBu+Dvgk664",
+      "explanationKey": "76JAGJlWzU+d",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "e",
+      "failures": []
+    }
+  ]
+}

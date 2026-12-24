@@ -1,0 +1,15 @@
+{
+  "explanationKey": "auRg3pRtz5Gf",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "b",
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"They inspected intermediate tables\" and \"the tables are the part of a usual check that is absent\" support the panel with the tables between the steps.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The described tool, with the script and the final numbers but \"no data between them\", is the tool of the setup, and each rejected panel is a displayed answer.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It joins two facts: analysts check the data as much as the code, and this tool shows no data between the script and the end result.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A player who chose the second script learns that it \"gives more text about the code\", while the analysts already read code easily and lack data.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The observed checks are credited to the two studies, and \"So the tables are the part\" marks the conclusion for this tool. The remark that the studies did not describe unit tests as a usual check agrees with the checks that the evidence lists.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It gives 22 analysts and 8 users, the year 2024, and \"Both studies were small and qualitative\".", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns to show intermediate data to people who check an analysis, and to \"ask your own analysts before you build the panel\".", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The contents of the tool, the easy reading of scripts and the checks outside the tool are all given in the setup.", "suggestedFix": "" }
+  ]
+}

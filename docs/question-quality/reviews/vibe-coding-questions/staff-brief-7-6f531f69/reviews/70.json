@@ -1,0 +1,93 @@
+{
+  "questionKey": "zhwkOzyFSxYo",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A benchmark found that models do better when they extend a stable codebase. Which of four existing apps matches that condition most closely?",
+  "inferredObjective": "The player checks if the condition of a benchmark result, a stable base, holds in a real project before the result is used there.",
+  "givenInformation": [
+    "The models built the same apps from zero and from a reference codebase.",
+    "The results were better with the reference codebase.",
+    "The reference codebase was stable.",
+    "Each of the four projects adds new pages to an existing app."
+  ],
+  "explanationOnly": [
+    "The name of the benchmark and the size of the improvement, which the text correctly leaves out."
+  ],
+  "selectedAnswer": "D",
+  "selectedReason": "The benefit was measured on a stable base. An app with years of operation and few faults is the only one of the four with evidence of stability.",
+  "confidence": 0.95,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    {
+      "text": "Years of operation with few faults are good evidence that the codebase is stable.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "An app that a model generated a week ago has no proven stability.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The benchmark is about code that AI models write, so the project with model-generated code is the nearest match.",
+      "answer": "C",
+      "removedByText": true,
+      "resolvedBy": "The setup names the stable reference codebase as the condition of the better result."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "The app exists and has patterns to follow, so the model does not start from zero.",
+      "assumptions": ["Any existing code gives the same benefit as a stable base."],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "During a framework change, old and new patterns exist side by side, so the base is not stable.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "The memory fault is an operations problem. The page structure that the model copies can still be settled.",
+      "assumptions": ["The leak has no connection with the code that new pages reuse."],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "A nightly restart because of memory shows a known unresolved fault, so this base matches a stable one less well than a proven app.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "A model extends code in the style that models write, and fresh generated code is small and uniform.",
+      "assumptions": ["The generated app already works reliably."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "One week gives no evidence of stability, and this app is near to the from-zero condition of the benchmark.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "Long operation with few faults is what engineers call a stable codebase, and the work extends it.",
+      "assumptions": ["Reliable operation reflects a settled codebase."],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It meets both parts of the tested condition: an extension, and a stable base.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [
+    {
+      "word": "most directly",
+      "decidedBy": "The match between the project and the tested condition, an extension of a stable codebase",
+      "isStated": true,
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [],
+  "verdict": "keep"
+}

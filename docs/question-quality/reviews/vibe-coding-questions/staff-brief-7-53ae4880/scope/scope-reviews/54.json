@@ -1,0 +1,100 @@
+{
+  "questionKey": "N6Iyq4kcn5ON",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Experienced data analysts who check analysis scripts from an AI model.",
+      "inEvidence": "22 analysts with Code Interpreter output, and 8 users of ChatGPT data analysis.",
+      "standing": "match",
+      "explanation": "The main study is about analysts who check AI-generated analyses, and the claim names experienced analysts.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "The review tool shows the request, the script and the final numbers. The analysts leave it to finish a check.",
+      "inEvidence": "People check an AI-generated data analysis, with its data and its code. A review tool without intermediate data is not named.",
+      "standing": "match",
+      "explanation": "The task is the same. The tool is an added detail that leaves one studied check, the look at intermediate tables, without support.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The check that the analysts do outside the tool is a look at the tables between the steps.",
+      "inEvidence": "People \"inspect intermediate tables\" and compare results with values that they know.",
+      "standing": "match",
+      "explanation": "The tables between the steps are the intermediate tables of the claim.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Analysts who have the code still need the data.",
+      "inEvidence": "People check \"the data as much as the code\".",
+      "standing": "match",
+      "explanation": "The tool already covers the code, so the remaining part of the observed checks is the data.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The sample size and the tool of the studies are not named.",
+      "inEvidence": "Small qualitative samples, with output of 2023.",
+      "standing": "match",
+      "explanation": "The question gives no rate and no measured gain from the panel. A small sample is sufficient to select the panel that agrees with an observed check.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "\"the checks that these analysts most likely do outside the tool\"",
+      "inEvidence": "Moderate grade from qualitative observation.",
+      "standing": "match",
+      "explanation": "The question asks for the most likely check, and the inspection of intermediate tables is the only option that the claim names.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "observational",
+    "basis": "\"A 2024 qualitative study of 22 analysts\" and \"a 2024 formative study of 8 users\""
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The panel \"fits\" the checks. No effect of the panel is promised.",
+      "inEvidence": "Observed checks of analysts, with no test of a panel.",
+      "severity": "none",
+      "explanation": "The question asks for agreement with a behavior and does not say that the panel improves the reviews.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "\"These analysts\" as a group, with \"most likely\".",
+      "inEvidence": "Behavior seen in a group of analysts.",
+      "severity": "none",
+      "explanation": "The statement stays a probable one about a group.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "What the analysts \"most likely do\".",
+      "inEvidence": "People inspect intermediate tables when they check an analysis.",
+      "severity": "none",
+      "explanation": "The question does not say that each analyst does this in each review.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The question explains where analysts go for a check, not why a model failed.",
+      "inEvidence": "No benchmark or corpus is used.",
+      "severity": "none",
+      "explanation": "There is no failed task of a system in the scenario.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "Scripts from \"an AI model\" in a review tool.",
+      "inEvidence": "Code Interpreter and ChatGPT data analysis.",
+      "severity": "none",
+      "explanation": "The studied people are analysts, as in the question, and the scenario is one case with no statement about all tools.",
+      "suggestedFix": ""
+    }
+  ]
+}

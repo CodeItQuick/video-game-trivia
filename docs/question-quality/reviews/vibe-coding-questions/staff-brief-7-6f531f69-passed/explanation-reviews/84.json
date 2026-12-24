@@ -1,0 +1,15 @@
+{
+  "explanationKey": "VKJAsG8Rn9me",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "a",
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "It excludes the translations, the languages and the chip knowledge, and concludes that the cost \"depends on the model\". That leaves the marked answer.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The two groups of models, the translations and the chip tasks are displayed. The percentages are findings behind the case.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "The reason is the control group: \"Both groups read the same translations\", and the commercial models \"stayed near parity\".", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "It says that if the translations left out facts, the commercial models also lose many tasks, and the setup shows that they did not.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "Each number has its year and matches the evidence. \"Thus\" marks the conclusion, and the last sentence is plain advice.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It names the Verilog benchmark, the years, the Chinese instructions and the nine models. The call to test your own model covers the step from a benchmark to real work.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "\"Test your own model in the language of your team\" is a direct action.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup says that the models got the same tasks in English and in translations, and it gives the result of each group.", "suggestedFix": "" }
+  ]
+}

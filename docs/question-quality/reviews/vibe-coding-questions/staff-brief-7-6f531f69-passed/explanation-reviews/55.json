@@ -1,0 +1,15 @@
+{
+  "explanationKey": "ejRbIbRLmmqo",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "a",
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"The workers improve the app only if their picks agree with the experts more often than the first query does\" names the marked number as the comparison.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The first query, the agreement of two experts, the certainty of the workers and the trained workers are all displayed. The 75 percent of the 2022 study is introduced as a separate finding.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It gives the reason for the baseline: \"Today the app runs the first query of the model\", so this is the result that the workers must beat.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "It says that agreement between two experts \"shows how high the number can go, and not what the app does today\", which separates a ceiling from a baseline.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The study is reported in the terms of the evidence. The choice of baseline is argued from the scenario, and \"each app still needs its own comparison\" does not extend the study result to the app.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It gives the year 2022, the SQL task and the chosen inputs, and it tells the player not to transfer the result without a comparison in their own app.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns to compare a human step with the present behavior of the app before they call it an improvement.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup states that the app runs the first query, that experts also picked, and that the agreement was 75 of 100. The explanation needs nothing more.", "suggestedFix": "" }
+  ]
+}

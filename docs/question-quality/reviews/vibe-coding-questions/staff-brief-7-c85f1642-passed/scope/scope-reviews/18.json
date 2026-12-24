@@ -1,0 +1,100 @@
+{
+  "questionKey": "nGquY66n1lxj",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "100 mobile apps that one AI model wrote from descriptions.",
+      "inEvidence": "Android and OpenHarmony apps from several LLMs.",
+      "standing": "match",
+      "explanation": "The apps are an example of generated mobile apps. The setup names no platform, but it gives the numbers as those of one set.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "Almost all apps build, and a check after the build must find the failed apps.",
+      "inEvidence": "\"A successful build hides whether a generated mobile app works\".",
+      "standing": "match",
+      "explanation": "The gap between build and function is the situation that the benchmarks measured.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "97 apps build, 52 do what the description asks, and a script of user actions can find the most failures.",
+      "inEvidence": "Builds in 95 to 100 percent of tasks, and completion in 48 to 58 percent.",
+      "standing": "match",
+      "explanation": "Both numbers are inside the ranges of the claim. The claim does not compare detection steps or give the types of failure. The setup defines failure as a missing described function, so a check of the described actions measures that failure directly.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "A build is not enough, and a check of the function finds what the build hides.",
+      "inEvidence": "The build succeeds in many apps that do not complete the task.",
+      "standing": "match",
+      "explanation": "The claim points from build success to a separate check of the function, as the answer does.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The rates belong to one set of 100 apps.",
+      "inEvidence": "The rates differ by platform and model, and the best model on Android made only 18.8 percent of the apps correct.",
+      "standing": "match",
+      "explanation": "A different success rate changes the number of failed apps, but it does not change which step tests the described function.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "The step \"can detect\" the failure in the largest number of the apps.",
+      "inEvidence": "Moderate grade, from three benchmarks.",
+      "standing": "match",
+      "explanation": "The question asks what a step can detect and does not promise that it finds all 48 apps.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "benchmark",
+    "basis": "\"the best of 12 LLMs made 18.8 percent of 101 Android apps functionally correct\" and \"AppForge\", \"SWE-Bench Mobile\" and \"OpenHarmony Bench\""
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The question gives no cause for the 48 failures.",
+      "inEvidence": "Build rates and completion rates.",
+      "severity": "none",
+      "explanation": "The answer selects a check. It does not say why the model wrote faulty apps.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "The counts of a set of 100 apps are given facts.",
+      "inEvidence": "Rates across benchmark tasks.",
+      "severity": "none",
+      "explanation": "The question does not say which single app fails, and it asks about the largest number in the set.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "52 of 100 apps work although 97 build.",
+      "inEvidence": "48 to 58 percent completed the task, with builds in 95 to 100 percent.",
+      "severity": "none",
+      "explanation": "The setup keeps the partial success, so a build does not appear as a sure sign of failure or of success.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The step finds failed apps and does not explain them.",
+      "inEvidence": "Results across many app tasks.",
+      "severity": "none",
+      "explanation": "Detection in a set is not a diagnosis of one app, and no benchmark difference is used as the reason.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "The numbers describe one model and one set of mobile apps.",
+      "inEvidence": "Three benchmarks with several LLMs, on Android and OpenHarmony among others.",
+      "severity": "none",
+      "explanation": "The question does not say that all models reach these rates, and the gap between build and function occurs in more than one benchmark.",
+      "suggestedFix": ""
+    }
+  ]
+}

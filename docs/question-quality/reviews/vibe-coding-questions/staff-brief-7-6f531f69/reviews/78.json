@@ -1,0 +1,105 @@
+{
+  "questionKey": "0OZLZv1ysOVv",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "The prompt is right, but the generated program skips the last list element. What must a beginner who can read simple code do next to get a correct program?",
+  "inferredObjective": "The player recognizes that the fault is in the code and not in the prompt, and prefers a small direct edit to a new generation.",
+  "givenInformation": [
+    "An AI model writes the program from the prompt of the student.",
+    "The prompt states each rule correctly.",
+    "The program runs but ignores the last number of the list.",
+    "The student can read simple code.",
+    "The goal is a correct program at the next attempt."
+  ],
+  "explanationOnly": [],
+  "selectedAnswer": "B",
+  "selectedReason": "The prompt has no error to correct. The symptom is a typical loop bound that stops one element early, and a direct edit removes it without the risk of a new generation.",
+  "confidence": 0.8,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    {
+      "text": "The student is permitted to edit the generated program, and the edited program counts as the next attempt.",
+      "kind": "missing",
+      "changesAnswer": true,
+      "resolvedBy": "A sentence in the setup that says if the student can change the program or can only send prompts."
+    },
+    {
+      "text": "A skipped last number comes from a wrong end condition of a loop.",
+      "kind": "prior-knowledge",
+      "changesAnswer": false,
+      "resolvedBy": ""
+    },
+    {
+      "text": "A student who can read simple code can also correct one loop bound.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The course has an exercise format in which the student only writes prompts, so the next attempt is a new prompt.",
+      "answer": "A",
+      "removedByText": false,
+      "resolvedBy": "A statement that the student can edit the program directly."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "An example with the expected result shows the model the exact behavior that it missed. It is a well-known way to improve a prompt, and here the student writes prompts while the model writes code.",
+      "assumptions": ["The student works only through the prompt."],
+      "contradictsScenario": false,
+      "standing": "edge-case",
+      "reason": "It is the best option when edits are not possible. When they are possible, a new generation is less certain than a small correction.",
+      "resolvedBy": "Whether the student can edit the program"
+    },
+    {
+      "answer": "B",
+      "argument": "The fault is known, small and in one place. The student can read the loop, and the rest of the program stays unchanged.",
+      "assumptions": ["Direct edits are permitted.", "The program uses a simple loop."],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It acts on the place of the fault and gives the most certain result at the next run, as the ability to read code suggests.",
+      "resolvedBy": "Whether the student can edit the program"
+    },
+    {
+      "answer": "C",
+      "argument": "Model output varies, and the prompt is already correct, so another sample can be right.",
+      "assumptions": ["The error was a random slip."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "It uses nothing that the student learned from the failure and leaves the result to chance.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "An explicit sentence about the last number points the model at the exact failure.",
+      "assumptions": ["The prompt was not explicit enough about the end of the list."],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The setup says that each rule is already stated correctly, so an extra rule repairs the part that is not at fault.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [],
+  "secondReadWords": ["at the next attempt"],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "setup",
+      "category": "sufficient-information",
+      "severity": "major",
+      "explanation": "The setup says \"a student writes a prompt, and an AI model writes the program\" and never says if the student can edit that program. Some courses use exercises where only the prompt can change. In that case B is not available and A becomes the best step, so the player must guess the rule of the course.",
+      "recommendation": "Add one fact to the setup, for example that the student can also change the program by hand."
+    },
+    {
+      "part": "setup",
+      "category": "comprehension",
+      "severity": "major",
+      "explanation": "\"A correct program at the next attempt\" can mean the next run of the program or the next request to the model. The second meaning favors the prompt answers.",
+      "recommendation": "Replace \"at the next attempt\" with words that fit an edit and a new prompt equally, for example \"at the next run of the tests\"."
+    }
+  ],
+  "verdict": "reword"
+}

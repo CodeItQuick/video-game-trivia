@@ -1,0 +1,15 @@
+{
+  "explanationKey": "HqUKXTyAEMzB",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "a",
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"Without group 2, an attempt with a good feature and a broken old function becomes a success\" supports a number that can rise.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It uses group 1, group 2 and the 30 successes as displayed. The 29.94 percent is given as the result of FeatBench and not as the number of the scenario.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It shows the mechanism: group 2 guards against \"old functions that a change breaks\", so attempts with only that fault turn into successes.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "The player who expects 30 reads that this is not certain \"because a change can break a test that passed before it\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "FeatBench is credited only with its kind of score and its best result, as in the evidence. The effect of the removal of group 2 is argued from the scoring rule and not reported as a finding.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It gives the benchmark, the year 2025 and \"best pairing of agent and model\". The number of frameworks and models does not change the logic of the score.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns that a success rate without tests of the old functions hides regressions, and so to ask what a reported rate counts.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup defines both groups, the condition that both must pass and the 30 successes. That a change can break an old function is subject knowledge.", "suggestedFix": "" }
+  ]
+}

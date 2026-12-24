@@ -1,0 +1,97 @@
+{
+  "questionKey": "yq4fgRgYYOwj",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Two people who cannot program and who repair a vibe-coded app.",
+      "inEvidence": "Vibe coding sessions, and a case of a non-programmer who built a simulator with Cursor.",
+      "standing": "match",
+      "explanation": "Ada and Ben are the kind of builder that the boundary names.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "Each repairs a fault only with prompts to an AI tool.",
+      "inEvidence": "\"Fixing a vibe-coded app by prompting alone\"",
+      "standing": "match",
+      "explanation": "The repair uses prompts and no manual code work, which is the situation of the claim.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The number of prompts to a repair can come from chance, so one try for each wording does not decide.",
+      "inEvidence": "The repair by prompts is \"a roll of the dice\".",
+      "standing": "match",
+      "explanation": "The question needs only that chance has a part in the result of a repair prompt. Repeated tries of both prompts are the direct way to separate that chance from the wording.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "A quick success is not by itself a sign of better wording.",
+      "inEvidence": "Success by prompting is unpredictable.",
+      "standing": "match",
+      "explanation": "Both warn against the reading of a single success as skill. The question does not say that wording has no effect.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The question compares two tries on one fault and gives no rate.",
+      "inEvidence": "Qualitative studies from 2025, with models not named.",
+      "standing": "match",
+      "explanation": "No number or model is stated, so the limits of the qualitative studies do not change the answer.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "\"Which check shows best if the wording explains the difference\"",
+      "inEvidence": "Moderate grade.",
+      "standing": "match",
+      "explanation": "The question leaves the cause of the difference open and asks for a test of it.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": { "kind": "observational", "basis": "\"A 2025 grounded-theory study, a 2025 framework analysis of 8 hours of sessions, and a 2025 case of a non-programmer\"" },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "Ada claims a cause, and the question asks how to test it.",
+      "inEvidence": "Qualitative description of unpredictable repairs.",
+      "severity": "none",
+      "explanation": "The causal sentence is the opinion of Ada, and the correct answer treats it as not proven.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "The question gives no verdict about Ada or Ben.",
+      "inEvidence": "A general pattern across sessions.",
+      "severity": "none",
+      "explanation": "The answer is a check, and not a statement that luck decided this case.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "No frequency of success is stated.",
+      "inEvidence": "\"a roll of the dice\"",
+      "severity": "none",
+      "explanation": "Ten tries for each prompt serve to find a frequency, so the question treats the result as variable.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The nine extra prompts of Ben stay without an explanation.",
+      "inEvidence": "No benchmark result is given.",
+      "severity": "none",
+      "explanation": "The question does not say why the first prompt of Ben failed.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "One unnamed AI tool, used by people who cannot program.",
+      "inEvidence": "Several studies of vibe coding, one of them with Cursor and a non-programmer.",
+      "severity": "none",
+      "explanation": "The question does not extend the finding to professionals or to every tool.",
+      "suggestedFix": ""
+    }
+  ]
+}

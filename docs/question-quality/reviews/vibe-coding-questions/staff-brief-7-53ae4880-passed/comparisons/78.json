@@ -1,0 +1,18 @@
+{
+  "questionKey": "pjsnqNjQalGp",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "Both objectives connect the place of the fault, prompt or code, with the place of the repair. The answers are causes, so diagnosis also fits, but the player explains a shown result, so the written evidence-interpretation is one of two types that fit.",
+  "flags": [
+    {
+      "kind": "reading",
+      "explanation": "The setup states the place of each fault: program 1 is wrong \"although its prompt is correct\", and program 2 \"does exactly what its prompt says\". The last sentence then names the edited parts, so a careful reader only matches them.",
+      "suggestedFix": "Show the prompt and the wrong output of each program, and remove the two statements that say where the prompt is correct or obeyed."
+    },
+    {
+      "kind": "no-knowledge",
+      "explanation": "The blind reviewer marked the question as answerable without knowledge. \"Random order\" and \"equally simple code\" remove two answers, and \"The students changed the part with the fault\" is what common sense expects.",
+      "suggestedFix": "Let the player find the place of the fault from the prompts and the outputs, so that the answer needs the knowledge that a program can obey its prompt and still be wrong."
+    }
+  ]
+}

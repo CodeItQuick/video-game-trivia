@@ -1,0 +1,15 @@
+{
+  "explanationKey": "sRqF9i/YxVT2",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "a",
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "It says that the study \"does not show that a course improves the results\", so the statement about the course goes too far.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The course, writing skill, computer science achievement and general cognitive skills all match the displayed setup and statements.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It gives two reasons: the study \"gave nobody a course\", and another trait such as interest can raise both the grades and the results.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "It says that the link stayed significant after the control for general cognitive skills, \"so these skills do not explain all of it\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "It keeps \"predicted\" for the result, and it says that a course \"can still be a sensible choice, but its effect needs a separate test\".", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It gives the year, the preregistration and the type of environment. The setup already gives the 100 students.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns that a skill that predicts results does not prove that training in it pays, and that the training needs its own test.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup says that the study \"measured the skills\" and then the results, so the absence of a course is already visible.", "suggestedFix": "" }
+  ]
+}

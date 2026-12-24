@@ -1,0 +1,15 @@
+{
+  "explanationKey": "paT1KpN5/Fk/",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "a",
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"programming knowledge outweighs writing, but writing still adds information of its own\" supports both scores with more weight on computer science.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The 100 students, 0.39, 0.29 and the double separate share are the numbers of the setup, and the explanation says where they come from.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It uses the separate share of writing as the reason to keep it, and the double share of computer science as the reason for the larger weight.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "\"A forecast from computer science alone loses this information\" tells the player why the stronger score is not enough.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The study gets only the correlations and the shares. The consequences for the forecast follow after \"So\", and the text denies a causal reading of the numbers.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It names one 2026 study of 100 students and says that such correlations \"leave much of the result open\". The question already restricts the forecast to similar students and tasks.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns to keep a weaker predictor that adds its own information, and not to conclude that a course improves the results.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "Both correlations and the separate shares are in the setup before the question. The explanation adds only the source and the rules of interpretation.", "suggestedFix": "" }
+  ]
+}

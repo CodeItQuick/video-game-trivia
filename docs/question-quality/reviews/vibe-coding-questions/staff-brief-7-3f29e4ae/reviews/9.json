@@ -1,0 +1,48 @@
+{
+  "questionKey": "OamTxBapqlAq",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "In a loop of instruction, page change and score, an AI model takes the place of the person who writes the instructions. Are the pages at the end better, worse or the same, and why?",
+  "inferredObjective": "The player knows that human direction across many rounds of vibe coding keeps the result on course, and that a loop with only AI models tends to drift even with score feedback.",
+  "givenInformation": [
+    "The team vibe codes web pages in many rounds",
+    "A person writes each instruction, a coding model changes the page and an AI model scores it",
+    "The writer sees each score",
+    "An AI model will now write each instruction",
+    "Nothing else changes"
+  ],
+  "explanationOnly": [],
+  "selectedAnswer": "B",
+  "selectedReason": "The person supplies the intent and the high-level direction in each round. Without it, instructions from a model drift or stall over many rounds, and the score alone does not say what the page must become.",
+  "confidence": 0.9,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    { "text": "Loops in which an AI model writes the instructions lose quality over many rounds in comparison with loops that a person leads.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "\"Better\" and \"worse\" refer to how well the page meets what people want, not to the score of the AI model.", "kind": "missing", "changesAnswer": true, "resolvedBy": "A statement of who or what judges the final pages." }
+  ],
+  "otherReadings": [
+    { "reading": "The final pages are compared by the AI score that the loop already produces. An AI writer that works toward that score can reach a higher one.", "answer": "A", "removedByText": false, "resolvedBy": "The text must say that people judge how well the final pages meet the need." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The model reads every score, does not get tired and reacts to it each time, so the loop climbs steadily.", "assumptions": ["The AI score is the measure of a better page"], "contradictsScenario": false, "standing": "edge-case", "reason": "It holds if the comparison uses the AI score. For pages that people judge, consistent use of a score does not replace a sense of the goal.", "resolvedBy": "A statement of who or what judges the final pages." },
+    { "answer": "B", "argument": "The scorer and the coder stay the same, so the only loss is human intent, and that intent steers the page across rounds.", "assumptions": ["People judge the final pages"], "contradictsScenario": false, "standing": "defensible", "reason": "It names the one thing that changes and agrees with what is known about loops without a person.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Models write long and explicit instructions, and a coding model can follow those with less doubt.", "assumptions": ["Ease of execution decides the page quality"], "contradictsScenario": false, "standing": "wrong", "reason": "Instructions that are easy to follow can still lead to the wrong page. The direction matters more than the detail.", "resolvedBy": "" },
+    { "answer": "D", "argument": "The feedback signal is unchanged, so the new writer sees a bad round and corrects it as the person did.", "assumptions": ["A score is enough to choose the next correction"], "contradictsScenario": false, "standing": "wrong", "reason": "The score shows that a round was bad but not what to do next. The person supplied that decision.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [
+    { "word": "most likely", "decidedBy": "The usual result of loops with and without a person who writes the instructions", "isStated": false, "changesAnswer": false, "resolvedBy": "" },
+    { "word": "compare (better, worse, similar)", "decidedBy": "The quality of the final pages, by a judge that the text does not name", "isStated": false, "changesAnswer": true, "resolvedBy": "A statement of who or what judges the final pages, for example people who compare them with the need." }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "question",
+      "category": "sufficient-information",
+      "severity": "major",
+      "explanation": "The question asks how the final pages \"compare\", and the answers say \"Better\", \"Worse\" and \"Similar\", but no judge is named. The only measure in the setup is the score of the AI model. By that score, an AI writer that works toward it can come out ahead, which supports A. By the judgment of people, B is correct.",
+      "recommendation": "Name the judge in the question, for example that people judge the final pages against what the team wanted."
+    }
+  ],
+  "verdict": "reword"
+}

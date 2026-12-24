@@ -1,0 +1,13 @@
+{
+  "questionKey": "3TL8kkmsMvwE",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "Both objectives ask the player to pick the group that isolates one of two combined changes. The text tests this: the second group got everyday words and control together, and the claim credits the words. The type evidence-interpretation fits, because the player picks the comparison that separates two changes.",
+  "flags": [
+    {
+      "kind": "no-knowledge",
+      "explanation": "The blind reviewer marked the question as answerable without knowledge. The colleague's words \"Steps as fixed text\" describe the same condition as the answer \"read the steps and cannot open or change them\", so general reasoning about the claim gives the answer.",
+      "suggestedFix": "Shorten the colleague's claim to \"The everyday words explain the gain\" and remove \"Steps as fixed text are cheaper\", so that the player must find the missing condition."
+    }
+  ]
+}

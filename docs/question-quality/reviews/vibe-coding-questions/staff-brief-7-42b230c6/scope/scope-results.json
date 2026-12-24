@@ -1,0 +1,53 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "staff.ts",
+  "promptVersion": "evidence-scope-brief-2",
+  "withoutClaim": [],
+  "results": [
+    {
+      "position": 9,
+      "questionKey": "5Mp0xauxd6/L",
+      "claimIds": [
+        "vibe_coding-29"
+      ],
+      "design": {
+        "kind": "experimental",
+        "basis": "'20 experiments with 737 participants', with human-led, AI-led and hybrid instruction compared"
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 17,
+      "questionKey": "V8KnqQp9QlAF",
+      "claimIds": [
+        "vibe_coding-81"
+      ],
+      "design": {
+        "kind": "benchmark",
+        "basis": "'DomainCodeBench with ten LLMs' and 'KOCO-BENCH in 2026 with Gemini 2.5 Pro among the models'"
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 38,
+      "questionKey": "F1LvtUjkMnJe",
+      "claimIds": [
+        "vibe_coding-100"
+      ],
+      "design": {
+        "kind": "mixed",
+        "basis": "'VISTA, 14 coding systems' with joint scores is a benchmark. 'FlowCheck, 23 failures across 4 apps' and 'audited deliveries' are analyses of artifacts"
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    }
+  ]
+}

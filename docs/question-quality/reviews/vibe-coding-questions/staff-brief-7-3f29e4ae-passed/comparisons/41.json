@@ -1,0 +1,13 @@
+{
+  "questionKey": "6q9akKN3w9aL",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "Both objectives say that the better model, and not a better skill of the beginners, can explain the fewer repair requests. The question asks for the exercise that decides between the two, which is a form of evidence interpretation.",
+  "flags": [
+    {
+      "kind": "no-knowledge",
+      "explanation": "The blind review marks the question as answerable without knowledge. The setup says that the newer model \"solves the same task at the first request\", and the statement is about \"faults in AI code\". Only \"A task that the newer model does not solve at first\" produces such faults, so general reasoning gives the answer.",
+      "suggestedFix": "Give only the smaller number of messages and the change to a newer model in the setup, and remove \"solves the same task at the first request\". The player must then know that a newer model can remove the faults."
+    }
+  ]
+}

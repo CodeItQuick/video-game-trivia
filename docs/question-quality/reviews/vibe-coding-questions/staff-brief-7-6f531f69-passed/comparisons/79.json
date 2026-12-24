@@ -1,0 +1,10 @@
+{
+  "questionKey": "FpMp80sT2cnE",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "Both objectives turn on one idea: the repair loop can start only when the AI returns wrong code. The author states it as a difference between tasks, and the reviewer states it as the design of a test. The text asks for the task that makes the loop possible.",
+  "flags": [
+    { "kind": "different-type", "explanation": "The setup shows a pilot result and a conclusion that goes past it, and \"Which second pilot tests the conclusion\" asks for the observation that decides. The player judges what data supports, and does not state the limit of an idea.", "suggestedFix": "Change the type to evidence-interpretation, and start the objective with \"Interpret\"." },
+    { "kind": "no-knowledge", "explanation": "The blind review marks the question as answerable without knowledge. The setup says \"Nobody sent code back\" after one successful request, and only one answer has a task that fails at one request. General reasoning gives the key.", "suggestedFix": "Replace one wrong pilot with a harder task that ChatGPT still solves at one request, so that the player must separate difficulty for the student from difficulty for the AI." }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "explanationKey": "Me9v19A1RQzO",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "a",
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"they can recognize it in an example without technical words\" supports the question that shows two example lists.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The finished list, the request for more details, the data types and the program steps are all displayed. The two 2024 studies are named as evidence and not as the scenario.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It links the cause, a missing \"shared vocabulary\", to the remedy: the users know the result, so recognition works where description fails.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "For the question about missing details, it says that this \"brings more of the same words\". That fits the fact in the setup that longer requests gave the same faults.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The studies are tied to the communication barrier only. The step to an example starts with \"These users know the finished list, so\", and the text does not say that a study tested examples.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It gives 67 people, ten low-code customers, the year 2024 and \"chat tools from before the time of agents\", which covers the boundary.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "A player who builds a tool for such users learns to show an example to choose from, and not to ask for technical terms or for more text.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup already says that the users cannot program, know how the list must look and got the same faults from longer requests.", "suggestedFix": "" }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "questionKey": "yeD3tupGI1Gc",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "Both objectives ask the player to select the comparison in which only AI access changes and teamwork stays equal. The player picks the comparison that decides a claim about a shown result, which fits evidence interpretation.",
+  "flags": [
+    {
+      "kind": "no-knowledge",
+      "explanation": "The blind review marks the question as answerable without knowledge. The conclusion is about AI, and only \"Strong teamwork with AI, and strong teamwork without AI\" changes AI alone. General reasoning about a fair comparison gives the answer, with no knowledge of software work.",
+      "suggestedFix": "Accept the question as a test of reasoning about evidence, or replace the abstract labels in the answers with concrete team setups, so that the player must recognize which factor of software work each pair changes."
+    }
+  ]
+}

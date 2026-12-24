@@ -1,0 +1,35 @@
+{
+  "questionKey": "TIp+fu7doxLa",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Three cycles of rollback and a clearer prompt did not repair feature 4. Which of the four causes did this procedure never act on?",
+  "inferredObjective": "The player can work out which causes a rollback and a new prompt remove, and sees that the restored base can itself contain the fault.",
+  "givenInformation": [
+    "A model generated the app and added three features",
+    "Nobody tested the app in this time",
+    "Feature 4 breaks the app",
+    "Each attempt restores the version before feature 4 and uses a more exact prompt",
+    "After three attempts the app breaks in the same way"
+  ],
+  "explanationOnly": [],
+  "selectedAnswer": "C",
+  "selectedReason": "The rollback removes failed code, the new prompt addresses unclear words, and three tries address bad luck. The restored version always contains the same untested older code.",
+  "confidence": 0.97,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "The restore returns the whole app to its state before feature 4.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "Model output varies between attempts, so a repeat addresses a bad answer.", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Leftover pieces of a failed attempt are a frequent reason why repeated repairs keep failing.", "assumptions": ["The restore is incomplete"], "contradictsScenario": true, "standing": "wrong", "reason": "The setup says that the version before feature 4 is restored each time, which removes the code of the attempt.", "resolvedBy": "" },
+    { "answer": "B", "argument": "The user does not control the randomness of the model, so each attempt can be unlucky again.", "assumptions": ["Three independent bad answers fail in the same way"], "contradictsScenario": true, "standing": "wrong", "reason": "Three new requests sample the model again. An identical failure each time makes chance unlikely, so the attempts do test this cause.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Every attempt starts from the same three untested features, so a fault there returns each time.", "assumptions": ["Feature 4 depends on older code"], "contradictsScenario": false, "standing": "defensible", "reason": "No step of the procedure inspects or changes the base, and the identical failure fits a fault in it.", "resolvedBy": "" },
+    { "answer": "D", "argument": "A more exact prompt can still be unclear in the one place that matters.", "assumptions": ["The rewrite missed the unclear part"], "contradictsScenario": true, "standing": "wrong", "reason": "The attempts act directly on the prompt, so this cause is not untouched even if the new words are imperfect.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [],
+  "verdict": "keep"
+}

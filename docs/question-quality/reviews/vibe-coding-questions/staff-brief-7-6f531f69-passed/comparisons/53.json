@@ -1,0 +1,13 @@
+{
+  "questionKey": "Ew2kWt1nVmZy",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "The written objective asks for a review step that finds wrong expected results, and the blind objective says that expected values need an independent source. This is one concept, stated as an action and as its reason. The four answers are actions in a case with a goal and a limit of one day, so practical-application fits.",
+  "flags": [
+    {
+      "kind": "no-knowledge",
+      "explanation": "The blind reviewer marked the question as answerable without knowledge. \"Work out the 78 doses again from the medical guideline\" is the only answer that names a trusted source for a correct dose. A player who knows nothing about expected values or coverage can choose it because a guideline is the natural authority on doses.",
+      "suggestedFix": "Give a wrong answer a source that also looks trusted, such as a second AI tool that writes new tests from the code of the app, in place of \"Ask the AI tool for more tests and run them all\"."
+    }
+  ]
+}

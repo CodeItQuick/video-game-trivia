@@ -1,0 +1,72 @@
+{
+  "questionKey": "JbawZZHhHZ1h",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Five models tie at 99 percent on a benchmark of short functions. Is it sound to pick the cheapest one for the generation of whole web apps, and why?",
+  "inferredObjective": "The player can see that a saturated benchmark of small tasks does not rank models for a larger, different task.",
+  "givenInformation": [
+    "Five models each solve 99 percent of the benchmark tasks.",
+    "Each task asks for one short function.",
+    "The team needs whole web apps from a description.",
+    "The manager treats the models as equal and wants the cheapest."
+  ],
+  "explanationOnly": [
+    "At 99 percent the benchmark has no room left to show a difference between models."
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "The tie holds for short functions only. A web app needs many files, state and integration, and the benchmark measured none of these.",
+  "confidence": 0.97,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    {
+      "text": "The generation of a whole app needs abilities that a short function does not test.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "Public benchmarks leak into training data, and a nearly perfect score is a known warning sign.",
+      "assumptions": ["A high score alone is proof of a leak."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Easy tasks also give 99 percent, so the score does not show a leak. The mismatch of the task stays the certain problem.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "The evidence is about another kind of task, so the equality that the manager uses is not shown for apps.",
+      "assumptions": [],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It names the gap between what was measured and what the team needs, and it claims nothing more.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "Apps consist of functions, so a model with excellent functions has the base for a good app.",
+      "assumptions": ["Success with parts carries over to the whole."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Integration across files is a separate difficulty, and models with high function scores often fail at it.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "If the models are truly equal, the quality of the description is the remaining factor, and price can decide.",
+      "assumptions": ["The models are equal for whole apps."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "It takes the equality for granted, and the benchmark shows that for short functions only.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [],
+  "verdict": "keep"
+}

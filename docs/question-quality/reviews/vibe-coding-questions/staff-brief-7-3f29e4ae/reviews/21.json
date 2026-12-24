@@ -1,0 +1,34 @@
+{
+  "questionKey": "zDfgUqh2yV9x",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "An agent repairs web pages until a rule-based accessibility checker is satisfied, and no person looks. Which of four faults does such a checker not detect?",
+  "inferredObjective": "The player knows that an automated checker detects missing or invalid markup and low contrast, but cannot judge if a text alternative conveys the content.",
+  "givenInformation": [
+    "The checker tests the code and the colors against fixed rules.",
+    "The agent repairs until the checker reports no faults.",
+    "No person looks at the page before the release."
+  ],
+  "explanationOnly": ["An AI agent generates the pages"],
+  "selectedAnswer": "D",
+  "selectedReason": "The chart has alt text, so the rule that alt text must exist passes. The text \"Our latest numbers\" says nothing about the data, and a fixed rule cannot judge that meaning. Invalid roles, low contrast and missing labels are standard automated checks.",
+  "confidence": 0.97,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    { "text": "The checker has the usual rules for valid ARIA roles, contrast and form labels.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The checker does not judge if alt text describes the image well.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The loop ends only when all reported faults are gone.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "A misspelled value is still legal text in an attribute, and a browser ignores it silently, so a checker can also ignore it.", "assumptions": ["The checker does not compare roles with the list of valid roles."], "contradictsScenario": false, "standing": "wrong", "reason": "The valid roles are a closed list, and common checkers have a rule for a value outside it.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Contrast looks like a visual judgment that needs an eye.", "assumptions": ["The checker cannot compute contrast."], "contradictsScenario": true, "standing": "wrong", "reason": "The checker tests colors, and contrast is a ratio with a fixed limit.", "resolvedBy": "" },
+    { "answer": "C", "argument": "The field can look clear on the screen because of an icon or a placeholder, so nobody notices the absent label.", "assumptions": ["The checker looks only at the visible page."], "contradictsScenario": true, "standing": "wrong", "reason": "The checker reads the code, and an absent label is one of the most common faults that it reports.", "resolvedBy": "" },
+    { "answer": "D", "argument": "The attribute is present and not empty, so the rule passes, while a blind user learns nothing from the chart.", "assumptions": ["Fixed rules test presence and not meaning."], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only fault that needs a judgment about the meaning of the content.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [],
+  "verdict": "keep"
+}

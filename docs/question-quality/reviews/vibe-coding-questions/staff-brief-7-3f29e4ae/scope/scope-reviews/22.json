@@ -1,0 +1,100 @@
+{
+  "questionKey": "lUbW/AAFMG+O",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Sessions of a software team with a coding agent",
+      "inEvidence": "GitHub Copilot traces of 3.2 million users, and 4,300 Claude Code and Codex sessions",
+      "standing": "match",
+      "explanation": "The team is one case of the users of coding agents in the traces.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "Turns of 40 to 80 seconds with tool calls, about 12 turns in a session of about two hours",
+      "inEvidence": "Agent workloads of 2026 with quick turns and user idle periods of minutes between them",
+      "standing": "match",
+      "explanation": "Twelve turns of 80 seconds fill 16 of the 120 minutes. The rest is about nine minutes for each turn, which agrees with gaps \"of minutes\".",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The part of the session time in which the agent waits for the developer",
+      "inEvidence": "The length of agent turns against the length of user idle periods",
+      "standing": "match",
+      "explanation": "Both divide the elapsed time between the work of the agent and the gaps at the user.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "The larger share of the time is at the developer, not at the agent",
+      "inEvidence": "\"The long waits sit at the user\"",
+      "standing": "match",
+      "explanation": "The answer puts the long wait on the same side as the claim.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "An agent that runs tool calls inside a turn",
+      "inEvidence": "The finding is about agent workloads, and it bounds an earlier result on streamed chat sessions of 2025",
+      "standing": "match",
+      "explanation": "The setup names a coding agent and defines the turn with its tool calls, so a player does not move the lesson to streamed chat.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "The answer is stated as the explanation for this team",
+      "inEvidence": "Moderate grade, from large production traces",
+      "standing": "match",
+      "explanation": "The times in the setup show the answer for this team by calculation, so the firm tone does not rest on the traces alone.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "observational",
+    "basis": "\"Production GitHub Copilot traces of 3.2 million users in June 2026, and 4,300 Claude Code and Codex sessions in 2026\""
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The wait for the developer \"explains\" why the sessions did not become clearly shorter",
+      "inEvidence": "Logs that show where the time goes",
+      "severity": "none",
+      "explanation": "The explanation is a sum of times: the change saves eight minutes of about 120. It needs no causal result from the traces.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "One team has sessions with mostly developer time",
+      "inEvidence": "A pattern across many users",
+      "severity": "none",
+      "explanation": "The numbers of this team are in the setup, so the pattern is not forced onto a team without data.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "\"For most of a session\" in this case",
+      "inEvidence": "Long waits at the user in the workloads",
+      "severity": "none",
+      "explanation": "The question does not say that each session of each team has this pattern.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The reason for an unchanged session length",
+      "inEvidence": "Trace data on the time of turns and gaps",
+      "severity": "none",
+      "explanation": "The reason comes from the turn times of the team itself, not from a score difference between systems.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "An unnamed coding agent in a professional team",
+      "inEvidence": "Three coding agents in production use",
+      "severity": "none",
+      "explanation": "The evidence covers Copilot, Claude Code and Codex, and the question makes no statement about all tools.",
+      "suggestedFix": ""
+    }
+  ]
+}

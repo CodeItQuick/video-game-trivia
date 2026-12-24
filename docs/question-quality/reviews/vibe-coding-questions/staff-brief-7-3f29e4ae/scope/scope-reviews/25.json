@@ -1,0 +1,100 @@
+{
+  "questionKey": "+my+lKJ4Nziy",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Beginners who repair programs with compiler errors",
+      "inEvidence": "Novices: 106 students, and 103 crowdsourced participants",
+      "standing": "match",
+      "explanation": "\"Beginners\" is the everyday word for the \"novices\" of the claim.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "Six programs, each with the compiler message for one half and an AI explanation for the other half",
+      "inEvidence": "GPT-4 explanations against compiler messages in 6 tasks, within subjects",
+      "standing": "match",
+      "explanation": "The scenario repeats the comparison of the study. The type error as the one program with a gain is an added detail that the claim does not name, and the answer does not treat it as a fact about type errors.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "How clear the explanation feels, and how fast the repair is",
+      "inEvidence": "Novices feel the error is clearer, without a faster fix",
+      "standing": "match",
+      "explanation": "The setup keeps the two measures apart, and the correct test measures the repair and not the opinion.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Clearer in the eyes of the beginners, but faster in one program only",
+      "inEvidence": "Explanations \"beat compiler messages in 1 of 6 tasks\"",
+      "standing": "match",
+      "explanation": "One gain in six programs is the same result as in the claim.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "One program cannot stand for all type errors",
+      "inEvidence": "A single task of six showed the gain, in a study with GPT-4",
+      "standing": "match",
+      "explanation": "The question makes the narrow base of the single gain its subject, so a player learns the limit.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "The statement of the colleague still needs a test",
+      "inEvidence": "Moderate grade, and the main result is no gain in speed",
+      "standing": "match",
+      "explanation": "The question leaves open if explanations help with type errors, which is as far as the evidence goes.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "experimental",
+    "basis": "\"A 2024 within-subjects study of 106 students with GPT-4\" that compares explanations with compiler messages"
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The colleague says that explanations \"help\" with type errors, and the question asks for a test of that",
+      "inEvidence": "A controlled comparison with a gain in one task",
+      "severity": "none",
+      "explanation": "The causal sentence belongs to the colleague, and the correct answer treats it as not yet shown.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "Results of two halves of a group for each program",
+      "inEvidence": "Results of groups of participants",
+      "severity": "none",
+      "explanation": "No sentence predicts the speed of one beginner.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "Faster repairs \"in one program only\"",
+      "inEvidence": "1 of 6 tasks",
+      "severity": "none",
+      "explanation": "The count is given as a count and does not become a rule.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "No cause is given for the slow or fast repairs",
+      "inEvidence": "A difference per task",
+      "severity": "none",
+      "explanation": "The player selects a next test, not the reason for one result.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "From one program to all type errors",
+      "inEvidence": "Students, one model and six tasks",
+      "severity": "none",
+      "explanation": "The correct answer asks for \"several other programs\" before such a step, so it opposes the generalization, and the people stay beginners.",
+      "suggestedFix": ""
+    }
+  ]
+}

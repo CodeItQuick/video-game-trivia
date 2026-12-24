@@ -1,0 +1,15 @@
+{
+  "explanationKey": "KVZEjxRGQGvl",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "b",
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"The alt text of the chart exists, so it passes the rule\" supports the chart as the fault that survives the loop.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It discusses the displayed chart, the missing label, the unknown role name, the low contrast and the repair loop. The 300 interfaces are a supporting finding.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It gives the mechanism: the text is present, but it \"does not tell a blind user what the chart shows, and a rule about code cannot judge that\".", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A player who picked the misspelled role reads that \"an unknown role name\" breaks \"a rule that a checker can test\", so the loop repairs it.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The first two sentences report the analysis and match the evidence. The reasoning about the chart and the advice \"Let a person check the meaning\" do not claim to be results.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It names the year, the 300 interfaces and the three commercial models. No other part of the boundary changes the use of the answer.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "\"Let a person check the meaning of the pages, for example with a screen reader\" is a direct action.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup already gives the fixed rules, the repair until no faults remain, and the absence of a human check.", "suggestedFix": "" }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "questionKey": "hw93KtTsAKCU",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A release gate counts the \"works\" marks of one testing agent. A different agent takes over. Which trial outcome shows that 90 percent still means the same thing?",
+  "inferredObjective": "The player knows that a pass threshold is tied to the judge that produces the marks, so a new judge must agree with the old one before the threshold carries over.",
+  "givenInformation": [
+    "An AI agent marks each test step as \"works\" or \"fails\"",
+    "The release rule needs 90 percent \"works\"",
+    "A different agent replaces the current one",
+    "The test steps do not change",
+    "The rule must stay as strict as it is today"
+  ],
+  "explanationOnly": [],
+  "selectedAnswer": "C",
+  "selectedReason": "The number of \"works\" marks depends on the judge. If both agents give the same marks on the same apps, the same apps pass the 90 percent rule, so its strictness does not change.",
+  "confidence": 0.95,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "The goal is equal strictness, not a more accurate gate.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The trial apps are similar to the apps that the team will release.", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "Which result shows that the new agent is the better tester?", "answer": "D", "removedByText": true, "resolvedBy": "The setup says that the rule must stay as strict as it is today." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "A gate needs a stable judge. If the marks change from run to run, a 90 percent limit has no fixed meaning.", "assumptions": ["Stability alone fixes the strictness"], "contradictsScenario": false, "standing": "wrong", "reason": "An agent can repeat marks that are much more lenient or strict than those of the old agent. Repeatability does not link the new marks to the old limit.", "resolvedBy": "" },
+    { "answer": "B", "argument": "A higher benchmark score shows a more capable agent, so its marks deserve at least the same trust.", "assumptions": ["The benchmark measures marks on apps like these"], "contradictsScenario": false, "standing": "wrong", "reason": "A general score does not show how many \"works\" marks the agent gives on these apps, so it says nothing about the 90 percent limit.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Equal marks on equal apps give equal percentages, so each release decision stays the same.", "assumptions": ["The trial apps represent later apps"], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only result that compares the two judges on the quantity that the rule uses.", "resolvedBy": "" },
+    { "answer": "D", "argument": "An agent that finds more real faults protects the release better, so the team can keep the limit without a risk.", "assumptions": ["A stricter gate is acceptable"], "contradictsScenario": true, "standing": "wrong", "reason": "More faults found gives fewer \"works\" marks, so the same 90 percent becomes harder to reach. The setup asks for unchanged strictness.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [],
+  "verdict": "keep"
+}

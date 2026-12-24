@@ -1,0 +1,57 @@
+{
+  "questionKey": "/ufDvv6HBSeM",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Students repaired bugs faster with one explanation style but liked the other style more. Which of the four statements is not supported by these results?",
+  "inferredObjective": "The player separates what a trial measured (repair speed and preference) from an unmeasured reason for the preference.",
+  "givenInformation": [
+    "An AI model explained errors in two styles: its normal style and one that copies expert explanations",
+    "All explanations were correct",
+    "Each student used both styles, on bugs assigned at random",
+    "Repairs were faster with the tuned style",
+    "Most students said afterwards that they preferred the normal style"
+  ],
+  "explanationOnly": [
+    "The students were in a first programming course"
+  ],
+  "selectedAnswer": "D",
+  "selectedReason": "The trial recorded which style the students preferred, not why. They can prefer the normal style because it is friendlier or more detailed, and still know that it was slower.",
+  "confidence": 0.9,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "The students were asked for a preference only, and not for a belief about speed", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The order of the two styles was varied, so that practice does not explain the faster repairs", "kind": "missing", "changesAnswer": true, "resolvedBy": "A statement that the order of the styles was random or balanced" },
+    { "text": "The tuned style is the style that copies expert explanations", "kind": "stated", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The faster repairs can come from practice, because the order of the styles is not given, so the causal statement also goes too far", "answer": "B", "removedByText": false, "resolvedBy": "The order in which each student used the styles" }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "A preference is a subjective report, and a general claim about what it identifies goes past one survey.", "assumptions": ["The statement is about preferences in general"], "contradictsScenario": true, "standing": "wrong", "reason": "The statement only repeats the two results: most preferred the normal style, and the other style was faster.", "resolvedBy": "" },
+    { "answer": "B", "argument": "It is a causal claim. If all students used the tuned style second, practice explains the speed as well as the style does.", "assumptions": ["The order of the styles was the same for all students"], "contradictsScenario": false, "standing": "edge-case", "reason": "Random bugs and a comparison within each student suggest a controlled trial. The claim fails only if the order was fixed, which the text does not exclude.", "resolvedBy": "The order of the styles" },
+    { "answer": "C", "argument": "It speaks about the role of content, and the trial did not vary the correctness of the content.", "assumptions": ["A claim about content needs a trial that varies content"], "contradictsScenario": true, "standing": "wrong", "reason": "Content was correct in both styles and the speed still differed, so correctness alone did not decide the speed.", "resolvedBy": "" },
+    { "answer": "D", "argument": "It gives the students a belief about speed that nobody measured. A preference has many other possible reasons.", "assumptions": ["No question about perceived speed was asked"], "contradictsScenario": false, "standing": "defensible", "reason": "No result in the setup reports what the students believed about their speed.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [
+    { "word": "further than", "decidedBy": "Whether the results of the trial support the statement", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": ["the tuned style", "goes further than this trial of two styles"],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "setup",
+      "category": "sufficient-information",
+      "severity": "major",
+      "explanation": "The setup says that bugs were \"assigned at random\" but not in which order each student used the two styles. If the tuned style always came second, practice can explain the faster repairs, and answer B also goes further than the trial.",
+      "recommendation": "State that the order of the two styles was random for each student."
+    },
+    {
+      "part": "setup",
+      "category": "comprehension",
+      "severity": "major",
+      "explanation": "\"The tuned style\" appears with no introduction. The setup earlier calls it \"a style that copies expert explanations\", so the player goes back to connect the two names.",
+      "recommendation": "Use one name for the style, for example \"the expert style\", in both sentences."
+    }
+  ],
+  "verdict": "reword"
+}

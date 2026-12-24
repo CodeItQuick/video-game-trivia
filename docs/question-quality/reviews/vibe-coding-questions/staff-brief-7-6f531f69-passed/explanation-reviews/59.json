@@ -1,0 +1,15 @@
+{
+  "explanationKey": "RmycPaBmLY6r",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "a",
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"The number of all replies turns both counts into shares\" supports the average number of all replies as the missing number.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The six, the eight, the experience, the reply length and the finished features are displayed. \"17 of 26\" differs from the 12 of 26 in the setup, but the text assigns it to \"a 2024 study\" and not to the trial.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It explains the unequal exposure: a person who stays gets more replies of each kind, so six can be most of one total and eight a small part of the other.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "It grants that experience \"can be a second reason to give up\" and then says that it \"does not correct the counts\", which is what the question asks for.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The argument about shares comes first and claims no study. The abandonment count and the factor of 11 are attributed to the 2024 study and match the evidence.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "\"This is one study with the ChatGPT of that year\" gives the whole boundary, together with the year 2024 and the 26 participants.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns to turn raw counts into shares when one group used a tool for longer than the other.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup says that twelve stop early and 14 continue to the end, and it gives both averages. That longer use brings more replies is general knowledge.", "suggestedFix": "" }
+  ]
+}

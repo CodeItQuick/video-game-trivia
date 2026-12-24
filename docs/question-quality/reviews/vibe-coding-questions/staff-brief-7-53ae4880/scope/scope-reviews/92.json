@@ -1,0 +1,100 @@
+{
+  "questionKey": "n8caJuUAkHX6",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "An AI testing agent on a generated web app.",
+      "inEvidence": "Vision-language models on 102 AI-generated web apps, and an agent-based tester on 120 human-built academic websites.",
+      "standing": "match",
+      "explanation": "The conclusion is about missed bugs in a generated app, and that part was measured on AI-generated apps. The false reports were measured on human-built sites, but the setup gives them as a fact of the case.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "The agent used all features and filed 40 reports, of which 34 are false.",
+      "inEvidence": "Bug reports of an agent tester were 85 percent false positives, and models searched generated apps for annotated bugs.",
+      "standing": "match",
+      "explanation": "34 of 40 is 85 percent, and the delegated check of an app is the studied situation. The two results come from different systems, and the answer only says that both weaknesses can occur in one agent.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The real bugs that the agent did not report.",
+      "inEvidence": "Every model tested \"performed poorly at finding the annotated bugs\".",
+      "standing": "match",
+      "explanation": "Poor results in the search for known bugs are the same outcome as overlooked real bugs.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Many reports do not show that few bugs remain.",
+      "inEvidence": "AI testers gave many false reports, and AI models also found the real bugs poorly.",
+      "standing": "match",
+      "explanation": "The evidence goes against the idea that excess reports go together with few missed bugs. The word \"too\" adds the second weakness and does not derive it from the first.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The builder uses the reports of an agent to judge the own app.",
+      "inEvidence": "The claim covers the delegation of a check by the builder. Self-verification of a model is outside it.",
+      "standing": "match",
+      "explanation": "The agent is a separate tester that the builder uses, so the case stays inside the boundary.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "\"Can overlook many real bugs too\".",
+      "inEvidence": "Moderate grade, and \"not yet reliable\".",
+      "standing": "match",
+      "explanation": "The answer rejects a conclusion with \"can\". It does not state that many bugs do remain.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "benchmark",
+    "basis": "\"A 2026 benchmark of 102 AI-generated web applications with mainstream vision-language models, and a 2025 agent-based tester on 120 human-built academic websites\""
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "\"Because an agent with many false reports can overlook many real bugs too\".",
+      "inEvidence": "Two separate results, one on false reports and one on bugs that were not found.",
+      "severity": "none",
+      "explanation": "The \"because\" gives the reason to disagree. The answer does not say that false reports cause missed bugs.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "This agent possibly missed bugs in this app.",
+      "inEvidence": "Results across 102 apps and several models.",
+      "severity": "none",
+      "explanation": "The word \"can\" keeps the statement a possibility for the one app.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "An agent \"can\" overlook many bugs.",
+      "inEvidence": "Every vision-language model tested performed poorly.",
+      "severity": "none",
+      "explanation": "The wording is weaker than the result, so no frequency becomes a certainty.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The question does not say why the agent filed the 34 false reports.",
+      "inEvidence": "Scores across many apps and sites.",
+      "severity": "none",
+      "explanation": "The benchmark result supports doubt about a conclusion and does not explain a single failure.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "An unnamed AI testing agent.",
+      "inEvidence": "All mainstream vision-language models in the benchmark, and one agent tester.",
+      "severity": "none",
+      "explanation": "The poor search for bugs holds for every tested model, and the answer does not say that all agents miss bugs.",
+      "suggestedFix": ""
+    }
+  ]
+}

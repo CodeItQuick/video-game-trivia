@@ -1,0 +1,100 @@
+{
+  "questionKey": "9CJjRTqk3lYs",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Ten AI models, compared by twelve teams with specialized frameworks.",
+      "inEvidence": "\"DomainCodeBench with ten LLMs\" and \"12 application domains\".",
+      "standing": "match",
+      "explanation": "The number of models and the number of domains agree, and each team stands for one domain.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "Tasks from specialized frameworks, set against a public benchmark of general tasks.",
+      "inEvidence": "\"specialized frameworks\" set against the \"general coding rank\".",
+      "standing": "match",
+      "explanation": "The same two kinds of tasks are compared.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "Which model takes the first place in each framework.",
+      "inEvidence": "Whether top general models \"consistently lead\" across domains.",
+      "standing": "match",
+      "explanation": "Both look at the leader for each domain. Five of twelve first places is an example of a lead that is not consistent.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "The mixed specialized results do not refute the general rank.",
+      "inEvidence": "The general rank \"does not carry over\" to specialized frameworks.",
+      "standing": "match",
+      "explanation": "The finding concerns the transfer of the rank. It takes the general rank as given, so a conclusion that denies it goes further than the finding.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The twelve comparisons say nothing about the leader in general coding.",
+      "inEvidence": "Domain results only, and the boundary leaves the general-benchmark belief to another claim.",
+      "standing": "match",
+      "explanation": "The correct answer marks this limit. The three other conclusions stay inside the result on transfer.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "One conclusion \"goes too far\", and the others say \"does not settle\" or \"does not prove\".",
+      "inEvidence": "Grade moderate, \"did not consistently lead\".",
+      "standing": "match",
+      "explanation": "The question asks for caution about a conclusion and does not claim that the general benchmark is correct.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "benchmark",
+    "basis": "\"DomainCodeBench with ten LLMs\" and \"KOCO-BENCH in 2026\""
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "No reason is given for the lost first places.",
+      "inEvidence": "Ranks across domains, without a cause.",
+      "severity": "none",
+      "explanation": "The question evaluates conclusions and does not explain the ranks.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "The result for a thirteenth framework stays open.",
+      "inEvidence": "A pattern across 12 domains.",
+      "severity": "none",
+      "explanation": "The option on the thirteenth framework is sound because it refuses a prediction for one case.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "Model A leads in five of twelve teams.",
+      "inEvidence": "The lead was not consistent.",
+      "severity": "none",
+      "explanation": "The setup shows a partial lead and does not say that a general leader always loses.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "A lost comparison has no named cause.",
+      "inEvidence": "Differences between domains across many tasks.",
+      "severity": "none",
+      "explanation": "The question only says that a loss does not prove a faulty trial, which is not a diagnosis.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "The result covers one model, nine rivals and twelve frameworks.",
+      "inEvidence": "Ten LLMs and 12 domains.",
+      "severity": "none",
+      "explanation": "The correct answer warns against an extension of the result to general coding.",
+      "suggestedFix": ""
+    }
+  ]
+}

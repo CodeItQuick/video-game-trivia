@@ -1,0 +1,99 @@
+{
+  "questionKey": "T51HTuL71e+O",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "People found more errors in AI analyses when the steps were visible. Which of four statements claims something that this experiment did not show?",
+  "inferredObjective": "The player separates a result about how well people check from a claim about how accurate the AI is.",
+  "givenInformation": [
+    "Each person used both displays in random order.",
+    "One display was raw code in a chat reply, and the other was visible steps with results.",
+    "Difficulty and the number of errors were equal for both displays.",
+    "The people found more errors with the steps."
+  ],
+  "explanationOnly": [],
+  "selectedAnswer": "D",
+  "selectedReason": "The number of errors in the analyses was fixed as equal. The test measured detection by people, so it says nothing about how many errors an AI makes.",
+  "confidence": 0.95,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    {
+      "text": "Answer A describes the comparison within persons in general and not a result for each single person.",
+      "kind": "missing",
+      "changesAnswer": false,
+      "resolvedBy": "A statement if A means people on average or every person."
+    },
+    {
+      "text": "The random order and the equal material permit a causal conclusion about the display.",
+      "kind": "prior-knowledge",
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "Answer A claims an effect for each individual, and the test reports only that the people as a group found more errors.",
+      "answer": "A",
+      "removedByText": false,
+      "resolvedBy": "Words in A that limit it to the group or to the average."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "A group result does not show that a given person improved. Some people possibly found equal or fewer errors with the steps, so this sentence goes past the data.",
+      "assumptions": ["\"The same person\" means each participant."],
+      "contradictsScenario": false,
+      "standing": "edge-case",
+      "reason": "It exceeds the data only under the strict individual reading. D exceeds the data under every reading.",
+      "resolvedBy": "Words that limit A to the average of the people"
+    },
+    {
+      "answer": "B",
+      "argument": "A cautious reader says that a difference between displays is not yet a cause.",
+      "assumptions": ["Something other than the display differed."],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "Random order, equal difficulty and equal error counts support exactly this causal statement.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "The test counted found errors and did not ask why people missed the others.",
+      "assumptions": ["Harder to notice is a claim about the mechanism and not about the count."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Fewer errors found among equally many is what harder to notice means, so the statement restates the result.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "Visible steps helped the people who check. The accuracy of the AI was held equal and was not an outcome.",
+      "assumptions": [],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It moves from the detection of errors to the production of errors, which the design cannot show.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [
+    {
+      "word": "further",
+      "decidedBy": "Whether the statement claims more than the design and the reported result support",
+      "isStated": true,
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "secondReadWords": ["The same person checked better with one of the displays"],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "answer A",
+      "category": "comprehension",
+      "severity": "major",
+      "explanation": "\"The same person checked better with one of the displays\" reads as a claim about each individual. The setup reports only a group result: \"The people found more errors with the steps.\" Under that reading, A also goes further than the test, so the player reads it twice and must decide which overreach is meant.",
+      "recommendation": "Limit A to the group, for example \"On average, people checked better with one of the displays\"."
+    }
+  ],
+  "verdict": "reword"
+}

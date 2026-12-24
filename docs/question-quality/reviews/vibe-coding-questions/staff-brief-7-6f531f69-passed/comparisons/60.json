@@ -1,0 +1,13 @@
+{
+  "questionKey": "4NAUSaGcC6e0",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "Both objectives ask the player to keep a conclusion inside the tested condition. The written one names the condition, repairs without AI, and the inferred one states it in general. The text tests this, because only one statement speaks of repairs while the tool is on.",
+  "flags": [
+    {
+      "kind": "no-knowledge",
+      "explanation": "The setup says that \"the trial switches the AI tool off\" before the repairs, and only one answer says \"while the AI tool is on\". A careful comparison of the two phrases gives the answer without knowledge of software work.",
+      "suggestedFix": "Word the marked answer as a decision that silently assumes the tool stays on, such as a rule for a team that always works with the AI, so that the player must notice the changed condition."
+    }
+  ]
+}

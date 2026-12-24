@@ -1,0 +1,174 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "staff.ts",
+  "seed": "1798128490571",
+  "questions": [
+    {
+      "position": 9,
+      "questionKey": "5Mp0xauxd6/L",
+      "slots": {
+        "A": "b",
+        "B": "e",
+        "C": "a",
+        "D": "c"
+      },
+      "correct": "D",
+      "tags": [
+        "Builders & Skills",
+        "Human Guidance"
+      ],
+      "intent": {
+        "learningObjective": "Diagnose which cause of a decline under AI-written instructions is ruled out by a group with instructions from people.",
+        "assessmentType": "diagnosis",
+        "intendedAudience": "a staff engineer who uses generated code",
+        "requiredKnowledge": [
+          "that a factor which two groups share does not explain a difference between them"
+        ],
+        "essentialContext": [
+          "both groups use the same coding model, the same pictures and eight rounds",
+          "only the writer of the instructions differs",
+          "the pages of group 1 improve until the last round",
+          "many pages of group 2 get worse after round four"
+        ],
+        "misconceptionTested": "a generated page declines over many rounds because the coding model damages it, whoever gives the instructions",
+        "evidenceClaimIds": [
+          "vibe_coding-29"
+        ],
+        "distractors": [
+          {
+            "optionId": "a",
+            "misconception": "The good pages of group 1 show that nobody loses track of the picture.",
+            "whyPlausible": "Both groups work with the same pictures for the same number of rounds.",
+            "whyIncorrect": "The writer model wrote no instruction for group 1, so those pages say nothing about its view of the picture.",
+            "isInvented": true
+          },
+          {
+            "optionId": "b",
+            "misconception": "A coding model that works well in one group is ruled out as a part of each cause.",
+            "whyPlausible": "The same coding model did good work for eight rounds in group 1.",
+            "whyIncorrect": "In group 1 it followed only instructions from people, so its work with the style of the writer model stays open.",
+            "isInvented": true
+          },
+          {
+            "optionId": "e",
+            "misconception": "One instruction in each round means the same number of changes in both groups.",
+            "whyPlausible": "Each group gives one instruction in each round.",
+            "whyIncorrect": "One instruction can ask for many changes, and group 1 shows nothing about the instructions of the writer model.",
+            "isInvented": true
+          }
+        ]
+      }
+    },
+    {
+      "position": 17,
+      "questionKey": "V8KnqQp9QlAF",
+      "slots": {
+        "A": "b",
+        "B": "e",
+        "C": "a",
+        "D": "c"
+      },
+      "correct": "D",
+      "tags": [
+        "Whole-App Generation",
+        "Specialized Domains"
+      ],
+      "intent": {
+        "learningObjective": "Choose to keep the model that won in a specialized framework when only the general coding ranking changes.",
+        "assessmentType": "practical-application",
+        "intendedAudience": "a staff engineer who chooses AI models for a team",
+        "requiredKnowledge": [
+          "that a benchmark measures the kind of tasks that it contains"
+        ],
+        "essentialContext": [
+          "the team test used tasks in the specialized framework",
+          "the public benchmark holds general coding tasks",
+          "model A won the team test clearly",
+          "the models and the work of the team did not change"
+        ],
+        "misconceptionTested": "a newer and larger general coding benchmark overrules a small test in a specialized framework",
+        "evidenceClaimIds": [
+          "vibe_coding-81"
+        ],
+        "distractors": [
+          {
+            "optionId": "a",
+            "misconception": "The ranking with more tasks is the better guide for each kind of work.",
+            "whyPlausible": "More tasks do make a measured rank more exact.",
+            "whyIncorrect": "The 2,000 tasks give an exact rank for general coding, and that rank does not carry over to the framework.",
+            "isInvented": true
+          },
+          {
+            "optionId": "b",
+            "misconception": "A new general order shows that an older specialized order is out of date.",
+            "whyPlausible": "Test results for AI models do become old when a new version replaces a model.",
+            "whyIncorrect": "The models and the work did not change, and only the general tasks are new.",
+            "isInvented": true
+          },
+          {
+            "optionId": "e",
+            "misconception": "Each ranking counts equally for the work of the team.",
+            "whyPlausible": "Each model does have a first place in a real test.",
+            "whyIncorrect": "Only the team test measures work in the framework, and model B came third there.",
+            "isInvented": true
+          }
+        ]
+      }
+    },
+    {
+      "position": 38,
+      "questionKey": "F1LvtUjkMnJe",
+      "slots": {
+        "A": "a",
+        "B": "e",
+        "C": "c",
+        "D": "b"
+      },
+      "correct": "C",
+      "tags": [
+        "Checking Unread Code",
+        "Look and Behavior"
+      ],
+      "intent": {
+        "learningObjective": "Interpret a lower behavior score in most systems as a warning against the look score as an estimate of behavior.",
+        "assessmentType": "evidence-interpretation",
+        "intendedAudience": "a staff developer who works with AI-generated code",
+        "requiredKnowledge": [
+          "that a gap between two scores gives neither their level nor a link between systems"
+        ],
+        "essentialContext": [
+          "both scores are shares, one of the design and one of the listed behaviors",
+          "the sentence compares the two scores within each system",
+          "the report sentence gives no level of a score"
+        ],
+        "misconceptionTested": "a lower behavior score than look score means that a good look comes at the cost of behavior",
+        "evidenceClaimIds": [
+          "vibe_coding-100"
+        ],
+        "distractors": [
+          {
+            "optionId": "a",
+            "misconception": "If behavior is below look in most systems, a better look goes with worse behavior.",
+            "whyPlausible": "A gap between two scores looks like a trade of one for the other.",
+            "whyIncorrect": "The sentence compares two scores of one system. The system with the best look can also lead in behavior.",
+            "isInvented": true
+          },
+          {
+            "optionId": "b",
+            "misconception": "A lower score is a low score.",
+            "whyPlausible": "Generated apps often do have faults in their behavior.",
+            "whyIncorrect": "The sentence gives no level. A behavior score of 90 percent is also lower than a look score of 95 percent.",
+            "isInvented": true
+          },
+          {
+            "optionId": "e",
+            "misconception": "Work on the look takes effort away from the behavior.",
+            "whyPlausible": "A human team with little time does have to divide its effort between look and behavior.",
+            "whyIncorrect": "The sentence reports no comparison of simple designs with complex designs, so it shows no such effect.",
+            "isInvented": true
+          }
+        ]
+      }
+    }
+  ]
+}

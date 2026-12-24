@@ -1,0 +1,15 @@
+{
+  "explanationKey": "H+UxydIU5pMU",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "e",
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"With places by lot, the two course groups are similar at the start, so a difference at the end speaks for the course\" supports the marked result.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The 100 students, .39, .29 and the two courses are displayed. The added sentence on \"twice as much information of its own\" is a finding of the same study, not a claimed part of the question.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It explains the mechanism: the correlations leave open that \"strong students can differ in many ways\", and the lot makes the groups similar before the course.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "For the free choice of a course, it says that these students \"can differ before the first lesson\", which is the defect that the lot removes.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "\"Found that both results went together\" is the finding. \"It does not show what a course changes\" then marks where the finding stops, and the rest is reasoning about method.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It names one 2026 study of 100 students and says that the study shows no effect of a course. The tertiary level of the students does not change which result tests the conclusion.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "A player learns that such correlations help \"to predict who performs well\" but do not justify a choice of training, and that groups by lot can.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup gives both correlations and the causal conclusion of the colleague. The explanation adds method knowledge and one finding, and the answer does not depend on that finding.", "suggestedFix": "" }
+  ]
+}

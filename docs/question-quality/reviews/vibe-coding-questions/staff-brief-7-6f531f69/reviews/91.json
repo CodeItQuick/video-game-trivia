@@ -1,0 +1,36 @@
+{
+  "questionKey": "1peBYOzvzb0+",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A generated simulation script is syntactically valid. Which additional observation supports the claim that it also models water correctly?",
+  "inferredObjective": "The player can separate validity, repeatability and stability of generated code from agreement with an independent reference.",
+  "givenInformation": [
+    "An AI model wrote an input script for a physics simulator.",
+    "The script describes water at room temperature.",
+    "The parser accepts the script.",
+    "The lab wants to know if the physics is also correct."
+  ],
+  "explanationOnly": [],
+  "selectedAnswer": "B",
+  "selectedReason": "Only a comparison with real measurements tests the script against something outside the script. The other results show repeatability, stability or valid syntax.",
+  "confidence": 0.98,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "The laboratory measurements describe water at the same room temperature as the script.", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" },
+    { "text": "A wrong model can run without an error and give the same wrong value each time.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The question asks for proof that all of the physics is correct, and one matching property is not proof.", "answer": "B", "removedByText": true, "resolvedBy": "The question asks for evidence, not for proof." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "A stable density over three runs shows that the result is not random noise, which a trustworthy simulation needs.", "assumptions": ["Repeatability implies correctness."], "contradictsScenario": false, "standing": "wrong", "reason": "The same wrong parameters give the same wrong density in each run.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Density is a known property of water, so a match with measurements tests the model against reality.", "assumptions": ["The measurements apply to the same conditions."], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only result with an independent physical reference.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Bad force parameters often make a simulation crash, so a long run without an error excludes some gross mistakes.", "assumptions": ["Wrong physics usually causes an error."], "contradictsScenario": false, "standing": "wrong", "reason": "A stable run can still describe a liquid with the wrong properties, so the match with measurements is much stronger evidence.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Two models that arrive at a similar script give a form of agreement.", "assumptions": ["The two models make independent mistakes."], "contradictsScenario": false, "standing": "wrong", "reason": "Models can share the same mistake, and acceptance by the parser is the check that the lab already has.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [],
+  "verdict": "keep"
+}

@@ -1,0 +1,100 @@
+{
+  "questionKey": "+/g2bAB2bhvz",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "A coding agent that works on an existing product",
+      "inEvidence": "Two agent frameworks with four leading models of 2025, on existing repositories",
+      "standing": "match",
+      "explanation": "One agent on one product is a specific case of the agents and repositories in FeatBench.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "Feature requests in everyday words, scored with new-feature tests and with tests that passed before",
+      "inEvidence": "\"a pure natural-language request\" with \"pass-to-pass tests guarding against regressions\"",
+      "standing": "match",
+      "explanation": "Group 2 is a plain description of pass-to-pass tests, and the requests have the same form.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The number of successful attempts under a rule with and without the regression tests",
+      "inEvidence": "The share of tasks that succeeded, with regression tests in the score",
+      "standing": "match",
+      "explanation": "The measure is the success rate. The claim gives no rate without the regression tests, but the answer \"can rise\" follows from the scoring rule in the setup.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Without group 2 the number can rise and cannot fall",
+      "inEvidence": "The regression tests guard against damage to old functions",
+      "standing": "match",
+      "explanation": "A guard can only turn an attempt into a failure. When it is removed, the 30 successes stay and others can join them.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "30 of 100 attempts for this agent",
+      "inEvidence": "29.94 percent for the best pairing of 2025",
+      "standing": "match",
+      "explanation": "The number is an example in the scenario. The setup does not present it as the rate of all agents, and the answer does not depend on its size.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "\"The number can rise\"",
+      "inEvidence": "Grade moderate, no count of attempts that failed only on regressions",
+      "standing": "match",
+      "explanation": "The word \"can\" leaves open if such attempts exist, which is the part that the claim does not report.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "benchmark",
+    "basis": "\"FeatBench, two agent frameworks with four leading models of 2025, with pass-to-pass tests\""
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The number can rise \"because damage to old functions no longer counts\"",
+      "inEvidence": "Pass-to-pass tests guard against regressions in the score",
+      "severity": "none",
+      "explanation": "The \"because\" explains a scoring rule that the setup defines. It is not a causal statement about an observed association.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "One agent with 30 successes in 100 attempts",
+      "inEvidence": "A rate of 29.94 percent for the best pairing",
+      "severity": "none",
+      "explanation": "The count is given as a fact of the scenario and not as a forecast from the benchmark.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "A possible rise",
+      "inEvidence": "No rate of regressions in the claim",
+      "severity": "none",
+      "explanation": "The answer says \"can rise\" and not \"rises\".",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The question does not say why one of the 70 attempts failed",
+      "inEvidence": "Only a total success rate",
+      "severity": "none",
+      "explanation": "The question is about the count under two rules and gives no reason for a specific failure.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "\"An existing product\" and one coding agent",
+      "inEvidence": "Existing repositories in one benchmark",
+      "severity": "none",
+      "explanation": "The scoring logic holds for each agent that is scored with these two groups, so no result is moved to another tool.",
+      "suggestedFix": ""
+    }
+  ]
+}

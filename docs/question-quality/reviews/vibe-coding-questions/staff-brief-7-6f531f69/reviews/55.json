@@ -1,0 +1,39 @@
+{
+  "questionKey": "oKwDpyFE/KLT",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "The app runs the first generated query today. Workers who choose a query match the experts in 75 of 100 requests. Which figure is the baseline that shows if their choice is better than today?",
+  "inferredObjective": "The player can find the correct baseline: the result of the current behavior, measured with the same standard.",
+  "givenInformation": [
+    "The model writes several queries for each request, and the app runs the first one.",
+    "Workers without SQL knowledge picked a query by its result on small example data.",
+    "Database experts also picked.",
+    "The worker and the experts agreed in 75 of 100 requests."
+  ],
+  "explanationOnly": ["The workers saw results on small example data."],
+  "selectedAnswer": "B",
+  "selectedReason": "Without the workers the app runs the first query. The number of requests where the experts also pick the first query is the score of the current app on the same scale as the 75.",
+  "confidence": 0.95,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    { "text": "The app without workers always runs the first query.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The pick of the experts stands for the correct query.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The baseline uses the same 100 requests.", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The question asks how near the workers are to the best possible agreement.", "answer": "D", "removedByText": true, "resolvedBy": "The question asks if the workers improve the app, and the setup says what the app does now." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "If training raises the agreement a lot, the 75 is a poor result for the workers.", "assumptions": ["The decision is about training"], "contradictsScenario": false, "standing": "wrong", "reason": "It compares two groups of workers and says nothing about the app without workers.", "resolvedBy": "" },
+    { "answer": "B", "argument": "If the first query already matches the experts in 80 requests, the workers make the app worse. If it matches in 50, they help.", "assumptions": ["The experts are the standard"], "contradictsScenario": false, "standing": "defensible", "reason": "It measures the current behavior with the same standard, so the difference is the improvement.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Workers who feel unsure can pass the request on, so their confidence matters for the design.", "assumptions": ["Confidence follows correctness"], "contradictsScenario": false, "standing": "wrong", "reason": "A feeling is not a measure of correct picks, and it does not describe the current app.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Experts also disagree, so their agreement shows the highest score that a worker can reach.", "assumptions": ["The upper limit decides the value of the workers"], "contradictsScenario": false, "standing": "wrong", "reason": "It gives a ceiling for the 75. A result near the ceiling can still be no better than the first query.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [
+    { "word": "improve", "decidedBy": "More correct queries than the current app, which runs the first query.", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [],
+  "verdict": "keep"
+}

@@ -1,0 +1,15 @@
+{
+  "explanationKey": "mgZC4DXwqnmR",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "a",
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"Only a group that reads the steps without control shows what the words do alone\" describes the marked group and supports it.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "Each case sentence matches the setup or an answer: \"The second group in this case also got both at once\", staff who edit the SQL text, new queries and experts. The 48, 85, 56 and 67 percent belong to the cited study.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It gives the cause: the second group got the words and the control together, so a group must have the words without the control to separate them.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A player who picked the SQL editors reads that they \"show what control does without the words\", which is the opposite half of the colleague's claim about words alone.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The study is reported first with numbers that match the evidence. The text then limits it: \"the result belongs to the words and the control together\". The choice of a group is argued from \"this case\" and not presented as a finding.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "\"In a 2024 user study with a research prototype\" gives the year and the prototype status. The limit that matters most here, that both features were tested together, is also stated.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns to test a cheaper version with one feature removed before a gain is credited to the other feature.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup already says that the second group saw everyday words and \"was able to open and change each step\". The explanation adds no new fact about the staff or the screens.", "suggestedFix": "" }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "questionKey": "1CCWcQKQ+uNF",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A student sends two revised prompts after a test with double spaces fails, and neither mentions the spaces. Which beginner behavior explains these revisions?",
+  "inferredObjective": "The player can recognize a prompt revision that restates the task and does not use the evidence of the failed test.",
+  "givenInformation": [
+    "The page shows the code and each failed test.",
+    "The failed test has two spaces between two words.",
+    "The second prompt adds only the word \"English\".",
+    "The third prompt adds only \"and print the total\".",
+    "The same test fails each time."
+  ],
+  "explanationOnly": [
+    "The programs come from an AI model in a beginner course."
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "Both prompts repeat the task with a small addition, and neither refers to the two spaces that the failed test shows.",
+  "confidence": 0.97,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "The student can see the failed test.", "kind": "stated", "changesAnswer": false, "resolvedBy": "" },
+    { "text": "The added words have no relation to double spaces.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The addition of \"print the total\" is a new goal for the program.", "answer": "A", "removedByText": true, "resolvedBy": "Each prompt still asks to count the words in a sentence." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The prompts add a language and then an output, so the requested program is not identical each time.", "assumptions": ["A small addition is a change of goal."], "contradictsScenario": true, "standing": "wrong", "reason": "The word count stays the goal in all three prompts.", "resolvedBy": "" },
+    { "answer": "B", "argument": "The student tries another idea each time and hopes that one works.", "assumptions": ["The added words describe a way to solve the task."], "contradictsScenario": true, "standing": "wrong", "reason": "No prompt contains a method, such as a split at spaces, so there is no solution idea.", "resolvedBy": "" },
+    { "answer": "C", "argument": "The student polishes the task description while the visible cause stays unmentioned.", "assumptions": [], "contradictsScenario": false, "standing": "defensible", "reason": "It explains both additions and the absence of the spaces.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Perhaps the student saw that the test sentence was unusual, and \"English sentence\" is a clumsy attempt to say so.", "assumptions": ["\"English\" is meant to refer to the spaces."], "contradictsScenario": false, "standing": "wrong", "reason": "The third prompt adds a printed total, which has no link to the cause even in vague words.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [
+    { "word": "most likely", "decidedBy": "The evidence in the text of the two new prompts", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [],
+  "verdict": "keep"
+}

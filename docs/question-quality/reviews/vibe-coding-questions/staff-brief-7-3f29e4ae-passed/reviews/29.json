@@ -1,0 +1,49 @@
+{
+  "questionKey": "noqhUCmHTXla",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A hackathon survey measured only how much men and women say they used AI, for each task. Which of four statements claims something that such a survey cannot support?",
+  "inferredObjective": "The player separates a measure of AI use from a claim about output or contribution.",
+  "givenInformation": [
+    "All participants had the same generative AI tools.",
+    "Women reported less AI use than men for coding, prototyping and API integration.",
+    "Women and men reported about equal use for brainstorming.",
+    "The survey asked only about AI use."
+  ],
+  "explanationOnly": [
+    "The event was a large hackathon."
+  ],
+  "selectedAnswer": "D",
+  "selectedReason": "The survey has no data about how much software anyone built. Less AI use does not show less work, because a person can build without AI. The other three statements concern use, and the reported pattern supports them.",
+  "confidence": 0.97,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "The survey has no question about output or contribution.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "A participant can build software without AI, so use is not a measure of output.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "Reported use is an acceptable stand-in for real use in answers A, B and C.", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The question asks which statement the survey does not report directly. The survey gives no total, so the statement about a total is an addition.", "answer": "B", "removedByText": true, "resolvedBy": "The equal value for brainstorming beside the unequal values makes the statement about a total a direct consequence of the data." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The survey records what people reported, not what they did, so a claim about real use is a step beyond it.", "assumptions": ["Self-reported use differs from real use in a way that matters."], "contradictsScenario": false, "standing": "wrong", "reason": "Equal access and unequal reported use are both in the setup. The step from reported to real use is much smaller than the step to output.", "resolvedBy": "" },
+    { "answer": "B", "argument": "No total is reported, so the organizers cannot know what a total hides.", "assumptions": ["A conclusion must repeat a reported number."], "contradictsScenario": false, "standing": "wrong", "reason": "A total that mixes an equal task with unequal tasks makes the gap of the unequal tasks look smaller. This follows from the reported data.", "resolvedBy": "" },
+    { "answer": "C", "argument": "The survey compares four activities at one event, so a general statement about kinds of task is broad.", "assumptions": ["The statement is meant for all tasks at all events."], "contradictsScenario": false, "standing": "wrong", "reason": "The setup reports a gap for three activities and about none for brainstorming, which is the content of the statement.", "resolvedBy": "" },
+    { "answer": "D", "argument": "The claim is about software built, and the survey asked only about AI use.", "assumptions": ["Output does not follow from AI use."], "contradictsScenario": false, "standing": "defensible", "reason": "No fact in the setup measures output, so this is the only claim without support.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [
+    { "word": "goes further than", "decidedBy": "The scope of the survey: a claim about something other than AI use is outside it.", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "question",
+      "category": "guess-resistance",
+      "severity": "minor",
+      "explanation": "The setup ends with \"The survey asked only about AI use\", and the question repeats \"this survey about AI use\". The repeat points at the one answer that is not about use.",
+      "recommendation": "Delete \"about AI use\" from the question. The setup already gives the fact."
+    }
+  ],
+  "verdict": "keep"
+}

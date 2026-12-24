@@ -1,0 +1,94 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "staff.ts",
+  "rubricVersion": "rubric-1",
+  "promptVersion": "reviewer-brief-7",
+  "verdicts": [
+    {
+      "position": 50,
+      "questionKey": "bBBY7hToJXOe",
+      "score": 100,
+      "verdict": "keep",
+      "why": "The score is 100 of 100, and that gives keep.",
+      "critical": [],
+      "improvements": [],
+      "notReviewed": []
+    },
+    {
+      "position": 52,
+      "questionKey": "zQIM4DeiviWx",
+      "score": 100,
+      "verdict": "keep",
+      "why": "The score is 100 of 100, and that gives keep.",
+      "critical": [],
+      "improvements": [],
+      "notReviewed": []
+    },
+    {
+      "position": 54,
+      "questionKey": "N6Iyq4kcn5ON",
+      "score": 100,
+      "verdict": "keep",
+      "why": "The score is 100 of 100, and that gives keep.",
+      "critical": [],
+      "improvements": [],
+      "notReviewed": []
+    },
+    {
+      "position": 75,
+      "questionKey": "TZysmuRpMOTc",
+      "score": 100,
+      "verdict": "keep",
+      "why": "The score is 100 of 100, and that gives keep.",
+      "critical": [],
+      "improvements": [],
+      "notReviewed": []
+    },
+    {
+      "position": 78,
+      "questionKey": "pjsnqNjQalGp",
+      "score": 98,
+      "verdict": "keep",
+      "why": "The score is 98 of 100, and that gives keep.",
+      "critical": [],
+      "improvements": [
+        "Practical relevance: minor: question: \"Which explanation fits the different repairs of the two programs?\" asks the player to explain the behavior of beginners in a course. The setup already gives the place of each fault, so the answer restates the setup and the player makes no repair decision."
+      ],
+      "notReviewed": []
+    },
+    {
+      "position": 89,
+      "questionKey": "f8uhMqKWrEd5",
+      "score": 96,
+      "verdict": "keep",
+      "why": "The score is 96 of 100, and that gives keep.",
+      "critical": [],
+      "improvements": [
+        "Question clarity: minor: setup: \"Many beginners have typical habits with an AI assistant\" does not say what kind of habits it means. The reader looks for the habits in the text and does not find them. The answer does not change, because answer C works for each likely habit."
+      ],
+      "notReviewed": []
+    },
+    {
+      "position": 90,
+      "questionKey": "aqo+igsHa8Fw",
+      "score": 100,
+      "verdict": "keep",
+      "why": "The score is 100 of 100, and that gives keep.",
+      "critical": [],
+      "improvements": [],
+      "notReviewed": []
+    },
+    {
+      "position": 91,
+      "questionKey": "mjBu+Dvgk664",
+      "score": 99,
+      "verdict": "keep",
+      "why": "The score is 99 of 100, and that gives keep.",
+      "critical": [],
+      "improvements": [
+        "Resistance to guesses: minor: answer A: The question asks why the frequent result can \"be wrong\", and only answer A says \"wrong\". A reader who does not know what a parser checks can infer that wrong scripts give a wrong result."
+      ],
+      "notReviewed": []
+    }
+  ]
+}

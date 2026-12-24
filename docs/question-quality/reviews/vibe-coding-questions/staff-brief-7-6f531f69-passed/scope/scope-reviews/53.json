@@ -1,0 +1,97 @@
+{
+  "questionKey": "Ew2kWt1nVmZy",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "An app that a doctor built with an AI tool",
+      "inEvidence": "'A clinician-built app' in a single-case report",
+      "standing": "match",
+      "explanation": "The setup is a close copy of the reported case. The dose calculation is an added detail, because the claim does not say what the app does.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "All 78 tests pass, and a second doctor reviews the app",
+      "inEvidence": "The app 'passed all 78 automated cases', then had an 'independent review'",
+      "standing": "match",
+      "explanation": "Both have a full pass followed by a review by another person. The claim does not say who wrote the cases, but the answer does not depend on the author.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "Wrong doses that the tests accept because the expected doses are wrong",
+      "inEvidence": "The review 'corrected 17 expected results'",
+      "standing": "match",
+      "explanation": "The errors sat in the expected results, and that is where the correct answer looks.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "An independent calculation of the expected doses shows errors that a pass hides",
+      "inEvidence": "The cases passed, 'yet independent review corrected 17 expected results'",
+      "standing": "match",
+      "explanation": "In both, the review of expected values finds what the test run did not. The claim does not name a guideline as the source, but a second calculation needs some independent source.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "One app, with no rate of wrong tests",
+      "inEvidence": "'Two 2026 single-case reports'",
+      "standing": "match",
+      "explanation": "The question does not say how often expected results are wrong, so the small number of cases does not change the answer.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "'How does the second doctor find wrong doses that these 78 tests accept?'",
+      "inEvidence": "Moderate grade, one case in which a review found such errors",
+      "standing": "match",
+      "explanation": "The question asks for a method that can reveal the errors, and the case shows that a review of the expected results did so.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": { "kind": "observational", "basis": "'Two 2026 single-case reports'" },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "A new calculation reveals wrong expected doses",
+      "inEvidence": "An independent review corrected expected results",
+      "severity": "none",
+      "explanation": "The question describes what a check compares. It states no cause of the wrong doses.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "One app under review",
+      "inEvidence": "One reported app",
+      "severity": "none",
+      "explanation": "The source is a single case, so no average is applied to one app.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "The tests can accept wrong doses",
+      "inEvidence": "17 expected results were wrong in one case",
+      "severity": "none",
+      "explanation": "The question does not say that AI-built apps always have such errors.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The question asks for a search method",
+      "inEvidence": "Case reports, not a benchmark",
+      "severity": "none",
+      "explanation": "No difference between systems is used to explain a fault.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "A medical app from 'an AI tool'",
+      "inEvidence": "A clinician-built app, 'Models not named'",
+      "severity": "none",
+      "explanation": "The question stays in the medical setting of the case and says nothing about all tools.",
+      "suggestedFix": ""
+    }
+  ]
+}

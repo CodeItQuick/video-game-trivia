@@ -1,0 +1,100 @@
+{
+  "questionKey": "hd7eGwoZINwu",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Students who built an app with an AI tool, and the prompts in their log.",
+      "inEvidence": "Prompts of 19 students on Replit, and 11,579 Cursor and GitHub Copilot sessions.",
+      "standing": "match",
+      "explanation": "Student prompts to an app builder are the artifact that the first study counted.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "A build log in which 60 of 100 prompts ask for a repair.",
+      "inEvidence": "\"61 percent of students' prompts on Replit were debugging requests\".",
+      "standing": "match",
+      "explanation": "The log is a rounded example of the measured split between repair and new features.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "A share of repair prompts is not a share of faulty features, because many prompts can be about one fault.",
+      "inEvidence": "The measure is the share of prompts. Debugging \"persisted across consecutive turns\".",
+      "standing": "match",
+      "explanation": "The question keeps the measure at prompts and rejects the step to features. The claim does not say that the consecutive turns were about one fault, but the answer gives this as a possible pattern in the log and not as a finding.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Long repair series make the number of repair prompts larger than the number of faults.",
+      "inEvidence": "Modification and debugging continue over consecutive turns.",
+      "standing": "match",
+      "explanation": "Persistence over turns points to more prompts for each problem, which is the direction of the answer.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "One log, with no statement about other tools.",
+      "inEvidence": "19 students thinking aloud, and models that are not named.",
+      "standing": "match",
+      "explanation": "The small student sample does not change the reading of the log, because the log gives its own numbers.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "The pattern is \"a reason to reject\" the conclusion.",
+      "inEvidence": "Moderate grade for the share and the persistence of debugging prompts.",
+      "standing": "match",
+      "explanation": "The question asks for a reason against an inference, and it does not state how many features had a fault.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "observational",
+    "basis": "\"19 students thinking aloud on Replit\" and \"11,579 Cursor and GitHub Copilot sessions\": prompts and sessions were recorded and counted."
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "It gives no cause for the repair prompts.",
+      "inEvidence": "Counts of prompt types.",
+      "severity": "none",
+      "explanation": "The answer is a pattern in a log and not an effect of the tool.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "The numbers of the one log are given in the setup.",
+      "inEvidence": "A percentage over the prompts of 19 students.",
+      "severity": "none",
+      "explanation": "The setup does not derive the 60 repair prompts from the group result.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "It asks which pattern counts against the conclusion.",
+      "inEvidence": "Debugging persisted in sessions.",
+      "severity": "none",
+      "explanation": "It does not say that repair prompts always come in long series.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "It does not say why a feature had a fault.",
+      "inEvidence": "No benchmark is involved.",
+      "severity": "none",
+      "explanation": "The question corrects a count and does not explain a failure.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "Students and one AI tool.",
+      "inEvidence": "Students on Replit, and sessions in two IDE tools.",
+      "severity": "none",
+      "explanation": "The scenario stays with students and makes no statement about all tools.",
+      "suggestedFix": ""
+    }
+  ]
+}

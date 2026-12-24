@@ -1,0 +1,40 @@
+{
+  "questionKey": "qNiIBdzhbTu9",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "You open a fresh agent session each day, and nothing records earlier decisions. If you only get a larger context window and change nothing else, does the agent stop breaking those decisions?",
+  "inferredObjective": "The player separates the capacity of a context window from persistence between sessions, and sees that decisions must be written down to survive.",
+  "givenInformation": [
+    "Each morning starts a new session.",
+    "The tool has no memory feature.",
+    "The repository holds code but no notes.",
+    "The broken decisions come from chats of earlier days.",
+    "The proposal is the same model with a window ten times larger, and the way of work stays the same."
+  ],
+  "explanationOnly": ["The project is large"],
+  "selectedAnswer": "B",
+  "selectedReason": "A new session starts with an empty context. A larger window holds more, but nothing puts the old chats into it, so the decisions are still absent each morning.",
+  "confidence": 0.97,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    { "text": "A new session does not load the chats of earlier sessions.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The developer does not paste old chats or write notes.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The code alone does not show which choices were deliberate decisions.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "One long session continues for many days, so that the window fills with old chats.", "answer": "A", "removedByText": true, "resolvedBy": "The setup says that each morning starts a new session, and the question keeps the way of work." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Decisions get lost when a chat outgrows the window, and a window ten times larger holds several days of chat.", "assumptions": ["The earlier chats are in the same session or are loaded again."], "contradictsScenario": true, "standing": "wrong", "reason": "New sessions and no memory feature mean that no earlier chat enters the window.", "resolvedBy": "" },
+    { "answer": "B", "argument": "The cause is the empty start, not the size, so the fault stays the same.", "assumptions": ["Nothing carries the decisions over from one day to the next."], "contradictsScenario": false, "standing": "defensible", "reason": "The setup closes each path that can carry a decision: memory, notes and a continued session.", "resolvedBy": "" },
+    { "answer": "C", "argument": "With all of the code in view, the agent can infer many decisions from the patterns that it sees.", "assumptions": ["Each decision is visible in the code as a decision."], "contradictsScenario": false, "standing": "edge-case", "reason": "Code shows some results of a decision, but not the reason, the rejected options or the choices not yet built. The setup says that there are no notes.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Models lose precision in very long contexts, so more old text can hide the important parts.", "assumptions": ["Old chats are in the window."], "contradictsScenario": true, "standing": "wrong", "reason": "The old chats do not enter a new session, so they cannot distract the agent.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [
+    { "word": "larger", "decidedBy": "The size of the context window, ten times the present one", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [],
+  "verdict": "keep"
+}

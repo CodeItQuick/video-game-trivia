@@ -1,0 +1,49 @@
+{
+  "questionKey": "pjsnqNjQalGp",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Students repair one program whose code breaks a correct prompt and one program that obeys a wrong prompt. Most edit the code in the first case and the prompt in the second. Why does the repair differ?",
+  "inferredObjective": "The player locates a fault either in the prompt or in the generated code, and sees that the place of the fault decides the place of the repair.",
+  "givenInformation": [
+    "Each student repairs both programs in random order.",
+    "The code of both programs is equally simple.",
+    "Students can change the prompt or the code.",
+    "Program 1 skips a number although its prompt is correct.",
+    "Program 2 is wrong and does exactly what its prompt says.",
+    "Most students edit the code of program 1 and the prompt of program 2."
+  ],
+  "explanationOnly": [
+    "The study and the size of the course.",
+    "The general rule to repair the specification when the code follows it."
+  ],
+  "selectedAnswer": "D",
+  "selectedReason": "The fault of program 1 is in the code, because its prompt is correct. The fault of program 2 is in the prompt, because the code follows it. The students edited exactly these two parts.",
+  "confidence": 0.95,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "Program 2 is wrong, so a program that follows its prompt exactly has a wrong prompt.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The order and the difficulty of the code do not differ between the programs.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The students change the prompt when they expect the AI to follow it, and program 2 shows that it does.", "answer": "C", "removedByText": true, "resolvedBy": "The setup places the fault of program 1 in the code and the fault of program 2 in the prompt, which explains both repairs without a claim about trust." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Students learn during the task that a prompt change is quick, so they use it more for the later program.", "assumptions": ["Program 2 usually came second"], "contradictsScenario": true, "standing": "wrong", "reason": "The order was random, so practice affects both programs equally.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Beginners avoid code that they do not understand and change the prompt in its place.", "assumptions": ["The code of program 2 was harder to read"], "contradictsScenario": true, "standing": "wrong", "reason": "The setup says that both programs have equally simple code.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Program 1 disobeyed a correct prompt, so a new prompt seems useless. Program 2 obeyed, so the students trust the AI with a better prompt.", "assumptions": ["The students formed a separate level of trust for each program"], "contradictsScenario": false, "standing": "wrong", "reason": "No fact in the setup measures trust. The place of the fault is given and explains both repairs directly.", "resolvedBy": "" },
+    { "answer": "D", "argument": "The code is at fault in program 1 and the prompt in program 2, and the edits match.", "assumptions": ["The students recognized where the fault was"], "contradictsScenario": false, "standing": "defensible", "reason": "It follows from the given facts for both programs, and no other answer does.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "question",
+      "category": "practical-relevance",
+      "severity": "minor",
+      "explanation": "\"Which explanation fits the different repairs of the two programs?\" asks the player to explain the behavior of beginners in a course. The setup already gives the place of each fault, so the answer restates the setup and the player makes no repair decision.",
+      "recommendation": "Ask which part to change first for each program, and leave the choice of the students for the explanation."
+    }
+  ],
+  "verdict": "keep"
+}

@@ -1,0 +1,97 @@
+{
+  "questionKey": "oKwDpyFE/KLT",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Office workers who cannot read SQL, and database experts",
+      "inEvidence": "'Non-programmers' and 'expert annotators'",
+      "standing": "match",
+      "explanation": "The two groups of the trial are the two groups of the text-to-SQL study.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "Workers pick one of several AI-written queries by its result on small example data",
+      "inEvidence": "'Choosing between the outputs of candidate SQL programs on chosen inputs'",
+      "standing": "match",
+      "explanation": "The task is the same: candidates, concrete inputs, and a choice by output.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "Agreement with the experts in 75 of 100 requests, and the baseline that this number needs",
+      "inEvidence": "'Matched expert annotators at 75 percent accuracy'",
+      "standing": "match",
+      "explanation": "The measure stays agreement with experts. The claim gives no score for the first candidate, and the question asks for exactly that number instead of a guess about it.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "It is open whether the workers improve the app",
+      "inEvidence": "Checks on concrete inputs let people judge programs that they cannot read",
+      "standing": "match",
+      "explanation": "The question does not reverse the finding. It separates the ability to judge from a gain over the present app.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The 75 alone does not decide the matter",
+      "inEvidence": "A 2022 study with Codex candidates, and no baseline in the claim",
+      "standing": "match",
+      "explanation": "The player learns to get a baseline from the player's own app, so the age of the model does not mislead.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "The number is needed 'to decide if the workers improve the app'",
+      "inEvidence": "Moderate grade, 75 percent",
+      "standing": "match",
+      "explanation": "The word 'if' keeps the result open, which is no stronger than the evidence.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": { "kind": "unknown", "basis": "'A 2022 text-to-SQL study with Codex candidates' and 'a 2025 study of 18 users'. The words do not say if conditions were assigned" },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The question asks how to test an improvement",
+      "inEvidence": "An agreement rate with experts",
+      "severity": "none",
+      "explanation": "The question predicts no improvement. It asks for the comparison that can show one.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "A rate over 100 requests in one trial",
+      "inEvidence": "A rate over a set of requests",
+      "severity": "none",
+      "explanation": "The rate stays a rate and is not applied to one worker or one request.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "75 of 100 requests",
+      "inEvidence": "75 percent accuracy",
+      "severity": "none",
+      "explanation": "The share is given as a number, with the 25 other requests visible to the player.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "No wrong query is explained",
+      "inEvidence": "Results over many text-to-SQL requests",
+      "severity": "none",
+      "explanation": "The question evaluates a process and does not explain one failure.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "The 75 is the result of a trial with the player's own app",
+      "inEvidence": "Codex candidates of 2022",
+      "severity": "none",
+      "explanation": "The setup gives the number as local data. It does not say that other models or apps reach it.",
+      "suggestedFix": ""
+    }
+  ]
+}

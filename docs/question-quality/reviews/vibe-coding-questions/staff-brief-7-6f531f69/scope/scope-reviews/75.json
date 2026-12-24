@@ -1,0 +1,100 @@
+{
+  "questionKey": "T51HTuL71e+O",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "\"people\" who checked AI data analyses in a test",
+      "inEvidence": "Participants of four small within-subjects studies (n=18, 24, 12 and 18)",
+      "standing": "match",
+      "explanation": "The setup speaks only of the people in the test, and the question asks what the test does not show.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "Each person used raw code in a chat reply and visible steps with their results, in random order",
+      "inEvidence": "Within-subjects studies of step-wise decomposition against \"a chat reply with raw code\"",
+      "standing": "match",
+      "explanation": "The two displays are the ones that were compared, and \"each person used two displays\" is a within-subjects design.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "How many errors people found, and not how many errors the AI made",
+      "inEvidence": "The steps \"made errors easier to find\"",
+      "standing": "match",
+      "explanation": "The correct answer marks fewer errors by the AI as a conclusion outside the test. The claim also measures only the search for errors.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "People found more errors with the steps",
+      "inEvidence": "Visible steps \"helps people check it\"",
+      "standing": "match",
+      "explanation": "The advantage is on the side of the steps in both texts.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "One test, with equal difficulty and equally many errors in both displays",
+      "inEvidence": "Small studies with research prototypes, and a survey in which step formatting helped business users only partly",
+      "standing": "match",
+      "explanation": "The question does not recommend the display for a commercial product. A player learns a limit of the result and not a wider use.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "\"Which conclusion goes further than this test\"",
+      "inEvidence": "Grade moderate",
+      "standing": "match",
+      "explanation": "The question makes the player more careful, and it presents the result as the result of one test.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "mixed",
+    "basis": "\"Four small within-subjects studies from 2023 to 2025\" and \"a 2025 survey in which step formatting helped business users only partly\""
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The display changed how many errors people found, which the question accepts as a conclusion inside the test",
+      "inEvidence": "Within-subjects comparisons in which the steps \"made errors easier to find\"",
+      "severity": "none",
+      "explanation": "The random order and the equal analyses describe an experiment, and the claim itself uses \"made\". The design supports this cause.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "\"The same person checked better with one of the displays\" counts as inside the test",
+      "inEvidence": "Each participant used the conditions in a within-subjects study",
+      "severity": "none",
+      "explanation": "The sentence describes the comparison inside persons in this test. It does not promise the effect for a specific new person.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "\"The raw code made some errors harder to notice\"",
+      "inEvidence": "Errors were easier to find with visible steps",
+      "severity": "none",
+      "explanation": "The word \"some\" prevents a statement about each error.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "No single failure of a system is explained",
+      "inEvidence": "Studies of people who check analyses",
+      "severity": "none",
+      "explanation": "The question rejects a conclusion about the errors of the AI, so it makes no diagnosis.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "Conclusions about \"this test of the two displays\"",
+      "inEvidence": "Research prototypes, not commercial builders",
+      "severity": "none",
+      "explanation": "The words \"this test\" hold the result inside the study and do not move it to other products.",
+      "suggestedFix": ""
+    }
+  ]
+}

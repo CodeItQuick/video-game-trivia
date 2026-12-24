@@ -1,0 +1,15 @@
+{
+  "explanationKey": "of9N3nzrq3FR",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "e",
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"The trial must keep the agent and the programs, and change only the source\" describes the marked trial, with one agent and set 1 two times.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The numbers 19 of 22 and 56 percent, the two agents and the two sets match the setup. Each rejected trial that it discusses is a displayed answer, named by its content.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It lists the three differences between the results, \"the agent, the programs and the source of the requirements\", and so shows why two of them must stay constant.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "For one agent on both sets, it grants that the agent difference goes away and adds \"but the programs still differ\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The two scores are reported as benchmark results. The text does not say that a benchmark measured the effect of a standard, and it states that the high score \"does not show how much the standard added\".", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It gives the year, says that each score is from the best agent, and says that the scores come from different benchmarks. The large budgets do not change which trial isolates the standard.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "A player learns to change one thing at a time in a comparison of agents, and not to credit the standard for a high score alone.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup already shows the different agents, the different sets and the different sources, so the player can find the three differences before the explanation.", "suggestedFix": "" }
+  ]
+}

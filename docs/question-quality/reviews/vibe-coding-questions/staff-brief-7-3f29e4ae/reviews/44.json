@@ -1,0 +1,38 @@
+{
+  "questionKey": "MllNLs+UdtHR",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A team generates a new app that must connect to company systems. Which first-week result tells the manager most about the chance to release in eight weeks?",
+  "inferredObjective": "The player knows that AI makes screens cheap and that integration holds the schedule risk, so a thin slice through the real systems is the best early evidence.",
+  "givenInformation": [
+    "The app is new, has 12 screens and is vibe coded",
+    "It must use the existing sign-in, order data and deployment pipeline",
+    "The release is in eight weeks",
+    "The manager wants a sign after week one of whether the date is realistic"
+  ],
+  "explanationOnly": [],
+  "selectedAnswer": "A",
+  "selectedReason": "The uncertain work is the connection to the company systems. One deployed screen with real order data shows that access, data and pipeline work, and how long that took. Screens with sample data are the fast part and leave the risk open.",
+  "confidence": 0.95,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    { "text": "Generated screens are fast to make, and integration with existing systems is the slow and uncertain part", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "Access to real order data in the deployed app also touches the company sign-in, at least in part", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The most useful sign is the share of the visible scope that is complete", "answer": "D", "removedByText": true, "resolvedBy": "The setup says that the app must use the real sign-in, order data and pipeline" }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "It proves the full path from the data to a deployed screen, so the remaining screens follow a known route.", "assumptions": ["The other screens use the same systems"], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only result that exercises the required company systems in working software.", "resolvedBy": "" },
+    { "answer": "B", "argument": "A reviewed list of all calls shows the full size of the integration, which one screen does not show.", "assumptions": ["The systems behave as the document says"], "contradictsScenario": false, "standing": "wrong", "reason": "A document does not reveal refused access, bad data or pipeline faults, which are what delays a release.", "resolvedBy": "" },
+    { "answer": "C", "argument": "When the hardest screen is complete, the eleven easier ones carry less risk.", "assumptions": ["Screen complexity decides the schedule"], "contradictsScenario": true, "standing": "wrong", "reason": "Sample data avoids each of the three systems that the app must use.", "resolvedBy": "" },
+    { "answer": "D", "argument": "The complete interface is validated with users, so late changes of the requirements are less likely.", "assumptions": ["The connection to the real systems is routine work"], "contradictsScenario": true, "standing": "wrong", "reason": "It looks nearly complete, but no integration is proven, so it gives a false sign about the date.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [
+    { "word": "most useful", "decidedBy": "How much the result tells about whether the release date is realistic", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [],
+  "verdict": "keep"
+}

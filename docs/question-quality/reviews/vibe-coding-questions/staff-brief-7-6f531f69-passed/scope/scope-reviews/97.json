@@ -1,0 +1,97 @@
+{
+  "questionKey": "IC9tH5wTevrZ",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Employees who vibe code small tools for their teams.",
+      "inEvidence": "Vibe coders in practitioner accounts and in 47 reviewed sources.",
+      "standing": "match",
+      "explanation": "The employees are vibe coders in practice, and the question ties the answer to \"what vibe coders usually report\".",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "Finished tools that are unreliable and hard to maintain.",
+      "inEvidence": "Vibe coders report \"reliability and maintainability concerns about what they built\".",
+      "standing": "match",
+      "explanation": "The two weaknesses in the setup are the two concerns in the claim, about the own work of the builder.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The builders know the weaknesses and build for the speed.",
+      "inEvidence": "They judge the result \"fast but flawed\" and are \"motivated by speed\".",
+      "standing": "match",
+      "explanation": "Awareness of the flaws and the speed motive are both in the self-reports.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Speed is the motive, and the weaknesses are accepted.",
+      "inEvidence": "Speed motivates, and concerns stay about the result.",
+      "standing": "match",
+      "explanation": "The roles of speed and of the flaws are not reversed.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "\"what vibe coders usually report about their own work\"",
+      "inEvidence": "\"Self-report, not measurement\"",
+      "standing": "match",
+      "explanation": "The word \"report\" carries the main limit of the evidence into the question.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "\"probably know\" and \"usually report\"",
+      "inEvidence": "Moderate grade; vibe coders \"mostly\" judge so.",
+      "standing": "match",
+      "explanation": "Both hedges agree with \"mostly\" in the claim.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": { "kind": "observational", "basis": "\"Practitioner accounts from 2025 in a grey literature review, and a multivocal review of 47 sources\"; \"Self-report, not measurement\"" },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The employees \"build for the speed\".",
+      "inEvidence": "Vibe coders report that speed motivates them.",
+      "severity": "none",
+      "explanation": "The motive is part of the reports, and the question asks what fits those reports. It does not predict the effect of the talk.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "\"The employees probably know\"",
+      "inEvidence": "What vibe coders mostly say.",
+      "severity": "none",
+      "explanation": "\"Probably\" leaves open that these employees differ from the usual reports.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "\"usually report\"",
+      "inEvidence": "\"mostly judge the result fast but flawed\"",
+      "severity": "none",
+      "explanation": "\"Usually\" and \"mostly\" state the same strength.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The weak tools are a given fact.",
+      "inEvidence": "Self-reports, with no scores of systems.",
+      "severity": "none",
+      "explanation": "The question does not trace the failure of one tool to a measured difference.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "Vibe coders at a company.",
+      "inEvidence": "Practitioner accounts from many sources.",
+      "severity": "none",
+      "explanation": "The evidence comes from practitioners, so no step from students or from one tool is made.",
+      "suggestedFix": ""
+    }
+  ]
+}

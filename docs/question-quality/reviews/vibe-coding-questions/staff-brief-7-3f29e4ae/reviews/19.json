@@ -1,0 +1,42 @@
+{
+  "questionKey": "mlfQTRm5OR7h",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A correct price filter became wrong after a repair that did exactly what a bug report requested. Where did the error start?",
+  "inferredObjective": "The player can trace a regression in a loop of two agents to a false bug report, and knows that reports of a testing agent need a check against the requirements.",
+  "givenInformation": [
+    "A testing agent reports bugs, and a coding agent repairs each one.",
+    "The price filter fulfilled its requirements before the repair.",
+    "After the repair, the filter hides products that it must show.",
+    "The filter now behaves exactly as the bug report asked."
+  ],
+  "explanationOnly": [
+    "The rate of false reports from AI testing agents",
+    "The remedy: check each report against the requirements before a repair"
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "The filter was correct, and the coding agent did what the report asked. The report itself therefore asked for wrong behavior, so the testing agent treated correct behavior as a bug.",
+  "confidence": 0.97,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "The filter was correct before the repair.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The coding agent implemented the report faithfully.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The bug report in the last sentence is the report behind this repair.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The direct cause in the code is meant, so the change of the coding agent is the fault.", "answer": "A", "removedByText": true, "resolvedBy": "The last sentence says that the filter behaves as the report asked, so the agent did not misread it." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The code was good before the coding agent touched it, and a misunderstood request is a common cause of a regression.", "assumptions": ["The change differs from the request in the report."], "contradictsScenario": true, "standing": "wrong", "reason": "The filter behaves exactly as the report asked, so the request arrived correctly.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Correct code plus a faithful repair gives wrong behavior only when the request was wrong.", "assumptions": ["The requirements are the measure of correct behavior."], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only cause that agrees with the state before the repair and with the match to the report.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Pages of a shop share code, and a loop with many repairs often has side effects.", "assumptions": ["The report concerned another page."], "contradictsScenario": true, "standing": "wrong", "reason": "The new behavior of the filter is what the report requested, so it is no side effect.", "resolvedBy": "" },
+    { "answer": "D", "argument": "A repair often removes a condition that hid an earlier fault, and the filter then shows it.", "assumptions": ["The filter had a hidden fault before the repair."], "contradictsScenario": true, "standing": "wrong", "reason": "The filter fulfilled its requirements before, and the report explains the new behavior fully without a hidden fault.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [
+    { "word": "most likely", "decidedBy": "Agreement with the two facts about the filter before and after the repair", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [],
+  "verdict": "keep"
+}

@@ -1,0 +1,9 @@
+{
+  "questionKey": "8l3PrjZwD78p",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "The author asks for the result that contradicts a wrong reading of the chat logs. The reviewer names the skill behind it: evidence about the pages is not evidence about the people who prompt. The player does the same thing in both, and the type fits.",
+  "flags": [
+    { "kind": "no-knowledge", "explanation": "The blind review marks the question as answerable without knowledge. The lead says that the assistant \"makes our pages accessible\", and the key says that its pages \"fail an accessibility audit\". The key is the plain opposite of the claim, and no other answer speaks of pages made without a request.", "suggestedFix": "Give one wrong answer an audit result that does not contradict the claim, such as a failed audit of pages that the developers changed." }
+  ]
+}

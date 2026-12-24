@@ -1,0 +1,39 @@
+{
+  "questionKey": "+my+lKJ4Nziy",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "One program with a type error was repaired faster with an AI explanation. The colleague generalizes this to type errors as a class. Which follow-up test shows if that general claim holds?",
+  "inferredObjective": "The player sees that one program per error type cannot separate the effect of the type from the effect of that program, and chooses a test with more examples of the type.",
+  "givenInformation": [
+    "There were six programs, each with one compiler error of a different type.",
+    "For each program, half of the beginners saw the compiler message and half saw the AI explanation.",
+    "Repairs were faster with the explanation only in the program with the type error.",
+    "The colleague makes a claim about type errors in general."
+  ],
+  "explanationOnly": ["The beginners called the explanations clearer in all six programs"],
+  "selectedAnswer": "B",
+  "selectedReason": "The claim is about a class of errors, but the evidence is one program of that class. Only several other type-error programs, with both kinds of message, show if the speed gain belongs to the type and not to this one program.",
+  "confidence": 0.95,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "Only one of the programs had a type error.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The colleague means type errors in general, not this one program.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The next test measures the repair time, as the first one did.", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The question asks if the speed difference in the one type-error program was chance.", "answer": "D", "removedByText": true, "resolvedBy": "The quoted claim and the question both speak of type errors in the plural, as a class." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Order can affect speed through practice or fatigue, so a new order removes a possible distortion.", "assumptions": ["The order caused the one difference."], "contradictsScenario": false, "standing": "wrong", "reason": "It still has a single program with a type error, so it cannot support a claim about the class.", "resolvedBy": "" },
+    { "answer": "B", "argument": "It varies the program, keeps the error type and keeps the comparison of the two messages.", "assumptions": ["The new programs have different type errors."], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only option that samples more than one type error and still compares the messages.", "resolvedBy": "" },
+    { "answer": "C", "argument": "The beginners know best where the explanations helped them, and a survey covers all types at low cost.", "assumptions": ["Opinions agree with the repair speed."], "contradictsScenario": true, "standing": "wrong", "reason": "The beginners preferred the explanations in all six programs, but only one repair became faster. Opinion did not follow speed.", "resolvedBy": "" },
+    { "answer": "D", "argument": "One difference among six can be chance, and a larger sample gives a reliable result.", "assumptions": ["This one program represents all type errors."], "contradictsScenario": false, "standing": "wrong", "reason": "More people make the result for this program more certain. They do not show if it holds for other type errors.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [
+    { "word": "faster", "decidedBy": "The repair time with the AI explanation against the time with the compiler message", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [],
+  "verdict": "keep"
+}

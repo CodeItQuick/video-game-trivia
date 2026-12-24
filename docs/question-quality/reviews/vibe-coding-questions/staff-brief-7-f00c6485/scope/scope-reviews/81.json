@@ -1,0 +1,100 @@
+{
+  "questionKey": "3aFHLl6K5wiK",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Docker and Kubernetes files that strong AI models of 2026 write for 100 services.",
+      "inEvidence": "Seven models on '136 Docker, Compose and Kubernetes tasks in 2026'.",
+      "standing": "match",
+      "explanation": "The file types, the year and the type of author are the same. The 100 company services are an example case of such tasks.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "Each deployment passes a file check, an image build, a container start and service readiness, and stops at the first failure.",
+      "inEvidence": "Deployment tasks with failure stages, of which service readiness is one. The claim does not list the other stages.",
+      "standing": "match",
+      "explanation": "The staged deployment agrees with the words 'largest failure stage'. The names and the order of the first three stages are added details, and the answer does not depend on them.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The stage with the largest group of stopped deployments, when about one third stop.",
+      "inEvidence": "Models 'resolved 52.9 to 75 percent of deployment tasks, with service readiness the largest failure stage'.",
+      "standing": "match",
+      "explanation": "The measure is the same: the number of failures at each stage. One third of failures lies inside the range of 25 to 47.1 percent that the resolved share leaves.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Service readiness collects more failures than each earlier stage.",
+      "inEvidence": "'Service readiness the largest failure stage'.",
+      "standing": "match",
+      "explanation": "The answer names the same stage as the claim. Its reason, a running service that does not answer, only repeats the definition of readiness in the setup.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The setup limits the case to strong models of 2026 and to Docker and Kubernetes.",
+      "inEvidence": "FDE-Bench covers Docker, Compose and Kubernetes. The lower rates of 20.8 to 30.2 percent belong to infrastructure templates in 2025.",
+      "standing": "match",
+      "explanation": "The question stays with the 2026 benchmark and does not carry the stage result over to the cloud templates.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "'At which stage do you expect the largest group'.",
+      "inEvidence": "Moderate grade from one benchmark for the stage result.",
+      "standing": "match",
+      "explanation": "The question asks for an expectation over 100 deployments and promises no result.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "benchmark",
+    "basis": "'DPIaC-Eval with 153 cloud scenarios in 2025, and FDE-Bench with 136 Docker, Compose and Kubernetes tasks in 2026'"
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The words 'because a running service does not answer requests' follow the stage.",
+      "inEvidence": "The benchmark counted failures at service readiness.",
+      "severity": "none",
+      "explanation": "The 'because' describes what a stop at this stage means under the definition in the setup. It names no deeper cause of the failures.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "An expectation for the deployments of one company.",
+      "inEvidence": "Totals over 136 tasks.",
+      "severity": "none",
+      "explanation": "The question asks what to expect for a group of 100 services, and the answer is what the evidence makes most likely.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "The largest group is expected at one stage.",
+      "inEvidence": "That stage had the most failures.",
+      "severity": "none",
+      "explanation": "The largest group does not mean all failures, and the question leaves room for stops at the other stages.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The player prepares engineers for a distribution of failures before the deployments.",
+      "inEvidence": "A distribution of failures across benchmark tasks.",
+      "severity": "none",
+      "explanation": "No single failed deployment is explained with the benchmark result.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "Benchmark tasks are the basis for an expectation about company services.",
+      "inEvidence": "Seven models and 136 tasks. The boundary does not mention production services.",
+      "severity": "none",
+      "explanation": "The step from the benchmark to a company is an estimate and the question marks it with 'expect'. The result covers seven models, not one.",
+      "suggestedFix": ""
+    }
+  ]
+}

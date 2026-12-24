@@ -1,0 +1,100 @@
+{
+  "questionKey": "PexgojPO0B2Q",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "An AI agent that builds spreadsheets for a finance team.",
+      "inEvidence": "18 agents on end-to-end finance spreadsheet tasks, with GPT models and ChatGPT in two other studies.",
+      "standing": "match",
+      "explanation": "The agent and its finance work are a specific case of the first study.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "Small daily requests, and then a whole cash forecast for five years from one request.",
+      "inEvidence": "Agents \"that build a whole spreadsheet model from a request\", and small problem statements.",
+      "standing": "match",
+      "explanation": "The planned forecast is a whole model from one request, and the small requests resemble the small problem statements.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "How well the earlier results tell the quality of the forecasts.",
+      "inEvidence": "The quality of the spreadsheet, which \"degrades once the model chains more than a few calculations\".",
+      "standing": "match",
+      "explanation": "The accepted work and the forecasts are judged on quality. The length of the calculation chain is the feature that the claim connects to that quality.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Requests with many linked calculations are the ones that can show the weakness.",
+      "inEvidence": "More chained calculations go with a worse result.",
+      "standing": "match",
+      "explanation": "The answer selects the daily requests on the side where the claim reports the loss of quality.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The player selects a sample to examine and accepts no result in advance.",
+      "inEvidence": "One benchmark of finance tasks, one study of small problems with inconsistent models and one evaluation of ChatGPT.",
+      "standing": "match",
+      "explanation": "The limits concern how far the numbers reach. They do not change which part of the work resembles a long model.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "\"tells you most about the cash forecasts\"",
+      "inEvidence": "Moderate grade. The claim names the chain of calculations and does not rank it against table size, rare formulas or short descriptions.",
+      "standing": "match",
+      "explanation": "The question asks for the best guide among four, and the chain is the only one that the claim supports. It does not say that these requests settle the matter.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "benchmark",
+    "basis": "\"WorkstreamBench, 18 agents on end-to-end finance spreadsheet tasks\", with \"GPT models on small problem statements and the Wall task\" and an \"evaluation of ChatGPT on spreadsheet modeling assessments\""
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "One type of request is the best guide to later work.",
+      "inEvidence": "The result degrades with longer chains.",
+      "severity": "none",
+      "explanation": "The answer is about information for a decision and does not say what causes an error.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "This agent is judged from its own earlier requests.",
+      "inEvidence": "A pattern across agents and models.",
+      "severity": "none",
+      "explanation": "The question sends the player to the data of this agent, so it does not treat the group result as certain for it.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "The answer does not say that long chains always fail.",
+      "inEvidence": "The result degrades after more than a few calculations.",
+      "severity": "none",
+      "explanation": "\"Tells you most\" expresses relevance and not a certain failure.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The question looks forward to work that the agent did not do yet.",
+      "inEvidence": "Scores over many spreadsheet tasks.",
+      "severity": "none",
+      "explanation": "No failed spreadsheet is explained with a benchmark difference.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "One agent with finance spreadsheets.",
+      "inEvidence": "18 agents with finance spreadsheets.",
+      "severity": "none",
+      "explanation": "The work in the setup is the same type of work as in the benchmark, so the finding is not carried to another field.",
+      "suggestedFix": ""
+    }
+  ]
+}

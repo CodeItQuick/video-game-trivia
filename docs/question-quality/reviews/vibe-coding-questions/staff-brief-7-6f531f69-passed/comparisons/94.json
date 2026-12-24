@@ -1,0 +1,7 @@
+{
+  "questionKey": "O9yH9cPzBdse",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "The written objective places limited customer time in the loop of generation, evaluation and revision. The reviewer says that feedback on working versions belongs in the build, which is the same idea. The answers are four uses of the two hours, so the player chooses an action under a limit.",
+  "flags": []
+}

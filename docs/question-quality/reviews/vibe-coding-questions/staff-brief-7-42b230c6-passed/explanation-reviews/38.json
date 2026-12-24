@@ -1,0 +1,15 @@
+{
+  "explanationKey": "wsfAdVJ5LJwy",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "a",
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "A person who uses the look score as an estimate of the behavior \"is too hopeful for 13 of 14 systems\", which is the same as \"usually expects too much\".", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It discusses the reported sentence, the two scores and the simpler designs that the player sees. The 90 and 95 percent are an arithmetic example, not reported scores of the scenario.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "\"The sentence compares two scores of the same system\" shows why the look score overestimates the behavior in nearly all systems.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "For the choice of the system with the best look, it says that the sentence \"does not compare the systems with each other, so the system with the best look can also be the best in behavior\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "Only the first sentence reports the benchmark, and its 13 of 14 agrees with the claim. The rest reasons about what the sentence can show, and the final advice is not presented as a result.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It states \"2026\" and \"14 coding systems\". The joint scores and the other studies in the boundary support claims that this explanation does not make.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "\"Measure the behavior itself before you accept a generated app\" gives a clear action.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup defines both scores and quotes the 13 of 14 sentence. The explanation needs no other fact about the company or its test.", "suggestedFix": "" }
+  ]
+}

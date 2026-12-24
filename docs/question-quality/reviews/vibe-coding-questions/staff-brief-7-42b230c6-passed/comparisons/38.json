@@ -1,0 +1,13 @@
+{
+  "questionKey": "F1LvtUjkMnJe",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "Both objectives ask what a comparison of two scores within each system supports. The written one names the supported conclusion, and the blind one names the unsupported claims about levels, rankings and causes, which are also in the written required knowledge. The setup shows a result and the answers are conclusions, so evidence interpretation fits.",
+  "flags": [
+    {
+      "kind": "no-knowledge",
+      "explanation": "The blind reviewer marked the question as answerable without knowledge. The setup defines both scores and quotes \"the behavior score is lower than the look score\". The key \"judges the behavior by the look score usually expects too much\" follows from that sentence by logic, and it is the only answer that uses the same two scores and nothing else.",
+      "suggestedFix": "Keep the question if careful reading of a result is the target, because the written objective asks for that skill and not for a fact about AI coding. Otherwise, reword one wrong answer so that it also compares the look score with the behavior score but claims a level, so that the match of words does not show the key."
+    }
+  ]
+}

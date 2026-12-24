@@ -1,0 +1,13 @@
+{
+  "questionKey": "eWyDnPZuet1S",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "Both objectives separate the proven ability to build a prototype from the unproven step to real daily use. The reviewer names safety and dependability where the author names deployment and maintenance, which is the same boundary. The player judges what a shown result supports, so evidence-interpretation fits.",
+  "flags": [
+    {
+      "kind": "no-knowledge",
+      "explanation": "The reviewer marked the question as answerable without knowledge. Three answers start with \"The nurses build\" and stay with prototypes, and only one says \"keep the best prototype in daily use on the wards\". The setup shows only that nurses built prototypes with \"invented patient data\", so general reasoning finds the plan that differs.",
+      "suggestedFix": "Give at least one wrong answer real use that still needs only a throw-away prototype, for example a demonstration to colleagues on a ward, so that the player must know which work daily use adds."
+    }
+  ]
+}

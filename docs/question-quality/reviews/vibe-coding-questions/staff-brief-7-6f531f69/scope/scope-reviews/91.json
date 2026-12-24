@@ -1,0 +1,97 @@
+{
+  "questionKey": "1peBYOzvzb0+",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "An input script for a physics simulator, written by an AI model.",
+      "inEvidence": "LAMMPS input scripts from eight LLMs, in a molecular dynamics evaluation; domain-specific scientific code.",
+      "standing": "match",
+      "explanation": "A water simulation script is one specific case of the generated molecular dynamics scripts that were evaluated.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "The parser accepts the script, and the correctness of the physics is still open.",
+      "inEvidence": "Scripts passed the parser 91 percent of the time, but only 1 of 80 for the most complex prompt was fully correct.",
+      "standing": "match",
+      "explanation": "The setup describes the studied gap: the script parses, and its scientific correctness is not known.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "Agreement of the simulated density with laboratory measurements is evidence of correct physics.",
+      "inEvidence": "The claim gives a parser pass rate and a rate of fully correct scripts. It does not say how correctness was judged.",
+      "standing": "wider",
+      "explanation": "The claim supports the rejection of parser acceptance and of an error-free run as proof. The missing fact is that a comparison of a simulated property with a measurement shows correctness. Neither the claim nor the boundary names that check.",
+      "suggestedFix": "Ask what the acceptance by the parser shows, with the answer \"The simulator can read the script, but the physics can still be wrong\", or add a claim that supports comparison with measurements."
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Acceptance by the parser does not establish correct physics.",
+      "inEvidence": "Generated code that runs can still be scientifically wrong.",
+      "standing": "match",
+      "explanation": "Both separate a script that runs from a script that is scientifically correct, in the same direction.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The question stays with one simulator script in a lab.",
+      "inEvidence": "The boundary limits the result to domain-specific scientific code.",
+      "standing": "match",
+      "explanation": "The scenario is scientific code, so the player does not carry the lesson to another kind of code.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "The question asks for a result that \"is evidence\", not for proof.",
+      "inEvidence": "Moderate grade; generated code \"can still be\" wrong.",
+      "standing": "match",
+      "explanation": "The word \"evidence\" leaves room for a script that is still wrong in another part.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": { "kind": "benchmark", "basis": "\"molecular dynamics evaluation of eight state-of-the-art models\" and \"a 2025 benchmark of open-source LLMs writing scientific analysis code\"" },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "No cause is given for correct or wrong physics.",
+      "inEvidence": "Rates of parsing and of correctness.",
+      "severity": "none",
+      "explanation": "The question asks which result counts as evidence and does not say what produces an error.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "It is open if this one script is correct.",
+      "inEvidence": "Rates across many scripts.",
+      "severity": "none",
+      "explanation": "\"The lab wants to know\" leaves the state of the single script undecided.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "The question gives no frequency of wrong scripts.",
+      "inEvidence": "1 of 80 scripts was fully correct for the most complex prompt.",
+      "severity": "none",
+      "explanation": "Nothing in the question says that accepted scripts are always or usually wrong.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The question reports no failure of the script.",
+      "inEvidence": "Scores across models and prompts.",
+      "severity": "none",
+      "explanation": "There is no failed task to explain, so no benchmark score is used as a diagnosis.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "One unnamed simulator and one unnamed model.",
+      "inEvidence": "LAMMPS scripts from eight models, plus studies of scientific analysis code and charts.",
+      "severity": "none",
+      "explanation": "The case stays in scientific simulation, and the evidence covers eight models and not one.",
+      "suggestedFix": ""
+    }
+  ]
+}

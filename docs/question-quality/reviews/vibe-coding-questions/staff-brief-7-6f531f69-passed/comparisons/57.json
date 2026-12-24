@@ -1,0 +1,13 @@
+{
+  "questionKey": "hd7eGwoZINwu",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "Both objectives say that a count of repair prompts is not a count of features with a fault. The text tests it, because the key is the pattern that makes the two counts differ. The setup shows a result and a conclusion that goes past it, so evidence-interpretation fits.",
+  "flags": [
+    {
+      "kind": "no-knowledge",
+      "explanation": "The blind reviewer marked the question as answerable without knowledge. \"Most repair prompts come in long series about the same fault\" is the only answer that changes how many faults the 60 prompts can represent. The answers about time, length and layout do not touch the count, so simple arithmetic gives the key without experience of repair prompts.",
+      "suggestedFix": "Replace the answer about shorter prompts with a pattern that also concerns the link between prompts and features, such as that most repair prompts come directly after the request for a feature."
+    }
+  ]
+}

@@ -1,0 +1,100 @@
+{
+  "questionKey": "Z1qMSZUii7hs",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "A student in a first programming course and a student close to a degree in computer science.",
+      "inEvidence": "Introductory students and advanced students in a think-aloud study.",
+      "standing": "match",
+      "explanation": "The two students are one example of each studied group.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "Both build a web shop from prompts, see a wrong total and ask for a repair.",
+      "inEvidence": "Students who prompted on Replit. The claim names the capacity to \"debug\" as different.",
+      "standing": "match",
+      "explanation": "The repair request is a debugging prompt in a vibe-coded app. The boundary does not limit the codebase context to one type of prompt.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "How much the request tells the tool about the code that the fault involves.",
+      "inEvidence": "Advanced students \"gave far more codebase context\".",
+      "standing": "match",
+      "explanation": "Information about the involved code is codebase context in the prompt.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "The advanced student gives more.",
+      "inEvidence": "Advanced students gave more than introductory students.",
+      "standing": "match",
+      "explanation": "The order of the two groups is the same.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "Two students in one AI tool, and no statement about a better repair.",
+      "inEvidence": "A think-aloud study on Replit in 2025.",
+      "standing": "match",
+      "explanation": "The question stays with the content of the request and does not promise a result from it.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "How the request \"most likely\" differs.",
+      "inEvidence": "Moderate grade, \"far more\" context.",
+      "standing": "match",
+      "explanation": "A large group difference supports an expectation that is worded as likely.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "observational",
+    "basis": "\"A 2026 survey of 162 vibe coders, and a 2025 think-aloud study\"."
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "A difference between the requests of two students.",
+      "inEvidence": "A difference between groups of students.",
+      "severity": "none",
+      "explanation": "The question asks how the requests differ and does not say that the degree causes it.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "The request of one advanced student.",
+      "inEvidence": "A group result.",
+      "severity": "none",
+      "explanation": "\"Most likely\" makes it an expectation for the one student.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "\"most likely differ\".",
+      "inEvidence": "Advanced students gave far more context.",
+      "severity": "none",
+      "explanation": "The question does not say that each advanced student always does this.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "It does not explain the wrong total.",
+      "inEvidence": "No benchmark.",
+      "severity": "none",
+      "explanation": "The fault is only the occasion for the two requests.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "Students in \"the same AI tool\", which has no name.",
+      "inEvidence": "Students on Replit.",
+      "severity": "none",
+      "explanation": "The people stay students, and one unnamed app builder is an example and not a statement about all tools.",
+      "suggestedFix": ""
+    }
+  ]
+}

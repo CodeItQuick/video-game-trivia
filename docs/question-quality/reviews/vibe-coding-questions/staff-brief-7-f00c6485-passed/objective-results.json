@@ -1,0 +1,47 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "staff.ts",
+  "withoutIntent": [],
+  "results": [
+    {
+      "position": 51,
+      "questionKey": "AojnoJ8Uy0mP",
+      "sameConcept": true,
+      "reason": "Both objectives ask the player to explain a higher start rate by the machine: the build machine already holds dependencies that a clean machine lacks. The question gives equal code and equal start steps and asks which test detail explains the 17 additional apps, so it tests this diagnosis. The answers are causes, which fits the type diagnosis.",
+      "flags": []
+    },
+    {
+      "position": 64,
+      "questionKey": "eWyDnPZuet1S",
+      "sameConcept": true,
+      "reason": "Both objectives separate the proven ability to build a prototype from the unproven step to real daily use. The reviewer names safety and dependability where the author names deployment and maintenance, which is the same boundary. The player judges what a shown result supports, so evidence-interpretation fits.",
+      "flags": [
+        {
+          "kind": "no-knowledge",
+          "explanation": "The reviewer marked the question as answerable without knowledge. Three answers start with \"The nurses build\" and stay with prototypes, and only one says \"keep the best prototype in daily use on the wards\". The setup shows only that nurses built prototypes with \"invented patient data\", so general reasoning finds the plan that differs.",
+          "suggestedFix": "Give at least one wrong answer real use that still needs only a throw-away prototype, for example a demonstration to colleagues on a ward, so that the player must know which work daily use adds."
+        }
+      ]
+    },
+    {
+      "position": 92,
+      "questionKey": "+Ebq4QiVp0SY",
+      "sameConcept": true,
+      "reason": "Both objectives say that neither the bug reports nor the silence of an AI testing agent replaces a check. The four answers combine the two decisions, so the text tests both halves. The player chooses a plan under stated limits, which fits practical-application.",
+      "flags": [
+        {
+          "kind": "no-knowledge",
+          "explanation": "The reviewer marked the question as answerable without knowledge. \"Nobody measured how well this agent works\" and \"Your team has enough time for each check\" lead a careful person to the plan with the most checks, \"Reproduce the 40 reported bugs first, and test the other 18 screens\", without knowledge of such agents.",
+          "suggestedFix": "Replace \"Your team has enough time for each check\" with a cost for each check, so that the most careful plan is not free and the player must know that both outputs of the agent are unreliable."
+        }
+      ]
+    },
+    {
+      "position": 100,
+      "questionKey": "dbvsFAyC+uds",
+      "sameConcept": true,
+      "reason": "Both objectives concern the choice of the layout toolkit by the accessibility of the first generated screens. The question asks for this choice under a stated goal, so practical-application fits. The player needs the direction of the effect and no number, and a real toolkit decision depends on it, so it is not research trivia.",
+      "flags": []
+    }
+  ]
+}

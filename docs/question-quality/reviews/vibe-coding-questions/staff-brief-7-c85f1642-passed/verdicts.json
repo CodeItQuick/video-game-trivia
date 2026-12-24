@@ -1,0 +1,156 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "staff.ts",
+  "rubricVersion": "rubric-1",
+  "promptVersion": "reviewer-brief-7",
+  "verdicts": [
+    {
+      "position": 5,
+      "questionKey": "j/uN/ivHn7++",
+      "score": 97,
+      "verdict": "keep",
+      "why": "The score is 97 of 100, and that gives keep.",
+      "critical": [],
+      "improvements": [
+        "Sufficient context: minor: setup: The setup says that a study \"scored both builders and four others\", but it does not say what the study scored. The only result is in answer B. A player who knows app builders still reaches B, because the reasons in the other answers fail."
+      ],
+      "notReviewed": []
+    },
+    {
+      "position": 7,
+      "questionKey": "cyjMqxQYcHnH",
+      "score": 100,
+      "verdict": "keep",
+      "why": "The score is 100 of 100, and that gives keep.",
+      "critical": [],
+      "improvements": [],
+      "notReviewed": []
+    },
+    {
+      "position": 8,
+      "questionKey": "bON/nV0TVY27",
+      "score": 100,
+      "verdict": "keep",
+      "why": "The score is 100 of 100, and that gives keep.",
+      "critical": [],
+      "improvements": [],
+      "notReviewed": []
+    },
+    {
+      "position": 13,
+      "questionKey": "LvRyxdJ+0r4w",
+      "score": 100,
+      "verdict": "keep",
+      "why": "The score is 100 of 100, and that gives keep.",
+      "critical": [],
+      "improvements": [],
+      "notReviewed": []
+    },
+    {
+      "position": 14,
+      "questionKey": "AJKVyUKvv79M",
+      "score": 100,
+      "verdict": "keep",
+      "why": "The score is 100 of 100, and that gives keep.",
+      "critical": [],
+      "improvements": [],
+      "notReviewed": []
+    },
+    {
+      "position": 16,
+      "questionKey": "wTaeLSskmsNC",
+      "score": 100,
+      "verdict": "keep",
+      "why": "The score is 100 of 100, and that gives keep.",
+      "critical": [],
+      "improvements": [],
+      "notReviewed": []
+    },
+    {
+      "position": 18,
+      "questionKey": "nGquY66n1lxj",
+      "score": 96,
+      "verdict": "keep",
+      "why": "The score is 96 of 100, and that gives keep.",
+      "critical": [],
+      "improvements": [
+        "Question clarity: minor: setup: The step comes \"after the build\" and must find \"the 48 apps that fail\". Three of these apps do not build, so the build already finds them and a script cannot start them. The answer does not change."
+      ],
+      "notReviewed": []
+    },
+    {
+      "position": 20,
+      "questionKey": "3TL8kkmsMvwE",
+      "score": 100,
+      "verdict": "keep",
+      "why": "The score is 100 of 100, and that gives keep.",
+      "critical": [],
+      "improvements": [],
+      "notReviewed": []
+    },
+    {
+      "position": 34,
+      "questionKey": "E5YHAR/7QvPH",
+      "score": 100,
+      "verdict": "keep",
+      "why": "The score is 100 of 100, and that gives keep.",
+      "critical": [],
+      "improvements": [],
+      "notReviewed": []
+    },
+    {
+      "position": 36,
+      "questionKey": "Ms60EbFKflDI",
+      "score": 100,
+      "verdict": "keep",
+      "why": "The score is 100 of 100, and that gives keep.",
+      "critical": [],
+      "improvements": [],
+      "notReviewed": []
+    },
+    {
+      "position": 37,
+      "questionKey": "xOKRUPDICKP0",
+      "score": 100,
+      "verdict": "keep",
+      "why": "The score is 100 of 100, and that gives keep.",
+      "critical": [],
+      "improvements": [],
+      "notReviewed": []
+    },
+    {
+      "position": 39,
+      "questionKey": "dxSQrXEE15TQ",
+      "score": 100,
+      "verdict": "keep",
+      "why": "The score is 100 of 100, and that gives keep.",
+      "critical": [],
+      "improvements": [],
+      "notReviewed": []
+    },
+    {
+      "position": 40,
+      "questionKey": "/ufDvv6HBSeM",
+      "score": 96,
+      "verdict": "keep",
+      "why": "The score is 96 of 100, and that gives keep.",
+      "critical": [],
+      "improvements": [
+        "Question clarity: minor: setup: 'The expert style copies expert explanations' can mean that the model imitates how experts explain, or that it reuses their text. The answer is the same in both cases."
+      ],
+      "notReviewed": []
+    },
+    {
+      "position": 44,
+      "questionKey": "eiPFAXbF+BJR",
+      "score": 97,
+      "verdict": "keep",
+      "why": "The score is 97 of 100, and that gives keep.",
+      "critical": [],
+      "improvements": [
+        "Sufficient context: minor: answer C: The setup names three company systems, but answer C names only 'real order data' and the pipeline. A careful player asks whether the existing sign-in is a part of the result. C stays the best answer in both cases."
+      ],
+      "notReviewed": []
+    }
+  ]
+}

@@ -1,0 +1,92 @@
+{
+  "questionKey": "qGQwlMMmG6m3",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Of 100 unreviewed AI scripts, 85 ran to the end without a message. Where are the remaining faults of those 85, and how do they show?",
+  "inferredObjective": "The player knows that a script that finishes can still produce wrong output, and that such faults are silent.",
+  "givenInformation": [
+    "A small, cheap model wrote 100 different export scripts, and nobody read or repaired them.",
+    "In the first run with real data, 15 stopped with an error and 85 finished without a message.",
+    "Nobody opened the exports."
+  ],
+  "explanationOnly": [
+    "Each script serves one report."
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "A wrong filter, join or column gives a wrong export and no error. A weak model with no review makes such faults often, so they are probably in many of the files already.",
+  "confidence": 0.92,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    {
+      "text": "Logic faults usually give wrong output and no runtime error.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "A small model without review makes logic faults in many scripts and not only in a few.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "In answer C, 'wrong data' means faulty input data. That contradicts the 15 scripts that stopped on real data, so the reader drops C and takes the answer about rare cases.",
+      "answer": "B",
+      "removedByText": false,
+      "resolvedBy": "Words in answer C that say that the wrong data is in the output of the script."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "The scripts did their job and produced files, so only quality points such as speed remain.",
+      "assumptions": ["A produced file is a correct file."],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "Nobody opened the exports, so the existence of a file proves nothing about its content.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "The scripts handled a full run of real data, so the usual paths work and only unusual records can fail.",
+      "assumptions": ["A run without an error shows a correct result for normal data."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "The run shows only that normal data causes no crash. A wrong calculation on normal data also finishes without a message.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "Nothing in the run compares the output with the truth, so wrong exports look the same as correct ones.",
+      "assumptions": ["The model makes logic faults at a considerable rate."],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It agrees with a weak model, no review and unopened files, and it describes how logic faults behave.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "The 15 failures show that faults in these scripts cause errors, so the others will fail when the data changes.",
+      "assumptions": ["Faulty logic normally raises an error."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "A runtime does not know the intended result, so faulty logic usually continues without an error in each run.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [],
+  "secondReadWords": ["wrong data stops no script"],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "answer C",
+      "category": "comprehension",
+      "severity": "major",
+      "explanation": "The words 'wrong data stops no script' need a second read. 'Wrong data' can mean bad input or bad output. The setup says that 15 scripts stopped in a run with real data, so a reader who thinks of input sees a false statement in the best answer.",
+      "recommendation": "Say that the wrong data is in the export, for example 'because a script with a wrong result still finishes'."
+    }
+  ],
+  "verdict": "reword"
+}

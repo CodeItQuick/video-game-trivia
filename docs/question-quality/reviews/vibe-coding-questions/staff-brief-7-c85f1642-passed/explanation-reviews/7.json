@@ -1,0 +1,15 @@
+{
+  "explanationKey": "9BOsjNk4p6rt",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "a",
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"So missing programming knowledge does not explain this approval\" names the marked explanation as the one that the case speaks against.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The four regions, the five requested regions, the warning and the sales staff are all in the setup. \"The other three explanations\" refers to displayed answers without a letter or a position.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "The first sentence gives the reason: a person \"needs no code to see that a summary lists four regions and not five\".", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A player can think that the warning rules out trust. \"A person can read a warning and still trust the tool\" shows that the case leaves this explanation open.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The study is introduced as \"a similar pattern\" with its own result. The judgment about the case comes before it, and the conclusion about a course is marked with \"So\".", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It names the year, the type of study and the population: \"A 2025 survey study of marketing and sales professionals\". The setup has the same kind of staff, so no other limit changes the use of the answer.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "\"So a programming course alone does not address flaws of this type\" tells a player which remedy not to rely on.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup gives the plain summary, the request for five regions and the four listed regions, and the argument uses nothing else from the scenario.", "suggestedFix": "" }
+  ]
+}

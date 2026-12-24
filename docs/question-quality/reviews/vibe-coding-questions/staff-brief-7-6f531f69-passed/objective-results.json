@@ -1,0 +1,437 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "staff.ts",
+  "withoutIntent": [],
+  "results": [
+    {
+      "position": 46,
+      "questionKey": "P2DUuMCS7FK6",
+      "sameConcept": true,
+      "reason": "Both objectives ask the player to weigh a reported success by who judged it. The text tests this, because the key is that the builder was the only judge. The type evidence-interpretation fits: the setup shows a result, and the player names the fact that limits it.",
+      "flags": [
+        {
+          "kind": "no-knowledge",
+          "explanation": "The blind reviewer marked the question as answerable without knowledge. \"The clinician was the only person who judged the app\" is the only answer about the judgment behind \"all eight\". The other three are about the code, the corrections and the help during the build, so general caution about self-assessment gives the answer.",
+          "suggestedFix": "Replace the answer about many corrections with one that is also about the evaluation but leaves the count intact, such as that the clinician chose the eight requirements without other users."
+        }
+      ]
+    },
+    {
+      "position": 47,
+      "questionKey": "8CDjpWtiC4DJ",
+      "sameConcept": true,
+      "reason": "Both objectives separate control of the design from the share of typed code. The blind objective adds that experienced developers keep this control, which is the frame of the question and not a different concept. The text tests the distinction: A types little and decides the structure, and B types more and accepts the agent's structure. The answers give reasons that show where the idea of control applies, so conceptual-understanding fits.",
+      "flags": []
+    },
+    {
+      "position": 48,
+      "questionKey": "BwHDhtnaaiPD",
+      "sameConcept": true,
+      "reason": "Both objectives weigh technical knowledge against chat habit and writing skill as the source of success with ChatGPT. The text sets these three factors against each other in two students. It asks who is \"more likely to finish a working app\" under stated conditions, so prediction fits. The mechanism, that a person must know which parts to request, decides the answer without recall of a study.",
+      "flags": []
+    },
+    {
+      "position": 49,
+      "questionKey": "L8T4IS1/6nEW",
+      "sameConcept": true,
+      "reason": "Both objectives say that a rare trace in a chat log does not prove that students skip checks. The text asks for the information that the log lacks, which tests the same limit. The player judges what shown data supports, so evidence-interpretation fits.",
+      "flags": [
+        {
+          "kind": "no-knowledge",
+          "explanation": "The blind reviewer marked the question as answerable without knowledge. The conclusion is that students \"use the replies without a check\", and \"What the students did with the replies outside ChatGPT\" is the only answer about the use of a reply. A player can match the two phrases and does not need to think about what a log records.",
+          "suggestedFix": "Replace the answer about grades with one that is about checks but stays inside the log, such as which replies the students asked ChatGPT to correct."
+        }
+      ]
+    },
+    {
+      "position": 53,
+      "questionKey": "Ew2kWt1nVmZy",
+      "sameConcept": true,
+      "reason": "The written objective asks for a review step that finds wrong expected results, and the blind objective says that expected values need an independent source. This is one concept, stated as an action and as its reason. The four answers are actions in a case with a goal and a limit of one day, so practical-application fits.",
+      "flags": [
+        {
+          "kind": "no-knowledge",
+          "explanation": "The blind reviewer marked the question as answerable without knowledge. \"Work out the 78 doses again from the medical guideline\" is the only answer that names a trusted source for a correct dose. A player who knows nothing about expected values or coverage can choose it because a guideline is the natural authority on doses.",
+          "suggestedFix": "Give a wrong answer a source that also looks trusted, such as a second AI tool that writes new tests from the code of the app, in place of \"Ask the AI tool for more tests and run them all\"."
+        }
+      ]
+    },
+    {
+      "position": 55,
+      "questionKey": "oKwDpyFE/KLT",
+      "sameConcept": true,
+      "reason": "The written objective compares the agreement of the workers with \"the result of the model without them\", and the blind objective calls this the correct baseline. The text tests it: the app runs the first query, and the key is how often the experts pick that query. The player names the comparison that a shown result needs, so evidence-interpretation fits. The player must work out the baseline from the present behavior of the app, and the study number is not necessary.",
+      "flags": []
+    },
+    {
+      "position": 56,
+      "questionKey": "JnyjCz8uvuoL",
+      "sameConcept": true,
+      "reason": "Both objectives separate the repair of one prompt inside a task from a skill that grows across tasks. The text tests it with a choice between a comparison inside one task and a comparison of first prompts over time. The player picks the comparison that decides a claim, so evidence-interpretation fits.",
+      "flags": [
+        {
+          "kind": "no-knowledge",
+          "explanation": "The blind reviewer marked the question as answerable without knowledge. The teacher says \"They learn\", and only two answers compare \"an early and a late task\". One of these measures length, which is plainly not quality, so general reasoning about learning over time leaves \"The success of the first prompts in an early and a late task\".",
+          "suggestedFix": "Replace the answer about length with \"The success of the final prompts in an early and a late task\", so that the player must see why the first prompt matters."
+        }
+      ]
+    },
+    {
+      "position": 57,
+      "questionKey": "hd7eGwoZINwu",
+      "sameConcept": true,
+      "reason": "Both objectives say that a count of repair prompts is not a count of features with a fault. The text tests it, because the key is the pattern that makes the two counts differ. The setup shows a result and a conclusion that goes past it, so evidence-interpretation fits.",
+      "flags": [
+        {
+          "kind": "no-knowledge",
+          "explanation": "The blind reviewer marked the question as answerable without knowledge. \"Most repair prompts come in long series about the same fault\" is the only answer that changes how many faults the 60 prompts can represent. The answers about time, length and layout do not touch the count, so simple arithmetic gives the key without experience of repair prompts.",
+          "suggestedFix": "Replace the answer about shorter prompts with a pattern that also concerns the link between prompts and features, such as that most repair prompts come directly after the request for a feature."
+        }
+      ]
+    },
+    {
+      "position": 59,
+      "questionKey": "QlLOnPF/CfVF",
+      "sameConcept": true,
+      "reason": "The written objective turns counts of unhelpful replies into shares of all replies, and the blind objective turns a raw count into a rate for groups with different exposure. This is one concept at two levels of detail. The text tests a missing denominator in a shown result, so evidence-interpretation fits.",
+      "flags": [
+        {
+          "kind": "no-knowledge",
+          "explanation": "The blind reviewer marked the question as answerable without knowledge. The question asks what makes \"the six and the eight comparable\", and \"The average number of all replies in each group\" is the only answer that counts replies. General sense about totals and shares gives it without knowledge of how people use a chat tool.",
+          "suggestedFix": "Replace the answer about the length of a reply with another count that looks like a denominator, such as the average number of prompts for each finished feature."
+        }
+      ]
+    },
+    {
+      "position": 60,
+      "questionKey": "4NAUSaGcC6e0",
+      "sameConcept": true,
+      "reason": "Both objectives ask the player to keep a conclusion inside the tested condition. The written one names the condition, repairs without AI, and the inferred one states it in general. The text tests this, because only one statement speaks of repairs while the tool is on.",
+      "flags": [
+        {
+          "kind": "no-knowledge",
+          "explanation": "The setup says that \"the trial switches the AI tool off\" before the repairs, and only one answer says \"while the AI tool is on\". A careful comparison of the two phrases gives the answer without knowledge of software work.",
+          "suggestedFix": "Word the marked answer as a decision that silently assumes the tool stays on, such as a rule for a team that always works with the AI, so that the player must notice the changed condition."
+        }
+      ]
+    },
+    {
+      "position": 61,
+      "questionKey": "qrFRyXkHgsh1",
+      "sameConcept": true,
+      "reason": "Both objectives estimate the work before production from requirements that no screen shows, and reject the number of screens as the measure. The text tests this with 12 screens for 30 companies against 20 screens for one. The player must know that a shared database and outside systems bring extra rules. A forecast of the larger work fits the written type.",
+      "flags": []
+    },
+    {
+      "position": 62,
+      "questionKey": "kcEYAyLQI2s0",
+      "sameConcept": true,
+      "reason": "Both objectives separate faults that a fixed rule can find from faults that need a judgment of meaning. The written one words it as the choice of a manual check, which is what the question asks. The player must know what a rule can test in descriptions, contrast and labels, so the text alone does not decide it. The choice of a check before a release fits practical application.",
+      "flags": []
+    },
+    {
+      "position": 63,
+      "questionKey": "H717HRqUeQCK",
+      "sameConcept": true,
+      "reason": "Both objectives ask for the data that fits a comparative claim about failures: a measured outcome and both kinds of apps. The inferred one is a general form of the written one. The choice of the missing comparison fits evidence interpretation.",
+      "flags": [
+        {
+          "kind": "no-knowledge",
+          "explanation": "The conclusion says \"fail more often than apps that developers write by hand\", and only one answer has both \"Failure counts\" and \"both kinds\". General reasoning about comparisons matches these words to the claim.",
+          "suggestedFix": "Give each answer a comparison of both kinds, and let the answers differ in a flaw that needs experience with software data, such as counts without the usage or the age of the apps."
+        }
+      ]
+    },
+    {
+      "position": 65,
+      "questionKey": "Z1qMSZUii7hs",
+      "sameConcept": true,
+      "reason": "Both objectives connect programming experience with the content of a repair request, and both expect more context about the code. The question asks how one request differs under stated conditions, which is a prediction. The player must know that code context helps a repair and that style rules do not, so no number or term decides the answer.",
+      "flags": []
+    },
+    {
+      "position": 67,
+      "questionKey": "bebPhYofm2Z/",
+      "sameConcept": true,
+      "reason": "The written objective avoids the technical words that the users lack, and the inferred one closes the gap between intent and words with an example. These are two sides of one concept, and both ask for the choice of a question to the user. The choice of one step for a tool fits practical application.",
+      "flags": [
+        {
+          "kind": "no-knowledge",
+          "explanation": "The setup says that the users \"cannot program\", \"know exactly how the finished list must look\" and got nothing from \"Longer requests\". Each fact removes a wrong answer or points at the two example lists, so general reasoning is enough.",
+          "suggestedFix": "Remove \"They know exactly how the finished list must look\" or show it through one user's request and the wrong result, so that the player must find the cause."
+        }
+      ]
+    },
+    {
+      "position": 68,
+      "questionKey": "/4Z0aNIK6vZG",
+      "sameConcept": true,
+      "reason": "The written objective separates the skill to write a program from the skill to describe it. The inferred one says that the method changed with the class and must be held constant. Both lead the player to the same act: measure programming without the prompt.",
+      "flags": [
+        {
+          "kind": "different-type",
+          "explanation": "The setup shows two averages, 80 and 55 percent, with two changes at one time, and asks \"Which measurement tells the teacher if this class really programs worse?\" The answers are measurements that can test a conclusion, and not limits or differences of an idea.",
+          "suggestedFix": "Change the written type to evidence-interpretation."
+        },
+        {
+          "kind": "no-knowledge",
+          "explanation": "The setup says that last year's class \"wrote the exam programs by hand\", and only one answer has \"handwritten programs\". The rule to compare like with like gives the answer without knowledge of prompts or of programming.",
+          "suggestedFix": "Ask what the 55 percent measures in addition to programming skill, so that the player must know that a test of generated code also scores the prompt."
+        }
+      ]
+    },
+    {
+      "position": 69,
+      "questionKey": "CCOceN+2buS9",
+      "sameConcept": true,
+      "reason": "Both objectives turn two correlations and their separate shares into a choice of predictors and weights. The setup shows the numbers and the player says what they support, so evidence interpretation fits. No number must be recalled.",
+      "flags": [
+        {
+          "kind": "reading",
+          "explanation": "The setup already translates the statistics: \"Each score also explains some differences in the results that the other score does not explain\" means use both, and \"about twice as large for computer science\" means more weight on it. The marked answer repeats these two sentences as a plan.",
+          "suggestedFix": "Show the separate shares as two numbers without the sentence that interprets them, so that the player must decide what they mean for the forecast.",
+          "rule": "QQ030"
+        },
+        {
+          "kind": "no-knowledge",
+          "explanation": "With the two plain sentences about the separate parts, a player who does not know what a correlation is can still choose \"Use both scores, with more weight on computer science\". The written required knowledge is not used.",
+          "suggestedFix": "Remove the plain-language reading of the shares, so that the answer depends on what a correlation tells about a forecast."
+        }
+      ]
+    },
+    {
+      "position": 70,
+      "questionKey": "zhwkOzyFSxYo",
+      "sameConcept": true,
+      "reason": "Both objectives check if a real project has the stable base that the benchmark result needs. The written one stresses the signs of stability, and the inferred one stresses the transfer of the result. The question asks where a result applies, so conceptual understanding is one of the types that fit.",
+      "flags": [
+        {
+          "kind": "no-knowledge",
+          "explanation": "The setup says \"a stable reference codebase\", and one answer says \"has run for years with few faults\", which is the everyday meaning of stable. The others show \"last week\", \"in the middle of a framework change\" and \"restarts each night\", so the match needs no software knowledge.",
+          "suggestedFix": "Describe each project with technical signs, such as its test results, its change rate or its open migrations, so that the player must judge which signs show a stable codebase."
+        }
+      ]
+    },
+    {
+      "position": 71,
+      "questionKey": "+/g2bAB2bhvz",
+      "sameConcept": true,
+      "reason": "Both objectives ask what the success count does when the regression tests leave the score. The inferred one adds the logic that a removed condition cannot lower the count, which is the same act in more detail. A stated change with a result to name fits prediction.",
+      "flags": [
+        {
+          "kind": "no-knowledge",
+          "explanation": "The setup defines success as \"only if two groups of tests pass\" and says what each group tests. Logic then shows that one condition less cannot lower the count, and that group 1 still covers the new feature, so the definitions alone lead to the marked answer.",
+          "suggestedFix": "Do not explain the role of group 2. Name it only as the existing tests of the product, so that the player must know that a new feature can break old functions."
+        }
+      ]
+    },
+    {
+      "position": 73,
+      "questionKey": "cjIxLkcJ6FXr",
+      "sameConcept": true,
+      "reason": "Both objectives ask the player to prefer a safeguard inside the assistant to one that waits for the user. The text tests this, because only one change works with no action from the student.",
+      "flags": [
+        {
+          "kind": "no-knowledge",
+          "explanation": "The blind review marks the question as answerable without knowledge. The goal is \"fewer wrong programs\", and \"shows only programs that pass\" promises exactly that, so a player does not need to know how beginners treat AI solutions.",
+          "suggestedFix": "Give the automatic change a visible cost or a less direct wording, so that the player must know that beginners rarely check a solution before they prefer it to the button."
+        }
+      ]
+    },
+    {
+      "position": 77,
+      "questionKey": "x5HBbhr5/1b6",
+      "sameConcept": true,
+      "reason": "The written objective reads a result from LLM-only work for a team that can also edit code. The reviewer names the same gap: the study left out the repair by hand, so the rule needs a test against it. The type fits, because the player picks the comparison that decides.",
+      "flags": [
+        {
+          "kind": "no-knowledge",
+          "explanation": "The blind review marks the question as answerable without knowledge. The setup says that the developers \"also edit code themselves\", and only one answer contains \"corrections by the developers\", so a match of words gives the key.",
+          "suggestedFix": "Mention a correction by hand in one wrong comparison too, so that the player must reason about which two groups the rule compares."
+        }
+      ]
+    },
+    {
+      "position": 79,
+      "questionKey": "FpMp80sT2cnE",
+      "sameConcept": true,
+      "reason": "Both objectives turn on one idea: the repair loop can start only when the AI returns wrong code. The author states it as a difference between tasks, and the reviewer states it as the design of a test. The text asks for the task that makes the loop possible.",
+      "flags": [
+        {
+          "kind": "different-type",
+          "explanation": "The setup shows a pilot result and a conclusion that goes past it, and \"Which second pilot tests the conclusion\" asks for the observation that decides. The player judges what data supports, and does not state the limit of an idea.",
+          "suggestedFix": "Change the type to evidence-interpretation, and start the objective with \"Interpret\"."
+        },
+        {
+          "kind": "no-knowledge",
+          "explanation": "The blind review marks the question as answerable without knowledge. The setup says \"Nobody sent code back\" after one successful request, and only one answer has a task that fails at one request. General reasoning gives the key.",
+          "suggestedFix": "Replace one wrong pilot with a harder task that ChatGPT still solves at one request, so that the player must separate difficulty for the student from difficulty for the AI."
+        }
+      ]
+    },
+    {
+      "position": 80,
+      "questionKey": "WAS4UEq8MBgN",
+      "sameConcept": true,
+      "reason": "Both objectives are about task order and task difficulty that change together, and about the reversed order that separates them. The question asks for that test, and the written type fits a choice between comparisons.",
+      "flags": [
+        {
+          "kind": "no-knowledge",
+          "explanation": "The blind review marks the question as answerable without knowledge. The colleague says that the testers \"were tired by then\", and only one answer changes the order. Two others say \"in the same order\", which points at the variable to change.",
+          "suggestedFix": "Remove \"in the same order\" from the two wrong answers, and let one of them change another part of the sequence, such as a test without the wizard."
+        }
+      ]
+    },
+    {
+      "position": 82,
+      "questionKey": "8l3PrjZwD78p",
+      "sameConcept": true,
+      "reason": "The author asks for the result that contradicts a wrong reading of the chat logs. The reviewer names the skill behind it: evidence about the pages is not evidence about the people who prompt. The player does the same thing in both, and the type fits.",
+      "flags": [
+        {
+          "kind": "no-knowledge",
+          "explanation": "The blind review marks the question as answerable without knowledge. The lead says that the assistant \"makes our pages accessible\", and the key says that its pages \"fail an accessibility audit\". The key is the plain opposite of the claim, and no other answer speaks of pages made without a request.",
+          "suggestedFix": "Give one wrong answer an audit result that does not contradict the claim, such as a failed audit of pages that the developers changed."
+        }
+      ]
+    },
+    {
+      "position": 83,
+      "questionKey": "lViQr/1taTg2",
+      "sameConcept": true,
+      "reason": "Both objectives separate a link that predicts results from a claim that training causes them. The question asks which statement goes past the study, so it tests this difference and fits the written type.",
+      "flags": [
+        {
+          "kind": "no-knowledge",
+          "explanation": "The blind review marks the question as answerable without knowledge. Two statements say \"helps to predict\" or \"help to predict\" and a third restates the control, so \"improves the results\" stands out as the only causal claim and the only mention of a course.",
+          "suggestedFix": "Reword one of the statements that stay inside the study so that it does not use \"predict\" and sounds as strong as the key."
+        }
+      ]
+    },
+    {
+      "position": 84,
+      "questionKey": "NAUumLGTowW7",
+      "sameConcept": true,
+      "reason": "The written objective interprets a language gap that only one group of models shows. The reviewer describes the same step: the other group shows if the material or the model causes the drop. The text needs that comparison, and the type fits.",
+      "flags": [
+        {
+          "kind": "no-knowledge",
+          "explanation": "The blind review marks the question as answerable without knowledge. The setup gives both groups and both languages, so elimination is enough. The key also comes close to a restatement of \"solved clearly fewer tasks from the translations\".",
+          "suggestedFix": "Ask which explanation the result of the commercial models excludes, so that the key does not repeat the result of the open-source models."
+        }
+      ]
+    },
+    {
+      "position": 85,
+      "questionKey": "BUL4fVW/unHs",
+      "sameConcept": true,
+      "reason": "Both objectives ask what a controlled rewrite shows that a link between skills cannot show. The reviewer adds where the proof ends, which is a wider statement of the same concept.",
+      "flags": [
+        {
+          "kind": "different-type",
+          "explanation": "The setup shows two results and how each was measured, and \"Which conclusion does study 2 support\" asks what the data supports. That is the definition of evidence-interpretation, and all four answers are conclusions.",
+          "suggestedFix": "Change the type to evidence-interpretation, and start the objective with \"Interpret\"."
+        },
+        {
+          "kind": "no-knowledge",
+          "explanation": "The blind review marks the question as answerable without knowledge. The setup says that \"the advanced versions gave more correct code\", and the key \"The language level of a request affects the code\" says this again in other words.",
+          "suggestedFix": "Ask which other explanation study 2 excludes and study 1 leaves open, so that the player must use the difference between a correlation and an experiment."
+        }
+      ]
+    },
+    {
+      "position": 86,
+      "questionKey": "JbawZZHhHZ1h",
+      "sameConcept": true,
+      "reason": "Both objectives ask the player to see that a tie on short functions does not rank models for whole apps. The question puts this into a choice by price, and the answers are judgments of what the scores support, so the type fits.",
+      "flags": [
+        {
+          "kind": "no-knowledge",
+          "explanation": "The blind review marks the question as answerable without knowledge. The setup puts \"one short function\" beside \"whole web apps\", and the key names the same contrast, so general reasoning about unlike tasks gives the answer.",
+          "suggestedFix": "Remove the contrast from the key, for example ask which further result the team needs before it compares prices, with several plausible benchmarks as the answers."
+        }
+      ]
+    },
+    {
+      "position": 87,
+      "questionKey": "PexgojPO0B2Q",
+      "sameConcept": true,
+      "reason": "Both objectives ask the player to pick the part of the trial that shares the main difficulty of a whole finance model, which is a chain of dependent calculations. The reviewer names the chain and the written objective does not, but the task is the same. The text tests it, because the player chooses which daily requests to look at before the agent gets the larger job.",
+      "flags": []
+    },
+    {
+      "position": 88,
+      "questionKey": "49XmiB9azv/O",
+      "sameConcept": true,
+      "reason": "The written objective separates another cause from facts that weaken or support a link. The reviewer describes the same act as finding a confounding factor and telling it from a supporting mechanism. The four discoveries in the text are exactly these kinds of facts.",
+      "flags": [
+        {
+          "kind": "no-knowledge",
+          "explanation": "The blind reviewer marked the question as answerable without knowledge. The question asks for \"a cause other than the tests\", and only \"write better code before the first test\" names something that acts before the tests and can improve the apps. General reasoning removes the other three.",
+          "suggestedFix": "Remove the words \"a cause other than the tests\" from the question and ask which discovery most weakens the colleague's conclusion, so that the player must see the need for another cause."
+        }
+      ]
+    },
+    {
+      "position": 93,
+      "questionKey": "yq4fgRgYYOwj",
+      "sameConcept": true,
+      "reason": "Both objectives are about variation between runs of an AI tool and the need to separate it from the effect of a prompt wording. The question asks for the check that does this, and the player needs to know that one prompt can give different results, as the author expects. A choice of the deciding comparison fits evidence interpretation.",
+      "flags": []
+    },
+    {
+      "position": 94,
+      "questionKey": "O9yH9cPzBdse",
+      "sameConcept": true,
+      "reason": "The written objective places limited customer time in the loop of generation, evaluation and revision. The reviewer says that feedback on working versions belongs in the build, which is the same idea. The answers are four uses of the two hours, so the player chooses an action under a limit.",
+      "flags": []
+    },
+    {
+      "position": 95,
+      "questionKey": "1CCWcQKQ+uNF",
+      "sameConcept": true,
+      "reason": "Both objectives ask the player to recognize prompts that restate the task and leave the evidence of the failed test unused. The text shows the prompts as symptoms and the answers are habits behind them, so it is a diagnosis of that concept.",
+      "flags": [
+        {
+          "kind": "no-knowledge",
+          "explanation": "The blind reviewer marked the question as answerable without knowledge. The setup quotes each prompt and names \"the test that has two spaces between two words\". A reader who compares the prompts sees that they repeat the task and never mention the spaces, which is almost the text of \"explains the task again and does not examine the failure\".",
+          "suggestedFix": "Keep the setup and make the answers the next step or the missing information that would end the series, so that the player must know what a failed test gives to a prompt."
+        }
+      ]
+    },
+    {
+      "position": 96,
+      "questionKey": "V5hUc26FxMJP",
+      "sameConcept": true,
+      "reason": "The written objective is the choice of a demo that covers the most frequent kind of student prompt. The reviewer names that kind, prompts about faults, and the same gap in the first demo. The player needs the rough fact that repair dominates and no exact number, and the choice of a tool demo depends on it.",
+      "flags": []
+    },
+    {
+      "position": 97,
+      "questionKey": "IC9tH5wTevrZ",
+      "sameConcept": true,
+      "reason": "Both objectives separate missing knowledge of flaws from an accepted trade for speed. The reviewer adds the result that information alone does not change the behavior, which is the objection that the question asks for. The answers are different beliefs about why the talk falls short, so the player shows an understanding of the idea in a case.",
+      "flags": []
+    },
+    {
+      "position": 98,
+      "questionKey": "PSb3avZlw29X",
+      "sameConcept": true,
+      "reason": "Both objectives say that an accessibility request in a prompt helps in part, and that the faults that remain are no reason to remove it. The question asks for advice to keep or delete the sentence, which is a choice of action. The player needs to know that such a request usually lowers the number of faults, and the setup does not say so.",
+      "flags": []
+    },
+    {
+      "position": 99,
+      "questionKey": "YZgLHYd74Sm0",
+      "sameConcept": true,
+      "reason": "The written objective limits a rate of first deployments to what it measures and excludes total work time. The reviewer states this more widely, as a conclusion that needs a baseline that nobody measured. Both ask the player to find the statement that goes past the trial data.",
+      "flags": [
+        {
+          "kind": "no-knowledge",
+          "explanation": "The blind reviewer marked the question as answerable without knowledge. Only one answer brings in \"templates written by hand\" and \"more time\", and the setup mentions neither. A player can match the answers with the setup and does not need to know that a repair can be small or large.",
+          "suggestedFix": "Give the setup a time for templates written by hand and ask which missing measurement decides if the model saves time, so that the player must think of the size of the repairs."
+        }
+      ]
+    }
+  ]
+}

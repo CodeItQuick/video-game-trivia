@@ -1,0 +1,100 @@
+{
+  "questionKey": "8l3PrjZwD78p",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Developers with no accessibility training who build pages with an AI coding assistant.",
+      "inEvidence": "\"Developers without accessibility training\" with GitHub Copilot, 16 developers and 20 novice developers.",
+      "standing": "match",
+      "explanation": "The team in the setup is an example of the studied group.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "One month of chat logs contains hardly any request for accessible code.",
+      "inEvidence": "Such developers \"rarely ask an AI coding assistant for accessible code\".",
+      "standing": "match",
+      "explanation": "The logs show the same behavior that the studies found.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "A failed audit of unchanged assistant pages contradicts the belief that nobody needs to ask.",
+      "inEvidence": "The studies found few requests and skipped manual steps, such as placeholder alt text that stays in place.",
+      "standing": "match",
+      "explanation": "The question offers the audit as a possible result and does not report it as a finding. The claim supports its relevance, because the assistant leaves accessibility steps that a person must do.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "The absence of requests does not show that the pages are accessible.",
+      "inEvidence": "The absence of requests and the skipped steps are described as a cause of an accessibility problem in another claim.",
+      "standing": "match",
+      "explanation": "Both treat the missing requests as a risk and not as a sign of good pages.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "One team and one unnamed assistant.",
+      "inEvidence": "One assistant, small samples and one research group.",
+      "standing": "match",
+      "explanation": "The answer is a test of one conclusion about this team, so the small samples do not change it.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "\"Which result contradicts the conclusion\"",
+      "inEvidence": "Moderate grade for the behavior of the developers.",
+      "standing": "match",
+      "explanation": "The certainty is about logic: a failed audit is incompatible with \"makes our pages accessible\". The question does not say how often pages fail.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "mixed",
+    "basis": "\"a 2024 formative study of 16 developers and a 2025 controlled study of 20 novice developers\""
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "No cause is stated by the question. The team lead makes the causal statement, and the question rejects it.",
+      "inEvidence": "Developers rarely ask, and they skip suggested steps.",
+      "severity": "none",
+      "explanation": "The correct answer is an observation about pages and not a cause of the faults.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "The logs of this team show few requests.",
+      "inEvidence": "Studied developers rarely asked.",
+      "severity": "none",
+      "explanation": "The behavior of the team is a given fact in the setup, not a prediction from the group result.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "\"hardly any request\"",
+      "inEvidence": "\"rarely ask\"",
+      "severity": "none",
+      "explanation": "The two phrases have the same strength.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "No failed task gets a diagnosis.",
+      "inEvidence": "Studies of developers, not a comparison of systems over many tasks.",
+      "severity": "none",
+      "explanation": "The question asks which result refutes a belief, so no benchmark difference explains a single case.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "An AI coding assistant without a name, in one team.",
+      "inEvidence": "GitHub Copilot only.",
+      "severity": "none",
+      "explanation": "The answer does not state that all assistants produce faulty pages. It names the result that decides the matter for this assistant.",
+      "suggestedFix": ""
+    }
+  ]
+}

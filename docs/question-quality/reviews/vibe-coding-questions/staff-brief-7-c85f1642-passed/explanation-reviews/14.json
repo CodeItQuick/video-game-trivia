@@ -1,0 +1,15 @@
+{
+  "explanationKey": "syXvHKPzja1F",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "a",
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"Others read and adapt the code, and this is vibe coding too\" gives the same reason as the marked answer, and the last sentence asks about habits.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It speaks of the survey without a definition, the yes answers, experience and tools. Each one is in the setup or in a displayed answer.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It says why a yes is not enough: practice is a spectrum, and \"a yes does not show where a developer is on this spectrum\".", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A player who knows the strict meaning picks \"Nothing\". The text accepts that meaning and says why it does not settle the matter: \"A strict definition exists, but the developers did not receive it.\"", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The spectrum is attributed to the three studies. The reading of this survey and the advice to ask each person are separate sentences that claim no study as their source.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It says that the studies are three, qualitative and from 2025, and it lists their material. The unnamed models do not change what a player asks the 300 developers.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "\"Ask what each person does with the generated code\" is a direct instruction for a survey or a security review.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The absence of a definition, on which the argument depends, is already in the setup: \"It does not define the term.\"", "suggestedFix": "" }
+  ]
+}

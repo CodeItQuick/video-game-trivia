@@ -1,0 +1,83 @@
+{
+  "questionKey": "FpMp80sT2cnE",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "The teacher feared a loop of blind resubmissions, but in the pilot the first reply was almost always correct. Which new pilot can show if that loop occurs?",
+  "inferredObjective": "The player notices that a behavior after a failure cannot appear when nothing fails, and designs a test in which it can appear.",
+  "givenInformation": [
+    "The fear is that beginners send wrong code back repeatedly and do not look for the fault.",
+    "Nearly every beginner had a correct program after one request.",
+    "Nobody sent code back.",
+    "The teacher concludes that the fear was wrong."
+  ],
+  "explanationOnly": [],
+  "selectedAnswer": "A",
+  "selectedReason": "The feared behavior starts with wrong code. The pilot produced almost none, so only a task with a failed first reply gives the behavior a chance to occur.",
+  "confidence": 0.97,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    {
+      "text": "Beginners notice that the first reply is wrong, for example through a test or a visible failure.",
+      "kind": "prior-knowledge",
+      "changesAnswer": false,
+      "resolvedBy": ""
+    },
+    {
+      "text": "ChatGPT solves the original task at one request for other beginners too.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The weakness of the pilot is its participants, so a different or larger group is necessary.",
+      "answer": "C",
+      "removedByText": true,
+      "resolvedBy": "The setup says that almost all programs were correct after one request, so the occasion for the behavior was absent."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "It creates the situation that the fear describes. The teacher can then watch if beginners investigate or only resend.",
+      "assumptions": ["The first reply contains a fault that the beginners can discover."],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It is the only pilot that reliably supplies wrong code, which the conclusion needs for a real test.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "One pilot can be too small to catch a rare habit, and more people give more certainty.",
+      "assumptions": ["Enough of the extra people receive a wrong program."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "More people with a task that works at once mostly repeat the same uninformative observation.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "Less experienced people write weaker prompts and are more inclined to depend on the tool, so the habit is more probable.",
+      "assumptions": ["Their weaker prompts make ChatGPT fail at this task."],
+      "contradictsScenario": false,
+      "standing": "edge-case",
+      "reason": "It works only if the lower experience causes failures. The setup shows a task that beginners already solve with one request.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "On an unfamiliar topic the beginners cannot judge the code, so they lean on ChatGPT more.",
+      "assumptions": ["An unfamiliar topic produces wrong code although the task is equally easy."],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "An equally easy task is again solved at the first reply, so no wrong code exists to send back.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [],
+  "verdict": "keep"
+}

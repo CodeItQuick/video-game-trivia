@@ -1,0 +1,52 @@
+{
+  "questionKey": "3aFHLl6K5wiK",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Current strong models write container and cluster files for 100 services, and about a third of the deployments fail at one of four ordered stages. Which stage collects the most failures?",
+  "inferredObjective": "The player knows where failures of AI-written deployment files concentrate: strong models write valid files, and the errors move to behavior at run time.",
+  "givenInformation": [
+    "Strong models of 2026 write Docker and Kubernetes files for 100 services",
+    "The stages in order are file check, image build, container start and service readiness",
+    "Ready means that the service answers requests",
+    "A deployment stops at its first failed stage",
+    "About one third stop",
+    "The goal is to prepare engineers for the largest group"
+  ],
+  "explanationOnly": [
+    "The benchmark that measured the failures by stage",
+    "The share of failures at each stage"
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "Strong models seldom make syntax errors, and they know common build recipes. Wrong ports, bind addresses, probes, variables and missing dependent services pass the earlier stages and appear only when the service must answer.",
+  "confidence": 0.62,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    { "text": "Strong models rarely write an invalid field name.", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" },
+    { "text": "The image builds mostly succeed, because the model knows the packages and files that each service needs.", "kind": "missing", "changesAnswer": true, "resolvedBy": "A statement of what the model sees and does before the deployment, for example that it reads each repository and that its image builds pass a trial run, or the failure counts by stage." },
+    { "text": "The services depend on configuration, ports and other services that can be wrong without a crash.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The model writes the files without a trial build, so the first stage that touches real packages and paths stops the most deployments.", "answer": "C", "removedByText": false, "resolvedBy": "A fact that says if the model tried the image build before the pipeline." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Kubernetes files have many nested fields and versions, and the file check is first, so it catches every such error.", "assumptions": ["The models still make many schema errors"], "contradictsScenario": true, "standing": "wrong", "reason": "The setup says strong models of 2026, and these write common schemas correctly in nearly all cases.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Valid files that build and start still have a wrong port, address, probe or variable. No earlier stage finds these errors, and strong models fix the visible errors first.", "assumptions": ["Builds mostly pass", "The errors that remain concern run-time configuration"], "contradictsScenario": false, "standing": "defensible", "reason": "It fits strong models, whose errors move from syntax to behavior.", "resolvedBy": "" },
+    { "answer": "C", "argument": "The build is the first stage that meets reality: system packages, lock files, versions and copy paths. An early stage also removes deployments before a later stage can count them.", "assumptions": ["The model did not try the build", "The 100 services have varied dependencies"], "contradictsScenario": false, "standing": "defensible", "reason": "Engineers often see generated Dockerfiles fail on missing packages or paths, and the text does not say that the builds were tried.", "resolvedBy": "State that the model has the complete repository and tried each image build, or give a failure count for one stage." },
+    { "answer": "D", "argument": "A wrong entry point or a missing variable makes the process exit at once, and this passes the file check and the build.", "assumptions": ["Start commands are often wrong"], "contradictsScenario": false, "standing": "wrong", "reason": "The start command is usually one line that the model reads from the project, so it gives fewer errors than the build or the readiness stage.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [
+    { "word": "largest", "decidedBy": "The count of deployments that stop at each stage", "isStated": true, "changesAnswer": true, "resolvedBy": "Failure counts by stage, or a fact about a trial build that removes the image build as the largest group." }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "setup",
+      "category": "one-defensible-answer",
+      "severity": "blocker",
+      "explanation": "The setup gives only the total, 'about one third of the deployments stop', and the order of the stages. An experienced engineer can defend the image build (missing packages and paths, and the earlier stage counts first) as well as service readiness (wrong ports, probes and variables). The words 'Strong AI models of 2026' exclude the file check, but they do not decide between C and B.",
+      "recommendation": "Add one fact that removes the image build, for example that the model reads each repository and corrects the image until a trial build passes."
+    }
+  ],
+  "verdict": "reword"
+}

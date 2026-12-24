@@ -1,0 +1,93 @@
+{
+  "questionKey": "VsKfANxAfCkP",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A rule-based checker found nothing, and an expert found four faults. Which of the four is a fault that such a checker normally catches, so that its silence means it did not look there?",
+  "inferredObjective": "The player knows which accessibility faults a tool can detect, such as a missing text alternative, and which ones need a person who judges the meaning.",
+  "givenInformation": [
+    "The checker tests the code of pages against rules.",
+    "It reported no faults on the shop.",
+    "An expert with a screen reader found four faults.",
+    "One fault suggests that the checker skipped a part of the shop."
+  ],
+  "explanationOnly": [
+    "An AI generated the shop.",
+    "A screen reader reads pages aloud."
+  ],
+  "selectedAnswer": "D",
+  "selectedReason": "A missing image description is absent from the code, so a simple rule detects it. The other three have a text that exists and is wrong or poor in meaning, which a rule does not see.",
+  "confidence": 0.95,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    {
+      "text": "Automated checkers have a rule for images without a description.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "Automated checkers do not judge if a label, a heading or a description fits its content.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The photo has no description attribute at all, and not an empty one that marks it as decoration.",
+      "kind": "missing",
+      "changesAnswer": false,
+      "resolvedBy": "The words of answer D, if they say that the attribute is absent."
+    }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "A wrong label on a button that deletes is the most harmful fault, so a tool is expected to report it.",
+      "assumptions": ["The checker compares the label with the action of the button."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "The button has a label, so the rule for labels passes. The mismatch with the action needs a person.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "Checkers test image descriptions, and this description lacks the main content of the chart.",
+      "assumptions": ["The checker reads the chart and compares it with the text."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "A description exists, so the rule passes. Its completeness is a judgment about meaning.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "Checkers have rules for headings, and this heading is plainly wrong.",
+      "assumptions": ["The checker understands the content below a heading."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Heading rules look at order and empty text. The heading here has text that only a reader finds wrong.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "An image without a description is one of the most basic rules. A checker that saw this photo reports it.",
+      "assumptions": ["The description is absent, and not marked as empty on purpose."],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It is the only fault that the code alone shows, so the silent report suggests that the page was not checked.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "answer D",
+      "category": "sufficient-information",
+      "severity": "minor",
+      "explanation": "\"Has no description in the code\" also covers an image with an empty description attribute. Many checkers accept that as a decorative image, so they can check the page and report nothing. Answer D stays the best answer.",
+      "recommendation": "Say in answer D that the attribute for the description is missing from the code of the photo."
+    }
+  ],
+  "verdict": "keep"
+}

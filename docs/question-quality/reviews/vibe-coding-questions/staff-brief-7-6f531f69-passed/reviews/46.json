@@ -1,0 +1,38 @@
+{
+  "questionKey": "P2DUuMCS7FK6",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A clinician claims that their own AI-built app meets all eight visible requirements. Which extra fact weakens that claim the most?",
+  "inferredObjective": "The player can see that a claim of success needs an independent judge, and that the builder's own judgment is weak evidence.",
+  "givenInformation": [
+    "The builder is a clinician with little coding experience.",
+    "The clinician published the report on their own app.",
+    "The report says that the app meets all eight requirements after 13 hours.",
+    "Each requirement describes something that a user can see on the screen."
+  ],
+  "explanationOnly": ["The app is an inventory app.", "The work took 13 hours."],
+  "selectedAnswer": "A",
+  "selectedReason": "The claim is a judgment about visible behavior. If the only judge is the person who built the app and wrote the report, no independent evidence supports the count of eight.",
+  "confidence": 0.94,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "A builder who judges their own work tends to be too generous or to miss failures.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "A person can judge each requirement from the screen, without the code.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The question asks for the best reason to doubt the quality or safety of the app in general.", "answer": "B", "removedByText": true, "resolvedBy": "The question limits the doubt to the \"all eight\", and the setup says that each requirement is visible on the screen." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The count of eight rests on one interested person. A second judge can reach a lower count from the same screens.", "assumptions": ["Self-assessment is biased"], "contradictsScenario": false, "standing": "defensible", "reason": "It attacks the evidence for the claim itself, and it fits requirements that a user can see.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Unread code can hold faults, so a feature that looks complete can fail behind the screen.", "assumptions": ["The requirements depend on properties that only the code shows"], "contradictsScenario": true, "standing": "wrong", "reason": "The setup says that each requirement is visible on the screen, so the code is not necessary to judge it.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Many corrections suggest a fragile app, and a late correction can break an earlier requirement.", "assumptions": ["Nobody checked the earlier requirements again"], "contradictsScenario": false, "standing": "wrong", "reason": "The corrections came before the app was ready. They describe the path and not the final state that the report counts.", "resolvedBy": "" },
+    { "answer": "D", "argument": "A developer can point out faults that a person with little experience does not see.", "assumptions": ["A developer is necessary to meet the requirements"], "contradictsScenario": false, "standing": "wrong", "reason": "Help during the build is not evidence about the result. An app built alone can meet visible requirements.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [
+    { "word": "best reason", "decidedBy": "How directly the fact weakens the evidence for the count of eight visible requirements.", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [],
+  "verdict": "keep"
+}

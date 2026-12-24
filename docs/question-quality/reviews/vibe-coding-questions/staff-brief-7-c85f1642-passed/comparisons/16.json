@@ -1,0 +1,13 @@
+{
+  "questionKey": "wTaeLSskmsNC",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "Both objectives ask for the controlled comparison that changes only the source of the requirements and keeps the agent and the programs. The setup shows results with several differences at one time, so evidence interpretation fits.",
+  "flags": [
+    {
+      "kind": "no-knowledge",
+      "explanation": "The blind reviewer marked the question as answerable without knowledge. The general rule to change one thing at a time selects \"One agent builds set 1 from standards, and set 1 from behavior\", and no knowledge of AI agents is necessary.",
+      "suggestedFix": "Accept the flag if the design of a fair comparison is the target, because the written objective asks for exactly that. If not, the objective is the weak part and must name a fact about agents that the choice of the trial needs."
+    }
+  ]
+}

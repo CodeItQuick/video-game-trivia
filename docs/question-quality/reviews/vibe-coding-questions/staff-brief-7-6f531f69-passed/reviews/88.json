@@ -1,0 +1,78 @@
+{
+  "questionKey": "49XmiB9azv/O",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Models that test their apps more also deliver more apps that work. Which further fact offers a different explanation than the tests themselves?",
+  "inferredObjective": "The player can find a confounding factor in a benchmark correlation and tell it from a mechanism that supports the causal claim.",
+  "givenInformation": [
+    "A benchmark compared 16 models that built web apps.",
+    "Models that tested more often built more apps that work.",
+    "A colleague concludes that the tests cause the better apps."
+  ],
+  "explanationOnly": [
+    "The number of 16 models."
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "If frequent testers already write better code before any test runs, then the general strength of the model can produce both the tests and the good apps.",
+  "confidence": 0.96,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    {
+      "text": "Better code before the first test leads to more apps that work.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "Which discovery weakens the link between tests and good apps?",
+      "answer": "B",
+      "removedByText": true,
+      "resolvedBy": "The question asks for a cause of the link, so the link itself is accepted."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "The repairs, not the tests, improve the apps, so the repairs are the real cause.",
+      "assumptions": ["Repairs count as a cause apart from the tests that found the faults."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "The repairs follow from faults that the tests find. This is the way in which tests help, so it supports the colleague.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "Counterexamples show that tests alone are not enough for a good app.",
+      "assumptions": ["A cause must work in every case."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Exceptions make a link less strict, but they name no other cause for it.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "Quality that exists before the first test cannot come from the tests. A stronger model can do both things better.",
+      "assumptions": [],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It gives a factor that goes with frequent tests and that improves the apps on its own.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "The way of scoring can create a link, so facts about the scoring matter.",
+      "assumptions": ["Hidden checks favor models that test often."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Hidden checks for all models make the scores fair. They remove a possible other explanation and add none.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [],
+  "verdict": "keep"
+}

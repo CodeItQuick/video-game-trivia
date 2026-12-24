@@ -1,0 +1,15 @@
+{
+  "explanationKey": "yFjTu8YTIivq",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "b",
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"Unchanged pages that fail an audit show that the assistant did not make them accessible without a request\" is the marked answer with its effect.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It treats the unknown rules, the repair on request and the few requests in other teams, and each one is a displayed answer.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "The reason is that the lead \"makes a statement about the pages, so only a result about the pages can contradict it\".", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "It says that a repair on request \"shows what the assistant can do when somebody asks\", which leaves the claim about pages without a request open.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "Only the habit of the developers is given to the two studies. The logic about the audit is not presented as a finding.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It names GitHub Copilot, the 16 and 20 developers, both years, the lack of training and the single research group.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns to judge accessibility from an audit of the pages, and to expect few requests from developers without training.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The missing training, the logs and the conclusion of the lead are in the setup, and the audit is in the answer.", "suggestedFix": "" }
+  ]
+}

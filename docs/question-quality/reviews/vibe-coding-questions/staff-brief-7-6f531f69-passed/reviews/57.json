@@ -1,0 +1,38 @@
+{
+  "questionKey": "hd7eGwoZINwu",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Sixty repair prompts against forty feature prompts led a colleague to say that most features were faulty. What in the log would show that this does not follow?",
+  "inferredObjective": "The player sees that a count of repair prompts is not a count of faults or of faulty features.",
+  "givenInformation": [
+    "The log has 100 prompts.",
+    "60 prompts ask for a repair of a fault.",
+    "40 prompts each ask for one new feature.",
+    "The colleague concludes that most features were built with a fault."
+  ],
+  "explanationOnly": [
+    "AI tools often fail several times on one fault, so users repeat the repair request."
+  ],
+  "selectedAnswer": "D",
+  "selectedReason": "If long series of prompts chase the same fault, 60 prompts cover only a few faults, so most of the 40 features can be free of faults.",
+  "confidence": 0.96,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "A single fault belongs to one feature or a small number of features.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "Each feature prompt asks for one feature, so there are about 40 features.", "kind": "stated", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "A layout problem does not count as a fault of a feature.", "answer": "B", "removedByText": true, "resolvedBy": "The setup says that all 60 prompts ask for the repair of a fault, and the conclusion speaks of any fault." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Repairs that come after all features are built can concern the interaction of features and not one feature.", "assumptions": ["Late repairs are not about faults from the build of a feature"], "contradictsScenario": false, "standing": "wrong", "reason": "The time of the repair does not show when the fault arose. Students can find the faults of many features in one late test.", "resolvedBy": "" },
+    { "answer": "B", "argument": "If the function is right, the feature works, and a layout repair is only polish.", "assumptions": ["Layout faults do not count"], "contradictsScenario": true, "standing": "wrong", "reason": "The log classes them as faults, and 60 layout faults can still touch most features.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Short repair prompts suggest small faults, so the features were almost right.", "assumptions": ["Prompt length shows the size of a fault"], "contradictsScenario": false, "standing": "wrong", "reason": "Length says nothing about the number of features that had a fault.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Series about the same fault break the step from 60 prompts to many faulty features.", "assumptions": ["One fault affects few features"], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only pattern that lowers the number of distinct faults behind the 60 prompts.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [],
+  "verdict": "keep"
+}

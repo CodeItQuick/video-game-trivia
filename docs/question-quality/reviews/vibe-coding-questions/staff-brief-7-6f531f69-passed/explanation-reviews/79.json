@@ -1,0 +1,15 @@
+{
+  "explanationKey": "ER/nSCZERy10",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "b",
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"The loop that the teacher fears belongs to tasks that the AI cannot solve outright\" points to the marked pilot.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It covers the displayed pilot and the displayed changes: more beginners, less experience and a new topic that is equally easy.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It says that the first pilot had \"hardly any wrong code to send back\", so the feared behavior had no chance to occur.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "It says that beginners with less experience \"still get a correct program for the same task\", so that pilot also shows no reaction to wrong code.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The study sentences report the task, the people and the repeated requests, as the evidence does. The verdict on the pilots is separate reasoning about this case.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It gives 37 students in 2025 on a task that ChatGPT did not solve directly, and 30 novices with GPT-4o in 2024.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns to expect the repair loop on tasks that the AI fails, and not to trust a pilot in which the AI does not fail.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup says that nearly every beginner had a correct program after one request, which is the fact that the reasoning uses.", "suggestedFix": "" }
+  ]
+}

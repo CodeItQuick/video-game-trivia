@@ -1,0 +1,46 @@
+{
+  "questionKey": "zdiiVAnC+Rkg",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Two equal prototypes had the same trouble in operation. One app survived. What did its owner probably do or have that the other did not?",
+  "inferredObjective": "The player knows that operation, updates and data connections after a release need engineering skill that a good prototype does not supply.",
+  "givenInformation": [
+    "Neither owner can program, and both used the same cloud tool.",
+    "Both prototypes looked complete and passed the same trial in the preview.",
+    "App B went offline often, and updates broke the connection to its stored bookings.",
+    "App A had the same problems at first and is still in use after a year."
+  ],
+  "explanationOnly": [
+    "The preview of a cloud tool hides hosting, configuration and data migration."
+  ],
+  "selectedAnswer": "D",
+  "selectedReason": "The failures are about hosting and the data connection after the release, and App A had them too. Somebody had to repair them, and a developer after the release can do that.",
+  "confidence": 0.97,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "The owners cannot repair faults of hosting and data connections without help.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "App A had the same problems at first, so its start was not better.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "A complete description gives the tool a better structure, which makes later updates safer.", "assumptions": ["The description covered operation and data"], "contradictsScenario": true, "standing": "wrong", "reason": "The description is about features, both prototypes were complete, and App A still had the same problems after the release.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Smooth booking steps keep customers loyal even when the app has faults.", "assumptions": ["Customers accept outages"], "contradictsScenario": false, "standing": "wrong", "reason": "Screens do not affect outages or a broken data connection, which made owner B give up.", "resolvedBy": "" },
+    { "answer": "C", "argument": "More trial users find more faults before they reach real customers.", "assumptions": ["The preview shows the faults of production"], "contradictsScenario": true, "standing": "wrong", "reason": "The preview showed no fault in either app, and App A had the problems after the release anyway.", "resolvedBy": "" },
+    { "answer": "D", "argument": "The problems of App A stopped after a time, which fits a skilled person who repaired hosting and updates.", "assumptions": ["The developer repaired those problems"], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only difference that acts on the faults at the time when they occurred.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [
+    { "word": "most likely", "decidedBy": "The fit of the difference with the outages and broken updates after the release", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "answers",
+      "category": "distractor-quality",
+      "severity": "major",
+      "explanation": "The setup says that App A \"had the same problems at first\", so the cause must act after the release. Only answer D says \"after the release\". A is \"before the first prompt\" and C is \"before the release\", and B is about screens, which leaves the outages unsolved at once. Fewer than two wrong answers remain for a person with some knowledge.",
+      "recommendation": "Change two of the wrong answers to things that owner A did after the release and that do not repair hosting or the data connection, for example a wider set of features or more feedback from customers."
+    }
+  ],
+  "verdict": "reword"
+}

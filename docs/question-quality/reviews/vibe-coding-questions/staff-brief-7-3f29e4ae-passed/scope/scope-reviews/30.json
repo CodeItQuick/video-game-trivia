@@ -1,0 +1,100 @@
+{
+  "questionKey": "YP3rYGWeW5LT",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Students who use chatbots each day and completed a general AI course.",
+      "inEvidence": "45 students with ChatGPT, 36 non-major students and 33 master's students in data analytics.",
+      "standing": "match",
+      "explanation": "Both the question and the three studies are about students.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "Students write prompts for a data analysis, and refer to files and decisions that the chat does not contain.",
+      "inEvidence": "Students analyzed data with an LLM in one study, and did non-coding tasks with ChatGPT in another.",
+      "standing": "match",
+      "explanation": "Data analysis with an LLM was studied. The missing files are a specific example of a poor prompt.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The quality of the prompts, compared with scores for general AI knowledge.",
+      "inEvidence": "'Knowledge of AI technology predicted prompt quality where overall AI literacy did not'.",
+      "standing": "match",
+      "explanation": "Prompt quality is the measure in both.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "High general knowledge goes with poor prompts, and knowledge of how a model works goes with better prompts.",
+      "inEvidence": "General familiarity 'does not predict success', 'but knowing how the models work does'.",
+      "standing": "match",
+      "explanation": "The order of the two kinds of knowledge is the same. The step from prediction to teaching is judged under cause.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "One teacher selects one topic for one class of students.",
+      "inEvidence": "Three small studies, one of them a preprint of a pilot.",
+      "standing": "match",
+      "explanation": "The small samples do not change which topic the evidence favors, and the use stays with students.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "The topic that addresses the fault 'most directly' among four topics.",
+      "inEvidence": "Grade moderate.",
+      "standing": "match",
+      "explanation": "The question asks for the best fit to the described fault. It does not promise that the prompts become good.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "mixed",
+    "basis": "Two small studies in which knowledge 'predicted prompt quality', and 'a 2026 randomized pilot of 33 master's students'"
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "A new topic about how a model forms its answer addresses the fault in the prompts.",
+      "inEvidence": "Knowledge of AI technology 'predicted' prompt quality. The claim does not say that a lesson on it improved prompts, or what the randomized pilot assigned.",
+      "severity": "minor",
+      "explanation": "'Addresses this fault' implies an effect of teaching, but the claim gives a prediction. A player who learns the exact finding would still select this topic, because the fault is a wrong idea of what the model receives.",
+      "suggestedFix": "Change the question to 'Which knowledge do these students most likely lack?'"
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "The students are described as a class.",
+      "inEvidence": "Predictions across groups of students.",
+      "severity": "none",
+      "explanation": "No result is stated for one student.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "The question asks which topic fits the fault 'most directly'.",
+      "inEvidence": "One kind of knowledge is a better predictor than the other.",
+      "severity": "none",
+      "explanation": "A comparison of topics is requested, not a result that always occurs.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The fault is visible in the prompts, which name content that is 'nowhere in the chat'.",
+      "inEvidence": "Studies of students, not a benchmark of systems.",
+      "severity": "none",
+      "explanation": "The setup itself shows the fault, so no benchmark difference explains it.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "Students with chatbots.",
+      "inEvidence": "Students with ChatGPT or an LLM.",
+      "severity": "none",
+      "explanation": "The question does not move the result to professionals or to an enterprise product.",
+      "suggestedFix": ""
+    }
+  ]
+}

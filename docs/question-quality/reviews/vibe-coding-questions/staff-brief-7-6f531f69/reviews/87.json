@@ -1,0 +1,101 @@
+{
+  "questionKey": "PexgojPO0B2Q",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "An agent did well on mostly small spreadsheet requests. Which subset of these requests is the best evidence for its ability to build a full five-year cash forecast?",
+  "inferredObjective": "The player can pick the sample that shares the main difficulty of the new task, here a long chain of dependent calculations, instead of the overall acceptance rate.",
+  "givenInformation": [
+    "The agent built spreadsheets for one month from daily requests.",
+    "An accountant accepted 92 percent of them.",
+    "Most requests were small.",
+    "The next task is a whole cash forecast for five years from one request."
+  ],
+  "explanationOnly": [
+    "The rate of 92 percent describes mostly small requests, so it says little about long tasks."
+  ],
+  "selectedAnswer": "D",
+  "selectedReason": "In a cash forecast, the closing balance of one period opens the next one, so an early error spreads through five years. Requests with chained calculations test the same difficulty.",
+  "confidence": 0.9,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    {
+      "text": "A cash forecast consists of periods and lines that depend on earlier results.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The reliability of an agent falls as the number of dependent steps grows.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The new difficulty is that one request must describe a whole forecast, so little guidance is the shared trait.",
+      "answer": "C",
+      "removedByText": true,
+      "resolvedBy": "The setup gives the size of the work, \"whole cash forecasts for five years\", as the change. It does not say that the request is short."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "Five years of data is a lot of data, so large tables come nearest in size.",
+      "assumptions": ["The amount of data is the main difficulty of a forecast."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "A large table can need one simple formula for each row. Size without dependence does not test a forecast.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "Rare formulas show the limits of the finance knowledge of the agent.",
+      "assumptions": ["A cash forecast needs rare formulas."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "A cash forecast uses mostly sums and carried balances. Its difficulty is the structure.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "A whole model from one request leaves many choices to the agent, as a short description does.",
+      "assumptions": ["The forecast request is short and vague."],
+      "contradictsScenario": false,
+      "standing": "edge-case",
+      "reason": "It is correct only if the team writes a thin request, which the setup does not say. A short request can also ask for a trivial sheet.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "These requests show if the agent keeps a long chain of dependent results correct, and a forecast is such a chain.",
+      "assumptions": ["The month contains enough of these requests to see a pattern."],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It shares the property that makes a long forecast hard, and that property holds for each cash forecast.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [
+    {
+      "word": "most",
+      "decidedBy": "The similarity of the requests to the main difficulty of a five-year forecast. A person who knows forecasts supplies that difficulty.",
+      "isStated": false,
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "question",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "\"Which part of the daily requests\" can mean a section of each request or a subset of all requests. The answers make the subset clear.",
+      "recommendation": "Write \"Which of the daily requests tell you most about the cash forecasts?\""
+    }
+  ],
+  "verdict": "keep"
+}

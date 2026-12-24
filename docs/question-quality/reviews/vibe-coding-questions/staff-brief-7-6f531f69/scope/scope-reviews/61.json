@@ -1,0 +1,100 @@
+{
+  "questionKey": "qrFRyXkHgsh1",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Two AI-built prototypes that a team takes to production.",
+      "inEvidence": "Two systems of one full-stack team, and interviews with product teams.",
+      "standing": "match",
+      "explanation": "Both are about vibe-coded software in the hands of a team that wants to release it.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "The screens work, the prompts were about screens, and App B shares one database between 30 companies and sends orders to two systems.",
+      "inEvidence": "The step toward production, with \"tenant isolation, background processing and integration\" as constraints that the generator leaves out.",
+      "standing": "match",
+      "explanation": "One database for 30 companies is a case of tenant isolation, and the two other systems are a case of integration.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The amount of team work before production.",
+      "inEvidence": "The effort moves \"from writing code to stating and auditing constraints\".",
+      "standing": "match",
+      "explanation": "Both speak of effort. The claim did not compare the total effort of two apps, but the setup lets the AI tool write the code, so the constraints are the work that remains for the team.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "More requirements that no screen shows give more work.",
+      "inEvidence": "The effort goes to the constraints that the generator leaves out.",
+      "standing": "match",
+      "explanation": "The app with more such constraints is the one to which the claim assigns more effort.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "A plan for two apps, with no number for the extra work.",
+      "inEvidence": "\"Small samples\", and access control as a vulnerability is outside the claim.",
+      "standing": "match",
+      "explanation": "The question does not present the shared database as a security fault, and a plan does not need an exact size of the effort.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "It asks for which app you plan more work.",
+      "inEvidence": "Moderate grade, an experience report and interviews.",
+      "standing": "match",
+      "explanation": "\"Plan\" asks for an expectation before the work, and not for a measured result.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "observational",
+    "basis": "\"A 2026 experience report from one full-stack team on two systems, and the 2025 product team interviews\"."
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "App B needs more work \"because more of its requirements are not visible on a screen\".",
+      "inEvidence": "An experience report and interviews that describe where the effort went.",
+      "severity": "minor",
+      "explanation": "The word \"because\" makes the hidden requirements the cause of more work, and the design only describes the effort. A player who learns the exact finding plans the same work for App B.",
+      "suggestedFix": "Change the correct answer to \"App B, which has more requirements that no screen shows\"."
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "A plan for one specific app.",
+      "inEvidence": "Experience with two systems and interviews.",
+      "severity": "none",
+      "explanation": "The question asks what to plan, which is what the evidence makes most likely for this app.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "More work is planned for App B.",
+      "inEvidence": "The effort moves to constraints.",
+      "severity": "none",
+      "explanation": "A plan is an expectation, and the question does not say that such apps always need more work.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "No failure is explained.",
+      "inEvidence": "No benchmark or corpus.",
+      "severity": "none",
+      "explanation": "Both prototypes work, and the question looks forward to production.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "An unnamed AI tool and business apps with several customers.",
+      "inEvidence": "Two systems that one team took toward production, and product teams.",
+      "severity": "none",
+      "explanation": "The example has the same constraints as the studied systems, and it makes no statement about all tools.",
+      "suggestedFix": ""
+    }
+  ]
+}

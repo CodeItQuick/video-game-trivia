@@ -1,0 +1,18 @@
+{
+  "questionKey": "/4Z0aNIK6vZG",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "The written objective separates the skill to write a program from the skill to describe it. The inferred one says that the method changed with the class and must be held constant. Both lead the player to the same act: measure programming without the prompt.",
+  "flags": [
+    {
+      "kind": "different-type",
+      "explanation": "The setup shows two averages, 80 and 55 percent, with two changes at one time, and asks \"Which measurement tells the teacher if this class really programs worse?\" The answers are measurements that can test a conclusion, and not limits or differences of an idea.",
+      "suggestedFix": "Change the written type to evidence-interpretation."
+    },
+    {
+      "kind": "no-knowledge",
+      "explanation": "The setup says that last year's class \"wrote the exam programs by hand\", and only one answer has \"handwritten programs\". The rule to compare like with like gives the answer without knowledge of prompts or of programming.",
+      "suggestedFix": "Ask what the 55 percent measures in addition to programming skill, so that the player must know that a test of generated code also scores the prompt."
+    }
+  ]
+}

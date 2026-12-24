@@ -1,0 +1,97 @@
+{
+  "questionKey": "TdX9nWQrHb5p",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Android screens in Jetpack Compose that an AI model generated.",
+      "inEvidence": "Generated native Android screens, with Jetpack Compose among the layout methods.",
+      "standing": "match",
+      "explanation": "The platform, the toolkit and the generated origin are all in the claim.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "A colleague asks the model to \"improve the accessibility\" of each screen, and each screen changes.",
+      "inEvidence": "\"explicit requests for accessibility often added problems\"",
+      "standing": "match",
+      "explanation": "The message of the colleague is an explicit request for accessibility on generated mobile screens.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "New accessibility faults after the request, which make the old count invalid.",
+      "inEvidence": "Accessibility issues that such requests added.",
+      "standing": "match",
+      "explanation": "Both count accessibility faults. That an old count does not describe changed screens follows from the setup and the finding.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "The request can add faults.",
+      "inEvidence": "The requests \"often added problems\".",
+      "standing": "match",
+      "explanation": "The direction is the same, and the options that assume fewer faults are the wrong ones.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The answer does not say that the toolkit fixes the number of faults.",
+      "inEvidence": "Compose screens were more accessible than others, but still carry faults; one paper with three assistants.",
+      "standing": "match",
+      "explanation": "The better result of Compose does not protect the screens from new faults, and the wrong answer about the toolkit covers this point.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "\"such a request can add new faults\"",
+      "inEvidence": "Moderate grade; \"often added problems\".",
+      "standing": "match",
+      "explanation": "\"Can\" is weaker than \"often\" and stays safe for a single paper.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": { "kind": "observational", "basis": "\"One 2026 paper with four studies of seven mobile UI types\" and \"across 702 issues\"; the text counts issues in generated screens and names no assigned conditions" },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The request \"can add new faults\".",
+      "inEvidence": "\"explicit requests for accessibility often added problems\"",
+      "severity": "none",
+      "explanation": "The boundary itself says that the requests added the problems, and the question states only a possibility.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "The audit is out of date for these screens.",
+      "inEvidence": "A frequent result over the studied screens.",
+      "severity": "none",
+      "explanation": "The question does not say that these screens did get new faults, only that the old count is no longer reliable.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "\"can add\"",
+      "inEvidence": "\"often added\"",
+      "severity": "none",
+      "explanation": "The question states less than the measured frequency.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "No fault of a screen is traced to a reason.",
+      "inEvidence": "Issue counts across four studies.",
+      "severity": "none",
+      "explanation": "The question is about the value of an audit and does not explain a failed task.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "\"An AI model\" that is not named.",
+      "inEvidence": "ChatGPT, Sabiá and GitHub Copilot.",
+      "severity": "none",
+      "explanation": "Three assistants were studied, and \"can\" claims no result for every model.",
+      "suggestedFix": ""
+    }
+  ]
+}

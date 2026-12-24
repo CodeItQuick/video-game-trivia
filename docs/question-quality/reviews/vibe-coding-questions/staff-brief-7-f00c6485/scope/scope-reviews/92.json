@@ -1,0 +1,100 @@
+{
+  "questionKey": "+Ebq4QiVp0SY",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "A vision-language model that tests a generated web app by looking at screens and clicking.",
+      "inEvidence": "'Every vision-language model tested' on 102 AI-generated web apps, and 'an agent tester' on 120 websites.",
+      "standing": "match",
+      "explanation": "The agent and the generated app are those of the benchmark. The false reports come from a second agent on human-built sites, but the claim joins both results in one statement about the check of a generated web app.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "The agent works alone for one night, files 40 reports and marks 18 screens with 'no bugs found'. Its quality is not measured.",
+      "inEvidence": "The check of a web app is handed to an AI testing agent.",
+      "standing": "match",
+      "explanation": "The team handed the check to the agent, which is the studied situation. The numbers of screens and reports are details of the example.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "Two outputs need a check: the reported bugs can be false, and the silent screens can hide bugs.",
+      "inEvidence": "Poor performance 'at finding the annotated bugs', and bug reports that were '85 percent false positives'.",
+      "standing": "match",
+      "explanation": "Missed bugs support the test of the 18 screens, and false positives support the reproduction of the 40 reports. Each half of the answer has its own measure.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Neither a report nor a silence of the agent is enough to act on.",
+      "inEvidence": "The hand-over of the check 'is not yet reliable'.",
+      "standing": "match",
+      "explanation": "Both errors point the same way as in the claim: too many false reports and too few real finds.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The setup says that nobody measured this agent, and the question speaks of 'an agent of this type'.",
+      "inEvidence": "Mainstream vision-language models in 2026, and a 2025 tester on 120 human-built academic websites.",
+      "standing": "match",
+      "explanation": "The question gives no error rate for this agent, so the player does not learn that 85 percent applies to generated apps. An agent with a measured quality stays outside the case.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "The question asks which plan 'fits an agent of this type'.",
+      "inEvidence": "Moderate grade, with a poor result for every model tested.",
+      "standing": "match",
+      "explanation": "The answer is a precaution under unknown quality. It does not say that the reports are false or that the 18 screens have bugs.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "mixed",
+    "basis": "'A 2026 benchmark of 102 AI-generated web applications' is a benchmark. 'A 2025 agent-based tester on 120 human-built academic websites' is a field measurement of the reports of one tool."
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "No cause is stated. The question asks for a plan.",
+      "inEvidence": "Measured rates of missed bugs and false reports.",
+      "severity": "none",
+      "explanation": "The answer contains two checks and no explanation of why the agent errs.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "A plan for the output of one agent.",
+      "inEvidence": "Results across the models tested and one agent tester.",
+      "severity": "none",
+      "explanation": "The words 'nobody measured how well this agent works' keep the quality of this one agent open.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "The reports need reproduction, and the silent screens need a test.",
+      "inEvidence": "85 percent of the reports were false, and the models performed poorly at finding bugs.",
+      "severity": "none",
+      "explanation": "To reproduce a report is a way to find out if it is real, so the plan does not assume that errors always occur.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The question does not say that the agent failed on this app.",
+      "inEvidence": "A benchmark across 102 apps.",
+      "severity": "none",
+      "explanation": "The benchmark result supports caution about new output here. It is not used to explain one error.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "The false reports of agent testers apply to 'an agent of this type' on a generated app.",
+      "inEvidence": "The 85 percent comes from one 2025 tester on human-built academic websites, and the boundary does not say that this tester is a vision-language model.",
+      "severity": "minor",
+      "explanation": "The reproduction half carries a result of one tool on another type of site to this agent. A player who learns the exact finding also reproduces reports from an unmeasured agent before a repair, so the action is the same.",
+      "suggestedFix": "Change the question to 'Which plan for the 40 reports and the other 18 screens fits the test results of similar agents?'"
+    }
+  ]
+}

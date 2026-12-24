@@ -1,0 +1,39 @@
+{
+  "questionKey": "+nTencdlOKQg",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A trial showed that new wording rescues failed requests for small, fully described exercises. Which of four failed web shop requests is most like those exercises?",
+  "inferredObjective": "The player applies a trial result only to work that matches its conditions, and sees when a request lacks a rule or knowledge of the system instead of better words.",
+  "givenInformation": [
+    "Experienced programmers reworded requests that failed at first",
+    "Most of these requests then succeeded",
+    "Each task was a small exercise with a complete description",
+    "Four requests to a similar model failed in the web shop",
+    "The reader has the same experience as the programmers in the trial"
+  ],
+  "explanationOnly": [],
+  "selectedAnswer": "A",
+  "selectedReason": "The date conversion is small, stands alone, and its input and output formats are fully given. The other three need a business rule, a diagnosis or knowledge of the shop system.",
+  "confidence": 0.94,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    { "text": "The trial supports a second attempt only for tasks like its own: small and completely described", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "A checkout repair and a warehouse button depend on existing code that the request does not describe", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The smallest change to the code is the best match for a small exercise", "answer": "C", "removedByText": true, "resolvedBy": "The setup also requires a complete description, and the cause of the checkout fault is not described" }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Both formats are named and the function needs nothing from the shop. It has the shape of a programming exercise.", "assumptions": ["Details such as invalid dates do not make the description incomplete"], "contradictsScenario": false, "standing": "defensible", "reason": "It meets both conditions of the trial: small size and a complete description.", "resolvedBy": "" },
+    { "answer": "B", "argument": "It is also one function, and new words can explain what a fair discount is.", "assumptions": ["The writer already knows the discount rule"], "contradictsScenario": true, "standing": "wrong", "reason": "\"Loyal\" and \"fair\" have no definition, so a business decision is absent, unlike in the trial.", "resolvedBy": "" },
+    { "answer": "C", "argument": "One line is the smallest change of the four, and a clearer symptom in the request can lead the model to it.", "assumptions": ["The faulty line is known or easy to infer"], "contradictsScenario": true, "standing": "wrong", "reason": "The cause is unknown and sits in existing code, so the task is a diagnosis and not a described exercise.", "resolvedBy": "" },
+    { "answer": "D", "argument": "One button with one clear effect is a small task, and the desired result is stated.", "assumptions": ["The model knows the warehouse interface and the order states"], "contradictsScenario": true, "standing": "wrong", "reason": "The button needs an integration with the warehouse system that the request does not describe.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [
+    { "word": "best support", "decidedBy": "How closely the request matches the trial tasks: small, with a complete description", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [],
+  "verdict": "keep"
+}

@@ -1,0 +1,97 @@
+{
+  "questionKey": "O9yH9cPzBdse",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "A person who vibe codes an app for the owner of a shop.",
+      "inEvidence": "Vibe coding in practice, from 47 reviewed sources and recorded sessions.",
+      "standing": "match",
+      "explanation": "The builder is a vibe coder. The owner is a scenario detail, and the question asks about the \"usual course of vibe coding\" and not about client work in general.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "A build that starts from a page of wishes, with two hours for feedback.",
+      "inEvidence": "A loop of generation, evaluation and revision in practice.",
+      "standing": "match",
+      "explanation": "The app goes through versions, and the feedback of the owner fits the evaluation step between them.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "Which plan for the talks fits the course of the work.",
+      "inEvidence": "The shape of the process: \"an iterative loop\".",
+      "standing": "match",
+      "explanation": "Both are about how the work proceeds. The question does not promise a better app or a happier owner.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Evaluation comes repeatedly during the build, about the newest version.",
+      "inEvidence": "Generation, then evaluation, then revision, again and again, \"not a single prompt\".",
+      "standing": "match",
+      "explanation": "Talks only before the first prompt or only after the last feature do not fit a loop, and talks between versions do.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The question asks only for the fit with the usual course.",
+      "inEvidence": "Sources to October 2025 and two qualitative studies.",
+      "standing": "match",
+      "explanation": "The evidence describes practice, and \"fits the usual course\" keeps the answer descriptive.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "\"the usual course of vibe coding\"",
+      "inEvidence": "Moderate grade, from a review and two studies.",
+      "standing": "match",
+      "explanation": "\"Usual\" allows exceptions and agrees with a pattern that several sources describe.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": { "kind": "observational", "basis": "\"A multivocal review of 47 sources to October 2025 and two 2025 qualitative studies of recorded sessions\"" },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "No effect of the talks is stated.",
+      "inEvidence": "A description of the process.",
+      "severity": "none",
+      "explanation": "The question asks what \"fits\" and predicts no gain from the short talks.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "One project is compared with the usual course.",
+      "inEvidence": "A pattern across sources and sessions.",
+      "severity": "none",
+      "explanation": "The question does not say that this project will surely need a set number of rounds.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "\"usual course\"",
+      "inEvidence": "\"in practice is an iterative loop\"",
+      "severity": "none",
+      "explanation": "The wording is weaker than the claim, which states the loop without \"usual\".",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "No failure occurs in the scenario.",
+      "inEvidence": "No benchmark is part of the evidence.",
+      "severity": "none",
+      "explanation": "There is nothing to diagnose in a plan for two hours of talks.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "Vibe coding in general.",
+      "inEvidence": "47 sources and two studies about vibe coding in general.",
+      "severity": "none",
+      "explanation": "The evidence is not limited to one tool or to students, so the general wording is supported.",
+      "suggestedFix": ""
+    }
+  ]
+}

@@ -1,0 +1,88 @@
+{
+  "questionKey": "f8uhMqKWrEd5",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Beginners hand in AI-assisted programs that run but are wrong. Which single feature catches these programs, also for students who accept the output of the assistant and do not check it?",
+  "inferredObjective": "The player knows that beginners with an AI assistant often skip tests, and therefore picks a check that needs no action from the student.",
+  "givenInformation": [
+    "Students in a first programming course can use an AI assistant.",
+    "Some hand in programs that run but give wrong results.",
+    "Only one feature can be added.",
+    "The feature must reach students who show the usual behavior of beginners with an AI assistant."
+  ],
+  "explanationOnly": [
+    "Beginners tend to accept generated code without a test of it."
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "The run starts by itself at the hand-in, which each student does. The other features work only if the student decides to run, read or press something.",
+  "confidence": 0.94,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    {
+      "text": "Beginners with an AI assistant often do not test the program before they hand it in.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The tests of the course check the expected results of the exercise.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "The tests appear with no request, directly below the program, so each user of the assistant sees them.",
+      "assumptions": ["The student runs the tests and reads the results.", "The assistant does not repeat its own error in the tests."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Tests that nobody runs find nothing, and the same assistant can write a wrong expected value.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "Every program passes through the hand-in, so every wrong program meets the tests without a decision of the student.",
+      "assumptions": [],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It is the only feature that executes a check for students who do not check their work.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "One click is a small effort, and the tests of the course are reliable.",
+      "assumptions": ["Students who trust the assistant still press the button."],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "It does not reach the students who hand in without a check, and the setup demands that.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "It teaches a lasting skill, which fits a first course.",
+      "assumptions": ["Students read the page and use it."],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "A page finds no wrong program by itself, and the target students are the least likely to use it.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "secondReadWords": [
+    "it must also reach students who work as beginners with an AI assistant often do"
+  ],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "setup",
+      "category": "comprehension",
+      "severity": "major",
+      "explanation": "The clause \"students who work as beginners with an AI assistant often do\" needs a second read. It first reads as \"students who work as beginners\", and the final \"often do\" then forces a new parse. This clause holds the condition that decides between the answers.",
+      "recommendation": "Rewrite the clause with the comparison first, for example: \"Many beginners have typical habits with an AI assistant. The feature must also work for students with these habits.\""
+    }
+  ],
+  "verdict": "reword"
+}

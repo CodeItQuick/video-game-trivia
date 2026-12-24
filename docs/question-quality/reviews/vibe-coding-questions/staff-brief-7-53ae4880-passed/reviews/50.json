@@ -1,0 +1,44 @@
+{
+  "questionKey": "bBBY7hToJXOe",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "An agent made a good-looking club site with course registration from one request, and only the look and the button reactions were checked. Which possible gap must get the largest share of the two weeks before launch?",
+  "inferredObjective": "The player knows that a one-request AI build often delivers a convincing front end while the back end that stores data is absent or fake, and plans the time for that gap first.",
+  "givenInformation": [
+    "An AI agent built the site from one request.",
+    "The request includes course registration for members.",
+    "The pages look finished and each button reacts.",
+    "Nobody tested more than the look and the button reactions.",
+    "The launch is in two weeks.",
+    "Registrations must not get lost."
+  ],
+  "explanationOnly": [
+    "Evidence that agents complete visible interface work more often than server and database work.",
+    "The check that shows the gap: submit a registration, reload, and look for the stored row."
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "A button that reacts does not show that anything is stored. One-request builds often stop at the interface, and without server and database code every registration is lost. This gap is also the largest piece of work of the four.",
+  "confidence": 0.88,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    { "text": "Nobody knows if a registration is stored.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "AI agents often build a front end that only simulates the function behind it.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "A missing back end takes more time to build than a login fix or a capacity check for one sports club.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The back end exists, and the time goes to the hard cases that remain in it.", "answer": "C", "removedByText": true, "resolvedBy": "The setup says that nobody tested more than the look and the button reactions, so the back end is not established." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Course registration often opens at one moment, and a site that stalls then can drop submissions.", "assumptions": ["The club has enough members to load the site heavily", "Registration already works for one member"], "contradictsScenario": false, "standing": "wrong", "reason": "The load of one club is small, and speed matters only after a registration is stored at all, which nobody checked.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Only the visible layer was checked. If nothing behind the form saves the data, every registration is lost, and the work to add it is large.", "assumptions": ["Agents often leave the back end incomplete"], "contradictsScenario": false, "standing": "defensible", "reason": "It hits the stated requirement for all members, it fits exactly what was not tested, and it needs the most work.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Generated code often handles the normal path and misses concurrency, so two members can both receive the last place.", "assumptions": ["The normal registration path is already stored correctly"], "contradictsScenario": false, "standing": "wrong", "reason": "The normal path itself is unverified. A rare conflict affects few members and is a small fix after a database exists.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Generated login code often has security gaps, and member data is personal data.", "assumptions": ["A working login with stored members exists"], "contradictsScenario": false, "standing": "wrong", "reason": "The stated requirement is that registrations are not lost, and a login gap does not address it.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [
+    { "word": "most time", "decidedBy": "The risk to the requirement that registrations must not get lost, together with the size of the work", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [],
+  "verdict": "keep"
+}

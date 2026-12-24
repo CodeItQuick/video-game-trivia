@@ -1,0 +1,18 @@
+{
+  "questionKey": "mlfQTRm5OR7h",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "Both objectives ask the player to trace a feature that broke after an automatic repair to a false bug report. The reviewer adds the check against the requirements, which is the lesson of the same concept. The answers are causes of a symptom, so diagnosis fits.",
+  "flags": [
+    {
+      "kind": "reading",
+      "explanation": "The setup nearly states the cause. \"Before one repair, the price filter fulfilled its requirements\" says that there was no bug, and \"The filter now behaves exactly as the bug report asked\" says that the report asked for the wrong behavior.",
+      "suggestedFix": "Replace the last sentence with observations, for example the text of the report and the present behavior of the filter, so that the player must find that the repair follows the report."
+    },
+    {
+      "kind": "no-knowledge",
+      "explanation": "The blind reviewer marked the question as answerable without knowledge. The two sentences about the requirements and the report exclude a misread report, an older bug and a repair of another page by logic alone, without any knowledge of testing agents.",
+      "suggestedFix": "Show the requirement and the report, and let the player compare them, in place of the statement that the filter \"fulfilled its requirements\"."
+    }
+  ]
+}

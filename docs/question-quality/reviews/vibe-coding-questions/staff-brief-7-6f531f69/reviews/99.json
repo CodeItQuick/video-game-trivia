@@ -1,0 +1,40 @@
+{
+  "questionKey": "YZgLHYd74Sm0",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Six models each had one attempt per template, and the best succeeded with 30 percent. Which of four conclusions does this trial not support?",
+  "inferredObjective": "The player can tell a conclusion that follows from a measured success rate from one that needs a baseline that nobody measured.",
+  "givenInformation": [
+    "Six AI models wrote templates for 150 cloud setups.",
+    "Each template got one deployment attempt.",
+    "Nobody repaired a template.",
+    "The best model reached a working deployment with 30 percent of its templates."
+  ],
+  "explanationOnly": [
+    "A template is a file that creates servers and networks."
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "The trial has no templates written by hand and measured no time. The other three statements follow from a best success rate of 30 percent.",
+  "confidence": 0.97,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "The trial did not measure time or templates written by hand.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The other five models had a success rate of 30 percent or less.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "Any statement about future work goes further than the trial, so the release plan does too.", "answer": "A", "removedByText": true, "resolvedBy": "A failure of 70 percent of first attempts directly supports a plan with time for failures." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The trial did not examine a release plan, and later repairs or better prompts can change the rate.", "assumptions": ["The team does not use the model as in the trial."], "contradictsScenario": false, "standing": "wrong", "reason": "With 70 percent failed first attempts, a need for some extra time is a modest inference.", "resolvedBy": "" },
+    { "answer": "B", "argument": "The setup gives a number for one model only, so a statement about each model looks too broad.", "assumptions": ["The rates of the other models are unknown in every respect."], "contradictsScenario": true, "standing": "wrong", "reason": "The best rate is 30 percent, so each other rate is at most 30 percent and failure is the more frequent result.", "resolvedBy": "" },
+    { "answer": "C", "argument": "It compares total time with manual work, and neither time nor manual work was part of the trial.", "assumptions": [], "contradictsScenario": false, "standing": "defensible", "reason": "A generated template with a repair can still be faster than one written by hand, so the claim needs new data.", "resolvedBy": "" },
+    { "answer": "D", "argument": "It concerns a future change of model, which is a prediction.", "assumptions": ["Another of the six models can be more reliable than the best."], "contradictsScenario": true, "standing": "wrong", "reason": "No other of the six models did better, so the need for trial deployments follows.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [
+    { "word": "further than", "decidedBy": "Whether the measured results of the trial support the statement", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [],
+  "verdict": "keep"
+}

@@ -1,0 +1,15 @@
+{
+  "explanationKey": "RxFKfxFww1cr",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "a",
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"So the report itself was wrong\" is the marked cause: the testing agent reported correct behavior as a bug.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The filter, its requirements, the report and the repair are those of the setup. The 120 websites and the 102 apps are clearly in studies and not in the web shop.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It joins two facts: the filter fulfilled its requirements, and the coding agent \"did what the report asked\". A correct filter and an obedient repair leave only the report as the source of the fault.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "For the coding agent that misread the report, it says that \"A misread report gives a filter that differs from the report\", while this filter follows the report.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The 85 percent and the poor bug detection are each tied to a dated source and match the evidence. The diagnosis rests on the facts of the case, and the final advice is a plain instruction.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It says that the 85 percent comes from one agent on \"120 websites built by people\", so the player sees that it was not measured on generated apps. That the sites were academic does not change the advice.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "\"Compare each report with the requirements before a coding agent acts on it\" is a direct work practice.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup itself says that the filter fulfilled its requirements before the repair and now \"behaves exactly as the bug report asked\".", "suggestedFix": "" }
+  ]
+}

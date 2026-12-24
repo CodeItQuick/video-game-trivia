@@ -3358,7 +3358,12 @@ that is about 304 agents and 28 million tokens. One run takes one file.
 - The ticket records the counts and the agents, and compares the bank with its baseline
 
 ### QUIZ-1304 · Fix the other questions of the vibe-coding bank
-**Type:** Feature | **Priority:** P2
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
+**Shipped:** 2026-12-24. All 400 questions of `domain/src/vibe-coding-questions/` had a blind review. 349 questions are
+new and passed the blind, evidence, explanation and objective reviews. 40 were good and did not change. For 11
+questions three drafts failed, so the old text is back with its defects: junior 13, 20, 38, 59 and 65, mid 6, 11, 20 and
+43, senior 98, and staff 81. The four files used 276 agents and about 22 million tokens. The positions, the first tags and
+the key claims did not change. `docs/question-quality/author-brief.md` holds the brief for the next bank.
 **Depends on:** QUIZ-1250
 **Discovered by:** the pilot of QUIZ-1250 on 2026-12-24. The tickets of QUIZ-1294 to QUIZ-1321 are in the
 order of the ranking of QUIZ-1249.
@@ -3420,7 +3425,23 @@ did not change. For 98, three drafts failed, so the original question is back. I
 - **Most frequent reasons for a failed draft:** the setup lacks the fact that decides between two answers, and a
   sentence needs a second read.
 - **Guesses by form:** the longest answer is the key in 17 percent of the choices. It was 43 percent before, and chance
-  gives 25 percent. In `staff.ts`, which did not change yet, it is 46 percent.
+  gives 25 percent. In `staff.ts`, which did not change at that time, it was 46 percent.
+
+**Result for `staff.ts`, 2026-12-24:** 91 of the 100 questions are new and passed the same four reviews. Eight questions
+did not change. For 81, three drafts failed, so the original question is back. It still has the defects of the audit.
+
+- **Cost:** 68 agents and 5.4 million tokens. One accepted question costs about 59,000 tokens.
+- **First drafts:** 62 of 92 passed the blind review and the evidence review. The author brief had the causes of the
+  earlier files.
+- **Most frequent reasons for a failed draft:** a sentence needs a second read, and the key says more than the claim.
+- **Guesses by form:** the longest answer is the key in 28 percent of the choices. It was 46 percent before.
+
+**Comparison with the baseline:** in the whole bank, the longest answer is the key in 26 percent of the choices, and
+chance gives 25 percent. `guess-keys.mjs` proves no pattern. The questions without an `intent` went from 395 to 34, and the
+warnings of QQ005, QQ007, QQ009 and QQ010 went from 67 to 3.
+
+**Limits:** the 40 unchanged questions had no explanation review. No review measures the difficulty, so the answers of
+players must show it.
 
 **Acceptance Criteria:**
 - Each file goes through `docs/question-quality/remediation.md`
@@ -3862,7 +3883,7 @@ had only tertiary students, so a player can apply its result to children.
 | QUIZ-1301 | Fix the ai-workflow bank | E103 Existing Question Bank Remediation | P2 | No |
 | QUIZ-1302 | Fix the agentic-coding bank | E103 Existing Question Bank Remediation | P2 | No |
 | QUIZ-1303 | Fix the ai-security bank | E103 Existing Question Bank Remediation | P2 | No |
-| QUIZ-1304 | Fix the other questions of the vibe-coding bank | E103 Existing Question Bank Remediation | P2 | No |
+| QUIZ-1304 | Fix the other questions of the vibe-coding bank | E103 Existing Question Bank Remediation | P2 | Yes |
 | QUIZ-1305 | Fix the agent-specs bank | E103 Existing Question Bank Remediation | P2 | No |
 | QUIZ-1306 | Fix the dev bank | E103 Existing Question Bank Remediation | P2 | No |
 | QUIZ-1307 | Fix the databases bank | E103 Existing Question Bank Remediation | P2 | No |

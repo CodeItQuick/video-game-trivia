@@ -1,0 +1,86 @@
+{
+  "questionKey": "XekxZ2JM9ttV",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "The app starts right after the database container starts, gets a refused connection and stops. A restart of only the app one minute later works. Why did the first start fail?",
+  "inferredObjective": "The player can tell a container that runs from a service that accepts connections, and can diagnose a start-order race.",
+  "givenInformation": [
+    "The app container starts as soon as the database container runs.",
+    "The first start fails with \"connection refused\" from the database.",
+    "One minute later, a restart of only the app works, with no other change."
+  ],
+  "explanationOnly": [
+    "An AI model wrote the deployment files.",
+    "The environment is staging."
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "Only time passed between the failure and the success. A database process needs time to initialize after its container starts, and until it listens on its port, a connection is refused.",
+  "confidence": 0.98,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    {
+      "text": "A database needs some seconds after the container start before it accepts connections.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "Nobody changed the configuration between the two starts.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "A container with a low memory limit can stop at its start, and a second attempt can succeed when the host has more free memory.",
+      "assumptions": ["The memory pressure went away within one minute."],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "A memory failure shows as a killed process, not as a refused connection to the database.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "A wrong host or port is a common cause of \"connection refused\" in generated deployment files.",
+      "assumptions": ["The address became correct before the restart."],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "A restart does not correct a wrong address, and the restarted app works.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "The files wait only for the container to run. The database still initialized, so nothing listened on the port. One minute later it listened.",
+      "assumptions": ["The database initialization takes longer than the start of the app."],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It explains the error, the immediate start and the success after a wait.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "A blocked port also stops a connection, and some firewalls answer with a refusal.",
+      "assumptions": ["The rule disappeared before the restart."],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "A network rule stays in place after a restart of the app, so the second start fails too.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [
+    {
+      "word": "most likely",
+      "decidedBy": "The fit with the start order, the error text and the success of an unchanged restart.",
+      "isStated": true,
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [],
+  "verdict": "keep"
+}

@@ -1,0 +1,389 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "staff.ts",
+  "results": [
+    {
+      "position": 49,
+      "questionKey": "L8T4IS1/6nEW",
+      "explanationKey": "pKGURa3KwB2j",
+      "promptVersion": "explanation-brief-1",
+      "status": "blocked",
+      "strongestDistractor": "b",
+      "failures": [
+        {
+          "check": "agrees-with-text",
+          "reason": "\"A student who runs the code, reads it or compares it with a book\" treats the replies as code. The setup speaks only of \"ChatGPT logs\", \"a reply\" and \"their own work\", and never says that the students write code.",
+          "suggestedFix": "Replace \"runs the code, reads it or compares it with a book\" with \"tests a reply or compares it with a book\", or say in the setup that the students write code."
+        }
+      ]
+    },
+    {
+      "position": 85,
+      "questionKey": "BUL4fVW/unHs",
+      "explanationKey": "Zgl9LPGmqaAA",
+      "promptVersion": "explanation-brief-1",
+      "status": "revise",
+      "strongestDistractor": "a",
+      "failures": [
+        {
+          "check": "states-limits",
+          "reason": "It says only \"164 requests\". The boundary says that these are HumanEval prompts, which ask for single short functions. The player can apply the effect to requests for whole programs, which study 2 did not test.",
+          "suggestedFix": "Say that the 164 requests come from a benchmark of short functions."
+        },
+        {
+          "check": "states-lesson",
+          "reason": "The text ends with \"the stronger link, with r = .39\" and stays with the two studies. No sentence says what to do with a request or with such a pair of studies at work.",
+          "suggestedFix": "Replace the last sentence about r = .39 with one sentence of advice, for example to try a more precise wording of the same request."
+        }
+      ]
+    },
+    {
+      "position": 98,
+      "questionKey": "PSb3avZlw29X",
+      "explanationKey": "j0OvLucf9oRN",
+      "promptVersion": "explanation-brief-1",
+      "status": "revise",
+      "strongestDistractor": "e",
+      "failures": [
+        {
+          "check": "separates-inference",
+          "reason": "\"The faults that remain are not only small ones, because barriers in the meaning of the page structure persisted\" states the severity of the faults as a fact. The evidence says only that semantic barriers persisted. It gives no severity, and it did not examine the pages of this team.",
+          "suggestedFix": "Change \"The faults that remain are not only small ones\" to \"Nothing shows that the faults that remain are only small ones\", and say that the barriers persisted in the evaluation."
+        }
+      ]
+    },
+    {
+      "position": 46,
+      "questionKey": "P2DUuMCS7FK6",
+      "explanationKey": "jaBNlKr+J8XU",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "a",
+      "failures": []
+    },
+    {
+      "position": 47,
+      "questionKey": "8CDjpWtiC4DJ",
+      "explanationKey": "isEzNnFlpR8p",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "a",
+      "failures": []
+    },
+    {
+      "position": 48,
+      "questionKey": "BwHDhtnaaiPD",
+      "explanationKey": "0Ti/2nSySpaX",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "a",
+      "failures": []
+    },
+    {
+      "position": 49,
+      "questionKey": "L8T4IS1/6nEW",
+      "explanationKey": "aTYwQHXSAZcm",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "b",
+      "failures": []
+    },
+    {
+      "position": 53,
+      "questionKey": "Ew2kWt1nVmZy",
+      "explanationKey": "N3OffJ40whud",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "e",
+      "failures": []
+    },
+    {
+      "position": 55,
+      "questionKey": "oKwDpyFE/KLT",
+      "explanationKey": "ejRbIbRLmmqo",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "a",
+      "failures": []
+    },
+    {
+      "position": 56,
+      "questionKey": "JnyjCz8uvuoL",
+      "explanationKey": "3yizSDkBapLb",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "a",
+      "failures": []
+    },
+    {
+      "position": 57,
+      "questionKey": "hd7eGwoZINwu",
+      "explanationKey": "WriyzMKZCOV2",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "e",
+      "failures": []
+    },
+    {
+      "position": 59,
+      "questionKey": "QlLOnPF/CfVF",
+      "explanationKey": "RmycPaBmLY6r",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "a",
+      "failures": []
+    },
+    {
+      "position": 60,
+      "questionKey": "4NAUSaGcC6e0",
+      "explanationKey": "U9t61SGbuHUT",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "a",
+      "failures": []
+    },
+    {
+      "position": 61,
+      "questionKey": "qrFRyXkHgsh1",
+      "explanationKey": "yCF6hq6+rcRI",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "a",
+      "failures": []
+    },
+    {
+      "position": 62,
+      "questionKey": "kcEYAyLQI2s0",
+      "explanationKey": "ahMXbGz1wLu5",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "a",
+      "failures": []
+    },
+    {
+      "position": 63,
+      "questionKey": "H717HRqUeQCK",
+      "explanationKey": "INVpoM8i9fT2",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "b",
+      "failures": []
+    },
+    {
+      "position": 65,
+      "questionKey": "Z1qMSZUii7hs",
+      "explanationKey": "r567Wb0TgNaa",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "a",
+      "failures": []
+    },
+    {
+      "position": 67,
+      "questionKey": "bebPhYofm2Z/",
+      "explanationKey": "Me9v19A1RQzO",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "a",
+      "failures": []
+    },
+    {
+      "position": 68,
+      "questionKey": "/4Z0aNIK6vZG",
+      "explanationKey": "WIALDl805+P9",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "e",
+      "failures": []
+    },
+    {
+      "position": 69,
+      "questionKey": "CCOceN+2buS9",
+      "explanationKey": "paT1KpN5/Fk/",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "a",
+      "failures": []
+    },
+    {
+      "position": 70,
+      "questionKey": "zhwkOzyFSxYo",
+      "explanationKey": "5fBRvEq2/2W5",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "a",
+      "failures": []
+    },
+    {
+      "position": 71,
+      "questionKey": "+/g2bAB2bhvz",
+      "explanationKey": "HqUKXTyAEMzB",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "a",
+      "failures": []
+    },
+    {
+      "position": 73,
+      "questionKey": "cjIxLkcJ6FXr",
+      "explanationKey": "fKWPa4Jrvuq+",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "b",
+      "failures": []
+    },
+    {
+      "position": 77,
+      "questionKey": "x5HBbhr5/1b6",
+      "explanationKey": "w4EGt46Ga82a",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "a",
+      "failures": []
+    },
+    {
+      "position": 79,
+      "questionKey": "FpMp80sT2cnE",
+      "explanationKey": "ER/nSCZERy10",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "b",
+      "failures": []
+    },
+    {
+      "position": 80,
+      "questionKey": "WAS4UEq8MBgN",
+      "explanationKey": "aH3cXG4jXqGK",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "b",
+      "failures": []
+    },
+    {
+      "position": 82,
+      "questionKey": "8l3PrjZwD78p",
+      "explanationKey": "yFjTu8YTIivq",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "b",
+      "failures": []
+    },
+    {
+      "position": 83,
+      "questionKey": "lViQr/1taTg2",
+      "explanationKey": "sRqF9i/YxVT2",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "a",
+      "failures": []
+    },
+    {
+      "position": 84,
+      "questionKey": "NAUumLGTowW7",
+      "explanationKey": "VKJAsG8Rn9me",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "a",
+      "failures": []
+    },
+    {
+      "position": 85,
+      "questionKey": "BUL4fVW/unHs",
+      "explanationKey": "1Ed2ODrosomm",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "a",
+      "failures": []
+    },
+    {
+      "position": 86,
+      "questionKey": "JbawZZHhHZ1h",
+      "explanationKey": "KTvR24OoJnk+",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "e",
+      "failures": []
+    },
+    {
+      "position": 87,
+      "questionKey": "PexgojPO0B2Q",
+      "explanationKey": "2AgSrGEibx8T",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "a",
+      "failures": []
+    },
+    {
+      "position": 88,
+      "questionKey": "49XmiB9azv/O",
+      "explanationKey": "7DlV2rIeHWti",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "b",
+      "failures": []
+    },
+    {
+      "position": 93,
+      "questionKey": "yq4fgRgYYOwj",
+      "explanationKey": "dSCoPCXFa8U3",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "a",
+      "failures": []
+    },
+    {
+      "position": 94,
+      "questionKey": "O9yH9cPzBdse",
+      "explanationKey": "O7MJQ/Y2VCtR",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "a",
+      "failures": []
+    },
+    {
+      "position": 95,
+      "questionKey": "1CCWcQKQ+uNF",
+      "explanationKey": "AKAnMq+GJZyA",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "a",
+      "failures": []
+    },
+    {
+      "position": 96,
+      "questionKey": "V5hUc26FxMJP",
+      "explanationKey": "GZcqK7YG9Uu4",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "a",
+      "failures": []
+    },
+    {
+      "position": 97,
+      "questionKey": "IC9tH5wTevrZ",
+      "explanationKey": "Yuzu9Yvw7ebb",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "a",
+      "failures": []
+    },
+    {
+      "position": 98,
+      "questionKey": "PSb3avZlw29X",
+      "explanationKey": "oqY6uHfOJuG0",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "e",
+      "failures": []
+    },
+    {
+      "position": 99,
+      "questionKey": "YZgLHYd74Sm0",
+      "explanationKey": "1+KQ3zS0LzzG",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "b",
+      "failures": []
+    }
+  ]
+}

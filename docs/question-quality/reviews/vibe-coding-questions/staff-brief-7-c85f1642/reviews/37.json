@@ -1,0 +1,78 @@
+{
+  "questionKey": "xOKRUPDICKP0",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A lab needs simulation scripts with correct science. Is a loop that repairs scripts until the parser accepts them a suitable method?",
+  "inferredObjective": "The player knows that a feedback loop improves only what its check measures, and that a syntax check does not measure domain correctness.",
+  "givenInformation": [
+    "The parser accepted about nine of ten scripts across all tasks.",
+    "An expert found one script with fully correct science among 80 for the most complex task.",
+    "The lab wants correct scripts for that task.",
+    "The proposed loop feeds back only parser errors and stops when the parser accepts."
+  ],
+  "explanationOnly": [
+    "The scripts are for a physics simulator. Any domain with a syntax check gives the same lesson."
+  ],
+  "selectedAnswer": "D",
+  "selectedReason": "A parser checks the form of a script. The loop stops at a script that parses, and such a script can still have wrong physics, which is the actual problem of the lab.",
+  "confidence": 0.97,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    {
+      "text": "A parser checks syntax and not the scientific meaning.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "Many of the 80 scripts for the complex task passed the parser.",
+      "kind": "missing",
+      "changesAnswer": false,
+      "resolvedBy": "The parser acceptance rate for the 80 scripts of the complex task."
+    }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "Models sometimes return the same broken code after an error message, so the loop does not end.",
+      "assumptions": ["The model cannot use parser errors."],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "Most scripts already parse, and specific parser errors are feedback that models usually can use. Parser errors are not what stops the lab.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "Each new attempt is a chance for the model to reconsider the whole script, the physics included.",
+      "assumptions": ["The model revises the science without a signal about it."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "The feedback has no information about the science, and the loop ends at the first script that parses.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "A script with a wrong structure often shows a poor understanding of the simulation, so parser errors point to weak scripts.",
+      "assumptions": ["Wrong science causes parser errors."],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "A high parser acceptance next to one correct script of 80 suggests that the two faults are separate.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "The stop condition is weaker than the goal, so the loop delivers accepted scripts and not correct ones.",
+      "assumptions": ["The parser does not examine the physics."],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It names the difference between the check and the goal, and the two rates in the setup support it.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [],
+  "verdict": "keep"
+}

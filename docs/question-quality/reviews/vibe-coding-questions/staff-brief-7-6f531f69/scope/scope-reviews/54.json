@@ -1,0 +1,97 @@
+{
+  "questionKey": "Bd9/J5nrm8rs",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "A developer who reviews an AI-written analysis script",
+      "inEvidence": "'People checking an AI-generated data analysis': 22 analysts and 8 users of ChatGPT data analysis",
+      "standing": "match",
+      "explanation": "The developer has the same role as the participants, a person who checks an analysis that an AI produced.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "The developer reads all of the code and does not open the data",
+      "inEvidence": "People who check an AI-generated analysis with the code and the data",
+      "standing": "match",
+      "explanation": "The task is the studied one, a check of an AI-generated analysis. The setup removes the data check on purpose, to show what that check is for.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "Which fault stays hidden when a person checks only the code",
+      "inEvidence": "Which checks people do: they 'compare results with values they already know and inspect intermediate tables'",
+      "standing": "wider",
+      "explanation": "The studies describe the behavior of people who check. The claim does not report which faults a code-only check misses. The missing fact is that faults in the data, such as mixed currencies, were not found by people who read only the code.",
+      "suggestedFix": "Ask for the check that analysts add to code reading, with the correct answer 'Look at the order data and the intermediate tables', or link a claim that reports faults that code review missed"
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "The data needs a check in addition to the code",
+      "inEvidence": "People 'check the data as much as the code'",
+      "standing": "match",
+      "explanation": "Both give the data a role that the code does not replace.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "No sample or tool is named",
+      "inEvidence": "'Small qualitative samples' with Code Interpreter output of 2023",
+      "standing": "match",
+      "explanation": "The question gives no rate and no comparison of tools, so the small samples do not change how a player uses the answer.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "The fault 'stays hidden from this developer'",
+      "inEvidence": "Moderate grade, qualitative descriptions of checks",
+      "standing": "match",
+      "explanation": "The firm wording rests on the facts of the setup, where the developer never sees the amounts. It is not presented as a measured rate.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": { "kind": "observational", "basis": "'A 2024 qualitative study of 22 analysts' and 'a 2024 formative study of 8 users'" },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The fault is hidden from a person who does not open the data",
+      "inEvidence": "A description of how people check",
+      "severity": "none",
+      "explanation": "The question states no measured effect of a practice, such as fewer errors after a data check.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "One developer with stated actions",
+      "inEvidence": "Patterns among 22 analysts and 8 users",
+      "severity": "none",
+      "explanation": "The setup says what this developer did. It does not infer it from the group.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "One fault stays hidden in one described review",
+      "inEvidence": "No frequency of missed faults",
+      "severity": "none",
+      "explanation": "The question gives no frequency and does not turn one into a rule.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The question does not explain why the AI model made a fault",
+      "inEvidence": "Studies of people, not of model scores",
+      "severity": "none",
+      "explanation": "No benchmark or corpus difference is used.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "'An AI model' wrote the script",
+      "inEvidence": "Code Interpreter output of 2023 and ChatGPT data analysis",
+      "severity": "none",
+      "explanation": "The answer depends on what the reviewer looks at, not on a quality of one model, so no tool result is extended.",
+      "suggestedFix": ""
+    }
+  ]
+}

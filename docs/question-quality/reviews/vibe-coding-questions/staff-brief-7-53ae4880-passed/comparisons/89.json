@@ -1,0 +1,13 @@
+{
+  "questionKey": "f8uhMqKWrEd5",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "Both objectives choose a check that works for beginners who do not verify the output of an assistant. The player picks one feature to add under a stated condition, so practical-application fits.",
+  "flags": [
+    {
+      "kind": "no-knowledge",
+      "explanation": "The blind reviewer marked the question as answerable without knowledge. The question asks which feature \"finds wrong programs\", and only \"A test run that starts when a student hands in a program\" runs by itself. The words \"must also work for students with these habits\" also hint that the habits are a problem, so general reasoning is enough.",
+      "suggestedFix": "Make at least one wrong answer start without an action of the student too, but let it depend on a different wrong belief about how beginners use an assistant."
+    }
+  ]
+}

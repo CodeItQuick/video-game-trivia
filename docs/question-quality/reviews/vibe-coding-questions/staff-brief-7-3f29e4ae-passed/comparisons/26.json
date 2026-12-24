@@ -1,0 +1,13 @@
+{
+  "questionKey": "MADobFZV4GDK",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "Both objectives separate the success rate of a first attempt from what the same model can reach. The reviewer names the feedback of the deployment error, which is the marked number. The player finds the number that a shown result lacks, so evidence-interpretation fits.",
+  "flags": [
+    {
+      "kind": "no-knowledge",
+      "explanation": "The setup stresses \"one time, exactly as the model wrote it\", and the colleague says \"cannot produce\". Only one answer gives the same model a second attempt, so a comparison of the words gives the answer without knowledge of deployments.",
+      "suggestedFix": "Remove \"exactly as the model wrote it\" from the setup, so that the player must notice that the model got no error message to work with."
+    }
+  ]
+}

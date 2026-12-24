@@ -1,0 +1,97 @@
+{
+  "questionKey": "qGQwlMMmG6m3",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "100 scripts from a small, cheap AI model.",
+      "inEvidence": "\"450 scripts from Claude 3.5 Haiku, GPT-4o-mini and Gemini 2.5 Flash\".",
+      "standing": "match",
+      "explanation": "The scripts part of the boundary covers scripts from models of this type. The web app figures of the claim are not necessary for the answer.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "Unread and unrepaired scripts run for the first time. 15 stop and 85 finish.",
+      "inEvidence": "\"About 85 percent ran\".",
+      "standing": "match",
+      "explanation": "The rate is the studied rate. The boundary does not name the tasks of the 450 scripts, so the export of customer data is a detail of the example.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "Wrong data in exports from scripts that finished without a message.",
+      "inEvidence": "\"About 45 percent of those failed silently\".",
+      "standing": "match",
+      "explanation": "A wrong export without an error is a silent failure of a script that ran.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Scripts that finish can hold faults that give no signal.",
+      "inEvidence": "Many scripts that ran failed silently.",
+      "standing": "match",
+      "explanation": "Both say that a run without an error does not show a correct result.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The expectation is for a small, cheap model and scripts that nobody repaired.",
+      "inEvidence": "Three small models in one 2026 study.",
+      "standing": "match",
+      "explanation": "The setup carries the limit on the type of model, so a player does not learn the rate for all models.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "Faults are in \"many exports\", \"because wrong data stops no script\".",
+      "inEvidence": "About 45 percent of the scripts that ran failed silently. The evidence does not say that wrong data never stops a script.",
+      "standing": "wider",
+      "explanation": "\"Many exports\" agrees with 45 percent, and \"What do you expect\" is careful. The reason \"stops no script\" is a rule without exception, and the finding gives only a frequent result.",
+      "suggestedFix": "Change the reason to \"because wrong data often stops no script\"."
+    }
+  ],
+  "design": { "kind": "mixed", "basis": "\"VISTA, 14 coding systems\" with a \"joint score\" is a benchmark, and \"audited deliveries\" and \"23 failures across 4 apps\" are observations" },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "Faults stay unseen, because wrong data does not stop a script.",
+      "inEvidence": "Scripts ran and failed silently.",
+      "severity": "none",
+      "explanation": "The reason describes what a silent failure is. It does not turn a correlation into a cause.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "An expectation about 85 scripts as a group.",
+      "inEvidence": "A rate across the scripts that ran.",
+      "severity": "none",
+      "explanation": "\"Many exports\" names no specific script as wrong.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "\"Wrong data stops no script\".",
+      "inEvidence": "Silent failure in about 45 percent of the scripts that ran.",
+      "severity": "minor",
+      "explanation": "The reason has the form of a rule for all scripts. A player who learns it opens the exports and checks the data, and the exact finding leads to the same action.",
+      "suggestedFix": "Change the reason to \"because wrong data often stops no script\"."
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The question asks what to expect of a set of scripts.",
+      "inEvidence": "Rates from several studies.",
+      "severity": "none",
+      "explanation": "The question does not give a cause for one failed script.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "One small, cheap model.",
+      "inEvidence": "Three small models with 450 scripts.",
+      "severity": "none",
+      "explanation": "The setup names the type of model that the study used and does not speak of all models.",
+      "suggestedFix": ""
+    }
+  ]
+}

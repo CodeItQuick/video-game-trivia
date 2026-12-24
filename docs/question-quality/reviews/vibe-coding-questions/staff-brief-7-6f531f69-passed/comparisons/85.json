@@ -1,0 +1,10 @@
+{
+  "questionKey": "BUL4fVW/unHs",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "Both objectives ask what a controlled rewrite shows that a link between skills cannot show. The reviewer adds where the proof ends, which is a wider statement of the same concept.",
+  "flags": [
+    { "kind": "different-type", "explanation": "The setup shows two results and how each was measured, and \"Which conclusion does study 2 support\" asks what the data supports. That is the definition of evidence-interpretation, and all four answers are conclusions.", "suggestedFix": "Change the type to evidence-interpretation, and start the objective with \"Interpret\"." },
+    { "kind": "no-knowledge", "explanation": "The blind review marks the question as answerable without knowledge. The setup says that \"the advanced versions gave more correct code\", and the key \"The language level of a request affects the code\" says this again in other words.", "suggestedFix": "Ask which other explanation study 2 excludes and study 1 leaves open, so that the player must use the difference between a correlation and an experiment." }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "explanationKey": "w4EGt46Ga82a",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "a",
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "It says that a test must compare \"a request to the LLM\" with \"a correction by the developer\", which is the marked answer.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It treats the displayed rule, the displayed study and \"the other three comparisons\". No absent answer or scenario appears.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "The reason is that \"the rule prefers one repair over another\", and that the students of the study had only one of the two repairs.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A comparison of two LLMs falls under the comparisons that \"show where fix requests work better or worse\" and not if they beat a correction by hand.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "\"It found that\" marks the result, which matches the claim. The need for the comparison is argued from the rule and is not given as a result.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It names the restriction to LLM code, the year, and \"one study of students on one frontend framework\".", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns to test an \"always\" rule against the alternative that it rejects, before the team accepts it.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup already says that \"an LLM wrote all the code\" and that the developers \"also edit code themselves\".", "suggestedFix": "" }
+  ]
+}

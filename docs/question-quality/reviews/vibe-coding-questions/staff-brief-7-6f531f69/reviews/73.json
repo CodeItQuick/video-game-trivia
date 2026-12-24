@@ -1,0 +1,92 @@
+{
+  "questionKey": "cjIxLkcJ6FXr",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Which single change to a classroom AI assistant reduces wrong submissions without any new behavior from the beginners?",
+  "inferredObjective": "The player prefers an automatic check inside the tool to a safeguard that depends on the user.",
+  "givenInformation": [
+    "Some programs from the assistant give wrong results.",
+    "The teacher has tests for each task.",
+    "Only one change is possible.",
+    "The goal is fewer wrong programs in the hand-ins.",
+    "The beginners keep their usual habits."
+  ],
+  "explanationOnly": [],
+  "selectedAnswer": "D",
+  "selectedReason": "Beginners often accept generated code without a check. Only this change filters wrong programs with no action from the student.",
+  "confidence": 0.96,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    {
+      "text": "The usual habit of beginners is to accept the program and skip optional checks.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The tests of the teacher detect most wrong programs.",
+      "kind": "prior-knowledge",
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The course wants the students to learn to test, so a change that involves them is better.",
+      "answer": "A",
+      "removedByText": true,
+      "resolvedBy": "The setup states the goal as fewer wrong programs in the hand-ins."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "One click is very little effort, and the button sits where the student looks. Many students will press it.",
+      "assumptions": ["Beginners press an optional button and act on a failed test."],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "It needs a new action from the student, and the question fixes the habits.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "A list at the end of each reply reminds the student what to check and needs no search for the tests.",
+      "assumptions": ["Beginners read the list and do the tests by hand."],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "It asks for even more work than a button, and wrong programs still reach the student.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "A named weak point can alert a student who otherwise trusts the program.",
+      "assumptions": ["The assistant recognizes its own faults, and the student reads and repairs them."],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "It depends on careful reading and on correct self-criticism, and it does not use the available tests.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "The check runs before the student sees anything, so a careless student also receives a program that passed.",
+      "assumptions": ["The assistant can access the tests for the task."],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It uses the tests that exist and its effect does not depend on the behavior of the student.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [
+    {
+      "word": "fewer",
+      "decidedBy": "The number of wrong programs in the hand-ins",
+      "isStated": true,
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [],
+  "verdict": "keep"
+}

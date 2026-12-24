@@ -1,0 +1,100 @@
+{
+  "questionKey": "QvEAO8cgB4lJ",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Ten AI models, compared by twelve teams with specialized frameworks.",
+      "inEvidence": "Ten LLMs in 12 application domains.",
+      "standing": "match",
+      "explanation": "Model A and nine rivals give ten models, and each team stands for one domain. The claim itself uses the domains as evidence about specialized frameworks.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "A leader on a public general benchmark is tested on tasks from specialized frameworks.",
+      "inEvidence": "\"Top general-domain models\" were tested across application domains.",
+      "standing": "match",
+      "explanation": "The step from a general rank to specialized tasks is the situation that DomainCodeBench measured.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "First places in the twelve comparisons, and not the order in general coding.",
+      "inEvidence": "Which models lead in each domain.",
+      "standing": "match",
+      "explanation": "The correct answer marks a statement about general coding as too far, because only specialized tasks were scored. The claim separates the two measures in the same way.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "The general leader wins five comparisons and loses seven.",
+      "inEvidence": "Top models \"did not consistently lead across 12 application domains\".",
+      "standing": "match",
+      "explanation": "Five of twelve first places is one example of a lead that is not consistent. The claim gives no count of its own.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The specialized results do not disprove the public benchmark.",
+      "inEvidence": "The rank \"does not carry over\", and the belief about general benchmarks is held by another claim.",
+      "standing": "match",
+      "explanation": "The question teaches this limit. A failure to carry over is not an error in the general rank.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "One conclusion goes further than the results, and the others use \"normal\" and \"often\".",
+      "inEvidence": "Moderate grade.",
+      "standing": "match",
+      "explanation": "The results in the setup are enough to judge what goes beyond them. The other conclusions agree with a lead that changes between domains.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "benchmark",
+    "basis": "\"DomainCodeBench with ten LLMs\" and \"KOCO-BENCH in 2026\""
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The question names no cause for the lost comparisons.",
+      "inEvidence": "Ranks and scores of models.",
+      "severity": "none",
+      "explanation": "The question asks only how far the results reach.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "A team with another framework needs its own comparison.",
+      "inEvidence": "The leader changes between domains.",
+      "severity": "none",
+      "explanation": "The question presents this as a safe conclusion, and it predicts no winner for that team.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "Model A loses in seven of twelve teams.",
+      "inEvidence": "General leaders do not lead consistently.",
+      "severity": "none",
+      "explanation": "The setup shows wins and losses, so the player does not learn that the general leader always loses.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "No single task or failure is explained.",
+      "inEvidence": "Differences across many tasks in 12 domains.",
+      "severity": "none",
+      "explanation": "The question stays at the level of whole comparisons.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "The results of the twelve teams are not extended to general coding.",
+      "inEvidence": "Ten LLMs in 12 domains.",
+      "severity": "none",
+      "explanation": "The correct answer rejects exactly such an extension.",
+      "suggestedFix": ""
+    }
+  ]
+}

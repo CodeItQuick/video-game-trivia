@@ -1,0 +1,15 @@
+{
+  "explanationKey": "1+KQ3zS0LzzG",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "b",
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "The trial \"cannot say if the team is slower with a model\", so the statement about more time than handwritten templates goes further than the results.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The 70 percent follows from the displayed 30 percent, and the six models and first attempts are in the setup. The figures of DPIaC-Eval are named as those of a separate benchmark.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It names what is missing for a claim about time: \"no hours, no repairs and no templates that people wrote\". It adds that a repair can be small or a complete rewrite.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A player who doubted the statement about a change of model reads that \"No model of the six makes a trial deployment unnecessary\", because even the best one failed in 70 percent of the attempts.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The conclusions come from the trial in the setup. The benchmark is used only for a comparison of numbers, and 20.8 to 30.2 percent agrees with the evidence.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It gives the year, the 153 scenarios, the six models and \"at the first attempt\". The later deployment benchmark is not used, so its limits are not needed.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns that a release plan \"must expect failures\" and that a rate of first success gives no answer about total work time.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup limits the trial to one attempt for each template with no repair, and its only result is a success rate. The absent hours and handwritten templates can be seen from that description.", "suggestedFix": "" }
+  ]
+}

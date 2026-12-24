@@ -1,0 +1,97 @@
+{
+  "questionKey": "3TL8kkmsMvwE",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Sales staff without SQL knowledge who look for errors in generated database queries.",
+      "inEvidence": "Non-experts who look for errors in generated database queries, with no significant gap by expertise.",
+      "standing": "match",
+      "explanation": "Sales staff without SQL knowledge are one example of the \"non-experts\" in the claim.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "One group sees SQL text and result. The other group also sees steps in everyday words that it can open and change.",
+      "inEvidence": "\"Interactive step-by-step explanations\" in SQLucid, and a 2023 study with \"editable step explanations\".",
+      "standing": "match",
+      "explanation": "The screen of the second group is the studied display: explained steps plus interaction. The claim does not describe the 48 percent condition in detail, and the correct answer does not depend on that detail.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The share of the errors that each group finds.",
+      "inEvidence": "\"How many errors non-experts catch\", reported as accuracy.",
+      "standing": "match",
+      "explanation": "Both speak of errors that people catch in generated queries.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "The group with interactive steps finds most errors, and the group without them finds about half.",
+      "inEvidence": "Accuracy \"rose from 48 to 85 percent\" with the interactive explanations.",
+      "standing": "match",
+      "explanation": "\"About half\" and \"most\" agree with 48 and 85 percent, in the same direction.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The gain comes from words and interaction together, so a group with fixed steps is necessary to separate them.",
+      "inEvidence": "The claim reports the gain for the combined \"interactive step-by-step explanations\" and gives no result for fixed steps.",
+      "standing": "match",
+      "explanation": "The question uses this limit as its subject. It does not say how the group with fixed steps performs.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "The results belong to one described test, and the answer names a group that checks a claim.",
+      "inEvidence": "Moderate grade, user studies of research prototypes.",
+      "standing": "match",
+      "explanation": "The question asks which group \"checks this claim\", so it leaves the result open.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": { "kind": "experimental", "basis": "\"a 2024 user study\" that compares interactive explanations \"against 56 and 67 percent for two earlier correction methods\"" },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The added screen produced the gain, but the part that caused it is not known.",
+      "inEvidence": "A comparison of display methods in a user study, with the words \"decides how many errors non-experts catch\".",
+      "severity": "none",
+      "explanation": "The claim itself supports an effect of the display. The question refuses the narrower cause that the colleague states.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "Results are given for groups of staff.",
+      "inEvidence": "Accuracy across participants.",
+      "severity": "none",
+      "explanation": "The question states no result for one person.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "The groups found \"about half\" and \"most\" of the errors.",
+      "inEvidence": "48 and 85 percent.",
+      "severity": "none",
+      "explanation": "The words are proportions and not a promise that each error is found.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The question asks for a test group and explains no single failure.",
+      "inEvidence": "Accuracy across queries in user studies.",
+      "severity": "none",
+      "explanation": "No failure of one system on one task is explained.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "One test with one screen for sales staff.",
+      "inEvidence": "\"Research prototypes\" with text-to-SQL models of 2024.",
+      "severity": "none",
+      "explanation": "The question keeps to \"the same test\" and does not extend the result to all query tools.",
+      "suggestedFix": ""
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "explanationKey": "1Ed2ODrosomm",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "a",
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"The difference in the code comes from the text\" supports the marked answer that the language level of a request affects the code. The direction of both findings is kept.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "\"Study 1\" and \"Study 2\" are the names in the setup, and the descriptions match them. The values r = .29, 100 students and 164 requests are details of the cited research. The course, the facts and the programming knowledge are all displayed answers.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It contrasts a correlation, where \"good writers can differ from other students in many ways\", with an experiment that changed the English and \"kept the task\". That contrast is why only study 2 supports an effect of the language.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "The writing course is refuted directly: study 2 \"tested requests and no students, so it says nothing about a course\". The other two wrong answers are also covered, by what study 2 did not compare or measure.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The correlation is called a correlation, and the conclusion from study 2 follows a visible \"so\". The last sentence is an instruction to the reader and does not claim to be a result. Its word \"precisely\" is a little looser than the English level that was tested, but it is not attributed to the study.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It gives the years, the 100 students, and the 164 \"requests for short functions\", which is the limit that affects use on larger tasks. The advice to test one of your own requests respects that limit.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player gets a concrete action: \"Before you pay for a writing course, rewrite one of your own requests more precisely and compare the two results.\"", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup already says that researchers rewrote \"the same programming requests\" in simple and advanced English, and that study 1 looked at students with better writing skills. The answer needs no other fact. The added sizes and years are research details.", "suggestedFix": "" }
+  ]
+}

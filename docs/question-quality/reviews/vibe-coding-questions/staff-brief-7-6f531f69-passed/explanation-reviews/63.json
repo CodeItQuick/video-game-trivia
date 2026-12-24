@@ -1,0 +1,15 @@
+{
+  "explanationKey": "INVpoM8i9fT2",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "b",
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"the test needs counted failures, and it needs both kinds\" describes exactly the marked data.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It speaks of the claim of the manager, the accounts, the failure counts and the ratings that the player sees. The reviews of 2025 accounts are given as outside research.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It derives the two needs from the claim: the manager \"makes a statement about failures and compares two kinds of apps\".", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "Ratings of both kinds look like a fair comparison. The explanation says that they \"compare opinions, and builders can judge their apps by different standards\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The first two sentences report what the reviews found, and \"This is what the builders say\" marks its nature. The needs of the test follow from the words of the manager and are not credited to the reviews.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "The limit that matters is self-report, and it is present: \"This is what the builders say, and nobody measured the apps.\" The year 2025 is also given.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "A player learns to ask for a measured outcome and a comparison group before a claim that one kind of app fails more often is accepted.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup gives the first-hand accounts and the quoted conclusion. The explanation adds no new fact about the 500 people or their apps.", "suggestedFix": "" }
+  ]
+}

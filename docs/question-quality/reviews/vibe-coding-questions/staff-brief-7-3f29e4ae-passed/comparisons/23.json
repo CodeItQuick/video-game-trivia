@@ -1,0 +1,7 @@
+{
+  "questionKey": "qNiIBdzhbTu9",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "Both objectives separate the size of a context window from the transfer of decisions between sessions. The reviewer adds that decisions must be written down, which is the consequence of the same idea. The player predicts the result of a stated change and must know that a new session does not load old chats.",
+  "flags": []
+}

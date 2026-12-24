@@ -1,0 +1,94 @@
+{
+  "questionKey": "TM0rRcI1ulGX",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A deployment benchmark now stops as soon as all containers run, and no longer waits until the service is ready for requests. The question asks how the measured share of solved tasks changes.",
+  "inferredObjective": "The player knows that a running container is not a ready service, so a check that stops at the running state hides failures and inflates the score.",
+  "givenInformation": [
+    "AI models do deployment tasks with Docker and Kubernetes.",
+    "A task counts as solved when the deployed service is ready for requests.",
+    "The models solve about 65 percent.",
+    "The proposal ends each test when all containers run.",
+    "The tasks and the models stay the same."
+  ],
+  "explanationOnly": [
+    "The exact value of 65 percent. The answer needs only that a clear share of the tasks fails."
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "Containers can run while the service fails its readiness check, has a wrong port, a wrong selector or a missing dependency. A test that stops at the running state counts these tasks as solved, so the share rises.",
+  "confidence": 0.9,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    {
+      "text": "A task counts as solved in the shorter test when all containers run.",
+      "kind": "missing",
+      "changesAnswer": true,
+      "resolvedBy": "A statement of the pass criterion of the shorter test."
+    },
+    {
+      "text": "Many deployment faults appear only after the containers run, for example in readiness, networking or configuration.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The pass criterion stays \"ready for requests\", and only the end of the wait moves earlier. A service that is not ready at that moment then counts as unsolved.",
+      "answer": "C",
+      "removedByText": false,
+      "resolvedBy": "A statement that a task then counts as solved when all containers run."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "Bad Dockerfiles and invalid manifests break early, so both tests catch the same faults.",
+      "assumptions": ["Nearly all faults are build faults."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "A build checks the image only. Wrong ports, selectors, probes, secrets and dependencies pass the build and fail later.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "The running state is a weaker condition than readiness, and many deployment faults sit between the two states.",
+      "assumptions": ["The shorter test counts a task as solved when all containers run."],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "Under the natural reading, the shorter test uses a weaker condition, and readiness and network faults are common in Kubernetes.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "The setup defines solved as ready for requests. If the test stops when the containers run, a service that needs some more seconds is not ready and fails.",
+      "assumptions": ["The definition of solved stays the same, and the test evaluates it at the earlier moment."],
+      "contradictsScenario": false,
+      "standing": "edge-case",
+      "reason": "It needs a readiness check at a moment when nobody expects readiness. The text does not exclude this, but a colleague who ends the test at the running state normally takes that state as the pass.",
+      "resolvedBy": "The pass criterion of the shorter test."
+    },
+    {
+      "answer": "D",
+      "argument": "A process that crashes at the start ends its container, so the running state already shows the fault.",
+      "assumptions": ["Each service fault ends the main process."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "A process often continues to run while the service is not reachable or not ready. Readiness probes exist for this reason.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "setup",
+      "category": "sufficient-information",
+      "severity": "major",
+      "explanation": "The setup defines solved as \"ready for requests\" and then says only that the colleague wants \"to end each test when all containers run\". It does not say what counts as solved in the shorter test. If the old definition stays, services that are not ready at that moment fail, and the share falls as answer C says.",
+      "recommendation": "Say that a task then counts as solved when all containers run."
+    }
+  ],
+  "verdict": "reword"
+}

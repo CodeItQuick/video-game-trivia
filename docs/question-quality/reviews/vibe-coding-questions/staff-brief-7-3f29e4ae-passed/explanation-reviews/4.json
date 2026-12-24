@@ -1,0 +1,15 @@
+{
+  "explanationKey": "rOgJbdXENOBo",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "a",
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"Models that tested their own apps more during the build also built more apps that worked\" points to the model that runs its own work and checks the result.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "Few errors, a detailed plan, a fast first version and the four models are all on the screen. The 16 models belong to the benchmark and are not confused with the twelve of the setup.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "The reason is a measured association between self-testing and working apps, with a correlation of 0.72, and not a repetition of the answer.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "For the log with few errors it says that \"a model that seldom runs its app also meets few errors\", so a clean log can mean that nothing was checked.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The benchmark result comes first, and \"So this habit is a supported reason\" is the conclusion. The text also says that the correlation \"does not prove that the tests cause the success\".", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It names one benchmark, 16 frontier models, the year 2026 and the correlational nature of the result. These are the limits that affect a selection of models.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns to use self-testing in the log to make a short list, and still to test the selected models.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The logs, the untested apps and the capacity for four models come from the setup. The remark about errors in a log is subject knowledge.", "suggestedFix": "" }
+  ]
+}

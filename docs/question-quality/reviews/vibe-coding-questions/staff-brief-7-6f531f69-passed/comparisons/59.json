@@ -1,0 +1,13 @@
+{
+  "questionKey": "QlLOnPF/CfVF",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "The written objective turns counts of unhelpful replies into shares of all replies, and the blind objective turns a raw count into a rate for groups with different exposure. This is one concept at two levels of detail. The text tests a missing denominator in a shown result, so evidence-interpretation fits.",
+  "flags": [
+    {
+      "kind": "no-knowledge",
+      "explanation": "The blind reviewer marked the question as answerable without knowledge. The question asks what makes \"the six and the eight comparable\", and \"The average number of all replies in each group\" is the only answer that counts replies. General sense about totals and shares gives it without knowledge of how people use a chat tool.",
+      "suggestedFix": "Replace the answer about the length of a reply with another count that looks like a denominator, such as the average number of prompts for each finished feature."
+    }
+  ]
+}

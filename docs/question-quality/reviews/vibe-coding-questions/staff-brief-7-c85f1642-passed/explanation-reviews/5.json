@@ -1,0 +1,15 @@
+{
+  "explanationKey": "5VbL7A7HLh6P",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "e",
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"So the weak side behind the screens was not special to one builder, and a move is a poor repair plan\" supports the forecast that the second builder has such faults too.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It discusses the move to a second builder, the same description and two people who save at the same time, all of which the player sees. The 60 and 6 percent scores are findings of the study that the setup names.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It gives the ground for the forecast: \"None scored above 60 percent on engineering quality, and the handling of simultaneous use fell as low as 6 percent.\"", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "The strongest wrong answer has the right forecast and a false reason. \"The same description does not give the same code either, because another builder makes other choices\" corrects that reason.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The scores are given as the result of the study. The conclusion starts with \"So\", and \"did not test a move\" shows that the advice about the move is the author's.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "\"The study describes only its six platforms and did not test a move\" gives the descriptive limit, and the text also names the year and the three domains.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "It ends with an action: \"test the new app with two people who save at the same time.\"", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup already says that the orders disappear at simultaneous saves, that the description stays the same and that the study scored both builders. The explanation adds only findings and subject knowledge.", "suggestedFix": "" }
+  ]
+}

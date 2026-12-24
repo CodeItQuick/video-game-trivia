@@ -1,0 +1,74 @@
+{
+  "questionKey": "F1LvtUjkMnJe",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "All that you know is that almost every system scores lower on working behaviors than on visual match. Which statement about teams that use the systems follows from that one fact, with no extra data?",
+  "inferredObjective": "The player can separate what a within-system comparison of two scores shows from claims about absolute levels, about rankings between systems, or about causes.",
+  "givenInformation": [
+    "There are 14 systems, and each one generates web apps from page designs and a list of behaviors.",
+    "The look score is the share of the design that the pages match.",
+    "The behavior score is the share of the listed behaviors that work.",
+    "For 13 of the 14 systems, the behavior score is lower than the look score.",
+    "No other part of the report is available."
+  ],
+  "explanationOnly": [],
+  "selectedAnswer": "C",
+  "selectedReason": "The sentence gives only a direction: behavior is below look in nearly every system. A person who takes the look score as the estimate of the behavior therefore gets an estimate that is too high in 13 of 14 cases. The other answers need the size of the scores, the order of the systems or the effect of the design.",
+  "confidence": 0.94,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "Both scores are shares, so one can be read as an estimate of the other.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "\"Usually\" refers to most of the tested systems, and 13 of 14 is enough for that word.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    {
+      "reading": "\"Weak behavior\" in answer A means only a behavior score below the look score of the same system.",
+      "answer": "A",
+      "removedByText": true,
+      "resolvedBy": "The setup defines the behavior score as a share of behaviors that work. A score below a high look score can still be high, so \"weak\" does not follow."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "Behavior is behind look in almost all systems, so a team that selects on look alone probably gets a system whose behavior is behind.",
+      "assumptions": ["A behavior score below the look score is a weak score."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "The sentence compares two scores inside one system. It does not give the level of the behavior score, and it does not say how the system with the best look ranks on behavior. That system can also have the best behavior.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "If a system spends less effort on the look, it can have more capacity for the behaviors.",
+      "assumptions": ["Look and behavior compete for the same effort.", "The report varied the complexity of the designs."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "The sentence says nothing about simple and complex designs, so it cannot support an effect of the design on the behaviors.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "For 13 of 14 systems, the look score is higher than the share of behaviors that work. A team that uses the first number as a guide to the second one therefore expects more than it gets.",
+      "assumptions": ["The team takes the look score as its estimate of the behavior."],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It needs only the direction of the difference and the count of systems, and the sentence gives both.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "Behaviors are the weaker side of nearly all systems, so repair work after generation is probable.",
+      "assumptions": ["The behavior scores are below one half."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "\"Most of its behaviors\" is a claim about the absolute level. A look score of 95% and a behavior score of 85% agree with the sentence, and then only a few behaviors need repair.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [],
+  "verdict": "keep"
+}

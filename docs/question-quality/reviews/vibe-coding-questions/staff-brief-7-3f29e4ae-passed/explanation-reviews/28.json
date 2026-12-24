@@ -1,0 +1,15 @@
+{
+  "explanationKey": "QMClnC41NsfZ",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "a",
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"At least 56 of its 85 failures are requests that the first platform turned into a working tool\" proves the word \"most\" in the marked answer.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It uses the displayed 71, 15 and 85 after the words \"In the setup\", and keeps the 71.47 and 14.55 percent with the study.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It derives the minimum overlap: at most 15 of the 71 successes also worked on the second platform, so 56 did not.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A player who blamed a weaker model reads that the counts \"do not show why the second platform failed\" and that the model is only one of the possible differences.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The two percentages match the evidence and stand apart from the calculation for the setup. The text refuses a claim about the cause.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It names one 2025 study, GPT-4o, the function platform and the source of the prompts.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "A player learns that a success elsewhere on the same requests clears the requests, and that the cause stays open until somebody examines the parts \"one by one\".", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup gives the same 100 requests for both platforms and both counts, and the calculation needs nothing else.", "suggestedFix": "" }
+  ]
+}

@@ -1,0 +1,437 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "staff.ts",
+  "seed": "1798128323937",
+  "promptVersion": "reviewer-brief-7",
+  "date": "2026-12-24T16:07:36.546Z",
+  "results": [
+    {
+      "bank": "vibe-coding-questions",
+      "file": "staff.ts",
+      "position": 50,
+      "questionKey": "bBBY7hToJXOe",
+      "tags": [
+        "Whole-App Generation",
+        "Visual Effects"
+      ],
+      "selectedAnswer": "B",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "C",
+      "confidence": 0.88,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [
+        {
+          "reading": "The back end exists, and the time goes to the hard cases that remain in it.",
+          "answer": "C",
+          "removedByText": true,
+          "resolvedBy": "The setup says that nobody tested more than the look and the button reactions, so the back end is not established."
+        }
+      ],
+      "inferredObjective": "The player knows that a one-request AI build often delivers a convincing front end while the back end that stores data is absent or fake, and plans the time for that gap first.",
+      "answerableWithoutKnowledge": false,
+      "categories": [],
+      "seriousCategories": []
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "staff.ts",
+      "position": 51,
+      "questionKey": "hTViTu6PWKP2",
+      "tags": [
+        "Whole-App Generation",
+        "Clean Machine Start"
+      ],
+      "selectedAnswer": "D",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "B",
+      "confidence": 0.93,
+      "verdict": "reword",
+      "contextFailures": [
+        {
+          "reason": "assumption-missing",
+          "text": "The start command in answer B starts the app itself, not a background service that already runs on the laptop.",
+          "resolvedBy": "Words in answer B that say what the command starts."
+        }
+      ],
+      "missingFacts": [
+        {
+          "text": "The start command in answer B starts the app itself, not a background service that already runs on the laptop.",
+          "resolvedBy": "Words in answer B that say what the command starts."
+        }
+      ],
+      "otherReadings": [
+        {
+          "reading": "The omitted start command of answer B starts a service, such as the database, that still runs on the laptop from the agent's session.",
+          "answer": "B",
+          "removedByText": false,
+          "resolvedBy": "Answer B must say that the command starts the app itself."
+        }
+      ],
+      "inferredObjective": "The player knows that a fresh clone isolates the project files but not the software that is installed on the machine.",
+      "answerableWithoutKnowledge": false,
+      "categories": [
+        "one-defensible-answer"
+      ],
+      "seriousCategories": [
+        "one-defensible-answer"
+      ]
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "staff.ts",
+      "position": 52,
+      "questionKey": "zQIM4DeiviWx",
+      "tags": [
+        "Checking Unread Code",
+        "Hands-On Editing"
+      ],
+      "selectedAnswer": "B",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "A",
+      "confidence": 0.93,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [
+        {
+          "reading": "The ability to read code is the clue, so the builders used it before a release.",
+          "answer": "C",
+          "removedByText": true,
+          "resolvedBy": "The setup says that they work like most people who build in this way."
+        }
+      ],
+      "inferredObjective": "The player knows that people who build from prompts mostly judge the running result and seldom read or test the code, even when they are able to, so a vague sign-off proves little.",
+      "answerableWithoutKnowledge": false,
+      "categories": [],
+      "seriousCategories": []
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "staff.ts",
+      "position": 54,
+      "questionKey": "N6Iyq4kcn5ON",
+      "tags": [
+        "Checking Unread Code",
+        "Intermediate Tables"
+      ],
+      "selectedAnswer": "D",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "A",
+      "confidence": 0.9,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [
+        {
+          "reading": "The analysts leave the tool to ask an assistant what the script does.",
+          "answer": "B",
+          "removedByText": true,
+          "resolvedBy": "The setup says that the analysts read such scripts easily."
+        }
+      ],
+      "inferredObjective": "The player knows that analysts verify an analysis through the data at each stage, not through the code alone, and designs a review tool for that habit.",
+      "answerableWithoutKnowledge": false,
+      "categories": [],
+      "seriousCategories": []
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "staff.ts",
+      "position": 64,
+      "questionKey": "DtHqSDeb6AzR",
+      "tags": [
+        "Prototype to Production",
+        "Deployment Gap"
+      ],
+      "selectedAnswer": "A",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "B",
+      "confidence": 0.95,
+      "verdict": "reword",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [
+        {
+          "reading": "The outages come from the limits of a small plan, so more capacity removes them.",
+          "answer": "B",
+          "removedByText": true,
+          "resolvedBy": "The setup says that each update also broke the connection to the stored bookings, and more capacity does not explain that."
+        }
+      ],
+      "inferredObjective": "The player knows that a prompt-built app in production needs continuous engineering work, and that more prompts or more capacity do not replace it.",
+      "answerableWithoutKnowledge": true,
+      "categories": [
+        "distractor-quality",
+        "guess-resistance"
+      ],
+      "seriousCategories": [
+        "distractor-quality"
+      ]
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "staff.ts",
+      "position": 75,
+      "questionKey": "TZysmuRpMOTc",
+      "tags": [
+        "Checking Unread Code",
+        "Limits of a Test"
+      ],
+      "selectedAnswer": "A",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "B",
+      "confidence": 0.96,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [
+        {
+          "reading": "The test did not report on practice, so a statement about practice goes further than the test.",
+          "answer": "B",
+          "removedByText": true,
+          "resolvedBy": "The setup says that each person used the displays in random order."
+        }
+      ],
+      "inferredObjective": "The player separates a result about how well people detect errors from a claim about how many errors the AI makes, and reads what a random order rules out.",
+      "answerableWithoutKnowledge": true,
+      "categories": [],
+      "seriousCategories": []
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "staff.ts",
+      "position": 78,
+      "questionKey": "pjsnqNjQalGp",
+      "tags": [
+        "Iteration & Repair",
+        "Edit or Prompt"
+      ],
+      "selectedAnswer": "D",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "C",
+      "confidence": 0.95,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [
+        {
+          "reading": "The students change the prompt when they expect the AI to follow it, and program 2 shows that it does.",
+          "answer": "C",
+          "removedByText": true,
+          "resolvedBy": "The setup places the fault of program 1 in the code and the fault of program 2 in the prompt, which explains both repairs without a claim about trust."
+        }
+      ],
+      "inferredObjective": "The player locates a fault either in the prompt or in the generated code, and sees that the place of the fault decides the place of the repair.",
+      "answerableWithoutKnowledge": true,
+      "categories": [
+        "practical-relevance"
+      ],
+      "seriousCategories": []
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "staff.ts",
+      "position": 81,
+      "questionKey": "TM0rRcI1ulGX",
+      "tags": [
+        "Prototype to Production",
+        "Service Readiness"
+      ],
+      "selectedAnswer": "B",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "C",
+      "confidence": 0.9,
+      "verdict": "reword",
+      "contextFailures": [
+        {
+          "reason": "assumption-missing",
+          "text": "A task counts as solved in the shorter test when all containers run.",
+          "resolvedBy": "A statement of the pass criterion of the shorter test."
+        }
+      ],
+      "missingFacts": [
+        {
+          "text": "A task counts as solved in the shorter test when all containers run.",
+          "resolvedBy": "A statement of the pass criterion of the shorter test."
+        }
+      ],
+      "otherReadings": [
+        {
+          "reading": "The pass criterion stays \"ready for requests\", and only the end of the wait moves earlier. A service that is not ready at that moment then counts as unsolved.",
+          "answer": "C",
+          "removedByText": false,
+          "resolvedBy": "A statement that a task then counts as solved when all containers run."
+        }
+      ],
+      "inferredObjective": "The player knows that a running container is not a ready service, so a check that stops at the running state hides failures and inflates the score.",
+      "answerableWithoutKnowledge": false,
+      "categories": [
+        "sufficient-information"
+      ],
+      "seriousCategories": [
+        "sufficient-information"
+      ]
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "staff.ts",
+      "position": 89,
+      "questionKey": "f8uhMqKWrEd5",
+      "tags": [
+        "Checking Unread Code",
+        "Novice Habits"
+      ],
+      "selectedAnswer": "C",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "B",
+      "confidence": 0.95,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [],
+      "inferredObjective": "The player knows that beginners often accept AI output without a check, so a control must run without an action from the student.",
+      "answerableWithoutKnowledge": true,
+      "categories": [
+        "comprehension"
+      ],
+      "seriousCategories": []
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "staff.ts",
+      "position": 90,
+      "questionKey": "aqo+igsHa8Fw",
+      "tags": [
+        "Checking Unread Code",
+        "Automated Limits"
+      ],
+      "selectedAnswer": "A",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "D",
+      "confidence": 0.96,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [],
+      "inferredObjective": "The player can aim a small manual sample at the group where a missed fault does harm, and knows that a clean automated report does not prove accessibility.",
+      "answerableWithoutKnowledge": true,
+      "categories": [],
+      "seriousCategories": []
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "staff.ts",
+      "position": 91,
+      "questionKey": "mjBu+Dvgk664",
+      "tags": [
+        "Checking Unread Code",
+        "Scientific Review"
+      ],
+      "selectedAnswer": "A",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "D",
+      "confidence": 0.95,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [],
+      "inferredObjective": "The player knows that a parser checks only the form of a script, and that agreement between generated scripts does not prove that their content is correct.",
+      "answerableWithoutKnowledge": true,
+      "categories": [
+        "guess-resistance"
+      ],
+      "seriousCategories": []
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "staff.ts",
+      "position": 92,
+      "questionKey": "n8caJuUAkHX6",
+      "tags": [
+        "Checking Unread Code",
+        "Agent Reports"
+      ],
+      "selectedAnswer": "C",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "D",
+      "confidence": 0.93,
+      "verdict": "reword",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [],
+      "inferredObjective": "The player separates the share of correct reports from the share of real bugs found, and knows that many false alarms do not show thorough detection.",
+      "answerableWithoutKnowledge": false,
+      "categories": [
+        "guess-resistance"
+      ],
+      "seriousCategories": [
+        "guess-resistance"
+      ]
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "staff.ts",
+      "position": 100,
+      "questionKey": "Jj58Nff7x8y2",
+      "tags": [
+        "Prototype to Production",
+        "Audit After Request"
+      ],
+      "selectedAnswer": "A",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "D",
+      "confidence": 0.86,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [],
+      "inferredObjective": "The player knows that a model that must improve accessibility can also add new faults, so an old audit gives no bound for the changed screens.",
+      "answerableWithoutKnowledge": false,
+      "categories": [
+        "comprehension"
+      ],
+      "seriousCategories": []
+    }
+  ]
+}

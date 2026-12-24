@@ -1,0 +1,100 @@
+{
+  "questionKey": "PWNTLAJuOil7",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "A stock system that an AI agent built, as one of the \"agent-built projects\".",
+      "inEvidence": "Generated projects from six agents in ProjDevBench, and the backends of a 2026 constraint study.",
+      "standing": "match",
+      "explanation": "A stock system with tables is one case of a generated project with a data layer.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "The agent had full requirements, and the tests of the required functions pass with a small set of data.",
+      "inEvidence": "\"Generated projects pass basic functionality\" and fail on other parts.",
+      "standing": "match",
+      "explanation": "Passed function tests put the project in the state that the claim describes. The small data set is a scenario detail that does not change the finding.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "Weak table design and database connections that stay open.",
+      "inEvidence": "Failures in \"system design, the data layer and resource management\".",
+      "standing": "match",
+      "explanation": "Weak table design is a data-layer fault. An open connection is an example of poor resource management, although the claim does not name connections.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "The functions work, and the weak points are in the data layer.",
+      "inEvidence": "Projects pass on basic functionality and fail on design, data and resources.",
+      "standing": "match",
+      "explanation": "The strong side and the weak side are the same in both.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The reader has two days and selects one part to read first.",
+      "inEvidence": "Six agents in 2026, and a second study that names data-layer defects \"the leading root cause\".",
+      "standing": "match",
+      "explanation": "The second study supports a priority for the data layer, and no limit in the boundary reverses that choice.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "The reader looks for \"the usual weak points\".",
+      "inEvidence": "Moderate grade, with two studies that point to the same area.",
+      "standing": "match",
+      "explanation": "\"Usual\" describes a common pattern, and the question does not promise that this system has the faults.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "benchmark",
+    "basis": "\"ProjDevBench with six agents in 2026, and the 2026 backend constraint study\""
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "No cause is stated for the weak points.",
+      "inEvidence": "The studies locate the failures and name data-layer defects the leading root cause of them.",
+      "severity": "none",
+      "explanation": "The question asks where to read and does not say why agents make these faults.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "The team looks in one system for weak points that are usual in the group.",
+      "inEvidence": "A pattern across generated projects.",
+      "severity": "none",
+      "explanation": "\"To look for\" keeps the presence of a fault in this system open.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "The weak points are \"usual\".",
+      "inEvidence": "The claim states the pattern in general words, without a rate.",
+      "severity": "none",
+      "explanation": "\"Usual\" does not mean always, and it is not stronger than the claim.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The system has not failed, and all tests pass.",
+      "inEvidence": "Failure categories across benchmark projects.",
+      "severity": "none",
+      "explanation": "The benchmark pattern guides a search here. It does not explain one failure.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "\"Agent-built projects\" as a group.",
+      "inEvidence": "Six agents in one benchmark, and a separate backend study.",
+      "severity": "none",
+      "explanation": "The finding rests on several agents and two studies, and the scenario is an ordinary backend project.",
+      "suggestedFix": ""
+    }
+  ]
+}

@@ -1,0 +1,93 @@
+{
+  "questionKey": "/4Z0aNIK6vZG",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Last year's class wrote code by hand, and this year's class wrote one prompt per problem for an AI model. Which new score separates the programming skill of this class from the change in method?",
+  "inferredObjective": "The player sees that the method changed together with the class, and picks the measurement that holds the method constant.",
+  "givenInformation": [
+    "Last year's class wrote the programs by hand and averaged 80 percent.",
+    "This year's class described each program in one prompt, and an AI model wrote the code.",
+    "The problems and the tests were the same.",
+    "This year's average was 55 percent.",
+    "The teacher concludes that this class programs worse."
+  ],
+  "explanationOnly": [
+    "The exact averages of 80 and 55 percent. Only the direction of the difference matters."
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "The claim is about the ability to program. Only handwritten programs measure that ability in the same way as last year. The other three options still score prompts and a model.",
+  "confidence": 0.97,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    {
+      "text": "To program means to write the code oneself, as last year's class did.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The similar problems are about as difficult as the original ones.",
+      "kind": "prior-knowledge",
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The question asks why the prompt scores were low, so the player looks for a test of the model or of the single attempt.",
+      "answer": "A",
+      "removedByText": true,
+      "resolvedBy": "The question asks if the class programs worse, not why the prompts failed."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "If a stronger model raises the scores with unchanged prompts, the model caused part of the gap and not the students.",
+      "assumptions": ["The weakness of the model explains the gap."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "It can show that the model limits the score, but it still gives no measure of how well the students write programs."
+    , "resolvedBy": "" },
+    {
+      "answer": "B",
+      "argument": "One prompt allows no correction, while a person who writes by hand can revise. A second prompt makes the conditions fairer.",
+      "assumptions": ["The ability to improve a prompt stands for the ability to program."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "The result remains a score of prompts and model output, so it is not comparable with handwritten work.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "It puts this class under the conditions of last year, so a difference in the scores is about the class and not about the method.",
+      "assumptions": ["The similar problems have about the same difficulty."],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It is the only option that measures the skill named in the conclusion with the method of the earlier class.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "If the class also fails with easier problems, the weakness is more basic than the exam suggests.",
+      "assumptions": ["Low scores on easy problems show weak programming."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "It changes the difficulty as a second variable and keeps the prompts, so the comparison becomes less clear.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [
+    {
+      "word": "worse",
+      "decidedBy": "The programming scores of this class against those of last year's class",
+      "isStated": true,
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [],
+  "verdict": "keep"
+}

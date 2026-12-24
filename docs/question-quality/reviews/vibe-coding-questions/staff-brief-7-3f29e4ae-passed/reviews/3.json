@@ -1,0 +1,38 @@
+{
+  "questionKey": "PWNTLAJuOil7",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "The functions of an agent-built stock system pass their tests on little data. With limited time to read code, where do the typical remaining weaknesses of such projects hide?",
+  "inferredObjective": "The player knows that coding agents usually deliver the visible functions but are weak in system design and resource handling, and that functional tests on small data do not show this.",
+  "givenInformation": [
+    "An AI agent built a stock system from full requirements",
+    "The team wrote a test for each required function",
+    "All tests pass with a small set of data",
+    "Nobody read the code",
+    "There are two days to read one part before daily use"
+  ],
+  "explanationOnly": [],
+  "selectedAnswer": "A",
+  "selectedReason": "The tests already cover the required functions. Weak table design and connections that stay open appear only under real load or volume, and they are known weak points of agent-built systems.",
+  "confidence": 0.88,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    { "text": "Agents are typically weaker in data design and resource handling than in basic functions.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "Leaked connections and weak tables do not fail tests on small data.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The tests of the team reflect the requirements correctly, because the team wrote them and not the agent.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "Which part has the most costly errors for a stock business?", "answer": "D", "removedByText": true, "resolvedBy": "The question asks for the usual weak points of agent-built projects, and the function tests pass." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Daily use brings more data and many sessions. Design faults and open connections fail there, and the current tests cannot show them.", "assumptions": ["Daily use has more load than the tests"], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only listed weakness that passes function tests on small data and that agents commonly leave behind.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Generated screens often contain controls that do nothing, and tests can call the functions without the screen.", "assumptions": ["The tests bypass the screens"], "contradictsScenario": false, "standing": "edge-case", "reason": "It needs tests that never touch the screen. Even then, a click in the app shows a dead button faster than two days of code reading.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Models are known to invent library functions, so each external call deserves a check.", "assumptions": ["Invented calls survive the tests"], "contradictsScenario": true, "standing": "wrong", "reason": "A call to a function that does not exist fails when it runs. The tests exercise each required function and pass.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Wrong stock numbers are the worst result for this system, and a model can misread a business rule.", "assumptions": ["The tests miss the misread rule"], "contradictsScenario": true, "standing": "wrong", "reason": "The team wrote a test for each required function from its own requirements, so a misread requirement most likely fails a test.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [],
+  "verdict": "keep"
+}

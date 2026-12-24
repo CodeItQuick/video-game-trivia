@@ -1,0 +1,100 @@
+{
+  "questionKey": "qNiIBdzhbTu9",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "One developer who builds a large project with a coding agent",
+      "inEvidence": "899 developers in Cursor and Copilot sessions, and one developer with a 108,000-line build",
+      "standing": "match",
+      "explanation": "The scenario is very near to the experience report of one developer with a large build.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "A new session each morning, no memory feature and no notes. A larger context window is proposed",
+      "inEvidence": "Agents lost coherence across sessions until project knowledge was written down",
+      "standing": "match",
+      "explanation": "The state without written knowledge across sessions is the studied one. The claim gives no result for the window size, but the setup keeps the new sessions without memory or notes, so the finding still applies.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The agent breaks decisions from chats of earlier days",
+      "inEvidence": "Agents \"lost coherence across sessions\"",
+      "standing": "match",
+      "explanation": "A broken earlier decision is a concrete form of lost coherence between sessions.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Without a record that passes to the next session, the problem continues",
+      "inEvidence": "The loss continued \"until project knowledge was written down\"",
+      "standing": "match",
+      "explanation": "Both connect the end of the problem to written knowledge, and its continuation to the absence of it.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The problem is between sessions, and the way of work stays the same",
+      "inEvidence": "Drift within one conversation and the content of the plan file belong to other areas",
+      "standing": "match",
+      "explanation": "\"Each morning you start a new session\" keeps the question at the border between sessions.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "\"What do you expect\", with the answer that the agent still breaks decisions",
+      "inEvidence": "Moderate grade, with an experience report of one developer for the loss of coherence",
+      "standing": "match",
+      "explanation": "The question asks for an expectation, and the setup already says that the agent often breaks decisions.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "observational",
+    "basis": "\"11,579 Cursor and GitHub Copilot sessions from 899 developers\" and \"a 2026 experience report of 283 sessions over 70 days\""
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The agent still breaks decisions \"because each morning starts without them\"",
+      "inEvidence": "One experience report saw the loss of coherence stop after knowledge was written down",
+      "severity": "minor",
+      "explanation": "The word \"because\" and the prediction for a larger window go past an observational report that did not test a window size. The setup itself removes each path from the old chats to the new session, so the player acts the same as with the exact finding: write the decisions down.",
+      "suggestedFix": "Change the correct answer to \"The agent probably still breaks decisions, and each morning still starts without them\""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "An expectation for one project",
+      "inEvidence": "A pattern in sessions and in one build",
+      "severity": "none",
+      "explanation": "\"What do you expect\" asks for the most likely result, not for a certain one.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "The agent \"often\" breaks a decision and still does so later",
+      "inEvidence": "Agents lost coherence across sessions",
+      "severity": "none",
+      "explanation": "The answer continues a frequent problem and does not say that each decision breaks.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The broken decisions come from sessions that start without them",
+      "inEvidence": "No benchmark or corpus difference between systems is involved",
+      "severity": "none",
+      "explanation": "The reason follows from the stated setup of this project, not from an average score.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "A tool with no memory feature and a repository with no notes",
+      "inEvidence": "Cursor and Copilot sessions, and one large build",
+      "severity": "none",
+      "explanation": "The setup restricts the statement to a tool without memory, so it does not extend to all agents.",
+      "suggestedFix": ""
+    }
+  ]
+}

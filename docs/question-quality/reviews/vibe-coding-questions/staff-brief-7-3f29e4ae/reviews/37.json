@@ -1,0 +1,45 @@
+{
+  "questionKey": "eTxX1DtmYVH0",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Of 80 generated simulation scripts, 73 parse and one is scientifically correct. Does a loop that repairs parser errors give the lab many correct scripts, and why?",
+  "inferredObjective": "The player reads the numbers and sees that a syntax check is not the bottleneck, so a loop on its errors cannot improve the science.",
+  "givenInformation": [
+    "The model wrote 80 scripts for one complex simulation.",
+    "The parser accepted 73.",
+    "An expert found one script with fully correct science.",
+    "The lab wants many correct scripts.",
+    "The proposed loop returns parser errors until the parser accepts the script."
+  ],
+  "explanationOnly": [
+    "The subject of the simulation is physics."
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "At most seven scripts get any feedback from the loop. At least 72 accepted scripts have wrong science, and the loop stops for them immediately.",
+  "confidence": 0.97,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "The expert examined all scripts, and only one was correct.", "kind": "missing", "changesAnswer": false, "resolvedBy": "The number of scripts that the expert examined, or the word \"only\" before \"one script\"." },
+    { "text": "A parser checks the form of the input and not the science.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Models sometimes repeat the same syntax error for a rare input language, so the loop can stall.", "assumptions": ["The model cannot use the returned error."], "contradictsScenario": false, "standing": "wrong", "reason": "The model already gets 73 of 80 past the parser, and a returned error usually helps. Even a perfect repair leaves the science wrong.", "resolvedBy": "" },
+    { "answer": "B", "argument": "The loop acts only on rejected scripts, and nearly all the wrong ones are accepted.", "assumptions": ["Accepted scripts get no more feedback."], "contradictsScenario": false, "standing": "defensible", "reason": "The counts in the setup show it directly: 73 accepted against one correct.", "resolvedBy": "" },
+    { "answer": "C", "argument": "A script with a parser error is certainly not usable, so the errors do mark some bad scripts.", "assumptions": ["Wrong science causes parser errors."], "contradictsScenario": true, "standing": "wrong", "reason": "At least 72 scripts with wrong science gave no parser error.", "resolvedBy": "" },
+    { "answer": "D", "argument": "A model that rewrites a script can also reconsider its physical values.", "assumptions": ["A syntax message leads the model to better science."], "contradictsScenario": false, "standing": "wrong", "reason": "The message has no information about the science, and most scripts get no second attempt.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "setup",
+      "category": "sufficient-information",
+      "severity": "minor",
+      "explanation": "\"An expert found one script with fully correct science\" does not say that the expert examined all the scripts. The reason in answer B, \"most of the wrong scripts already pass\", depends on the count of wrong scripts. The best answer does not change.",
+      "recommendation": "Write \"An expert examined all 80 and found only one script with fully correct science\"."
+    }
+  ],
+  "verdict": "keep"
+}

@@ -1,0 +1,9 @@
+{
+  "questionKey": "lViQr/1taTg2",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "Both objectives separate a link that predicts results from a claim that training causes them. The question asks which statement goes past the study, so it tests this difference and fits the written type.",
+  "flags": [
+    { "kind": "no-knowledge", "explanation": "The blind review marks the question as answerable without knowledge. Two statements say \"helps to predict\" or \"help to predict\" and a third restates the control, so \"improves the results\" stands out as the only causal claim and the only mention of a course.", "suggestedFix": "Reword one of the statements that stay inside the study so that it does not use \"predict\" and sounds as strong as the key." }
+  ]
+}

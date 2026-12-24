@@ -1,0 +1,100 @@
+{
+  "questionKey": "zhwkOzyFSxYo",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "AI models that built the same apps in one benchmark",
+      "inEvidence": "A model that builds an application, in the 2026 ViBench study",
+      "standing": "match",
+      "explanation": "The setup names one benchmark with AI models and apps, as the claim does.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "New pages for an app that has run for years with few faults",
+      "inEvidence": "\"Extending a stable reference codebase\"",
+      "standing": "match",
+      "explanation": "New pages extend an app, and years with few faults are an example of \"stable\". The claim does not define \"stable\", but the three other apps are new, in change or faulty, so this app is the nearest one.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The models \"got better results\"",
+      "inEvidence": "The extension \"is easier for a model\"",
+      "standing": "match",
+      "explanation": "In a benchmark, an easier task is a task with better results. The question adds no other measure, such as speed or cost.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Extension of a stable codebase gives better results than a start from zero",
+      "inEvidence": "Extension is easier than \"building the same application from zero\"",
+      "standing": "match",
+      "explanation": "The two sides of the comparison and their order are the same.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The question asks where the result applies \"most directly\"",
+      "inEvidence": "One 2026 study, with a stable reference codebase",
+      "standing": "match",
+      "explanation": "The question teaches the limit itself: the word \"stable\" decides where the result can be used.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "\"In one benchmark\" and \"most directly\"",
+      "inEvidence": "Grade moderate, one study",
+      "standing": "match",
+      "explanation": "The setup shows that there is one source, and the question asks for the best fit and not for a sure success.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "benchmark",
+    "basis": "\"The same 2026 ViBench study\", which compares how easy two build tasks are for a model"
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "Models got better results when they extended a stable codebase",
+      "inEvidence": "The same application is easier to build as an extension than from zero",
+      "severity": "none",
+      "explanation": "The setup reports the comparison of the benchmark and adds no reason for the difference.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "The result applies most directly to one of four projects",
+      "inEvidence": "A result across the tasks of a benchmark",
+      "severity": "none",
+      "explanation": "The question asks about the fit of the evidence. It does not promise that the project will succeed.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "Better results in the benchmark",
+      "inEvidence": "\"easier for a model\"",
+      "severity": "none",
+      "explanation": "No word such as \"always\" turns the comparison into a rule for each task.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "No failure is explained",
+      "inEvidence": "A difference between two types of task",
+      "severity": "none",
+      "explanation": "The question selects a project for a result. It does not look for the reason of a fault.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "A colleague uses the benchmark for real projects, and the question asks for the most direct fit",
+      "inEvidence": "One study with a reference codebase",
+      "severity": "none",
+      "explanation": "The question makes the player limit the transfer. The step to a real app is relative, because of \"most directly\".",
+      "suggestedFix": ""
+    }
+  ]
+}

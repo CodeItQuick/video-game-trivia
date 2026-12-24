@@ -1,0 +1,97 @@
+{
+  "questionKey": "1CCWcQKQ+uNF",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "A student in a beginner course.",
+      "inEvidence": "120 beginning coders and more than 900 CS1 students.",
+      "standing": "match",
+      "explanation": "A student in a first programming course belongs to the studied group.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "A generated program fails a visible test, and the student sends new prompts.",
+      "inEvidence": "Students whose prompts failed, with code and failing tests that they did not trace.",
+      "standing": "match",
+      "explanation": "The page shows \"the code and each failed test\", which is the choice that the CS1 students had.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The student explains the task again and does not examine the failure.",
+      "inEvidence": "Students \"clarified their intent instead of tracing the code or the failing tests\".",
+      "standing": "match",
+      "explanation": "The correct answer restates the observed behavior. The added words \"English\" and \"print the total\" do not mention the two spaces of the failed test.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "After a failure, the prompt gets longer and the cause stays unread.",
+      "inEvidence": "Novices \"add detail to the request instead of starting over or reading the code\".",
+      "standing": "match",
+      "explanation": "The same prompt grows twice, as in the finding, and no new start occurs.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The habit is given to \"beginners\" only.",
+      "inEvidence": "Both studies are about beginners.",
+      "standing": "match",
+      "explanation": "The question names the group, so a player does not apply the habit to experienced developers.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "\"most likely behind the two new prompts\"",
+      "inEvidence": "Moderate grade, two studies with the same pattern.",
+      "standing": "match",
+      "explanation": "The question asks for the most likely habit and does not claim to know the thoughts of the student.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": { "kind": "observational", "basis": "\"120 beginning coders with a code model of 2023, whose prompting did not improve during the study, and more than 900 CS1 students with GPT-4o mini\"; the text reports what they did and names no assigned conditions" },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "A habit is \"behind\" the two prompts.",
+      "inEvidence": "The habit was observed in how novices react to a failed prompt.",
+      "severity": "none",
+      "explanation": "The question names the behavior that the prompts show. It does not say what makes beginners act so.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "The most likely habit of one student.",
+      "inEvidence": "A pattern among many novices.",
+      "severity": "none",
+      "explanation": "\"Most likely\" keeps the step from the group to one student a probability, and the prompts themselves show the pattern.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "\"most likely\"",
+      "inEvidence": "Beginners \"kept extending a failing prompt\".",
+      "severity": "none",
+      "explanation": "The question does not say that each beginner always does this.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The question explains the prompts, not the failed program.",
+      "inEvidence": "Studies of people, not scores of systems.",
+      "severity": "none",
+      "explanation": "No benchmark difference is used to explain why the model missed the double space.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "\"habit of beginners\"",
+      "inEvidence": "Beginning coders and CS1 students, with two models.",
+      "severity": "none",
+      "explanation": "The finding about students is applied to a student, with no step to professionals.",
+      "suggestedFix": ""
+    }
+  ]
+}

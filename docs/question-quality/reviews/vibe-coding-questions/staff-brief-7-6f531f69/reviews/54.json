@@ -1,0 +1,42 @@
+{
+  "questionKey": "Bd9/J5nrm8rs",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A developer reviews an analysis script by its code, the request and the column names, but does not look at the data. Which cause of wrong averages can this review not reveal?",
+  "inferredObjective": "The player can separate faults that code review reveals from faults that only the data reveals.",
+  "givenInformation": [
+    "The script calculates the average order value of each region.",
+    "The developer knows the request and the column names.",
+    "The developer reads each line with care.",
+    "The developer does not open the order data."
+  ],
+  "explanationOnly": ["An AI model wrote the script."],
+  "selectedAnswer": "C",
+  "selectedReason": "Mixed currencies are a property of the values. The code and the column name look correct, so only a look at the data shows the fault.",
+  "confidence": 0.97,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "The column names describe their content well enough to show a wrong match.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "Neither the request nor a column name mentions the two currencies.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "A count of customers and a count of orders look alike in code, and a reviewer can miss the difference.", "assumptions": ["The reviewer reads without care"], "contradictsScenario": true, "standing": "wrong", "reason": "The divisor is in the code, and the setup says that the developer reads each line with care.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Two columns can have similar names, and only their values show which one is the correct key.", "assumptions": ["The column names are misleading"], "contradictsScenario": false, "standing": "edge-case", "reason": "The developer knows each column name, so the wrong column is normally visible. The setup does not suggest misleading names.", "resolvedBy": "" },
+    { "answer": "C", "argument": "The script adds the amounts correctly, but the amounts do not have one unit. No line of code shows that.", "assumptions": ["No name or note tells about the currencies"], "contradictsScenario": false, "standing": "defensible", "reason": "The fault is in the values, and the developer never sees the values.", "resolvedBy": "" },
+    { "answer": "D", "argument": "A missing filter is harder to notice than a wrong line, because nothing is there to read.", "assumptions": ["The reviewer does not compare the code with the request"], "contradictsScenario": true, "standing": "wrong", "reason": "The developer knows that the request excludes refunds, so the absent filter is visible in the code.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "answers",
+      "category": "consistent-style",
+      "severity": "minor",
+      "explanation": "Answers A, B and D start with \"The script\", and answer C starts with \"The amount column\". The difference comes from the content, but it makes answer C stand out.",
+      "recommendation": "Start answer C with the script too, for example \"The script adds amounts that are partly in dollars and partly in euros\"."
+    }
+  ],
+  "verdict": "keep"
+}

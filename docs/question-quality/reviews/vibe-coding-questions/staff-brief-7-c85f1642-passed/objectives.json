@@ -1,0 +1,515 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "staff.ts",
+  "questions": [
+    {
+      "position": 5,
+      "questionKey": "j/uN/ivHn7++",
+      "setup": "A founder made an order app with an AI app builder. The screens look finished, but orders disappear when two people save at the same time. She wants to generate the app again with another builder, from the same description. No developer will check it. A 2026 study scored both builders and four others.",
+      "question": "What do you expect from the second AI app builder?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "It probably has such faults too, because the same description leads to the same code"
+        },
+        {
+          "label": "B",
+          "text": "It probably has such faults too, because no scored builder did well behind the screens"
+        },
+        {
+          "label": "C",
+          "text": "It probably removes such faults, because a second build avoids the earlier errors"
+        },
+        {
+          "label": "D",
+          "text": "It probably removes such faults, because lost orders point to one weaker builder"
+        }
+      ],
+      "written": {
+        "learningObjective": "Predict that a second AI app builder from the same study probably has faults behind the screens too.",
+        "assessmentType": "prediction",
+        "requiredKnowledge": [
+          "what an AI app builder is",
+          "two people can change the same data at the same time"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player knows that AI app builders as a group are weak in backend behavior, so a change of builder does not repair a concurrency fault.",
+        "selectedReason": "Lost orders at simultaneous saves are a backend fault. App builders in general produce good screens and weak backend logic, and neither the description nor a reviewer will catch the fault. Answer A gives the same forecast with a false reason, because generation from one description gives different code each time.",
+        "answerableWithoutKnowledge": false
+      }
+    },
+    {
+      "position": 7,
+      "questionKey": "cyjMqxQYcHnH",
+      "setup": "An AI tool writes sales analyses with code and a plain summary. Sales staff who cannot program approve them. A warning says that the tool often errs. In a test, the staff approved most analyses with serious flaws. In one typical case, they requested five regions, and the summary listed four.",
+      "question": "Which explanation of the approvals does this typical case speak against?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The staff trust the tool in spite of the warning"
+        },
+        {
+          "label": "B",
+          "text": "The staff lack the programming knowledge to see the flaws"
+        },
+        {
+          "label": "C",
+          "text": "The staff look at the final numbers and skip the rest"
+        },
+        {
+          "label": "D",
+          "text": "The staff got no instruction to compare the summary with their request"
+        }
+      ],
+      "written": {
+        "learningObjective": "Interpret a missed flaw in plain text as evidence against missing programming knowledge as the explanation.",
+        "assessmentType": "evidence-interpretation",
+        "requiredKnowledge": [
+          "what a summary of an analysis is"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player can use one piece of evidence to reject a cause: a flaw that is visible in plain text needs no programming skill to find.",
+        "selectedReason": "The missing region is visible in the plain summary. A person needs only the request and the summary to see it, so a lack of programming knowledge does not explain this approval.",
+        "answerableWithoutKnowledge": true
+      }
+    },
+    {
+      "position": 8,
+      "questionKey": "bON/nV0TVY27",
+      "setup": "It is early 2026. A team proposes to vibe code an order system: people describe it to an AI model and accept the code with little review. The proposal lists four tasks for the AI model. It says that published studies of vibe coding support each one.",
+      "question": "For which of the four tasks do you request other evidence, because the published studies cover it least?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Change the order rules in the live system after a year of use"
+        },
+        {
+          "label": "B",
+          "text": "Redesign the order page after the comments of the first test users"
+        },
+        {
+          "label": "C",
+          "text": "Turn a hand drawing of the order page into a working page"
+        },
+        {
+          "label": "D",
+          "text": "Turn the written idea into a first version that customers can try"
+        }
+      ],
+      "written": {
+        "learningObjective": "Distinguish maintenance of a live system from the prototype and interface tasks that published studies cover better.",
+        "assessmentType": "conceptual-understanding",
+        "requiredKnowledge": [
+          "the difference between a prototype and a system in production"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player knows that vibe coding research covers prototypes and early iterations, and says little about long-term maintenance of live systems.",
+        "selectedReason": "The term vibe coding dates from early 2025, so studies had little time to follow a live system for a year. The published work concentrates on creation, prototypes and quick changes to pages.",
+        "answerableWithoutKnowledge": false
+      }
+    },
+    {
+      "position": 13,
+      "questionKey": "LvRyxdJ+0r4w",
+      "setup": "In a 2026 study, 100 students built software through prompts to an AI model. Their performance had a correlation of .39 with their computer science results and .29 with their writing results. A colleague concludes: \"For such students, a computer science course improves this performance more than a writing course.\"",
+      "question": "Which additional result tests what your colleague concludes about the two courses?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The performance of similar students who choose one of the courses themselves"
+        },
+        {
+          "label": "B",
+          "text": "The performance of similar students who get one of the courses by lot"
+        },
+        {
+          "label": "C",
+          "text": "The correlation between computer science results and writing results in this group"
+        },
+        {
+          "label": "D",
+          "text": "The same two correlations in a much larger group of similar students"
+        }
+      ],
+      "written": {
+        "learningObjective": "Choose the result that tests a conclusion about two courses that a colleague draws from two correlations.",
+        "assessmentType": "evidence-interpretation",
+        "requiredKnowledge": [
+          "what a correlation between two results is"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player can separate correlation from cause and knows that random assignment tests the effect of a course.",
+        "selectedReason": "The claim is about the effect of a course. Assignment by lot makes the two groups alike before the course, so a later difference in performance comes from the course.",
+        "answerableWithoutKnowledge": true
+      }
+    },
+    {
+      "position": 14,
+      "questionKey": "AJKVyUKvv79M",
+      "setup": "A survey asks 500 developers: \"Do you vibe code?\" It does not define the term. Three hundred developers say yes. The security lead writes: \"These 300 developers never look at their generated code.\"",
+      "question": "What else do you need to know about the 300 developers to judge this sentence?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Their tools, because editors show the code and app builders hide it"
+        },
+        {
+          "label": "B",
+          "text": "Their experience, because beginners skip the code and experts read it"
+        },
+        {
+          "label": "C",
+          "text": "Nothing, because vibe coding means work without a look at the code"
+        },
+        {
+          "label": "D",
+          "text": "Their habits, because vibe coding also includes people who read the code"
+        }
+      ],
+      "written": {
+        "learningObjective": "Distinguish the statement that a person vibe codes from the statement that this person never reads the code.",
+        "assessmentType": "conceptual-understanding",
+        "requiredKnowledge": [
+          "that vibe coding is a way to build software from prompts"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player knows that vibe coding has a strict and a loose meaning, and that a yes to an undefined term does not show how a person works.",
+        "selectedReason": "The sentence is about what the 300 people do with the code. People use the term for work with and without a look at the code, so only their actual habits decide.",
+        "answerableWithoutKnowledge": true
+      }
+    },
+    {
+      "position": 16,
+      "questionKey": "wTaeLSskmsNC",
+      "setup": "AI agent A built 19 of the 22 programs in set 1 from published standards. AI agent B rebuilt 56 percent of the programs in set 2, and it saw only how they behave. Strict tests scored both agents. A colleague says: \"A written standard gives an agent more success than the behavior alone.\"",
+      "question": "Which new trial tests what your colleague says about the written standard?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "One agent builds set 1 from standards, and set 1 from behavior"
+        },
+        {
+          "label": "B",
+          "text": "One agent builds set 1 from standards, and set 2 from behavior"
+        },
+        {
+          "label": "C",
+          "text": "Agent A builds a new set of programs, also from published standards"
+        },
+        {
+          "label": "D",
+          "text": "Agent B builds set 1 from published standards, as agent A did"
+        }
+      ],
+      "written": {
+        "learningObjective": "Choose the trial that separates the effect of a written standard from the effects of the agent and the programs.",
+        "assessmentType": "evidence-interpretation",
+        "requiredKnowledge": [
+          "that some programs are harder to build than others"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player can design a controlled comparison: change the source material only, and keep the agent and the programs the same.",
+        "selectedReason": "The first results differ in agent, program set and source. Only answer A keeps the agent and the set the same and changes the source.",
+        "answerableWithoutKnowledge": true
+      }
+    },
+    {
+      "position": 18,
+      "questionKey": "nGquY66n1lxj",
+      "setup": "An AI model wrote 100 mobile apps from descriptions. Of these apps, 97 build without errors, and 52 do what their description asks. You can add one automatic step after the build, to find the 48 apps that fail.",
+      "question": "Which step can detect the failure in the largest number of these 48 apps?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "A script that performs the described user actions and checks each result"
+        },
+        {
+          "label": "B",
+          "text": "A script that starts each app on a test phone and records crashes"
+        },
+        {
+          "label": "C",
+          "text": "A static analysis that looks for type faults and null values in the code"
+        },
+        {
+          "label": "D",
+          "text": "A script that opens each screen and compares its texts with the description"
+        }
+      ],
+      "written": {
+        "learningObjective": "Choose a check of the described behavior for generated mobile apps that build but do not work.",
+        "assessmentType": "practical-application",
+        "requiredKnowledge": [
+          "what a build, a static analysis and a crash report show"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player knows that a functional test against the requirements finds wrong behavior that a build, a crash check and a static analysis miss.",
+        "selectedReason": "The apps fail because they do not do what the description asks. Only a script that performs the described actions and checks the results compares behavior with the description. It also meets most crashes on the way.",
+        "answerableWithoutKnowledge": true
+      }
+    },
+    {
+      "position": 20,
+      "questionKey": "3TL8kkmsMvwE",
+      "setup": "Two similar groups of sales staff without SQL knowledge looked for errors in the same generated database queries. The first group saw the SQL text and the result, and it found about half of the errors. The second group also saw each query as steps in everyday words, and it was able to open and change each step. It found most of the errors. A colleague says: \"The everyday words explain the gain. Steps as fixed text are cheaper, and our sales staff will find just as many errors.\"",
+      "question": "Which added group in the same test checks this claim of the colleague?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Similar staff who use the screen of the second group for new queries"
+        },
+        {
+          "label": "B",
+          "text": "Database experts who use the screen of the second group"
+        },
+        {
+          "label": "C",
+          "text": "Similar staff who read the steps and cannot open or change them"
+        },
+        {
+          "label": "D",
+          "text": "Similar staff who edit the SQL text and see no steps"
+        }
+      ],
+      "written": {
+        "learningObjective": "Choose the comparison group that separates the effect of the words from the effect of the control in an interactive explanation.",
+        "assessmentType": "evidence-interpretation",
+        "requiredKnowledge": [
+          "what a database query is",
+          "how a comparison of two groups works"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player can separate two combined changes in a comparison and select the condition that isolates the claimed cause.",
+        "selectedReason": "The claim is about steps that nobody can change. Only group C has the steps without the editing, with the same kind of staff, so its error count against group two confirms or refutes the claim.",
+        "answerableWithoutKnowledge": true
+      }
+    },
+    {
+      "position": 34,
+      "questionKey": "E5YHAR/7QvPH",
+      "setup": "An AI model writes mobile apps from descriptions. Almost every app builds, but only about half of the apps complete the described task. A colleague changes the process. The model now writes five separate versions of each app, and users get the first version that builds. Nobody opens an app before the users do.",
+      "question": "What does the new process with five versions change for the users?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "More apps complete the task, because the model gets five chances"
+        },
+        {
+          "label": "B",
+          "text": "More apps complete the task, because the build removes faulty versions"
+        },
+        {
+          "label": "C",
+          "text": "Fewer apps complete the task, because the first version is the weakest"
+        },
+        {
+          "label": "D",
+          "text": "About as many apps complete the task, because faulty versions also build"
+        }
+      ],
+      "written": {
+        "learningObjective": "Predict that a selection by build success leaves the share of working apps almost unchanged.",
+        "assessmentType": "prediction",
+        "requiredKnowledge": [
+          "what a build checks"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player knows that several attempts help only when the selection step can see the fault, and that a build does not see wrong behavior.",
+        "selectedReason": "The build accepts nearly everything, so version one ships in nearly every case. Its chance to complete the task is still about one half.",
+        "answerableWithoutKnowledge": true
+      }
+    },
+    {
+      "position": 36,
+      "questionKey": "Ms60EbFKflDI",
+      "setup": "In your process, the author of a change checks its behavior. A reviewer then reads the change, but judges only its design. No other check exists. The authors now write most changes in an AI chat inside the editor. The rules of the process stay the same.",
+      "question": "Which gap can the use of the AI chat open in this process?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The reviewer judges the design too late, because the AI works fast"
+        },
+        {
+          "label": "B",
+          "text": "No person checks the behavior, because the author lets the AI confirm it"
+        },
+        {
+          "label": "C",
+          "text": "No person judges the design, because the author lets the AI select it"
+        },
+        {
+          "label": "D",
+          "text": "The author checks the behavior too late, because the AI writes first"
+        }
+      ],
+      "written": {
+        "learningObjective": "Predict which human check of a process can disappear when authors work in an AI chat.",
+        "assessmentType": "prediction",
+        "requiredKnowledge": [
+          "what a review of a change is",
+          "the difference between the design and the behavior of code"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player can find the single point of failure in a review process when AI changes how authors work.",
+        "selectedReason": "The behavior check depends on the author alone. An author who accepts the word of the AI removes it, and the reviewer does not look at behavior, so nobody notices.",
+        "answerableWithoutKnowledge": true
+      }
+    },
+    {
+      "position": 37,
+      "questionKey": "xOKRUPDICKP0",
+      "setup": "AI models wrote scripts for a physics simulator. Across all tasks, its parser accepted about nine of ten. For the most complex task, an expert examined all 80 scripts, and one had fully correct science. Your lab wants correct scripts for this task. A colleague proposes a loop that returns parser errors to the model until the parser accepts.",
+      "question": "How do you judge this loop for the goal of the lab?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "It falls short, because the model repeats its parser errors in each attempt"
+        },
+        {
+          "label": "B",
+          "text": "It fits, because each new attempt also corrects some of the science"
+        },
+        {
+          "label": "C",
+          "text": "It fits, because parser errors show which scripts have wrong science"
+        },
+        {
+          "label": "D",
+          "text": "It falls short, because scripts with wrong science can pass the parser"
+        }
+      ],
+      "written": {
+        "learningObjective": "Distinguish the faults that a parser loop reports from the scientific faults in accepted scripts.",
+        "assessmentType": "conceptual-understanding",
+        "requiredKnowledge": [
+          "that a parser checks the form of a script"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player knows that a feedback loop improves only what its check measures, and that a syntax check does not measure domain correctness.",
+        "selectedReason": "A parser checks the form of a script. The loop stops at a script that parses, and such a script can still have wrong physics, which is the actual problem of the lab.",
+        "answerableWithoutKnowledge": false
+      }
+    },
+    {
+      "position": 39,
+      "questionKey": "dxSQrXEE15TQ",
+      "setup": "Beginner programmers read functions from an AI model and approve or reject them. The model rarely makes a fault in such functions. In one month, the beginners approved 97 of 100 functions. Your manager says: \"The beginners understand the code that they approve.\"",
+      "question": "Which test checks the statement of your manager about the beginners?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Count the faults that users find later in the approved functions"
+        },
+        {
+          "label": "B",
+          "text": "Let the beginners rate how well they understood each approved function"
+        },
+        {
+          "label": "C",
+          "text": "Let a second group of beginners review the functions, and compare the approvals"
+        },
+        {
+          "label": "D",
+          "text": "Let the beginners write what each function does, and check their answers"
+        }
+      ],
+      "written": {
+        "learningObjective": "Choose a direct check of comprehension over signs that trust in the AI can also produce.",
+        "assessmentType": "practical-application",
+        "requiredKnowledge": [
+          "what a code review is"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player can select a direct measure of code comprehension and reject proxies such as approval rates, defect counts and self-ratings.",
+        "selectedReason": "Only this test makes the beginners show their understanding, and somebody compares it with the real behavior of the code. The other results can look good while nobody understands anything.",
+        "answerableWithoutKnowledge": true
+      }
+    },
+    {
+      "position": 40,
+      "questionKey": "/ufDvv6HBSeM",
+      "setup": "An AI model explained errors to students of a first programming course in its normal style and in an expert style. The expert style copies expert explanations. All explanations were correct. Each student used both styles, in random order and on random bugs. Repairs were faster with the expert style. Afterwards, most students said that they preferred the normal style.",
+      "question": "Which conclusion goes further than this trial of two styles?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The preference of the students did not identify the faster style"
+        },
+        {
+          "label": "B",
+          "text": "The students believed that the normal style made their repairs faster"
+        },
+        {
+          "label": "C",
+          "text": "The style of the explanations affected how fast the students repaired bugs"
+        },
+        {
+          "label": "D",
+          "text": "Correct content alone did not decide how fast the students repaired bugs"
+        }
+      ],
+      "written": {
+        "learningObjective": "Interpret a preference for the slower error help without a claim about what the students believed.",
+        "assessmentType": "evidence-interpretation",
+        "requiredKnowledge": [
+          "why a trial assigns the order and the tasks at random"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player can separate what a trial measured from a plausible story about why the participants answered as they did.",
+        "selectedReason": "The students stated a preference and not a belief about their speed. They can prefer a style because it is friendlier or longer. The other three statements follow from the measured speed, the random assignment and the correct content.",
+        "answerableWithoutKnowledge": true
+      }
+    },
+    {
+      "position": 44,
+      "questionKey": "eiPFAXbF+BJR",
+      "setup": "A product team vibe codes a new app with 12 screens. The app must use the existing sign-in, order data and deployment pipeline of the company. The release is in eight weeks. After week one, the manager wants to see a first result.",
+      "question": "Which result of week one tests the part of the work that is most likely to delay the release?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "All 12 screens with sample data, after a test with users"
+        },
+        {
+          "label": "B",
+          "text": "The most complex screen with sample data, in all its states"
+        },
+        {
+          "label": "C",
+          "text": "One simple screen with real order data, deployed through the pipeline"
+        },
+        {
+          "label": "D",
+          "text": "A reviewed document that describes each call to the company systems"
+        }
+      ],
+      "written": {
+        "learningObjective": "Choose the early result that tests the integration and not only the generated front end.",
+        "assessmentType": "practical-application",
+        "requiredKnowledge": [
+          "what a backend and a deployment pipeline are",
+          "what sample data is"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player knows that AI makes screens fast, that integration with existing systems holds the schedule risk, and that a thin end-to-end slice tests it early.",
+        "selectedReason": "Screens with sample data are the fast part of AI work. Access, real data and the pipeline depend on systems that the team does not control, and only C makes real contact with them.",
+        "answerableWithoutKnowledge": false
+      }
+    }
+  ],
+  "withoutIntent": []
+}

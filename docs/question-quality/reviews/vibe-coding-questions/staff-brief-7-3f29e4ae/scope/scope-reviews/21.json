@@ -1,0 +1,100 @@
+{
+  "questionKey": "zDfgUqh2yV9x",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Web pages that an AI agent generates",
+      "inEvidence": "300 LLM-generated UIs from three commercial models",
+      "standing": "match",
+      "explanation": "A generated web page is an example of a \"generated interface\".",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "The agent repairs each page until a checker with fixed rules reports no faults, and no person looks at it",
+      "inEvidence": "A generated interface can pass automated accessibility checks and still hold violations that syntactic checkers cannot see",
+      "standing": "match",
+      "explanation": "The loop ends in the studied state, a page that passes the automated check. The repair steps before it do not let the checker see more.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "A chart whose alt text does not tell what the chart shows",
+      "inEvidence": "Semantic violations \"such as meaningless alt text\"",
+      "standing": "match",
+      "explanation": "\"Our latest numbers\" is present but carries no information about the chart, which is the violation that the claim names.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "A clean report does not exclude a fault of meaning",
+      "inEvidence": "Interfaces pass the check \"and still fail screen reader users\"",
+      "standing": "match",
+      "explanation": "Both say that a pass and a remaining barrier can occur together.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The checker tests code and colors against fixed rules",
+      "inEvidence": "The blind spot is that of syntactic checkers, with models of 2025 to 2026",
+      "standing": "match",
+      "explanation": "The words \"against fixed rules\" keep the lesson at the type of checker that the claim covers.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "The fault \"can still reach\" the users",
+      "inEvidence": "An interface \"can pass\" and still fail, at moderate grade",
+      "standing": "match",
+      "explanation": "Both texts state a possibility with \"can\".",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "observational",
+    "basis": "\"A 2026 analysis of 300 LLM-generated UIs, and a 2025 evaluation of ChatGPT and Claude output in which expert review found semantic structure barriers\""
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "A fault of meaning gets past the checker",
+      "inEvidence": "Syntactic checkers cannot see semantic violations",
+      "severity": "none",
+      "explanation": "The claim itself states what the checkers cannot see, and the question adds no other cause.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "One type of fault is possible after the loop",
+      "inEvidence": "541 violations across 300 UIs",
+      "severity": "none",
+      "explanation": "The question does not say that a given page has the fault.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "\"Which accessibility fault can still reach the users\"",
+      "inEvidence": "Violations occurred in the analyzed UIs",
+      "severity": "none",
+      "explanation": "The question asks what is possible, and gives no frequency.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "No single failure gets an explanation",
+      "inEvidence": "A count of violations over a set of UIs",
+      "severity": "none",
+      "explanation": "The player selects a fault that the check misses, and does not trace a failure back to a model.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "An unnamed agent and an unnamed rule-based checker",
+      "inEvidence": "Three commercial models, and ChatGPT and Claude in a second study",
+      "severity": "none",
+      "explanation": "The evidence covers several models, and the blind spot belongs to syntactic checkers as a type.",
+      "suggestedFix": ""
+    }
+  ]
+}

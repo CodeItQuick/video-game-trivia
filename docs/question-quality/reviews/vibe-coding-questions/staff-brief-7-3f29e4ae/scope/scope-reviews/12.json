@@ -1,0 +1,100 @@
+{
+  "questionKey": "fs5tVHW5/MrI",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "A leading commercial AI model of 2026, used by developers who write Chinese and English equally well.",
+      "inEvidence": "\"GPT-5, Gemini 2.5 Pro and DeepSeek V3.2\" in 2026, and commercial models near parity on a Verilog benchmark.",
+      "standing": "match",
+      "explanation": "The setup restricts the model to the group for which the claim reports only a slight English advantage.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "Requests for short functions, written in Chinese or in English, with the same content.",
+      "inEvidence": "\"Function-level benchmarks\" that compare the language of the request.",
+      "standing": "match",
+      "explanation": "\"Short functions\" fits the function level. The claim names Chinese for the 2024 models and \"a language other than English\" for the general finding, so Chinese is a case of it.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The share of functions that fail their tests.",
+      "inEvidence": "Accuracy, as pass@1.",
+      "standing": "match",
+      "explanation": "Failed tests are the complement of the pass rate that the benchmarks score.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "English gives no clear change in the failures.",
+      "inEvidence": "\"showed only a slight English advantage\", \"stayed near parity\".",
+      "standing": "match",
+      "explanation": "\"No clear change\" and \"almost equally well\" leave room for the slight advantage, so the answer does not deny it.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The model is a leading commercial one, and the developers are fluent in both languages.",
+      "inEvidence": "Older and open-source models lost more, and non-native students struggled to name programming terms.",
+      "standing": "match",
+      "explanation": "The setup excludes both limits that can change the answer: the weaker models and the weak English of the writer.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "The question asks which effect \"do you expect\".",
+      "inEvidence": "Grade moderate, few commercial models.",
+      "standing": "match",
+      "explanation": "An expectation with \"clear\" and \"almost\" fits a moderate finding.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "mixed",
+    "basis": "\"Function-level benchmarks\" for the models, and \"A 2024 study found non-native English speaking students could solve problems by prompting in their own language\""
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The change is not clear \"because the model handles both languages almost equally well\".",
+      "inEvidence": "The benchmarks change the language of the request and score the same tasks.",
+      "severity": "none",
+      "explanation": "The reason restates the near parity that the benchmarks measured, and adds no other mechanism.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "An expected effect on the functions of one group of developers.",
+      "inEvidence": "Average scores over benchmark tasks.",
+      "severity": "none",
+      "explanation": "\"Do you expect\" asks for the most probable result, not for a sure one.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "\"No clear change\" is the expectation.",
+      "inEvidence": "A slight English advantage.",
+      "severity": "none",
+      "explanation": "The answer does not say that English never helps.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "One in six functions fails, and the answer does not say why they fail.",
+      "inEvidence": "Benchmark differences between languages.",
+      "severity": "none",
+      "explanation": "The answer predicts the effect of a language change and gives no cause for a specific failed function.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "The result applies to \"a leading commercial AI model of 2026\".",
+      "inEvidence": "Three named 2026 models, plus commercial models on a Verilog benchmark.",
+      "severity": "none",
+      "explanation": "The setup does not extend the result to older, small or open-source models.",
+      "suggestedFix": ""
+    }
+  ]
+}

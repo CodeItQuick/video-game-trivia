@@ -1,0 +1,40 @@
+{
+  "questionKey": "qrFRyXkHgsh1",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Two generated prototypes have working screens. Which one needs more team effort on the way to production, and for what reason?",
+  "inferredObjective": "The player estimates production work from hidden requirements such as data separation and integrations, and not from the number of screens.",
+  "givenInformation": [
+    "Both prototypes came from prompts about screens, and all screens work.",
+    "App A has 20 screens and one customer company.",
+    "App B has 12 screens, 30 companies in one database and two connected systems.",
+    "The AI tool also writes the production code."
+  ],
+  "explanationOnly": [
+    "One company must not see the data of another company.",
+    "Orders need handling when another system fails or gets an order twice."
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "Separation of the data of 30 companies and reliable delivery of orders do not appear on a screen, so the prompts about screens did not cover them. The team must specify and test them.",
+  "confidence": 0.96,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    { "text": "The prompts covered only the screens.", "kind": "stated", "changesAnswer": false, "resolvedBy": "" },
+    { "text": "A shared database and links to other systems bring security and failure work.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "App A has no unusual hidden requirement.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "A working screen proves nothing about tenant separation or lost orders. Those parts still need design, review and tests.", "assumptions": ["Hidden requirements cost more than eight extra screens"], "contradictsScenario": false, "standing": "defensible", "reason": "The setup names two sources of such work for App B and none for App A.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Somebody must review generated code, and 20 screens produce more of it than 12.", "assumptions": ["Code volume follows the number of screens", "Review is the main cost"], "contradictsScenario": false, "standing": "wrong", "reason": "Screen code is the easy part to check, and App B also has integration and data access code that no screen count shows.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Each screen needs a usability test before real users depend on it.", "assumptions": ["User tests dominate the plan"], "contradictsScenario": false, "standing": "wrong", "reason": "The screens already work, and a data leak between companies is a larger open item than eight more screens.", "resolvedBy": "" },
+    { "answer": "D", "argument": "If the tool writes all code, the build effort of the team is about equal for both apps.", "assumptions": ["Code writing is the only work"], "contradictsScenario": false, "standing": "wrong", "reason": "The team still decides the requirements and verifies the result, and this differs between the apps.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [
+    { "word": "more work", "decidedBy": "The effort of the team before production, which follows from the described properties of each app", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [],
+  "verdict": "keep"
+}

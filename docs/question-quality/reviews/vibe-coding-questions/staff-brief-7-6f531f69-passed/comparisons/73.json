@@ -1,0 +1,9 @@
+{
+  "questionKey": "cjIxLkcJ6FXr",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "Both objectives ask the player to prefer a safeguard inside the assistant to one that waits for the user. The text tests this, because only one change works with no action from the student.",
+  "flags": [
+    { "kind": "no-knowledge", "explanation": "The blind review marks the question as answerable without knowledge. The goal is \"fewer wrong programs\", and \"shows only programs that pass\" promises exactly that, so a player does not need to know how beginners treat AI solutions.", "suggestedFix": "Give the automatic change a visible cost or a less direct wording, so that the player must know that beginners rarely check a solution before they prefer it to the button." }
+  ]
+}

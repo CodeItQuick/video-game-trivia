@@ -1,0 +1,100 @@
+{
+  "questionKey": "j5lK2d8lsmeh",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Sixty students who want to join a project.",
+      "inEvidence": "\"100 tertiary students\".",
+      "standing": "match",
+      "explanation": "The scenario uses students, which is the group of the correlation study. Results in computer science imply a course level at which that subject is taught.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "The students build small apps with an AI model, only through prompts.",
+      "inEvidence": "\"vibe coding performance\" of students.",
+      "standing": "match",
+      "explanation": "Work \"only through prompts\" is the practice that the claim calls vibe coding.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The performance in the prompt-only project, predicted from two sets of results.",
+      "inEvidence": "Correlations of \"CS achievement\" and \"writing skill\" with vibe coding performance.",
+      "standing": "match",
+      "explanation": "The predictors and the predicted performance agree with the measured ones.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Computer science results get more weight than writing results.",
+      "inEvidence": "\"programming knowledge outweighs writing\", r = .39 against r = .29.",
+      "standing": "match",
+      "explanation": "The order is the same. Writing keeps some weight, as its own correlation supports.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "Only the two results are available for the choice.",
+      "inEvidence": "One preregistered study of 100 students gives the order of the two effects.",
+      "standing": "match",
+      "explanation": "The setup keeps the choice inside the two predictors that were compared, and does not apply the order to professionals.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "Choose the ten who are \"likely to perform best\".",
+      "inEvidence": "Moderate grade and moderate correlations.",
+      "standing": "match",
+      "explanation": "The answer gives a relative weight and promises no result for the chosen students.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "mixed",
+    "basis": "\"CS achievement correlated at r = .39\" in a \"preregistered 2026 study of 100 tertiary students\", and \"a 2025 study that rewrote 164 HumanEval prompts at CEFR levels across several models\""
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The results are used to select students who are likely to do well.",
+      "inEvidence": "Correlations, with \"CS adding about twice the unique variance\".",
+      "severity": "none",
+      "explanation": "Selection needs prediction only. The question does not say that computer science study improves the performance.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "A weighting rule for a group of sixty candidates.",
+      "inEvidence": "Correlations across 100 students.",
+      "severity": "none",
+      "explanation": "The rule ranks a group by likelihood and makes no statement about one student.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "\"likely to perform best\".",
+      "inEvidence": "Moderate predictive strength.",
+      "severity": "none",
+      "explanation": "The setup keeps the likelihood in its own words.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "No failed task occurs.",
+      "inEvidence": "Performance differences between students and between prompts.",
+      "severity": "none",
+      "explanation": "The question is about a selection before the work starts.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "Students who build small apps.",
+      "inEvidence": "Tertiary students.",
+      "severity": "none",
+      "explanation": "The finding about students stays with students.",
+      "suggestedFix": ""
+    }
+  ]
+}

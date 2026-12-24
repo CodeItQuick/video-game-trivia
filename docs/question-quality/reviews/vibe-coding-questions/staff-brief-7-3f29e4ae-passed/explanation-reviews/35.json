@@ -1,0 +1,15 @@
+{
+  "explanationKey": "dORWTrQDOSBp",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "e",
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"Small parts stay in the range that this agent handles, and a check of each part finds an error before later results use it\" supports both halves of the marked answer.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The self-check, the three whole sheets, the most common figure and the check at the end are the displayed alternatives. The two studies are cited as research.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It gives a reason for the size of the parts (the range of the agent) and a reason for the time of the check (before later results use the error).", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A player who chose small parts with one final check reads \"A check at the end has no correct figure to compare with\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The text says it openly: \"This plan is practical advice, and the studies did not test it\". The two findings match the claim.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It gives the year, the 18 agents and \"GPT models\". The small problem statements of the second study do not change the plan, because the setup itself gives the limit of this agent.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns to keep requests small and to check each result before the next part depends on it.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup gives the two or three calculations that the agent does correctly, the dependent results and the unknown final figure. The explanation only uses them.", "suggestedFix": "" }
+  ]
+}

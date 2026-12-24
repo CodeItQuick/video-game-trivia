@@ -1,0 +1,13 @@
+{
+  "questionKey": "mjBu+Dvgk664",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "Both objectives explain why agreement between scripts that a parser accepts does not prove correct science. The answers are causes of a wrong result, so diagnosis fits.",
+  "flags": [
+    {
+      "kind": "no-knowledge",
+      "explanation": "The blind reviewer marked the question as answerable without knowledge. The question asks why the most frequent result can \"still be wrong\", and \"Most of the votes can come from scripts that describe wrong physics\" almost restates that. A player can pick it without the knowledge that a parser checks only the form.",
+      "suggestedFix": "Word the marked answer as the cause and not as the wrong result, for example that the parser checks the form of a script and not its physics."
+    }
+  ]
+}

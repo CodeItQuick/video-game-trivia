@@ -1,0 +1,15 @@
+{
+  "explanationKey": "HtwnTgFMW/e7",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "a",
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "The idle gaps between turns and the 16 minutes of turn time in two hours both support the wait for the developer.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The 12 turns, the 80 seconds and the two-hour session are the displayed numbers, and 16 and 8 minutes follow from them.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "The arithmetic is the reason: turns filled only 16 of about 120 minutes, so half of that time is a small saving.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "For the tool calls it says that they \"act inside a turn, and the turns did become shorter\", so they cannot explain the unchanged session.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The trace finding stands in its own two sentences. \"This team shows the same pattern\" then starts a calculation from the numbers of the setup.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It gives the year and the three products. The sample sizes do not change how a player uses the answer.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The last sentence says what to expect: a faster model does not shorten the time in which the agent waits for a message.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The turn times, the turn count, the session length and the definition of a turn with its tool calls are all in the setup.", "suggestedFix": "" }
+  ]
+}

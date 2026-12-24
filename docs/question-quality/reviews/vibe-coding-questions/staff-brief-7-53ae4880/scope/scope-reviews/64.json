@@ -1,0 +1,100 @@
+{
+  "questionKey": "DtHqSDeb6AzR",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Two shop owners who cannot program and who built booking apps from prompts.",
+      "inEvidence": "Non-technical users who build by vibe coding.",
+      "standing": "match",
+      "explanation": "\"Cannot program\" is the same group as \"non-technical users\".",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "The prototypes work in the preview of a cloud tool. After the release, the apps go offline and updates break the data connection.",
+      "inEvidence": "Good prototypes, then deployment and long-term maintenance, in cloud development environments of 2025 to 2026.",
+      "standing": "match",
+      "explanation": "The scenario moves from the prototype to the deployment and the maintenance, which are the two phases in the claim, and it uses a cloud tool.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The app is still in use after a year.",
+      "inEvidence": "Deployment and long-term maintenance depend on technical expertise.",
+      "standing": "match",
+      "explanation": "A year of use after repeated faults is an example of long-term maintenance.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Regular work by a developer keeps the app alive.",
+      "inEvidence": "Maintenance \"stays dependent on technical expertise\".",
+      "standing": "match",
+      "explanation": "A developer supplies the expertise on which the maintenance depends, so the direction is the same.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The type of evidence is not named.",
+      "inEvidence": "A survey of 85 users with 39 interviews, a hackathon and one first-person account.",
+      "standing": "match",
+      "explanation": "The limits do not favor another option. A player who learns to plan for a developer applies the claim in its own situation.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "\"most likely explains\"",
+      "inEvidence": "Moderate grade.",
+      "standing": "match",
+      "explanation": "The question asks for the most probable explanation and does not say that it is the only one.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "observational",
+    "basis": "\"A 2026 survey of 85 users with 39 interviews, a 2025 hackathon, and a 2026 first-person account\""
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The work of the developer \"most likely explains\" why app A is still in use.",
+      "inEvidence": "A dependence on technical expertise that surveys, interviews and accounts report. No study compared apps with and without a developer.",
+      "severity": "minor",
+      "explanation": "\"Explains why\" gives a cause, and the design does not test one. But the claim says that maintenance is \"dependent on technical expertise\", so a player who learns the exact finding also plans for a developer.",
+      "suggestedFix": "Ask \"Which step of owner A agrees best with what users report about apps that stay in use?\""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "One owner and one app, with \"most likely\".",
+      "inEvidence": "A pattern among non-technical users.",
+      "severity": "none",
+      "explanation": "The question asks for the most likely explanation of the case and does not make it certain.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "One app fails and one app survives, and the reason is \"most likely\".",
+      "inEvidence": "Maintenance depends on expertise, with no rate of survival.",
+      "severity": "none",
+      "explanation": "The question does not say that each app without a developer fails, or that a developer always saves an app.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The question explains the survival of an app, and not a failed task of a model.",
+      "inEvidence": "Survey, interviews and accounts, with no benchmark or corpus.",
+      "severity": "none",
+      "explanation": "No measured difference across tasks is used to explain a single failure.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "Small shop owners with one cloud tool.",
+      "inEvidence": "Non-technical users of cloud development environments.",
+      "severity": "none",
+      "explanation": "The scenario stays with the users and the type of tool that were studied.",
+      "suggestedFix": ""
+    }
+  ]
+}

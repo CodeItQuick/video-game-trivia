@@ -1,0 +1,452 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "staff.ts",
+  "seed": "1798128323937",
+  "questions": [
+    {
+      "position": 50,
+      "questionKey": "bBBY7hToJXOe",
+      "slots": {
+        "A": "b",
+        "B": "c",
+        "C": "a",
+        "D": "e"
+      },
+      "correct": "B",
+      "tags": [
+        "Whole-App Generation",
+        "Visual Effects"
+      ],
+      "intent": {
+        "learningObjective": "Choose the problem to reserve time for when an agent delivers a polished website that must keep data.",
+        "assessmentType": "practical-application",
+        "intendedAudience": "an experienced developer who takes over a website from an AI agent",
+        "requiredKnowledge": [
+          "that a page can react to a click without a server",
+          "what a backend and a database do"
+        ],
+        "essentialContext": [
+          "an agent built the site from one request",
+          "only the look and the reaction of the buttons are known",
+          "registrations must not get lost"
+        ],
+        "misconceptionTested": "a website with finished screens has a working backend, and only rare cases, load and security remain",
+        "evidenceClaimIds": [
+          "vibe_coding-44"
+        ],
+        "distractors": [
+          {
+            "optionId": "a",
+            "misconception": "The normal registration works, because the pages look finished.",
+            "whyPlausible": "In a project that people build by hand, rare cases are often the last open work.",
+            "whyIncorrect": "Nobody saw a stored registration, and agents tend to leave out the storage.",
+            "isInvented": true
+          },
+          {
+            "optionId": "b",
+            "misconception": "A polished site is complete, and only its behavior under load is unknown.",
+            "whyPlausible": "Course registrations do often arrive at the same time.",
+            "whyIncorrect": "Load on the server matters only after a server part for the registrations exists.",
+            "isInvented": true
+          },
+          {
+            "optionId": "e",
+            "misconception": "Security gaps are the main open work in each generated website.",
+            "whyPlausible": "Generated code does often contain security flaws.",
+            "whyIncorrect": "The aim here is that no registration gets lost, and a safe login does not store one.",
+            "isInvented": true
+          }
+        ]
+      }
+    },
+    {
+      "position": 52,
+      "questionKey": "zQIM4DeiviWx",
+      "slots": {
+        "A": "a",
+        "B": "c",
+        "C": "b",
+        "D": "e"
+      },
+      "correct": "B",
+      "tags": [
+        "Checking Unread Code",
+        "Hands-On Editing"
+      ],
+      "intent": {
+        "learningObjective": "Predict what a general statement such as \"I checked the tool\" covers when people build from prompts.",
+        "assessmentType": "prediction",
+        "intendedAudience": "an experienced developer who sets release rules for tools that are built from prompts",
+        "requiredKnowledge": [
+          "the difference between a run of a tool, a code review and a test"
+        ],
+        "essentialContext": [
+          "the builders can read code",
+          "the builders work like most people who build from prompts",
+          "the form does not define the check"
+        ],
+        "misconceptionTested": "builders who can read code read at least the changed or the risky code before a release",
+        "evidenceClaimIds": [
+          "vibe_coding-06"
+        ],
+        "distractors": [
+          {
+            "optionId": "a",
+            "misconception": "Builders who can read code read at least the last change, because it is short.",
+            "whyPlausible": "Professional teams review each change before a release.",
+            "whyIncorrect": "People who build from prompts rarely analyze the generated code.",
+            "isInvented": true
+          },
+          {
+            "optionId": "b",
+            "misconception": "Builders skip most of the code but read the parts where a fault is expensive.",
+            "whyPlausible": "An experienced developer with little time does read the risky parts first.",
+            "whyIncorrect": "The usual check is a run of the app, and not a selection of code to read.",
+            "isInvented": true
+          },
+          {
+            "optionId": "e",
+            "misconception": "Builders protect the main functions with tests before a release.",
+            "whyPlausible": "People who can read code often know how to write a test.",
+            "whyIncorrect": "People who build from prompts often skip quality assurance such as tests.",
+            "isInvented": true
+          }
+        ]
+      }
+    },
+    {
+      "position": 54,
+      "questionKey": "N6Iyq4kcn5ON",
+      "slots": {
+        "A": "b",
+        "B": "a",
+        "C": "e",
+        "D": "c"
+      },
+      "correct": "D",
+      "tags": [
+        "Checking Unread Code",
+        "Intermediate Tables"
+      ],
+      "intent": {
+        "learningObjective": "Choose the information that a review tool needs for the way analysts check a generated analysis.",
+        "assessmentType": "practical-application",
+        "intendedAudience": "an experienced developer who builds tools for data analysts",
+        "requiredKnowledge": [
+          "that an analysis script makes tables between its steps",
+          "what a unit test is"
+        ],
+        "essentialContext": [
+          "the tool shows the request, the script and the final numbers",
+          "the analysts read the scripts easily",
+          "the analysts leave the tool to finish a check"
+        ],
+        "misconceptionTested": "analysts check a generated analysis as developers review code, with the code and its tests",
+        "evidenceClaimIds": [
+          "vibe_coding-72"
+        ],
+        "distractors": [
+          {
+            "optionId": "a",
+            "misconception": "A check of generated code fails mostly because the reader does not understand the code.",
+            "whyPlausible": "An explanation does help a person who finds the code hard to read.",
+            "whyIncorrect": "These analysts read the scripts easily, and an explanation shows no data.",
+            "isInvented": true
+          },
+          {
+            "optionId": "b",
+            "misconception": "Analysts check a script by a comparison with another generated script.",
+            "whyPlausible": "Two independent solutions with different results do show that one of them is wrong.",
+            "whyIncorrect": "The observed analysts compared results with values that they already knew, and they inspected tables.",
+            "isInvented": true
+          },
+          {
+            "optionId": "e",
+            "misconception": "Analysts use unit tests to check an analysis, as developers do for an application.",
+            "whyPlausible": "Tests are the usual evidence in a review of application code.",
+            "whyIncorrect": "The observed checks of analysts were about the data and the code of the analysis.",
+            "isInvented": true
+          }
+        ]
+      }
+    },
+    {
+      "position": 75,
+      "questionKey": "TZysmuRpMOTc",
+      "slots": {
+        "A": "c",
+        "B": "e",
+        "C": "b",
+        "D": "a"
+      },
+      "correct": "A",
+      "tags": [
+        "Checking Unread Code",
+        "Limits of a Test"
+      ],
+      "intent": {
+        "learningObjective": "Distinguish a better chance to find errors from a lower number of errors made by the AI.",
+        "assessmentType": "evidence-interpretation",
+        "intendedAudience": "a staff developer who guides the use of AI tools",
+        "requiredKnowledge": [
+          "what a comparison of two displays in random order shows"
+        ],
+        "essentialContext": [
+          "each person used both displays in random order",
+          "both displays contained equally many errors",
+          "people found more errors with the steps on average"
+        ],
+        "misconceptionTested": "visible steps show that the AI analysis itself is more correct",
+        "evidenceClaimIds": [
+          "vibe_coding-71"
+        ],
+        "distractors": [
+          {
+            "optionId": "a",
+            "misconception": "A comparison of two displays shows only a link and no effect of the display.",
+            "whyPlausible": "Many studies in this field show a correlation and no cause.",
+            "whyIncorrect": "The order was random and the analyses were comparable, so the display explains the difference.",
+            "isInvented": true
+          },
+          {
+            "optionId": "b",
+            "misconception": "The test says something about steps and nothing about raw code.",
+            "whyPlausible": "The result is reported as an advantage of the steps.",
+            "whyIncorrect": "The result compares the two, so fewer errors found in raw code means that some were harder to notice there.",
+            "isInvented": true
+          },
+          {
+            "optionId": "e",
+            "misconception": "A person who uses two displays always checks better with the second one, so the test cannot exclude practice.",
+            "whyPlausible": "People do often improve during a test.",
+            "whyIncorrect": "The order was random, so neither display had the advantage of the second place.",
+            "isInvented": true
+          }
+        ]
+      }
+    },
+    {
+      "position": 78,
+      "questionKey": "pjsnqNjQalGp",
+      "slots": {
+        "A": "a",
+        "B": "b",
+        "C": "e",
+        "D": "c"
+      },
+      "correct": "D",
+      "tags": [
+        "Iteration & Repair",
+        "Edit or Prompt"
+      ],
+      "intent": {
+        "learningObjective": "Interpret a different choice of repair by the place of the fault in the prompt or in the code.",
+        "assessmentType": "evidence-interpretation",
+        "intendedAudience": "a staff developer who teaches beginners to work with AI tools",
+        "requiredKnowledge": [
+          "that a program can follow a prompt exactly and still be wrong",
+          "what a random order excludes"
+        ],
+        "essentialContext": [
+          "each student repaired both programs in random order",
+          "the prompt of program 1 is correct",
+          "program 2 does what its prompt says and is wrong",
+          "both programs have equally simple code"
+        ],
+        "misconceptionTested": "beginners choose between code and prompt by practice, difficulty or trust, and not by the place of the fault",
+        "evidenceClaimIds": [
+          "vibe_coding-61"
+        ],
+        "distractors": [
+          {
+            "optionId": "a",
+            "misconception": "Beginners move from code edits to prompts as they get practice with the AI.",
+            "whyPlausible": "People do often use a new tool more after some practice.",
+            "whyIncorrect": "The order was random, so many students repaired program 2 first.",
+            "isInvented": true
+          },
+          {
+            "optionId": "b",
+            "misconception": "Beginners use the prompt when the code is too hard for them.",
+            "whyPlausible": "A person who cannot follow the code has only the prompt to change.",
+            "whyIncorrect": "Both programs had equally simple code.",
+            "isInvented": true
+          },
+          {
+            "optionId": "e",
+            "misconception": "A change of the prompt shows more trust in the AI than an edit of the code.",
+            "whyPlausible": "A new prompt does leave the work on the code to the AI.",
+            "whyIncorrect": "Both programs came from the AI and were wrong, so nothing gives a reason for more trust in one case.",
+            "isInvented": true
+          }
+        ]
+      }
+    },
+    {
+      "position": 89,
+      "questionKey": "f8uhMqKWrEd5",
+      "slots": {
+        "A": "e",
+        "B": "a",
+        "C": "c",
+        "D": "b"
+      },
+      "correct": "C",
+      "tags": [
+        "Checking Unread Code",
+        "Novice Habits"
+      ],
+      "intent": {
+        "learningObjective": "Choose a check that fits beginners who rarely verify the code of an assistant.",
+        "assessmentType": "practical-application",
+        "intendedAudience": "a staff engineer who decides how teams use AI tools",
+        "requiredKnowledge": [
+          "what an automated test is"
+        ],
+        "essentialContext": [
+          "the users are students in a first programming course",
+          "the wrong programs run without an error",
+          "the feature must fit the usual habits of beginners with an assistant"
+        ],
+        "misconceptionTested": "beginners check the code of an assistant when a test is easy to run",
+        "evidenceClaimIds": [
+          "vibe_coding-45"
+        ],
+        "distractors": [
+          {
+            "optionId": "a",
+            "misconception": "Beginners test a program if one click is enough.",
+            "whyPlausible": "Less effort often makes people use a tool more.",
+            "whyIncorrect": "The student must still decide to check, and beginners rarely do this with returned code.",
+            "isInvented": true
+          },
+          {
+            "optionId": "b",
+            "misconception": "Beginners do not check the code only because they do not know how.",
+            "whyPlausible": "Students in a first course know little about tests.",
+            "whyIncorrect": "A page checks no program, and it helps only a student who decides to test.",
+            "isInvented": true
+          },
+          {
+            "optionId": "e",
+            "misconception": "Tests that come with the code get used.",
+            "whyPlausible": "The tests are ready, and the student already has them in the chat.",
+            "whyIncorrect": "The student must run the tests, and beginners often hand in the solution without this step.",
+            "isInvented": true
+          }
+        ]
+      }
+    },
+    {
+      "position": 90,
+      "questionKey": "aqo+igsHa8Fw",
+      "slots": {
+        "A": "c",
+        "B": "b",
+        "C": "a",
+        "D": "e"
+      },
+      "correct": "A",
+      "tags": [
+        "Checking Unread Code",
+        "Automated Limits"
+      ],
+      "intent": {
+        "learningObjective": "Choose the sample that tests whether a clean accessibility report is enough for the release of a generated page.",
+        "assessmentType": "practical-application",
+        "intendedAudience": "a staff engineer who decides how teams use AI tools",
+        "requiredKnowledge": [
+          "what an automated checker is",
+          "what a random sample is"
+        ],
+        "essentialContext": [
+          "the rule releases the pages without reports",
+          "the pages with reports get a repair",
+          "the expert can test only 20 pages"
+        ],
+        "misconceptionTested": "the pages with reports hold the accessibility risk, and a page without reports needs no test",
+        "evidenceClaimIds": [
+          "vibe_coding-73"
+        ],
+        "distractors": [
+          {
+            "optionId": "a",
+            "misconception": "An expert is most useful on the pages with the most reported faults.",
+            "whyPlausible": "For a repair plan, the worst pages are a sensible start.",
+            "whyIncorrect": "The rule does not release these pages, so they do not show whether a release is safe.",
+            "isInvented": true
+          },
+          {
+            "optionId": "b",
+            "misconception": "A test of the reported faults shows whether the checker can be trusted.",
+            "whyPlausible": "It does show how many of the reports are correct.",
+            "whyIncorrect": "The danger of the rule is a fault without a report, and this sample leaves out those pages.",
+            "isInvented": true
+          },
+          {
+            "optionId": "e",
+            "misconception": "A sample from all items is always the best evidence.",
+            "whyPlausible": "A random sample of everything is the right choice for the fault rate of all the pages.",
+            "whyIncorrect": "The rule concerns only the 140 pages, and part of this sample falls outside them.",
+            "isInvented": true
+          }
+        ]
+      }
+    },
+    {
+      "position": 91,
+      "questionKey": "mjBu+Dvgk664",
+      "slots": {
+        "A": "c",
+        "B": "e",
+        "C": "a",
+        "D": "b"
+      },
+      "correct": "A",
+      "tags": [
+        "Checking Unread Code",
+        "Scientific Review"
+      ],
+      "intent": {
+        "learningObjective": "Diagnose why a vote among generated scripts that the parser accepts can give a wrong scientific result.",
+        "assessmentType": "diagnosis",
+        "intendedAudience": "a staff engineer who decides how teams use AI tools",
+        "requiredKnowledge": [
+          "that a parser checks the form of a script"
+        ],
+        "essentialContext": [
+          "the simulation is complex",
+          "the only check of the scripts is the parser",
+          "the plan trusts the most frequent result"
+        ],
+        "misconceptionTested": "most generated scripts that the parser accepts are correct, so their common result is safe",
+        "evidenceClaimIds": [
+          "vibe_coding-74"
+        ],
+        "distractors": [
+          {
+            "optionId": "a",
+            "misconception": "The danger lies in the scripts that the parser removed from the count.",
+            "whyPlausible": "Missing data does distort many counts.",
+            "whyIncorrect": "Seven scripts are few beside 73, and the unknown physics of the 73 stays unknown with them.",
+            "isInvented": true
+          },
+          {
+            "optionId": "b",
+            "misconception": "Random differences between runs are the main danger for a simulation result.",
+            "whyPlausible": "Simulations with random start values do give slightly different numbers.",
+            "whyIncorrect": "Slight differences do not turn correct physics into a wrong common result.",
+            "isInvented": true
+          },
+          {
+            "optionId": "e",
+            "misconception": "A larger number of generated scripts makes the common result correct.",
+            "whyPlausible": "A larger sample does make many estimates more exact.",
+            "whyIncorrect": "If most scripts have wrong physics, more scripts of the same kind repeat the problem.",
+            "isInvented": true
+          }
+        ]
+      }
+    }
+  ]
+}

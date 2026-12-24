@@ -1,0 +1,40 @@
+{
+  "questionKey": "fs5tVHW5/MrI",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Bilingual developers prompt a top 2026 model in Chinese for short functions. Will a switch to English prompts change the failure rate?",
+  "inferredObjective": "The player knows that the language gap of leading models is small between major languages for simple code tasks, and does not impose a useless prompt rule.",
+  "givenInformation": [
+    "The developers write both languages equally well.",
+    "The model is a leading commercial model of 2026.",
+    "The tasks are short functions.",
+    "The requests are in Chinese now.",
+    "One in six functions fails its tests."
+  ],
+  "explanationOnly": [
+    "The multilingual code benchmark that measured the gap",
+    "The larger gap for older models, small models and languages with little training text"
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "Chinese has a large share of training text, and leading models score close to equal in Chinese and English on short functions. The developers also lose no precision in either language, so the failures have other causes.",
+  "confidence": 0.86,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    { "text": "Leading models of 2026 have almost equal code results for Chinese and English prompts.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The developers express a request with equal quality in both languages.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The question asks about any model, including older or small ones, where English prompts help more.", "answer": "B", "removedByText": true, "resolvedBy": "The setup names a leading commercial model of 2026." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The model reads both languages well, the tasks are short, and the writers are fluent in both, so nothing remains that English repairs.", "assumptions": ["The gap between the two languages is small for this class of model."], "contradictsScenario": false, "standing": "defensible", "reason": "Published multilingual results for strong models show small differences for Chinese, and the setup removes the skill of the writer as a cause.", "resolvedBy": "" },
+    { "answer": "B", "argument": "English dominates web text and code comments, so a model must understand English requests best.", "assumptions": ["The share of training text gives a proportional gap in results."], "contradictsScenario": false, "standing": "wrong", "reason": "The premise is true, but Chinese has enough training text for a leading model, so the gap is too small for a clear decrease.", "resolvedBy": "" },
+    { "answer": "C", "argument": "People reason best in the language in which they plan, and a translation step can lose details.", "assumptions": ["The developers plan in Chinese and lose detail in English."], "contradictsScenario": true, "standing": "wrong", "reason": "The setup says that they write both languages equally well.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Library names and keywords are English, so an English request matches the code more exactly.", "assumptions": ["Chinese requests use inexact words for programming terms."], "contradictsScenario": false, "standing": "wrong", "reason": "Chinese developers have settled terms and can keep English identifiers in a Chinese request.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [],
+  "verdict": "keep"
+}

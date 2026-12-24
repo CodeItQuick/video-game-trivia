@@ -1,0 +1,7 @@
+{
+  "questionKey": "AojnoJ8Uy0mP",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "Both objectives ask the player to explain a higher start rate by the machine: the build machine already holds dependencies that a clean machine lacks. The question gives equal code and equal start steps and asks which test detail explains the 17 additional apps, so it tests this diagnosis. The answers are causes, which fits the type diagnosis.",
+  "flags": []
+}

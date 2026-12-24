@@ -1,0 +1,820 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "staff.ts",
+  "questions": [
+    {
+      "position": 46,
+      "questionKey": "P2DUuMCS7FK6",
+      "explanationKey": "jaBNlKr+J8XU",
+      "setup": "A clinician with little coding experience built an inventory app with an AI tool. The clinician published a report: \"The app meets all eight requirements after 13 hours of work.\" Each requirement describes something that a user can see on the screen.",
+      "question": "Which fact, if true, gives the best reason to doubt the \"all eight\" in the report?",
+      "correctAnswer": "The clinician was the only person who judged the app",
+      "wrongAnswers": {
+        "a": "The clinician did not read the code that the AI tool wrote",
+        "b": "The AI tool needed many corrections before the app was ready",
+        "e": "The clinician had no help from a developer during the build"
+      },
+      "explanation": "In a 2026 case report, a clinician with little coding experience built an inventory app that met all eight requirements in about 13 hours. The builder wrote and evaluated this report. A person who judges their own app knows what it is meant to do, so a weak result can pass as a success. Unread code is a real risk for later work. But these requirements are visible on the screen, so a person can judge them without the code. Many corrections change the effort and not the final state. A build without a developer is the point of the report, and it does not make the count wrong. The report still shows that such a build is possible. Ask who judged the result before you use the number.",
+      "evidence": [
+        {
+          "claimId": "vibe_coding-31",
+          "claim": "Domain experts with little or no coding experience can build working single-purpose tools quickly: an omics analysis platform in under 10 minutes and four prompts, and a clinical inventory app meeting all eight requirements in about 13 hours",
+          "grade": "moderate",
+          "boundary": "2026 case reports written by the builders, one with Claude Code on Claude Sonnet 4.6. Self-evaluated, narrow scope, and silent on long-term upkeep"
+        }
+      ]
+    },
+    {
+      "position": 47,
+      "questionKey": "8CDjpWtiC4DJ",
+      "explanationKey": "isEzNnFlpR8p",
+      "setup": "Two developers add the same feature, each with a coding agent. Developer A types almost no code. She chooses the data model first, and she sends back each change that does not fit it. Developer B types half of the code. For the other half, he keeps the structure that the agent chose, because the tests pass.",
+      "question": "Who works more like most experienced professional developers work with agents, and why?",
+      "correctAnswer": "Developer A, because she decides how the feature is built",
+      "wrongAnswers": {
+        "a": "Developer B, because he still writes much of the code himself",
+        "b": "Developer B, because he lets the tests judge the agent",
+        "e": "Developer A, because she leaves the typing to the agent"
+      },
+      "explanation": "Field observations of 13 experienced developers and a survey of 99, all in 2025, found that most of them do not vibe code with agents. They keep control of design and implementation, and they use their expertise to steer the agent. Developer A does this, although the agent types almost everything. Developer B types more, but the agent decides the structure of half of the feature. So the share of typed code does not show who has control. Passed tests check behavior, and they do not make the design decision for the developer. A 2025 interview study also placed developers on a continuum from delegation to co-creation.",
+      "evidence": [
+        {
+          "claimId": "vibe_coding-39",
+          "claim": "Experienced professional developers mostly do not vibe code with agents: they keep control of design and implementation, and use their expertise to steer the agent",
+          "grade": "moderate",
+          "boundary": "Field observations of 13 and a survey of 99 experienced developers using agents in 2025, with a 2025 interview study placing developers on a continuum from delegation to co-creation. Models not named"
+        }
+      ]
+    },
+    {
+      "position": 48,
+      "questionKey": "BwHDhtnaaiPD",
+      "explanationKey": "0Ti/2nSySpaX",
+      "setup": "Two students do not study computer science. Each builds the same small web app with ChatGPT in the same time. Student A uses ChatGPT each day and writes very clear texts. Student B seldom uses ChatGPT and writes average texts, but knows some programming.",
+      "question": "Which student is more likely to finish a working app, and for which reason?",
+      "correctAnswer": "Student B, because programming knowledge helps to form usable requests",
+      "wrongAnswers": {
+        "a": "Student A, because clear texts are what ChatGPT needs most",
+        "b": "Student A, because daily use teaches how to get good replies",
+        "e": "Neither student, because ChatGPT divides the work for both of them"
+      },
+      "explanation": "In a 2025 study of 36 students from other subjects, technical expertise predicted success, and AI familiarity and communication skill did not. In another study, learners without programming knowledge could not turn a task into requests that the model could act on. So student B has the better chance. Clear texts and daily use seem to be the natural advantage with a chat tool. But they do not tell a person which parts an app needs. ChatGPT can propose parts, but the person still decides what to request. The studies are small and used the ChatGPT versions of their time, so this is a tendency and not a rule for each student.",
+      "evidence": [
+        {
+          "claimId": "vibe_coding-68",
+          "claim": "The ability to break a task into parts predicts success when building with an LLM: a computational thinking score predicted who could develop software with ChatGPT, and learners without programming knowledge could not turn a task into requests the model could act on",
+          "grade": "moderate",
+          "boundary": "A 2023 experiment with ChatGPT of that year, which its authors call limited, a 2024 quasi-experiment with 50 learners and ChatGPT, and a 2025 study of 36 non-major students in which technical expertise, not AI familiarity or communication skill, predicted success. Complements `-04`"
+        }
+      ]
+    },
+    {
+      "position": 49,
+      "questionKey": "L8T4IS1/6nEW",
+      "explanationKey": "aTYwQHXSAZcm",
+      "setup": "A teacher reads the ChatGPT logs of 120 students. Messages in which a student evaluates a reply or reflects on their own work are rare. The teacher concludes: \"Most students use the replies without a check.\"",
+      "question": "Which missing information does the teacher need most to test this conclusion?",
+      "correctAnswer": "What the students did with the replies outside ChatGPT",
+      "wrongAnswers": {
+        "a": "How many messages each student sent to ChatGPT",
+        "b": "How many of the replies contained an error",
+        "e": "What grades the students received for their work"
+      },
+      "explanation": "A 2025 study of 2,376 ChatGPT interactions from 120 students found that reflection and evaluation were rare in the logs. A log shows what a student typed to ChatGPT. A student who tests a reply or compares it with a book can do so without a message. So the teacher needs to see the work outside the chat. The number of messages shows how much each student used the tool, and not what happened to a reply. The number of errors shows the need for a check, and not that a check took place. A good or a bad grade is possible with and without a check. The rare messages are still a reason to look closer.",
+      "evidence": [
+        {
+          "claimId": "vibe_coding-85",
+          "claim": "Planning before prompting marks the students who succeed with an AI coding assistant: high-resilience students planned significantly more and worked in a reflective cycle, high computational-thinking students used the assistant to understand code, and struggling students used it reactively for answers",
+          "grade": "moderate",
+          "boundary": "50 senior students in 2025, 52 eighth graders with an AI coding assistant in 2026, and 21 observed novices with 2023 tools. A 2025 log study of 2,376 ChatGPT interactions from 120 students found reflection and evaluation rare. Models mostly not named. Complements `-68`"
+        }
+      ]
+    },
+    {
+      "position": 53,
+      "questionKey": "Ew2kWt1nVmZy",
+      "explanationKey": "N3OffJ40whud",
+      "setup": "A doctor used an AI tool to build an app that calculates doses of a medicine. The AI tool also wrote 78 tests. Each test compares one calculated dose with an expected dose, and all 78 pass. A second doctor has one day to review the app.",
+      "question": "How does the second doctor find wrong doses that these 78 tests accept?",
+      "correctAnswer": "Work out the 78 doses again from the medical guideline",
+      "wrongAnswers": {
+        "a": "Ask the AI tool for more tests and run them all",
+        "b": "Use the app for typical patients and note each strange dose",
+        "e": "Measure which parts of the code the 78 tests never run"
+      },
+      "explanation": "A passed test shows that the app and the expected value agree. If both are wrong in the same way, the test passes. In a 2026 case report, an app that a clinician built passed all 78 automated cases. Independent review still corrected 17 expected results. Only a source outside the app and its tests, such as the guideline, shows that an expected dose is wrong. More tests from the same tool can repeat the same wrong value. A wrong dose often looks plausible, so a doctor who waits for a strange dose can miss it. A measure of the code that no test runs finds gaps. The wrong doses in question are in cases that the tests do run.",
+      "evidence": [
+        {
+          "claimId": "vibe_coding-19",
+          "claim": "The most consequential defects in deployed AI-built tools are silent: plausible but incomplete or incorrect outputs, not crashes",
+          "grade": "moderate",
+          "boundary": "Two 2026 single-case reports. A clinician-built app passed all 78 automated cases and scored 92 on usability, yet independent review corrected 17 expected results and found a privacy breach. A research catalog built with a coding agent failed silently. Models not named"
+        }
+      ]
+    },
+    {
+      "position": 55,
+      "questionKey": "oKwDpyFE/KLT",
+      "explanationKey": "ejRbIbRLmmqo",
+      "setup": "An AI model writes several SQL queries for each request, and your app runs the first one. In a trial, office workers who cannot read SQL picked one query by its result on small example data. Database experts also picked. In 75 of 100 requests, the worker and the experts picked the same query.",
+      "question": "Which number do you compare with the 75 to decide if the workers improve the app?",
+      "correctAnswer": "The number of requests for which the experts pick the first query",
+      "wrongAnswers": {
+        "a": "The number of requests for which two experts pick the same query",
+        "b": "The number of requests for which the workers feel sure of their pick",
+        "e": "The number of requests for which trained workers agree with the experts"
+      },
+      "explanation": "Today the app runs the first query of the model. The workers improve the app only if their picks agree with the experts more often than the first query does. Agreement between two experts shows how high the number can go, and not what the app does today. A feeling of certainty does not show a correct pick. Trained workers show the value of a course, and not the value of the present picks. In a 2022 study, non-programmers chose between SQL programs from a model by their outputs on chosen inputs. They matched expert annotators at 75 percent accuracy. So people can judge queries that they cannot read, and each app still needs its own comparison.",
+      "evidence": [
+        {
+          "claimId": "vibe_coding-75",
+          "claim": "Checking behavior on concrete inputs lets people judge programs they cannot read: non-programmers choosing between the outputs of candidate SQL programs on chosen inputs matched expert annotators at 75 percent accuracy",
+          "grade": "moderate",
+          "boundary": "A 2022 text-to-SQL study with Codex candidates, and a 2025 study of 18 users in which tests generated from prompt constraints and shown visually improved detection of issues in LLM data-wrangling scripts"
+        }
+      ]
+    },
+    {
+      "position": 56,
+      "questionKey": "JnyjCz8uvuoL",
+      "explanationKey": "3yizSDkBapLb",
+      "setup": "Beginners write prompts for small programs, and an AI model writes the code. If a program fails, they add details to the same prompt. All tasks of the course are equally hard. In each task, the final prompt is more precise than the first one. The teacher says: \"They learn to write better prompts.\"",
+      "question": "Which comparison tests what the teacher says about the prompts?",
+      "correctAnswer": "The success of the first prompts in an early and a late task",
+      "wrongAnswers": {
+        "a": "The success of the first and the final prompts in the same task",
+        "b": "The length of the final prompts in an early and a late task",
+        "e": "The success of the final prompts of strong and weak students"
+      },
+      "explanation": "A more precise final prompt shows that a student added details after a failure. It does not show that the student starts the next task with more skill. The first prompt of a task comes before any failed result, so an early and a late first prompt show a change in skill. First and final prompts of one task show the effect of the failed attempts. More length is not more quality. Strong and weak students show a difference between people, and not a change over time. A study followed 120 beginning coders with a code model of 2023. They kept extending failing prompts, and their prompting did not improve during the study.",
+      "evidence": [
+        {
+          "claimId": "vibe_coding-88",
+          "claim": "When a generated program is wrong, novices add detail to the request instead of starting over or reading the code: beginners kept extending a failing prompt even when a fresh one would have worked better, and students whose prompts failed clarified their intent instead of tracing the code or the failing tests",
+          "grade": "moderate",
+          "boundary": "120 beginning coders with a code model of 2023, whose prompting did not improve during the study, and more than 900 CS1 students with GPT-4o mini in 2026. `-61` holds the choice between editing and re-prompting by bug source"
+        }
+      ]
+    },
+    {
+      "position": 57,
+      "questionKey": "hd7eGwoZINwu",
+      "explanationKey": "WriyzMKZCOV2",
+      "setup": "Students built one app with an AI tool. The log holds 100 prompts, and 60 of them ask the tool to repair a fault. The other 40 prompts each ask for one new feature. A colleague concludes: \"The tool built most of the features with a fault.\"",
+      "question": "Which pattern in the log is a reason to reject the conclusion about the features?",
+      "correctAnswer": "Most repair prompts come in long series about the same fault",
+      "wrongAnswers": {
+        "a": "Most repair prompts come after the last request for a feature",
+        "b": "Most repair prompts are shorter than the requests for a feature",
+        "e": "Most repair prompts are about the layout and not the function"
+      },
+      "explanation": "The 60 prompts count requests, and not faults. If one fault takes many prompts, a few features with a fault can fill most of the log. Late repairs still belong to features that had a fault. A short prompt can report a real fault. A layout fault is also a fault of the feature. In a 2025 study of 19 students on Replit, 61 percent of the prompts were debugging requests. In 11,579 sessions of Cursor and GitHub Copilot, change and debugging continued over consecutive turns. So plan many prompts for repair, but do not read their share as the share of features with a fault.",
+      "evidence": [
+        {
+          "claimId": "vibe_coding-92",
+          "claim": "Most prompting in a vibe coding session is repair, not new features: 61 percent of students' prompts on Replit were debugging requests, and in IDE chat sessions modification and debugging persisted across consecutive turns once the opening turns had framed the task",
+          "grade": "moderate",
+          "boundary": "19 students thinking aloud on Replit in 2025, and 11,579 Cursor and GitHub Copilot sessions from 2025 to 2026. Models not named"
+        }
+      ]
+    },
+    {
+      "position": 59,
+      "questionKey": "QlLOnPF/CfVF",
+      "explanationKey": "RmycPaBmLY6r",
+      "setup": "In a trial, 26 developers build a complex web app with ChatGPT. Twelve give up ChatGPT early, and 14 use it to the end. The 12 got six unhelpful replies each on average, and the 14 got eight. A colleague says: \"Unhelpful replies do not make people give up.\"",
+      "question": "Which further number makes the six and the eight comparable?",
+      "correctAnswer": "The average number of all replies in each group",
+      "wrongAnswers": {
+        "a": "The average years of web experience in each group",
+        "b": "The average length of an unhelpful reply in each group",
+        "e": "The average number of finished features in each group"
+      },
+      "explanation": "A person who uses ChatGPT to the end gets more replies of each kind than a person who stops early. So the six can be most of the replies of one group. The eight can be a small part of the replies of the other. The number of all replies turns both counts into shares. Experience can be a second reason to give up, but it does not correct the counts. Neither does the length of a reply or the number of features. In a 2024 study of a complex web task, 17 of 26 participants abandoned ChatGPT. Unhelpful responses raised the likelihood of that by a factor of 11. This is one study with the ChatGPT of that year.",
+      "evidence": [
+        {
+          "claimId": "vibe_coding-25",
+          "claim": "Persistent unhelpful responses drive builders to give up: 17 of 26 participants abandoned ChatGPT in a complex web task, and unhelpful responses raised the likelihood of abandonment by a factor of 11",
+          "grade": "moderate",
+          "boundary": "One 2024 study with ChatGPT of that year"
+        }
+      ]
+    },
+    {
+      "position": 60,
+      "questionKey": "4NAUSaGcC6e0",
+      "explanationKey": "U9t61SGbuHUT",
+      "setup": "In a trial, learners build small apps with an AI tool. A random half must explain each AI change before they accept it. The other half accepts changes freely. The finished apps of both halves work equally well. Then the trial switches the AI tool off, and each learner repairs their own app. Many more learners fail in the free half.",
+      "question": "Which statement about the explanation rule goes further than this trial?",
+      "correctAnswer": "The rule also reduces failed repairs while the AI tool is on",
+      "wrongAnswers": {
+        "a": "The rule made a difference that tests of the finished apps did not show",
+        "b": "The rule helped learners who later had to repair their app alone",
+        "e": "The rule did not make the finished apps work better"
+      },
+      "explanation": "The trial measured repairs only with the AI tool off. A learner with the tool can let the AI repair the app, so the difference can disappear, and the trial does not show it. The other statements repeat what the trial measured. The apps worked equally well, and the random halves differed in the repair without the tool. In a 2026 experiment with 78 learners on Cursor, 77 percent of the free builders failed a maintenance task during an AI blackout. With an explanation gate, 39 percent failed. The tasks were short, and not months of upkeep. Use such a rule when your learners must also work without the AI.",
+      "evidence": [
+        {
+          "claimId": "vibe_coding-50",
+          "claim": "Builders who let the AI write freely produce code that works as well as scaffolded builders' code, but most of them cannot maintain it without the AI: 77 percent failed a maintenance task during an AI blackout, against 39 percent with an explanation gate",
+          "grade": "moderate",
+          "boundary": "A 2026 between-subjects experiment with 78 AI-native learners, Cursor on Claude 3.5 Sonnet, with a 2026 mixed-methods study finding non-technical users blocked at maintenance. Short tasks, not months of upkeep"
+        }
+      ]
+    },
+    {
+      "position": 61,
+      "questionKey": "qrFRyXkHgsh1",
+      "explanationKey": "yCF6hq6+rcRI",
+      "setup": "An AI tool built two prototypes from prompts about their screens, and all screens work. App A has 20 screens and serves one company. App B has 12 screens, serves 30 companies from one database and sends orders to two other systems. The AI tool also writes the code for the production versions.",
+      "question": "For which app do you plan more work for the team before production?",
+      "correctAnswer": "App B, because more of its requirements are not visible on a screen",
+      "wrongAnswers": {
+        "a": "App A, because the team must read more generated code",
+        "b": "App A, because the team must test more screens with users",
+        "e": "Neither app, because the AI tool writes the code for both"
+      },
+      "explanation": "App B must keep the data of 30 companies apart and must handle failed orders to other systems. Prompts about screens do not state these rules, so the team must write them down and check the code against them. The number of screens measures the part that the AI tool already built. More code and more screens are real work, but they do not add such rules. The tool writes the code for both apps, and the rules still come from the team. In a 2026 report, one team took two vibe-coded systems toward production. Its effort moved from writing code to stating and auditing constraints such as tenant isolation, background processing and integration. This is a small sample, so use it as a guide for the plan.",
+      "evidence": [
+        {
+          "claimId": "vibe_coding-52",
+          "claim": "Taking vibe-coded software toward production moves the effort from writing code to stating and auditing constraints the generator leaves out, such as tenant isolation, background processing and integration",
+          "grade": "moderate",
+          "boundary": "A 2026 experience report from one full-stack team on two systems, and the 2025 product team interviews. Small samples, and access control as a vulnerability belongs to `security`"
+        }
+      ]
+    },
+    {
+      "position": 62,
+      "questionKey": "kcEYAyLQI2s0",
+      "explanationKey": "ahMXbGz1wLu5",
+      "setup": "A chat model generated a long help page. An automated accessibility checker, which tests the code against fixed rules, found 24 faults. You asked the model for an accessible version. The checker now finds no faults. Before the release, a tester does one check by hand.",
+      "question": "Which check by hand can find a fault that is still in the new version?",
+      "correctAnswer": "Whether the headings in the code match the topics of the page",
+      "wrongAnswers": {
+        "a": "Whether each image on the page has a text description",
+        "b": "Whether the gray text is dark enough on the white background",
+        "e": "Whether each field of the contact form has a label in the code"
+      },
+      "explanation": "A rule can test if a description or a label exists, and it can calculate the contrast of gray text on white. The checker reports no faults, so these three points are already covered. A rule cannot decide if a heading fits the topic below it, because that depends on the meaning of the text. A 2025 evaluation tested pages of ChatGPT and Claude against WCAG 2.1. A request for accessibility reduced the violations, but semantic barriers persisted. These are faults in what the code tells a person about the content. In a second evaluation, the same kind of request did not improve compliance across five AI design tools. So ask for accessibility, and still check the meaning by hand.",
+      "evidence": [
+        {
+          "claimId": "vibe_coding-78",
+          "claim": "Asking for accessibility in the prompt does not make a generated site accessible: with ChatGPT and Claude it reduced violations but semantic barriers persisted, and across five AI design tools it did not improve compliance",
+          "grade": "moderate",
+          "boundary": "Two 2025 evaluations against WCAG 2.1, of chat models and of AI design tools of that year"
+        }
+      ]
+    },
+    {
+      "position": 63,
+      "questionKey": "H717HRqUeQCK",
+      "explanationKey": "INVpoM8i9fT2",
+      "setup": "You have 500 first-hand accounts from people who vibe code. Most of them say that their app was fast to build, but unreliable and hard to change. Your manager concludes: \"Vibe-coded apps fail more often than apps that developers write by hand.\"",
+      "question": "Which extra data tests the conclusion of your manager?",
+      "correctAnswer": "Failure counts of similar apps of both kinds",
+      "wrongAnswers": {
+        "a": "Failure counts of the vibe-coded apps from the 500 accounts",
+        "b": "Reliability ratings by the builders of similar apps of both kinds",
+        "e": "Reliability ratings by the builders of 500 more vibe-coded apps"
+      },
+      "explanation": "In reviews of accounts from 2025, vibe coders wanted speed and mostly judged the result as fast but flawed. They named concerns about reliability and maintainability. This is what the builders say, and nobody measured the apps. The manager makes a statement about failures and compares two kinds of apps. So the test needs counted failures, and it needs both kinds. Failure counts of the vibe-coded apps alone give no comparison. Ratings by the builders of both kinds compare opinions, and builders can judge their apps by different standards. More ratings of vibe-coded apps repeat the evidence that you have.",
+      "evidence": [
+        {
+          "claimId": "vibe_coding-08",
+          "claim": "Vibe coders themselves mostly judge the result fast but flawed: motivated by speed, they report reliability and maintainability concerns about what they built",
+          "grade": "moderate",
+          "boundary": "Practitioner accounts from 2025 in a grey literature review, and a multivocal review of 47 sources to October 2025. Self-report, not measurement"
+        }
+      ]
+    },
+    {
+      "position": 65,
+      "questionKey": "Z1qMSZUii7hs",
+      "explanationKey": "r567Wb0TgNaa",
+      "setup": "Two students build the same web shop from prompts in the same AI tool. One takes a first programming course, and the other is close to a degree in computer science. In both shops, the total is wrong after a discount. Both students see the fault, and each asks the AI tool for a repair.",
+      "question": "How does the repair request of the advanced student most likely differ from the other request?",
+      "correctAnswer": "It tells the tool more about the code that the fault involves",
+      "wrongAnswers": {
+        "a": "It gives only the goal and leaves the search in the code to the tool",
+        "b": "It asks for a new version of the page in place of a repair",
+        "e": "It gives the tool more rules for the style of the new code"
+      },
+      "explanation": "In a 2025 think-aloud study on Replit, advanced students gave the AI tool far more context about the codebase than introductory students did. A 2026 survey of 162 vibe coders fits this. Builders of all levels saw the quality of their software similarly, but their capacity to evaluate, debug and verify it differed with experience. So both students can see the wrong total, and the advanced student can add more about the code behind it. A request with only the goal, or for a new page, needs no knowledge of the code, so experience does not lead to it. Style rules do not help the tool to find the fault.",
+      "evidence": [
+        {
+          "claimId": "vibe_coding-02",
+          "claim": "Non-coders, novices and professional developers perceive the quality of vibe-coded software similarly, but their capacity to evaluate, debug and verify it differs with experience",
+          "grade": "moderate",
+          "boundary": "A 2026 survey of 162 vibe coders, and a 2025 think-aloud study in which advanced students gave far more codebase context than introductory students on Replit"
+        }
+      ]
+    },
+    {
+      "position": 67,
+      "questionKey": "bebPhYofm2Z/",
+      "explanationKey": "Me9v19A1RQzO",
+      "setup": "People who cannot program ask an AI chat tool for small programs that sort and filter their lists. They know exactly how the finished list must look, but the programs often do something else. Longer requests gave the same faults. You add one step to the tool: before it writes code, it asks the user one question.",
+      "question": "Which question to the user fits the most likely cause of the wrong programs?",
+      "correctAnswer": "\"Which of these two example lists is the one that you want?\"",
+      "wrongAnswers": {
+        "a": "\"Which further details of the list did you not mention yet?\"",
+        "b": "\"Which data types and which sort order does the list need?\"",
+        "e": "\"Which steps must the program follow to make the list?\""
+      },
+      "explanation": "People who cannot program meet a communication barrier when they prompt a code model. They lack the shared vocabulary and the technical understanding to say what they want in terms that the model can act on. The evidence is a 2024 controlled study of 67 people who cannot program, and a 2024 study of ten low-code customers. Both used chat tools from before the time of agents. These users know the finished list, so they can recognize it in an example without technical words. A request for more details brings more of the same words. The questions about data types and about program steps ask for the exact knowledge that the users lack.",
+      "evidence": [
+        {
+          "claimId": "vibe_coding-38",
+          "claim": "People who cannot program hit a communication barrier when they prompt a code model: they lack the shared vocabulary and technical understanding to say what they want in terms the model can act on",
+          "grade": "moderate",
+          "boundary": "A 2024 controlled study of 67 non-programmers, and a 2024 user study of 10 low-code customers editing an app through GPT-4 Turbo. Pre-agent chat tools"
+        }
+      ]
+    },
+    {
+      "position": 68,
+      "questionKey": "/4Z0aNIK6vZG",
+      "explanationKey": "WIALDl805+P9",
+      "setup": "In a first programming course, last year's class wrote the exam programs by hand and scored 80 percent on average. This year's class got the same problems, but described each program in one prompt. An AI model wrote the code, and the same tests scored it. The average was 55 percent. The teacher concludes that this class programs worse than the last one.",
+      "question": "Which measurement tells the teacher if this class really programs worse?",
+      "correctAnswer": "The scores of this class with handwritten programs for similar problems",
+      "wrongAnswers": {
+        "a": "The scores of this class with prompts for a set of easier problems",
+        "b": "The scores of this class with a second prompt for each problem",
+        "e": "The scores of a stronger AI model with the same student prompts"
+      },
+      "explanation": "Beginners cannot reliably describe in words a program that they could write. In a 2024 study, 120 beginning coders struggled to write and edit prompts for problems at their own skill level. In a 2026 course with more than 900 students, the most common failure was to leave out key details. So a low score with prompts does not show that a student cannot program. Only programs that this class writes give a score that the teacher can compare with last year. Easier problems, a second prompt and a stronger model all change the score with prompts. They still measure the description and not the program of the student.",
+      "evidence": [
+        {
+          "claimId": "vibe_coding-87",
+          "claim": "Beginners cannot reliably describe in words a program that they could write: 120 beginning coders struggled to write and edit working prompts for problems at their own skill level, and the most common failure of more than 900 CS1 students was leaving out key details",
+          "grade": "moderate",
+          "boundary": "A 2024 controlled study with a code model of 2023 on 48 problems, and a 2026 course with GPT-4o mini. Programming students, not non-programmers, whose vocabulary barrier is `-38`"
+        }
+      ]
+    },
+    {
+      "position": 69,
+      "questionKey": "CCOceN+2buS9",
+      "explanationKey": "paT1KpN5/Fk/",
+      "setup": "You study 100 university students who vibe code the same tasks. Two earlier scores go together with their results. The computer science score has a correlation of 0.39, and the writing score has one of 0.29. Each score also explains some differences in the results that the other score does not explain. This separate part is about twice as large for computer science. You must now forecast the results of similar students in similar tasks.",
+      "question": "Which plan for the forecast fits these numbers?",
+      "correctAnswer": "Use both scores, with more weight on computer science",
+      "wrongAnswers": {
+        "a": "Use the computer science score alone, as the stronger of the two",
+        "b": "Use neither score, because both correlations are too weak",
+        "e": "Use both scores, with equal weight on each of the two"
+      },
+      "explanation": "These are the numbers of a preregistered 2026 study of 100 students. Computer science achievement correlated with vibe coding performance at 0.39, and writing skill at 0.29. Computer science added about twice the separate share. So programming knowledge outweighs writing, but writing still adds information of its own. A forecast from computer science alone loses this information. Equal weights ignore the difference between the two shares. Correlations of this size leave much of the result open, but they make a forecast better than no information. The numbers do not show that a course in one of the two subjects improves the results.",
+      "evidence": [
+        {
+          "claimId": "vibe_coding-95",
+          "claim": "Of the two skills that predict vibe coding performance, programming knowledge outweighs writing: CS achievement correlated at r = .39 and writing skill at r = .29, with CS adding about twice the unique variance, and prompts written at a higher English proficiency gave more correct code with every model tested",
+          "grade": "moderate",
+          "boundary": "The preregistered 2026 study of 100 tertiary students behind `-04`, and a 2025 study that rewrote 164 HumanEval prompts at CEFR levels across several models. Extends `-04` with the order of the effects. `-69` holds prompts in other languages"
+        }
+      ]
+    },
+    {
+      "position": 70,
+      "questionKey": "zhwkOzyFSxYo",
+      "explanationKey": "5fBRvEq2/2W5",
+      "setup": "In one benchmark, AI models built the same apps in two ways. They got better results when they extended a stable reference codebase than when they started from zero. A colleague cites this result to support the use of a model in four projects.",
+      "question": "To which of the four projects does the benchmark result apply most directly?",
+      "correctAnswer": "New pages for an app that has run for years with few faults",
+      "wrongAnswers": {
+        "a": "New pages for an app that a model generated last week",
+        "b": "New pages for an app in the middle of a framework change",
+        "e": "New pages for an app that restarts each night because its memory fills up"
+      },
+      "explanation": "In ViBench, a benchmark of 2026, models found it easier to extend a stable reference codebase than to build the same application from zero. The result is about a stable start, and not about each existing codebase. An app that ran for years with few faults comes closest to this condition. An app from last week has no record that shows that it is stable. A framework change means that the base itself moves. A memory that fills up each day shows a fault that the restarts only cover. A model can also succeed in these three projects, but this benchmark result does not show it. It is also one benchmark, so test the model on your own code.",
+      "evidence": [
+        {
+          "claimId": "vibe_coding-16",
+          "claim": "Extending a stable reference codebase is easier for a model than building the same application from zero",
+          "grade": "moderate",
+          "boundary": "The same 2026 ViBench study as `-15`"
+        }
+      ]
+    },
+    {
+      "position": 71,
+      "questionKey": "+/g2bAB2bhvz",
+      "explanationKey": "HqUKXTyAEMzB",
+      "setup": "You give a coding agent 100 feature requests in everyday words for an existing product. An attempt is a success only if two groups of tests pass. Group 1 tests the new feature. Group 2 holds the tests of the product that passed before the agent started. The agent succeeds in 30 attempts. A colleague now scores the same 100 attempts again without group 2.",
+      "question": "What happens to the 30 successes when group 2 no longer counts?",
+      "correctAnswer": "The number can rise, because damage to old functions no longer counts",
+      "wrongAnswers": {
+        "a": "The number stays at 30, because group 2 passed before the agent started",
+        "b": "The number can fall, because group 2 holds the tests that pass most easily",
+        "e": "The number can rise, because incomplete new features no longer count as failures"
+      },
+      "explanation": "FeatBench, a benchmark of 2025, used this kind of score. The best pairing of agent and model succeeded in 29.94 percent of the tasks, with requests in everyday words. Tests that passed before the change must pass after it too. They guard against regressions, which are old functions that a change breaks. Without group 2, an attempt with a good feature and a broken old function becomes a success. The number does not have to stay at 30, because a change can break a test that passed before it. It cannot fall, because an attempt that passed both groups still passes group 1. Group 1 still finds an incomplete feature.",
+      "evidence": [
+        {
+          "claimId": "vibe_coding-17",
+          "claim": "Implementing a feature in an existing repository from a pure natural-language request is hard: the best agent and model pairing succeeded on 29.94 percent of tasks",
+          "grade": "moderate",
+          "boundary": "FeatBench, two agent frameworks with four leading models of 2025, with pass-to-pass tests guarding against regressions"
+        }
+      ]
+    },
+    {
+      "position": 73,
+      "questionKey": "cjIxLkcJ6FXr",
+      "explanationKey": "fKWPa4Jrvuq+",
+      "setup": "In a first programming course, students solve tasks with an AI assistant. Some programs that it returns give wrong results. The teacher has tests for each task. You can make one change to the assistant, and the goal is fewer wrong programs in the hand-ins.",
+      "question": "Which change serves this goal even if the beginners keep their usual habits with an AI assistant?",
+      "correctAnswer": "It runs the tests and shows only programs that pass",
+      "wrongAnswers": {
+        "a": "It explains each line of a program and names its weak points",
+        "b": "It shows a button that runs the tests beside each program",
+        "e": "It ends each reply with a list of tests for the student"
+      },
+      "explanation": "Novices with an AI assistant often hand it the whole task, and they rarely verify the solution. The evidence is a 2024 study of 15 students in a first programming course with ChatGPT, and a 2025 think-aloud study of students on Replit. The students pasted the full task in about a third of the cases. So a change fits these habits when it needs no check by the student. The assistant that runs the tests itself is the only such change. The explanation, the button and the list each give a good student more help, but each one waits for a check that beginners rarely make. The studies did not test these four changes.",
+      "evidence": [
+        {
+          "claimId": "vibe_coding-45",
+          "claim": "Novices given an AI assistant often hand it the whole task and rarely verify the solution it returns",
+          "grade": "moderate",
+          "boundary": "15 CS1 students with ChatGPT in 2024, about a third of cases pasting the full task, and a 2025 Replit think-aloud study of students"
+        }
+      ]
+    },
+    {
+      "position": 77,
+      "questionKey": "x5HBbhr5/1b6",
+      "explanationKey": "w4EGt46Ga82a",
+      "setup": "In a study, students built web pages, and an LLM wrote all the code. Students who asked the LLM to fix errors were more likely to end with code that ran. Your developers use an LLM and also edit code themselves. A colleague proposes a rule: \"Always let the LLM fix the error.\" The goal is code that runs.",
+      "question": "Which comparison tests the proposed rule for your developers?",
+      "correctAnswer": "Fix requests to the LLM and corrections by the developers",
+      "wrongAnswers": {
+        "a": "Fix requests to the LLM of the study and to your LLM",
+        "b": "Fix requests by junior developers and by senior developers",
+        "e": "Fix requests in web projects and in your other projects"
+      },
+      "explanation": "The rule prefers one repair over another, so a test must compare the two. One is a request to the LLM, and the other is a correction by the developer. The 2025 study cannot give this comparison, because its students were restricted to code from the LLM. It found that students whose queries asked for fixes were more likely to end with runnable code, regardless of prior knowledge. The other three comparisons show where fix requests work better or worse. They do not show if a fix request is better than a correction by hand. The study is one study of students on one frontend framework.",
+      "evidence": [
+        {
+          "claimId": "vibe_coding-47",
+          "claim": "Students building a frontend through an LLM alone were more likely to end with runnable code when their queries asked it to fix errors, regardless of prior knowledge",
+          "grade": "moderate",
+          "boundary": "One 2025 study of students restricted to LLM-written code on a frontend framework. Models not compared. One study only"
+        }
+      ]
+    },
+    {
+      "position": 79,
+      "questionKey": "FpMp80sT2cnE",
+      "explanationKey": "ER/nSCZERy10",
+      "setup": "A teacher fears that beginners send wrong code back to ChatGPT again and again and do not look for the fault. In a pilot task with ChatGPT, nearly every beginner had a correct program after one request. Nobody sent code back. The teacher concludes that the fear was wrong.",
+      "question": "Which second pilot tests the conclusion of the teacher?",
+      "correctAnswer": "A task that ChatGPT cannot solve at one request",
+      "wrongAnswers": {
+        "a": "The same task with a much larger group of beginners",
+        "b": "The same task with beginners who have less experience",
+        "e": "An equally easy task on a topic that is new to them"
+      },
+      "explanation": "In the pilot, ChatGPT solved the task almost at once, so there was hardly any wrong code to send back. The loop that the teacher fears belongs to tasks that the AI cannot solve outright. In 2025, a study gave 37 students a task that ChatGPT did not solve directly. In 2024, a study observed 30 novices with GPT-4o. The novices relied on repeated requests for a fix, and they did not diagnose the fault. More beginners or beginners with less experience still get a correct program for the same task. A new topic is harder for the students, but not for ChatGPT when the task is equally easy. So these three pilots again show almost no reaction to wrong code.",
+      "evidence": [
+        {
+          "claimId": "vibe_coding-89",
+          "claim": "Novices given a task that the AI cannot solve outright fall into a loop of submitting the wrong generated code and asking the AI to fix it, instead of diagnosing the fault",
+          "grade": "moderate",
+          "boundary": "37 students with ChatGPT in 2025 on a task it could not solve directly, 30 novices with GPT-4o in 2024 who relied on repeated prompting instead of independent debugging, and 2025 engineering students who could not find and fix bugs in generated MATLAB code. The learning outcomes of these studies belong to `ai_workflow`"
+        }
+      ]
+    },
+    {
+      "position": 80,
+      "questionKey": "WAS4UEq8MBgN",
+      "explanationKey": "aH3cXG4jXqGK",
+      "setup": "Twelve people without web experience tested an AI site generator. All twelve finished the start wizard. Then they customized the site in an editor. Eight finished editor task 1, and four finished editor task 2, which needs more changes. A colleague says: \"Task 2 only looks hard, because the testers were tired by then.\"",
+      "question": "Which second test checks the explanation of the colleague?",
+      "correctAnswer": "New testers do editor task 2 before editor task 1",
+      "wrongAnswers": {
+        "a": "The same testers repeat the wizard and both tasks in the same order",
+        "b": "Twice as many new testers do the same work in the same order",
+        "e": "New testers do the same work with another AI site generator"
+      },
+      "explanation": "Task 2 came last and also needed more changes, so the numbers do not separate a tired tester from a harder task. The opposite order separates them. If testers still fail more often at task 2 when it comes first, tiredness is not the explanation. The other tests keep task 2 at the end. More testers give a more exact number, and another tool shows if the pattern is general, but both explanations still fit. The numbers of this case follow a 2025 study of twelve novices with Wix ADI. They finished the onboarding, and task completion then fell to 67 and 33 percent as the work moved to customization. A 2026 study found that non-technical users were blocked past the prototype.",
+      "evidence": [
+        {
+          "claimId": "vibe_coding-67",
+          "claim": "Novices in an AI full-site generator finish onboarding but fail more as the work moves to customization: task completion fell to 67 and then 33 percent",
+          "grade": "moderate",
+          "boundary": "Twelve novices with Wix ADI and eye tracking in 2025, with a 2026 mixed-methods study finding non-technical users blocked past prototyping"
+        }
+      ]
+    },
+    {
+      "position": 82,
+      "questionKey": "8l3PrjZwD78p",
+      "explanationKey": "yFjTu8YTIivq",
+      "setup": "Your developers have no accessibility training, and they build pages with an AI coding assistant. The chat logs of one month contain hardly any request for accessible code. The team lead concludes: \"The assistant makes our pages accessible without a request, so nobody needs to ask.\"",
+      "question": "Which result contradicts the conclusion of the team lead?",
+      "correctAnswer": "Unchanged pages from the assistant fail an accessibility audit",
+      "wrongAnswers": {
+        "a": "The developers cannot name the common accessibility rules",
+        "b": "On request, the assistant repairs accessibility faults in a handwritten page",
+        "e": "Other teams without training also send few requests for accessible code"
+      },
+      "explanation": "The team lead makes a statement about the pages, so only a result about the pages can contradict it. Unchanged pages that fail an audit show that the assistant did not make them accessible without a request. The other results fit both views. Developers who do not know the rules can still get good pages from a good assistant. A repair on request shows what the assistant can do when somebody asks. Few requests in other teams show that the habit is common, and not why. Two studies with GitHub Copilot, with 16 developers in 2024 and 20 novice developers in 2025, found this habit. Developers without accessibility training rarely asked for accessible code, and they skipped the manual steps that it suggested. One research group did both studies.",
+      "evidence": [
+        {
+          "claimId": "vibe_coding-102",
+          "claim": "Developers without accessibility training rarely ask an AI coding assistant for accessible code, and they skip the manual steps it suggests, such as replacing placeholder alt text",
+          "grade": "moderate",
+          "boundary": "GitHub Copilot, a 2024 formative study of 16 developers and a 2025 controlled study of 20 novice developers, both by one research group. Gives a cause for `-77`"
+        }
+      ]
+    },
+    {
+      "position": 83,
+      "questionKey": "lViQr/1taTg2",
+      "explanationKey": "sRqF9i/YxVT2",
+      "setup": "In vibe coding, a person builds software with prompts, and an AI writes the code. A study measured the skills of 100 students and then their vibe coding results. Better writing and better computer science grades both went with better results. The link with the grades stayed when the researchers compared students with equal general cognitive skills.",
+      "question": "Which statement about vibe coding goes further than the study of these students?",
+      "correctAnswer": "A course in computer science improves the results of a student",
+      "wrongAnswers": {
+        "a": "General cognitive skills do not explain the whole link with the grades",
+        "b": "Writing skill also helps to predict the results of a student",
+        "e": "Computer science grades help to predict who gets better results"
+      },
+      "explanation": "The study measured skills that the students already had. It gave nobody a course, so it does not show that a course improves the results. Another trait, such as interest in software, can lead to better grades and also to better results. The other statements stay inside the study. Writing skill and computer science achievement both predicted performance. The link with computer science achievement stayed significant after the control for general cognitive skills, so these skills do not explain all of it. The study is from 2026, was preregistered, and used an environment that mirrors commercial tools. A course in programming basics can still be a sensible choice, but its effect needs a separate test.",
+      "evidence": [
+        {
+          "claimId": "vibe_coding-04",
+          "claim": "Programming knowledge still predicts vibe coding success: both writing skill and computer-science achievement predicted performance, and CS achievement stayed significant after controlling for general cognitive skills",
+          "grade": "moderate",
+          "boundary": "A preregistered 2026 study of 100 tertiary students in a vibe coding environment that mirrors commercial tools. A 2025 case study found that debugging demanded a foundation in programming concepts"
+        }
+      ]
+    },
+    {
+      "position": 84,
+      "questionKey": "NAUumLGTowW7",
+      "explanationKey": "VKJAsG8Rn9me",
+      "setup": "A benchmark gave AI models the same chip design tasks in English and in translations. Commercial models solved nearly as many tasks from the translations as from the English text. Open-source models solved clearly fewer tasks from the translations than from the English text.",
+      "question": "Which explanation of the loss of the open-source models fits both groups of results?",
+      "correctAnswer": "The open-source models handle the other languages less well",
+      "wrongAnswers": {
+        "a": "The translations left out facts that the tasks need",
+        "b": "The open-source models know too little about chip design",
+        "e": "The other languages describe chip behavior less exactly than English"
+      },
+      "explanation": "In a 2026 benchmark of Verilog, a language for chip design, open-source models lost up to 23.9 percent when the request was not in English. Commercial models stayed near parity. Both groups read the same translations. If the translations left out facts, or if the languages were less exact, the commercial models also lose many tasks. Weak knowledge of chip design lowers the English result too, so it does not explain a gap between the languages. The cost of another language thus depends on the model. In 2024, Chinese instructions cut the first-try success of nine code models by at least 13 percent. Test your own model in the language of your team.",
+      "evidence": [
+        {
+          "claimId": "vibe_coding-69",
+          "claim": "Writing the request in a language other than English costs accuracy, and the cost shrinks with current commercial models: Chinese instructions cut pass@1 by at least 13 percent across nine code models, while GPT-5, Gemini 2.5 Pro and DeepSeek V3.2 showed only a slight English advantage",
+          "grade": "moderate",
+          "boundary": "Function-level benchmarks: nine code models in 2024, three reasoning models on HumanEval-XL in 2026, and a 2026 Verilog benchmark where open-source models lost up to 23.9 percent and commercial models stayed near parity. A 2024 study found non-native English speaking students could solve problems by prompting in their own language but struggled to name programming terms"
+        }
+      ]
+    },
+    {
+      "position": 85,
+      "questionKey": "BUL4fVW/unHs",
+      "explanationKey": "1Ed2ODrosomm",
+      "setup": "In study 1, students with better writing skills also built better programs with AI. In study 2, researchers rewrote the same programming requests in simple and in advanced English. They sent each version to several AI models. The advanced versions gave more correct code with every model.",
+      "question": "Which conclusion does study 2 support that study 1 does not?",
+      "correctAnswer": "The language level of a request affects the code",
+      "wrongAnswers": {
+        "a": "A writing course makes students better at building programs with AI",
+        "b": "Good writers give the AI more facts about the task",
+        "e": "Writing skill matters more than knowledge of programming"
+      },
+      "explanation": "Study 1 is a 2026 study of 100 students. Writing skill correlated with vibe coding performance at r = .29, but good writers can differ from other students in many ways. Study 2 is from 2025. It rewrote 164 requests for short functions at several levels of English and kept the task, so the difference in the code comes from the text. It tested requests and no students, so it says nothing about a course. It did not compare the facts that good and weak writers give. It also did not measure knowledge of programming. Before you pay for a writing course, rewrite one of your own requests more precisely and compare the two results.",
+      "evidence": [
+        {
+          "claimId": "vibe_coding-95",
+          "claim": "Of the two skills that predict vibe coding performance, programming knowledge outweighs writing: CS achievement correlated at r = .39 and writing skill at r = .29, with CS adding about twice the unique variance, and prompts written at a higher English proficiency gave more correct code with every model tested",
+          "grade": "moderate",
+          "boundary": "The preregistered 2026 study of 100 tertiary students behind `-04`, and a 2025 study that rewrote 164 HumanEval prompts at CEFR levels across several models. Extends `-04` with the order of the effects. `-69` holds prompts in other languages"
+        }
+      ]
+    },
+    {
+      "position": 86,
+      "questionKey": "JbawZZHhHZ1h",
+      "explanationKey": "KTvR24OoJnk+",
+      "setup": "Five AI models each solve 99 percent of the tasks in a benchmark. Each task asks for one short function. Your team wants a model that generates whole web apps from a description. Your manager says: \"The five are equally good, so take the cheapest.\"",
+      "question": "How do you judge the plan to choose the app model by price?",
+      "correctAnswer": "Weak, because equal scores for functions do not show equal results for apps",
+      "wrongAnswers": {
+        "a": "Sound, because a model that leads such a benchmark also builds working apps",
+        "b": "Sound, because the description decides the result when the models are equal",
+        "e": "Weak, because a score of 99 percent shows that the models saw the tasks before"
+      },
+      "explanation": "Scores near the maximum for single functions do not carry over to whole apps. In 2025, a score of 99.4 percent on HumanEval, a benchmark of functions, did not carry over to whole web projects. In 2026, RAL-Bench tested 16 models on whole applications, and no model got a functional score above 45 percent. So the 99 percent does not show that the models build working apps, or that they are equal at this work. A good description helps, but it does not make the models equal. Some models do see benchmark tasks in training, but a high score alone does not show it. Compare the five on whole apps, and then look at the price.",
+      "evidence": [
+        {
+          "claimId": "vibe_coding-43",
+          "claim": "Near-saturated function-level scores do not carry over to whole applications: no model of 16 exceeded a 45 percent functional score on application-level generation",
+          "grade": "moderate",
+          "boundary": "RAL-Bench with 16 frontier models in 2026, zero-shot, and Web-Bench in 2025 against a HumanEval Pass@1 of 99.4 percent"
+        }
+      ]
+    },
+    {
+      "position": 87,
+      "questionKey": "PexgojPO0B2Q",
+      "explanationKey": "2AgSrGEibx8T",
+      "setup": "For one month, an AI agent built spreadsheets from the daily requests of a finance team. An accountant accepted 92 percent of them. Most requests were small. The team now wants the agent to build whole cash forecasts for five years from one request.",
+      "question": "Which part of the daily requests tells you most about the cash forecasts?",
+      "correctAnswer": "The requests with many calculations that build on each other",
+      "wrongAnswers": {
+        "a": "The requests with the largest tables of data",
+        "b": "The requests with the least common finance formulas",
+        "e": "The requests with the shortest descriptions of the wanted result"
+      },
+      "explanation": "In a cash forecast, sales feed costs, costs feed tax, and each year starts from the cash of the year before. That is a long chain of calculations. Studies of AI models on spreadsheet models found that the result degrades when a model chains more than a few calculations. In 2026, WorkstreamBench also found that 18 agents fell short of professional standards on whole finance tasks. So 92 percent for mostly small requests can hide a weak result for chains. Large tables, rare formulas and short descriptions can also cause errors. But a forecast can use small tables, common formulas and a full description, and it still has the chain.",
+      "evidence": [
+        {
+          "claimId": "vibe_coding-99",
+          "claim": "Agents that build a whole spreadsheet model from a request fall short of professional modeling standards, and the result degrades once the model chains more than a few calculations",
+          "grade": "moderate",
+          "boundary": "WorkstreamBench, 18 agents on end-to-end finance spreadsheet tasks in 2026. A 2026 study of GPT models on small problem statements and the Wall task, with inconsistent models. A 2025 evaluation of ChatGPT on spreadsheet modeling assessments"
+        }
+      ]
+    },
+    {
+      "position": 88,
+      "questionKey": "49XmiB9azv/O",
+      "explanationKey": "7DlV2rIeHWti",
+      "setup": "A benchmark compared 16 AI models that built web apps. Models that tested their own apps more often during the build also built more apps that work. A colleague concludes that the tests cause the better apps.",
+      "question": "Which discovery about the 16 models gives the link a cause other than the tests?",
+      "correctAnswer": "Models that test often also write better code before the first test",
+      "wrongAnswers": {
+        "a": "Some models that test often built few apps that work",
+        "b": "Models that test often repair more of the faults that their tests find",
+        "e": "All models were scored with final checks that they never saw"
+      },
+      "explanation": "Vibe Code Bench found a correlation of 0.72 between tests during the build and working apps, across 16 frontier models of 2026. A correlation does not show the cause. If the models that test often also write better first code, their apps can be better without any effect of the tests. The benchmark did not show that this is so, but it is the kind of fact to look for. A few exceptions make the link weaker and give no other cause. Repairs after a failed test are the way in which tests help, so they support the colleague. Hidden final checks make the scores more fair and explain no difference between the models.",
+      "evidence": [
+        {
+          "claimId": "vibe_coding-14",
+          "claim": "Self-testing during generation predicts whether a generated application works, with a Pearson correlation of 0.72 against end-to-end accuracy",
+          "grade": "moderate",
+          "boundary": "Vibe Code Bench, 16 frontier models of 2026. Correlational. RepoZero independently names self-verification through generated tests as the critical direction"
+        }
+      ]
+    },
+    {
+      "position": 93,
+      "questionKey": "yq4fgRgYYOwj",
+      "explanationKey": "dSCoPCXFa8U3",
+      "setup": "Ada and Ben cannot program. Each repairs the same fault in a copy of the same vibe-coded app, with the same AI tool. The prompt of Ada works at once. Ben writes a different prompt and needs nine more. Ada says: \"My wording was better.\"",
+      "question": "Which check shows best if the wording explains the difference between Ada and Ben?",
+      "correctAnswer": "You send both first prompts ten times, each time to a fresh copy",
+      "wrongAnswers": {
+        "a": "Ben sends the first prompt of Ada once to a fresh copy",
+        "b": "Ada and Ben each repair five other faults, and you count the prompts",
+        "e": "An experienced developer compares the details in the two first prompts"
+      },
+      "explanation": "Studies of vibe coding from 2025 describe a repair by prompt alone as a roll of the dice. So one quick repair and one slow repair can come from chance, with equally good prompts. Only repeated runs of both prompts from the same start show how often each wording works. One more run of the prompt of Ada is one more roll, so a success or a failure decides little. Five other faults need other prompts, so they compare two people and not these two wordings. A developer can judge the details in a prompt, but this judgement does not show how often the prompt repairs the fault. The studies are small and qualitative, and they do not name the models.",
+      "evidence": [
+        {
+          "claimId": "vibe_coding-23",
+          "claim": "Fixing a vibe-coded app by prompting alone is a roll of the dice, and debugging pulls the builder back into programming concepts and manual practice",
+          "grade": "moderate",
+          "boundary": "A 2025 grounded-theory study, a 2025 framework analysis of 8 hours of sessions, and a 2025 case of a non-programmer building a 3D simulator with Cursor. Models not named"
+        }
+      ]
+    },
+    {
+      "position": 94,
+      "questionKey": "O9yH9cPzBdse",
+      "explanationKey": "O7MJQ/Y2VCtR",
+      "setup": "You vibe code an app for the owner of a shop. The owner already sent you a full page of wishes. The owner has only two more hours for the project.",
+      "question": "Which use of the two hours fits the usual course of vibe coding?",
+      "correctAnswer": "Several short talks during the build, each about the newest version",
+      "wrongAnswers": {
+        "a": "One long talk before the first prompt, to complete the page of wishes",
+        "b": "One long talk after the last feature, to collect all changes together",
+        "e": "Several short talks before the first prompt, each about one feature"
+      },
+      "explanation": "A 2025 review of 47 sources and two studies of recorded sessions describe vibe coding as a loop. The tool generates, a person evaluates, and the next prompt revises. It is not a single prompt. The owner knows best if a version fits the shop, so the evaluation in each round needs the owner. Short talks about the newest version put the two hours into these rounds. The two plans before the first prompt treat the work as one good description and one result. The talk after the last feature gives only one evaluation, at a time when each feature is already built. The sources describe how people work, and they do not measure which plan gives the best app.",
+      "evidence": [
+        {
+          "claimId": "vibe_coding-33",
+          "claim": "Vibe coding in practice is an iterative loop of generation, evaluation and revision, not a single prompt",
+          "grade": "moderate",
+          "boundary": "A multivocal review of 47 sources to October 2025 and two 2025 qualitative studies of recorded sessions"
+        }
+      ]
+    },
+    {
+      "position": 95,
+      "questionKey": "1CCWcQKQ+uNF",
+      "explanationKey": "AKAnMq+GJZyA",
+      "setup": "In a beginner course, an AI model writes programs from prompts. The page shows the code and each failed test. One student writes: \"Count the words in a sentence.\" The program fails the test that has two spaces between two words. The next prompt is: \"Count the words in an English sentence.\" The same test fails. The next prompt is: \"Count the words in an English sentence and print the total.\" The same test fails again.",
+      "question": "Which habit of beginners is most likely behind the two new prompts?",
+      "correctAnswer": "The student explains the task again and does not examine the failure",
+      "wrongAnswers": {
+        "a": "The student found the cause of the failure and describes it in vague words",
+        "b": "The student changes the goal of the program after each failure",
+        "e": "The student starts with a new solution idea after each failure"
+      },
+      "explanation": "The new prompts repeat the task and add detail, but no prompt mentions the two spaces. This is the habit that two studies of beginners describe. In one, 120 beginning coders kept extending a failing prompt to a 2023 code model, even when a fresh prompt worked better. In the other, more than 900 students of a first course used GPT-4o mini in 2026. Students whose prompts failed made their intent clearer and did not trace the code or the failed tests. A student who found the cause has a reason to write about spaces. The goal stays the same in all three prompts. A new solution idea needs a new prompt or a different method, and here the old text only grows.",
+      "evidence": [
+        {
+          "claimId": "vibe_coding-88",
+          "claim": "When a generated program is wrong, novices add detail to the request instead of starting over or reading the code: beginners kept extending a failing prompt even when a fresh one would have worked better, and students whose prompts failed clarified their intent instead of tracing the code or the failing tests",
+          "grade": "moderate",
+          "boundary": "120 beginning coders with a code model of 2023, whose prompting did not improve during the study, and more than 900 CS1 students with GPT-4o mini in 2026. `-61` holds the choice between editing and re-prompting by bug source"
+        }
+      ]
+    },
+    {
+      "position": 96,
+      "questionKey": "V5hUc26FxMJP",
+      "explanationKey": "GZcqK7YG9Uu4",
+      "setup": "You choose an AI app builder for students who will vibe code web apps. In a demo, the vendor adds ten features with ten prompts, and each feature works. You can ask for one more demo.",
+      "question": "Which extra demo shows the kind of prompt that the students will probably send most?",
+      "correctAnswer": "The vendor lets the tool repair a feature that fails",
+      "wrongAnswers": {
+        "a": "The vendor adds one more feature to a much larger app",
+        "b": "The vendor starts a second app from a short description",
+        "e": "The vendor lets the tool explain the code of the app"
+      },
+      "explanation": "Most prompts in a vibe coding session ask for repair and not for new features. In a 2025 study, 19 students spoke their thoughts while they built apps on Replit. Of their prompts, 61 percent were debugging requests. Another study used 11,579 chat sessions in code editors. After the first turns described the task, requests to change and debug code continued from turn to turn. The demo showed only features that worked at once, so it skipped the most frequent kind of prompt. A larger app and a second app show new building work again. An explanation of the code helps students to learn, but it was not the main kind of prompt. The student study is small.",
+      "evidence": [
+        {
+          "claimId": "vibe_coding-92",
+          "claim": "Most prompting in a vibe coding session is repair, not new features: 61 percent of students' prompts on Replit were debugging requests, and in IDE chat sessions modification and debugging persisted across consecutive turns once the opening turns had framed the task",
+          "grade": "moderate",
+          "boundary": "19 students thinking aloud on Replit in 2025, and 11,579 Cursor and GitHub Copilot sessions from 2025 to 2026. Models not named"
+        }
+      ]
+    },
+    {
+      "position": 97,
+      "questionKey": "IC9tH5wTevrZ",
+      "explanationKey": "Yuzu9Yvw7ebb",
+      "setup": "Employees vibe code small tools for their own teams. Many of the tools are unreliable and hard to maintain. A manager wants to change this with one talk. The talk only lists these two weaknesses.",
+      "question": "Which objection to the talk fits what vibe coders usually report about their own work?",
+      "correctAnswer": "The employees probably know these weaknesses and build for the speed",
+      "wrongAnswers": {
+        "a": "The employees trust their tools too much to believe the list",
+        "b": "The employees see such weaknesses only after a tool fails at work",
+        "e": "The employees probably blame the AI model and not their method"
+      },
+      "explanation": "In reviews of first-hand reports from 2025, vibe coders mostly call their results fast but flawed. Speed motivates them, and they name concerns about reliability and maintainability themselves. So a talk that only lists these two weaknesses probably tells the employees little that is new. Too much trust in the tools does not fit these reports, because the builders name the flaws. The reports also do not say that builders see the flaws only after a failure, or that they blame the model. The reports are opinions of builders and not measurements of their apps. A plan that gives the employees time or help for repairs addresses the choice for speed more directly.",
+      "evidence": [
+        {
+          "claimId": "vibe_coding-08",
+          "claim": "Vibe coders themselves mostly judge the result fast but flawed: motivated by speed, they report reliability and maintainability concerns about what they built",
+          "grade": "moderate",
+          "boundary": "Practitioner accounts from 2025 in a grey literature review, and a multivocal review of 47 sources to October 2025. Self-report, not measurement"
+        }
+      ]
+    },
+    {
+      "position": 98,
+      "questionKey": "PSb3avZlw29X",
+      "explanationKey": "oqY6uHfOJuG0",
+      "setup": "Your team generates web pages with ChatGPT. Each prompt includes \"make this page accessible\". The first audit of the pages finds many accessibility faults. Nobody audited pages without this sentence. A colleague wants to delete the sentence from the prompts. The audits will continue.",
+      "question": "What do you advise about the sentence in the prompts?",
+      "correctAnswer": "Keep it, because pages without it probably have more faults",
+      "wrongAnswers": {
+        "a": "Delete it, because the faults show that the model ignores it",
+        "b": "Keep it, because the faults that remain are only small ones",
+        "e": "Delete it, because pages without it probably have the same faults"
+      },
+      "explanation": "A 2025 evaluation tested sites from ChatGPT and Claude against WCAG 2.1. A request for accessibility reduced the violations, but it did not make the sites accessible. So many faults after the request fit a request that helps in part. The audit has no pages without the sentence to compare. So it does not show that the model ignores the sentence, or that the faults stay the same. Nothing shows that the faults that remain are small. In the evaluation, barriers in the meaning of the page structure persisted. Keep the sentence and keep the audits. For five AI design tools of 2025, the same kind of request did not improve the result, so this advice is for chat models.",
+      "evidence": [
+        {
+          "claimId": "vibe_coding-78",
+          "claim": "Asking for accessibility in the prompt does not make a generated site accessible: with ChatGPT and Claude it reduced violations but semantic barriers persisted, and across five AI design tools it did not improve compliance",
+          "grade": "moderate",
+          "boundary": "Two 2025 evaluations against WCAG 2.1, of chat models and of AI design tools of that year"
+        }
+      ]
+    },
+    {
+      "position": 99,
+      "questionKey": "YZgLHYd74Sm0",
+      "explanationKey": "1+KQ3zS0LzzG",
+      "setup": "In a trial, your team let six AI models write templates for 150 cloud setups. A template is a file that creates servers and networks. Each template got one deployment attempt, and nobody repaired a template. The best of the six models reached a working deployment with 30 percent of its templates.",
+      "question": "Which statement about these six models goes further than the results of the trial?",
+      "correctAnswer": "With the best model, the team needs more time than with templates written by hand",
+      "wrongAnswers": {
+        "a": "With each model, a first deployment failed more often than it worked",
+        "b": "The team still needs trial deployments if it changes to another of these models",
+        "e": "A release plan with the best model needs time for failed deployments"
+      },
+      "explanation": "The trial counts first attempts and nothing else. It measures no hours, no repairs and no templates that people wrote, so it cannot say if the team is slower with a model. A failed template can need one small correction or a complete rewrite. The other statements follow from the result. The best model failed in 70 percent of the attempts, so each other model failed at least as often. No model of the six makes a trial deployment unnecessary, and a release plan must expect failures. The numbers are like those of DPIaC-Eval, a 2025 benchmark with 153 scenarios. Its six models had 20.8 to 30.2 percent deployable templates at the first attempt.",
+      "evidence": [
+        {
+          "claimId": "vibe_coding-80",
+          "claim": "Deployment configuration is a weak step in going live: six LLMs produced deployable infrastructure templates on the first attempt 20.8 to 30.2 percent of the time, and seven models later resolved 52.9 to 75 percent of deployment tasks, with service readiness the largest failure stage",
+          "grade": "moderate",
+          "boundary": "DPIaC-Eval with 153 cloud scenarios in 2025, and FDE-Bench with 136 Docker, Compose and Kubernetes tasks in 2026. The security compliance rate of the templates belongs to `security`"
+        }
+      ]
+    }
+  ]
+}

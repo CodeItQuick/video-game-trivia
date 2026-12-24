@@ -1,0 +1,94 @@
+{
+  "questionKey": "lViQr/1taTg2",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A study found that writing skill and computer science grades go with better vibe coding results, also after a control for general cognition in the case of the grades. Which statement claims more than that?",
+  "inferredObjective": "The player can tell a correlation, also one with a control variable, from a claim that an intervention causes better results.",
+  "givenInformation": [
+    "The study measured skills and vibe coding results of 100 students.",
+    "Better writing and better grades both went with better results.",
+    "The link with the grades stayed among students with equal general cognitive skills."
+  ],
+  "explanationOnly": [
+    "The number of 100 students.",
+    "The definition of vibe coding."
+  ],
+  "selectedAnswer": "D",
+  "selectedReason": "The study only measured students. It gave nobody a course, so an effect of a course is a causal claim that the data does not carry.",
+  "confidence": 0.96,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    {
+      "text": "The study observed the students and did not assign courses.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "A correlation is enough for the words \"helps to predict\".",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "The control for cognition is reported for the grades only, so an extra contribution of writing is not shown.",
+      "assumptions": ["\"Also\" means a contribution beyond the grades."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "The setup says that better writing went with better results, and that is enough for a prediction.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "One sample of students does not guarantee a prediction for other people.",
+      "assumptions": ["The statement is about people outside the study."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "It restates the reported link between grades and results.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "The statement sounds like an explanation, and a study without an experiment explains little.",
+      "assumptions": ["A control variable says nothing about what explains a link."],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The link stayed at equal cognitive skills, which is exactly what this statement says.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "It turns a link into an effect of teaching. Interest or earlier practice can cause both the grades and the results.",
+      "assumptions": [],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "No student got a course as part of the study, so its effect is unknown.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [
+    {
+      "word": "further than",
+      "decidedBy": "Whether the reported measurements support the statement.",
+      "isStated": true,
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "answer A",
+      "category": "consistent-style",
+      "severity": "minor",
+      "explanation": "The word \"also\" in \"Writing skill also helps to predict\" refers to a statement that the player did not read yet. It can suggest a contribution beyond the grades, which the study does not report.",
+      "recommendation": "Delete \"also\" from answer A."
+    }
+  ],
+  "verdict": "keep"
+}

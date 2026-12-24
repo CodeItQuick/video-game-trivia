@@ -1,0 +1,100 @@
+{
+  "questionKey": "FpMp80sT2cnE",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Beginners who use ChatGPT",
+      "inEvidence": "37 students with ChatGPT, 30 novices with GPT-4o, and engineering students with generated MATLAB code",
+      "standing": "match",
+      "explanation": "Both the people and the tool of the setup are in the boundary.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "The pilot task was solved at one request, and the second pilot needs a task that is not",
+      "inEvidence": "\"a task that the AI cannot solve outright\"",
+      "standing": "match",
+      "explanation": "The correct answer restores the exact condition under which the loop was seen. The first pilot did not have it.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "Beginners send wrong code back again and again and do not look for the fault",
+      "inEvidence": "\"a loop of submitting the wrong generated code and asking the AI to fix it, instead of diagnosing the fault\"",
+      "standing": "match",
+      "explanation": "The fear of the teacher is the behavior that the claim describes. Learning results are not mentioned.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "The loop can appear only when the first reply is not sufficient",
+      "inEvidence": "Novices enter the loop when the AI does not solve the task directly",
+      "standing": "match",
+      "explanation": "The failure of the first reply comes before the loop in both.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "A second pilot with the same type of user and tool",
+      "inEvidence": "Small studies of 2024 and 2025 with specific tasks",
+      "standing": "match",
+      "explanation": "The teacher collects new data in the own class, so the small samples do not lead to a wrong use of the finding.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "Which pilot \"tests the conclusion\"",
+      "inEvidence": "Grade moderate",
+      "standing": "match",
+      "explanation": "The question does not say that the fear is correct. It says only which task can show it.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "observational",
+    "basis": "\"37 students with ChatGPT in 2025 on a task it could not solve directly, 30 novices with GPT-4o in 2024 who relied on repeated prompting\": the behavior was recorded, and no assigned comparison is named"
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The difficulty of the task for ChatGPT decides if the behavior can be seen",
+      "inEvidence": "The loop was seen on tasks that the AI could not solve directly",
+      "severity": "none",
+      "explanation": "The setup makes this a point of logic: nobody returns wrong code when the first program is correct. No causal effect is claimed.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "A pilot with a group of beginners",
+      "inEvidence": "Behavior of groups of novices",
+      "severity": "none",
+      "explanation": "The question predicts nothing for one beginner or for this group.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "The result of the second pilot stays open",
+      "inEvidence": "Novices \"fall into a loop\"",
+      "severity": "none",
+      "explanation": "The question is more careful than the claim, because it does not state that the loop will occur.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "No failed program is explained",
+      "inEvidence": "Studies of user behavior",
+      "severity": "none",
+      "explanation": "The question finds the weak point of a pilot and not the reason for a fault of ChatGPT.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "Beginners with ChatGPT",
+      "inEvidence": "Students and novices with ChatGPT and GPT-4o",
+      "severity": "none",
+      "explanation": "The question does not leave the tool or the group of the studies.",
+      "suggestedFix": ""
+    }
+  ]
+}

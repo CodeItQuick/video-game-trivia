@@ -1,0 +1,15 @@
+{
+  "explanationKey": "5fBRvEq2/2W5",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "a",
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"An app that ran for years with few faults comes closest to this condition\" names the marked project.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The app from last week, the framework change and the memory that fills up are the displayed projects. ViBench is the source of the benchmark that the setup describes.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It states the condition of the result, \"a stable start, and not about each existing codebase\", and ties years with few faults to that condition.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "For the freshly generated app, it says that it \"has no record that shows that it is stable\", so existing code alone is not enough.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "Only the comparison of a stable base with a start from zero is credited to ViBench. For the other projects the text says \"this benchmark result does not show it\".", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "\"a benchmark of 2026\" and \"It is also one benchmark\" give the year and the single source.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns to compare the base of a project with the condition of the benchmark, and to \"test the model on your own code\".", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The word \"stable\" is in the setup, and each answer gives its own sign of stability or instability. The explanation only interprets those signs.", "suggestedFix": "" }
+  ]
+}

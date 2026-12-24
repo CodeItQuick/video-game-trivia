@@ -1,0 +1,15 @@
+{
+  "explanationKey": "YYY4LwXbEgrT",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "b",
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"Only other programs with type errors separate the two\" names the marked test as the one that works.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It marks the scenario with \"In the setup\" and discusses the displayed options: other programs, more beginners, a new order and a survey. The two studies are cited findings.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It names the confusion: the type error is in one program only, \"so the reason can be the program and not the type of error\".", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "It says that more beginners show \"whether the result for this one program is stable\", so a larger group still says nothing about the type.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The study results carry a year and a sample and match the evidence. The argument about the program and the type is tied to the setup, not to a study.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It gives 2024, 106 students and GPT-4, and also 2026 and 103 participants. Those are the limits that a player needs.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "A player learns to test a claim about a type of error on several programs of that type, and not to replace a measured repair with a survey.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup says that each program held an error of a different type and that only the type-error program was faster.", "suggestedFix": "" }
+  ]
+}

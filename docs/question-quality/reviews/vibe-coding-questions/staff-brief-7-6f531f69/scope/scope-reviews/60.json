@@ -1,0 +1,100 @@
+{
+  "questionKey": "4NAUSaGcC6e0",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Learners who build small apps with an AI tool.",
+      "inEvidence": "78 AI-native learners with Cursor on Claude 3.5 Sonnet.",
+      "standing": "match",
+      "explanation": "The setup says \"learners\", as the boundary does.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "One half must explain each AI change, the other accepts freely, and then the AI tool is off for a repair.",
+      "inEvidence": "Free use against an \"explanation gate\", and \"a maintenance task during an AI blackout\".",
+      "standing": "match",
+      "explanation": "Both groups and the switch-off are those of the experiment.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "Equal function of the finished apps, and failed repairs without the AI tool. Repairs with the tool on were not measured.",
+      "inEvidence": "Code \"works as well\", and 77 against 39 percent failed the task in the blackout.",
+      "standing": "match",
+      "explanation": "The correct answer marks repair \"while the AI tool is on\" as outside the trial, and the claim gives a result only for the blackout.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Many more learners fail in the free half.",
+      "inEvidence": "77 percent failed with free use, and 39 percent failed with the gate.",
+      "standing": "match",
+      "explanation": "The free group does worse in both.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "It asks which statement goes further than the trial.",
+      "inEvidence": "\"Short tasks, not months of upkeep\".",
+      "standing": "match",
+      "explanation": "The question teaches a limit of the trial, and the apps are \"small\". No option speaks of long upkeep.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "The results are the results of one trial, and one extension is named as not supported.",
+      "inEvidence": "Moderate grade, one experiment with 78 learners.",
+      "standing": "match",
+      "explanation": "The words \"this trial\" hold the certainty to the one experiment.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "mixed",
+    "basis": "\"A 2026 between-subjects experiment with 78 AI-native learners\" and \"a 2026 mixed-methods study finding non-technical users blocked at maintenance\". The comparison that the question uses comes from the experiment."
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The wrong answers, which the trial supports, say that the rule helped learners in a repair without the tool.",
+      "inEvidence": "A between-subjects experiment with an explanation gate as the condition.",
+      "severity": "none",
+      "explanation": "The experimental comparison supports an effect of the rule, and the setup itself says \"a random half\".",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "Results are given for the two halves.",
+      "inEvidence": "Failure rates of two groups.",
+      "severity": "none",
+      "explanation": "No single learner gets a prediction.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "\"Many more learners fail in the free half.\"",
+      "inEvidence": "77 percent against 39 percent.",
+      "severity": "none",
+      "explanation": "\"Many more\" is a difference in frequency and does not say that all fail or that none fail.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "It does not explain one failed repair.",
+      "inEvidence": "Group rates of an experiment.",
+      "severity": "none",
+      "explanation": "The question is about the reach of a trial and not about the failure of one system.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "The trial has learners and one AI tool.",
+      "inEvidence": "Learners with one tool and one model.",
+      "severity": "none",
+      "explanation": "The question warns against an extension of the trial and does not move it to professionals.",
+      "suggestedFix": ""
+    }
+  ]
+}

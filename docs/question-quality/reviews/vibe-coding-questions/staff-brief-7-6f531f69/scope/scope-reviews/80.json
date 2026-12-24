@@ -1,0 +1,100 @@
+{
+  "questionKey": "WAS4UEq8MBgN",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Twelve people without web experience",
+      "inEvidence": "\"Twelve novices with Wix ADI\"",
+      "standing": "match",
+      "explanation": "The number and the experience level of the testers are those of the study.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "A start wizard, then two customization tasks in the editor of an AI site generator",
+      "inEvidence": "Onboarding in \"an AI full-site generator\", then work that \"moves to customization\"",
+      "standing": "match",
+      "explanation": "The sequence is the same. The claim does not say that the second task needs more changes, but this is a detail of the scenario and the answer does not need it.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "All twelve finished the wizard, eight finished task 1 and four finished task 2",
+      "inEvidence": "\"task completion fell to 67 and then 33 percent\"",
+      "standing": "match",
+      "explanation": "Eight and four of twelve are 67 and 33 percent, and the measure is task completion in both.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Completion falls along the session, and the reason is open between difficulty and tiredness",
+      "inEvidence": "Novices \"fail more as the work moves to customization\"",
+      "standing": "match",
+      "explanation": "The fall has the same direction. The claim does not separate the type of task from its place in the order, and the question asks for a test that does.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "One test with twelve people, followed by a second test",
+      "inEvidence": "Twelve novices with one tool, and a 2026 study with users blocked past prototyping",
+      "standing": "match",
+      "explanation": "The setup shows the small sample, and the player learns to check an explanation before its use.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "\"Which second test checks the explanation\"",
+      "inEvidence": "Grade moderate",
+      "standing": "match",
+      "explanation": "The question does not call the tiredness explanation true or false.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "mixed",
+    "basis": "\"Twelve novices with Wix ADI and eye tracking in 2025, with a 2026 mixed-methods study\""
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The colleague names tiredness as the cause, and the question asks for a test of it",
+      "inEvidence": "Completion rates per task, without a tested cause",
+      "severity": "none",
+      "explanation": "The causal sentence is a quoted opinion. The question itself accepts no cause.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "Counts of a group of testers",
+      "inEvidence": "Completion rates of twelve novices",
+      "severity": "none",
+      "explanation": "The question makes no forecast for one tester.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "Eight and four of twelve testers finished",
+      "inEvidence": "67 and 33 percent",
+      "severity": "none",
+      "explanation": "Exact counts replace each general statement such as \"novices fail\".",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The reason for the lower completion of task 2 stays open",
+      "inEvidence": "A usability study, not a benchmark",
+      "severity": "none",
+      "explanation": "The question asks how to examine a reason and does not supply one from a general rate.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "\"an AI site generator\" in one test",
+      "inEvidence": "Wix ADI with twelve novices",
+      "severity": "none",
+      "explanation": "The setup reports one tool in one test, and the answer makes no statement about other generators.",
+      "suggestedFix": ""
+    }
+  ]
+}

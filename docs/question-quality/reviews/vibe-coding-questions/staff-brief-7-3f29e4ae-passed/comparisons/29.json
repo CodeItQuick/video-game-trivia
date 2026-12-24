@@ -1,0 +1,13 @@
+{
+  "questionKey": "noqhUCmHTXla",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "Both objectives separate a measure of AI use from a claim about what people built. The player judges which conclusion goes past a shown result, so evidence-interpretation fits.",
+  "flags": [
+    {
+      "kind": "no-knowledge",
+      "explanation": "The setup says \"The survey asked only about AI use\", and the question repeats \"this survey about AI use\". Three answers speak about use or its gap, and one speaks about \"built less of the software\". A careful reader finds the one that changes the subject.",
+      "suggestedFix": "Remove the sentence \"The survey asked only about AI use\" and the words \"about AI use\" from the question. The player must then notice alone what the survey measured."
+    }
+  ]
+}

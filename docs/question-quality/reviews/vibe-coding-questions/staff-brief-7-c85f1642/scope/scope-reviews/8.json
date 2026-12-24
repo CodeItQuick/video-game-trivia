@@ -1,0 +1,100 @@
+{
+  "questionKey": "bON/nV0TVY27",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "The published studies of vibe coding, as they stand in early 2026.",
+      "inEvidence": "A review of 28 peer-reviewed and 19 grey sources to October 2025, and a 2026 study of users.",
+      "standing": "match",
+      "explanation": "The question is about the body of studies, which is what the review covers, and the date in the setup agrees with the review period.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "Four tasks for an order system: a page from a drawing, a page redesign, a first version, and a rule change in the live system after a year.",
+      "inEvidence": "Strong evidence for prototypes and user-interface work, weak evidence for production use and maintainability.",
+      "standing": "match",
+      "explanation": "The two page tasks are user-interface work and the first version is a prototype. The change to a live system after a year is production maintenance.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "Which task the published studies \"cover least\".",
+      "inEvidence": "\"Describes where evidence exists, not a measured failure rate\".",
+      "standing": "match",
+      "explanation": "The question asks about the coverage of the evidence and not about the success of the task. That is the exact measure of the claim.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Coverage is least for the live change.",
+      "inEvidence": "Evidence is \"weakest for production\", and \"maintainability evidence remains limited\".",
+      "standing": "match",
+      "explanation": "The order of the tasks by evidence is the same in the question and the claim.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The player requests other evidence for the task.",
+      "inEvidence": "The review does not measure how often such work fails.",
+      "standing": "match",
+      "explanation": "A request for other evidence is a correct use of a gap. The answer does not say that the live change will fail.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "The studies cover one of four tasks least.",
+      "inEvidence": "Moderate grade, from two sources that describe the state of the evidence.",
+      "standing": "match",
+      "explanation": "A comparison between four tasks asks for no more certainty than the \"strongest\" and \"weakest\" of the claim.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "observational",
+    "basis": "\"A multivocal review of 28 peer-reviewed and 19 grey sources\" and \"a 2026 mixed-methods study of 85 surveyed users and 39 interviews\""
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The reason for the request is the low coverage in the studies.",
+      "inEvidence": "A description of where evidence exists.",
+      "severity": "none",
+      "explanation": "The word \"because\" explains the request for evidence. It states no effect of vibe coding.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "One team decides where its proposal needs more support.",
+      "inEvidence": "The state of the literature.",
+      "severity": "none",
+      "explanation": "No result is predicted for this team.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "The live change has the least coverage.",
+      "inEvidence": "The evidence is weakest for production, and limited for maintainability.",
+      "severity": "none",
+      "explanation": "\"Least\" is a relative statement, and it does not say that no study exists.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "No system fails in the setup.",
+      "inEvidence": "No benchmark is part of the claim.",
+      "severity": "none",
+      "explanation": "The question sorts tasks by evidence and explains no failure.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "Vibe coding of an order system with an AI model.",
+      "inEvidence": "Vibe coding in general, across 47 sources and a user study.",
+      "severity": "none",
+      "explanation": "The review is not limited to one tool or one group, and the order system is an ordinary production case.",
+      "suggestedFix": ""
+    }
+  ]
+}

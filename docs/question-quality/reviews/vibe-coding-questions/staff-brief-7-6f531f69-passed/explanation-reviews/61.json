@@ -1,0 +1,15 @@
+{
+  "explanationKey": "yCF6hq6+rcRI",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "a",
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "It says that App B has rules that \"Prompts about screens do not state\", which is the marked reason that its requirements are not visible on a screen.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The 30 companies, the other systems, the number of screens and the tool that writes both apps are all displayed. It names App B by its name in the scenario and not by an answer position.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It names the hidden requirements, \"keep the data of 30 companies apart\" and \"handle failed orders\", and says why they are work: the team must write them down and check the code against them.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "For the player who counts generated code, it says \"More code and more screens are real work, but they do not add such rules\", and that the screens measure the part that is already built.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The reasoning about App B comes first without a study. The finding then has its own source, \"In a 2026 report, one team took two vibe-coded systems toward production\", and stays within the evidence.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "\"one team\", \"two vibe-coded systems\" and \"This is a small sample, so use it as a guide for the plan\" give the limit that matters for a plan.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns to plan the work from rules that nobody stated, such as tenant isolation and integration, and not from the number of screens.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup gives the shared database, the orders to two systems and the prompts about screens. That tenants need separation and that a connection can fail is subject knowledge.", "suggestedFix": "" }
+  ]
+}

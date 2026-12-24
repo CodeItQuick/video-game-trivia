@@ -1,0 +1,7 @@
+{
+  "questionKey": "fs5tVHW5/MrI",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "Both objectives say that the gap between Chinese and English requests is small for short functions on a leading model. The reviewer adds the consequence for a prompt rule, which is the colleague's proposal in the setup. The player predicts the effect of a stated change, so the type fits. The player needs current knowledge of model behavior, and the direction of the effect, not an exact number, decides if the team changes its language.",
+  "flags": []
+}

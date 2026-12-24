@@ -1,0 +1,7 @@
+{
+  "questionKey": "tOrehyRT7/qx",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "Both objectives say that a place among the leading models does not keep the first-try rate for whole repositories close after a switch. The reviewer adds the contrast with small tasks, which is a wider statement of the same idea. The setup gives a start rate and a change, and the player judges the result, so prediction fits. No exact number is necessary, and a purchase decision depends on the answer.",
+  "flags": []
+}

@@ -1,0 +1,49 @@
+{
+  "questionKey": "3i9rV0PuX4yF",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Authors verify behavior and reviewers verify only design. When authors move to an AI chat but the rules do not change, which check can silently disappear?",
+  "inferredObjective": "The player sees that a process with one human check of behavior loses it when the author hands that work to an AI, because the reviewer does not cover it.",
+  "givenInformation": [
+    "The author checks the behavior of a change.",
+    "The reviewer reads the change and judges only its design.",
+    "No other check exists.",
+    "Authors now write most changes in an AI chat inside the editor.",
+    "The rules of the process stay the same."
+  ],
+  "explanationOnly": [
+    "The chat is inside the editor."
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "The author is the only person who checks behavior. If the author relies on the AI for this, nobody else in the process finds the omission. The design still has a human reviewer.",
+  "confidence": 0.94,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "Only the author checks behavior.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "Authors who use an AI chat sometimes trust its output or its statement that the code works, and skip their own check.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The rules stay the same, so the author still checks behavior, and only the moment of the check moves.", "answer": "D", "removedByText": true, "resolvedBy": "The question asks which gap \"can\" open, and the setup gives no fact about a deadline for the check." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Fast generation produces many changes, so review comes after much code depends on a poor design.", "assumptions": ["The review is behind the flow of changes."], "contradictsScenario": false, "standing": "wrong", "reason": "The review keeps its place after the author, and the setup gives no sign of a queue.", "resolvedBy": "" },
+    { "answer": "B", "argument": "The AI makes the design choices, so no person thinks about them at the start.", "assumptions": ["The reviewer accepts the design without a real judgment."], "contradictsScenario": true, "standing": "wrong", "reason": "The reviewer is a person and still judges the design.", "resolvedBy": "" },
+    { "answer": "C", "argument": "The author is the only guard of behavior, and the chat makes it easy to hand over this duty.", "assumptions": ["Some authors rely on the AI in place of their own check."], "contradictsScenario": false, "standing": "defensible", "reason": "It is the one check with no second person behind it, so its loss is a real gap.", "resolvedBy": "" },
+    { "answer": "D", "argument": "The author sees the behavior only after a complete change exists, so faults are found later than before.", "assumptions": ["Before the AI, authors checked while they wrote."], "contradictsScenario": false, "standing": "wrong", "reason": "A check after the code is written still occurs before review, so the process has no gap from it.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "secondReadWords": [
+    "because the author asks the AI"
+  ],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "answer C",
+      "category": "comprehension",
+      "severity": "major",
+      "explanation": "\"because the author asks the AI\" does not say what the author asks. It can mean that the author asks the AI to write the change, which does not explain the lost check. It can also mean that the author asks the AI if the behavior is correct. A player reads it twice to find the link to the first half.",
+      "recommendation": "Complete the reason, for example \"because the author lets the AI confirm it\"."
+    }
+  ],
+  "verdict": "reword"
+}

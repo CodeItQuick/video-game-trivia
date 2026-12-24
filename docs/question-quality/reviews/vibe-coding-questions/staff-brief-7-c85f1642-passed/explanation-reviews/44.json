@@ -1,0 +1,15 @@
+{
+  "explanationKey": "vX2RnatPhEGV",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "e",
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"One simple screen with real data, deployed through the pipeline, tests a small piece of this integration\" supports the marked result.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The simple screen, the twelve screens, the complex screen and the document are the four displayed results. The interviews and the survey are presented as research.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It identifies the risky part, \"the integration with backends, APIs and deployment pipelines\", and says that the simple screen exercises it.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "The document also targets the integration, and the text says why it is not a test: it \"lists the integration work, but no connection has run yet\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The bottleneck is the reported finding. The text then says that the studies \"did not measure how well an early result predicts a release date\", so the choice of the first result reads as the author's advice.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "The 22 interviews, the 85 surveyed users, the years and \"The tools were those of 2025\" are given, and the finding is placed after the minimum viable product.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns to connect one thin screen to the real systems early, because more generated screens with sample data leave the bottleneck untested.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup already requires the existing sign-in, order data and deployment pipeline. That integration is the usual bottleneck is subject knowledge from research and not a fact of the scenario.", "suggestedFix": "" }
+  ]
+}

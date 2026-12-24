@@ -1,0 +1,85 @@
+{
+  "questionKey": "3TL8kkmsMvwE",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "The better group got two things at once: steps in everyday words, and the ability to change them. A colleague credits the words alone. Which extra group shows whether the words alone give the same gain?",
+  "inferredObjective": "The player can separate two combined changes in a comparison and select the condition that isolates the claimed cause.",
+  "givenInformation": [
+    "Both groups are similar sales staff without SQL knowledge, and they examined the same generated queries.",
+    "Group one saw the SQL text and the result, and found about half of the errors.",
+    "Group two also saw steps in everyday words, was able to open and change each step, and found most of the errors.",
+    "The colleague claims that the words explain the gain and that fixed steps work as well for the sales staff."
+  ],
+  "explanationOnly": [
+    "Fixed steps are cheaper. This is the motive of the colleague and not a part of the test."
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "The claim is about steps that nobody can change. Only group C has the steps without the editing, with the same kind of staff, so its error count against group two confirms or refutes the claim.",
+  "confidence": 0.97,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    {
+      "text": "The added group examines the same queries as the first two groups.",
+      "kind": "stated",
+      "changesAnswer": false,
+      "resolvedBy": ""
+    },
+    {
+      "text": "A fair comparison changes one factor and keeps the others equal.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The claim is only the first sentence, so a group with editing and without everyday words also tests it.",
+      "answer": "D",
+      "removedByText": true,
+      "resolvedBy": "The quote continues with fixed steps and the same number of errors found, which describes a group that reads and cannot edit."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "New queries show whether the gain of the second screen holds outside the first set of queries.",
+      "assumptions": ["The doubt is about generality and not about the cause."],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "This group still has both the words and the editing, so the two causes stay mixed. New queries also leave the same test.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "Experts give an upper limit for how many errors the screen can reveal.",
+      "assumptions": ["The skill of the reader is the open point."],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The claim is about sales staff, and experts also get both features. The result says nothing about fixed steps.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "It is exactly the cheap variant that the colleague proposes, with the same type of staff.",
+      "assumptions": ["The staff and the queries match those of the earlier groups."],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It removes only the editing. An equal result supports the claim, and a lower result refutes it.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "It gives the editing without the words. If this group stays at half, the words look like the cause.",
+      "assumptions": ["Staff without SQL knowledge can make use of an SQL editor."],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The staff do not know SQL, so a low result says little about editable steps. It never measures fixed steps, which the colleague predicts about.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [],
+  "verdict": "keep"
+}
