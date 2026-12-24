@@ -2610,7 +2610,14 @@ and a list of the ways it fails.
 ---
 
 ### QUIZ-1236 · Report the type distribution of a bank against its target
-**Type:** Feature | **Priority:** P1
+**Type:** Feature | **Priority:** P1 | **Status:** ✅ Done
+**Shipped:** 2026-12-24. `node domain/scripts/question-types.mjs [<bank> ...]` reports the count
+and the share of each type, the unclassified questions, and the types under and over the target. With no
+bank it reads all banks and the three roles. `domain/scripts/question-types/targets.json` holds the
+target, and a role, a branch or a quiz type can have its own. A difference of less than one question is
+on target. The authoring skill runs the command before a new round, and says that the claim and the
+objective come before the target. 36 questions of all banks have a type today, so most banks report
+nothing but the order of the target.
 **Depends on:** QUIZ-1214, QUIZ-1235
 **Discovered by:** the user's specification on 2026-12-21, section E97.2.
 
@@ -2642,7 +2649,14 @@ next round.
 ---
 
 ### QUIZ-1237 · Write the rules for a workplace scenario and for a calibration question
-**Type:** Feature | **Priority:** P1
+**Type:** Feature | **Priority:** P1 | **Status:** ✅ Done
+**Shipped:** 2026-12-24. `references/scenario-and-calibration-rules.md` in `sharpening-quiz-questions`
+holds eight rules, each with a valid and an invalid example. The three calibration examples of
+`examples/assessment-types.ts` now name their study and its year. Rule QQ022 existed already: the command
+finds the defect only for a measured result, so the author does the test by hand and writes the id in the report.
+One fresh agent wrote three questions with each version of the skill, and one blind grader read them: 7 of
+8 checks for the new skill and 4 of 8 for the old one. Two questions of the new skill were sums on the
+numbers of the setup. A rule and a ninth check against that came after the run, and no run tested them.
 **Depends on:** QUIZ-1235
 **Discovered by:** the user's specification on 2026-12-21, sections E97.3 and
 E97.4. The fixtures "Replit debugging" and "LiveBench" of QUIZ-1198 show both
@@ -3150,8 +3164,8 @@ nobody looked up a fact. QUIZ-1278 changes only explanations, so these stay.
 | QUIZ-1234 | Revise and review again, and stop after three tries | E98 Question Quality Scoring and Revision | P1 | Yes |
 | QUIZ-1291 | Make the score script refuse a wrong scope folder and two versions of the evidence brief | E98 Question Quality Scoring and Revision | P2 | Yes |
 | QUIZ-1235 | Teach the authoring skill six assessment types, with three examples each | E97 Question Diversity and Practical Application | P1 | Yes |
-| QUIZ-1236 | Report the type distribution of a bank against its target | E97 Question Diversity and Practical Application | P1 | No |
-| QUIZ-1237 | Write the rules for a workplace scenario and for a calibration question | E97 Question Diversity and Practical Application | P1 | No |
+| QUIZ-1236 | Report the type distribution of a bank against its target | E97 Question Diversity and Practical Application | P1 | Yes |
+| QUIZ-1237 | Write the rules for a workplace scenario and for a calibration question | E97 Question Diversity and Practical Application | P1 | Yes |
 | QUIZ-1238 | Draw a mix of types in a role test | E97 Question Diversity and Practical Application | P2 | No |
 | QUIZ-1239 | Run every question check from `npm run questions:*` | E102 Question Generation Pipeline and CI Integration | P1 | No |
 | QUIZ-1240 | Fail the domain build on a blocking defect in a changed question | E102 Question Generation Pipeline and CI Integration | P1 | No |

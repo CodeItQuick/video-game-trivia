@@ -162,8 +162,9 @@ Do not explain why the detail matters. That is the answer.
 estimate it wrongly. If the decision is the same for each of the four sizes, the
 question is trivia. Pick a different type.
 
-**The setup must give** the decision that depends on the size, what was measured, and
-the baseline. It can give the common belief as the words of a teammate.
+**The setup must give** the decision that depends on the size, the study or the benchmark,
+who and what was measured and when, and the baseline. Rules 5 to 8 of
+`scenario-and-calibration-rules.md` give examples. It can give the common belief as the words of a teammate.
 
 **The answers** are four points on one scale, far enough apart that a player who knows
 the size of the effect, and not the exact number, picks the key. Do not make the key

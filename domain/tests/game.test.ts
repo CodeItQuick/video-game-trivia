@@ -14,7 +14,6 @@ import { seededRandom } from './support/random.js';
 import {
     answerCorrectly,
     answerWrongly,
-    askUntilCited,
     CLIMB_TO_STAFF,
     consoleTyping,
     indicesOtherThan,
@@ -316,25 +315,17 @@ describe('Game question details', () => {
         expect(fields).toEqual(['questionText', 'answers', 'correctAnswerIndex', 'explanation', 'citations', 'setup']);
     })
     it('getLastQuestionDetails() carries citations for a researched bank', () => {
-        const consoleWrapper = new ConsoleWrapper();
-        // A game opens on the easy tier, and the easy tier of the software
-        // testing quiz is junior_tester, which is in no ledger. Put the
-        // researched senior bank on the easy tier so the citation path is
-        // exercised without depending on the adaptive tier climb.
-        const questioner = new TieredQuestioner(
-            seniorTesterQuestions, seniorTesterQuestions,
-            seniorTesterQuestions, seniorTesterQuestions,
-            {easy: 'Easy', medium: 'Medium', hard: 'Hard', extreme: 'Extreme'}
-        );
-        const game = new Game(questioner, consoleWrapper);
+        // The game draws at random, and three stems of this bank show the evidence of another bank
+        // (QUIZ-247). A bank of one question makes the draw certain.
+        const bank = [seniorTesterQuestions[1]];
+        const questioner = new TieredQuestioner(bank, bank, bank, bank, {easy: 'Easy', medium: 'Medium', hard: 'Hard', extreme: 'Extreme'});
+        const game = new Game(questioner, new ConsoleWrapper());
         game.add("Chet");
+        game.askQuestion();
 
-        // 7 of senior_tester's 10 questions are keyed to a claim, and selection
-        // is random, so ask until a cited one comes up.
-        const citations = askUntilCited(game, 200);
+        const { citations } = game.getLastQuestionDetails();
 
-        expect(citations.length).to.be.greaterThan(0);
-        expect(citations[0].claimId).to.match(/^software_testing-\d+$/);
+        expect(citations.map(({ claimId }) => claimId)).toEqual(['software_testing-17']);
     })
 });
 
