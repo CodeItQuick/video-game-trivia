@@ -1,0 +1,97 @@
+{
+  "questionKey": "UKf2j8EKncE7",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Twenty student teams at a hackathon that build products with an AI model.",
+      "inEvidence": "Student hackathon teams and student design teams that build with generative AI.",
+      "standing": "match",
+      "explanation": "The setup is a student hackathon with teams, which is the main case of the boundary.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "All teams use the same AI model, and they differ in the number of programmers, in roles and in talks.",
+      "inEvidence": "Hackathon success compared with team structure, communication and computational expertise.",
+      "standing": "match",
+      "explanation": "The setup varies the same factors as the claim. The shared model is a detail that does not move the case out of the studied situation.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The score of the teams, and the fact that tests a conclusion about a team with no programmer.",
+      "inEvidence": "Hackathon success depended on structure and communication, and not on computational expertise.",
+      "standing": "match",
+      "explanation": "The score is hackathon success. The claim does not give the lowest number of programmers in a studied team, and the question does not assume it. It asks for that number, because it shows if the conclusion lies inside the observed range.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "More programmers did not give a higher score, but clear roles and regular talks did.",
+      "inEvidence": "Success depended on 'team structure and communication, not computational expertise'.",
+      "standing": "match",
+      "explanation": "The setup repeats the pattern of the claim in the same direction.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The conclusion about a team with no programmer needs a check against the team with the fewest programmers.",
+      "inEvidence": "The boundary does not say that a studied team had no technical skill, and it notes technically stronger teams that used AI for technical support.",
+      "standing": "match",
+      "explanation": "The question teaches the player not to stretch the finding to a case that was possibly not observed. That respects the limit instead of passing it.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "'tests the conclusion of the organizer most directly'.",
+      "inEvidence": "Moderate grade.",
+      "standing": "match",
+      "explanation": "The answer names a test and does not say that the conclusion is true or false.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": { "kind": "mixed", "basis": "'A four-week student hackathon in 2025' is a field study, and the 2026 study has 'team experiments of 47 students'" },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "Teams with clear roles and regular talks scored higher, and the organizer draws a conclusion from it.",
+      "inEvidence": "The claim says that success 'depended on' structure and communication.",
+      "severity": "none",
+      "explanation": "The setup reports what happened at one event. The only prediction belongs to the organizer, and the question puts it in doubt.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "The organizer speaks of the chance of a team with no programmer.",
+      "inEvidence": "A result across teams.",
+      "severity": "none",
+      "explanation": "The correct answer does not predict the result of one team. It only names the fact that shows if the data reach such a team.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "The setup gives results of this year, and the answer gives a check.",
+      "inEvidence": "A tendency across teams in a few student studies.",
+      "severity": "none",
+      "explanation": "Nothing in the answer says that teams with good roles always win.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "No failed task of a system is explained.",
+      "inEvidence": "The evidence compares teams, not AI systems.",
+      "severity": "none",
+      "explanation": "The question is about the test of a conclusion and not about the reason for a failure.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "A student hackathon this year and next year.",
+      "inEvidence": "Student teams, not solo builders.",
+      "severity": "none",
+      "explanation": "The question stays with student teams at a hackathon and does not carry the result over to companies.",
+      "suggestedFix": ""
+    }
+  ]
+}

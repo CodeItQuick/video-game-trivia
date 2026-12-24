@@ -1,0 +1,54 @@
+{
+  "questionKey": "Q/7AwLA9MnAi",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Which available measure of the students best predicts who writes clear prompts with enough context?",
+  "inferredObjective": "The player knows which part of AI knowledge goes together with prompt quality, probably an understanding of how models work and not general AI knowledge or frequent use.",
+  "givenInformation": [
+    "All students took a test with six sections",
+    "One section covers how AI models work",
+    "The other sections cover tools, uses, risks, laws and history",
+    "Five students who are likely to write good prompts are needed",
+    "A good prompt states a clear task and gives the necessary context"
+  ],
+  "explanationOnly": [
+    "The study that compared the section scores with the quality of prompts"
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "A person who knows that a model has only the text that it receives is more likely to supply the context. The total score also counts laws and history, which have little connection with prompts.",
+  "confidence": 0.65,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    { "text": "The section on how models work goes together with prompt quality more than the section on uses or the total does", "kind": "missing", "changesAnswer": true, "resolvedBy": "What the section on models and the section on uses ask, or data from an earlier group that connects a score with prompt quality" },
+    { "text": "Frequent use of tools does not by itself show good prompts", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The section on uses tests practical work with AI, which includes the task and the context of a request", "answer": "D", "removedByText": false, "resolvedBy": "A description of the section on uses, for example that it asks in which industries AI is used" }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "A total over six sections is a more reliable measure than one section, and general AI knowledge can support all AI skills.", "assumptions": ["All sections go together with prompt skill"], "contradictsScenario": false, "standing": "edge-case", "reason": "Laws and history do not help a person to state a task, so they weaken the measure.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Knowledge of the context window and of the way a model produces text explains why a prompt needs a clear task and context.", "assumptions": ["The section covers what a model sees and does with its input"], "contradictsScenario": false, "standing": "defensible", "reason": "It has a direct link to the given definition of a good prompt.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Practice with several tools gives a student experience with what works in a prompt.", "assumptions": ["More tools means better practice"], "contradictsScenario": false, "standing": "wrong", "reason": "The number of tools does not show how a student uses them, and poor habits also repeat.", "resolvedBy": "" },
+    { "answer": "D", "argument": "A prompt is a practical skill, and a student who knows how AI is used knows what to ask of it. Many people write good prompts without any theory of models.", "assumptions": ["The section tests how to use AI for a task"], "contradictsScenario": false, "standing": "defensible", "reason": "The text does not say what the section on uses holds, and a practical section is as close to prompts as a section on theory.", "resolvedBy": "The content of the section on uses" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "secondReadWords": ["uses"],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "setup",
+      "category": "one-defensible-answer",
+      "severity": "blocker",
+      "explanation": "\"Uses\" can mean the fields in which AI is applied or the practical way to work with AI. With the second meaning, D is as good as B, because a prompt is a practical skill. A player who knows prompt work well can choose D.",
+      "recommendation": "Say what the section on uses covers, for example \"the industries that use AI\"."
+    },
+    {
+      "part": "setup",
+      "category": "sufficient-information",
+      "severity": "major",
+      "explanation": "The choice between one section, another section and the total depends on which score goes together with prompt quality. The setup gives no fact about this, so the player must guess the result of a study.",
+      "recommendation": "Add what the section on models tests, for example that a model knows only the text that it receives, so that the link with context follows from the text."
+    }
+  ],
+  "verdict": "reword"
+}

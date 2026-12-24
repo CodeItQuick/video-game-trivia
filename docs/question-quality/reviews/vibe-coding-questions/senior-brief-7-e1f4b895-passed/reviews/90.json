@@ -1,0 +1,88 @@
+{
+  "questionKey": "XbYZjABd7ZJh",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Two AI testers judge the same app with the same steps and reach stable but very different pass rates, so the parties disagree about the payment. Which contract change removes the source of that disagreement?",
+  "inferredObjective": "The player sees that an AI judge is a measuring instrument with a systematic bias, and that a contract needs one agreed instrument that was calibrated against humans.",
+  "givenInformation": [
+    "The customer pays when 90 percent of the listed steps work.",
+    "Each step names its exact expected result.",
+    "Each side uses its own agent on the same app.",
+    "Both agents use a leading model.",
+    "The results are 93 percent and 64 percent.",
+    "Repeated runs give almost the same numbers."
+  ],
+  "explanationOnly": [
+    "Published figures on the agreement of AI testers with human testers"
+  ],
+  "selectedAnswer": "D",
+  "selectedReason": "The stable gap on one app comes from the difference between the two agents as judges. One shared agent removes the gap, and a comparison with human marks shows whether its marks are correct.",
+  "confidence": 0.96,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    {
+      "text": "Both agents test the same app with the same steps.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "A stable difference is systematic and not random noise.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "More steps reduce the weight of a single wrong mark, as a larger sample does.",
+      "assumptions": [
+        "The wrong marks are random"
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "Repeated runs give almost the same numbers, so the gap is systematic and a longer list keeps it.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "Better models operate an app more reliably, so the two results can move toward each other.",
+      "assumptions": [
+        "Weak models cause the difference"
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "Both sides already use a leading model and still differ by 29 points. Two separate judges remain, with no check against the truth.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "A tolerance for measurement errors is usual in acceptance contracts.",
+      "assumptions": [
+        "The error is small and in a known direction"
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Nobody knows which agent is wrong. A lower limit moves the line of the dispute but leaves two different measurements.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "The parties need one measurement that both accept, and human marks show whether it deserves that acceptance.",
+      "assumptions": [
+        "Both sides accept the shared agent"
+      ],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It removes the second judge and checks the bias of the one that stays, which are the two parts of the cause.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [],
+  "verdict": "keep"
+}

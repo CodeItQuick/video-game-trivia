@@ -1,0 +1,97 @@
+{
+  "questionKey": "5cUSIs7O2KqZ",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Testers with no web experience who use an AI generator for whole websites",
+      "inEvidence": "\"Novices in an AI full-site generator\", twelve people with Wix ADI",
+      "standing": "match",
+      "explanation": "The testers and the type of tool are those of the study.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "A start wizard makes a site, then two tasks ask for customization, the last one for more",
+      "inEvidence": "Novices finish onboarding, then the work \"moves to customization\"",
+      "standing": "match",
+      "explanation": "The wizard is the onboarding step, and the two later tasks follow the same move to customization. That the testers get no help is a detail that fits a usability test.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The share of testers who complete each task",
+      "inEvidence": "\"Task completion fell to 67 and then 33 percent\"",
+      "standing": "match",
+      "explanation": "Both use the completion rate for each task.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "High, then lower, then lowest",
+      "inEvidence": "Onboarding finished, then 67 percent, then 33 percent",
+      "standing": "match",
+      "explanation": "The order of the three rates is the same.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "A test of an unnamed tool with the same sequence of tasks",
+      "inEvidence": "Twelve novices, one tool, 2025. A 2026 study found non-technical users \"blocked past prototyping\"",
+      "standing": "match",
+      "explanation": "The setup keeps the novices, the wizard and the customization, so the player learns the limits that matter. The small sample does not change the expected order.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "\"Which course do you expect\"",
+      "inEvidence": "Moderate grade, small sample with support from a second study",
+      "standing": "match",
+      "explanation": "The question asks for an expectation, and the answer gives an order without exact numbers.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": { "kind": "observational", "basis": "\"Twelve novices with Wix ADI and eye tracking in 2025, with a 2026 mixed-methods study\". The boundary names no assigned conditions" },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "Completion falls from task to task",
+      "inEvidence": "Completion fell as the work moved to customization",
+      "severity": "none",
+      "explanation": "The answer gives a course of rates and no reason for it.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "The share of a group of testers",
+      "inEvidence": "The rate in a group of twelve",
+      "severity": "none",
+      "explanation": "The question stays at the level of a group and asks what to expect.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "An expected order of three rates",
+      "inEvidence": "One observed fall to 67 and then 33 percent",
+      "severity": "none",
+      "explanation": "\"Do you expect\" marks the answer as the most probable result and not as a fixed one.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "No failed task gets an explanation",
+      "inEvidence": "Completion rates only",
+      "severity": "none",
+      "explanation": "The question asks for a course and not for the reason of a failure.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "\"An AI tool that generates whole websites\"",
+      "inEvidence": "The rates come from Wix ADI alone",
+      "severity": "minor",
+      "explanation": "The rates of one product stand for an unnamed product. The design of the test is the same and the second study points the same way, so a player would hold the same expectation after the exact finding.",
+      "suggestedFix": "Start the setup with \"You test an AI tool like Wix ADI, which generates whole websites.\""
+    }
+  ]
+}

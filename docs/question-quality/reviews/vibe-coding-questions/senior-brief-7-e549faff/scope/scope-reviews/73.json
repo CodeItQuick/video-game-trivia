@@ -1,0 +1,100 @@
+{
+  "questionKey": "3zDHoOXQWDDq",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "An order service that an AI agent built from requirements",
+      "inEvidence": "Generated projects from six agents, and generated backends",
+      "standing": "match",
+      "explanation": "An order service is a backend project from an agent, which both sources cover.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "All feature tests pass with one request at a time, nobody read the code, and many orders will come at once",
+      "inEvidence": "Projects pass basic functionality and fail on the data layer and resource management",
+      "standing": "match",
+      "explanation": "Passed feature tests are the passed basic functionality. The claim does not name simultaneous requests, but they are the case in which a weak data layer of an order service shows.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "Lost or wrong orders from faulty transactions",
+      "inEvidence": "Failures in system design, the data layer and resource management, with data-layer defects as the leading root cause",
+      "standing": "match",
+      "explanation": "Transactions are an example of the data layer. The claim does not use the word \"transactions\", and the scenario supplies this detail.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Correct features do not prove correct transactions",
+      "inEvidence": "Projects pass basic functionality and still fail deeper",
+      "standing": "match",
+      "explanation": "The answer states the same gap between working features and the layers below them.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "A review of the transactions is planned before the launch",
+      "inEvidence": "The studies located the failures and did not test a review as a remedy",
+      "standing": "match",
+      "explanation": "The question uses the finding to choose where to look. It does not say how well a review works, so the untested remedy does not mislead.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "Correct features \"do not prove\" the transactions",
+      "inEvidence": "Moderate grade: projects pass one and fail the other",
+      "standing": "match",
+      "explanation": "\"Do not prove\" leaves open that the transactions are correct, which is no stronger than the evidence.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "benchmark",
+    "basis": "\"ProjDevBench with six agents in 2026, and the 2026 backend constraint study\""
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "A review is the step \"to prevent lost or wrong orders\"",
+      "inEvidence": "Data-layer defects are named the leading root cause, and no review was tested",
+      "severity": "none",
+      "explanation": "\"To prevent\" states the purpose of the step. The reason after \"because\" is only that features do not prove transactions.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "This service can have faults that its tests do not show",
+      "inEvidence": "A pattern across generated projects",
+      "severity": "none",
+      "explanation": "The question does not say that this service has a fault. It plans a check.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "No fault in the transactions is announced as sure",
+      "inEvidence": "Projects fail on the data layer",
+      "severity": "none",
+      "explanation": "The answer keeps the risk open and is more careful than the plain \"fail\" of the claim.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "No failure occurred yet",
+      "inEvidence": "Root causes measured across benchmark tasks",
+      "severity": "none",
+      "explanation": "The finding guides a precaution before the launch and does not explain a failure after it.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "One unnamed agent and a service for real customers",
+      "inEvidence": "Six agents and generated backends in benchmark tasks",
+      "severity": "none",
+      "explanation": "The evidence covers several agents, and the only transfer to a real product is a caution that tests of features are not enough.",
+      "suggestedFix": ""
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "explanationKey": "JhHYP+1L/eWK",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "a",
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "'So the app was wrong in 17 cases, and nothing crashed or failed' states the marked answer: wrong risks that the tests confirm.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It treats the displayed 17 cases and the displayed answers by their content. The usability score of 92 appears only as a detail of the 2026 report, not as a fact of the scenario.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It gives the logic: a test passes only when the two results are equal, so a pass with a wrong expected result means 'the app gives the same wrong result'.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "'The mistakes are not only in the tests' addresses the belief that the app is correct, and the equality argument before it supplies the reason.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The conclusion comes from how a test works, before any research. The report is introduced later with 'describes such an app', and its numbers match the evidence.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "'It is one case' states the single-case limit, and the year is given. The answer itself rests on logic, so no other limit changes its use.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns to expect that a full set of passed tests can hide a wrong result: 'a serious fault can stay silent'.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup already says that each test compares a result with an expected result, that all pass, that 17 expected results are wrong and that nothing changed.", "suggestedFix": "" }
+  ]
+}

@@ -1,0 +1,86 @@
+{
+  "questionKey": "LFnXSk1dqaxK",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A script averages delivery times from 12 files and looks correct. How do you find out whether it used every order and did not lose some without a message?",
+  "inferredObjective": "The player can verify the completeness of loaded data against an independent source, and does not trust clean code or a clean run.",
+  "givenInformation": [
+    "The script reads 12 monthly order files.",
+    "It prints an average delivery time for each city.",
+    "You found no error in the code, and the run gives no warning.",
+    "The invoices list each order of the year."
+  ],
+  "explanationOnly": [
+    "Data tools can skip a row or a file without a warning, for example because of a different date format."
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "The invoices are an independent and complete list of orders. A comparison for each month shows a missing file or missing rows.",
+  "confidence": 0.97,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    {
+      "text": "The invoices contain each order.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "You can count or list the rows that the script loaded.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "It compares the input that the script really used with a separate record of all orders.",
+      "assumptions": ["The invoices can be grouped by month."],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It is the only check that sets the loaded data against a complete outside list.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "Known averages prove that the script reads a file and calculates correctly.",
+      "assumptions": ["The real files have the same form as the test file."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "It proves the calculation on a small file. It does not show rows that are lost from the 12 real files.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "A second model can notice a line that drops rows and that you missed.",
+      "assumptions": ["The loss is visible in the code."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "The loss can come from the content of the files, which a review of the script does not show.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "A difference between two runs reveals an unstable load.",
+      "assumptions": ["The loss of data is random."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "The same script on the same files loses the same rows each time, so the averages agree.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "setup",
+      "category": "guess-resistance",
+      "severity": "minor",
+      "explanation": "The last sentence, \"Your invoices list each order of the year\", has no other use than answer A, and A is the only answer that names the invoices. A reader can match the word without a thought about lost rows.",
+      "recommendation": "Let one wrong answer also use the invoices, for example a check of the cities or the delivery dates of a few orders."
+    }
+  ],
+  "verdict": "keep"
+}

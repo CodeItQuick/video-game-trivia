@@ -1,0 +1,97 @@
+{
+  "questionKey": "y+Tyu3KjpO3E",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Sites from two different AI website builders",
+      "inEvidence": "Three generative website builders, five AI design tools with 50 UIs, and ChatGPT-built sites",
+      "standing": "match",
+      "explanation": "AI website builders are one of the studied groups, and the two builders in the setup are cases of it.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "A team makes a site from prompts, then uses the same prompts in another builder",
+      "inEvidence": "'Websites built from prompts', made with several tools",
+      "standing": "match",
+      "explanation": "The change of builder is a scenario detail. The finding of problems across several tools still applies to the second site.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "Weak contrast and buttons that are too small in an accessibility check",
+      "inEvidence": "'contrast, target size and screen reader problems'",
+      "standing": "match",
+      "explanation": "Weak contrast and small buttons are the contrast and target size problems of the claim. The claim reports them for design tools and website builders together.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "The faults appear with the second builder also",
+      "inEvidence": "Sites from prompts 'mostly ship with accessibility failures' with different tools",
+      "standing": "match",
+      "explanation": "Both say that the problems are present and that they are not special to one tool.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "No year and no builder is named",
+      "inEvidence": "Tools of 2024 and 2025, plus LLM-built sites of 20 professional developers in 2026 'with consistent structural failures'",
+      "standing": "match",
+      "explanation": "The oldest results use GPT-3.5, but the boundary also holds failures from 2026. A player who checks the second site again acts inside the evidence.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "'What do you expect when the second site gets the same accessibility check?'",
+      "inEvidence": "Moderate grade, with failures in most sites, such as 84 percent of the ChatGPT-built ones",
+      "standing": "match",
+      "explanation": "The question asks for an expectation, and failures in most sites make this the most likely result.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": { "kind": "observational", "basis": "'84 percent of ChatGPT-built sites from 88 developers had violations', and 'three generative website builders tested with a screen reader': the researchers inspected the output of the tools" },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The faults appear again 'because such tools share them'",
+      "inEvidence": "The same kinds of problems were found in the output of several tools",
+      "severity": "none",
+      "explanation": "The reason restates the observed pattern across tools. It does not claim what inside the tools produces the faults.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "One second site",
+      "inEvidence": "Rates across many sites",
+      "severity": "none",
+      "explanation": "The question asks what the player expects, and the answer is the most likely result.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "'Such faults appear again'",
+      "inEvidence": "Sites 'mostly' ship with failures",
+      "severity": "none",
+      "explanation": "The word 'expect' in the question makes the answer a prediction and not a rule.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "A forecast for the second site",
+      "inEvidence": "Rates and problem types across sites",
+      "severity": "none",
+      "explanation": "The question does not use a score to explain one past failure.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "'such tools share them', with no limit on the tools",
+      "inEvidence": "Five AI design tools and three website builders, plus sites built with LLMs",
+      "severity": "minor",
+      "explanation": "The reason speaks of all such tools, and the studies covered a small number of them. The player would still do the same: check the second site for these faults.",
+      "suggestedFix": "Change the correct answer to 'Such faults appear again, because many such tools share them'."
+    }
+  ]
+}

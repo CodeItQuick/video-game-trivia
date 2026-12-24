@@ -1,0 +1,46 @@
+{
+  "questionKey": "uNmy2znNKW0i",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Beginners read compiler messages quickly but are slow to choose a repair. If a plain explanation without a suggested change replaces the message, what happens to the perceived clarity and to the repair time?",
+  "inferredObjective": "The player can predict that help at a step that is not the bottleneck improves the feeling of clarity but not the speed.",
+  "givenInformation": [
+    "The beginners read the compiler message quickly.",
+    "Most of the time goes to the choice of a change that works.",
+    "The new explanation is correct, in plain language, says what the error means and suggests no change.",
+    "The measures are perceived clarity and repair time."
+  ],
+  "explanationOnly": [
+    "Studies of improved compiler messages often find better ratings and little or no gain in repair time."
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "Plain language makes the error seem clearer. The slow step is the choice of a change, and the explanation gives no help with a change, so most of the time stays.",
+  "confidence": 0.87,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "The slow choice of a change does not come from a poor understanding of the error.", "kind": "missing", "changesAnswer": true, "resolvedBy": "A statement in the setup about whether the beginners already know what the error means when they start to choose a change." },
+    { "text": "Beginners find plain language clearer than a compiler message.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The beginners read quickly but do not understand, and then guess at changes. A correct meaning shortens the guesses.", "answer": "A", "removedByText": false, "resolvedBy": "A fact that says that the beginners understand the message and still do not know which change to make." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "A person who knows what the error means tries fewer wrong changes, so a correct explanation shortens the slow step.", "assumptions": ["The beginners did not understand the original message"], "contradictsScenario": false, "standing": "edge-case", "reason": "The setup places the delay in the choice of a change and says that no change is suggested, which points away from a gain. It does not exclude that poor understanding causes the delay.", "resolvedBy": "Whether the beginners understand the message before they choose a change" },
+    { "answer": "B", "argument": "Beginners can work faster without a feeling that the message became clearer.", "assumptions": ["Plain language does not change the perceived clarity"], "contradictsScenario": true, "standing": "wrong", "reason": "A plain and correct explanation affects perceived clarity first.", "resolvedBy": "" },
+    { "answer": "C", "argument": "The help arrives at the quick step, and the slow step stays as it was.", "assumptions": ["The meaning of the error is not what delays the choice"], "contradictsScenario": false, "standing": "defensible", "reason": "It follows from the place of the delay and from the missing suggestion.", "resolvedBy": "" },
+    { "answer": "D", "argument": "A longer text can overload a beginner and cost more time.", "assumptions": ["The explanation is long or confusing"], "contradictsScenario": true, "standing": "wrong", "reason": "The setup calls the explanation correct and in plain language.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "setup",
+      "category": "sufficient-information",
+      "severity": "major",
+      "explanation": "The setup says that the beginners 'read the compiler message quickly', not that they understand it. If they choose slowly because they do not know what the error means, an explanation of the meaning speeds up the choice, and answer A becomes correct.",
+      "recommendation": "Add one fact: the beginners can usually say what is wrong, and then they do not know which change repairs it."
+    }
+  ],
+  "verdict": "reword"
+}

@@ -1,0 +1,15 @@
+{
+  "explanationKey": "FGep5OU9fmy2",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "a",
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"Expect faults in most of the accepted scripts\" together with \"a wrong but valid setting passes\" gives both halves of the marked answer.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The simulator of molecules, the parser and the accepted scripts are displayed. The 91 percent and the 1 of 80 are reported as results of an evaluation, and \"both answers\" clearly means the slow and the unreadable scripts.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It gives a mechanism, \"A parser checks the form of a script\", and a measured result for the most complex prompt.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "Slow scripts are granted as possible, but that answer \"assume[s] that the science is correct\", which the 1 of 80 makes unlikely.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The two numbers belong to the evaluation. \"So for a complex task, expect\" starts the conclusion, and the role of a parser is ordinary knowledge.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It limits the low number to \"the most complex prompt\" and closes with \"one evaluation in one field, so do not carry the number to other code\".", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "A player learns to expect wrong content in scripts that a parser accepts, and so not to treat acceptance as proof.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The complex task, the acceptance by the parser and the absence of repairs are in the setup. No new detail of the scripts of the scenario is added.", "suggestedFix": "" }
+  ]
+}

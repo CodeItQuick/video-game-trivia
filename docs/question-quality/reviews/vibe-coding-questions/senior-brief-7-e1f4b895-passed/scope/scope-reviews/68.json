@@ -1,0 +1,100 @@
+{
+  "questionKey": "50/pg6DoMjJC",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Blind programmers who use a screen reader, compared with sighted programmers of equal experience.",
+      "inEvidence": "Blind and low-vision programmers compared with 'sighted colleagues'. The boundary names '16 screen reader programmers' and '39 interviews with blind and low-vision software professionals'.",
+      "standing": "match",
+      "explanation": "Blind screen reader users are the central part of the studied group, and the claim itself makes the comparison with sighted colleagues.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "Both groups do the same work with one AI code assistant. The blind group works faster, but struggles with output across the editor, the chat and the terminal.",
+      "inEvidence": "Use of AI code assistants, with gains in 'speed and access' and a struggle 'to interpret output across views'.",
+      "standing": "match",
+      "explanation": "The speed gain and the difficulty across views both come from the claim. The three named views are an example of 'views'.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The risk from functions that the assistant invents.",
+      "inEvidence": "The programmers are 'more exposed to hallucinations'.",
+      "standing": "match",
+      "explanation": "An invented function is a hallucination in code, and 'at risk from' carries the same sense as 'exposed to'.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "The blind programmers are more at risk than the sighted ones.",
+      "inEvidence": "Blind and low-vision programmers are 'more exposed to hallucinations than sighted colleagues'.",
+      "standing": "match",
+      "explanation": "The correct answer has the same direction as the claim.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The question names no study size and gives no size for the difference.",
+      "inEvidence": "A task study, a two-week study of 16 people and 39 interviews.",
+      "standing": "match",
+      "explanation": "The samples are small, but the question gives no amount and does not leave the studied kind of user or tool. No omitted limit reverses the answer.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "'Which group do you expect to be more at risk'",
+      "inEvidence": "Grade moderate, from small studies and interviews.",
+      "standing": "match",
+      "explanation": "The word 'expect' asks for the more probable case, which fits moderate evidence.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "observational",
+    "basis": "'A 2025 task study of developers with visual impairments', 'a two-week 2025 study of 16 screen reader programmers' and '39 interviews'. No words show assigned conditions."
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The setup puts the difficulty with output next to the question about risk, but states no cause.",
+      "inEvidence": "The claim lists the interpretation barrier and the higher exposure side by side.",
+      "severity": "none",
+      "explanation": "The correct answer only compares the groups. It has no 'because'.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "Two groups are compared.",
+      "inEvidence": "A finding about groups of programmers.",
+      "severity": "none",
+      "explanation": "'Which group' keeps the statement at the level of the group.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "The blind group is expected to be 'more at risk'.",
+      "inEvidence": "The group is 'more exposed'.",
+      "severity": "none",
+      "explanation": "Risk is itself a statement of likelihood, and the question does not say that harm always occurs.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "No single failure is explained.",
+      "inEvidence": "The claim does not rest on a benchmark.",
+      "severity": "none",
+      "explanation": "The question asks for an expected difference and not for the reason of one failed task.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "An unnamed 'AI code assistant' used by programmers.",
+      "inEvidence": "GitHub Copilot in one study, an AI coding assistant in another, and interviews with software professionals.",
+      "severity": "none",
+      "explanation": "The claim speaks of 'AI code assistants' from more than one study, and professionals are among the people studied.",
+      "suggestedFix": ""
+    }
+  ]
+}

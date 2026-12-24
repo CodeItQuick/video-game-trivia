@@ -1,0 +1,46 @@
+{
+  "questionKey": "wxbgrILxqCVj",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "The top model on general benchmarks loses in two of four in-house trials with specialized frameworks. Is it reasonable to say that those two trials must be wrong?",
+  "inferredObjective": "The player knows that a rank on general coding benchmarks does not transfer reliably to a specialized framework, and trusts a local trial.",
+  "givenInformation": [
+    "Model A leads the public benchmarks of general coding",
+    "Four teams compare A with the same rivals on 100 tasks each, in their own specialized framework",
+    "The project tests score the tasks",
+    "Model A leads in two teams and loses in two",
+    "The colleague says that the lost trials must contain a mistake"
+  ],
+  "explanationOnly": [
+    "Benchmarks for specific frameworks rank the models in another order",
+    "Rare frameworks have less training data"
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "Model ranks change between domains, so a loss in a specialized framework is a normal result and no sign of a mistake.",
+  "confidence": 0.95,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "Model ranks differ between general and specialized coding tasks", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The project tests are a fair score for the tasks", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "General skill carries over in most cases, so a loss of the leader is a surprise that needs a check.", "assumptions": ["General rank transfers to each framework"], "contradictsScenario": true, "standing": "wrong", "reason": "Two of four trials show the opposite, and the claim uses its own premise as proof.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Benchmarks are curated, while the tests of a project can miss faults, so the local scores contain more noise.", "assumptions": ["The noise favors the rival models"], "contradictsScenario": false, "standing": "wrong", "reason": "The same tests score all models, and less exact scores do not show a mistake in the two lost trials only.", "resolvedBy": "" },
+    { "answer": "C", "argument": "The benchmark measures other work, so its order does not have to hold in these frameworks.", "assumptions": ["Ranks change with the domain"], "contradictsScenario": false, "standing": "defensible", "reason": "It explains the mixed result without a fact that the setup does not give.", "resolvedBy": "" },
+    { "answer": "D", "argument": "A rival that was trained on these frameworks explains why the leader loses there.", "assumptions": ["The rivals had such training"], "contradictsScenario": false, "standing": "wrong", "reason": "The setup says nothing about the training of the rivals, so this states a guess as a fact.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "answer C",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "\"a general lead does not reliably reach specialized frameworks\" is unusual wording. A lead does not \"reach\" a framework, although the meaning is clear from the context.",
+      "recommendation": "Replace \"reach\" with \"hold in\"."
+    }
+  ],
+  "verdict": "keep"
+}

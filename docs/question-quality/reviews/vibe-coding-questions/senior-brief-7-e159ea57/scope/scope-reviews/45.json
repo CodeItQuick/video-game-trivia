@@ -1,0 +1,97 @@
+{
+  "questionKey": "+4bFGC6i44Dj",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "A nurse who cannot program",
+      "inEvidence": "'Non-technical users', with a survey of 85 users and an account from a health educator",
+      "standing": "match",
+      "explanation": "The nurse is a non-technical user, and the evidence includes a person from the health field.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "A realistic prototype from a cloud AI tool must go into use for three years",
+      "inEvidence": "'high-fidelity throw-away prototypes' from cloud development environments, then 'deployment and long-term maintenance'",
+      "standing": "match",
+      "explanation": "The setup describes the step from prototype to long use that the claim is about.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The largest gap in the plan is technical help",
+      "inEvidence": "Deployment and long-term maintenance 'stay dependent on technical expertise'",
+      "standing": "match",
+      "explanation": "The plan has nobody with technical expertise, and the claim names that expertise as the need. The two days each month are an example amount that the claim does not give.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "The nurse can build the prototype but needs a developer for the years after it",
+      "inEvidence": "Users 'can build' prototypes, 'but' the later work depends on experts",
+      "standing": "match",
+      "explanation": "The contrast between the prototype and the later work has the same direction in both.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "A cloud AI tool, with no year",
+      "inEvidence": "'Cloud development environments of 2025 to 2026'",
+      "standing": "match",
+      "explanation": "The type of tool is the one that was studied. The missing year does not change what a player does with a current tool.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "'Which addition fits the largest gap in this plan?'",
+      "inEvidence": "Moderate grade, from a survey, interviews, a hackathon and one account",
+      "standing": "match",
+      "explanation": "The question compares four additions and does not promise that the developer makes the plan succeed.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": { "kind": "observational", "basis": "'A 2026 survey of 85 users with 39 interviews, a 2025 hackathon, and a 2026 first-person account from a health educator'" },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "A developer fits the gap",
+      "inEvidence": "The later work is dependent on technical expertise",
+      "severity": "none",
+      "explanation": "The question names a missing resource, as the claim does. It does not predict a measured effect of the developer.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "One nurse and one clinic",
+      "inEvidence": "A result about non-technical users as a group",
+      "severity": "none",
+      "explanation": "The setup says that the nurse cannot program and works alone. The dependence on expertise thus applies by the facts of the case and not by an average.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "The best addition for the largest gap",
+      "inEvidence": "Deployment and maintenance 'stay dependent' on expertise",
+      "severity": "none",
+      "explanation": "The answer does not say that each app without a developer fails.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "A plan for the future",
+      "inEvidence": "No benchmark or corpus",
+      "severity": "none",
+      "explanation": "No failure of a system is explained with scores.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "A booking app for a clinic, made in one cloud AI tool",
+      "inEvidence": "Several sources about non-technical users of cloud development environments",
+      "severity": "none",
+      "explanation": "The case stays with the users and the type of tool that the sources cover.",
+      "suggestedFix": ""
+    }
+  ]
+}

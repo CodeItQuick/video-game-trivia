@@ -1,0 +1,15 @@
+{
+  "explanationKey": "2aSeiaZW5c5Y",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "b",
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "It says that the pages 'say nothing about a more detailed one' and calls that idea 'not a conclusion', which is the marked overreach.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The short request, the menu without a name, the chat model and the design tool are all in the setup. The WCAG evaluations are marked as outside research.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It gives the cause: 'Each prompt used the same short request', so no page tested a more detailed request.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "For the statement about the forecast, it says 'The design tool did not follow the gain of the chat model', so that statement stays inside the results.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The reasoning on the test pages comes first, and 'Two 2025 evaluations against WCAG 2.1' starts the research. The two reported results match the claim in the evidence.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It gives the year, the standard and the kinds of tool: '2025', 'WCAG 2.1', 'ChatGPT and Claude', 'five AI design tools'.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "'Fewer faults are not zero faults, so an audit is still necessary' tells the player what to do after such a request.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The single request, the smaller number of faults and the unchanged design tool pages are all given in the setup before the explanation uses them.", "suggestedFix": "" }
+  ]
+}

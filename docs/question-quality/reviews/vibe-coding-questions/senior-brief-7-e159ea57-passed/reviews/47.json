@@ -1,0 +1,32 @@
+{
+  "questionKey": "6AZq++AC706i",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Non-programmers get wrong programs from a chat tool, although people understand them and developers succeed with it. What is the real cause that longer prompts do not repair?",
+  "inferredObjective": "The player separates prompt length from prompt content, and sees that the workers lack the precise vocabulary that a tool needs.",
+  "givenInformation": ["The workers cannot program", "Colleagues understand each wish at once", "Developers get such programs at the first try", "The new rule sets a minimum prompt length"],
+  "explanationOnly": [],
+  "selectedAnswer": "C",
+  "selectedReason": "Colleagues understand the wishes, so the goals are clear. Developers succeed, so the tool is able. The difference is how the wish is expressed, and ten sentences in the same everyday words do not change that.",
+  "confidence": 0.95,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "The workers know what they want.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The tool can write such programs.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "More sentences do not bring technical terms by themselves.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "Which problem in general stays after the rule, even if it does not cause the wrong programs?", "answer": "D", "removedByText": true, "resolvedBy": "The question asks for a cause of the wrong programs" }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "People who never specified software often have a vague idea, and length does not create a clear one.", "assumptions": ["The wishes are vague"], "contradictsScenario": true, "standing": "wrong", "reason": "Colleagues understand each wish at once.", "resolvedBy": "" },
+    { "answer": "B", "argument": "A tool that often builds something else looks limited, and a prompt rule does not improve it.", "assumptions": ["The tool fails on this kind of program"], "contradictsScenario": true, "standing": "wrong", "reason": "Developers get the same kind of program from it at the first try.", "resolvedBy": "" },
+    { "answer": "C", "argument": "The remaining difference between workers and developers is the language of the request, which a sentence count does not teach.", "assumptions": ["The tool acts better on precise terms than on everyday words"], "contradictsScenario": false, "standing": "defensible", "reason": "It explains both the success of the developers and the understanding of the colleagues.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Non-programmers cannot review code, so wrong programs stay wrong, and the rule does not help with that.", "assumptions": ["A missed error counts as a cause"], "contradictsScenario": false, "standing": "wrong", "reason": "The tool already built the wrong thing before anyone could review it, so this is a missed detection and not a cause.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [],
+  "verdict": "keep"
+}

@@ -1,0 +1,94 @@
+{
+  "questionKey": "50/pg6DoMjJC",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Two equally experienced groups use one assistant that sometimes invents functions. One group works through a screen reader and has trouble following the output across windows. Which group do the invented functions hurt more?",
+  "inferredObjective": "The player sees that the harm of a hallucination depends on the cost of verification, and that a tool which is hard to check puts screen reader users at more risk.",
+  "givenInformation": [
+    "Both groups have equal experience, the same assistant and the same work",
+    "The assistant sometimes invents functions",
+    "Blind programmers use a screen reader",
+    "Blind programmers work faster with the assistant",
+    "Blind programmers struggle to interpret the output across editor, chat and terminal"
+  ],
+  "explanationOnly": [
+    "The definition of a screen reader helps a player who does not know the term"
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "Both groups receive the same invented functions, but the defense is to compare chat, code and terminal output. The setup says that this is the step where the blind programmers struggle.",
+  "confidence": 0.93,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    {
+      "text": "A programmer finds an invented function by a check of the output in the editor, the chat and the terminal",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The blind programmers interpret the output with more difficulty than the sighted ones",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "Risk means how often a group receives an invented function",
+      "answer": "C",
+      "removedByText": true,
+      "resolvedBy": "The setup gives the difference in the interpretation of the output, which concerns the harm and not the frequency"
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "A call to a function that does not exist fails at once in the compiler or at run time, so nobody ships it.",
+      "assumptions": ["The error message is equally easy to find and to trace for everyone"],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The error appears in the terminal, which is one of the places where the blind programmers struggle.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "The check takes more effort through a serial audio channel over three places, so more wrong calls pass or cost more time.",
+      "assumptions": ["Verification is what limits the harm"],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It is the only answer that uses the stated difference between the groups in the direction of the facts.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "The model, the work and the experience are the same, so the exposure is the same.",
+      "assumptions": ["Exposure alone decides the risk"],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "Equal exposure with unequal ability to check the output gives unequal risk.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "Sighted programmers skim generated code, while a screen reader makes a person hear each name.",
+      "assumptions": ["Hearing the code makes an invented name more noticeable"],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The setup says that the screen reader users have trouble with the interpretation, not that they inspect more closely.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [
+    {
+      "word": "more at risk",
+      "decidedBy": "How well each group can notice and trace an invented function",
+      "isStated": true,
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [],
+  "verdict": "keep"
+}

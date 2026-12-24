@@ -1,0 +1,59 @@
+{
+  "questionKey": "+OhDuCkmGG6k",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "In 2024, people with an unfinished web app got a run of unhelpful ChatGPT replies. What did most of them do after that?",
+  "inferredObjective": "The player predicts user behavior after repeated failure of a chat assistant, probably that people abandon it.",
+  "givenInformation": [
+    "The year is 2024 and the tool is ChatGPT",
+    "The task is a complex web app",
+    "Other sources are permitted",
+    "The selected people got several unhelpful replies in a row",
+    "Their apps are far from complete"
+  ],
+  "explanationOnly": ["The year 2024"],
+  "selectedAnswer": "B",
+  "selectedReason": "A run of failures costs trust, and the setup stresses that other sources are available, so a switch away from ChatGPT is easy.",
+  "confidence": 0.6,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    { "text": "Other sources are available to each person", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The people already tried to reword or split the request during the run of unhelpful replies", "kind": "missing", "changesAnswer": true, "resolvedBy": "What the people sent between the unhelpful replies" }
+  ],
+  "otherReadings": [
+    { "reading": "'Next' means the very next message after the last unhelpful reply", "answer": "C", "removedByText": false, "resolvedBy": "A statement that the question is about the rest of the task, or that rewording already failed" }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "A long chat with bad replies pollutes the context, and a fresh chat is standard advice.", "assumptions": ["The people know that advice"], "contradictsScenario": false, "standing": "wrong", "reason": "It is advice for experienced users. Most users in 2024 did not do it as a routine.", "resolvedBy": "" },
+    { "answer": "B", "argument": "After several failures in a row, people lose trust and go to documentation, search or their own code, which they are free to use.", "assumptions": ["The people already used up their attempts to improve the request"], "contradictsScenario": false, "standing": "defensible", "reason": "The run of failures and the permitted alternatives make abandonment a natural result.", "resolvedBy": "A fact that the people already reworded their requests without success" },
+    { "answer": "C", "argument": "The cheapest next step in a chat is another rewording, and users commonly loop on it, above all with much work left.", "assumptions": ["The people still expect a helpful reply"], "contradictsScenario": false, "standing": "defensible", "reason": "Repeated rewording is well-known behavior, and the unfinished app gives a reason to continue.", "resolvedBy": "A fact that rewording already failed for these people" },
+    { "answer": "D", "argument": "A complex app invites smaller requests, which get better replies.", "assumptions": ["The people see the size of the request as the cause"], "contradictsScenario": false, "standing": "wrong", "reason": "This is what people are advised to do, and the question asks what most of them do.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "setup",
+      "category": "one-defensible-answer",
+      "severity": "blocker",
+      "explanation": "Answers B and C are both defensible. 'One unhelpful reply after another' does not say if the people already reworded their requests, and one more rewording is a common reaction. Only the counts of a specific study settle it.",
+      "recommendation": "Add that the people already reworded and split their requests between the unhelpful replies."
+    },
+    {
+      "part": "question",
+      "category": "sufficient-information",
+      "severity": "major",
+      "explanation": "'Do next' can mean the next message or the rest of the task. The first reading leads to C, the second to B.",
+      "recommendation": "Name the period, for example 'for the rest of the task', in the question and not only in answer B."
+    },
+    {
+      "part": "question",
+      "category": "practical-relevance",
+      "severity": "minor",
+      "explanation": "The player predicts what a past group did, and no decision at work follows from it in the text.",
+      "recommendation": "Give the player a role with a decision that depends on the prediction, for example support for such a group."
+    }
+  ],
+  "verdict": "reword"
+}

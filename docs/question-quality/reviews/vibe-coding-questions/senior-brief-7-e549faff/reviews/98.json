@@ -1,0 +1,55 @@
+{
+  "questionKey": "GHVIdqaDZl3i",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "GPT-4o in one attempt and developers without AI build the same 100 small tools, and deployment is automatic for both. Who delivers more tools that do what was asked?",
+  "inferredObjective": "The player knows that automatic deployment does not close the gap between one-shot generated code and developer code, because the generated code itself has faults.",
+  "givenInformation": [
+    "Office staff send 100 requests for small tools",
+    "GPT-4o writes once for each request, without corrections",
+    "Developers write for the same requests without AI",
+    "One platform deploys all code automatically, in the same way",
+    "A tool works only if it does what the request asks"
+  ],
+  "explanationOnly": ["The model name GPT-4o is useful only as a pointer to a study or a period"],
+  "selectedAnswer": "A",
+  "selectedReason": "Deployment is equal for both sides, so the code decides. One attempt without corrections leaves faults and misread requests in the code, while developers normally run and repair their work.",
+  "confidence": 0.88,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    { "text": "The developers run and correct their code before deployment", "kind": "missing", "changesAnswer": true, "resolvedBy": "A sentence that says if the developers test their code or also submit a first draft" },
+    { "text": "One-shot code from GPT-4o often fails to do what a request from office staff asks", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The platform treats both sides equally", "kind": "stated", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "Both sides submit a first draft, and the tools are so small that a model writes them almost without faults", "answer": "D", "removedByText": false, "resolvedBy": "The working process of the developers, or an example of a request that shows its difficulty" }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "With equal deployment only the code counts, and a single uncorrected attempt has more faults than the work of a developer.", "assumptions": ["Developers check their work"], "contradictsScenario": false, "standing": "defensible", "reason": "It follows from the uncorrected single attempt and from the normal way in which developers work.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Generated code has more build errors, so an automatic platform refuses more of it.", "assumptions": ["The platform rejects code"], "contradictsScenario": true, "standing": "wrong", "reason": "The setup says that the platform deploys all code, in the same way.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Models often fail at configuration and deployment, so automation removes their main weakness.", "assumptions": ["The code of GPT-4o is otherwise as good as developer code"], "contradictsScenario": false, "standing": "wrong", "reason": "The working criterion is the request, and a deployed tool can still do the wrong thing. The setup also never mentions a manual deployment.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Small office tools are common in training data, and a developer can also misread a short request.", "assumptions": ["The requests are simple and clear", "The developers also submit a first draft"], "contradictsScenario": false, "standing": "edge-case", "reason": "It needs very simple requests and developers who do not check their work. The setup does not suggest either, but it also does not exclude them.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [
+    { "word": "more", "decidedBy": "The number of tools that do what the request asks", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": ["also fails in the code itself", "manual deployment was the obstacle"],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "setup",
+      "category": "sufficient-information",
+      "severity": "major",
+      "explanation": "The setup limits GPT-4o to one attempt \"without corrections\" and says only that \"Developers write code\". It does not say if the developers run and correct their code. If they also hand in a first draft of a small tool, the player can expect the model to do as well or better, and D becomes reasonable.",
+      "recommendation": "Add that the developers test and correct their code before deployment."
+    },
+    {
+      "part": "answers",
+      "category": "comprehension",
+      "severity": "major",
+      "explanation": "Answer A says that GPT-4o \"also fails in the code itself\" and answer C says that manual deployment \"was the obstacle\". Both refer to an earlier failure at deployment that the setup never mentions, so the player reads them twice to find what \"also\" and \"was\" point to.",
+      "recommendation": "Say in the setup that GPT-4o did badly in an earlier trial with manual deployment, or remove \"also\" from A and the past tense from C."
+    }
+  ],
+  "verdict": "reword"
+}

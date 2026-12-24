@@ -1,0 +1,13 @@
+{
+  "questionKey": "6o+X9UbJO+S6",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "Both objectives ask the player to see that success rates on two kinds of deployment task do not measure progress. The question text asks for that objection, and evidence-interpretation fits a shown result with a claim that goes past it.",
+  "flags": [
+    {
+      "kind": "no-knowledge",
+      "explanation": "The blind reviewer marked the question as answerable without knowledge. The setup names \"cloud templates\" and \"Docker and Kubernetes tasks\", and general reasoning about unequal tests then leads to \"The kinds of files were not the same\".",
+      "suggestedFix": "Name the two sets only by their tools, without the words that show two kinds of work, so that the player must know that the tasks differ."
+    }
+  ]
+}

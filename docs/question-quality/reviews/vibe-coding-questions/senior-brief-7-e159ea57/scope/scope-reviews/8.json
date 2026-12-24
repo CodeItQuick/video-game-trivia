@@ -1,0 +1,97 @@
+{
+  "questionKey": "tA0luT97HuPC",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Requests from office staff, code from GPT-4o or from developers",
+      "inEvidence": "Real prompts from non-technical users, GPT-4o, and \"humans\"",
+      "standing": "match",
+      "explanation": "Office staff are an example of non-technical users. The claim says \"humans\" and does not say that they were developers, but the comparison is about people who wrote working code.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "The same requests on the same platform with automatic deployment",
+      "inEvidence": "\"deployment abstracted away\" on a function-as-a-service platform",
+      "standing": "match",
+      "explanation": "The platform does the deployment in both, so the author of the code is the difference.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "Tools that worked: 71 of 100 and 89 of 100",
+      "inEvidence": "Working code for 71.47 percent and 88.99 percent",
+      "standing": "match",
+      "explanation": "The setup uses the rounded rates of the study for the same measure.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Code by hand is the supported way for the failed requests",
+      "inEvidence": "Humans had the higher rate",
+      "standing": "match",
+      "explanation": "With the numbers of the setup, developers failed on 11 requests at most. So at least 18 of the 29 requests worked with code from developers.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "GPT-4o is named, and the question asks only what this test supports",
+      "inEvidence": "One 2025 study with GPT-4o on one kind of platform",
+      "standing": "match",
+      "explanation": "The model and the platform are in the setup. Several attempts and better requests are not in the claim, and the question does not say that they fail.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "\"Which work ... does the test with the developers support\"",
+      "inEvidence": "Moderate grade, one study",
+      "standing": "match",
+      "explanation": "The word \"support\" asks what the evidence favors and promises no success for all 29 requests.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": { "kind": "benchmark", "basis": "\"built and deployed working code for 71.47 percent of real prompts from non-technical users, against 88.99 percent for humans\", with another platform scored \"on the same prompts\"" },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "Hand-written code is supported for the failed requests",
+      "inEvidence": "Two authors of code scored on the same prompts",
+      "severity": "none",
+      "explanation": "The question asks which work the result supports and gives no reason for the failures.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "Work on 29 requests as a set",
+      "inEvidence": "Rates over all prompts",
+      "severity": "none",
+      "explanation": "The answer does not say that each of the 29 will work, and the numbers show that most of them can.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "Developers reached 89 of 100",
+      "inEvidence": "88.99 percent for humans",
+      "severity": "none",
+      "explanation": "The setup shows that developers also failed on some requests, so success does not sound certain.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The next work for the failed requests",
+      "inEvidence": "A difference in rates",
+      "severity": "none",
+      "explanation": "The question selects an action and does not explain why GPT-4o failed on a request.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "GPT-4o on one platform",
+      "inEvidence": "GPT-4o on a function-as-a-service platform",
+      "severity": "none",
+      "explanation": "The model name stays in the question, so the result is not given to all models.",
+      "suggestedFix": ""
+    }
+  ]
+}

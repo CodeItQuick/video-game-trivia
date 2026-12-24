@@ -1,0 +1,100 @@
+{
+  "questionKey": "4jya46sJRMZt",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Students who build web pages",
+      "inEvidence": "Students building a frontend",
+      "standing": "match",
+      "explanation": "Web pages by students are the studied kind of work and of person.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "One LLM writes all the code, and students send fix requests",
+      "inEvidence": "Students restricted to LLM-written code, whose queries asked it to fix errors",
+      "standing": "match",
+      "explanation": "The restriction is the same. The setup counts the requests, and the claim does not say if the study did, but the count is a given of the case and the answer does not rest on it.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "Pages that run, as opposed to pages that meet the assignment",
+      "inEvidence": "Runnable code at the end",
+      "standing": "match",
+      "explanation": "The correct answer rests on this exact limit: the finding covers runnable code and says nothing about the assignment.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "More fix requests go with a higher chance of a page that runs",
+      "inEvidence": "More likely to end with runnable code when queries asked to fix errors",
+      "standing": "match",
+      "explanation": "The link is positive in both.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The teacher must learn more before the number can replace the mark",
+      "inEvidence": "One study only, on one frontend framework, with models not compared",
+      "standing": "match",
+      "explanation": "The question holds the player back from a wider use of the link. The missing model comparison does not matter here, because the class uses one LLM.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "\"More likely to end with a page that runs\"",
+      "inEvidence": "Moderate grade: \"more likely\"",
+      "standing": "match",
+      "explanation": "The strength of the wording is the same as in the claim.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "observational",
+    "basis": "\"more likely to end with runnable code when their queries asked it to fix errors\", in \"One 2025 study of students restricted to LLM-written code\""
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "Students who send more requests \"are also more likely\" to end with a running page",
+      "inEvidence": "An association between the type of query and runnable code",
+      "severity": "none",
+      "explanation": "The setup reports a link only, and it does not say that the requests make the page run.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "The teacher wants to mark each page by the number",
+      "inEvidence": "A likelihood across students",
+      "severity": "none",
+      "explanation": "That use for single students is the plan that the question puts in doubt, and it is not taught as valid.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "\"More likely\"",
+      "inEvidence": "\"More likely\"",
+      "severity": "none",
+      "explanation": "The question keeps the probability and promises no running page.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "No page failure is explained",
+      "inEvidence": "A study of student queries",
+      "severity": "none",
+      "explanation": "The question concerns the validity of a mark and not the reason for a fault.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "Students with one LLM in one class",
+      "inEvidence": "Students in one study, models not compared",
+      "severity": "none",
+      "explanation": "The case stays with students and one model and makes no statement about professionals.",
+      "suggestedFix": ""
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "questionKey": "NC5APzG8889x",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "Both objectives ask what a review count can show when the self-rating of the builder decides who gets a review. The reviewer states the result, and the author states the judgment that leads to it. The setup shows a result and the answers say what it supports, so evidence-interpretation fits.",
+  "flags": [
+    {
+      "kind": "no-knowledge",
+      "explanation": "The reviewer marked the question as answerable without knowledge. The setup says that \"only a low rating starts a review\", and the marked answer repeats that the opinion of the builder \"starts each review\". It is also the only answer that leaves the conclusion open, beside two that support it and one that contradicts it.",
+      "suggestedFix": "Ask which extra comparison tests the conclusion of the manager, so that the one careful answer does not show itself."
+    }
+  ]
+}

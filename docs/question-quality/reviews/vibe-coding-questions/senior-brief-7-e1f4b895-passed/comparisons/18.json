@@ -1,0 +1,9 @@
+{
+  "questionKey": "y3/+Ff4/GPbH",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "Both objectives separate a rise in detected errors from a rise in errors after the steps became visible. The type diagnosis fits, because the player goes from the doubled reports back to their cause.",
+  "flags": [
+    { "kind": "no-knowledge", "explanation": "The blind reviewer marked the question as answerable without knowledge. The setup removes each wrong cause in plain words: \"the same code\" and \"The model, the data and the weekly questions are the same\" remove two answers, and \"an analyst confirms that the reports are correct\" removes the third. A player can find the key by elimination.", "suggestedFix": "Replace \"it shows the same code as a list of operations\" with \"it shows its finished code as a list of operations\", so that the player must know that a new display does not change the code." }
+  ]
+}

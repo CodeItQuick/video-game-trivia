@@ -1,0 +1,97 @@
+{
+  "questionKey": "1L0wfNs76pm2",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Changes from agent sessions in an open-source project",
+      "inEvidence": "Almost 18,000 open-source sessions with coding agents",
+      "standing": "match",
+      "explanation": "The label goes on changes \"from a session with an agent\", so the marked changes come from the kind of session that the dataset holds.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "Developers use the agent for code, questions or debugging, and each session with an agent leads to the mark",
+      "inEvidence": "Real use, in which the human wrote all committed code in some sessions",
+      "standing": "match",
+      "explanation": "The mark depends on the session and not on who wrote the code. That is the situation in which the split of the dataset matters.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "Who wrote the code in the marked changes",
+      "inEvidence": "The authorship of the committed code for each session",
+      "standing": "match",
+      "explanation": "Both measure authorship. The claim counts sessions and the question counts changes, but each change is tied to its session, so the share stays a fair expectation.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "A large part of the marked changes has no agent code",
+      "inEvidence": "\"In 25 percent the human wrote all of it\"",
+      "standing": "match",
+      "explanation": "A quarter supports \"many\". The 41 percent with virtually only agent code also makes the answer about few such changes wrong.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "Open-source projects",
+      "inEvidence": "\"Open-source developers only\", about 85 percent Claude Code",
+      "standing": "match",
+      "explanation": "The setup keeps the open-source limit in its first sentence. The share of one agent does not change the advice.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "What to tell the project to expect: \"many\"",
+      "inEvidence": "Moderate grade, one large dataset",
+      "standing": "match",
+      "explanation": "\"Many\" gives no exact share and is presented as an expectation. It does not say \"most\".",
+      "suggestedFix": ""
+    }
+  ],
+  "design": { "kind": "observational", "basis": "\"One 2026 dataset of almost 18,000 open-source sessions\" of \"real coding agent use\"" },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The marked set contains human code",
+      "inEvidence": "Shares of sessions by author of the code",
+      "severity": "none",
+      "explanation": "The answer describes the content of a set and names no effect.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "One project gets a forecast",
+      "inEvidence": "Shares across many sessions",
+      "severity": "none",
+      "explanation": "The question asks what the project must expect, and the dataset makes this the best forecast.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "\"Many of them\"",
+      "inEvidence": "25 percent of the sessions",
+      "severity": "none",
+      "explanation": "A quantity word for a quarter keeps the finding a share and not a rule.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The mark also catches human code",
+      "inEvidence": "Authorship data",
+      "severity": "none",
+      "explanation": "No agent fails a task here. The weakness is in the label, and the setup itself shows it.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "\"A coding agent\" in open-source work",
+      "inEvidence": "Mostly Claude Code, with about 15 percent other agents, in open-source work",
+      "severity": "none",
+      "explanation": "The dataset covers more than one agent, and the question does not move to company teams.",
+      "suggestedFix": ""
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "questionKey": "KDkrlVmeAl9a",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "Both objectives match the reasons for vibe coding to the experience of the group. The reviewer also states the reason of the non-programmers, which is a wider statement of the same concept. The player says what a survey will show under stated conditions, so prediction fits.",
+  "flags": [
+    {
+      "kind": "no-knowledge",
+      "explanation": "The blind review says that the question is answerable without knowledge. The word \"Novices\" and the sentence \"Novices already write small programs of their own\" suggest people who learn, and the key says \"They want to learn\". The answers \"without programming skill\" and \"the cost of a developer\" fit the group that does \"not program at all\", so the definitions remove them.",
+      "suggestedFix": "Replace \"They want to create an app without programming skill\" and \"They want to avoid the cost of a developer\" with reasons that a person who writes small programs can also have, so that the group definitions alone do not remove them."
+    }
+  ]
+}

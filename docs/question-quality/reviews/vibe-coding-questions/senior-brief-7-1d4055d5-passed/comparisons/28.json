@@ -1,0 +1,7 @@
+{
+  "questionKey": "j9HnPu9rHyGP",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "Both objectives concern slow memory growth that a record over time shows before a request fails. The player must know how a leak behaves to select the hourly memory record, and the text does not name the leak.",
+  "flags": []
+}

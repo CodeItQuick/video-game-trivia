@@ -1,0 +1,15 @@
+{
+  "explanationKey": "c0dpnUI0w3q9",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "a",
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "Team 3 is named as 'the case where an AI model leads and people score each page', and its last place speaks against the marked opinion.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The teams, their jobs and their final order match the setup. The 20 experiments are presented as a separate study.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It connects the opinion to the team that tried it and adds that 'The scores of people did not make up for the instructions'.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A player who doubts the AI scorer reads that 'Team 2 used scores from an AI model and ended closest', so the results support that opinion.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "'In 20 experiments with 737 participants in 2026' marks where the study starts. 'Often collapsed' and 'did best when people gave the instructions' stay within the claim.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "The number of experiments, the number of participants, the year and the missing model names are all stated.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns which division of work to expect to succeed: people instruct and the AI evaluates.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "Who wrote the instructions, who scored and which team ended closest or farthest are all in the setup.", "suggestedFix": "" }
+  ]
+}

@@ -1,0 +1,156 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "senior.ts",
+  "withoutIntent": [],
+  "results": [
+    {
+      "position": 27,
+      "questionKey": "3xBwO961EKIz",
+      "sameConcept": true,
+      "reason": "Both objectives ask the player to separate what a small trial supports from a claim about a request that nobody tested. The text tests this, because 'a more detailed request' was not a part of the trial.",
+      "flags": [
+        {
+          "kind": "no-knowledge",
+          "explanation": "The blind review says that no knowledge is necessary. The setup names only the request 'make this page accessible', so general reasoning shows that 'A more detailed request removes the faults' has no data. The other three answers follow from the stated results.",
+          "suggestedFix": "Take the hint 'some menus still have no name for screen readers' out of the plain statement and show it as a symptom, so that the player must know what a nameless menu does to a blind user before the answer about blind users can be judged."
+        }
+      ]
+    },
+    {
+      "position": 32,
+      "questionKey": "RJoUMkOsOa+u",
+      "sameConcept": true,
+      "reason": "Both objectives ask the player to interpret one comparison of three divisions of work. The blind objective is narrower, because it also names the result for each job of the model.",
+      "flags": [
+        {
+          "kind": "reading",
+          "explanation": "The key 'An AI model can lead if people score each page' restates team 3, where 'the AI model writes the instructions and people score', and the setup says that 'team 3 ends farthest from it'. A careful reader matches the two sentences.",
+          "suggestedFix": "Ask for something that follows from the results and is not one of the three teams, such as which division of work to use for the next page under a stated limit.",
+          "rule": "QQ030"
+        },
+        {
+          "kind": "no-knowledge",
+          "explanation": "The blind review says that no knowledge is necessary. The jobs and the order of the teams are all in the setup, and the expected knowledge, 'how a coding model works from instructions in rounds', decides no answer.",
+          "suggestedFix": "Remove the final order of one team from the setup, so that the player needs knowledge of instructions and scores to judge the opinions."
+        }
+      ]
+    },
+    {
+      "position": 54,
+      "questionKey": "V0cE3rqj6p4b",
+      "sameConcept": true,
+      "reason": "Both objectives are about the measurement of missed flaws, and both need the idea that a report covers only what the reviewer saw. The question asks for exactly that choice of measure.",
+      "flags": [
+        {
+          "kind": "no-knowledge",
+          "explanation": "The blind review says that no knowledge is necessary. The last sentence, 'You want to know if serious flaws still pass', names the target, and only 'your planted flaws' gives a known total. General reasoning finds the answer.",
+          "suggestedFix": "Delete the sentence 'You want to know if serious flaws still pass', so that the player must see without help that the weekly reports hide the missed flaws."
+        }
+      ]
+    },
+    {
+      "position": 55,
+      "questionKey": "31snFN6bFZX/",
+      "sameConcept": true,
+      "reason": "Both objectives look for the evidence that beginners checked the output of the assistant. The blind objective adds why: only a wrong program shows if a check took place. The question asks for the number that shows this.",
+      "flags": [
+        {
+          "kind": "no-knowledge",
+          "explanation": "The blind review says that no knowledge is necessary. Only one answer mentions 'wrong programs' that were 'handed in unchanged', which is the plain opposite of 'verify the programs before they hand them in'. Logic alone finds it.",
+          "suggestedFix": "Replace the weakest wrong answer, the one about messages for one exercise, with a number that also counts wrong programs but does not show a check, such as the share of wrong programs in the whole month."
+        }
+      ]
+    },
+    {
+      "position": 59,
+      "questionKey": "4jya46sJRMZt",
+      "sameConcept": true,
+      "reason": "Both objectives separate a page that runs from a page that meets its assignment, when the known link covers only the first. The blind one calls the number a proxy, which is another name for the same gap.",
+      "flags": [
+        {
+          "kind": "no-knowledge",
+          "explanation": "The blind review says that no knowledge is necessary. The setup puts 'a page that runs' beside 'how well each page meets the assignment', and the key joins the same two phrases: 'Whether the pages that run also do what the assignment asks'.",
+          "suggestedFix": "Shorten the sentence about the mark to 'The teacher must mark each page', so that the player supplies the difference between running and meeting the requirements."
+        }
+      ]
+    },
+    {
+      "position": 70,
+      "questionKey": "2YDPutX6yVQi",
+      "sameConcept": true,
+      "reason": "Both objectives lead to a forecast for a popular framework with many conventions, and both make the conventions the deciding factor. The blind one describes the method, and the written one describes the result.",
+      "flags": [
+        {
+          "kind": "no-knowledge",
+          "explanation": "The blind review says that no knowledge is necessary. The passes of 28, 25 and 15 separate popularity from conventions, so a comparison of the numbers gives 'It is too high, because models fail more in frameworks with many conventions'. The expected knowledge, 'what a web framework is', is also too weak to decide an answer.",
+          "suggestedFix": "Remove framework C and its 15 passes, and describe D as a framework with many conventions. The player must then know the effect of conventions on generated code. Name that effect in the required knowledge."
+        }
+      ]
+    },
+    {
+      "position": 76,
+      "questionKey": "QBgGjjtOvk+m",
+      "sameConcept": true,
+      "reason": "Both objectives ask for a check of the stored data against a source outside the app, because the app can report success wrongly. The reviewer names the message and the log, and the author calls the same thing a silent failure. The answers are four steps for the team, so practical-application fits.",
+      "flags": [
+        {
+          "kind": "no-knowledge",
+          "explanation": "The reviewer marked the question as answerable without knowledge. The question asks for failures \"that the app itself does not report\", and only one answer adds \"because the message can be wrong\". The setup also names the \"paper receipts\", so general reasoning connects the two.",
+          "suggestedFix": "Remove the hint \"because the message can be wrong\" from the marked answer, and give a reason that does not repeat the point of the question."
+        }
+      ]
+    },
+    {
+      "position": 83,
+      "questionKey": "NC5APzG8889x",
+      "sameConcept": true,
+      "reason": "Both objectives ask what a review count can show when the self-rating of the builder decides who gets a review. The reviewer states the result, and the author states the judgment that leads to it. The setup shows a result and the answers say what it supports, so evidence-interpretation fits.",
+      "flags": [
+        {
+          "kind": "no-knowledge",
+          "explanation": "The reviewer marked the question as answerable without knowledge. The setup says that \"only a low rating starts a review\", and the marked answer repeats that the opinion of the builder \"starts each review\". It is also the only answer that leaves the conclusion open, beside two that support it and one that contradicts it.",
+          "suggestedFix": "Ask which extra comparison tests the conclusion of the manager, so that the one careful answer does not show itself."
+        }
+      ]
+    },
+    {
+      "position": 86,
+      "questionKey": "pmnyRVIN7KVB",
+      "sameConcept": true,
+      "reason": "Both objectives separate success on precise standards from work on input that leaves rules out. The reviewer speaks of the condition that differs, and the author speaks of what stays untested, which is the same task. The player finds where the earlier success stops, so conceptual-understanding fits.",
+      "flags": [
+        {
+          "kind": "no-knowledge",
+          "explanation": "The reviewer marked the question as answerable without knowledge. The setup covers the three wrong answers with \"1,000 to 10,000 lines\", \"worked alone\" and \"for days on each program\". A player can remove them by matching the words, and the only input that changes is \"meeting notes\".",
+          "suggestedFix": "Replace one wrong answer with a need that the setup does not plainly cover, so that the player must know what a precise standard gives an agent."
+        }
+      ]
+    },
+    {
+      "position": 87,
+      "questionKey": "i3wges5xklKE",
+      "sameConcept": true,
+      "reason": "Both objectives lead to a trial of all candidates on tasks from the project, because the general rank is a weak guide for a specialized framework. The author states the choice, and the reviewer adds the reason for it. The player spends a fixed budget of 120 runs, so practical-application fits.",
+      "flags": [
+        {
+          "kind": "no-knowledge",
+          "explanation": "The reviewer marked the question as answerable without knowledge. The words \"to avoid missing the best agent for your project\" favor \"All six agents\" and \"tasks from your project\", and only one answer has both. A player does not need to know that a general rank transfers badly.",
+          "suggestedFix": "Change the end of the question to a neutral goal, such as the choice of an agent for the project, so that the wording does not point at all six agents."
+        }
+      ]
+    },
+    {
+      "position": 99,
+      "questionKey": "9uIsFtQ9kRmk",
+      "sameConcept": true,
+      "reason": "Both objectives say that contrast and size faults come from the design and stay in the website although the code is good. The reviewer explains the mechanism, and the author asks for its result. The player says what the first check will find, so prediction fits.",
+      "flags": [
+        {
+          "kind": "no-knowledge",
+          "explanation": "The reviewer marked the question as answerable without knowledge. The setup says \"Nobody checked them\" and \"They must keep each color and each size\", and the marked answer names \"Weak contrast or small buttons\". Color leads to contrast and size leads to small buttons, so the setup points at the answer. The words \"can contain them\" are also the most careful reason.",
+          "suggestedFix": "Say that the developers must not change the design, without the words \"each color and each size\", so that the player must know which faults belong to a design."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "questionKey": "pYvVkZ4Rvr1e",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Model A scored 160 of 200 on static page parts, and model B scored 120 of 200 on interactive parts. What can a buyer who needs both kinds conclude from these scores?",
+  "inferredObjective": "The player refuses to rank two models whose scores come from tasks of different difficulty.",
+  "givenInformation": [
+    "One model must rebuild static and interactive parts",
+    "Model A got 160 of 200 static parts correct",
+    "Model B got 120 of 200 interactive parts correct",
+    "Correct means that the part looks and works like the original"
+  ],
+  "explanationOnly": [
+    "The examples of static and interactive parts"
+  ],
+  "selectedAnswer": "D",
+  "selectedReason": "Each model was tested on a different kind of part, and interactive parts need behavior as well as appearance. The gap of 40 can come from the task and not from the model.",
+  "confidence": 0.95,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    {
+      "text": "Interactive parts are harder to rebuild from a screenshot than static parts",
+      "kind": "prior-knowledge",
+      "changesAnswer": false,
+      "resolvedBy": ""
+    },
+    {
+      "text": "Neither model has a result for the other kind of part",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "A static part must match in font, space and color, while menus follow patterns that a model saw many times.",
+      "assumptions": ["Static parts are the harder task"],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "A screenshot shows the full static part but not the behavior of a menu, so the claim on difficulty is the wrong way round.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "60 percent on hard parts can show more ability than 80 percent on easy ones.",
+      "assumptions": ["The difference in difficulty is larger than the difference in score"],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "The harder task explains the lower score but does not show that B beats A, because the size of the difficulty effect is unknown.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "A larger sample gives a more certain comparison.",
+      "assumptions": ["A gap of 40 in 200 can be chance"],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "80 against 60 percent with 200 parts each is far outside chance, and more parts of the same kinds do not repair the comparison.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "The scores mix the effect of the model with the effect of the part, so a test of both models on both kinds is necessary.",
+      "assumptions": ["The kinds of part differ in difficulty"],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It names the flaw that makes a ranking impossible from the given data.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [],
+  "verdict": "keep"
+}

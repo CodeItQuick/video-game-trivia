@@ -1,0 +1,97 @@
+{
+  "questionKey": "+bp/NJW9nraA",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Office staff who cannot program and build small tools with AI",
+      "inEvidence": "Builders in vibe coding studies, with one case of a non-programmer who used Cursor",
+      "standing": "match",
+      "explanation": "The evidence includes a builder without programming skill, and the staff are an example of such builders.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "Repairs with prompts only, where some faults go after one prompt and others stay after ten",
+      "inEvidence": "\"Fixing a vibe-coded app by prompting alone is a roll of the dice\"",
+      "standing": "match",
+      "explanation": "The uneven repairs in the setup are a concrete form of the roll of the dice.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "One training day on data flow makes repairs depend less on luck",
+      "inEvidence": "Debugging pulls the builder back into programming concepts and manual practice",
+      "standing": "wider",
+      "explanation": "The studies saw that builders need programming concepts when they debug. The claim reports no training and no measure of repairs after training. It also does not name data flow as the concept that helps.",
+      "suggestedFix": "Ask for the need and not for the effect: replace \"and you want their repairs to depend less on luck\" with \"and you want to teach what debugging needs in addition to prompts\"."
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Knowledge of the code helps where prompts do not",
+      "inEvidence": "Prompts alone are unreliable, and debugging goes back to programming concepts",
+      "standing": "match",
+      "explanation": "Both move from prompts toward knowledge of the program. The three wrong answers all stay with prompts.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "Small office tools and an unnamed AI tool",
+      "inEvidence": "Qualitative studies of 2025, 8 hours of sessions in one, models not named",
+      "standing": "match",
+      "explanation": "The boundary gives no limit that makes another topic correct for this group.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "\"Which topic do you choose\"",
+      "inEvidence": "Moderate grade, qualitative work",
+      "standing": "match",
+      "explanation": "The question asks for a choice between four topics and does not promise a result.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": { "kind": "observational", "basis": "\"A 2025 grounded-theory study, a 2025 framework analysis of 8 hours of sessions, and a 2025 case of a non-programmer\"" },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "Training on data flow will make repairs less a matter of luck",
+      "inEvidence": "Qualitative observation that debugging leads builders back to programming concepts",
+      "severity": "minor",
+      "explanation": "The goal \"depend less on luck\" implies an effect of the training that no study tested. A player who knows the exact finding would also choose a programming concept over a prompt topic, so the choice stays the same.",
+      "suggestedFix": "Replace the goal in the setup with \"and you want to teach what debugging needs in addition to prompts\"."
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "A training topic for a group of staff",
+      "inEvidence": "Patterns across builders",
+      "severity": "none",
+      "explanation": "No result is stated as certain for one member of the staff.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "Some faults go away after one prompt, and others stay",
+      "inEvidence": "\"a roll of the dice\"",
+      "severity": "none",
+      "explanation": "The setup shows prompts that sometimes work, so it does not say that prompts always fail.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "No single fault gets an explanation",
+      "inEvidence": "No benchmark in the claim",
+      "severity": "none",
+      "explanation": "The question is about a training topic and not about the reason for one failure.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "Office staff and any AI tool",
+      "inEvidence": "Three studies, one of them with Cursor",
+      "severity": "none",
+      "explanation": "The finding comes from more than one study and is stated for vibe-coded apps in general, which includes small tools.",
+      "suggestedFix": ""
+    }
+  ]
+}

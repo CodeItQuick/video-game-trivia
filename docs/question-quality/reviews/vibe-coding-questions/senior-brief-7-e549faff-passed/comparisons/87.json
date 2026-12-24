@@ -1,0 +1,13 @@
+{
+  "questionKey": "i3wges5xklKE",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "Both objectives lead to a trial of all candidates on tasks from the project, because the general rank is a weak guide for a specialized framework. The author states the choice, and the reviewer adds the reason for it. The player spends a fixed budget of 120 runs, so practical-application fits.",
+  "flags": [
+    {
+      "kind": "no-knowledge",
+      "explanation": "The reviewer marked the question as answerable without knowledge. The words \"to avoid missing the best agent for your project\" favor \"All six agents\" and \"tasks from your project\", and only one answer has both. A player does not need to know that a general rank transfers badly.",
+      "suggestedFix": "Change the end of the question to a neutral goal, such as the choice of an agent for the project, so that the wording does not point at all six agents."
+    }
+  ]
+}

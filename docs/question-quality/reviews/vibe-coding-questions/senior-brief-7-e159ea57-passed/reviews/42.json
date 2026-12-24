@@ -1,0 +1,31 @@
+{
+  "questionKey": "6qnFZqqEqqvN",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A third of the prompts in a build session repeat an earlier request. With only that number, what can you soundly conclude?",
+  "inferredObjective": "The player does not blame the person, the app or the tool from one count, and knows that a high rate of repeated requests occurs in ordinary prompt-only sessions.",
+  "givenInformation": ["One app, one session, 100 prompts", "35 prompts repeat an earlier request", "No other facts are known"],
+  "explanationOnly": ["The range of repeat rates that a study of such sessions measured"],
+  "selectedAnswer": "D",
+  "selectedReason": "The count does not separate the possible causes, and repeated requests at this rate are a known part of prompt-only work. The other three each name one cause without evidence.",
+  "confidence": 0.95,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "A share near one third occurs in some ordinary sessions.", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" },
+    { "text": "No evidence exists for a specific cause.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Vague prompts are a frequent reason for a result that misses the request, so the author is the first place to look.", "assumptions": ["A clear request always succeeds the first time"], "contradictsScenario": true, "standing": "wrong", "reason": "Models also miss clear requests, and the setup gives no prompt text to judge.", "resolvedBy": "" },
+    { "answer": "B", "argument": "More features interact in a complex app, so fixes break and must be asked for again.", "assumptions": ["The app is complex"], "contradictsScenario": true, "standing": "wrong", "reason": "Nothing describes the app, and simple apps also need repeated requests.", "resolvedBy": "" },
+    { "answer": "C", "argument": "A tool that ignores a third of the requests looks unreliable.", "assumptions": ["A sound tool satisfies each request at once"], "contradictsScenario": true, "standing": "wrong", "reason": "No current tool meets that standard, so the count does not show a fault.", "resolvedBy": "" },
+    { "answer": "D", "argument": "It claims only that the number is within what occurs, and leaves the cause open.", "assumptions": ["Such rates occur for some builders"], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only conclusion that agrees with the lack of other facts.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "D",
+  "findings": [
+    { "part": "answers", "category": "guess-resistance", "severity": "minor", "explanation": "A, B and C each blame one thing with a general claim, and D alone declines to name a cause. Together with 'You know no other facts about the session', a careful reader finds D without knowledge of prompt-only work.", "recommendation": "Delete the sentence 'You know no other facts about the session', or give one wrong answer the same cautious tone as D." }
+  ],
+  "verdict": "keep"
+}

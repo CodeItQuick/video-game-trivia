@@ -1,0 +1,38 @@
+{
+  "questionKey": "eGFEfUoDl8j8",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Model A got prompts in fluent English and model B got prompts from people who still learn English. A solved more tasks. What can you say about which model is better?",
+  "inferredObjective": "The player recognizes that prompt quality is a confounder when each model gets prompts from a different group.",
+  "givenInformation": [
+    "The same 1,000 tasks and the same hidden tests for both models",
+    "Each team wrote its own descriptions",
+    "The fluent team tested model A, and the learners tested model B",
+    "Model A solved 700 tasks and model B solved 600"
+  ],
+  "explanationOnly": [
+    "Studies found that code models solve fewer tasks from prompts by non-native writers",
+    "A crossed design, where each model gets both sets of prompts, separates the effects"
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "The model and the prompt writers change together, so the gap of 100 tasks can come from either one.",
+  "confidence": 0.96,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "Each model got prompts from one team only", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The language quality of a prompt can change how many tasks a model solves", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "Random variation between runs is small against a gap of 100 in 1,000 tasks", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Tasks and tests were identical, and A solved 100 more, which is a large gap.", "assumptions": ["The prompt text has no effect"], "contradictsScenario": true, "standing": "wrong", "reason": "The setup says that the descriptions came from different writers, so the input to the models was not the same.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Model B had a handicap and still reached 600, so it is stronger under equal conditions.", "assumptions": ["The handicap costs more than 100 tasks"], "contradictsScenario": false, "standing": "wrong", "reason": "Nothing gives the size of the language effect, so the data cannot put B ahead.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Two things differ between the results, the model and the English, and the data cannot separate them.", "assumptions": ["Prompt wording affects code models"], "contradictsScenario": false, "standing": "defensible", "reason": "It draws the only conclusion that the design permits and gives the correct cause.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Model output varies between runs, so a single run for each task is weak evidence.", "assumptions": ["Run-to-run variation can reach 100 tasks"], "contradictsScenario": false, "standing": "wrong", "reason": "Over 1,000 tasks the variation averages out to about 20 tasks, and repeated runs do not remove the difference in the prompts.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [],
+  "verdict": "keep"
+}

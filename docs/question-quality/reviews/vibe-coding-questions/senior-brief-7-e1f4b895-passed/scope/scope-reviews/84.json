@@ -1,0 +1,97 @@
+{
+  "questionKey": "U5Rywoskyvia",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Experienced professional developers who work on features of their product.",
+      "inEvidence": "Experienced professional developers: 13 observed in the field and 99 surveyed.",
+      "standing": "match",
+      "explanation": "The setup uses the same group that the claim names.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "Developers use coding agents for product work. One agent stops after the plan and after each change, and the other delivers a finished feature.",
+      "inEvidence": "Experienced developers who used agents in 2025, and a continuum from delegation to co-creation.",
+      "standing": "match",
+      "explanation": "Agent B is an example of delegation and agent A lets the developer steer. The trial of one month is a detail that leaves the studied situation intact.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The wish to decide the design while the feature takes shape.",
+      "inEvidence": "Developers 'keep control of design and implementation, and use their expertise to steer the agent'.",
+      "standing": "match",
+      "explanation": "A decision on the design during the work is control of the design. The setup makes time, understanding and found faults equal, so control is what remains between the agents.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Most developers choose the agent that leaves them in control.",
+      "inEvidence": "Experienced developers mostly do not vibe code with agents, and they keep control.",
+      "standing": "match",
+      "explanation": "Both point away from full delegation and toward steering.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The group is experienced professionals only, and the models are not named.",
+      "inEvidence": "Experienced developers in 2025, models not named, with a continuum of styles.",
+      "standing": "match",
+      "explanation": "The setup restricts itself to the studied group and leaves room for developers who choose the other agent. No omitted limit changes the answer.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "'Most of them choose agent A' and 'best explains'.",
+      "inEvidence": "Moderate grade, and the word 'mostly'.",
+      "standing": "match",
+      "explanation": "The question asks for the best explanation of a choice by most of the group, which is as strong as the claim.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": { "kind": "observational", "basis": "'Field observations of 13 and a survey of 99 experienced developers', with 'a 2025 interview study'" },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The wish for control over the design best explains the choice.",
+      "inEvidence": "Observations and a survey show that these developers keep control of the design.",
+      "severity": "none",
+      "explanation": "The question asks for the best explanation, and the setup removes the other reasons. It does not state a measured causal effect.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "The answer is about 'most of them' in a group of developers.",
+      "inEvidence": "What experienced developers mostly do.",
+      "severity": "none",
+      "explanation": "The setup describes a tendency in a group, and does not assign the wish to each developer.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "'Most of them' and 'best explains'.",
+      "inEvidence": "'mostly do not vibe code'.",
+      "severity": "none",
+      "explanation": "The question keeps the frequency word of the claim and does not say that all developers want this.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "No system fails in the setup.",
+      "inEvidence": "The evidence is about the behavior of developers.",
+      "severity": "none",
+      "explanation": "The question explains a preference between two agents that both work, so no failure is diagnosed.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "Professionals who use two unnamed coding agents.",
+      "inEvidence": "Professionals who use agents, with models not named.",
+      "severity": "none",
+      "explanation": "The group is the one that was studied, and the claim is not tied to one tool.",
+      "suggestedFix": ""
+    }
+  ]
+}

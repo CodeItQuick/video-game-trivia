@@ -1,0 +1,34 @@
+{
+  "questionKey": "PsWMiqWqxh7e",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "All tests pass, but 17 expected values are medically wrong. What does that say about the output of the app for those 17 cases?",
+  "inferredObjective": "The player can reason that a passing test with a wrong expected value proves that the code gives that wrong value.",
+  "givenInformation": [
+    "Each of 78 tests compares one app result with an expected result",
+    "All 78 tests pass",
+    "17 expected results are medically wrong",
+    "App and tests are unchanged"
+  ],
+  "explanationOnly": ["A doctor built the app with AI"],
+  "selectedAnswer": "C",
+  "selectedReason": "A pass means that the app result equals the expected result. If the expected result is wrong, the app result is the same wrong value.",
+  "confidence": 0.96,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "A test passes only when the app result matches the expected result", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The tests have no tolerance so wide that a correct result also passes", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "A suite with wrong expectations is not trustworthy, so one must fix it before a claim about the app.", "assumptions": ["A pass against a wrong value gives no information"], "contradictsScenario": true, "standing": "wrong", "reason": "The pass gives the app result exactly: it is equal to the known wrong value.", "resolvedBy": "" },
+    { "answer": "B", "argument": "AI-written tests sometimes use mocks and never reach the real calculation.", "assumptions": ["The compared value does not come from the app"], "contradictsScenario": true, "standing": "wrong", "reason": "The setup says that each test compares a result of the app.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Equality with a wrong value makes the app value wrong, and the green tests protect the error.", "assumptions": ["Pass means equal"], "contradictsScenario": false, "standing": "defensible", "reason": "It follows directly from the described comparison.", "resolvedBy": "" },
+    { "answer": "D", "argument": "The second doctor found mistakes in the expected results, not in the app.", "assumptions": ["The app can be right while it matches a wrong value"], "contradictsScenario": true, "standing": "wrong", "reason": "A correct app result fails against a wrong expected value, and these tests pass.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [],
+  "verdict": "keep"
+}

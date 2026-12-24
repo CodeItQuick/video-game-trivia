@@ -1,0 +1,100 @@
+{
+  "questionKey": "c4ZiMdGWaiOR",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Changes from coding agent sessions in an open-source project.",
+      "inEvidence": "Almost 18,000 open-source sessions with coding agents.",
+      "standing": "match",
+      "explanation": "The setup names an open-source project, which is the only group that the boundary covers.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "Changes are labeled by the presence of an agent in the session.",
+      "inEvidence": "In agent sessions, the author of the committed code differs: all agent in 41 percent and all human in 25 percent.",
+      "standing": "match",
+      "explanation": "The label \"with a coding agent\" covers exactly the sessions in which the claim found mixed authorship.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "Agent use is not the same as code authorship, so the comparison can mix human code into the agent group.",
+      "inEvidence": "The share of committed code that the agent or the human wrote.",
+      "standing": "match",
+      "explanation": "The answer rests on who wrote the code, which the study measured. The fault counts belong to the scenario, and the question does not present them as a finding.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "The grouping by use can hide a difference.",
+      "inEvidence": "A quarter of the agent sessions contain only human code.",
+      "standing": "match",
+      "explanation": "Human code in the agent group makes the two groups more alike, which follows from the claim.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "No percentage and no result on code quality.",
+      "inEvidence": "One dataset, most of it Claude Code. Vulnerability and code survival belong to other areas.",
+      "standing": "match",
+      "explanation": "The exact shares can differ for another agent, but the answer needs only that some agent sessions hold human code.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "\"can hide a difference\".",
+      "inEvidence": "Moderate grade, large single dataset.",
+      "standing": "match",
+      "explanation": "The word \"can\" states a possible flaw and does not say that a difference exists.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "observational",
+    "basis": "\"One 2026 dataset of almost 18,000 open-source sessions\""
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "A choice in the comparison can hide a difference.",
+      "inEvidence": "Shares of authorship in sessions.",
+      "severity": "none",
+      "explanation": "The question makes a point about the labels of the groups. It does not say that agents cause more or fewer faults.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "Groups of 1,000 changes in one project.",
+      "inEvidence": "Shares across thousands of sessions.",
+      "severity": "none",
+      "explanation": "The answer says that the label is a weak proxy and does not state who wrote any one change.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "\"can hide\".",
+      "inEvidence": "Human-only code in 25 percent of the sessions.",
+      "severity": "none",
+      "explanation": "The question presents a possibility, which is less than the frequency that the claim gives.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The question examines the method of a comparison.",
+      "inEvidence": "A corpus of sessions with authorship shares.",
+      "severity": "none",
+      "explanation": "No failed task of a system is explained with the corpus.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "\"a coding agent\" in an open-source project.",
+      "inEvidence": "About 85 percent of the sessions are Claude Code, open-source only.",
+      "severity": "none",
+      "explanation": "The setting is open source, and the answer depends on the existence of mixed authorship and not on the rate of one tool.",
+      "suggestedFix": ""
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "questionKey": "UKf2j8EKncE7",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "Both objectives limit the result to the range of teams that took part and reject its use for a team with no programmer. The player names the fact that shows if a conclusion goes past the data, so evidence-interpretation fits.",
+  "flags": [
+    {
+      "kind": "no-knowledge",
+      "explanation": "The reviewer marked the question as answerable without knowledge. The conclusion is about \"a team with no programmer\", and only one answer, \"The number of programmers in the team with the fewest\", can show if such a team took part. General reasoning about ranges gives it, and no knowledge of hackathons or AI models is necessary.",
+      "suggestedFix": "The written required knowledge is the weak part, because the question does not use it. Replace it with the rule that a result holds only in the observed range, or replace one wrong answer with a fact that needs knowledge of AI-assisted teams to reject."
+    }
+  ]
+}

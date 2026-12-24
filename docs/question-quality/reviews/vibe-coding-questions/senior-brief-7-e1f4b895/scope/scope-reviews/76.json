@@ -1,0 +1,100 @@
+{
+  "questionKey": "kZ7sWIpU0i2d",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Mobile apps from an AI system have behavior as the weaker side, as web apps do.",
+      "inEvidence": "The behavior gap is stated under \"A generated web app\": 13 of 14 systems scored lower on behavior than on visual match. For mobile, the boundary gives only a best joint score.",
+      "standing": "wider",
+      "explanation": "The lower joint score covers mobile (0.378 against 0.553). The claim does not say that the count of 13 of 14 includes mobile apps. That fact is missing, and two wrong answers differ from the correct one or its partner on this side.",
+      "suggestedFix": "Ask only about the combined score of the mobile apps, or add to the ledger claim that the behavior gap also held on mobile."
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "One system generates apps from a design and a list of behaviors, first for web and then for mobile.",
+      "inEvidence": "VISTA scored coding systems on visual match and behavior, on web and on mobile.",
+      "standing": "match",
+      "explanation": "The task and the two platforms are those of the benchmark. The ten apps of similar size are details of the example.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "A combined score for design and behavior, plus which of the two sides is weaker.",
+      "inEvidence": "A joint score, and separate scores for behavior and visual match.",
+      "standing": "match",
+      "explanation": "The \"combined score\" is the \"joint score\", and the two sides are the two scored parts.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Mobile scores lower than web, and behavior is below design.",
+      "inEvidence": "Best joint score 0.553 on web and 0.378 on mobile. Behavior is below visual match for 13 of 14 systems.",
+      "standing": "match",
+      "explanation": "Both differences go the same way as in the evidence.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The web to mobile drop is applied to one unnamed system.",
+      "inEvidence": "The two numbers are the best scores of 14 systems in 2026.",
+      "standing": "match",
+      "explanation": "The best scores show a lower level on mobile. A player who expects a drop for a similar system stays with what the numbers make most likely.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "\"What do you expect from the mobile apps\".",
+      "inEvidence": "Moderate grade, one benchmark for the web and mobile scores.",
+      "standing": "match",
+      "explanation": "The question asks for an expectation and gives no size for the drop.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "mixed",
+    "basis": "\"VISTA, 14 coding systems\" with a \"joint score\" is a benchmark. \"FlowCheck, 23 failures across 4 apps\" and the \"study of 450 scripts\" measure faults in generated output."
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The player predicts a lower score on another platform and gets no reason for it.",
+      "inEvidence": "A score difference between web and mobile.",
+      "severity": "none",
+      "explanation": "The answer names no mechanism and has no \"because\".",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "An expectation for ten apps from one system.",
+      "inEvidence": "Scores of 14 systems.",
+      "severity": "none",
+      "explanation": "The words \"What do you expect\" ask for the most likely result.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "A lower score is what the player must expect.",
+      "inEvidence": "13 of 14 systems, and a lower best score on mobile.",
+      "severity": "none",
+      "explanation": "The question does not say that the result always occurs.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "No failed task is explained.",
+      "inEvidence": "Benchmark scores across tasks.",
+      "severity": "none",
+      "explanation": "The question looks forward to a set of apps and not back to one failure.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "The behavior gap of web apps also holds for mobile apps.",
+      "inEvidence": "The claim states the gap for a generated web app and gives no separate mobile scores.",
+      "severity": "minor",
+      "explanation": "The step from web to mobile is not stated in the claim. A player who learns it would still test the behavior of the mobile apps, as a player with the exact finding would.",
+      "suggestedFix": "Remove the weaker side from the answers, or record the mobile behavior gap in the claim."
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "questionKey": "YxApeOxxrU0/",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "Both objectives separate proof of stored orders on a server from behavior that a browser can produce alone. The player must know that a browser can keep a cart, create a number and check the digits of a card, which is the knowledge that the author expects. The type conceptual-understanding fits, because the player shows where the work of the frontend stops.",
+  "flags": []
+}

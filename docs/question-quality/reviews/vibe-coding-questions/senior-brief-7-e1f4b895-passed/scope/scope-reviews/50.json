@@ -1,0 +1,97 @@
+{
+  "questionKey": "eGFEfUoDl8j8",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Two teams with different levels of English who write prompts for two code models.",
+      "inEvidence": "Prompts at different CEFR levels across several models, and 100 tertiary students.",
+      "standing": "match",
+      "explanation": "Fluent writers and learners give prompts at a higher and a lower level, which is the contrast that the CEFR study made.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "The same programming tasks, described in English of different proficiency.",
+      "inEvidence": "164 HumanEval prompts rewritten at CEFR levels.",
+      "standing": "match",
+      "explanation": "In both, the task stays constant and the level of the English changes. The setup only adds that the model changes too.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The number of programs that pass hidden tests.",
+      "inEvidence": "The amount of correct code from the prompts.",
+      "standing": "match",
+      "explanation": "Tasks solved under tests are a count of correct code.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "The fluent prompts can explain the lead of model A.",
+      "inEvidence": "Prompts at a higher English proficiency gave more correct code with every model tested.",
+      "standing": "match",
+      "explanation": "The team with the better English has the higher count, which is the direction of the claim, so the prompts compete with the model as the explanation.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "Only English prompts appear.",
+      "inEvidence": "Prompts in other languages belong to another claim, and the size of the effect for 1,000 tasks is not given.",
+      "standing": "match",
+      "explanation": "The question stays in English and asks for no size of the effect, so neither limit changes the answer.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "The better model is 'unknown'.",
+      "inEvidence": "Moderate grade for an effect of proficiency on correct code.",
+      "standing": "match",
+      "explanation": "The answer withholds a conclusion, which needs only a credible effect of the prompts and not an exact one.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": { "kind": "mixed", "basis": "A preregistered study of 100 tertiary students with correlations (r = .39 and r = .29), and a study that rewrote 164 HumanEval prompts at CEFR levels across several models" },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The English of the prompts can affect the number of solved tasks.",
+      "inEvidence": "Researchers rewrote the same prompts at set levels, and the higher levels gave more correct code.",
+      "severity": "none",
+      "explanation": "The effect rests on the rewritten prompts, where the level was assigned, and not on the student correlation. The word 'because' gives the reason for the doubt.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "The comparison of these two teams has no clear winner.",
+      "inEvidence": "Results across a set of prompts and models.",
+      "severity": "none",
+      "explanation": "The question does not say that the English lowered the score of this one team. It says that the result is not known.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "Different English makes the comparison unclear.",
+      "inEvidence": "Higher proficiency gave more correct code with every model tested.",
+      "severity": "none",
+      "explanation": "The answer claims no certain loss from weaker English, only that the test cannot separate the two factors.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The 100 tasks between the models get no fixed explanation.",
+      "inEvidence": "Differences across 164 HumanEval prompts.",
+      "severity": "none",
+      "explanation": "The question refuses to assign the gap to the model or to the prompts, so it diagnoses nothing.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "Unnamed models A and B can react to the English of a prompt.",
+      "inEvidence": "The effect appeared with every model tested, across several models.",
+      "severity": "none",
+      "explanation": "Several models showed the effect, so it is a fair reason to doubt a comparison of two others.",
+      "suggestedFix": ""
+    }
+  ]
+}

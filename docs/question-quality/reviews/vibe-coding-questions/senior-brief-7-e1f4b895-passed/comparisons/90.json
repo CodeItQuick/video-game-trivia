@@ -1,0 +1,13 @@
+{
+  "questionKey": "XbYZjABd7ZJh",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "The written objective wants a contract rule that fixes who judges the app. The reviewer inferred one agreed judge that was compared with humans. This is the same decision with the reason stated in more detail. The player chooses a contract change, so practical-application fits.",
+  "flags": [
+    {
+      "kind": "no-knowledge",
+      "explanation": "The blind reviewer marked the question as answerable without knowledge. The setup says that \"Each side lets its own AI agent\" mark the steps and that \"Repeated runs give almost the same two numbers\". Two judges are thus the visible cause, and only \"One agent for both sides\" removes the second judge.",
+      "suggestedFix": "Give one more answer a single shared judge, but without the comparison with human marks, so that the player must know why a shared judge also needs calibration."
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "questionKey": "0gJsSy/o+RWt",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A model passed 14 of 20 backend builds in a popular minimal framework. Is that pass rate too high, too low or right as a forecast for a little-known framework with many conventions of its own?",
+  "inferredObjective": "The player knows that a result of code generation in a popular framework does not transfer to a rare one, and that the error goes toward optimism.",
+  "givenInformation": [
+    "The model wrote 20 small backends in a popular, minimal framework, one prompt each",
+    "14 of the 20 passed functional tests",
+    "The company framework is known by few developers",
+    "The framework supplies login, storage and page addresses through its own naming conventions",
+    "The same model writes similar backends, again from one prompt each"
+  ],
+  "explanationOnly": [
+    "The benchmark that compared generated backends across frameworks",
+    "The measured pass rates for each framework",
+    "The role of the amount of training data for a framework"
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "A model saw much less code of a rare framework in training. It must also recall exact naming conventions, and a wrong name breaks login, storage or routing. With one prompt there is no repair, so the pass rate drops.",
+  "confidence": 0.95,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    { "text": "The model saw little code of the company framework in training", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "The setup says that few developers know the framework" },
+    { "text": "The prompt does not include the documentation of the framework", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" },
+    { "text": "The new backends are as difficult as the old ones", "kind": "stated", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The question asks if 20 samples are enough for an estimate", "answer": "D", "removedByText": true, "resolvedBy": "Each answer gives a direction or a reason about the framework, and none speaks of the sample size" }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "An opinionated framework fixes the structure, so the model decides less and has fewer ways to go wrong.", "assumptions": ["The model knows the conventions well"], "contradictsScenario": true, "standing": "wrong", "reason": "Few developers know the framework, so the model has little material from which to learn the conventions. Each unknown convention is a new way to fail.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Login and storage come with the framework, so the model writes fewer lines and makes fewer mistakes.", "assumptions": ["Errors grow with the number of lines and not with unfamiliar names"], "contradictsScenario": false, "standing": "wrong", "reason": "The saved code is common code that a model writes well. The remaining code depends on names that the model does not know well.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Models do best in popular frameworks with explicit code. A rare framework with implicit conventions leads to invented names and broken wiring.", "assumptions": ["Training data for the framework is scarce"], "contradictsScenario": false, "standing": "defensible", "reason": "Both changes in the scenario, rarity and implicit conventions, lower the success of generated code.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Functional tests call the backend from outside, so the same behavior is measured in both cases.", "assumptions": ["The skill of the model is equal in each framework"], "contradictsScenario": false, "standing": "wrong", "reason": "A neutral test makes the scores comparable. It does not make the model equally able in both frameworks.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [
+    { "word": "too low / too high", "decidedBy": "The expected pass rate in the company framework against 14 of 20", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [],
+  "verdict": "keep"
+}

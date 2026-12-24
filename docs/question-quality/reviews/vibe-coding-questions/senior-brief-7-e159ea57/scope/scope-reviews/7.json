@@ -1,0 +1,97 @@
+{
+  "questionKey": "RSHEJCulU/cC",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Builders of internal apps who call their app \"vibe coded\"",
+      "inEvidence": "Vibe coders in sessions, videos, interviews and forum posts of 2025",
+      "standing": "match",
+      "explanation": "Builders inside a company who use the label are a specific case of people who vibe code.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "Each builder chooses one of two labels, and the label decides who is on the list",
+      "inEvidence": "Vibe coding is \"a spectrum of practice, not one practice\"",
+      "standing": "match",
+      "explanation": "The form puts a spectrum under one label, which is the situation where the finding matters.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "If the builder read the code or not",
+      "inEvidence": "Some builders do not inspect code, \"while others read and adapt what it generates\"",
+      "standing": "match",
+      "explanation": "The list and the studies look at the same behavior, the inspection of generated code.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "The label includes builders who read the code",
+      "inEvidence": "Builders who read and adapt code are part of vibe coding",
+      "standing": "match",
+      "explanation": "The reason in the answer repeats the second half of the claim.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "No statement on models or tools",
+      "inEvidence": "Three qualitative studies, models not named in the abstracts",
+      "standing": "match",
+      "explanation": "The unnamed models do not change who reads the code in this case.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "The 60 apps match the purpose \"Badly\"",
+      "inEvidence": "Qualitative studies that show that both kinds of builder exist",
+      "standing": "wider",
+      "explanation": "\"Badly\" is a judgment on how many of the 60 apps do not belong on the list. The claim says \"some\" and gives no share. If few builders read the code, the list matches quite well.",
+      "suggestedFix": "Ask \"Does the label alone show that the builder of an app never read the code?\" with the answer \"No, because some vibe coders read and adapt the code\", and start the other answers with \"Yes\" or \"No\"."
+    }
+  ],
+  "design": { "kind": "observational", "basis": "\"Three qualitative studies of 2025 sessions, videos, interviews and forum posts\"" },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The match is bad, because some vibe coders read the code",
+      "inEvidence": "Some builders read and adapt the code",
+      "severity": "none",
+      "explanation": "The \"because\" gives a logical reason for a weak label. It is not an effect between two measured things.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "A judgment on a list of 60 apps",
+      "inEvidence": "Differences between builders",
+      "severity": "none",
+      "explanation": "The question does not say for one app that its builder read the code.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "A bad match as the most likely result",
+      "inEvidence": "Both practices exist, with no frequency",
+      "severity": "minor",
+      "explanation": "The evidence does not say that readers are frequent enough for a bad match. The lesson for the player is still correct: the label alone does not prove that nobody read the code.",
+      "suggestedFix": "Replace the judgment \"Badly\" with a statement that the label alone does not show if the builder read the code."
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "No failed task",
+      "inEvidence": "No benchmark",
+      "severity": "none",
+      "explanation": "The question judges a selection rule and explains no failure of a system.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "Builders of internal company apps",
+      "inEvidence": "Builders in three studies with several kinds of sources",
+      "severity": "none",
+      "explanation": "The answer needs only that some vibe coders read code, and the claim says this about the practice in general.",
+      "suggestedFix": ""
+    }
+  ]
+}

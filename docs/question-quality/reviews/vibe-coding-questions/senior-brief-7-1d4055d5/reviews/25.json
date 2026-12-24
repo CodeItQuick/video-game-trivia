@@ -1,0 +1,42 @@
+{
+  "questionKey": "wyjEvMDknKrY",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "People who learned to program with AI and let it write their apps must modify a function without AI. What support does the organizer arrange?",
+  "inferredObjective": "The player predicts that a working app made by an AI is no proof that its owner can maintain the code without the AI.",
+  "givenInformation": [
+    "The group learned to program with AI tools",
+    "The AI wrote the code of each app freely",
+    "All apps pass the tests",
+    "Each person must change one function of their own app",
+    "No AI is available in the room"
+  ],
+  "explanationOnly": [
+    "Experiments that measured how many AI-assisted builders failed a later maintenance task without AI"
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "These people never had to read or write the code, so they have neither the model of the program nor the practice to change it. The missing skill is comprehension, and a person who can help with the code covers that.",
+  "confidence": 0.92,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    { "text": "The people have no programming experience from before the AI tools", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "Code that a person accepts without reading leaves little understanding", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The change is large enough to need an understanding of the function", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The room is an examination, so a helper defeats its purpose", "answer": "D", "removedByText": true, "resolvedBy": "The question asks for a preparation that fits the expected result, and the setup prohibits only AI" }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Without the tool that wrote the code, a person who never studied it cannot find or change the right lines.", "assumptions": ["Free generation left the person without understanding"], "contradictsScenario": false, "standing": "defensible", "reason": "It follows from how the group learned and how the apps were made.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Cleaner code is easier to change, and generated code can be untidy.", "assumptions": ["The state of the code is the main obstacle"], "contradictsScenario": true, "standing": "wrong", "reason": "Its reason is that the code works less well, but all apps pass the tests. Tidy code also does not give the person the skill.", "resolvedBy": "" },
+    { "answer": "C", "argument": "They directed the construction and know each feature of the product.", "assumptions": ["Knowledge of features equals knowledge of code"], "contradictsScenario": false, "standing": "wrong", "reason": "They let the AI write freely, so they know the behavior of the app and not the internal structure.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Without autocomplete, people forget syntax, and a reference is a cheap remedy.", "assumptions": ["They can already design the change"], "contradictsScenario": false, "standing": "wrong", "reason": "Nothing shows that they formed the logic themselves. The AI produced it, so syntax is the smaller part of the gap.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [
+    { "word": "fits", "decidedBy": "The agreement of the preparation with the expected performance of the group", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [],
+  "verdict": "keep"
+}

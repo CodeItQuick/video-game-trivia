@@ -1,0 +1,986 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "senior.ts",
+  "questions": [
+    {
+      "position": 2,
+      "questionKey": "PqR/m0PHoTGl",
+      "setup": "Two AI models deliver the same five shop features. Model A adds them to your shop codebase, which is stable, small and documented. Model B builds the whole shop from zero, with the five features in it. The same tests score the five features over many runs. Both models pass 60 percent.",
+      "question": "Which model most likely showed the greater skill in this comparison?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Neither model, because the two starts are equally hard for a model"
+        },
+        {
+          "label": "B",
+          "text": "Model B, because a build from zero is harder for a model"
+        },
+        {
+          "label": "C",
+          "text": "Neither model, because the same tests scored the same features"
+        },
+        {
+          "label": "D",
+          "text": "Model A, because work in existing code is harder for a model"
+        }
+      ],
+      "written": {
+        "learningObjective": "Interpret equal scores of two models when one extended a stable codebase and the other built from zero.",
+        "assessmentType": "evidence-interpretation",
+        "requiredKnowledge": [
+          "what a codebase is",
+          "that equal scores on unequal jobs do not show equal skill"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player adjusts an equal benchmark score for the difficulty of the starting point, and knows that a whole build from zero is harder for a model than an addition to a clean small codebase.",
+        "selectedReason": "Model B must also produce the data model, the structure and the base functions that the features depend on, and an error there breaks the features. Model A gets a sound base and patterns to copy. An equal pass rate on the harder start shows more skill.",
+        "answerableWithoutKnowledge": false
+      }
+    },
+    {
+      "position": 6,
+      "questionKey": "pFGkM7pdKXkt",
+      "setup": "Office staff who cannot program build short scripts with an AI tool. For each fault, they send the tool the whole script, the exact fault and the full error text. Some faults go away after one prompt, and others stay after ten. You plan one training day for the faults that stay.",
+      "question": "Which topic addresses what the staff need for these faults?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "How to give the fault to a second AI tool"
+        },
+        {
+          "label": "B",
+          "text": "How to compare several repairs that the AI tool proposes"
+        },
+        {
+          "label": "C",
+          "text": "How to test a script with more inputs after each repair"
+        },
+        {
+          "label": "D",
+          "text": "How to follow a value through the steps of a script"
+        }
+      ],
+      "written": {
+        "learningObjective": "Choose a programming concept as the training topic for faults that stay after good prompts.",
+        "assessmentType": "practical-application",
+        "requiredKnowledge": [
+          "what a person does to find the cause of a fault in code"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player recognizes that, when good prompts do not remove a fault, the missing skill is to trace the code and find the cause.",
+        "selectedReason": "The prompts already hold all the information, so a better report is not the gap. Someone must find where the script goes wrong, and to follow a value through the steps is the basic way to do that. It is also teachable in a day for short scripts.",
+        "answerableWithoutKnowledge": false
+      }
+    },
+    {
+      "position": 8,
+      "questionKey": "Qo4EjC4KNP17",
+      "setup": "Office staff wrote 100 requests for small tools. GPT-4o wrote the code, a platform deployed it automatically, and 71 tools worked. In a separate test, developers coded the same requests by hand on the same platform, and 89 tools worked. You now have time for the 29 requests that failed with GPT-4o.",
+      "question": "Which work on the 29 requests does the test with the developers support?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Send the same requests to GPT-4o several more times"
+        },
+        {
+          "label": "B",
+          "text": "Give the requests to a developer without GPT-4o"
+        },
+        {
+          "label": "C",
+          "text": "Add the missing details to the requests for GPT-4o"
+        },
+        {
+          "label": "D",
+          "text": "Repair the automatic deployment for the requests"
+        }
+      ],
+      "written": {
+        "learningObjective": "Interpret the higher success of developers on the same requests and platform as support for work by a developer.",
+        "assessmentType": "evidence-interpretation",
+        "requiredKnowledge": [
+          "what a comparison with equal conditions shows"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player uses a control test to locate the cause of failures: requests and platform are the same, so the code generation is the weak part.",
+        "selectedReason": "At most 11 requests failed for the developers, so at least 18 of the 29 worked when a developer coded them. The test shows directly that this route works, with unchanged requests and an unchanged platform.",
+        "answerableWithoutKnowledge": true
+      }
+    },
+    {
+      "position": 11,
+      "questionKey": "hBYp2krlDHze",
+      "setup": "You build a coding agent for experienced professional developers. They will use it for new features in the products of their companies. The agent needs one default way to start on a feature. You want the default to match how most of these developers already work with agents.",
+      "question": "Which default do you give the agent for the start of a feature?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Propose a design, and let the developer change it before the code"
+        },
+        {
+          "label": "B",
+          "text": "Build the whole feature, run the tests, and open a pull request"
+        },
+        {
+          "label": "C",
+          "text": "Build a rough version, and improve it from the comments of the developer"
+        },
+        {
+          "label": "D",
+          "text": "Build three versions of the feature, and let the developer pick one"
+        }
+      ],
+      "written": {
+        "learningObjective": "Choose a default for a coding agent that matches the control that experienced developers keep over the design.",
+        "assessmentType": "practical-application",
+        "requiredKnowledge": [
+          "what a coding agent does",
+          "what a pull request is"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player knows that experienced developers keep control of the design and review a plan before an agent writes product code.",
+        "selectedReason": "Experienced developers who add features to real products usually settle the design first, in their own plan or in a plan from the agent that they correct. They do not hand over the design decisions.",
+        "answerableWithoutKnowledge": false
+      }
+    },
+    {
+      "position": 14,
+      "questionKey": "0gJsSy/o+RWt",
+      "setup": "An AI model wrote 20 small backends in a popular, minimal web framework, each from one prompt. Of the 20, 14 passed their functional tests. Your company uses a framework that few developers know. It supplies login, storage and page addresses through its own naming conventions. The same model will write similar backends in this framework, again from one prompt each.",
+      "question": "How do you read the 14 of 20 as an estimate for the framework of your company?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "It is probably too low, because conventions leave the model fewer wrong choices"
+        },
+        {
+          "label": "B",
+          "text": "It is probably too low, because the framework leaves less code to write"
+        },
+        {
+          "label": "C",
+          "text": "It is probably too high, because generated backends fail more in such frameworks"
+        },
+        {
+          "label": "D",
+          "text": "It is a fair estimate, because the tests check behavior and not the framework"
+        }
+      ],
+      "written": {
+        "learningObjective": "Interpret a pass rate from a popular, minimal framework when the next backends use a little-known framework with many conventions.",
+        "assessmentType": "evidence-interpretation",
+        "requiredKnowledge": [
+          "what a web framework is",
+          "what a functional test checks"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player knows that a result of code generation in a popular framework does not transfer to a rare one, and that the error goes toward optimism.",
+        "selectedReason": "A model saw much less code of a rare framework in training. It must also recall exact naming conventions, and a wrong name breaks login, storage or routing. With one prompt there is no repair, so the pass rate drops.",
+        "answerableWithoutKnowledge": false
+      }
+    },
+    {
+      "position": 15,
+      "questionKey": "sEFFJoHXuXtJ",
+      "setup": "It is 2025. An agency wrote one request for an app with 16 functions. A leading paid AI model built 13 of them from this request. The agency now gives the request to 200 clients who cannot program. Each client sends it once to the free model of a chat tool. The agency writes one help page, for the problem that most clients meet first.",
+      "question": "Which topic do you give to the help page?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "How to add functions that the model did not build"
+        },
+        {
+          "label": "B",
+          "text": "How to improve the look of an app that works"
+        },
+        {
+          "label": "C",
+          "text": "How to adapt functions that work to a business"
+        },
+        {
+          "label": "D",
+          "text": "How to find faults that only rare input causes"
+        }
+      ],
+      "written": {
+        "learningObjective": "Predict that a request that worked with a leading paid model leaves most functions unbuilt with a free model of 2025.",
+        "assessmentType": "prediction",
+        "requiredKnowledge": [
+          "that chat tools offer free and paid models"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player predicts that a one-shot build by a weaker free model is incomplete, so that missing functions come before polish or rare faults.",
+        "selectedReason": "The strong model left 3 of 16 functions out. A free model is usually weaker, so nearly every client gets an app with gaps. The other three topics start from functions that already work.",
+        "answerableWithoutKnowledge": true
+      }
+    },
+    {
+      "position": 16,
+      "questionKey": "pz1bCgwSY0+w",
+      "setup": "An AI agent built ten small finance sheets from short requests. Each sheet has two calculations. An accountant checked the sheets, and all results are correct. You now ask the same agent for one whole finance model with 30 calculations. Each calculation uses the result of an earlier one. None of them is harder than those in the small sheets.",
+      "question": "How reliable do you expect the results of the whole model to be, compared with the small sheets?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "As reliable, because each calculation is as simple as before"
+        },
+        {
+          "label": "B",
+          "text": "More reliable, because the agent sees the whole business at once"
+        },
+        {
+          "label": "C",
+          "text": "As reliable, because the agent applies the same finance rules"
+        },
+        {
+          "label": "D",
+          "text": "Less reliable, because the calculations now form a long chain"
+        }
+      ],
+      "written": {
+        "learningObjective": "Distinguish a record of correct small sheets from evidence for a whole model with a long chain of calculations.",
+        "assessmentType": "conceptual-understanding",
+        "requiredKnowledge": [
+          "what a spreadsheet calculation is"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player knows that success on short tasks does not carry over to a long dependent task, because one early error spoils the later results.",
+        "selectedReason": "A small chance of error in each step adds up over 30 steps, and a wrong early value makes each dependent value wrong. Twenty correct calculations do not prove that the error rate is zero.",
+        "answerableWithoutKnowledge": true
+      }
+    },
+    {
+      "position": 17,
+      "questionKey": "2bQX5O4EWj8O",
+      "setup": "Your developers write code with an AI chat in their editor. A lead searches the saved chats of one month. He finds 300 messages such as \"Is this correct?\" and \"Does this handle refunds?\". He wants to report to management how the team checks the code of the AI.",
+      "question": "Which sentence about the 300 messages can the lead defend in his report?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The developers reviewed code of the AI 300 times"
+        },
+        {
+          "label": "B",
+          "text": "The developers handed a check to the AI 300 times"
+        },
+        {
+          "label": "C",
+          "text": "The developers found possible faults in 300 pieces of code"
+        },
+        {
+          "label": "D",
+          "text": "The developers held back 300 changes for a second look"
+        }
+      ],
+      "written": {
+        "learningObjective": "Interpret chat messages that ask an AI about its code as delegated checks, and not as reviews by developers.",
+        "assessmentType": "evidence-interpretation",
+        "requiredKnowledge": [
+          "what a code review is"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player separates a request for a check by the AI from a review by a person, and claims no more than the log shows.",
+        "selectedReason": "Each message asks the AI to judge something. The log shows no reading, no found fault and no delayed change by a developer, so only the request itself is proven.",
+        "answerableWithoutKnowledge": true
+      }
+    },
+    {
+      "position": 19,
+      "questionKey": "uSxr1e0fNqL7",
+      "setup": "Several leading AI models each wrote scripts for a simulator of molecules. The task was complex: a simulation with several stages. The parser of the simulator accepted nine of ten scripts. Nobody repaired a script. A physicist now reads the accepted scripts and checks the science in them.",
+      "question": "What do you expect the physicist to report about most of the accepted scripts?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "They are wrong, because some settings do not fit the task"
+        },
+        {
+          "label": "B",
+          "text": "They are correct, but the simulation runs slower than necessary"
+        },
+        {
+          "label": "C",
+          "text": "They are wrong, because some commands break the rules of the syntax"
+        },
+        {
+          "label": "D",
+          "text": "They are correct, but they are difficult for a person to read"
+        }
+      ],
+      "written": {
+        "learningObjective": "Predict that most generated scripts for a complex simulation contain scientific faults, also when the parser accepts them.",
+        "assessmentType": "prediction",
+        "requiredKnowledge": [
+          "what a parser checks"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player knows that accepted syntax says little about correct meaning, above all in a specialist field with a complex task.",
+        "selectedReason": "A parser checks form only. In a specialist simulation with several stages, a model must choose many physical settings, and one bad choice makes the script wrong although it parses.",
+        "answerableWithoutKnowledge": false
+      }
+    },
+    {
+      "position": 20,
+      "questionKey": "C16EtqBy8gCP",
+      "setup": "An AI model built a web app. Two AI agents follow the same 200 test steps in the app and mark each step \"works\" or \"fails\". Their marks are equal on 188 steps. A colleague says: \"So in this run, each agent has at most 12 wrong marks.\"",
+      "question": "Which case shows that the conclusion about the 12 marks is false?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "On a second run, the marks of the agents differ on 20 steps"
+        },
+        {
+          "label": "B",
+          "text": "One agent is wrong on all 12 steps where the marks differ"
+        },
+        {
+          "label": "C",
+          "text": "Both agents accept the same 20 steps where the app loses the data"
+        },
+        {
+          "label": "D",
+          "text": "The app has 20 faults in parts that none of the 200 steps covers"
+        }
+      ],
+      "written": {
+        "learningObjective": "Distinguish the agreement between two automated evaluators from the correctness of their marks.",
+        "assessmentType": "conceptual-understanding",
+        "requiredKnowledge": [
+          "what a test step is"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player knows that agreement between two AI testers is not correctness, because both can make the same mistake.",
+        "selectedReason": "If both agents mark 20 broken steps as working, their marks are equal and wrong. Each agent then has at least 20 wrong marks, which is more than 12.",
+        "answerableWithoutKnowledge": true
+      }
+    },
+    {
+      "position": 22,
+      "questionKey": "MMOXReHkJZVP",
+      "setup": "An AI model explains each error to the beginners in your programming course. The explanations are correct, and the beginners say that they are clear. But the beginners do not repair their programs faster than with the compiler messages alone. You have time for one trial.",
+      "question": "Which change to the explanations do you test to get faster repairs?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Use simpler words, so that beginners understand each explanation at once"
+        },
+        {
+          "label": "B",
+          "text": "Let each beginner choose the style that feels the most helpful"
+        },
+        {
+          "label": "C",
+          "text": "Copy the style of explanations that experienced programmers wrote by hand"
+        },
+        {
+          "label": "D",
+          "text": "Use a larger model, so that each explanation describes the error exactly"
+        }
+      ],
+      "written": {
+        "learningObjective": "Choose the expert style as the change to test when clear AI explanations do not make the repairs of beginners faster.",
+        "assessmentType": "practical-application",
+        "requiredKnowledge": [
+          "what a compiler message is"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player separates explanations that are correct and liked from explanations that help a beginner act, and picks a model of explanation that comes from people who know how to guide a repair.",
+        "selectedReason": "Clarity and correctness are already present, so simpler words and a more exact model repair nothing. The choice of a pleasant style improves opinion, and opinion is already good. Handwritten expert explanations are short and point at the repair, so they change the property that is still open.",
+        "answerableWithoutKnowledge": true
+      }
+    },
+    {
+      "position": 23,
+      "questionKey": "9YLghMr0R791",
+      "setup": "A teacher, who is an experienced programmer, wants small homework exercises that the AI model of the school cannot solve. The teacher sends each of 40 clear exercises to the model once and keeps the 18 that fail. The teacher then works on these 18 with the model for several more attempts.",
+      "question": "What do you expect the teacher to find with the 18 exercises?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The model solves most of them only when it sees part of the solution"
+        },
+        {
+          "label": "B",
+          "text": "The model repairs the first fault in most of them and adds another"
+        },
+        {
+          "label": "C",
+          "text": "The model fails most of them again, because they are above its ability"
+        },
+        {
+          "label": "D",
+          "text": "The model solves most of them after the teacher changes the request"
+        }
+      ],
+      "written": {
+        "learningObjective": "Predict that an experienced person recovers most first failures of a model on small exercises with a new request.",
+        "assessmentType": "prediction",
+        "requiredKnowledge": [
+          "what a request to an AI model is"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player knows that one failed attempt is weak evidence of a limit, because a changed request solves many small exercises that failed at first.",
+        "selectedReason": "Small introductory exercises are usually within the reach of a code model. A failure on one try often comes from the wording or from random variation, and an experienced person who rewords the request or adds steps gets a correct program for most of them.",
+        "answerableWithoutKnowledge": false
+      }
+    },
+    {
+      "position": 25,
+      "questionKey": "wyjEvMDknKrY",
+      "setup": "A group of people learned to program with AI tools. Each person built a small app and let the AI write the code freely. All apps pass your tests. Tomorrow, each person must change one function of their own app in a room without AI access.",
+      "question": "Which preparation fits what you expect from this group tomorrow?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "A helper for the code, because most of them fail to make the change alone"
+        },
+        {
+          "label": "B",
+          "text": "A code cleanup today, because code that an AI writes freely works less well"
+        },
+        {
+          "label": "C",
+          "text": "No support, because they know the structure of the app that they built"
+        },
+        {
+          "label": "D",
+          "text": "A syntax guide, because they know the logic but forget the exact commands"
+        }
+      ],
+      "written": {
+        "learningObjective": "Predict that most learners who let an AI write freely cannot change their own working app without it.",
+        "assessmentType": "prediction",
+        "requiredKnowledge": [
+          "what it means to change existing code"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player predicts that a working app made by an AI is no proof that its owner can maintain the code without the AI.",
+        "selectedReason": "These people never had to read or write the code, so they have neither the model of the program nor the practice to change it. The missing skill is comprehension, and a person who can help with the code covers that.",
+        "answerableWithoutKnowledge": false
+      }
+    },
+    {
+      "position": 26,
+      "questionKey": "HP0SOU4MoQJL",
+      "setup": "Your team takes a vibe-coded app toward production. The AI tool builds each change that the team requests, and the change works. But each week brings a new surprise. One customer sees the data of another customer, a long export blocks the page, and new orders never reach the accounting system.",
+      "question": "Which extra person fits the cause of these surprises?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "A developer who writes the difficult parts of the code by hand"
+        },
+        {
+          "label": "B",
+          "text": "An engineer who knows what a system like this must guarantee"
+        },
+        {
+          "label": "C",
+          "text": "A prompt specialist who words the requests of the team more exactly"
+        },
+        {
+          "label": "D",
+          "text": "A tester who compares each finished screen with its request"
+        }
+      ],
+      "written": {
+        "learningObjective": "Diagnose repeated surprises on the way to production as constraints that nobody stated.",
+        "assessmentType": "diagnosis",
+        "requiredKnowledge": [
+          "what a production system is",
+          "what a request to an AI tool is"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player diagnoses unstated system requirements as the common cause and picks the person who can name them.",
+        "selectedReason": "The tool delivers what the team asks for. The three failures are properties that nobody asked for: isolation, a responsive page and delivery to another system. The team lacks a person who knows that these must be required.",
+        "answerableWithoutKnowledge": false
+      }
+    },
+    {
+      "position": 28,
+      "questionKey": "j9HnPu9rHyGP",
+      "setup": "An AI model generated a web service that passed its functional tests. You then sent normal traffic to it for two days without a restart. The service did not stop, and no request failed. In production, the service must run for a month between restarts.",
+      "question": "Which record from the two days can warn you about a problem later in the month?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The memory use in each hour of the run"
+        },
+        {
+          "label": "B",
+          "text": "The processor use in the hour with the most requests"
+        },
+        {
+          "label": "C",
+          "text": "The share of correct replies in each hour of the run"
+        },
+        {
+          "label": "D",
+          "text": "The average reply time over the whole run"
+        }
+      ],
+      "written": {
+        "learningObjective": "Choose the memory record of a long run to find a slow decline that has not caused a failure.",
+        "assessmentType": "practical-application",
+        "requiredKnowledge": [
+          "what memory use and processor use of a service are"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player knows that slow resource growth, such as a memory leak, shows as a trend over time before any request fails.",
+        "selectedReason": "A leak adds a little memory each hour and causes no failure until the limit is reached. Hourly values show the slope, and the slope can be projected to a month.",
+        "answerableWithoutKnowledge": false
+      }
+    },
+    {
+      "position": 30,
+      "questionKey": "FVWFuxTbvj+6",
+      "setup": "Two students each build a quiz program with an AI coding assistant. Both programs work. Student A sent 30 prompts, such as \"What does this function do with an empty list?\" Student B sent eight prompts, such as \"It fails again. Give me the correct code.\"",
+      "question": "Which student works more like the students who succeed with a coding assistant, and why?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Student B, because each prompt aims directly at a working program"
+        },
+        {
+          "label": "B",
+          "text": "Student A, because many prompts give more practice with the assistant"
+        },
+        {
+          "label": "C",
+          "text": "Student B, because few prompts show good control of the assistant"
+        },
+        {
+          "label": "D",
+          "text": "Student A, because the prompts aim to understand the code"
+        }
+      ],
+      "written": {
+        "learningObjective": "Interpret two prompt logs by the purpose of the prompts, and not by their number.",
+        "assessmentType": "evidence-interpretation",
+        "requiredKnowledge": [
+          "what a prompt to a coding assistant is"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player knows that the purpose of the prompts, understanding against a ready solution, matters and that their number does not.",
+        "selectedReason": "The prompt of Student A examines the behavior of the code in an edge case, which builds the ability to control and repair it. The prompt of Student B passes the whole problem back with no diagnosis.",
+        "answerableWithoutKnowledge": true
+      }
+    },
+    {
+      "position": 31,
+      "questionKey": "e54sfRrNk5vz",
+      "setup": "In your company, non-coders and professional developers vibe code small internal tools. Each builder rates the quality of their own tool. The average rating of the two groups is nearly equal. Your manager concludes that the non-coders can release their tools without help from a developer.",
+      "question": "Which further measurement tests the conclusion of your manager?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The first impressions that users have of the tools of each group"
+        },
+        {
+          "label": "B",
+          "text": "The faults that each group finds in the same faulty tool"
+        },
+        {
+          "label": "C",
+          "text": "The average rating in a second survey with many more builders"
+        },
+        {
+          "label": "D",
+          "text": "The time that each group needs to build the same tool"
+        }
+      ],
+      "written": {
+        "learningObjective": "Choose the measurement that tests a conclusion which someone drew from equal quality ratings.",
+        "assessmentType": "evidence-interpretation",
+        "requiredKnowledge": [
+          "what a release without review means for faults"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player knows that a self-rating depends on the ability of the rater to see faults, and can pick a measurement of that ability.",
+        "selectedReason": "A release without help needs a builder who notices what is wrong. Equal self-ratings can hide faults that non-coders do not see. The same faulty tool for both groups measures that ability directly.",
+        "answerableWithoutKnowledge": false
+      }
+    },
+    {
+      "position": 34,
+      "questionKey": "e8KJh5Ucmvx6",
+      "setup": "You can give one job to a strong AI agent of 2026. It works alone for several days, and nobody answers its questions. After that, strict tests check the complete behavior that the users need.",
+      "question": "Which job gives the agent the best basis to pass the strict tests?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "An 8,000-line reader for a file format, from its official standard"
+        },
+        {
+          "label": "B",
+          "text": "A 2,000-line chat tool, from screenshots of a similar product"
+        },
+        {
+          "label": "C",
+          "text": "A 500-line planner for sales visits, from a one-page wish list"
+        },
+        {
+          "label": "D",
+          "text": "A 1,000-line invoice tool, from a recorded talk with the accountant"
+        }
+      ],
+      "written": {
+        "learningObjective": "Choose a job for an agent that works alone by the precision of its specification, and not by its size.",
+        "assessmentType": "practical-application",
+        "requiredKnowledge": [
+          "what an official standard of a file format contains"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player knows that a complete and exact specification matters more than a small code size for unattended agent work.",
+        "selectedReason": "An official standard states the complete behavior in writing, so the agent does not need answers. The other sources leave behavior open, and 8,000 lines fit in several days of work.",
+        "answerableWithoutKnowledge": true
+      }
+    },
+    {
+      "position": 35,
+      "questionKey": "ExBQQDFaonh4",
+      "setup": "Each week, an AI model generates new board games for two players from written rules. You can write one automatic check for each game. The check loads one situation, makes a few moves and compares the result with the written rules. You want to find games that break their rules.",
+      "question": "Which situation do you load in the check?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "A game near its end, one move before a win or a draw"
+        },
+        {
+          "label": "B",
+          "text": "A new game, just before the first move of each player"
+        },
+        {
+          "label": "C",
+          "text": "A game in the middle, with most of the pieces on the board"
+        },
+        {
+          "label": "D",
+          "text": "A game with a very large board and many more pieces"
+        }
+      ],
+      "written": {
+        "learningObjective": "Choose the situation for one check of a generated game from the parts that models get wrong.",
+        "assessmentType": "practical-application",
+        "requiredKnowledge": [
+          "how an automatic check compares a result with a rule"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player can choose a test state that reaches the rarely run end rules of a program within a few steps.",
+        "selectedReason": "A few moves from this position run a normal move and also the win or draw rule. From the other positions, a few moves do not reach the end rules, so a fault there stays hidden.",
+        "answerableWithoutKnowledge": false
+      }
+    },
+    {
+      "position": 36,
+      "questionKey": "LFnXSk1dqaxK",
+      "setup": "An AI wrote a script that reads 12 monthly order files and prints the average delivery time of each city. You read the code and found no error. The script runs without a warning. Your invoices list each order of the year.",
+      "question": "Which check tells you if the averages rest on the complete data?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Compare the loaded rows of each month with the invoices"
+        },
+        {
+          "label": "B",
+          "text": "Run the script on a small test file with known averages"
+        },
+        {
+          "label": "C",
+          "text": "Ask a second AI model to look for errors in the script"
+        },
+        {
+          "label": "D",
+          "text": "Run the script again, and compare the two sets of averages"
+        }
+      ],
+      "written": {
+        "learningObjective": "Distinguish a check of the data from checks of the code in an analysis that an AI wrote.",
+        "assessmentType": "conceptual-understanding",
+        "requiredKnowledge": [
+          "that a script can skip rows that it cannot read"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player can verify the completeness of loaded data against an independent source, and does not trust clean code or a clean run.",
+        "selectedReason": "The invoices are an independent and complete list of orders. A comparison for each month shows a missing file or missing rows.",
+        "answerableWithoutKnowledge": true
+      }
+    },
+    {
+      "position": 38,
+      "questionKey": "2m2oC6WlTOWy",
+      "setup": "You try two AI testing agents on the same generated web app. Agent A files 90 bug reports, and agent B files 20. Each report describes a different fault. A colleague wants to buy agent A, because it finds more bugs.",
+      "question": "Which count do you need before you accept the reason of your colleague?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The reports of each agent that a person can reproduce"
+        },
+        {
+          "label": "B",
+          "text": "The reports that describe a fault which both agents found"
+        },
+        {
+          "label": "C",
+          "text": "The reports that each agent marks as severe"
+        },
+        {
+          "label": "D",
+          "text": "The pages of the app that each agent opened in its test"
+        }
+      ],
+      "written": {
+        "learningObjective": "Interpret the number of bug reports from two AI testing agents.",
+        "assessmentType": "evidence-interpretation",
+        "requiredKnowledge": [
+          "what it means to reproduce a bug"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player knows that a report of an AI tester is a claim, and that only confirmed reports count as bugs.",
+        "selectedReason": "The reason is a claim about the number of real bugs. A report that a person cannot reproduce is not yet a bug, so the confirmed count of each agent decides.",
+        "answerableWithoutKnowledge": false
+      }
+    },
+    {
+      "position": 40,
+      "questionKey": "QaYadTQjqtMW",
+      "setup": "In 2026, your company runs its own AI model server for 200 developers. You plan its capacity for a busy hour. In this hour, each developer has one conversation with a coding agent open. The developer sends a short request, looks at the result and then sends the next request.",
+      "question": "Which state do you expect in most of the 200 open conversations at a random moment?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The agent waits for its developer"
+        },
+        {
+          "label": "B",
+          "text": "The agent runs tests or other tools"
+        },
+        {
+          "label": "C",
+          "text": "The model writes code or text"
+        },
+        {
+          "label": "D",
+          "text": "The agent reads files of the project"
+        }
+      ],
+      "written": {
+        "learningObjective": "Predict that most open conversations with a coding agent wait for the developer at a random moment.",
+        "assessmentType": "prediction",
+        "requiredKnowledge": [
+          "what a coding agent does between a request and its reply"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player knows that open conversations are mostly idle, so that model capacity follows active requests and not the number of users.",
+        "selectedReason": "The developer reads, thinks, tries the result and does other work between requests. With short interactive requests, that time is longer than the work of the agent, so most conversations wait for a person.",
+        "answerableWithoutKnowledge": false
+      }
+    },
+    {
+      "position": 46,
+      "questionKey": "bWjYtkYdVL1z",
+      "setup": "A customer made an order app with an AI app builder. The builder generated the screens and also the server part, which stores the orders and controls access. Your team takes over the app and prepares it for 200 staff and managers. You write the first work plan before you see the code.",
+      "question": "Which assumption about the screens and the server part goes into this first plan?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The link between the parts needs the most work, and both parts need small repairs"
+        },
+        {
+          "label": "B",
+          "text": "The screens need the most work, and the server part needs small repairs"
+        },
+        {
+          "label": "C",
+          "text": "The server part needs the most work, and the screens need small repairs"
+        },
+        {
+          "label": "D",
+          "text": "The tests need the most work, and both parts need small repairs"
+        }
+      ],
+      "written": {
+        "learningObjective": "Predict that the server part and not the screens of an app from an AI app builder needs the most work.",
+        "assessmentType": "prediction",
+        "requiredKnowledge": [
+          "the difference between the screens and the server part of an app"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player knows that AI app builders usually produce usable screens and a weak server part, and plans the takeover effort around access control, data integrity and other server work.",
+        "selectedReason": "Generated screens are visible, so the maker sees and corrects their faults during prompting. Faults in access rules, validation, data storage and concurrent use stay hidden in a demo. Those faults sit in the server part, and they matter when 200 people with two different roles use the app.",
+        "answerableWithoutKnowledge": false
+      }
+    },
+    {
+      "position": 63,
+      "questionKey": "H6qeSS5VUhpZ",
+      "setup": "You test an AI tool like Wix ADI, which generates whole websites. The testers have no web experience and get no help. In task 1, a start wizard makes a site. In tasks 2 and 3, the testers customize it by hand in an editor. Task 3 asks for more changes than task 2.",
+      "question": "Which share of the testers do you expect to complete each task?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "High at the wizard, still high at task 2 and at task 3"
+        },
+        {
+          "label": "B",
+          "text": "Low at the wizard, higher at task 2, highest at task 3"
+        },
+        {
+          "label": "C",
+          "text": "High at the wizard, lower at task 2, lowest at task 3"
+        },
+        {
+          "label": "D",
+          "text": "High at the wizard, lower at task 2, higher again at task 3"
+        }
+      ],
+      "written": {
+        "learningObjective": "Predict how task completion changes when novices move from the start wizard to customization.",
+        "assessmentType": "prediction",
+        "requiredKnowledge": [
+          "what a start wizard is",
+          "what a website editor is"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player knows that an AI site generator makes the start easy for beginners, but that the manual customization afterwards stays difficult and stops many of them.",
+        "selectedReason": "The wizard does the work in task 1. The editor needs skills that the testers do not have, and task 3 asks for more of this work without help, so completion falls at each step.",
+        "answerableWithoutKnowledge": true
+      }
+    },
+    {
+      "position": 66,
+      "questionKey": "c4ZiMdGWaiOR",
+      "setup": "An open-source project compares 1,000 changes from sessions with a coding agent and 1,000 changes from sessions without one. The same developers made both groups. The tasks and the sizes of the changes are similar. Both groups have about the same number of faults. A lead says: \"Agent code is as reliable as human code.\"",
+      "question": "Which choice in this comparison can hide a difference between agent code and human code?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "It gives both groups the same size and not their real shares"
+        },
+        {
+          "label": "B",
+          "text": "It takes both groups from the same developers and not from separate ones"
+        },
+        {
+          "label": "C",
+          "text": "It groups the changes by agent use and not by code author"
+        },
+        {
+          "label": "D",
+          "text": "It counts the faults for each change and not for each line"
+        }
+      ],
+      "written": {
+        "learningObjective": "Interpret a comparison of agent sessions as a comparison of tool use and not of code authorship.",
+        "assessmentType": "evidence-interpretation",
+        "requiredKnowledge": [
+          "what a coding agent is",
+          "how a comparison of two groups works"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player can see that a session with an agent holds a mix of agent code and human code, so a comparison by session does not measure the code of the agent.",
+        "selectedReason": "The claim is about who wrote the code, but the groups record only if an agent was in the session. Developers write and repair code in those sessions, so the group mixes both authors, and the mix can cover a higher fault rate of the agent lines.",
+        "answerableWithoutKnowledge": false
+      }
+    },
+    {
+      "position": 67,
+      "questionKey": "tE+5FMBPQvev",
+      "setup": "At the past events of a large hackathon, men did most of the technical building. Women and men worked equally on the ideas. This year, each participant gets the same generative AI tools. A survey then asks how much each person used the tools for coding and for brainstorming.",
+      "question": "Which pattern do you expect when the survey compares the women with the men?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Women used the tools more for coding and about equally for brainstorming"
+        },
+        {
+          "label": "B",
+          "text": "Women used the tools less for coding and about equally for brainstorming"
+        },
+        {
+          "label": "C",
+          "text": "Women used the tools less for coding and less for brainstorming"
+        },
+        {
+          "label": "D",
+          "text": "Women used the tools equally for coding and equally for brainstorming"
+        }
+      ],
+      "written": {
+        "learningObjective": "Predict in which kind of task the use of generative AI differs between women and men at a hackathon.",
+        "assessmentType": "prediction",
+        "requiredKnowledge": [
+          "what a hackathon is"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player knows that equal access to AI tools does not by itself change who does which work, so the tool use follows the existing roles.",
+        "selectedReason": "People use a tool in the work that they do. If the men still do most of the building, they use the tools more for code, and the equal work on ideas gives equal use for brainstorming.",
+        "answerableWithoutKnowledge": true
+      }
+    },
+    {
+      "position": 69,
+      "questionKey": "bu6nVq5u8s0i",
+      "setup": "It is early 2025. A mid-ranked AI agent built a web shop from scratch in one run. The shop starts, but it fails most of your functional tests for accounts, search, cart and checkout. A colleague gives the same full description to the leading agent, which also works from scratch in one run.",
+      "question": "Which result do you expect when you run the same tests on the second shop?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Most tests pass, because a shop is a common type of website"
+        },
+        {
+          "label": "B",
+          "text": "Most tests fail, because a whole website is too hard for both agents"
+        },
+        {
+          "label": "C",
+          "text": "Most tests fail, because each agent needs a description in its own style"
+        },
+        {
+          "label": "D",
+          "text": "Most tests pass, because the leading agent corrects its errors during the run"
+        }
+      ],
+      "written": {
+        "learningObjective": "Predict the test result of a whole website from the leading AI agent of early 2025.",
+        "assessmentType": "prediction",
+        "requiredKnowledge": [
+          "what a functional test is",
+          "what an AI coding agent is"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player knows that in early 2025 also the best agents could not make a complete working website from a description in one run, so a change of agent does not solve the problem.",
+        "selectedReason": "Benchmarks of that period for whole websites from scratch gave the best agents a pass rate far below one half. The leading agent does better than the first one, but one run does not produce correct accounts, search, cart and checkout together.",
+        "answerableWithoutKnowledge": false
+      }
+    }
+  ],
+  "withoutIntent": []
+}

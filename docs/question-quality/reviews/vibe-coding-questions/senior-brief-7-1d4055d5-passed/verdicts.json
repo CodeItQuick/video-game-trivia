@@ -1,0 +1,305 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "senior.ts",
+  "rubricVersion": "rubric-1",
+  "promptVersion": "reviewer-brief-7",
+  "verdicts": [
+    {
+      "position": 2,
+      "questionKey": "PqR/m0PHoTGl",
+      "score": 100,
+      "verdict": "keep",
+      "why": "The score is 100 of 100, and that gives keep.",
+      "critical": [],
+      "improvements": [],
+      "notReviewed": []
+    },
+    {
+      "position": 6,
+      "questionKey": "pFGkM7pdKXkt",
+      "score": 100,
+      "verdict": "keep",
+      "why": "The score is 100 of 100, and that gives keep.",
+      "critical": [],
+      "improvements": [],
+      "notReviewed": []
+    },
+    {
+      "position": 8,
+      "questionKey": "Qo4EjC4KNP17",
+      "score": 100,
+      "verdict": "keep",
+      "why": "The score is 100 of 100, and that gives keep.",
+      "critical": [],
+      "improvements": [],
+      "notReviewed": []
+    },
+    {
+      "position": 11,
+      "questionKey": "hBYp2krlDHze",
+      "score": 100,
+      "verdict": "keep",
+      "why": "The score is 100 of 100, and that gives keep.",
+      "critical": [],
+      "improvements": [],
+      "notReviewed": []
+    },
+    {
+      "position": 14,
+      "questionKey": "0gJsSy/o+RWt",
+      "score": 100,
+      "verdict": "keep",
+      "why": "The score is 100 of 100, and that gives keep.",
+      "critical": [],
+      "improvements": [],
+      "notReviewed": []
+    },
+    {
+      "position": 15,
+      "questionKey": "sEFFJoHXuXtJ",
+      "score": 98,
+      "verdict": "keep",
+      "why": "The score is 98 of 100, and that gives keep.",
+      "critical": [],
+      "improvements": [
+        "Distractor quality: minor: answer D: \"Faults that only rare input causes\" contradicts \"the problem that most clients meet first\" by its own words. A player drops it without any knowledge of AI models. Two other wrong answers stay usable."
+      ],
+      "notReviewed": []
+    },
+    {
+      "position": 16,
+      "questionKey": "pz1bCgwSY0+w",
+      "score": 96,
+      "verdict": "keep",
+      "why": "The score is 96 of 100, and that gives keep.",
+      "critical": [],
+      "improvements": [
+        "Evidence alignment: minor: The question overstates the evidence a little (cause): The \"because\" makes the chain the only cause, and the scores of a benchmark show the decline together with longer chains. A player who knows the exact finding also trusts the long model less and checks it more.",
+        "Resistance to guesses: minor: answer D: The reason \"the calculations now form a long chain\" repeats the setup sentence \"Each calculation uses the result of an earlier one\". It is also the only answer that says \"less reliable\". A careful reader matches the two without a view on AI agents."
+      ],
+      "notReviewed": []
+    },
+    {
+      "position": 17,
+      "questionKey": "2bQX5O4EWj8O",
+      "score": 100,
+      "verdict": "keep",
+      "why": "The score is 100 of 100, and that gives keep.",
+      "critical": [],
+      "improvements": [],
+      "notReviewed": []
+    },
+    {
+      "position": 19,
+      "questionKey": "uSxr1e0fNqL7",
+      "score": 97,
+      "verdict": "keep",
+      "why": "The score is 97 of 100, and that gives keep.",
+      "critical": [],
+      "improvements": [
+        "Sufficient context: minor: setup: \"Several leading AI models\" gives no year. The share of correct scripts depends on the generation of the models, so the word \"most\" can become out of date. The answer stays the best of the four today."
+      ],
+      "notReviewed": []
+    },
+    {
+      "position": 20,
+      "questionKey": "C16EtqBy8gCP",
+      "score": 100,
+      "verdict": "keep",
+      "why": "The score is 100 of 100, and that gives keep.",
+      "critical": [],
+      "improvements": [],
+      "notReviewed": []
+    },
+    {
+      "position": 22,
+      "questionKey": "MMOXReHkJZVP",
+      "score": 99,
+      "verdict": "keep",
+      "why": "The score is 99 of 100, and that gives keep.",
+      "critical": [],
+      "improvements": [
+        "Resistance to guesses: minor: answers: The setup words \"correct\" and \"clear\" remove \"describes the error exactly\" and \"simpler words\" almost directly, so a careful reader reaches C by elimination and needs little knowledge of explanations."
+      ],
+      "notReviewed": []
+    },
+    {
+      "position": 23,
+      "questionKey": "9YLghMr0R791",
+      "score": 100,
+      "verdict": "keep",
+      "why": "The score is 100 of 100, and that gives keep.",
+      "critical": [],
+      "improvements": [],
+      "notReviewed": []
+    },
+    {
+      "position": 25,
+      "questionKey": "wyjEvMDknKrY",
+      "score": 100,
+      "verdict": "keep",
+      "why": "The score is 100 of 100, and that gives keep.",
+      "critical": [],
+      "improvements": [],
+      "notReviewed": []
+    },
+    {
+      "position": 26,
+      "questionKey": "HP0SOU4MoQJL",
+      "score": 100,
+      "verdict": "keep",
+      "why": "The score is 100 of 100, and that gives keep.",
+      "critical": [],
+      "improvements": [],
+      "notReviewed": []
+    },
+    {
+      "position": 28,
+      "questionKey": "j9HnPu9rHyGP",
+      "score": 100,
+      "verdict": "keep",
+      "why": "The score is 100 of 100, and that gives keep.",
+      "critical": [],
+      "improvements": [],
+      "notReviewed": []
+    },
+    {
+      "position": 30,
+      "questionKey": "FVWFuxTbvj+6",
+      "score": 96,
+      "verdict": "keep",
+      "why": "The score is 96 of 100, and that gives keep.",
+      "critical": [],
+      "improvements": [
+        "Sufficient context: minor: question: \"The students who succeed\" has no stated measure, and both programs already work. The better answer does not change, but the player must supply the measure.",
+        "Resistance to guesses: minor: setup: The quote \"It fails again. Give me the correct code.\" shows Student B as careless, so a reader with no software experience selects the thoughtful question of Student A and the reason that repeats it."
+      ],
+      "notReviewed": []
+    },
+    {
+      "position": 31,
+      "questionKey": "e54sfRrNk5vz",
+      "score": 100,
+      "verdict": "keep",
+      "why": "The score is 100 of 100, and that gives keep.",
+      "critical": [],
+      "improvements": [],
+      "notReviewed": []
+    },
+    {
+      "position": 34,
+      "questionKey": "e8KJh5Ucmvx6",
+      "score": 100,
+      "verdict": "keep",
+      "why": "The score is 100 of 100, and that gives keep.",
+      "critical": [],
+      "improvements": [],
+      "notReviewed": []
+    },
+    {
+      "position": 35,
+      "questionKey": "ExBQQDFaonh4",
+      "score": 96,
+      "verdict": "keep",
+      "why": "The score is 96 of 100, and that gives keep.",
+      "critical": [],
+      "improvements": [
+        "Question clarity: minor: answer B: The words \"just before the first move of each player\" name one moment for two different moves, because the players move in turn. The player reads the phrase again to see that it means the start position."
+      ],
+      "notReviewed": []
+    },
+    {
+      "position": 36,
+      "questionKey": "LFnXSk1dqaxK",
+      "score": 99,
+      "verdict": "keep",
+      "why": "The score is 99 of 100, and that gives keep.",
+      "critical": [],
+      "improvements": [
+        "Resistance to guesses: minor: setup: The last sentence, \"Your invoices list each order of the year\", has no other use than answer A, and A is the only answer that names the invoices. A reader can match the word without a thought about lost rows."
+      ],
+      "notReviewed": []
+    },
+    {
+      "position": 38,
+      "questionKey": "2m2oC6WlTOWy",
+      "score": 96,
+      "verdict": "keep",
+      "why": "The score is 96 of 100, and that gives keep.",
+      "critical": [],
+      "improvements": [
+        "Question clarity: minor: setup: The sentence \"Each report describes a different fault\" is there to exclude duplicates, but it can sound as if each fault is real. It also makes answer B empty, because no fault can then appear in the reports of both agents."
+      ],
+      "notReviewed": []
+    },
+    {
+      "position": 40,
+      "questionKey": "QaYadTQjqtMW",
+      "score": 96,
+      "verdict": "keep",
+      "why": "The score is 96 of 100, and that gives keep.",
+      "critical": [],
+      "improvements": [
+        "Question clarity: minor: setup: The words \"a short request\" can mean a short text or a small amount of work. Only the second meaning supports the quick rhythm on which the answer rests."
+      ],
+      "notReviewed": []
+    },
+    {
+      "position": 46,
+      "questionKey": "bWjYtkYdVL1z",
+      "score": 100,
+      "verdict": "keep",
+      "why": "The score is 100 of 100, and that gives keep.",
+      "critical": [],
+      "improvements": [],
+      "notReviewed": []
+    },
+    {
+      "position": 63,
+      "questionKey": "H6qeSS5VUhpZ",
+      "score": 99,
+      "verdict": "keep",
+      "why": "The score is 99 of 100, and that gives keep.",
+      "critical": [],
+      "improvements": [
+        "Resistance to guesses: minor: setup: A careful reader without software knowledge gets the order from the text: a wizard does task 1, tasks 2 and 3 are \"by hand\" with \"no help\", and task 3 \"asks for more changes than task 2\"."
+      ],
+      "notReviewed": []
+    },
+    {
+      "position": 66,
+      "questionKey": "c4ZiMdGWaiOR",
+      "score": 100,
+      "verdict": "keep",
+      "why": "The score is 100 of 100, and that gives keep.",
+      "critical": [],
+      "improvements": [],
+      "notReviewed": []
+    },
+    {
+      "position": 67,
+      "questionKey": "tE+5FMBPQvev",
+      "score": 98,
+      "verdict": "keep",
+      "why": "The score is 98 of 100, and that gives keep.",
+      "critical": [],
+      "improvements": [
+        "Natural language: minor: answer D: Answer D says \"equally\" two times, while answers A and B say \"about equally\". The exact claim of D is easier to reject for a survey.",
+        "Resistance to guesses: minor: setup: The setup says that \"men did most of the technical building\" and that both \"worked equally on the ideas\". Answer B repeats these two facts, so a careful reader without software knowledge can map them to the answer."
+      ],
+      "notReviewed": []
+    },
+    {
+      "position": 69,
+      "questionKey": "bu6nVq5u8s0i",
+      "score": 98,
+      "verdict": "keep",
+      "why": "The score is 98 of 100, and that gives keep.",
+      "critical": [],
+      "improvements": [
+        "Practical relevance: minor: setup: The answer depends on the ability of agents in \"early 2025\". A player who works with later agents must recall an old level of ability, and that level does not guide a choice of an agent today."
+      ],
+      "notReviewed": []
+    }
+  ]
+}

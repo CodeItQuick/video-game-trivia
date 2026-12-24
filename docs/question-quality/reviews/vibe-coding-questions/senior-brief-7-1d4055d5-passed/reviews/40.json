@@ -1,0 +1,100 @@
+{
+  "questionKey": "QaYadTQjqtMW",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "200 developers each have one agent conversation open in a busy hour. At any instant, what are most of these conversations doing?",
+  "inferredObjective": "The player knows that open conversations are mostly idle, so that model capacity follows active requests and not the number of users.",
+  "givenInformation": [
+    "The company runs its own model server for 200 developers.",
+    "Each developer has one open conversation in the busy hour.",
+    "The developer sends a short request, looks at the result and sends the next request."
+  ],
+  "explanationOnly": [
+    "Idle conversations still matter for the memory that caches their context."
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "The developer reads, thinks, tries the result and does other work between requests. With short interactive requests, that time is longer than the work of the agent, so most conversations wait for a person.",
+  "confidence": 0.85,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    {
+      "text": "The time of a developer between requests is longer than the time that the agent works on one request.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The developers work in short interactive turns and do not start long unattended jobs.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "A short request can still start many minutes of agent work, so the model or its tools are active most of the time.",
+      "answer": "C",
+      "removedByText": true,
+      "resolvedBy": "The setup describes a quick cycle of request, look and next request. The active time is also split between text, tools and files, so none of these alone is likely to hold most conversations."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "People are much slower than the model. An open conversation is idle while its developer reads the change, runs the app or talks to a colleague.",
+      "assumptions": ["The turns are short, as the setup says."],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "The described rhythm puts a human pause in each cycle, and that pause is normally the longest part.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "Test runs and builds can take minutes, which is longer than the time to generate text.",
+      "assumptions": ["Each short request starts a slow test suite."],
+      "contradictsScenario": false,
+      "standing": "edge-case",
+      "reason": "This holds in a project with very slow tests in each turn, which the setup does not mention.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "It is a busy hour, and the model produces the output of each request token by token.",
+      "assumptions": ["The model generates for longer than the developer reads and thinks."],
+      "contradictsScenario": false,
+      "standing": "edge-case",
+      "reason": "It needs long autonomous turns or an overloaded server. The setup describes short requests with a look at each result.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "An agent reads many files before it changes something.",
+      "assumptions": ["File access is slow."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "A read of a local file takes a very small part of a second, so few conversations are in this state at one instant.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [
+    {
+      "word": "most",
+      "decidedBy": "The share of the 200 conversations in one state at an instant",
+      "isStated": true,
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "secondReadWords": ["short request"],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "setup",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "The words \"a short request\" can mean a short text or a small amount of work. Only the second meaning supports the quick rhythm on which the answer rests.",
+      "recommendation": "Write \"a request for a small change\"."
+    }
+  ],
+  "verdict": "keep"
+}

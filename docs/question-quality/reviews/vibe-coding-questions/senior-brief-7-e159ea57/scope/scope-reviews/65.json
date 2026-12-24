@@ -1,0 +1,97 @@
+{
+  "questionKey": "KDkrlVmeAl9a",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Non-developers who do not program, and novices who write small programs",
+      "inEvidence": "\"Non-developers\" and \"novices\", separated by experience",
+      "standing": "match",
+      "explanation": "The setup explains the two group names of the claim by programming experience, which is also how the claim divides them.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "Both groups vibe code, and a survey asks them for the reason",
+      "inEvidence": "A 2026 survey of what draws people to vibe coding",
+      "standing": "match",
+      "explanation": "The planned survey repeats the situation of the source.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "Stated reasons to vibe code",
+      "inEvidence": "\"What draws people to vibe coding\"",
+      "standing": "match",
+      "explanation": "Motives are compared with motives. \"To try things out\" is plain language for \"experimentation\".",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Novices name learning more often than non-developers do",
+      "inEvidence": "\"Non-developers come for accessibility, novices for learning and experimentation\"",
+      "standing": "match",
+      "explanation": "The claim says that the motive differs by experience, and it gives the learning motive to the novices.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "No limit is named",
+      "inEvidence": "One survey, and a grey literature review with speed and accessibility as the main motives overall",
+      "standing": "match",
+      "explanation": "The review speaks of all users together. The question asks only for the difference between two groups, so speed as a general motive does not make another answer correct.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "\"Which reason do you expect more often\"",
+      "inEvidence": "Moderate grade, survey data",
+      "standing": "match",
+      "explanation": "An expected difference in frequency is as careful as the source.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": { "kind": "observational", "basis": "\"2026 survey\" and \"a 2025 grey literature review of 518 first-hand accounts\"" },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "A reason that one group names more often",
+      "inEvidence": "Motives that differ by experience",
+      "severity": "none",
+      "explanation": "The question does not say that experience produces the motive. It asks what the answers of the groups show.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "Two groups in a survey",
+      "inEvidence": "Groups by experience",
+      "severity": "none",
+      "explanation": "No single novice gets a motive. \"More often\" keeps the result at group level.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "More often from the novices",
+      "inEvidence": "Novices come for learning and experimentation",
+      "severity": "none",
+      "explanation": "The comparison leaves room for non-developers who also want to learn.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "Motives of people",
+      "inEvidence": "Survey answers and first-hand accounts",
+      "severity": "none",
+      "explanation": "No system and no failure occur in the question.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "Novices and non-developers who vibe code",
+      "inEvidence": "The same groups, with no single tool named",
+      "severity": "none",
+      "explanation": "The question does not carry the motives over to professionals or to one product.",
+      "suggestedFix": ""
+    }
+  ]
+}

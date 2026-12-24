@@ -1,0 +1,13 @@
+{
+  "questionKey": "4jya46sJRMZt",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "Both objectives separate a page that runs from a page that meets its assignment, when the known link covers only the first. The blind one calls the number a proxy, which is another name for the same gap.",
+  "flags": [
+    {
+      "kind": "no-knowledge",
+      "explanation": "The blind review says that no knowledge is necessary. The setup puts 'a page that runs' beside 'how well each page meets the assignment', and the key joins the same two phrases: 'Whether the pages that run also do what the assignment asks'.",
+      "suggestedFix": "Shorten the sentence about the mark to 'The teacher must mark each page', so that the player supplies the difference between running and meeting the requirements."
+    }
+  ]
+}

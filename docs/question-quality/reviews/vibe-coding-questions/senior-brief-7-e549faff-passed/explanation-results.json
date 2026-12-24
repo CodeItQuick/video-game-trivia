@@ -1,0 +1,120 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "senior.ts",
+  "results": [
+    {
+      "position": 86,
+      "questionKey": "pmnyRVIN7KVB",
+      "explanationKey": "SUhmYqDSCNXD",
+      "promptVersion": "explanation-brief-1",
+      "status": "revise",
+      "strongestDistractor": "a",
+      "failures": [
+        {
+          "check": "separates-inference",
+          "reason": "\"Many developers expect these three to stop an agent\" is a claim about what developers believe. The evidence reports only what agents built and holds nothing on expectations, but the sentence stands among benchmark facts with no sign that it is the view of the author.",
+          "suggestedFix": "Delete \"Many developers expect these three to stop an agent, but the test covered them\" or keep only \"The test covered these three.\""
+        }
+      ]
+    },
+    {
+      "position": 27,
+      "questionKey": "3xBwO961EKIz",
+      "explanationKey": "2aSeiaZW5c5Y",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "b",
+      "failures": []
+    },
+    {
+      "position": 32,
+      "questionKey": "RJoUMkOsOa+u",
+      "explanationKey": "c0dpnUI0w3q9",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "a",
+      "failures": []
+    },
+    {
+      "position": 54,
+      "questionKey": "V0cE3rqj6p4b",
+      "explanationKey": "bEIgjJrPUFvL",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "b",
+      "failures": []
+    },
+    {
+      "position": 55,
+      "questionKey": "31snFN6bFZX/",
+      "explanationKey": "au0c6o2IEU/o",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "e",
+      "failures": []
+    },
+    {
+      "position": 59,
+      "questionKey": "4jya46sJRMZt",
+      "explanationKey": "Z8VvTZzopblH",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "b",
+      "failures": []
+    },
+    {
+      "position": 70,
+      "questionKey": "2YDPutX6yVQi",
+      "explanationKey": "HbWLqTKq3v4Y",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "a",
+      "failures": []
+    },
+    {
+      "position": 76,
+      "questionKey": "QBgGjjtOvk+m",
+      "explanationKey": "MihBYfY81aNU",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "e",
+      "failures": []
+    },
+    {
+      "position": 83,
+      "questionKey": "NC5APzG8889x",
+      "explanationKey": "VAHCrvZdSxpN",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "a",
+      "failures": []
+    },
+    {
+      "position": 86,
+      "questionKey": "pmnyRVIN7KVB",
+      "explanationKey": "K8ZqqH7+XeoA",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "a",
+      "failures": []
+    },
+    {
+      "position": 87,
+      "questionKey": "i3wges5xklKE",
+      "explanationKey": "FcTgXGIw/BKF",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "a",
+      "failures": []
+    },
+    {
+      "position": 99,
+      "questionKey": "9uIsFtQ9kRmk",
+      "explanationKey": "5bSbnWo6dPSF",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "a",
+      "failures": []
+    }
+  ]
+}

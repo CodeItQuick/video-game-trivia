@@ -1,0 +1,319 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "senior.ts",
+  "seed": "1798124959151",
+  "questions": [
+    {
+      "position": 1,
+      "questionKey": "d5FYMD3G7phy",
+      "setup": "In a trial, a coding agent built several backends from API descriptions alone, and 90 percent of the API tests passed. Now it must build similar backends with your company rules: separate code layers, PostgreSQL and an object-relational mapper. The same kind of API tests checks the responses.",
+      "question": "Which pass rate do you expect for the backends with the company rules?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Above 90 percent, because the rules leave the agent fewer wrong choices"
+        },
+        {
+          "label": "B",
+          "text": "Below 90 percent, because the tests reject code in the wrong layer"
+        },
+        {
+          "label": "C",
+          "text": "Below 90 percent, because the agent makes more faults in data access"
+        },
+        {
+          "label": "D",
+          "text": "About 90 percent, because rules on structure do not change the responses"
+        }
+      ]
+    },
+    {
+      "position": 3,
+      "questionKey": "c1Y04k/sw3Ju",
+      "setup": "In 2025, a leading coding agent gets 40 feature requests for your large, existing product. The requests use everyday words and give no hints about the code. Tests check each new feature and the old functions. The agent completes 12 of the 40. Your manager asks if this result shows a special problem in your team.",
+      "question": "What is the best answer to your manager about the 12 completed requests?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "No, leading agents of 2025 fail most tasks of this kind"
+        },
+        {
+          "label": "B",
+          "text": "Yes, your code is most likely harder to change than other code"
+        },
+        {
+          "label": "C",
+          "text": "No, the agent first has to learn your code from such tasks"
+        },
+        {
+          "label": "D",
+          "text": "Yes, the agent most likely has a wrong setup for your product"
+        }
+      ]
+    },
+    {
+      "position": 5,
+      "questionKey": "PsWMiqWqxh7e",
+      "setup": "A doctor built an app with AI that calculates the risk of a disease. Each of its 78 automated tests compares one result of the app with an expected result, and all 78 pass. A second doctor then finds that 17 of the expected results are medically wrong. Nobody changed the app or the tests yet.",
+      "question": "What does the discovery show about the app in these 17 cases?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The app results stay unknown until corrected tests run again"
+        },
+        {
+          "label": "B",
+          "text": "The tests never ran the app code that calculates these cases"
+        },
+        {
+          "label": "C",
+          "text": "The app calculates wrong risks, and the tests confirm them"
+        },
+        {
+          "label": "D",
+          "text": "The app calculates correctly, and the mistakes are only in the tests"
+        }
+      ]
+    },
+    {
+      "position": 10,
+      "questionKey": "ZS5AyhfdSOHZ",
+      "setup": "You compare two large groups of university students. Both groups have the same results in tests of general cognitive skills. One group has high grades in computer science, and the other has low grades. Each student builds an app from prompts, and the AI writes the code.",
+      "question": "Which group do you expect to get the better results from prompts?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The group with high grades, because grades show more than cognitive skill"
+        },
+        {
+          "label": "B",
+          "text": "The group with low grades, because it lets the AI work without interference"
+        },
+        {
+          "label": "C",
+          "text": "Neither group, because equal cognitive skills give equal prompts"
+        },
+        {
+          "label": "D",
+          "text": "Neither group, because the AI does the programming work"
+        }
+      ]
+    },
+    {
+      "position": 42,
+      "questionKey": "6qnFZqqEqqvN",
+      "setup": "A colleague built an app from prompts in one session. The log has 100 prompts. In 35 of them, she asked again for something that an earlier prompt already asked for. You know no other facts about the session.",
+      "question": "Which conclusion about the 35 repeated requests do you accept?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "She writes unclear prompts, because a clear request works the first time"
+        },
+        {
+          "label": "B",
+          "text": "The app is too complex, because a simple app needs few repeated requests"
+        },
+        {
+          "label": "C",
+          "text": "The tool has a fault, because a good tool needs each request only once"
+        },
+        {
+          "label": "D",
+          "text": "The share needs no special cause, because some builders repeat this often"
+        }
+      ]
+    },
+    {
+      "position": 43,
+      "questionKey": "y+Tyu3KjpO3E",
+      "setup": "Your team made a site with an AI website builder. An accessibility check found text with weak contrast and buttons that are too small. The team now uses the same prompts in a different AI website builder.",
+      "question": "What do you expect when the second site gets the same accessibility check?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The faults are gone, because they came from the first builder"
+        },
+        {
+          "label": "B",
+          "text": "The faults stay only in parts that the prompts describe poorly"
+        },
+        {
+          "label": "C",
+          "text": "Such faults appear again, because such tools share them"
+        },
+        {
+          "label": "D",
+          "text": "The visible faults are gone, and only faults in the code remain"
+        }
+      ]
+    },
+    {
+      "position": 45,
+      "questionKey": "+4bFGC6i44Dj",
+      "setup": "A nurse who cannot program built a realistic prototype of a booking app in a cloud AI tool. The clinic wants to put the app into use for three years. The nurse is the only person who works on it. The clinic can pay for one addition.",
+      "question": "Which addition fits the largest gap in this plan?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "A developer who helps for two days each month"
+        },
+        {
+          "label": "B",
+          "text": "A course that teaches the nurse to write better prompts"
+        },
+        {
+          "label": "C",
+          "text": "A platform that deploys the app with one click"
+        },
+        {
+          "label": "D",
+          "text": "A larger AI model with more prompts each month"
+        }
+      ]
+    },
+    {
+      "position": 47,
+      "questionKey": "6AZq++AC706i",
+      "setup": "Office workers who cannot program ask an AI chat tool for small programs. Colleagues understand each wish at once, but the tool often builds something else. Developers get such programs from the tool at the first try. A new rule demands at least ten sentences in each prompt.",
+      "question": "Which cause of the wrong programs does the new rule leave in place?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The workers do not know what their programs must do"
+        },
+        {
+          "label": "B",
+          "text": "The tool is too weak to write programs of this kind"
+        },
+        {
+          "label": "C",
+          "text": "The workers lack the terms that the tool can act on"
+        },
+        {
+          "label": "D",
+          "text": "The workers do not find the errors in the finished code"
+        }
+      ]
+    },
+    {
+      "position": 49,
+      "questionKey": "nIDsHiBLv4Fa",
+      "setup": "Students in a first programming course describe small programs to an AI model, which writes the code. The problems fit their skill level. Many first prompts give a wrong program. The teacher shows each student a failed test and plans the next step, an edit of the prompt.",
+      "question": "Which plan for the edit of the prompt fits these students?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Help them with the edit, because a correction in words is also difficult"
+        },
+        {
+          "label": "B",
+          "text": "Let them edit alone, because the failed test shows what is missing"
+        },
+        {
+          "label": "C",
+          "text": "Give them easier problems, because they do not understand these problems"
+        },
+        {
+          "label": "D",
+          "text": "Let them send the prompt again, because the model caused the wrong program"
+        }
+      ]
+    },
+    {
+      "position": 61,
+      "questionKey": "gRUFG/M9Y1tT",
+      "setup": "A team vibe codes an internal app. The log shows the same course for almost every feature: a prompt, a try-out of the result, and two or three changed requests. The manager planned one prompt for each feature.",
+      "question": "What can the manager conclude from this log about the team?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "It follows the normal course of vibe coding"
+        },
+        {
+          "label": "B",
+          "text": "It uses a model that is too weak for these features"
+        },
+        {
+          "label": "C",
+          "text": "It writes first prompts that leave out important requirements"
+        },
+        {
+          "label": "D",
+          "text": "It changes the scope while it builds the features"
+        }
+      ]
+    },
+    {
+      "position": 62,
+      "questionKey": "CT8Qx9vtUqXE",
+      "setup": "A clinician with no coding experience built an inventory app with an AI tool. The app met its eight requirements after 13 hours. The hospital now wants one system for stock, orders and staff accounts, with 80 requirements. It plans 130 hours for the same clinician.",
+      "question": "What is the main weakness of the 130 hours as an estimate?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "It counts requirements, although the number of prompts decides the hours"
+        },
+        {
+          "label": "B",
+          "text": "It applies the pace of a single-purpose tool to a much broader system"
+        },
+        {
+          "label": "C",
+          "text": "It uses the pace of one AI model, although newer models work faster"
+        },
+        {
+          "label": "D",
+          "text": "It ignores the practice that the clinician gained in the first project"
+        }
+      ]
+    },
+    {
+      "position": 64,
+      "questionKey": "zMX5spiUKOLl",
+      "setup": "Developers with no accessibility training built a site with GitHub Copilot. Copilot wrote almost all the code, and an audit found many accessibility faults. The team lead concludes: \"Copilot cannot write accessible code. We need another assistant.\" You have the chat logs.",
+      "question": "Which fact from the chat logs do you need first to test this conclusion?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Whether the same accessibility faults occur in code from several chats"
+        },
+        {
+          "label": "B",
+          "text": "Whether the developers used the newest model in each chat"
+        },
+        {
+          "label": "C",
+          "text": "Whether the developers asked for accessible code in their prompts"
+        },
+        {
+          "label": "D",
+          "text": "Whether the developers edited the code before they accepted it"
+        }
+      ]
+    },
+    {
+      "position": 65,
+      "questionKey": "KDkrlVmeAl9a",
+      "setup": "You plan a start page for each of two groups that vibe code. Non-developers do not program at all. Novices already write small programs of their own. A survey first asks both groups why they vibe code.",
+      "question": "Which reason do you expect more often from the novices than from the non-developers?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "They want to create an app without programming skill"
+        },
+        {
+          "label": "B",
+          "text": "They want to finish their daily work in less time"
+        },
+        {
+          "label": "C",
+          "text": "They want to learn and to try things out"
+        },
+        {
+          "label": "D",
+          "text": "They want to avoid the cost of a developer"
+        }
+      ]
+    }
+  ]
+}

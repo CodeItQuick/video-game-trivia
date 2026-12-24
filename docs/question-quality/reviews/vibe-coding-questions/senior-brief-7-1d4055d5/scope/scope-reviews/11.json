@@ -1,0 +1,100 @@
+{
+  "questionKey": "hBYp2krlDHze",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Experienced professional developers who use a coding agent for the products of their companies.",
+      "inEvidence": "'Experienced professional developers', from field observations of 13 and a survey of 99 experienced developers using agents.",
+      "standing": "match",
+      "explanation": "The setup names the same group that the study observed and surveyed.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "The developers start a new feature with an agent in real product work.",
+      "inEvidence": "Experienced developers who use agents in 2025, seen in the field and in a survey.",
+      "standing": "match",
+      "explanation": "The start of a feature is one specific case of work with an agent, and it is a moment at which control of the design applies.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The way that most of these developers already work: they decide the design before the agent writes code.",
+      "inEvidence": "They 'keep control of design and implementation, and use their expertise to steer the agent'.",
+      "standing": "match",
+      "explanation": "The question asks for a default that fits current practice, which is what was studied. The claim does not say who drafts the design first, but a proposal that the developer can change keeps the design under the control of the developer.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "The developer steers and the agent follows.",
+      "inEvidence": "Developers 'mostly do not vibe code' and 'steer the agent'.",
+      "standing": "match",
+      "explanation": "Both put the control with the developer. The options that hand over a complete or rough build first give that control away at the start.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "One default for a group in which 'most' work in a certain way.",
+      "inEvidence": "The boundary adds an interview study that places developers 'on a continuum from delegation to co-creation'.",
+      "standing": "match",
+      "explanation": "The words 'most of these developers' leave room for the developers who delegate more, so the continuum does not change the answer.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "The default matches how most of the developers work.",
+      "inEvidence": "Grade moderate, and the claim says 'mostly'.",
+      "standing": "match",
+      "explanation": "'Most' in the setup has the same strength as 'mostly' in the claim.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "observational",
+    "basis": "'Field observations of 13 and a survey of 99 experienced developers', with 'a 2025 interview study'"
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The default must match an existing way of work.",
+      "inEvidence": "A description of how developers work with agents.",
+      "severity": "none",
+      "explanation": "The question does not say that a design step gives better features. It only asks for a fit with practice.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "One default for the whole group of users.",
+      "inEvidence": "A result about what experienced developers mostly do.",
+      "severity": "none",
+      "explanation": "The decision is about 'most of these developers' and not about one developer.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "'how most of these developers already work with agents'",
+      "inEvidence": "'mostly do not vibe code with agents'",
+      "severity": "none",
+      "explanation": "The question keeps the majority wording and does not say that all developers work so.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "No failure of a system is explained.",
+      "inEvidence": "No benchmark or corpus difference is reported.",
+      "severity": "none",
+      "explanation": "The question selects a product default, so no single failure gets a cause.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "A new coding agent for professional developers.",
+      "inEvidence": "Experienced professional developers with agents, models not named.",
+      "severity": "none",
+      "explanation": "The finding is about professionals and agents in general, and the question stays with both.",
+      "suggestedFix": ""
+    }
+  ]
+}

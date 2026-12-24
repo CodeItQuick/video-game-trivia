@@ -1,0 +1,15 @@
+{
+  "explanationKey": "g9fj5GAiz2ao",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "b",
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"The official standard of a file format is such a specification, so the size of 8,000 lines does not exclude the job\" supports the file format reader.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The 8,000 lines, the wish list, the recorded talk and the screenshots are displayed. The 19 of 22 tasks and the 19 days are named as benchmark facts.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It gives a reason, a precise and authoritative specification, and support from tasks of the same size that came from standards.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "\"A recorded talk has the same gaps\" refers to the open behavior that nobody clarifies, which is why the smaller invoice tool is a worse basis.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "SWE-AGI and MirrorCode carry their own numbers, and the judgment of the four jobs is separate reasoning. The three failed tasks follow from 19 of 22.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It limits the result to agents of 2026, and says that the budgets were large, \"with up to 19 days for one attempt\".", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns to select unattended work by the precision of its source, not by its size, and to \"keep the strict tests\".", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup already says that nobody answers the questions of the agent and that strict tests check the complete behavior.", "suggestedFix": "" }
+  ]
+}

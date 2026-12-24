@@ -1,0 +1,100 @@
+{
+  "questionKey": "2YDPutX6yVQi",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Small backends that an AI model wrote in web frameworks",
+      "inEvidence": "Generated backends: 392 BaxBench tasks, and a study in eight frameworks",
+      "standing": "match",
+      "explanation": "The artifacts are the same, and the three frameworks are examples of the compared types.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "Framework D is popular and has many conventions",
+      "inEvidence": "Less popular \"or\" convention-heavy frameworks, compared with minimal ones",
+      "standing": "match",
+      "explanation": "The \"or\" in the claim makes many conventions sufficient for more failures, so a popular framework with many conventions is inside the finding.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The number of backends that pass their tests",
+      "inEvidence": "Failures of generated backends, with a percentage correct",
+      "standing": "match",
+      "explanation": "Passed backends and failed backends are the same measure from two sides.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Many conventions go with fewer passes",
+      "inEvidence": "Backends fail more in convention-heavy frameworks than in minimal ones",
+      "standing": "match",
+      "explanation": "The forecast from the minimal framework A is corrected downward, as the claim implies.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "No number is given for D, only that 28 is too high",
+      "inEvidence": "No size of the gap is stated in the claim",
+      "standing": "match",
+      "explanation": "The answer stops at the direction and does not invent a size, so the missing effect size does no harm.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "\"What do you think of 28 passes as the forecast\", with the answer \"It is too high\"",
+      "inEvidence": "Moderate grade, from a benchmark and a constraint study",
+      "standing": "match",
+      "explanation": "The answer judges a forecast, which is a statement about what to expect. It does not promise the real count in D.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "benchmark",
+    "basis": "\"BaxBench, 392 backend tasks in 2025 with OpenAI o1 best at 62 percent correct, and the 2026 constraint study in eight frameworks\""
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "Too high, \"because models fail more in frameworks with many conventions\"",
+      "inEvidence": "A measured difference in failures between types of framework",
+      "severity": "none",
+      "explanation": "\"Because\" gives the reason for the judgment of the forecast. The clause after it repeats the measured difference and does not say that conventions produce the failures.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "A forecast for one framework D",
+      "inEvidence": "A difference across frameworks",
+      "severity": "none",
+      "explanation": "The question asks for an opinion on an expected value, and the evidence makes a lower value the most likely one.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "Models \"fail more\" with many conventions",
+      "inEvidence": "Backends \"fail more\"",
+      "severity": "none",
+      "explanation": "The comparative of the claim is kept, and no backend is said to fail for certain.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "A total over 40 backends is forecast",
+      "inEvidence": "Scores over many tasks",
+      "severity": "none",
+      "explanation": "The benchmark difference is used for another total and not to explain one failed backend.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "\"Models\" in general, from a case with one model",
+      "inEvidence": "A benchmark with several models, as \"o1 best\" shows, and a study in eight frameworks",
+      "severity": "none",
+      "explanation": "The evidence covers more than one model and more than one framework, and the claim is itself stated for generated backends in general.",
+      "suggestedFix": ""
+    }
+  ]
+}

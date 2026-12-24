@@ -1,0 +1,100 @@
+{
+  "questionKey": "rs3exzdZXXZy",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Beginners in a course who get explanations of errors from a tool.",
+      "inEvidence": "CS1 students, 106 in 2024 and 80 in 2025.",
+      "standing": "match",
+      "explanation": "Course beginners are the students of the two studies.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "Each beginner uses both styles on debugging tasks, with a balanced order.",
+      "inEvidence": "\"Two within-subjects studies of CS1 students on six debugging tasks each\".",
+      "standing": "match",
+      "explanation": "Use of both styles by each person is a within-subjects design. The balanced order is a detail of the example that the claim does not name.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The trial measured repair speed with the tool, and it did not measure repair skill without it.",
+      "inEvidence": "The expert style \"speeds novice repair\". \"Learning effects of error feedback belong to `ai_workflow`\".",
+      "standing": "match",
+      "explanation": "The correct answer separates speed from learning, which is the separation that the boundary makes.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Repair was faster with the style that copies experts.",
+      "inEvidence": "GPT-4o tuned to the expert style beat baseline GPT-4o.",
+      "standing": "match",
+      "explanation": "The expert style wins in both.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The speed result does not settle a plan to replace debugging lessons.",
+      "inEvidence": "Six debugging tasks for each student, with no learning effect in this claim.",
+      "standing": "match",
+      "explanation": "The question teaches the most relevant limit. The larger effect of the task is handled by the equal use of each task with each style.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "The trial \"leaves open\" the question about learning.",
+      "inEvidence": "Moderate grade, and no learning result in the claim.",
+      "standing": "match",
+      "explanation": "The answer states an unknown and does not predict that learning fails.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "experimental",
+    "basis": "\"Two within-subjects studies of CS1 students on six debugging tasks each\", which compare message styles against a baseline."
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "Beginners repaired faster with the expert style.",
+      "inEvidence": "Within-subjects comparisons in which the expert style \"speeds novice repair\".",
+      "severity": "none",
+      "explanation": "The design supports an effect of the style, and the setup reports only a trial result.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "A result about the beginners as a group.",
+      "inEvidence": "Group results of 106 and 80 students.",
+      "severity": "none",
+      "explanation": "No single beginner gets a promised result.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "The past result of one trial.",
+      "inEvidence": "Faster repair in two studies.",
+      "severity": "none",
+      "explanation": "The setup uses the past tense for one trial and does not say \"always\".",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The player finds a gap in a trial.",
+      "inEvidence": "Comparisons of message styles.",
+      "severity": "none",
+      "explanation": "No failure of a system is explained.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "One course tool and its beginners.",
+      "inEvidence": "CS1 students with GPT-4 and GPT-4o.",
+      "severity": "none",
+      "explanation": "The question warns against an extension of the result to lessons and does not extend it.",
+      "suggestedFix": ""
+    }
+  ]
+}

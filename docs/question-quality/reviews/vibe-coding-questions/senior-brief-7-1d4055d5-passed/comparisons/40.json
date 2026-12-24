@@ -1,0 +1,7 @@
+{
+  "questionKey": "QaYadTQjqtMW",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "Both objectives say that most open agent conversations are idle and wait for the person. The reviewer adds the consequence for model capacity, which is the setting of the question and not another concept. The player states an expected state under given conditions, so prediction fits. No number from a study is necessary, and the capacity plan depends on the answer.",
+  "flags": []
+}

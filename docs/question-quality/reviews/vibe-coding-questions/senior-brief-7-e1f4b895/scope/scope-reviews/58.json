@@ -1,0 +1,100 @@
+{
+  "questionKey": "uNmy2znNKW0i",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Beginners in a programming course.",
+      "inEvidence": "'Novices', with '106 students' in one study and 103 crowdsourced participants in the other.",
+      "standing": "match",
+      "explanation": "Course beginners are the novice students of the first study.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "Small programs do not compile, and a correct plain-language AI explanation without corrected code replaces each compiler message.",
+      "inEvidence": "'An LLM's plain-language explanation of an error', where GPT-4 explanations are compared with 'compiler messages'.",
+      "standing": "match",
+      "explanation": "The replacement of the compiler message by an explanation is the comparison in the claim. The claim speaks of an explanation and not of a supplied fix, so the detail about corrected code fits.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "How clear the errors seem, and how long each repair takes.",
+      "inEvidence": "Novices 'feel the error is clearer without making them fix it faster'.",
+      "standing": "match",
+      "explanation": "The two measurements are the perceived clarity and the repair speed of the claim, and the question keeps them apart.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Clarity goes up, and the time of most repairs does not change.",
+      "inEvidence": "The error feels clearer, and the explanations beat compiler messages 'in 1 of 6 tasks'.",
+      "standing": "match",
+      "explanation": "One better task out of six leaves five without a gain, which is what 'most repairs take the same time' says.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The question stays with beginners and small programs, and names no model.",
+      "inEvidence": "A GPT-4 study of 2024, and a 2026 study in which 'perceived gains did not reach objective debugging performance'.",
+      "standing": "match",
+      "explanation": "The later study supports the same pattern, so the missing model name does not carry the lesson far from the evidence.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "'Which pair of results do you expect', with 'most repairs' in the answer.",
+      "inEvidence": "Grade moderate, with one task of six as an exception.",
+      "standing": "match",
+      "explanation": "'Expect' and 'most' both leave space for the exception.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "experimental",
+    "basis": "'A 2024 within-subjects study of 106 students with GPT-4', in which explanations are compared with compiler messages."
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The player replaces the messages and predicts the effect on clarity and time.",
+      "inEvidence": "The explanation 'makes novices feel the error is clearer', from a within-subjects comparison.",
+      "severity": "none",
+      "explanation": "The design assigned the message type, and it supports a prediction of the effect.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "Results for the beginners as a group and for most repairs.",
+      "inEvidence": "Results across students and six tasks.",
+      "severity": "none",
+      "explanation": "The question promises nothing for one student.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "'most repairs take the same time'",
+      "inEvidence": "A gain in 1 of 6 tasks.",
+      "severity": "none",
+      "explanation": "The word 'most' keeps the exception, and the question asks for an expectation.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The question does not explain a failure.",
+      "inEvidence": "Studies of people and not a scored corpus.",
+      "severity": "none",
+      "explanation": "No single failed repair gets a reason.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "Explanations from 'an AI model' for beginners.",
+      "inEvidence": "The claim speaks of an LLM, with GPT-4 in 2024 and a second study in 2026.",
+      "severity": "none",
+      "explanation": "The question remains with learners, and does not extend the result to professionals.",
+      "suggestedFix": ""
+    }
+  ]
+}

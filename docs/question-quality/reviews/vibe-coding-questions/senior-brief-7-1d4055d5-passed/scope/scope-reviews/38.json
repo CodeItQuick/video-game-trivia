@@ -1,0 +1,97 @@
+{
+  "questionKey": "2m2oC6WlTOWy",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Two AI testing agents on one generated web app.",
+      "inEvidence": "Vision-language models on 102 AI-generated web apps, and an agent tester on 120 human-built academic websites.",
+      "standing": "match",
+      "explanation": "The claim covers AI testers of web apps, and its conclusion names generated web apps. The false positive rate comes from human-built sites, but the question does not use that rate or say that it holds for generated apps.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "Both agents file bug reports, and nobody has confirmed the reports yet.",
+      "inEvidence": "The bug reports of an agent tester were judged as true or false positives.",
+      "standing": "match",
+      "explanation": "The setup is the moment before that judgment, when only the raw number of reports is known.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The number of reports that a person can reproduce, instead of the number of reports.",
+      "inEvidence": "\"85 percent false positives\" in the reports.",
+      "standing": "match",
+      "explanation": "A report that a person can reproduce is a practical form of a true positive, so the answer asks for the measure that the claim shows is missing.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "More reports do not prove more bugs found.",
+      "inEvidence": "Most reports of the studied tester were false.",
+      "standing": "match",
+      "explanation": "If many reports can be false, 90 reports can hold fewer real bugs than 20. The question does not say that this is the case for agent A.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "No rate, product or year is named.",
+      "inEvidence": "One tester of 2025 and a benchmark of 2026.",
+      "standing": "match",
+      "explanation": "The 85 percent belongs to one tester. The player learns to confirm the reports of each agent, which is safe also when the rate of another agent differs.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "\"Which count do you need before you accept the reason of your colleague?\"",
+      "inEvidence": "Moderate grade, \"not yet reliable\".",
+      "standing": "match",
+      "explanation": "The question holds back a judgment until a count exists. The colleague can still be right.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": { "kind": "benchmark", "basis": "\"A 2026 benchmark of 102 AI-generated web applications with mainstream vision-language models, and a 2025 agent-based tester on 120 human-built academic websites\"" },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "No cause of the larger number of reports is stated.",
+      "inEvidence": "Measured detection and false positives.",
+      "severity": "none",
+      "explanation": "The question asks for a count and does not explain the gap between 90 and 20.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "Two specific agents.",
+      "inEvidence": "A rate for one tester across 120 sites.",
+      "severity": "none",
+      "explanation": "The question does not assign the rate to agent A or agent B. It asks to count the confirmed reports of each.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "Some reports can be impossible to reproduce.",
+      "inEvidence": "85 percent false positives in one evaluation.",
+      "severity": "none",
+      "explanation": "The question only opens the possibility of false reports, which is less than the evidence shows.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "No agent is said to have failed.",
+      "inEvidence": "Poor results across a set of apps.",
+      "severity": "none",
+      "explanation": "The setup compares two numbers of reports, and the answer delays the verdict on both agents.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "Two unnamed testing agents that a company can buy.",
+      "inEvidence": "Mainstream vision-language models and one agent-based tester.",
+      "severity": "none",
+      "explanation": "The question transfers the need to confirm reports and not the measured rate, so it does not claim that all testing agents are poor.",
+      "suggestedFix": ""
+    }
+  ]
+}

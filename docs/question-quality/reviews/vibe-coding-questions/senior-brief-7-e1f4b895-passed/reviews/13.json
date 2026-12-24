@@ -1,0 +1,93 @@
+{
+  "questionKey": "5TmUjOL1zfp0",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Roles and meetings went with high scores, and programming skill did not. Does a stronger model for everybody bring weak teams closer to strong teams?",
+  "inferredObjective": "The player can match a remedy to the factor that the evidence links to the gap, which is team process and not the model or the skill.",
+  "givenInformation": [
+    "All twelve teams used the same AI model for four weeks.",
+    "More programming skill did not go with higher scores.",
+    "Clear roles and regular meetings did go with higher scores.",
+    "The plan gives every team a stronger model to reduce the gap."
+  ],
+  "explanationOnly": [
+    "The event lasted four weeks."
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "The scores differed with roles and meetings while the model was equal for all. A new model for all teams leaves that difference in place.",
+  "confidence": 0.95,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    {
+      "text": "Weak and strong teams means teams with low and high scores.",
+      "kind": "prior-knowledge",
+      "changesAnswer": false,
+      "resolvedBy": ""
+    },
+    {
+      "text": "A stronger model does not supply clear roles and regular meetings.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "Weak teams are the teams with little programming skill, and a stronger model compensates for that.",
+      "answer": "A",
+      "removedByText": true,
+      "resolvedBy": "The setup says that teams with more programming skill did not get higher scores."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "A stronger model writes more of the code, so a team without good programmers loses less.",
+      "assumptions": ["The weak teams scored low because they lacked programming skill"],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "Skill did not go with the scores, so a replacement for skill does not act on the gap.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "Experts often get more from a powerful tool, so the plan can widen the gap.",
+      "assumptions": ["Programming skill decides the gain from a model"],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The verdict on the plan is right, but the reason uses skill, which made no difference to the scores in this event.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "The model was equal, and the way of working separated the teams. The plan changes the equal part and leaves the unequal part.",
+      "assumptions": ["The link between process and score holds at the next event"],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It is the only reason that uses the factor that the setup links to the scores.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "Some studies of AI assistance show larger gains for weaker performers, so a better model can level the field.",
+      "assumptions": ["The weakness of these teams is one that a model repairs"],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "Those gains concern individual skill. The weakness here goes with roles and meetings, and nothing in the event shows that a model repairs it.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [
+    {
+      "word": "closer",
+      "decidedBy": "The difference in score between weak and strong teams",
+      "isStated": true,
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [],
+  "verdict": "keep"
+}

@@ -1,0 +1,100 @@
+{
+  "questionKey": "CpS9rc1D92ne",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Sales staff without SQL knowledge who check generated queries.",
+      "inEvidence": "\"Non-experts\" who check generated database queries, with \"no significant gap by expertise\".",
+      "standing": "match",
+      "explanation": "Sales staff without SQL knowledge are an example of non-experts.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "A group works for one hour with the steps, then loses them and checks queries from the SQL text and the result.",
+      "inEvidence": "Accuracy with interactive step-by-step explanations against accuracy without them and with two earlier methods.",
+      "standing": "wider",
+      "explanation": "The claim compares ways to show a query. It does not report people who used the steps first and then worked without them. The missing fact is that the practice hour leaves no lasting skill, and the first wrong answer depends on that same fact.",
+      "suggestedFix": "Let the manager give the pull requests to a third similar group that never saw the steps, and ask for the share that this group finds."
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The share of wrong queries that the group finds.",
+      "inEvidence": "\"How many errors non-experts catch\", with accuracy of 48 and 85 percent.",
+      "standing": "match",
+      "explanation": "\"About half\" and \"most\" follow the 48 and 85 percent of the claim, which presents them as errors caught.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Without the step view, fewer faults are found.",
+      "inEvidence": "With the step view, accuracy rose from 48 to 85 percent.",
+      "standing": "match",
+      "explanation": "The question reads the same difference between the two displays, with the better result on the side of the steps.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The steps can be opened and corrected, and the queries stay similar.",
+      "inEvidence": "Research prototypes with interactive or editable explanations, in small user studies.",
+      "standing": "match",
+      "explanation": "The setup keeps the interactive form that the result depends on, and it claims nothing for a named product.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "\"Do you expect\" and \"about half\".",
+      "inEvidence": "Moderate grade.",
+      "standing": "match",
+      "explanation": "The words ask for an estimate and give a rounded share.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "experimental",
+    "basis": "\"A 2024 user study\" in which accuracy with the explanations is set \"against 56 and 67 percent for two earlier correction methods\"."
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The share falls \"because the group loses the view that exposed the faults\".",
+      "inEvidence": "\"How a generated database query is shown decides how many errors non-experts catch\", from a comparison of methods.",
+      "severity": "none",
+      "explanation": "The claim itself states the display as the cause, and a comparison of assigned displays can support it.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "An expected share for one group.",
+      "inEvidence": "Average accuracy of study participants.",
+      "severity": "none",
+      "explanation": "The question asks what to expect for a group, and the two groups are described as similar.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "\"About half of them\" as an expectation.",
+      "inEvidence": "48 percent without the explanations.",
+      "severity": "none",
+      "explanation": "A rate stays a rate, and the verb is \"expect\".",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The result of a group under another display.",
+      "inEvidence": "A user study and not a score of systems.",
+      "severity": "none",
+      "explanation": "No failure of one system on one task is explained.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "Sales staff in a company with an unnamed step view.",
+      "inEvidence": "Research prototypes with participants of different expertise.",
+      "severity": "none",
+      "explanation": "The setup supplies the result of its own step view, so the player does not carry the prototype result to all products.",
+      "suggestedFix": ""
+    }
+  ]
+}

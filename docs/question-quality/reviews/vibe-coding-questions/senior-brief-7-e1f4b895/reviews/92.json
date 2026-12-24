@@ -1,0 +1,85 @@
+{
+  "questionKey": "zmuOAtX9VcPX",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A colleague wants to replace the developer review with a better display for users. Which number that the test did not give decides whether the number of wrong analyses that reach managers stays the same or lower?",
+  "inferredObjective": "The player separates a relative gain in error detection from the residual errors that pass, and links the acceptance condition to the residual errors.",
+  "givenInformation": [
+    "Users found clearly more errors with the steps than with raw code",
+    "Today a developer reviews each analysis after the users",
+    "The proposal adds the steps and removes the developer review",
+    "No more wrong analyses than today can reach the managers"
+  ],
+  "explanationOnly": [
+    "The raw code appeared in a chat reply"
+  ],
+  "selectedAnswer": "D",
+  "selectedReason": "Without the developer, each wrong analysis that a user accepts goes to the managers. The condition limits exactly that number, and the test result gives only a relative gain.",
+  "confidence": 0.94,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    {
+      "text": "An analysis that a user accepts goes to the managers when no developer reviews it",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The team knows or can count how many wrong analyses pass the developer today",
+      "kind": "prior-knowledge",
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The question asks for the exact size of the gain of the new display",
+      "answer": "B",
+      "removedByText": true,
+      "resolvedBy": "The condition speaks of wrong analyses that reach the managers, compared with today, and today includes the developer review"
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "If users reject many correct analyses, the process wastes work and the display is not ready to stand alone.",
+      "assumptions": ["The cost of false alarms is part of the decision"],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "A rejected correct analysis does not send a wrong one to the managers, so it does not touch the stated condition.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "The test says only 'clearly more'. The exact gain shows whether the users can replace the catch of the developer.",
+      "assumptions": ["The number of errors that users miss with raw code is known"],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "A gain over raw code does not say how many errors remain. A large gain can still leave more errors than the developer leaves.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "If the team knows the cause of the gain, it can keep that part in the production display.",
+      "assumptions": ["The production display differs from the tested one"],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "The cause helps to improve the display, but it does not measure the wrong analyses that pass.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "The users become the last check, so their false accepts are the wrong analyses that reach the managers.",
+      "assumptions": ["No other check follows the users"],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It is the only answer that measures the quantity in the condition.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [],
+  "verdict": "keep"
+}

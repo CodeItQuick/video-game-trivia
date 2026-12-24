@@ -1,0 +1,100 @@
+{
+  "questionKey": "uNmy2znNKW0i",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Beginners in a programming course",
+      "inEvidence": "Novices: 106 students, and 103 crowdsourced participants",
+      "standing": "match",
+      "explanation": "Course beginners are the novices of the claim.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "A plain-language explanation from an AI model replaces the compiler message, and it suggests no change",
+      "inEvidence": "Plain-language explanations of an error from an LLM, compared with compiler messages",
+      "standing": "match",
+      "explanation": "The replacement is the studied comparison. The claim does not say if the studied explanations suggested a change. An explanation without a suggestion is still a plain-language explanation of the error.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "How clear the errors seem, and how long each repair takes",
+      "inEvidence": "Novices feel that the error is clearer, and they do not fix it faster",
+      "standing": "match",
+      "explanation": "The two measurements are the perceived clarity and the repair speed of the claim.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Clarity goes up and most repair times stay the same",
+      "inEvidence": "Clearer \"without making them fix it faster\"",
+      "standing": "match",
+      "explanation": "Both parts of the correct answer agree with the two parts of the finding.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "\"Most repairs take the same time\"",
+      "inEvidence": "GPT-4 explanations beat compiler messages in 1 of 6 tasks",
+      "standing": "match",
+      "explanation": "The word \"most\" leaves room for the one task with a gain.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "\"Which pair of results do you expect\"",
+      "inEvidence": "Moderate grade, with a second study that also found no objective gain",
+      "standing": "match",
+      "explanation": "The question asks for an expectation, which two agreeing studies support.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "experimental",
+    "basis": "\"A 2024 within-subjects study of 106 students with GPT-4\", in which explanations and compiler messages were compared on six tasks"
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The new messages lead to a clearer feeling and not to faster repairs",
+      "inEvidence": "The explanation \"makes novices feel the error is clearer\", in a within-subjects comparison",
+      "severity": "none",
+      "explanation": "The causal wording is in the claim, and the compared conditions support it.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "Results over the repairs of a course",
+      "inEvidence": "Results over 106 students and 103 participants",
+      "severity": "none",
+      "explanation": "The expected result concerns the group and \"most repairs\", not one beginner.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "The player selects the pair to expect",
+      "inEvidence": "No gain in five of six tasks",
+      "severity": "none",
+      "explanation": "\"Expect\" and \"most\" keep the result a probable one.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The time goes to the choice of a change, as recordings of this course show",
+      "inEvidence": "The claim gives no reason for the unchanged speed",
+      "severity": "none",
+      "explanation": "The reason comes from the invented recordings of the case and is not credited to the study or used to explain one failure.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "\"An AI model\" with beginners in a course",
+      "inEvidence": "GPT-4 with students, and a crowdsourced study",
+      "severity": "none",
+      "explanation": "The learners are the studied group, and the claim itself speaks of \"an LLM\". The question only asks what to expect of one unnamed model.",
+      "suggestedFix": ""
+    }
+  ]
+}

@@ -1,0 +1,100 @@
+{
+  "questionKey": "eWfY3srdMEX7",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Students in a first programming course who build with an AI model.",
+      "inEvidence": "355 introductory students in 2025.",
+      "standing": "match",
+      "explanation": "The question names the same type of learner.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "On harder tasks, students first prompt and then change one or two lines by hand.",
+      "inEvidence": "Builders move 'from prompting to manual editing as tasks get harder', and the edits are often 'a single line'.",
+      "standing": "match",
+      "explanation": "The harder tasks and the short repairs at the end are the studied pattern. The grading rule of the teacher is an added detail that does not change it.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The short edits show the choice of when to edit, which is a skill.",
+      "inEvidence": "The interactions show the edits, and a framework names 'the decision of when to edit by hand as a core vibe coding skill'.",
+      "standing": "match",
+      "explanation": "The two sources together give both parts of the answer: the behavior and its status as a skill.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Harder tasks go with more edits by hand.",
+      "inEvidence": "Manual editing rises 'as tasks get harder'.",
+      "standing": "match",
+      "explanation": "The relation has the same direction.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The setup says that the prompts state each requirement and that the tests pass after the edit.",
+      "inEvidence": "Introductory students, and a framework analysis for the skill.",
+      "standing": "match",
+      "explanation": "The setup limits the case to good prompts and successful small repairs, so a player does not learn that every manual edit shows skill.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "'They choose when to edit, which is a skill in work with AI'.",
+      "inEvidence": "Moderate grade, with a framework that names the decision as a core skill.",
+      "standing": "match",
+      "explanation": "Calling the decision a skill repeats the framework. The answer does not claim a measured gain from the skill.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "observational",
+    "basis": "'13,305 interactions from 355 introductory students' and 'a 2025 framework analysis'."
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The edits are explained as a choice of the students.",
+      "inEvidence": "Logged interactions show the move to manual edits, and a framework describes the decision.",
+      "severity": "none",
+      "explanation": "The answer classifies the behavior and does not say that the skill produces a result.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "'many students' show the pattern.",
+      "inEvidence": "A pattern across 355 students.",
+      "severity": "none",
+      "explanation": "The explanation is about the group and no single student is judged.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "'many students' edit one or two lines on harder tasks.",
+      "inEvidence": "'most of those edits are short last-mile repairs'.",
+      "severity": "none",
+      "explanation": "'Many' is not stronger than the finding.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "Explains edits of students, not a failed task of a system.",
+      "inEvidence": "Interaction logs of learners.",
+      "severity": "none",
+      "explanation": "The option that blames the model is a wrong answer, so no system is diagnosed.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "Students in a course, with the skill named for 'work with AI'.",
+      "inEvidence": "Introductory students, and a framework of vibe coding skills.",
+      "severity": "none",
+      "explanation": "'Work with AI' is a loose name, but the setup limits it to programs built with an AI model.",
+      "suggestedFix": ""
+    }
+  ]
+}

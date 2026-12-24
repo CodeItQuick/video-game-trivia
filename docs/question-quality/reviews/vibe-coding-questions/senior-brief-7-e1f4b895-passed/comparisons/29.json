@@ -1,0 +1,9 @@
+{
+  "questionKey": "lBgUOdvJycQs",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "Both objectives ask for the entry task that finds the students who will need help. The reviewer names the missing skill, the division of a project into ordered steps, and the written objective leaves it unnamed, so one statement is only narrower. The type practical-application fits, because the player chooses an action for the goal of the teacher.",
+  "flags": [
+    { "kind": "no-knowledge", "explanation": "The blind reviewer marked the question as answerable without knowledge. The setup gives the weakness, \"they did not know what to request next\", and only \"small ordered parts\" speaks of an order of steps. The setup also removes the complete description with \"described their app clearly\", so a player matches the task to the stated weakness.", "suggestedFix": "Replace \"they did not know what to request next\" with a symptom that the player must interpret, such as chats that stop after the first request." }
+  ]
+}

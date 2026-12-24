@@ -1,0 +1,18 @@
+{
+  "questionKey": "uSgZcYPVo8GE",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "Both objectives look for the fault that stays because the assistant leaves a step to a person. The author stresses the untrained developers who skip the step, and the reviewer stresses the content that depends on an image. These are two parts of one mechanism. The player says which fault \"still reaches the users\", so prediction fits.",
+  "flags": [
+    {
+      "kind": "reading",
+      "explanation": "The setup says that the assistant \"reads only code and no images\", and \"Product photos\" is the only answer about an image. A careful reader can join the two without the knowledge that developers skip manual steps.",
+      "suggestedFix": "Remove \"but it reads only code and no images\" from the setup, so that the player must know which fault needs a manual step."
+    },
+    {
+      "kind": "no-knowledge",
+      "explanation": "The blind reviewer marked the question as answerable without knowledge. The three other faults are in the code, and the setup says that the assistant \"now writes accessible code\" and \"follows the instruction well\". Elimination leaves only the photos.",
+      "suggestedFix": "Replace one wrong answer with a fault that also seems to need a person but that the assistant can repair in the code, so that elimination is not enough."
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "questionKey": "bi9yVrPuaJT0",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A group gets mostly useless ChatGPT replies on a complex web app, and better requests did not help. Will most of them still use ChatGPT at the end of the project, and why?",
+  "inferredObjective": "The player predicts that repeated failed chats cause people to abandon the tool, so support must not depend on it.",
+  "givenInformation": [
+    "The year is 2024",
+    "The group builds a complex web app with ChatGPT",
+    "Each person can use other sources",
+    "Most chats hold a series of unhelpful replies",
+    "The people already reworded and split their requests"
+  ],
+  "explanationOnly": [
+    "The study that followed such a group and the share of its people who stopped"
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "The usual repairs of a request failed, the bad replies continue and other sources are available. People in this position tend to stop using the tool.",
+  "confidence": 0.7,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "Most people stop completely, and do not keep ChatGPT for the small requests that it answers well", "kind": "missing", "changesAnswer": true, "resolvedBy": "A fact about the use of ChatGPT over time, such as a fall in the number of chats each week, or a statement that the small requests also fail" },
+    { "text": "Other sources are available for the rest of the work", "kind": "stated", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "\"With ChatGPT\" includes a person who keeps it for a few small tasks only", "answer": "C", "removedByText": false, "resolvedBy": "A statement of what counts as finishing with or without ChatGPT" }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Weeks of work on the app teach the people the framework, so they need less help.", "assumptions": ["The people learn a complex stack quickly"], "contradictsScenario": false, "standing": "edge-case", "reason": "Nothing in the setup shows fast learning, and the setup points to the bad replies as the cause of a change.", "resolvedBy": "" },
+    { "answer": "B", "argument": "The tool fails in most chats, the known remedies are used up and there are alternatives, so people leave it.", "assumptions": ["Frustration leads to a full stop and not to a smaller use"], "contradictsScenario": false, "standing": "defensible", "reason": "It uses each given fact, and the failed remedies weaken the hope for better replies.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Users of AI tools commonly learn the limits of a tool and keep it for boilerplate, error texts and small functions. Some chats did help, so there is something to learn from.", "assumptions": ["Some types of request work well for this group"], "contradictsScenario": false, "standing": "defensible", "reason": "The setup says \"most chats\" and not all. Changed wording and size of requests is not the same as a better choice of requests, so the text does not rule this out.", "resolvedBy": "A fact that shows that the group does not find a type of request that works, or that its use of ChatGPT already falls" },
+    { "answer": "D", "argument": "A chat is quicker to start than a search in documentation, and people stay with the habit.", "assumptions": ["Unhelpful chats still cost less time than a search"], "contradictsScenario": true, "standing": "wrong", "reason": "A series of unhelpful replies costs more time than a search that finds the answer.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [
+    { "word": "most of this group", "decidedBy": "The behavior of the majority at the end of the project", "isStated": false, "changesAnswer": true, "resolvedBy": "A fact about how the use of ChatGPT in the group changes over time" }
+  ],
+  "secondReadWords": ["How do you expect most of this group to finish the project"],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "setup",
+      "category": "one-defensible-answer",
+      "severity": "major",
+      "explanation": "The setup says that \"most chats\" fail and that the people changed the words and the size of their requests. It does not say that they failed to find a type of request that works. A person who knows AI tools can thus defend C: the group keeps ChatGPT for the requests that it answers well.",
+      "recommendation": "Add one fact that removes C, for example that the small and simple requests also get unhelpful replies and that the people see no pattern in the good ones."
+    },
+    {
+      "part": "question",
+      "category": "comprehension",
+      "severity": "major",
+      "explanation": "\"Finish the project\" with or without ChatGPT does not say if a small remaining use counts as \"with\". A player who expects a smaller use cannot choose between B and C.",
+      "recommendation": "Ask if most people will still use ChatGPT as a main source at the end of the project."
+    }
+  ],
+  "verdict": "reword"
+}

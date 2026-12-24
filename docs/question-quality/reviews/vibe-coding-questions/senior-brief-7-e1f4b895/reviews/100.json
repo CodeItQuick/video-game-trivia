@@ -1,0 +1,98 @@
+{
+  "questionKey": "uSgZcYPVo8GE",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "The assistant now writes accessible code by itself but cannot see images, and it leaves some steps to untrained developers. Which fault does nobody correct?",
+  "inferredObjective": "The player finds the limit of an accessibility instruction: the assistant adds the structure, but a person must supply the content that depends on an image.",
+  "givenInformation": [
+    "The developers have no accessibility training",
+    "The assistant writes accessible code without a request",
+    "Each reply ends with a list of manual steps",
+    "The assistant follows the instruction well",
+    "The assistant reads code and no images"
+  ],
+  "explanationOnly": [],
+  "selectedAnswer": "A",
+  "selectedReason": "The assistant can add the description field, but it cannot see the photo, so it writes a placeholder and lists the real text as a manual step. Developers without training tend to skip that step.",
+  "confidence": 0.95,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    {
+      "text": "The usual habit of the developers is to skip the list of manual steps",
+      "kind": "prior-knowledge",
+      "changesAnswer": false,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The assistant cannot derive a useful description from a file name or product data",
+      "kind": "prior-knowledge",
+      "changesAnswer": false,
+      "resolvedBy": ""
+    },
+    {
+      "text": "Labels, heading levels and keyboard support are within what the assistant can do in code",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "The description needs a person who looks at the photo, and the developers do not act on the manual steps.",
+      "assumptions": ["The developers ignore the list"],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It is the only fault that the assistant cannot correct from the code.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "Untrained developers forget labels, and older forms can lack them.",
+      "assumptions": ["The assistant does not touch these forms"],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "A label is a simple code element, and the assistant follows the instruction to write it.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "The assistant often sees one component and not the full page, so it can choose a wrong heading level.",
+      "assumptions": ["The assistant lacks the code of the page"],
+      "contradictsScenario": false,
+      "standing": "edge-case",
+      "reason": "It needs a missing context that the scenario does not suggest. The levels are visible in the code.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "Keyboard behavior needs a manual test, and the developers do not do that test.",
+      "assumptions": ["The menu code of the assistant is faulty"],
+      "contradictsScenario": false,
+      "standing": "edge-case",
+      "reason": "A fault can remain without a test, but the assistant writes accessible menu code, and the setup says that it does this well.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "question",
+      "category": "sufficient-information",
+      "severity": "minor",
+      "explanation": "The question says 'if the developers keep their usual habits', but the setup names no habit. The player must infer that the developers skip the manual steps. The answer stays the same.",
+      "recommendation": "Replace the condition with 'if the developers skip the manual steps'."
+    },
+    {
+      "part": "setup",
+      "category": "guess-resistance",
+      "severity": "minor",
+      "explanation": "The setup says that the assistant reads 'no images', and only answer A is about photos. A reader without software knowledge can match the two words.",
+      "recommendation": "Keep 'it reads only code' and delete 'and no images'."
+    }
+  ],
+  "verdict": "keep"
+}

@@ -1,0 +1,105 @@
+{
+  "questionKey": "rPERCl37NKJr",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "GPT-4o and developers each write code for the same 100 small tool requests, and deployment is automatic for both. Which side has more tools that work, and why?",
+  "inferredObjective": "The player knows that the failures of a 2025 model on real requests are not only deployment failures, so automatic deployment does not close the gap to developers.",
+  "givenInformation": [
+    "The year is 2025 and the model is GPT-4o",
+    "Office staff send 100 requests for small tools",
+    "Developers write code for the same requests without AI",
+    "A platform deploys the code of both sides",
+    "The measure is the number of working tools"
+  ],
+  "explanationOnly": [],
+  "selectedAnswer": "A",
+  "selectedReason": "GPT-4o also fails on incomplete requirements, wrong logic and wrong use of libraries. Automatic deployment does not remove these faults, and developers test and correct their code.",
+  "confidence": 0.7,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    {
+      "text": "A tool 'works' only when it does what the office worker asked for, not when it merely starts",
+      "kind": "missing",
+      "changesAnswer": true,
+      "resolvedBy": "The definition of a working tool in the setup, for example that it passes a check of the request"
+    },
+    {
+      "text": "GPT-4o gets one attempt per request, with no person or loop that returns errors to it",
+      "kind": "missing",
+      "changesAnswer": true,
+      "resolvedBy": "The number of attempts of GPT-4o and whether it receives error messages"
+    },
+    {
+      "text": "The developers have enough time to test their code",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "A working tool is one that starts and runs after the deployment",
+      "answer": "D",
+      "removedByText": false,
+      "resolvedBy": "A sentence that says how the team decides that a tool works"
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "Deployment is only one step. The model still misreads requirements and writes code with faults that nobody tests, while developers correct theirs.",
+      "assumptions": ["A working tool satisfies the request", "GPT-4o has one attempt"],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "With the usual meaning of 'working' and one generation per request, the faults of the model remain after deployment.",
+      "resolvedBy": "The definition of a working tool and the number of attempts"
+    },
+    {
+      "answer": "B",
+      "argument": "Small forms, converters and calculators are the type of code that GPT-4o saw very often, so it makes few mistakes.",
+      "assumptions": ["The requests are standard and complete"],
+      "contradictsScenario": false,
+      "standing": "edge-case",
+      "reason": "Routine work can bring the model near the developers. It does not make developers fail more often on small tools.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "The model fills gaps in vague requests with common choices, and a developer can choose a wrong meaning.",
+      "assumptions": ["Developers do not ask questions"],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Developers normally understand vague requests at least as well as a 2025 model.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "GPT-4o writes good code for small tools, and setup and hosting are where its projects usually stop. The platform removes that step.",
+      "assumptions": ["Most earlier failures were deployment failures", "A tool that runs counts as working"],
+      "contradictsScenario": false,
+      "standing": "edge-case",
+      "reason": "It is correct if the count accepts each tool that runs. The text does not suggest that, but it also does not exclude it.",
+      "resolvedBy": "The definition of a working tool"
+    }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "setup",
+      "category": "sufficient-information",
+      "severity": "major",
+      "explanation": "'You count the working tools of each side' does not say when a tool works. If a tool that starts is enough, GPT-4o does about as well as the developers on small tools. If the tool must satisfy the request, the developers lead.",
+      "recommendation": "Add that a tool works only when it does all that the request asks."
+    },
+    {
+      "part": "setup",
+      "category": "sufficient-information",
+      "severity": "major",
+      "explanation": "'GPT-4o writes code for each request' does not say if the model has one attempt or can correct its code after an error. With several corrections, the expected gap on small tools can disappear.",
+      "recommendation": "Say that GPT-4o writes the code one time for each request, with no correction."
+    }
+  ],
+  "verdict": "reword"
+}

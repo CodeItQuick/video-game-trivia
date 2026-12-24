@@ -1,0 +1,15 @@
+{
+  "explanationKey": "E9k29BQuvauc",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "b",
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"Model B had the harder test\" and neither model is shown to be better, so the choice stays open.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The 200 parts for each model and the menus and filters are displayed, and 80 and 60 percent follow from 160 and 120 of 200.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It supplies the fact behind the answer: models \"generate interactive behavior worse than the static page\", so the two scores come from unequal tests.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "It accepts the harder parts but refuses the choice of B, \"because nobody knows how B handles static parts or how A handles menus\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "Interaction2Code is credited with the gap between interactive and static work only. \"So model B had the harder test\" is marked as the step to this case.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It gives the benchmark, the year 2025, the 127 pages and the 374 interactions. The limits of the other studies in the boundary concern findings that it does not use.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "It closes with an instruction for the selection: \"Give both models the same pages before you choose.\"", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup says which kind of part each model rebuilt and how many were correct. That interactive parts are harder is knowledge of the subject.", "suggestedFix": "" }
+  ]
+}

@@ -1,0 +1,100 @@
+{
+  "questionKey": "XltlKutKjM0A",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "A product team that vibe codes the screens of its apps.",
+      "inEvidence": "22 product team members in interviews, and 85 surveyed users.",
+      "standing": "match",
+      "explanation": "The scenario is one example of the product teams in the claim.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "Screens with sample data up to the minimum viable product, then connection to company backends, APIs and the pipeline.",
+      "inEvidence": "\"Early front-end prototypes\", then \"integration with backends, APIs and deployment pipelines\".",
+      "standing": "match",
+      "explanation": "The two phases and the three integration targets are the same.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The time from the minimum viable product to production, and its slow part.",
+      "inEvidence": "The \"main bottleneck after the minimum viable product\".",
+      "standing": "match",
+      "explanation": "A bottleneck is the part that limits progress in that phase, and \"slow part\" says the same in plain words.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Faster screens do not shorten the later phase, which integration limits.",
+      "inEvidence": "Integration, and not front-end work, is the main bottleneck after the minimum viable product.",
+      "standing": "match",
+      "explanation": "The change affects work before the minimum viable product and leaves the reported bottleneck as it was.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The new version changes only the speed of screen generation.",
+      "inEvidence": "Tools of 2025, models not named.",
+      "standing": "match",
+      "explanation": "The words \"It changes nothing else\" exclude a newer tool that also helps with integration, so the age limit does not alter the answer.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "\"What do you expect\", with the answer \"about the same\".",
+      "inEvidence": "Moderate grade, from interviews and a survey.",
+      "standing": "match",
+      "explanation": "The question asks for an expectation, and \"about\" leaves room for a small change.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "observational",
+    "basis": "\"Interviews with 22 product team members in 2025, and a 2026 mixed-methods study of 85 surveyed users\"."
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The question predicts the effect of a faster tool and says \"because the connection to company systems is the slow part\".",
+      "inEvidence": "Team members reported integration as the main bottleneck. No study changed the generation speed and measured the time to production.",
+      "severity": "minor",
+      "explanation": "The prediction goes one step past reports from interviews and a survey. The step follows from the reported bottleneck, so a player would plan the same work with the exact finding.",
+      "suggestedFix": "End the correct answer with \"because teams report the connection to company systems as the main bottleneck\"."
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "An expectation for one product team.",
+      "inEvidence": "A main bottleneck across interviewed teams.",
+      "severity": "none",
+      "explanation": "The question asks what to expect, and the scenario gives the team the integration work that the claim describes.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "The most likely result for the later phase.",
+      "inEvidence": "Integration is the \"main\" bottleneck.",
+      "severity": "none",
+      "explanation": "\"Expect\" and \"about the same\" do not state a certain result.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "No failure of a system on a task appears.",
+      "inEvidence": "Reports from users, with no benchmark or corpus.",
+      "severity": "none",
+      "explanation": "The subject is the duration of a project phase.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "A product team in a company with existing systems.",
+      "inEvidence": "Members of product teams with tools of 2025.",
+      "severity": "none",
+      "explanation": "The answer stays with product teams and the integration work that they reported.",
+      "suggestedFix": ""
+    }
+  ]
+}

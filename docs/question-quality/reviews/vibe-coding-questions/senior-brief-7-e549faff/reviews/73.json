@@ -1,0 +1,55 @@
+{
+  "questionKey": "3zDHoOXQWDDq",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "An order service from an AI agent passes tests that send one request at a time, and nobody read its code. Which step guards against lost or wrong orders when many customers order at once?",
+  "inferredObjective": "The player knows that sequential feature tests do not show faults of concurrent requests, and that the transaction handling needs a review.",
+  "givenInformation": [
+    "An AI agent built the order service.",
+    "All feature tests pass, and each sends one request at a time.",
+    "Nobody read the code.",
+    "Many customers will order at the same time next month.",
+    "The aim is to prevent lost or wrong orders."
+  ],
+  "explanationOnly": [
+    "Race conditions, isolation levels and locks.",
+    "Studies in which generated backends pass feature tests and fail under concurrent requests."
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "Lost or wrong orders under simultaneous requests come from code that reads and writes shared data without a correct transaction. The tests never sent two requests together, and nobody read the code, so a review of the transactions addresses the open risk.",
+  "confidence": 0.96,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    { "text": "The service stores orders in a database or other shared state.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The reviewer can recognize a fault in the transaction handling.", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The risk is capacity: orders get lost because the servers are overloaded.", "answer": "A", "removedByText": true, "resolvedBy": "The question also names wrong orders, and the setup points to unread code and to tests with single requests." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Under high load, requests time out and orders disappear, and larger servers prevent that.", "assumptions": ["The code is correct under concurrent requests"], "contradictsScenario": true, "standing": "wrong", "reason": "The tests with single requests do not show that the code is ready, and more capacity does not repair a race.", "resolvedBy": "" },
+    { "answer": "B", "argument": "A cache removes read load from the database and leaves room for the orders.", "assumptions": ["Read load causes the lost orders"], "contradictsScenario": true, "standing": "wrong", "reason": "The orders are writes, and a cache for product pages does not touch them.", "resolvedBy": "" },
+    { "answer": "C", "argument": "The transaction handling is the part that decides if simultaneous orders stay correct, and nobody has checked it.", "assumptions": ["Orders use shared state"], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only step that looks at the behavior that the tests left out.", "resolvedBy": "" },
+    { "answer": "D", "argument": "A repeat in the real environment finds faults of configuration that a test system hides.", "assumptions": ["The environment is the only unknown"], "contradictsScenario": true, "standing": "wrong", "reason": "The same tests still send one request at a time, and the simultaneous orders are also new.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [],
+  "secondReadWords": ["correct features do not prove them"],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "answers",
+      "category": "distractor-quality",
+      "severity": "major",
+      "explanation": "Only answer A can attract a person with some knowledge. Answer B caches 'product pages', which has no contact with orders. Answer D repeats the tests that the setup already describes as 'one request at a time', and its reason 'only the servers are new' contradicts the many simultaneous customers. The person sees at once that both leave the problem unsolved.",
+      "recommendation": "Replace B or D with a step that acts on orders under load but misses the fault, such as an automatic retry for each failed order."
+    },
+    {
+      "part": "answer C",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "In 'correct features do not prove them', the word 'them' points back to 'the transactions', and it is not clear what it means to prove a transaction.",
+      "recommendation": "Write 'because the feature tests never sent two orders together' or name the property that is not proven."
+    }
+  ],
+  "verdict": "reword"
+}

@@ -1,0 +1,100 @@
+{
+  "questionKey": "QBgGjjtOvk+m",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "One web app for expense claims that an AI system generated.",
+      "inEvidence": "\"A generated web app\", from 14 coding systems, 4 audited apps from 3 vibe coding systems, and 450 generated scripts.",
+      "standing": "match",
+      "explanation": "The expense app is one case of a generated web app, which is the artifact that the claim names.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "Pages look right, each claim ends with \"Saved\", and the server log shows no error.",
+      "inEvidence": "Apps that \"look right and still fail in behavior\", with silent failures in every app of the four-app study.",
+      "standing": "match",
+      "explanation": "The setup describes the state in which a silent failure hides: good appearance and no reported error. The pilot with receipts is only a scenario detail.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "Failures that the app itself does not report.",
+      "inEvidence": "Silent failures in apps and scripts, and behavior scores below visual match scores.",
+      "standing": "match",
+      "explanation": "\"Failures that the app itself does not report\" is a plain description of the silent failure that the claim counts.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "A good appearance and a success message do not show that the data is correct.",
+      "inEvidence": "13 of 14 systems scored lower on behavior than on visual match.",
+      "standing": "match",
+      "explanation": "Both say that behavior can be worse than the appearance suggests, so a check of the stored result is necessary.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "No rate is given, and no sample is named.",
+      "inEvidence": "Four apps with 23 failures, and scripts from three small models in 2026.",
+      "standing": "match",
+      "explanation": "The small samples limit the rates, but the question teaches only that such a failure is possible and how to look for it.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "\"The message can be wrong\".",
+      "inEvidence": "Moderate grade, \"can look right and still fail\".",
+      "standing": "match",
+      "explanation": "The question and the claim use the same strength, \"can\".",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "mixed",
+    "basis": "\"14 coding systems in 2026 with a best joint score\" is a benchmark, and \"23 failures across 4 apps\" and \"audited deliveries\" are measurements of finished artifacts."
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The comparison is needed because the message can be wrong.",
+      "inEvidence": "Silent failures exist in generated apps.",
+      "severity": "none",
+      "explanation": "The \"because\" gives the reason for a check. It does not say what causes the failures.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "This app can hold an unreported failure.",
+      "inEvidence": "Each of four studied apps held one.",
+      "severity": "none",
+      "explanation": "The answer tells the player to look, and does not say that this app has a failure.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "The \"Saved\" message \"can be wrong\".",
+      "inEvidence": "High rates of silent failure in small samples.",
+      "severity": "none",
+      "explanation": "The wording states a possibility, which is weaker than the measured rates.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "No failure is reported, and no cause is named.",
+      "inEvidence": "Scores of systems across many tasks.",
+      "severity": "none",
+      "explanation": "The question selects a check and does not explain a failed task from a benchmark score.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "A company app from an unnamed AI system.",
+      "inEvidence": "Several systems and models, in web, mobile and script work.",
+      "severity": "none",
+      "explanation": "The evidence covers many tools, and the advice to compare records with their source does not depend on one of them.",
+      "suggestedFix": ""
+    }
+  ]
+}

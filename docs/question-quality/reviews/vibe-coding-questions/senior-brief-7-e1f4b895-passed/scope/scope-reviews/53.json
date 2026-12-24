@@ -1,0 +1,97 @@
+{
+  "questionKey": "wxbgrILxqCVj",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "A model that leads general coding benchmarks, and its rivals.",
+      "inEvidence": "Ten LLMs in DomainCodeBench, among them the top general-domain models.",
+      "standing": "match",
+      "explanation": "Model A is a top general-domain model, which is the group that the claim describes.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "Four teams, each with 100 tasks in its own specialized framework.",
+      "inEvidence": "12 application domains and domain-specific project tasks.",
+      "standing": "match",
+      "explanation": "Four specialized frameworks are cases of the specialized settings in which the rank was tested.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "Which model leads on tasks that project tests score.",
+      "inEvidence": "Which models lead in each domain.",
+      "standing": "match",
+      "explanation": "Both compare the order of the models and not only one absolute score.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "A general lead does not reliably reach specialized frameworks.",
+      "inEvidence": "A general coding rank does not carry over to specialized frameworks.",
+      "standing": "match",
+      "explanation": "The correct answer is close to a restatement of the claim.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "No model name and no year.",
+      "inEvidence": "Ten LLMs, published 2024 to 2026, and a second benchmark in 2026.",
+      "standing": "match",
+      "explanation": "The lesson is to accept a mixed result and to test in the own framework, which the list of tested models does not alter.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "The claim of the colleague is 'weak', and the lead does 'not reliably' carry over.",
+      "inEvidence": "Top models 'did not consistently lead', at a moderate grade.",
+      "standing": "match",
+      "explanation": "'Not reliably' has the strength of 'not consistently', and 'weak' leaves room for a real mistake in a trial.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": { "kind": "benchmark", "basis": "DomainCodeBench with ten LLMs, and KOCO-BENCH in 2026" },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The argument is weak because a general lead does not reliably transfer.",
+      "inEvidence": "A comparison of ranks across domains.",
+      "severity": "none",
+      "explanation": "'Because' supports a judgment of the argument. It names no cause for the loss of model A.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "Two losses in four trials need no mistake as an explanation.",
+      "inEvidence": "Inconsistent leads across 12 domains.",
+      "severity": "none",
+      "explanation": "The answer does not say that these two trials are certainly correct. It says that a loss alone is weak proof of a mistake.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "The lead is not reliable in specialized frameworks.",
+      "inEvidence": "Top models did not consistently lead.",
+      "severity": "none",
+      "explanation": "Model A still wins two trials in the setup, so the player does not learn that a leader always loses.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The reason for the two losses stays open.",
+      "inEvidence": "Differences in rank across many tasks.",
+      "severity": "none",
+      "explanation": "The question judges the 'must' of the colleague and gives no reason why model A failed a task.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "A general statement about leaders and specialized frameworks.",
+      "inEvidence": "Ten LLMs over 12 domains, with a second benchmark.",
+      "severity": "none",
+      "explanation": "The evidence spans many models and domains, and the negative form 'does not reliably' asks for no more than that.",
+      "suggestedFix": ""
+    }
+  ]
+}

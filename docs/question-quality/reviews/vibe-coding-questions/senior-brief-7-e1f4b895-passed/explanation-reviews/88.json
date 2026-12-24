@@ -1,0 +1,15 @@
+{
+  "explanationKey": "GjOqLF5TXz63",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "a",
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"This number counts test cases, and not websites that work\" is the correction in the marked reply.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It treats the 28 percent, the five versions, the small faults and the larger sample, which the player sees. The 27.8 percent is given as the result of a named benchmark.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "A counterexample proves the point: if each shop passes about a quarter of its tests, the total is still 28 percent \"and no shop works\".", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "\"The reply that five versions are too few keeps the same error\" tells the player that this reply still uses 28 percent as a chance for each shop.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "Only the 27.8 percent is attributed to the benchmark. The arithmetic about shops starts with \"If\" and reads as reasoning.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It gives the year, the benchmark and the fact that the number belongs to \"the best pairing of agent and model\". The unit error does not depend on newer rates.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "A player learns that a pass rate over test cases \"gives no chance for one complete shop\", so it cannot be the start of a plan with several versions.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup defines a working shop as one that passes all its tests and says that the rate is over all shops together.", "suggestedFix": "" }
+  ]
+}

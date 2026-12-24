@@ -1,0 +1,66 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "senior.ts",
+  "withoutIntent": [],
+  "results": [
+    {
+      "position": 56,
+      "questionKey": "UHJ49mnxorP/",
+      "sameConcept": true,
+      "reason": "Both objectives ask the player to separate what the survey shows about confidence from an unsupported claim about the choice of a check. The reviewer names the two links more exactly, but the task is the same, and the text tests it. The type evidence-interpretation fits, because the setup shows a result and the player says which conclusion goes past it.",
+      "flags": [
+        {
+          "kind": "no-knowledge",
+          "explanation": "The reviewer marked the question as answerable without knowledge. The setup gives each link, such as \"How sure they are has no link with the way they check\", and general logic then shows that only \"Authors who trust the tool more choose weaker ways to check\" adds a link. No knowledge of software work is necessary.",
+          "suggestedFix": "Give the raw pattern of the survey in place of the stated missing link, so that the player must interpret it. If the question must stay a pure reasoning task, state in the written objective that it tests inference from a shown result."
+        }
+      ]
+    },
+    {
+      "position": 58,
+      "questionKey": "l+QkBHwdMi+z",
+      "sameConcept": true,
+      "reason": "The written objective asks for an unchanged time plan when AI explanations replace compiler messages. The reviewer states the general idea behind that plan: help with a step that is not the slow one saves little time. This is a wider statement of one concept, and the player does the same thing. The type practical-application fits, because the player sets a time plan. Prediction fits also, so there is no type flag.",
+      "flags": [
+        {
+          "kind": "reading",
+          "explanation": "The setup says that the beginners \"could usually say what was wrong, and most of their time went to the choice of a change\", and that the explanation \"suggests no change\". A careful reader joins these two sentences and gets \"a clearer error still leaves the repair to find\". The written objective does not ask for this step.",
+          "suggestedFix": "Remove the clause \"and most of their time went to the choice of a change\", so that the player must know where beginners lose time in a repair.",
+          "rule": "QQ030"
+        },
+        {
+          "kind": "no-knowledge",
+          "explanation": "The reviewer marked the question as answerable without knowledge. The setup names the slow step and says that the new help does not touch it, so general reasoning gives \"The same time\" without experience of beginners, compiler messages or AI explanations.",
+          "suggestedFix": "Make the same cut in the setup, so that the choice depends on knowledge of what a clearer error message does for a repair."
+        }
+      ]
+    },
+    {
+      "position": 73,
+      "questionKey": "TZIeCM12nDAE",
+      "sameConcept": true,
+      "reason": "Both objectives are about the limit of a basic function test for a project that lives on shared stored data. The reviewer narrows the data layer to many users who change data at the same time, which agrees with the expected knowledge \"that a booking service stores data that many users change\". The type conceptual-understanding fits, because the player shows where a passed test stops. The player needs to know what a booking service does under real use, and the setup does not give that.",
+      "flags": []
+    },
+    {
+      "position": 80,
+      "questionKey": "uquGxxShowHg",
+      "sameConcept": true,
+      "reason": "Both objectives rest on one idea: studies of vibe coding cover prototypes and early speed, and they say little about later maintenance. The written one adds the choice of a measurement, which the question asks for. The type practical-application fits, because the player selects one paid measurement for a stated plan. The player needs a broad view of the published evidence and no number from one study, and the choice of the measurement depends on it, so this is not research trivia.",
+      "flags": []
+    },
+    {
+      "position": 91,
+      "questionKey": "B6ArzFpLN0De",
+      "sameConcept": true,
+      "reason": "Both objectives separate a good result with the explained steps from the ability to check without them. The reviewer adds that the player names the test that shows this ability, and the question asks for exactly that missing result. The type evidence-interpretation fits, because the player decides what the shown result does not support and which result is absent.",
+      "flags": [
+        {
+          "kind": "no-knowledge",
+          "explanation": "The reviewer marked the question as answerable without knowledge. The manager says that the group \"can work without the steps\", and only \"The share of errors that the second group finds with SQL text and result\" has this group without the steps. A match of the plan with the answers gives the key, with no knowledge of queries or of AI output.",
+          "suggestedFix": "Change one wrong answer so that it also measures work without the steps, but in a group or a task that does not support the plan. The player must then judge the evidence and not only find the answer without steps."
+        }
+      ]
+    }
+  ]
+}

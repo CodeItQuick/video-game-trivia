@@ -1,0 +1,20 @@
+{
+  "questionKey": "ZWP6eU6kXvzQ",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    { "aspect": "population", "inQuestion": "Students in a first programming course who build programs with prompts", "inEvidence": "355 introductory students, 13,305 interactions", "standing": "match", "explanation": "'A first programming course' is the group of 'introductory students'.", "suggestedFix": "" },
+    { "aspect": "conditions", "inQuestion": "On harder tasks, many students change one or two lines by hand after their prompts", "inEvidence": "Builders move to manual editing as tasks get harder, mostly with short last-mile repairs, often a single line", "standing": "match", "explanation": "Task difficulty, the late moment and the size of the edit all agree. That the prompts state each requirement is an added detail that does not move the case away from the finding.", "suggestedFix": "" },
+    { "aspect": "outcome", "inQuestion": "The edits show a decision about when to edit, which is part of vibe coding", "inEvidence": "The framework analysis names 'the decision of when to edit by hand as a core vibe coding skill'", "standing": "match", "explanation": "The answer restates the framework result and applies it to the edit pattern that the logs show.", "suggestedFix": "" },
+    { "aspect": "direction", "inQuestion": "Harder tasks go together with hand edits", "inEvidence": "Manual editing increases as tasks get harder", "standing": "match", "explanation": "The relation has the same direction.", "suggestedFix": "" },
+    { "aspect": "limits", "inQuestion": "Only short edits by students of one course", "inEvidence": "Introductory students in 2025, and one framework analysis", "standing": "match", "explanation": "The setup stays with beginners and one- or two-line edits, so no limit is crossed.", "suggestedFix": "" },
+    { "aspect": "certainty", "inQuestion": "The answer calls the choice 'a part of vibe coding'", "inEvidence": "Moderate grade, with the choice named as 'a core vibe coding skill'", "standing": "match", "explanation": "'A part' is not stronger than 'core'. The setup also gives the good prompts and the passed tests that make the other explanations less fit.", "suggestedFix": "" }
+  ],
+  "design": { "kind": "observational", "basis": "'13,305 interactions from 355 introductory students' are logs, and 'a 2025 framework analysis' is an analysis without assigned conditions" },
+  "overstatements": [
+    { "kind": "cause", "inQuestion": "The edits are a choice that belongs to vibe coding", "inEvidence": "An observed shift with difficulty, and a framework that names the decision as a skill", "severity": "none", "explanation": "The answer classifies the behavior. It does not claim that the edits cause better results.", "suggestedFix": "" },
+    { "kind": "individual", "inQuestion": "'Many students' edit by hand", "inEvidence": "A pattern across 355 students", "severity": "none", "explanation": "The question speaks of a group and judges no single student.", "suggestedFix": "" },
+    { "kind": "likelihood", "inQuestion": "Many students on harder tasks make short edits", "inEvidence": "Most manual edits are short repairs", "severity": "none", "explanation": "'Many' appears as a fact of the scenario, and no rule says that all students do this.", "suggestedFix": "" },
+    { "kind": "diagnosis", "inQuestion": "An explanation of hand edits that led to passed tests", "inEvidence": "Edit patterns in logs and a skill framework", "severity": "none", "explanation": "The question does not explain a failure of a system with a difference between corpora.", "suggestedFix": "" },
+    { "kind": "generalization", "inQuestion": "Students of an introductory course", "inEvidence": "Introductory students", "severity": "none", "explanation": "The question does not carry the result to professionals or to an enterprise product.", "suggestedFix": "" }
+  ]
+}

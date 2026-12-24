@@ -1,0 +1,15 @@
+{
+  "explanationKey": "ZzTV0dRUk/jU",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "b",
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"One evaluator for both sides closes this gap, and a comparison with human marks shows if its marks are correct\" supports both halves of the marked answer.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The contract, the steps, the repeated runs, the leading models and the payment limit are all displayed. The agreement range of 31.8 to 93.6 percent is clearly attributed to two benchmarks and not to this dispute.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It names the cause: the contract leaves open \"which evaluator marks the steps\". The shared evaluator removes that cause.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "The stronger-model answer is met with \"Leading models already disagree here, so newer models on two sides leave two judges\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The figures belong to \"two 2026 benchmarks of web applications\". The word \"So\" then opens the conclusion about the contract, and no contract rule is presented as a study result.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "The number of benchmarks, the year, the web application domain and the frontier models are all stated, which is the full boundary.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "A player learns to fix the evaluator in an acceptance contract and to compare its marks with human marks.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup already says that each side uses its own agent, that both use a leading model and that the numbers repeat. The explanation relies on nothing else about the case.", "suggestedFix": "" }
+  ]
+}

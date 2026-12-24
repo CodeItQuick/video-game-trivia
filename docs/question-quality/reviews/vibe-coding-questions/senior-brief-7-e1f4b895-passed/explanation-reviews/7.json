@@ -1,0 +1,15 @@
+{
+  "explanationKey": "cYv1/nC9zDi8",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "b",
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"The strict definition does not cover him\" is about Cem, and the wider practice includes builders who \"read and adapt\" the code. Both halves of the question lead to him.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The names Cem, Ana, Ben and Dana, and the error message, the summary and the running app all match the displayed answers.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It gives a reason: Cem \"changes the generated code himself, so he must look at it\", which the strict definition excludes.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A player who picked Ben learns that he sees \"a summary\" and that \"none of these is the code\". The words \"work with care\" also meet the thought that his caution takes him out of the strict sense.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The spectrum is attributed to \"three qualitative studies\" and stays inside the claim. The judgment on the four colleagues and the advice after \"So\" read as conclusions of the author.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It names three qualitative studies and their material, \"2025 sessions, videos, interviews and forum posts\". The missing model names do not change how a player uses the term.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "\"Ask a vibe coder about the contact with the code, and do not derive it from the term\" is a direct action for work.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup gives the strict definition and says that each colleague described the closest contact with the code. The explanation needs no more facts than these.", "suggestedFix": "" }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "questionKey": "i3wges5xklKE",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "With 120 paid runs, how do you divide candidates and tasks so that you do not drop the agent that is best for a specialized robot project?",
+  "inferredObjective": "The player knows that a rank on a general benchmark does not transfer safely to a specialized domain, so the trial needs all candidates and tasks from the own project.",
+  "givenInformation": [
+    "Six agents hold the first six places of a general benchmark",
+    "The project uses a specialized framework for robot control",
+    "The budget is 120 test runs",
+    "Tests score each run",
+    "The aim is to avoid missing the best agent for the project"
+  ],
+  "explanationOnly": ["Models see little training data for a rare framework"],
+  "selectedAnswer": "A",
+  "selectedReason": "The general rank can change on a rare framework, so an early cut to two agents can remove the best one. Tasks from the project measure the work that matters.",
+  "confidence": 0.92,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "The order on general tasks can differ from the order on the specialized framework", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "Twenty tasks for each agent are enough to show a useful difference", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "Finished tasks have a known result, so tests can score them", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "Which comparison separates two agents with the most certainty", "answer": "C", "removedByText": true, "resolvedBy": "The question states the aim: not to miss the best agent" }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "All candidates stay in, and each one works on the real kind of task.", "assumptions": ["The general rank is weak evidence here"], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only option without an exclusion on a general score and with relevant tasks.", "resolvedBy": "" },
+    { "answer": "B", "argument": "All six agents get a fair trial in the language that the team uses.", "assumptions": ["Skill in the language carries over to the framework"], "contradictsScenario": false, "standing": "wrong", "reason": "It repeats what the public benchmark already measured and leaves the specialized framework out.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Twenty tasks are a noisy sample. Sixty real tasks for the two strongest agents give a firm choice.", "assumptions": ["The best agent for the project holds place one or two"], "contradictsScenario": false, "standing": "edge-case", "reason": "It is right only if the general rank carries over. If place four is best on the framework, this comparison can never show it, and that is the stated risk.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Examples from the manual cover the framework in a systematic way.", "assumptions": ["Manual examples resemble project work"], "contradictsScenario": false, "standing": "wrong", "reason": "It cuts four agents early, and manual examples are simple and possibly known to the models.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [
+    { "word": "best", "decidedBy": "The test score on work of the own project", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [],
+  "verdict": "keep"
+}

@@ -1,0 +1,51 @@
+{
+  "questionKey": "uSxr1e0fNqL7",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Nearly all AI-written simulation scripts pass the parser. When an expert checks if they do the right science, what does the expert find in most of them?",
+  "inferredObjective": "The player knows that accepted syntax says little about correct meaning, above all in a specialist field with a complex task.",
+  "givenInformation": [
+    "Several leading models wrote scripts for a molecular simulator",
+    "The task is a complex simulation with several stages",
+    "The parser accepted nine of ten scripts",
+    "Nobody repaired a script",
+    "A physicist checks the science in the accepted scripts"
+  ],
+  "explanationOnly": [
+    "The name of the simulator and of the study",
+    "The measured share of scripts that were scientifically correct"
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "A parser checks form only. In a specialist simulation with several stages, a model must choose many physical settings, and one bad choice makes the script wrong although it parses.",
+  "confidence": 0.93,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    { "text": "The parser checks syntax and not physical sense", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "Models without repair get at least one setting wrong in most scripts for a complex specialist task", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The models are of a generation that does not yet solve such tasks reliably", "kind": "missing", "changesAnswer": false, "resolvedBy": "The year of the test. Newer models can raise the share of correct scripts, but nothing in the text then supports the extra claims of B or D" }
+  ],
+  "otherReadings": [
+    { "reading": "The high rate of accepted scripts shows that the models master the simulator", "answer": "B", "removedByText": true, "resolvedBy": "The setup separates the parser from the check of the science and calls the task complex" }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Valid commands can carry a wrong time step, ensemble or force parameter, and the parser stays silent.", "assumptions": ["Several settings must all fit for the script to be correct"], "contradictsScenario": false, "standing": "defensible", "reason": "It fits scripts that parse, and it names the kind of error that only an expert sees.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Leading models know the documentation, and a cautious choice such as a small time step costs only speed.", "assumptions": ["The science is right in most scripts"], "contradictsScenario": false, "standing": "wrong", "reason": "Unrepaired output for a complex task of several stages rarely has every physical choice right. Nothing in the setup points to speed.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Models invent commands or mix versions of a script language.", "assumptions": ["The parser let syntax errors pass"], "contradictsScenario": true, "standing": "wrong", "reason": "The physicist reads only scripts that the parser accepted, so broken syntax is already filtered out.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Generated scripts can be long and poorly organized while they do the right thing.", "assumptions": ["The science is right in most scripts"], "contradictsScenario": false, "standing": "wrong", "reason": "Generated scripts are usually tidy and commented. Their weak point is the choice of values.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [
+    { "word": "most", "decidedBy": "More than half of the accepted scripts", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "setup",
+      "category": "sufficient-information",
+      "severity": "minor",
+      "explanation": "\"Several leading AI models\" gives no year. The share of correct scripts depends on the generation of the models, so the word \"most\" can become out of date. The answer stays the best of the four today.",
+      "recommendation": "Add the year of the test to the first sentence."
+    }
+  ],
+  "verdict": "keep"
+}

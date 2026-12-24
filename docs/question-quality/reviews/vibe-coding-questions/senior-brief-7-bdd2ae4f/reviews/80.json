@@ -1,0 +1,42 @@
+{
+  "questionKey": "uquGxxShowHg",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A company builds its order system by vibe coding and has budget for one measurement. Which of four time measurements fills a gap that research on vibe coding had not filled by early 2026?",
+  "inferredObjective": "The player knows that research on vibe coding covers early speed, and that evidence on long-term maintenance is scarce.",
+  "givenInformation": [
+    "The time is early 2026.",
+    "The company accepts AI code for an order system with little review.",
+    "Published studies guide the plan where they exist.",
+    "The company can pay for one measurement."
+  ],
+  "explanationOnly": [
+    "The names of the reviews that report the lack of long-term studies",
+    "The usual length of a study of AI coding tools"
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "Vibe coding got its name in early 2025, so a study in early 2026 can hardly follow a system into its second year. Published work looks mostly at the speed of prototypes and short tasks. The cost of later changes is the open question, and it matters for an order system that lives for years.",
+  "confidence": 0.95,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    { "text": "The practice is about one year old in early 2026, so few studies can cover a second year.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "Published studies concentrate on early speed and short tasks.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The company keeps the system long enough to measure a second year.", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The exact measurement must be absent from the literature, and perhaps no study timed three versions of one screen.", "answer": "B", "removedByText": true, "resolvedBy": "The text asks for a question that studies mostly leave open. Fast early exploration is a part of the speed question that they do treat." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Maintenance over years decides the cost of an order system, and no study of a one-year-old practice had time to observe it.", "assumptions": ["Research covers mainly the first weeks of a project"], "contradictsScenario": false, "standing": "defensible", "reason": "The calendar alone makes this evidence scarce, and the other three measurements fall in the early phase that studies examine.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Studies report that people explore ideas quickly, but this is often opinion from interviews and not hours.", "assumptions": ["Reports without hours leave the question open"], "contradictsScenario": false, "standing": "wrong", "reason": "Quick exploration is one of the most reported benefits. The gap is smaller than the gap for the second year.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Prototype times differ between companies, so the own number is useful.", "assumptions": ["Own context matters more than the gap in research"], "contradictsScenario": true, "standing": "wrong", "reason": "Time to a prototype is the standard subject of vibe coding reports, and the question asks for what they leave open.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Work from a finished design is closer to normal company work than the free prompts in studies.", "assumptions": ["Studies use only vague tasks"], "contradictsScenario": false, "standing": "wrong", "reason": "Controlled studies of AI tools usually time a specified task, which is close to this measurement.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [
+    { "word": "mostly", "decidedBy": "The amount of published evidence on each question in early 2026", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [],
+  "verdict": "keep"
+}

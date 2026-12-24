@@ -1,0 +1,15 @@
+{
+  "explanationKey": "MihBYfY81aNU",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "e",
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "It supports the marked step directly: \"A comparison of the stored claims with the receipts uses a source outside the app.\"", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It discusses the displayed message \"Saved\", the receipts, the log, more employees and an interview. The two studies are support and are not presented as part of the scenario.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It gives the mechanism: the message \"shows that the app displayed a text, and it does not show what the app stored\", so an outside source is necessary.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A player who picked the interview reads that it depends \"on what people saw, and all of them saw \\\"Saved\\\"\". The alert and the longer pilot also get a reason.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The findings carry \"In a 2026 study\" and \"In a 2026 benchmark\", and their numbers match the evidence. The reasoning about \"Saved\" and the receipts comes after them without a study label.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "The year and the small size are visible in \"each of four apps from three vibe coding systems\" and \"13 of 14 systems\". The other scores in the boundary do not change the choice of the step.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns to compare stored data with a source outside the app and not to trust a success message or a clean log.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The receipts, the message on each claim and the log without errors are all in the setup. That a silent failure writes no log error is subject knowledge.", "suggestedFix": "" }
+  ]
+}

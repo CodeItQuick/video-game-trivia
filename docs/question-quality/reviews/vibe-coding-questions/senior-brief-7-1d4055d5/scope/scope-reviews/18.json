@@ -1,0 +1,100 @@
+{
+  "questionKey": "y3/+Ff4/GPbH",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Business users of a sales analysis tool that is in weekly use.",
+      "inEvidence": "Four small studies with 12 to 24 people on \"research prototypes, not commercial builders\", and a survey in which step formatting \"helped business users only partly\".",
+      "standing": "wider",
+      "explanation": "The setup moves the result to a tool in regular use and to business users, the one group for which the boundary reports only partial help. A player learns that the step view works for this group as it did in the studies.",
+      "suggestedFix": "Change the first sentence to \"A prototype of an AI tool analyzes sales data for a small group of test users.\""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "Finished code in a chat reply is replaced by a list of operations, each with an intermediate table.",
+      "inEvidence": "Step-wise or phase-wise decomposition and visual traces, compared with a chat reply with raw code.",
+      "standing": "match",
+      "explanation": "The two displays of the setup are the two sides of the studied comparison, and the model and the data stay the same.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "Users notice more errors, which shows as twice as many confirmed reports.",
+      "inEvidence": "Errors were \"easier to find\".",
+      "standing": "match",
+      "explanation": "The answer is about noticing errors, which is the measure of the claim. Reports are the visible sign of it, and the setup says that they are correct.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Visible steps lead to more errors that users find, not to more errors in the analyses.",
+      "inEvidence": "Visible steps \"made errors easier to find than a chat reply with raw code\".",
+      "standing": "match",
+      "explanation": "In both, the step view improves detection. The setup also keeps the code the same, so the number of errors has no reason to grow.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "No limit of the studies appears.",
+      "inEvidence": "Small samples, code generators from 2023 to 2025, and prototypes.",
+      "standing": "match",
+      "explanation": "The limit on business users and prototypes is in the population check. The small samples and the older generators do not favor another answer.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "\"The users probably notice errors that they did not see before.\"",
+      "inEvidence": "Moderate grade from four small studies and a survey.",
+      "standing": "match",
+      "explanation": "\"Probably\" keeps the explanation open, as moderate evidence requires.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "mixed",
+    "basis": "\"Four small within-subjects studies\" are experimental, and \"a 2025 survey\" is observational"
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The new display is the probable reason for more reports.",
+      "inEvidence": "In within-subjects studies, the step display \"made errors easier to find\".",
+      "severity": "none",
+      "explanation": "The studies gave the displays to the same people, and the claim itself uses causal words. The design supports this cause.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "A probable explanation for the users of one tool.",
+      "inEvidence": "Results for groups of participants.",
+      "severity": "none",
+      "explanation": "The answer speaks of a group of users and says \"probably\".",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "\"Probably notice errors.\"",
+      "inEvidence": "Errors were easier to find.",
+      "severity": "none",
+      "explanation": "The answer does not say that users find all errors or always find more.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The question explains a change in the number of reports.",
+      "inEvidence": "User studies of two displays.",
+      "severity": "none",
+      "explanation": "No benchmark difference is used to explain a failed task, and the answer gives the most likely explanation.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "A tool in weekly use by business users gets the benefit of the step display.",
+      "inEvidence": "\"Research prototypes, not commercial builders\", with only partial help for business users.",
+      "severity": "minor",
+      "explanation": "The scenario goes past the prototypes. The survey still reports some help for business users, and the setup excludes a change in the code, so a player with the exact finding gives the same careful explanation.",
+      "suggestedFix": "Make the tool a prototype with test users in the first sentence of the setup."
+    }
+  ]
+}

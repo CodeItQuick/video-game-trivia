@@ -1,0 +1,7 @@
+{
+  "questionKey": "TZIeCM12nDAE",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "Both objectives are about the limit of a basic function test for a project that lives on shared stored data. The reviewer narrows the data layer to many users who change data at the same time, which agrees with the expected knowledge \"that a booking service stores data that many users change\". The type conceptual-understanding fits, because the player shows where a passed test stops. The player needs to know what a booking service does under real use, and the setup does not give that.",
+  "flags": []
+}

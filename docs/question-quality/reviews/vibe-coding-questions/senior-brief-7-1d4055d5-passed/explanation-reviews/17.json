@@ -1,0 +1,15 @@
+{
+  "explanationKey": "AgIj/BO6IKfL",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "b",
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"A question to the AI hands the check to the AI\" says the same as the marked sentence of the report.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It discusses the 300 messages and the three rejected claims by content: reviews by developers, a fault that a developer saw, and a change that waited.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It separates what a message proves from what it does not: the message \"does not show that a person read the code or ran it\".", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "The player who counted the messages as reviews reads that \"300 reviews by developers is a claim that the messages cannot carry\", with the reason in the second sentence.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The sentence about delegated diagnosis, comprehension and validation repeats the claim of the study. The reading of the 300 messages rests on what a message shows, and is not credited to the study.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It gives the two tools, the 899 developers, the public repositories and the period 2025 to 2026.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "A lead learns not to report questions to an AI as reviews by the team, which is a usable rule for such a report.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup quotes the messages and gives their source and number. The explanation says only what is absent from them and invents no behavior of the developers.", "suggestedFix": "" }
+  ]
+}

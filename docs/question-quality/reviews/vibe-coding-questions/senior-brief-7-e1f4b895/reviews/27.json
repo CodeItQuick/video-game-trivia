@@ -1,0 +1,84 @@
+{
+  "questionKey": "bmP+jexq6jok",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A general accessibility request in the prompts removed some faults, but the wrong or missing screen reader announcements of controls remain. What is the next step before a launch in two weeks?",
+  "inferredObjective": "The player knows that a general accessibility prompt has a limit, and that a person must check and correct what a screen reader announces.",
+  "givenInformation": [
+    "The team adds one general accessibility sentence to each prompt.",
+    "An audit against WCAG finds fewer faults than before.",
+    "The remaining faults concern what a screen reader announces for buttons and menus.",
+    "The launch is in two weeks."
+  ],
+  "explanationOnly": [
+    "WCAG is the standard for web accessibility."
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "The audit already locates the faults. A correct name, role or state depends on what the control does in the page, so a person must judge it. Two weeks are enough for a limited set of corrections.",
+  "confidence": 0.95,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    {
+      "text": "Wrong announcements of buttons and menus block people who use a screen reader.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The number of remaining faults is small enough for two weeks of manual work.",
+      "kind": "prior-knowledge",
+      "changesAnswer": false,
+      "resolvedBy": ""
+    },
+    {
+      "text": "Stronger words in a general request do not give the model the intended meaning of each control.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "A tool that works on components can apply accessibility rules in a consistent way.",
+      "assumptions": ["The design tool produces correct announcements without a check"],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "A change of tool shortly before launch brings new output and new risks, and the meaning of each announcement still needs a check.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "The faults are known and local, and only a person can confirm that an announcement tells the user what the control does.",
+      "assumptions": ["The team has a person who can test with a screen reader"],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It removes the known faults in the given time and puts the judgment where the model is weak.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "The sentence already reduced the faults, so a firmer one can reduce them more at low cost.",
+      "assumptions": ["Emphasis was the missing part, and not information about each control"],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Emphasis adds no fact about the controls. The result stays uncertain and can alter parts that passed the audit.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "The audit improved and the date is near, so the team can correct the rest after launch.",
+      "assumptions": ["The remaining faults are cosmetic"],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "A button or menu with a wrong announcement can stop a blind user, so the claim that all blocking faults are gone is false.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [],
+  "verdict": "keep"
+}

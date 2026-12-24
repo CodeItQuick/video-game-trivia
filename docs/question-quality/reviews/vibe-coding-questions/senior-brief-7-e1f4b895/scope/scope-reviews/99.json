@@ -1,0 +1,100 @@
+{
+  "questionKey": "vDWhoeMmyiYP",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Website screens that a designer makes with an AI design tool.",
+      "inEvidence": "\"five AI design tools with 50 UIs in 2025\", next to websites from ChatGPT and website builders.",
+      "standing": "match",
+      "explanation": "Screens from an AI design tool are one of the studied artifacts.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "The tool makes the screens before developers write the code.",
+      "inEvidence": "UIs that AI design tools produced.",
+      "standing": "match",
+      "explanation": "The faults are in the output of the design tool, which is also the output in the setup. The later work of the developers is a detail of the scenario.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "Which types of fault a check of pictures can find before the code exists.",
+      "inEvidence": "Which types of fault the tools produced: \"contrast, target size and screen reader problems\".",
+      "standing": "wider",
+      "explanation": "The claim measures that these faults occur. It does not say which of them a person can detect in a picture and which of them need code. That missing fact separates the correct answer from the wrong answers.",
+      "suggestedFix": "Add to the ledger a claim that says which accessibility faults a check of a picture can find, and link the question to it."
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Screens from an AI design tool can have weak contrast and small buttons.",
+      "inEvidence": "AI design tools and builders \"produced contrast, target size\" problems.",
+      "standing": "match",
+      "explanation": "The two faults in the answer are two of the faults that the claim names.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The question is about possible fault types and gives no rate.",
+      "inEvidence": "Small samples, older models, several types of tool.",
+      "standing": "match",
+      "explanation": "The age of the models and the sample sizes would change a rate, but the question gives none.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "The check \"can\" find these faults.",
+      "inEvidence": "Moderate grade.",
+      "standing": "match",
+      "explanation": "\"Can\" states a possibility and does not promise that each picture has such a fault.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "observational",
+    "basis": "Violations counted in finished artifacts: \"84 percent of ChatGPT-built sites from 88 developers\", \"five AI design tools with 50 UIs\", \"three generative website builders tested with a screen reader\""
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The question does not say why the faults occur.",
+      "inEvidence": "Counts of faults in artifacts.",
+      "severity": "none",
+      "explanation": "Only the detection of the faults is the subject.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "Fault types that the check can find in the screens of this team.",
+      "inEvidence": "Faults across many sites and UIs.",
+      "severity": "none",
+      "explanation": "The question does not say that the screens of this team have these faults.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "\"can your extra check find\".",
+      "inEvidence": "Most sites had violations.",
+      "severity": "none",
+      "explanation": "The word \"can\" does not turn a frequent fault into a sure one.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "No failed task gets a cause.",
+      "inEvidence": "Audits of artifacts, no comparison of scores.",
+      "severity": "none",
+      "explanation": "The question plans a check and explains no failure.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "One AI design tool without a name.",
+      "inEvidence": "Five AI design tools.",
+      "severity": "none",
+      "explanation": "The result comes from several tools of the same type, so one more such tool is a fair example.",
+      "suggestedFix": ""
+    }
+  ]
+}

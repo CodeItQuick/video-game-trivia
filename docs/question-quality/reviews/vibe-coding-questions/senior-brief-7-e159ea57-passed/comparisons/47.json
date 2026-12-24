@@ -1,0 +1,13 @@
+{
+  "questionKey": "6AZq++AC706i",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "Both objectives ask the player to trace the wrong programs to a lack of terms that the tool can use, and to see that more text does not remove it. The question tests this with the rule of ten sentences. The answers are causes, so diagnosis fits.",
+  "flags": [
+    {
+      "kind": "no-knowledge",
+      "explanation": "The blind review says that the question is answerable without knowledge. The setup removes the rivals one by one: \"Colleagues understand each wish at once\" removes unclear goals, \"Developers get such programs from the tool at the first try\" removes a weak tool, and \"builds something else\" puts the fault before any check of the code. Only the lack of terms remains.",
+      "suggestedFix": "Make one clue less direct, for example replace \"Colleagues understand each wish at once\" with a sample wish in everyday words, so that the player must see for himself that the wish is clear to a person and not to the tool."
+    }
+  ]
+}

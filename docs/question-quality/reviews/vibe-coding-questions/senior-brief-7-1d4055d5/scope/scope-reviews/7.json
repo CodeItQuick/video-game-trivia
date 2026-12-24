@@ -1,0 +1,100 @@
+{
+  "questionKey": "hCXkEOK4SUjW",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Builders of internal apps who call their app 'vibe coded'.",
+      "inEvidence": "Builders who vibe code, from sessions, videos, interviews and forum posts.",
+      "standing": "match",
+      "explanation": "Internal apps of a company are one place where vibe coders work. The claim is about the practice under this name, and not about one kind of app.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "A form offers only two labels, 'written by hand' and 'vibe coded'.",
+      "inEvidence": "Vibe coding is 'a spectrum of practice, not one practice'.",
+      "standing": "match",
+      "explanation": "The studies did not test a form, but a form with one label for the whole spectrum is a direct use of the finding. The two choices give no place to a builder who prompts and also reads.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "Whether the builder read the generated code.",
+      "inEvidence": "Some work 'without inspecting code', while others 'read and adapt what it generates'.",
+      "standing": "match",
+      "explanation": "The reading of code by the builder is the exact difference that the claim describes.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "The label does not imply that the code is unread.",
+      "inEvidence": "The practice includes builders who read the code and builders who do not.",
+      "standing": "match",
+      "explanation": "If the practice includes readers, its name alone cannot prove that nobody read the code.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "'some vibe coders read and adapt the generated code', with no share.",
+      "inEvidence": "Three qualitative studies of 2025, with no counts in the claim.",
+      "standing": "match",
+      "explanation": "Qualitative studies can show that both kinds exist, and the answer needs only that.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "A clear 'No' to the question if the label 'alone' shows the fact.",
+      "inEvidence": "Grade moderate for a range of practice.",
+      "standing": "match",
+      "explanation": "The 'No' rejects a proof. The existence of some readers is sufficient for it, so the firm word is not stronger than the evidence.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "observational",
+    "basis": "'Three qualitative studies of 2025 sessions, videos, interviews and forum posts'"
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "'because some vibe coders read and adapt the generated code'",
+      "inEvidence": "A description of different practices.",
+      "severity": "none",
+      "explanation": "The 'because' introduces the reason for a logical conclusion. It does not state that one event causes another.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "The label of one builder does not show what that builder did.",
+      "inEvidence": "Differences between builders.",
+      "severity": "none",
+      "explanation": "The answer warns against a certain conclusion about one app, which is the opposite of this overstatement.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "'some vibe coders'",
+      "inEvidence": "'others read and adapt'",
+      "severity": "none",
+      "explanation": "The word 'some' gives no frequency beyond the claim.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "A colleague proposes a filter for a list.",
+      "inEvidence": "Qualitative descriptions, with no scores of systems.",
+      "severity": "none",
+      "explanation": "The setup contains no failed task that needs an explanation.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "Builders of internal apps in a company, with no tool named.",
+      "inEvidence": "Vibe coders in several kinds of source, with the models not named.",
+      "severity": "none",
+      "explanation": "The claim describes vibe coding as a practice and not one tool. The answer says only that readers exist among vibe coders, and that stays true for a mixed set of builders.",
+      "suggestedFix": ""
+    }
+  ]
+}

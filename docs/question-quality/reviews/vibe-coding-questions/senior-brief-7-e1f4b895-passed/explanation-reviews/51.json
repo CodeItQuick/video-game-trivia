@@ -1,0 +1,15 @@
+{
+  "explanationKey": "NmPXU5gruA/E",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "e",
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"The lost connections add up until none is free\" describes the connection that a request keeps after it ends.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It discusses the passed feature tests, the three days, the restart and the three displayed alternatives: the missing index, the lock conflict and the small pool.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It ties the fault to both the delay and the restart: connections add up slowly, \"and a restart releases them all\".", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A player who blamed the pool size learns that such a pool \"fails at the first busy hour\", which does not fit three good days with equal traffic.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "ProjDevBench is credited only with the failure areas in the evidence. \"So passed feature tests leave room for a fault such as\" marks the step to this service as a conclusion.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It gives the benchmark, six agents and 2026. The diagnosis itself rests on how connections work, so no other limit changes it.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns to expect resource faults behind passed feature tests, and to read a slow failure that a restart clears as a leak.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The three days, the waits for the database, the effect of the restart and the constant traffic are all in the setup. The rest is knowledge of databases.", "suggestedFix": "" }
+  ]
+}

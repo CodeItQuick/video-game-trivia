@@ -1,0 +1,183 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "senior.ts",
+  "results": [
+    {
+      "position": 10,
+      "questionKey": "ZS5AyhfdSOHZ",
+      "explanationKey": "UrBnP2pems++",
+      "promptVersion": "explanation-brief-1",
+      "status": "revise",
+      "strongestDistractor": "a",
+      "failures": [
+        {
+          "check": "states-lesson",
+          "reason": "Each sentence stays with student groups, grades and the study, and the last one ends with what the study does not say. No sentence tells a software person what to do or expect at work, for example that computer science knowledge keeps its value when an AI writes the code.",
+          "suggestedFix": "Add one short sentence, marked as the conclusion of the author, that carries the result to work: do not treat computer science knowledge as unnecessary because an AI writes the code."
+        }
+      ]
+    },
+    {
+      "position": 43,
+      "questionKey": "y+Tyu3KjpO3E",
+      "explanationKey": "5DSkN1/iLRUA",
+      "promptVersion": "explanation-brief-1",
+      "status": "revise",
+      "strongestDistractor": "b",
+      "failures": [
+        {
+          "check": "answers-distractor",
+          "reason": "The only reply to the idea that faults stay where the prompts are poor is 'The studies did not show that poor descriptions in the prompts are the only source'. That reports missing proof. It does not say why the faults also appear in other parts of the site.",
+          "suggestedFix": "Replace that sentence with a reason: the builder chooses colors and sizes itself when a prompt does not mention them, so a clear description of a page does not prevent weak contrast or small buttons."
+        }
+      ]
+    },
+    {
+      "position": 62,
+      "questionKey": "CT8Qx9vtUqXE",
+      "explanationKey": "q7Eb2LU6ltGa",
+      "promptVersion": "explanation-brief-1",
+      "status": "revise",
+      "strongestDistractor": "a",
+      "failures": [
+        {
+          "check": "explains-key",
+          "reason": "It says that the pace \"does not fit the new system at all\" and that the reports \"give no pace for a broad system\", which restates the answer. It never says what makes a broad system slower for each requirement, such as stock, orders and accounts that share data and depend on each other. A player who asks why ten times the requirements is not ten times the hours gets no reason.",
+          "suggestedFix": "Add one short clause after \"they give no pace for a broad system\": the parts of a broad system share data and depend on each other, which adds work that a small tool does not have."
+        }
+      ]
+    },
+    {
+      "position": 43,
+      "questionKey": "y+Tyu3KjpO3E",
+      "explanationKey": "NQkthCMhMnea",
+      "promptVersion": "explanation-brief-1",
+      "status": "revise",
+      "strongestDistractor": "b",
+      "failures": [
+        {
+          "check": "separates-inference",
+          "reason": "\"A clear description of a page does not remove them either\" is a flat claim that follows the study results, and \"either\" joins it to them. The evidence reports no comparison of clear and poor prompts, so the player cannot see that this is the reasoning of the author.",
+          "suggestedFix": "Mark the sentence as the view of the author and soften it, for example: \"The author also expects that a clear description of a page does not remove them all\"."
+        }
+      ]
+    },
+    {
+      "position": 1,
+      "questionKey": "d5FYMD3G7phy",
+      "explanationKey": "bIeo7dv8n1Pa",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "b",
+      "failures": []
+    },
+    {
+      "position": 3,
+      "questionKey": "c1Y04k/sw3Ju",
+      "explanationKey": "qixsdKEGsIFt",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "b",
+      "failures": []
+    },
+    {
+      "position": 5,
+      "questionKey": "PsWMiqWqxh7e",
+      "explanationKey": "JhHYP+1L/eWK",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "a",
+      "failures": []
+    },
+    {
+      "position": 10,
+      "questionKey": "ZS5AyhfdSOHZ",
+      "explanationKey": "8ZFq3oFVkUS+",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "b",
+      "failures": []
+    },
+    {
+      "position": 42,
+      "questionKey": "6qnFZqqEqqvN",
+      "explanationKey": "Ey8HCEF5Od2m",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "a",
+      "failures": []
+    },
+    {
+      "position": 43,
+      "questionKey": "y+Tyu3KjpO3E",
+      "explanationKey": "rCxKDZJjnBIr",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "b",
+      "failures": []
+    },
+    {
+      "position": 45,
+      "questionKey": "+4bFGC6i44Dj",
+      "explanationKey": "/VLh25ojn6h6",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "a",
+      "failures": []
+    },
+    {
+      "position": 47,
+      "questionKey": "6AZq++AC706i",
+      "explanationKey": "32SyLO2x0Ch5",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "b",
+      "failures": []
+    },
+    {
+      "position": 49,
+      "questionKey": "nIDsHiBLv4Fa",
+      "explanationKey": "lV+tk243enP8",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "a",
+      "failures": []
+    },
+    {
+      "position": 61,
+      "questionKey": "gRUFG/M9Y1tT",
+      "explanationKey": "grzdR0VdBl4j",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "a",
+      "failures": []
+    },
+    {
+      "position": 62,
+      "questionKey": "CT8Qx9vtUqXE",
+      "explanationKey": "4ZUt5v7rclDw",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "a",
+      "failures": []
+    },
+    {
+      "position": 64,
+      "questionKey": "zMX5spiUKOLl",
+      "explanationKey": "ikcUon/ls8sX",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "a",
+      "failures": []
+    },
+    {
+      "position": 65,
+      "questionKey": "KDkrlVmeAl9a",
+      "explanationKey": "RAhQBQEHgVWv",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "b",
+      "failures": []
+    }
+  ]
+}

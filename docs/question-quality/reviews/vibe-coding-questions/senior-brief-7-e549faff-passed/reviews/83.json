@@ -1,0 +1,35 @@
+{
+  "questionKey": "NC5APzG8889x",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Reviews start only when builders rate their own tool low. Do equal review counts prove that non-coders make no more faults than professionals?",
+  "inferredObjective": "The player sees that a count which depends on self-assessment measures the opinion of the builders and not the number of faults.",
+  "givenInformation": [
+    "Two groups of fifty build similar tools",
+    "Each builder rates their own tool",
+    "Only a low rating starts a review",
+    "Both groups had the same number of reviews after three months",
+    "The manager concludes that non-coders make no more faults"
+  ],
+  "explanationOnly": ["Beginners often cannot see the faults in their own work"],
+  "selectedAnswer": "D",
+  "selectedReason": "A fault that the builder does not notice never starts a review. The counts therefore show how often builders were unhappy, and the number of faults stays unknown.",
+  "confidence": 0.97,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "Only a low self-rating starts a review", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "Builders with different skill can differ in how well they notice faults", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Reviews go to poor tools, the groups are of equal size, and the counts are equal, so the fault rates look equal.", "assumptions": ["Each low rating matches a faulty tool, and each faulty tool gets a low rating"], "contradictsScenario": false, "standing": "wrong", "reason": "A low rating is an opinion. The setup gives no count of faulty tools.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Non-coders lack confidence, so their ratings are not a fair measure.", "assumptions": ["Non-coders underrate their tools"], "contradictsScenario": false, "standing": "wrong", "reason": "Nothing shows such underrating. If it were true, it would produce extra reviews for non-coders and would not contradict the manager.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Developers did the reviews, so their results are expert evidence for both groups.", "assumptions": ["The reviewers found equal faults"], "contradictsScenario": false, "standing": "wrong", "reason": "The setup reports the number of reviews and says nothing about what the reviewers found.", "resolvedBy": "" },
+    { "answer": "D", "argument": "The trigger is the judgment of the builder, so equal counts are possible with very different fault numbers.", "assumptions": ["Builders can miss faults"], "contradictsScenario": false, "standing": "defensible", "reason": "The stated trigger breaks the link between counts and faults, so the counts decide nothing.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [],
+  "verdict": "keep"
+}

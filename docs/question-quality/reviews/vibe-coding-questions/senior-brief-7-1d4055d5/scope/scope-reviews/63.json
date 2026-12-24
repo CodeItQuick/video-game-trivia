@@ -1,0 +1,100 @@
+{
+  "questionKey": "H6qeSS5VUhpZ",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Testers with no web experience who use a tool like Wix ADI.",
+      "inEvidence": "Twelve novices with Wix ADI.",
+      "standing": "match",
+      "explanation": "The testers are novices, and the tool is of the kind that was studied, a full-site generator.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "A start wizard, then two tasks in which the testers customize the site by hand, the second with more changes.",
+      "inEvidence": "Onboarding first, then failures \"as the work moves to customization\".",
+      "standing": "match",
+      "explanation": "The wizard is the onboarding, and tasks 2 and 3 are steps into customization. The lack of help is an added detail.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The share of the testers who complete each task.",
+      "inEvidence": "\"task completion fell to 67 and then 33 percent\".",
+      "standing": "match",
+      "explanation": "Both use the task completion rate.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "High, lower, lowest.",
+      "inEvidence": "Onboarding finished, then 67 percent, then 33 percent.",
+      "standing": "match",
+      "explanation": "The order of the three rates is the same.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The setup names the tool type and the lack of web experience.",
+      "inEvidence": "A small sample of 12 people on one tool.",
+      "standing": "match",
+      "explanation": "The words \"like Wix ADI\" and \"no web experience\" stop the player from use of the result for experts or for other tool types.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "\"Which share of the testers do you expect\", with an order and no numbers.",
+      "inEvidence": "Moderate grade, small sample.",
+      "standing": "match",
+      "explanation": "The question asks for an expectation and leaves out the exact percentages, which suits 12 testers.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "observational",
+    "basis": "\"Twelve novices with Wix ADI and eye tracking in 2025, with a 2026 mixed-methods study\". No assigned comparison is named."
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The completion rate falls from one task to the next, with no stated reason.",
+      "inEvidence": "The same fall was measured.",
+      "severity": "none",
+      "explanation": "The answer gives only the pattern. The remark that task 3 asks for more changes describes the task and is not given as the cause.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "A share of the testers.",
+      "inEvidence": "Completion rates of a group.",
+      "severity": "none",
+      "explanation": "The question stays at the level of the group.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "What the player expects from the test.",
+      "inEvidence": "A clear fall in one small study.",
+      "severity": "none",
+      "explanation": "The word \"expect\" makes the answer the most likely pattern and not a sure one.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "No failure of a system is explained.",
+      "inEvidence": "Completion by people and not a score of systems.",
+      "severity": "none",
+      "explanation": "The finding is not a benchmark, and the question asks for rates only.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "\"an AI tool like Wix ADI, which generates whole websites\".",
+      "inEvidence": "One tool, Wix ADI, plus a study in which non-technical users were blocked past prototyping.",
+      "severity": "none",
+      "explanation": "The question limits itself to similar tools and to novices, so it does not extend the result to all AI tools or to professionals.",
+      "suggestedFix": ""
+    }
+  ]
+}

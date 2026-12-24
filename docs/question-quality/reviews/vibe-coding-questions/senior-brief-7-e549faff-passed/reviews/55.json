@@ -1,0 +1,46 @@
+{
+  "questionKey": "31snFN6bFZX/",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Most programs that students copied from an assistant were correct, and the teacher reads this as proof that students check them. Which count shows whether that is true?",
+  "inferredObjective": "The player sees that correct output can come from the assistant alone, and that checking shows only where the assistant was wrong.",
+  "givenInformation": [
+    "Beginners often paste the whole exercise and hand in the returned program.",
+    "The course stores each chat and each program.",
+    "Nine of ten programs were correct this month.",
+    "The teacher concludes that the students verify the programs before they hand them in."
+  ],
+  "explanationOnly": [
+    "Assistants solve most beginner exercises correctly at the first try."
+  ],
+  "selectedAnswer": "D",
+  "selectedReason": "A student who verifies notices a wrong program and changes it or asks again. A wrong program that arrives unchanged shows that no effective check took place. The stored chats and programs make the count possible.",
+  "confidence": 0.94,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "The assistant returned some wrong programs.", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" },
+    { "text": "The original program from the assistant can be compared with the program that was handed in.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "To verify a program is to understand it, so test the understanding of the students.", "answer": "C", "removedByText": true, "resolvedBy": "The conclusion is about a check before the hand-in, and a talk afterwards does not observe it." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Students who check their program come back with questions, so more messages point to checks.", "assumptions": ["Extra messages are about faults"], "contradictsScenario": false, "standing": "wrong", "reason": "A student can run the program and find no fault without a message, and messages can have other causes.", "resolvedBy": "" },
+    { "answer": "B", "argument": "A baseline shows if the high share of correct programs is new.", "assumptions": ["A change in the share shows a change in checking"], "contradictsScenario": false, "standing": "wrong", "reason": "It tests the effect of the assistant on correctness and gives no view of checks by students.", "resolvedBy": "" },
+    { "answer": "C", "argument": "A student who can explain the program has read it with care, and that is a form of verification.", "assumptions": ["The student understood it before the hand-in"], "contradictsScenario": false, "standing": "wrong", "reason": "A student can study the program after the hand-in, or test it without the skill to explain it.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Wrong output is the only place where a check leaves a visible trace.", "assumptions": ["A student who finds a fault acts on it"], "contradictsScenario": false, "standing": "defensible", "reason": "It observes directly whether faults of the assistant got past the students.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "answer D",
+      "category": "sufficient-information",
+      "severity": "minor",
+      "explanation": "'How many wrong programs from the assistant were handed in unchanged' is a bare count. Five of five and five of five hundred lead to opposite conclusions about the checks.",
+      "recommendation": "Write 'How many of the wrong programs from the assistant were handed in unchanged'."
+    }
+  ],
+  "verdict": "keep"
+}

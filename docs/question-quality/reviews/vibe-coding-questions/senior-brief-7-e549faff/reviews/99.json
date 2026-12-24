@@ -1,0 +1,37 @@
+{
+  "questionKey": "9uIsFtQ9kRmk",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Skilled developers must copy the colors and sizes of unchecked AI-made screens. Which result will the first accessibility check give?",
+  "inferredObjective": "The player knows that some accessibility faults are fixed in the visual design, so good code cannot remove them when the design is binding.",
+  "givenInformation": [
+    "An AI design tool made the screens",
+    "Nobody checked the screens for accessibility",
+    "The developers know accessibility well and write the code by hand",
+    "Each color and each size must stay as designed"
+  ],
+  "explanationOnly": ["The public guidelines give minimum values for contrast and for the size of targets"],
+  "selectedAnswer": "C",
+  "selectedReason": "Contrast comes from the colors and target size comes from the dimensions. The developers cannot change either one, so faults in the unchecked screens reach the website.",
+  "confidence": 0.95,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "Color contrast and button size are part of an accessibility check", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "Screens from an AI design tool often have weak contrast or small targets when nobody checks them", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The developers cannot repair colors or sizes", "kind": "stated", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Most accessibility faults on websites are in the markup, and these developers write good markup.", "assumptions": ["The design adds no faults of its own"], "contradictsScenario": false, "standing": "wrong", "reason": "Skill in code does not help with colors and sizes that the developers must keep from unchecked screens.", "resolvedBy": "" },
+    { "answer": "B", "argument": "A picture of a screen has no labels, and missing labels are one of the most common faults.", "assumptions": ["The developers forget the labels"], "contradictsScenario": true, "standing": "wrong", "reason": "Labels are under the control of the developers, and the setup says that they know accessibility well.", "resolvedBy": "" },
+    { "answer": "C", "argument": "The only part that the experts cannot improve is the part that nobody checked.", "assumptions": ["The screens contain some of these faults"], "contradictsScenario": false, "standing": "defensible", "reason": "The two fixed properties, color and size, match these two kinds of fault exactly.", "resolvedBy": "" },
+    { "answer": "D", "argument": "The guidelines are public and numeric, so a tool is able to follow them.", "assumptions": ["The tool did apply the guidelines"], "contradictsScenario": false, "standing": "edge-case", "reason": "That a tool can apply rules does not show that it did, and nobody checked the result.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [
+    { "word": "first", "decidedBy": "The order in time of the checks on the finished website", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [],
+  "verdict": "keep"
+}

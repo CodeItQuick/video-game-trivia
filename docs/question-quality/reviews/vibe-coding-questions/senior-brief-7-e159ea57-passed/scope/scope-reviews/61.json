@@ -1,0 +1,97 @@
+{
+  "questionKey": "gRUFG/M9Y1tT",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "A team that vibe codes an internal app",
+      "inEvidence": "Vibe coding in practice, from 47 reviewed sources and two qualitative studies of recorded sessions",
+      "standing": "match",
+      "explanation": "The team is one case of \"vibe coding in practice\". The internal app is a detail that the finding does not exclude.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "Almost every feature takes a prompt, a try-out and two or three changed requests",
+      "inEvidence": "An iterative loop of generation, evaluation and revision",
+      "standing": "match",
+      "explanation": "The prompt is generation, the try-out is evaluation, and the changed requests are revision.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The shape of the work: the log shows the normal course",
+      "inEvidence": "The shape of the work: a loop, \"not a single prompt\"",
+      "standing": "match",
+      "explanation": "Both speak of the course of the work, and neither speaks of its quality or speed.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Repeated requests are normal, and the plan of one prompt for each feature is not",
+      "inEvidence": "Practice is a loop and not a single prompt",
+      "standing": "match",
+      "explanation": "The contrast between the log and the plan of the manager is the same contrast that the claim makes.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "No source or date is named",
+      "inEvidence": "Sources to October 2025 and two 2025 qualitative studies",
+      "standing": "match",
+      "explanation": "The boundary gives no limit that changes the answer. The number of two or three rounds is only a detail of the log, and the question does not call it a typical count.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "The manager can conclude that the team follows the normal course",
+      "inEvidence": "Moderate grade, from a multivocal review and recorded sessions",
+      "standing": "match",
+      "explanation": "The conclusion only classifies the visible pattern as usual. It does not say that the team has no other problem.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": { "kind": "observational", "basis": "\"A multivocal review of 47 sources\" and \"two 2025 qualitative studies of recorded sessions\"" },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The log shows a normal pattern",
+      "inEvidence": "A description of how vibe coding goes",
+      "severity": "none",
+      "explanation": "The answer names no cause for the repeated requests.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "One team follows the normal course",
+      "inEvidence": "A general pattern across sources and sessions",
+      "severity": "none",
+      "explanation": "The log itself shows the loop for this team. The finding only supplies the word \"normal\".",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "The loop is the normal course",
+      "inEvidence": "The loop is what happens \"in practice\"",
+      "severity": "none",
+      "explanation": "\"Normal\" means usual, and the setup says \"almost every feature\". Neither says always.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The answer reads the log as ordinary work",
+      "inEvidence": "No benchmark and no difference between systems",
+      "severity": "none",
+      "explanation": "The answer explains no failure of a system. It avoids the diagnoses that the wrong answers make.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "Vibe coding by a team, with no tool named",
+      "inEvidence": "47 sources and two studies about vibe coding in general",
+      "severity": "none",
+      "explanation": "The claim is about the practice and not about one tool or one model.",
+      "suggestedFix": ""
+    }
+  ]
+}

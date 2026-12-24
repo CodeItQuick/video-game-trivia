@@ -1,0 +1,83 @@
+{
+  "questionKey": "GoWHf+QuwP3c",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A count of messages does not prove diagnosis. What must the messages contain to show that the students found the causes of the faults themselves?",
+  "inferredObjective": "The player separates evidence of diagnosis (place and cause) from evidence of activity, symptoms or a final result.",
+  "givenInformation": [
+    "ChatGPT cannot solve the task directly",
+    "Each student sends about 20 messages",
+    "Each reply contains a new version of the code",
+    "The teacher concludes from the count that the students diagnosed many faults on their own"
+  ],
+  "explanationOnly": [],
+  "selectedAnswer": "B",
+  "selectedReason": "Diagnosis means that a person names where the fault is and why it occurs. Only this content shows that the student, and not ChatGPT, did that work.",
+  "confidence": 0.95,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    {
+      "text": "To diagnose a fault is to find its place and its cause, not only to see a symptom",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The student did not copy the explanation from an earlier reply",
+      "kind": "prior-knowledge",
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "To notice that the program is wrong already counts as a diagnosis",
+      "answer": "A",
+      "removedByText": true,
+      "resolvedBy": "The word 'diagnosed' asks for more than the observation of a wrong output"
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "A student who quotes the wrong output ran each version and tested it, which is the first step of a diagnosis.",
+      "assumptions": ["Detection of a symptom counts as diagnosis"],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "The output is a symptom. ChatGPT can then find the cause, so the work of the student is not shown.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "The place and the reason of the failure are the two parts of a diagnosis, in the words of the student.",
+      "assumptions": ["The statements are the work of the student"],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It is direct evidence for the exact claim of the teacher.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "ChatGPT cannot solve the task directly, so a complete solution shows that the student contributed insight.",
+      "assumptions": ["Success is impossible without a diagnosis by the student"],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Repeated requests with symptoms can also lead to a solution, so the result does not show who found the faults.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "Small steps look like a careful repair of one fault after another.",
+      "assumptions": ["The student chose each step"],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "ChatGPT writes each new version, so small changes can come from the model.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [],
+  "verdict": "keep"
+}

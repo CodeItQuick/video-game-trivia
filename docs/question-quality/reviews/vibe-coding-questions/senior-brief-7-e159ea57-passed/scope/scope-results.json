@@ -1,0 +1,212 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "senior.ts",
+  "promptVersion": "evidence-scope-brief-2",
+  "withoutClaim": [],
+  "results": [
+    {
+      "position": 1,
+      "questionKey": "d5FYMD3G7phy",
+      "claimIds": [
+        "vibe_coding-18"
+      ],
+      "design": {
+        "kind": "benchmark",
+        "basis": "\"80 greenfield and 20 feature tasks across eight web frameworks\" and \"assertion pass rates fell 27.28 points on average from baseline to fully specified tasks\""
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 3,
+      "questionKey": "c1Y04k/sw3Ju",
+      "claimIds": [
+        "vibe_coding-17"
+      ],
+      "design": {
+        "kind": "benchmark",
+        "basis": "\"FeatBench, two agent frameworks with four leading models of 2025, with pass-to-pass tests\""
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 5,
+      "questionKey": "PsWMiqWqxh7e",
+      "claimIds": [
+        "vibe_coding-19"
+      ],
+      "design": {
+        "kind": "observational",
+        "basis": "\"Two 2026 single-case reports\""
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 10,
+      "questionKey": "ZS5AyhfdSOHZ",
+      "claimIds": [
+        "vibe_coding-04"
+      ],
+      "design": {
+        "kind": "observational",
+        "basis": "\"both writing skill and computer-science achievement predicted performance\" in \"a preregistered 2026 study of 100 tertiary students\". No condition was assigned"
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 42,
+      "questionKey": "6qnFZqqEqqvN",
+      "claimIds": [
+        "vibe_coding-07"
+      ],
+      "design": {
+        "kind": "observational",
+        "basis": "'One 2025 grounded-theory study of 7 live-streamed sessions and 254 prompts'"
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 43,
+      "questionKey": "y+Tyu3KjpO3E",
+      "claimIds": [
+        "vibe_coding-77"
+      ],
+      "design": {
+        "kind": "observational",
+        "basis": "'84 percent of ChatGPT-built sites from 88 developers had violations', and 'three generative website builders tested with a screen reader': the researchers inspected the output of the tools"
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": [
+        {
+          "kind": "generalization",
+          "inQuestion": "'such tools share them', with no limit on the tools",
+          "inEvidence": "Five AI design tools and three website builders, plus sites built with LLMs",
+          "severity": "minor",
+          "explanation": "The reason speaks of all such tools, and the studies covered a small number of them. The player would still do the same: check the second site for these faults.",
+          "suggestedFix": "Change the correct answer to 'Such faults appear again, because many such tools share them'."
+        }
+      ]
+    },
+    {
+      "position": 45,
+      "questionKey": "+4bFGC6i44Dj",
+      "claimIds": [
+        "vibe_coding-10"
+      ],
+      "design": {
+        "kind": "observational",
+        "basis": "'A 2026 survey of 85 users with 39 interviews, a 2025 hackathon, and a 2026 first-person account from a health educator'"
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 47,
+      "questionKey": "6AZq++AC706i",
+      "claimIds": [
+        "vibe_coding-38"
+      ],
+      "design": {
+        "kind": "mixed",
+        "basis": "'A 2024 controlled study of 67 non-programmers, and a 2024 user study of 10 low-code customers'"
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 49,
+      "questionKey": "nIDsHiBLv4Fa",
+      "claimIds": [
+        "vibe_coding-87"
+      ],
+      "design": {
+        "kind": "mixed",
+        "basis": "'A 2024 controlled study with a code model of 2023 on 48 problems, and a 2026 course with GPT-4o mini'"
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 61,
+      "questionKey": "gRUFG/M9Y1tT",
+      "claimIds": [
+        "vibe_coding-33"
+      ],
+      "design": {
+        "kind": "observational",
+        "basis": "\"A multivocal review of 47 sources\" and \"two 2025 qualitative studies of recorded sessions\""
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 62,
+      "questionKey": "CT8Qx9vtUqXE",
+      "claimIds": [
+        "vibe_coding-31"
+      ],
+      "design": {
+        "kind": "observational",
+        "basis": "\"2026 case reports written by the builders\""
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 64,
+      "questionKey": "zMX5spiUKOLl",
+      "claimIds": [
+        "vibe_coding-102"
+      ],
+      "design": {
+        "kind": "mixed",
+        "basis": "\"A 2024 formative study of 16 developers and a 2025 controlled study of 20 novice developers\""
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 65,
+      "questionKey": "KDkrlVmeAl9a",
+      "claimIds": [
+        "vibe_coding-03"
+      ],
+      "design": {
+        "kind": "observational",
+        "basis": "\"2026 survey\" and \"a 2025 grey literature review of 518 first-hand accounts\""
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    }
+  ]
+}

@@ -1,0 +1,100 @@
+{
+  "questionKey": "RJoUMkOsOa+u",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Three teams of people who work with a coding model on a web page",
+      "inEvidence": "737 participants in 20 vibe coding experiments",
+      "standing": "match",
+      "explanation": "The teams are an example of people who steer a coding model by instructions. The boundary names no special profession that the setup contradicts.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "Rounds of instruction, code and score, with the two jobs split between people and an AI model",
+      "inEvidence": "Human-led instruction, AI-led instruction, and hybrids in which one side instructs and the other evaluates",
+      "standing": "match",
+      "explanation": "Teams 1, 2 and 3 are the human condition and the two hybrid splits. The picture as the target is an added detail that does not change the split.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "How close the final page is to the picture",
+      "inEvidence": "Performance in vibe coding",
+      "standing": "match",
+      "explanation": "Closeness to the target is a concrete form of the performance that the claim compares. The claim does not name its exact measure.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "People instruct and AI scores is best, AI instructs and people score is worst",
+      "inEvidence": "Hybrids did best when humans gave the instructions and the AI evaluated, and AI instructions often collapsed performance",
+      "standing": "match",
+      "explanation": "The order of teams 2 and 3 follows the claim, and the rejected opinion is the arrangement with AI instructions.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The conclusion refers to \"the results of these three teams\"",
+      "inEvidence": "Experiments of 2026, with models that the abstract does not name",
+      "standing": "match",
+      "explanation": "The question ties the conclusion to one set of results and does not extend it to each model or task.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "The results \"speak against\" the opinion",
+      "inEvidence": "Moderate grade, with \"often collapsed\"",
+      "standing": "match",
+      "explanation": "\"Speak against\" is weaker than \"disprove\" and suits a moderate grade.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "experimental",
+    "basis": "\"20 experiments with 737 participants\""
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The split of the two jobs explains which team ends closest",
+      "inEvidence": "Experiments that compared who instructs and who evaluates",
+      "severity": "none",
+      "explanation": "The design is experimental and the setup forms the teams by lot, so a reading as an effect of the split is supported.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "Three teams are reported as they performed",
+      "inEvidence": "Results over many participants",
+      "severity": "none",
+      "explanation": "The question reads evidence from given results and promises no result for another team.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "Team 3 ended farthest in this case",
+      "inEvidence": "AI instructions \"often\" collapsed performance",
+      "severity": "none",
+      "explanation": "The setup shows one instance of a frequent result and does not say that AI instructions always fail.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "No reason for one failed page is given",
+      "inEvidence": "A comparison of conditions across experiments",
+      "severity": "none",
+      "explanation": "The player compares arrangements of jobs and does not diagnose a single failure.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "\"An AI model\" and \"a coding model\", inside a scenario of one task",
+      "inEvidence": "Models not named in the abstract",
+      "severity": "none",
+      "explanation": "The scenario names no product and limits the judgment to its own three teams.",
+      "suggestedFix": ""
+    }
+  ]
+}

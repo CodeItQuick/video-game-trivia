@@ -1,0 +1,102 @@
+{
+  "questionKey": "UKf2j8EKncE7",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "The organizer moves from \"more programmers did not help\" to \"zero programmers is just as good\". Which piece of data from the event shows whether that step is supported?",
+  "inferredObjective": "The player recognizes an extrapolation outside the observed range: a missing trend among teams with programmers says nothing about teams with none.",
+  "givenInformation": [
+    "Twenty student teams used the same AI model.",
+    "Teams with more programmers did not score higher.",
+    "Teams with clear roles and regular talks scored higher.",
+    "The organizer claims that a team with no programmer has the same chance next year."
+  ],
+  "explanationOnly": [
+    "The smallest number of programmers that a real team had",
+    "The name of the hackathon study"
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "The claim is about a team with zero programmers. The minimum shows whether such a team took part. If every team had at least one, the result does not reach the claim.",
+  "confidence": 0.87,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    {
+      "text": "The conclusion is about teams with zero programmers, not only about teams with few.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "A pattern in observed data does not automatically hold outside its range.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The question asks for a fact that shows that a team without a programmer can win.",
+      "answer": "B",
+      "removedByText": true,
+      "resolvedBy": "The organizer claims \"the same chance\", which is about the group of such teams and not about one winner."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "If the smallest number is one or more, the event had no example of the case that the organizer predicts, and the conclusion has no support.",
+      "assumptions": [
+        "The organizer relies on this event only"
+      ],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It is the only listed fact that always tells whether the data contains the case with no programmer.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "If the winner had no programmer, that is a striking example in favor of the organizer.",
+      "assumptions": [
+        "The winning team had zero programmers"
+      ],
+      "contradictsScenario": false,
+      "standing": "edge-case",
+      "reason": "It helps only when that number is zero. Any other number leaves open whether a team with none took part, and one winner does not show equal chances.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "If the AI wrote nearly all the code, programmers seem unnecessary.",
+      "assumptions": [
+        "Programmers contribute only by typing code"
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Programmers also steer, judge and repair AI output, so the share of code does not show how a team without them performs.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "A low score for the team with the most programmers strengthens the view that programmers do not matter.",
+      "assumptions": [
+        "The upper end of the range tells something about zero"
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "It repeats the known result that more programmers did not help and is at the opposite end from the claim.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [
+    {
+      "word": "most directly",
+      "decidedBy": "How closely the fact concerns the case in the claim, a team with no programmer",
+      "isStated": true,
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [],
+  "verdict": "keep"
+}

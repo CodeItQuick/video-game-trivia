@@ -1,0 +1,15 @@
+{
+  "explanationKey": "au0c6o2IEU/o",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "e",
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "It says that a student who does not verify a faulty program 'hands it in unchanged', which is what the marked number counts.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The results before the assistant, the messages and the later talk are the displayed alternatives. The 15 students belong to a study that is named as such.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "'The difference appears when the assistant is wrong' explains why only wrong programs separate students who check from students who do not.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "The talk 'shows what a student understands then, and not what the student did before', so a good talk is no proof of an earlier check.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The argument for the number stands before 'In a 2024 study' and is not credited to it. 'Often handed it the whole task' and 'rarely verified' repeat the claim.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It names the small sample of 15 students, the first programming course, ChatGPT, 2024 and the second study from 2025.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns that a correct result does not prove a check, and that the cases with a wrong AI result must be examined.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup says that one in ten programs was not correct and that chats and programs are stored, so the wrong programs and the comparison are available to the player.", "suggestedFix": "" }
+  ]
+}

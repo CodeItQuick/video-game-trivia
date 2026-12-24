@@ -1,0 +1,97 @@
+{
+  "questionKey": "kdMWi3KLxTHY",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Beginners in a programming course who use an AI assistant.",
+      "inEvidence": "15 CS1 students with ChatGPT, and students in a Replit think-aloud study.",
+      "standing": "match",
+      "explanation": "Both are novices in a course with an AI assistant.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "The students paste a whole exercise and hand in the returned code.",
+      "inEvidence": "Novices often hand the assistant the whole task, with the full task pasted in about a third of cases.",
+      "standing": "match",
+      "explanation": "The setup describes the behavior that the claim reports, with the same word 'often'.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "A case worked out by hand counts as verification, and a run without an error, a review by the assistant or an explanation does not.",
+      "inEvidence": "Novices rarely verify the solution. Neither the claim nor the boundary says which actions counted as verification.",
+      "standing": "wider",
+      "explanation": "The finding measures how rarely students verify. The correct answer needs a definition of verification, namely a comparison of the output with an independent expected result, and the claim does not give that fact.",
+      "suggestedFix": "Add the definition to the setup, for example: 'The teacher counts a result as verified when the student compared it with a result that did not come from the AI.'"
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Students who hand over the whole task can skip the verification.",
+      "inEvidence": "Novices hand over the whole task and rarely verify.",
+      "standing": "match",
+      "explanation": "The teacher looks for the exceptions to the pattern that the claim describes, so the direction is the same.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "One course, with no rate for the students who verify.",
+      "inEvidence": "A small sample of 15 students, and one think-aloud study.",
+      "standing": "match",
+      "explanation": "The small sample limits a rate, and the question gives no rate that a player can carry to another course.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "Beginners 'often' paste a whole exercise, and one record 'shows' the verification.",
+      "inEvidence": "Moderate grade, with 'often' and 'rarely'.",
+      "standing": "match",
+      "explanation": "The frequency word is that of the claim, and 'shows' refers to an action of one student and not to a research result.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": { "kind": "observational", "basis": "15 CS1 students with ChatGPT in 2024, about a third of cases pasting the full task, and a 2025 Replit think-aloud study of students" },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "No effect of the AI assistant on verification is stated.",
+      "inEvidence": "Observed behavior of students.",
+      "severity": "none",
+      "explanation": "The setup reports what the beginners do and does not say why.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "The teacher looks at the record of each student.",
+      "inEvidence": "A pattern across a small group.",
+      "severity": "none",
+      "explanation": "The question does not infer from the group that one student skipped the verification. It uses the own record of the student.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "Beginners 'often' paste the whole exercise.",
+      "inEvidence": "Novices 'often' hand over the whole task, about a third of cases in one study.",
+      "severity": "none",
+      "explanation": "The question keeps the frequency of the claim and says nothing about all beginners.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "No failed task is explained.",
+      "inEvidence": "Observation of students, not a comparison of systems.",
+      "severity": "none",
+      "explanation": "The question sorts records of student behavior and gives no reason for a fault in the code.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "Beginners in a course with 'an AI assistant'.",
+      "inEvidence": "Students with ChatGPT and with Replit.",
+      "severity": "none",
+      "explanation": "The question stays with students in a course and does not apply the pattern to professionals.",
+      "suggestedFix": ""
+    }
+  ]
+}

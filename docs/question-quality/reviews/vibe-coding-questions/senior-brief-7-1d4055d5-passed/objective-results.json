@@ -1,0 +1,267 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "senior.ts",
+  "withoutIntent": [],
+  "results": [
+    {
+      "position": 2,
+      "questionKey": "PqR/m0PHoTGl",
+      "sameConcept": true,
+      "reason": "Both objectives ask the player to read equal scores in the light of unequal starting points. The reviewer adds the direction, that a build from zero is harder for a model, and the answers do ask for that direction. The setup shows a result and the player says what it means, so evidence-interpretation fits.",
+      "flags": []
+    },
+    {
+      "position": 6,
+      "questionKey": "pFGkM7pdKXkt",
+      "sameConcept": true,
+      "reason": "The written objective picks a programming concept as training for faults that good prompts do not remove. The reviewer names the same gap as the skill to trace the code and find the cause. The player selects a topic under a stated goal and one day of time, so practical-application fits.",
+      "flags": []
+    },
+    {
+      "position": 8,
+      "questionKey": "Qo4EjC4KNP17",
+      "sameConcept": true,
+      "reason": "Both statements use the developer test as a comparison with equal requests and an equal platform. The reviewer states the weak part, the code generation, and the author states the work that follows from it. The player says what a shown result supports, so evidence-interpretation fits.",
+      "flags": [
+        {
+          "kind": "no-knowledge",
+          "explanation": "The reviewer marked the question as answerable without knowledge. The question asks what \"the test with the developers\" supports, and only one answer, \"Give the requests to a developer without GPT-4o\", names a developer. The setup also says that the developers coded \"the same requests by hand\" and that more tools worked.",
+          "suggestedFix": "Ask what the developer test shows about the cause of the 29 failures, so that the player must use the equal requests and platform and cannot match the word \"developer\"."
+        }
+      ]
+    },
+    {
+      "position": 11,
+      "questionKey": "hBYp2krlDHze",
+      "sameConcept": true,
+      "reason": "Each objective rests on the control that experienced developers keep over the design before an agent writes code. The author states it as the choice of a default and the reviewer as the knowledge behind that choice. The answers are actions of the agent under a stated goal, so practical-application fits.",
+      "flags": []
+    },
+    {
+      "position": 14,
+      "questionKey": "0gJsSy/o+RWt",
+      "sameConcept": true,
+      "reason": "Both ask if a pass rate from a popular framework carries over to a rare one with many conventions. The reviewer also names the direction of the error, which the answers \"too high\" and \"too low\" test. The question asks how to read a shown 14 of 20, so evidence-interpretation fits, although a prediction is close.",
+      "flags": []
+    },
+    {
+      "position": 15,
+      "questionKey": "sEFFJoHXuXtJ",
+      "sameConcept": true,
+      "reason": "Both predict an incomplete app when the same request goes to a free model. The author says that most functions are missing, and the reviewer says only that functions are missing, which is a wider statement of one concept. The answers are topics for a page, but the goal reduces the choice to the problem that \"most clients meet first\", so prediction fits as well as practical-application.",
+      "flags": [
+        {
+          "kind": "no-knowledge",
+          "explanation": "The reviewer marked the question as answerable without knowledge. The setup says that the leading model built 13 of 16 functions, so even that model leaves functions out. The other answers start from \"an app that works\", \"functions that work\" or \"only rare input\", so the order of the problems gives the key. The player does not need the size of the gap that the objective names.",
+          "suggestedFix": "Ask how many of the 16 functions most clients get, with answers far apart, so that the player must predict that most functions are missing."
+        }
+      ]
+    },
+    {
+      "position": 16,
+      "questionKey": "pz1bCgwSY0+w",
+      "sameConcept": true,
+      "reason": "Both say that correct results on short tasks do not show reliability on a long chain of dependent calculations. The reviewer adds the mechanism, that an early error spoils later results, and this does not change the concept.",
+      "flags": [
+        {
+          "kind": "different-type",
+          "explanation": "The setup gives a start state (ten correct sheets), a change (one model with 30 calculations) and a condition (no calculation is harder). The question then asks \"How reliable do you expect the results of the whole model to be\", and the answers are results: less, as or more reliable. The player says what happens next, and does not say where an idea stops.",
+          "suggestedFix": "Change the assessment type to prediction, and start the objective with the verb \"Predict\"."
+        },
+        {
+          "kind": "no-knowledge",
+          "explanation": "The reviewer marked the question as answerable without knowledge. The setup says that \"Each calculation uses the result of an earlier one\", and the key repeats this as \"a long chain\". General reasoning about errors that add up gives the answer without knowledge of AI agents.",
+          "suggestedFix": "Remove the word \"chain\" from the key and ask for a consequence that needs knowledge of agents, such as which check of the whole model the ten sheets do not replace."
+        }
+      ]
+    },
+    {
+      "position": 17,
+      "questionKey": "2bQX5O4EWj8O",
+      "sameConcept": true,
+      "reason": "Both separate a check that a developer hands to the AI from a review that a person does. The reviewer adds that the report must claim no more than the log shows, which is the same act of interpretation. The player says what the messages support, so evidence-interpretation fits.",
+      "flags": [
+        {
+          "kind": "no-knowledge",
+          "explanation": "The reviewer marked the question as answerable without knowledge. The setup quotes \"Is this correct?\" as a message to an AI chat, and the key \"handed a check to the AI\" describes that message. The other answers claim acts that the setup does not show: \"reviewed\", \"found possible faults\" and \"held back\". A careful reader removes them without knowledge of code review.",
+          "suggestedFix": "Ask which further record the lead needs before he can report a review by a person, so that the player must know what a code review adds to a question to the AI."
+        }
+      ]
+    },
+    {
+      "position": 19,
+      "questionKey": "uSxr1e0fNqL7",
+      "sameConcept": true,
+      "reason": "Both say that a script which the parser accepts can still be scientifically wrong, above all for a complex task. The author states it as a forecast for most scripts, and the question asks for that forecast. The player must know what a parser checks and expect wrong settings, and the exact share is not necessary. Prediction fits.",
+      "flags": []
+    },
+    {
+      "position": 20,
+      "questionKey": "C16EtqBy8gCP",
+      "sameConcept": true,
+      "reason": "Both objectives separate the agreement of two automated testers from the correctness of their marks. The question tests it with a counterexample in which both agents make the same mistake.",
+      "flags": [
+        {
+          "kind": "no-knowledge",
+          "explanation": "The reviewer marked the question as answerable without knowledge. The setup gives 200 steps and 188 equal marks, and only \"Both agents accept the same 20 steps where the app loses the data\" gives more than 12 wrong marks in this run. Logic and a count are enough.",
+          "suggestedFix": "Ask which conclusion about the app the 188 equal marks support, so that the player must notice the possibility of shared errors without the prompt that the conclusion is false."
+        }
+      ]
+    },
+    {
+      "position": 22,
+      "questionKey": "MMOXReHkJZVP",
+      "sameConcept": true,
+      "reason": "Both objectives ask the player to choose the expert style of explanation when correct and clear explanations do not speed up repairs. The reviewer adds the reason that liked is not the same as helpful, which is a wider statement of the same choice.",
+      "flags": [
+        {
+          "kind": "no-knowledge",
+          "explanation": "The reviewer marked the question as answerable without knowledge. The setup says that the explanations \"are correct\" and \"clear\", which removes the larger model and the simpler words. The answer about what \"feels the most helpful\" shows its own weakness, so the expert style remains by elimination.",
+          "suggestedFix": "Replace one wrong answer that the setup rules out with a change that the setup leaves open, such as a longer explanation that also teaches the concept behind the error."
+        }
+      ]
+    },
+    {
+      "position": 23,
+      "questionKey": "9YLghMr0R791",
+      "sameConcept": true,
+      "reason": "Both objectives say that a first failure on a small exercise is usually recovered with a changed request. The text asks for exactly this forecast about the 18 exercises, and the player needs a sense of how models behave on repeated attempts, not a number from a study.",
+      "flags": []
+    },
+    {
+      "position": 25,
+      "questionKey": "wyjEvMDknKrY",
+      "sameConcept": true,
+      "reason": "Both objectives predict that owners of a working app written by an AI cannot maintain it without the AI. The answers are preparations, but each one rests on a different forecast for tomorrow, so prediction fits as the type.",
+      "flags": []
+    },
+    {
+      "position": 26,
+      "questionKey": "HP0SOU4MoQJL",
+      "sameConcept": true,
+      "reason": "Both objectives diagnose unstated constraints as the common cause of the surprises. The answers name persons, but the question asks who \"fits the cause\", so the player must first go from the three symptoms to that cause.",
+      "flags": []
+    },
+    {
+      "position": 28,
+      "questionKey": "j9HnPu9rHyGP",
+      "sameConcept": true,
+      "reason": "Both objectives concern slow memory growth that a record over time shows before a request fails. The player must know how a leak behaves to select the hourly memory record, and the text does not name the leak.",
+      "flags": []
+    },
+    {
+      "position": 30,
+      "questionKey": "FVWFuxTbvj+6",
+      "sameConcept": true,
+      "reason": "Both objectives judge the prompts of the two students by purpose and not by number. The answers cross the two students with a reason about number or purpose, so the text tests that distinction.",
+      "flags": [
+        {
+          "kind": "no-knowledge",
+          "explanation": "The reviewer marked the question as answerable without knowledge. The prompt \"Give me the correct code.\" sounds like a poor student, and \"the prompts aim to understand the code\" is the approved attitude to learning, so general reasoning gives the answer.",
+          "suggestedFix": "Make the prompts of student B sound equally diligent, for example a careful and detailed request for finished code, so that the player must identify the purpose."
+        }
+      ]
+    },
+    {
+      "position": 31,
+      "questionKey": "e54sfRrNk5vz",
+      "sameConcept": true,
+      "reason": "Both objectives ask for the measurement that tests a conclusion from equal self-ratings. The reviewer states more exactly what it must measure, which is the ability to see faults. The setup shows a result and the player picks the comparison that decides, so evidence interpretation fits.",
+      "flags": []
+    },
+    {
+      "position": 34,
+      "questionKey": "e8KJh5Ucmvx6",
+      "sameConcept": true,
+      "reason": "Both objectives put the precision of the specification above the size of the code for an agent that works alone. The four jobs vary size and source together, so the player must make that choice.",
+      "flags": [
+        {
+          "kind": "no-knowledge",
+          "explanation": "The reviewer marked the question as answerable without knowledge. The setup says that \"nobody answers its questions\" and that tests check \"the complete behavior\". Beside \"its official standard\", the sources \"one-page wish list\", \"recorded talk\" and \"screenshots\" are visibly incomplete, so the answers alone show the key.",
+          "suggestedFix": "Give one smaller job a source that looks complete but leaves behavior open, such as a detailed list of user stories, in place of the \"one-page wish list\"."
+        }
+      ]
+    },
+    {
+      "position": 35,
+      "questionKey": "ExBQQDFaonh4",
+      "sameConcept": true,
+      "reason": "Both objectives ask the player to choose the start situation of a check so that it reaches the part of the game where faults are likely, which is the ending. The author gives the weak spots of models as the reason and the reviewer gives the seldom-run end rules, but the choice is the same. The player selects an action for one check, so practical-application fits.",
+      "flags": []
+    },
+    {
+      "position": 36,
+      "questionKey": "LFnXSk1dqaxK",
+      "sameConcept": true,
+      "reason": "The author wants the player to separate a check of the data from checks of the code. The reviewer names the same separation in a narrower form: verify the loaded data against an independent source and do not trust clean code. The question asks what each check can show, so conceptual-understanding is one of the types that fit.",
+      "flags": [
+        {
+          "kind": "no-knowledge",
+          "explanation": "The question asks about 'the complete data', and the setup says 'Your invoices list each order of the year'. Only one answer mentions the invoices or the loaded rows, so a careful reader matches the words and does not need to know that a script can skip rows.",
+          "suggestedFix": "Remove the goal 'complete data' from the question. Ask which error the code review and the clean run can still miss, so that the player must supply the idea of skipped rows."
+        }
+      ]
+    },
+    {
+      "position": 38,
+      "questionKey": "2m2oC6WlTOWy",
+      "sameConcept": true,
+      "reason": "Both statements concern what a number of reports from an AI tester means: reports are claims, and only confirmed ones count as bugs. The reviewer states the conclusion that the author left open. The setup shows the counts 90 and 20 and the player names the missing count, which is evidence-interpretation.",
+      "flags": []
+    },
+    {
+      "position": 40,
+      "questionKey": "QaYadTQjqtMW",
+      "sameConcept": true,
+      "reason": "Both objectives say that most open agent conversations are idle and wait for the person. The reviewer adds the consequence for model capacity, which is the setting of the question and not another concept. The player states an expected state under given conditions, so prediction fits. No number from a study is necessary, and the capacity plan depends on the answer.",
+      "flags": []
+    },
+    {
+      "position": 46,
+      "questionKey": "bWjYtkYdVL1z",
+      "sameConcept": true,
+      "reason": "The author and the reviewer both name the uneven result of AI app builders: usable screens and a weak server part, with the work planned to match. The answers are four expected distributions of work before anybody sees the code, so prediction fits. The player needs experience with such apps, and the plan depends on the direction and not on a study number.",
+      "flags": []
+    },
+    {
+      "position": 63,
+      "questionKey": "H6qeSS5VUhpZ",
+      "sameConcept": true,
+      "reason": "Both objectives describe the change from an easy generated start to difficult manual customization for novices. The reviewer states the direction that the author asks the player to predict. The answers are courses of task completion, so the type prediction fits.",
+      "flags": [
+        {
+          "kind": "no-knowledge",
+          "explanation": "The setup orders the tasks by difficulty: the wizard 'makes a site', then testers with 'no web experience' and 'no help' work 'by hand', and 'Task 3 asks for more changes than task 2'. General reasoning turns this order into high, lower, lowest without knowledge of AI site generators.",
+          "suggestedFix": "Remove 'by hand' and the sentence 'Task 3 asks for more changes than task 2', and say in neutral words what the testers change in each task. The player must then judge the difficulty of the customization."
+        }
+      ]
+    },
+    {
+      "position": 66,
+      "questionKey": "c4ZiMdGWaiOR",
+      "sameConcept": true,
+      "reason": "Both objectives separate the use of an agent in a session from the authorship of the code. The reviewer explains it through the mix of agent code and human code in one session, which is the reason behind the author's statement. The setup shows a result and its grouping, and the player finds what limits the conclusion, so evidence-interpretation fits. The player must know that people also write code in agent sessions, which the setup does not say.",
+      "flags": []
+    },
+    {
+      "position": 67,
+      "questionKey": "tE+5FMBPQvev",
+      "sameConcept": true,
+      "reason": "The author asks in which kind of task the use of AI differs between women and men. The reviewer names the same split and adds its likely basis, that tool use follows the existing roles. The player predicts a survey pattern after equal access to the tools, so prediction fits.",
+      "flags": [
+        {
+          "kind": "no-knowledge",
+          "explanation": "The setup says that 'men did most of the technical building' and that 'Women and men worked equally on the ideas'. The marked pattern, less for coding and about equal for brainstorming, copies this split. A player who assumes that tool use follows the work gets the answer without knowledge of AI use.",
+          "suggestedFix": "Remove the two sentences about the past division of work, so that the player must predict in which kind of task the use differs."
+        }
+      ]
+    },
+    {
+      "position": 69,
+      "questionKey": "bu6nVq5u8s0i",
+      "sameConcept": true,
+      "reason": "Both objectives concern the result of the leading agent of early 2025 on a whole website in one run. The reviewer adds the consequence that a change of agent does not solve the problem, which the scenario of the colleague already tests. The player says what happens after a change of agent, so prediction fits. Only 'most pass' or 'most fail' is necessary, not a benchmark number, and the choice of agent depends on it.",
+      "flags": []
+    }
+  ]
+}

@@ -1,0 +1,100 @@
+{
+  "questionKey": "/hJSDVkAzmRU",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Reports about vibe-coded order systems.",
+      "inEvidence": "Sources about vibe coding for prototypes, user interfaces, production and data-intensive use.",
+      "standing": "match",
+      "explanation": "An order system that a company runs is a specific case of the production use in the claim.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "The company will run and extend the system for five years.",
+      "inEvidence": "Evidence is weakest for production use, \"where maintainability evidence remains limited\".",
+      "standing": "match",
+      "explanation": "Years of operation and extension are the maintenance situation for which the claim reports little evidence.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "How much a report tells about long-term risk.",
+      "inEvidence": "Where the evidence is strong or weak, by type of use.",
+      "standing": "match",
+      "explanation": "Both are about the fit of evidence to a use, and not about a failure rate.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Records of changes over years tell more than prototypes or checks at release.",
+      "inEvidence": "Prototype evidence is strong, but the gap is in production and maintainability.",
+      "standing": "match",
+      "explanation": "More prototypes do not fill the gap that the claim names, and a change record addresses it.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The question gives no statement that the five-year plan will fail.",
+      "inEvidence": "\"Describes where evidence exists, not a measured failure rate\".",
+      "standing": "match",
+      "explanation": "The question stays with the selection of evidence, as the boundary requires.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "One of four reports \"tells you most\" about the risk.",
+      "inEvidence": "Moderate grade, from a review and a survey with interviews.",
+      "standing": "match",
+      "explanation": "The answer is a relative choice between four reports, and it does not call two years of data sufficient for five.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "observational",
+    "basis": "\"A multivocal review of 28 peer-reviewed and 19 grey sources\" and a \"study of 85 surveyed users and 39 interviews\"."
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "Which report informs a risk best.",
+      "inEvidence": "A map of the available evidence.",
+      "severity": "none",
+      "explanation": "The question does not say that vibe coding causes maintenance problems.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "One company searches for relevant reports.",
+      "inEvidence": "Findings across sources and users.",
+      "severity": "none",
+      "explanation": "The company gets a source to study and no predicted result.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "The plan has a risk of unknown size.",
+      "inEvidence": "No measured failure rate.",
+      "severity": "none",
+      "explanation": "The word \"risk\" stays open and has no frequency.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "No failed system is explained.",
+      "inEvidence": "A review and user reports, with no benchmark.",
+      "severity": "none",
+      "explanation": "The task is the choice of evidence before a project starts.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "A company order system in production.",
+      "inEvidence": "Vibe coding evidence across types of use, production included.",
+      "severity": "none",
+      "explanation": "The correct answer rejects the step from prototypes to production, which is the step that the evidence does not support.",
+      "suggestedFix": ""
+    }
+  ]
+}

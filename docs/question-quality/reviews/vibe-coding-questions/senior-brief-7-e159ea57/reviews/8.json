@@ -1,0 +1,45 @@
+{
+  "questionKey": "tA0luT97HuPC",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "GPT-4o made 71 of 100 tools work, and developers made 89 work from the same requests on the same platform. What does that suggest a developer must do with the 29 failures?",
+  "inferredObjective": "The player uses a controlled comparison to find the bottleneck: the code writer, and not the requests or the platform.",
+  "givenInformation": [
+    "100 requests came from office staff",
+    "GPT-4o with automatic deployment gave 71 working tools",
+    "Developers with the same requests and platform gave 89 working tools",
+    "A developer has time for the 29 failed requests"
+  ],
+  "explanationOnly": [],
+  "selectedAnswer": "A",
+  "selectedReason": "Requests and platform were constant and only the code writer changed, so the gain comes from developers who write the code.",
+  "confidence": 0.87,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "Requests and platform were the same in both tests", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The developers wrote their code by hand and not with an AI tool", "kind": "missing", "changesAnswer": true, "resolvedBy": "How the developers made their tools" },
+    { "text": "At least 18 of the 29 failed requests worked for the developers", "kind": "stated", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The developers also used GPT-4o, but with better prompts of their own", "answer": "C", "removedByText": false, "resolvedBy": "A statement that the developers wrote the code by hand" }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "With all else equal, human developers solved at least 18 of the requests that the model failed.", "assumptions": ["The developers wrote the code themselves"], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only listed work that matches the factor that changed between the tests.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Model output varies, so a retry can fix some failures at low cost.", "assumptions": ["The failures are random"], "contradictsScenario": false, "standing": "wrong", "reason": "It can help, but the developer test gives no evidence about repeated runs of the model.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Office staff often leave out details, and a developer can add what the model needs.", "assumptions": ["Missing details caused the failures"], "contradictsScenario": false, "standing": "wrong", "reason": "The developers succeeded with the same unchanged requests, so the test does not point to the requests.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Automatic deployment is a frequent place for failure.", "assumptions": ["The platform caused the 29 failures"], "contradictsScenario": true, "standing": "wrong", "reason": "The same platform deployed 89 working tools for the developers.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "setup",
+      "category": "sufficient-information",
+      "severity": "major",
+      "explanation": "'Developers got the same requests and the same platform' does not say how they made the tools. If they used an AI tool with their own prompts, the test does not support 'Write the code for the requests by hand'.",
+      "recommendation": "Say that the developers wrote the code by hand."
+    }
+  ],
+  "verdict": "reword"
+}

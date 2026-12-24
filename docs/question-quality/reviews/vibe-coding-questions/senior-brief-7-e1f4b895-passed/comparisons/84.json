@@ -1,0 +1,13 @@
+{
+  "questionKey": "U5Rywoskyvia",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "Both objectives identify the wish to steer the design during the work as the cause of the choice, and separate it from the wishes to understand and to verify. The player goes from an observed choice back to its cause, so diagnosis fits.",
+  "flags": [
+    {
+      "kind": "no-knowledge",
+      "explanation": "The reviewer marked the question as answerable without knowledge. The setup removes the wishes to understand and to verify with \"explain the code of both agents equally well and find equally many faults\". The one difference that remains, \"stops after its plan and after each change\", matches \"while the feature takes shape\" in the marked answer.",
+      "suggestedFix": "Replace the sentence about the reviews with an observation that the player must interpret, for example what the developers do at the stops of agent A, so that the setup does not remove two answers directly."
+    }
+  ]
+}

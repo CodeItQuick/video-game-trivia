@@ -1,0 +1,100 @@
+{
+  "questionKey": "BmuC1ItUS0TE",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "The benchmark compares 16 AI models. The colleague compares two apps from one model.",
+      "inEvidence": "'Vibe Code Bench, 16 frontier models of 2026', with a correlation against 'end-to-end accuracy'.",
+      "standing": "match",
+      "explanation": "Accuracy is a rate that belongs to a model, and the boundary names 16 models, so a comparison between models is the natural reading. The claim does not state the unit of the correlation in words, and that is the one fact that the ledger can add.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "Models test their apps during the build. The case of one model with 40 and 10 tests is presented as outside the benchmark.",
+      "inEvidence": "'Self-testing during generation'.",
+      "standing": "match",
+      "explanation": "The benchmark part of the setup repeats the studied situation. The question does not apply the finding to the two apps, but says that it does not reach them.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "How many of the built apps work.",
+      "inEvidence": "'whether a generated application works', measured as end-to-end accuracy.",
+      "standing": "match",
+      "explanation": "'Built more apps that work' is a plain form of a higher end-to-end accuracy.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Models that tested more also built more working apps.",
+      "inEvidence": "A Pearson correlation of 0.72.",
+      "standing": "match",
+      "explanation": "The positive link is the same, and the word 'also' keeps it a link.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The benchmark compares models, so it does not support a forecast for two apps of one model.",
+      "inEvidence": "'16 frontier models' and 'Correlational'.",
+      "standing": "match",
+      "explanation": "The answer teaches a limit of the finding. The wrong answer about a missing cause starts from the true limit 'Correlational', but its second half, that a forecast needs a cause, conflicts with the claim, where a correlation 'predicts' the result.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "The benchmark does 'not support the forecast'.",
+      "inEvidence": "Grade moderate, for a correlation in one benchmark.",
+      "standing": "match",
+      "explanation": "The question says only that support is missing. It does not say that the forecast is false.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "benchmark",
+    "basis": "'Vibe Code Bench, 16 frontier models of 2026. Correlational.'"
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "Models that tested more 'also built more apps that work'.",
+      "inEvidence": "'Correlational', with a coefficient of 0.72.",
+      "severity": "none",
+      "explanation": "The setup reports the association as a result and predicts no effect of more tests.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "The colleague applies the link to two single apps, and the correct answer rejects this.",
+      "inEvidence": "A correlation across the models of a benchmark.",
+      "severity": "none",
+      "explanation": "The question warns against this overstatement and does not make it.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "The setup says that models with more tests built more working apps, without 'tended to'.",
+      "inEvidence": "A correlation of 0.72, which allows exceptions.",
+      "severity": "none",
+      "explanation": "The sentence is a usual summary of a positive correlation, and the correct answer does not use it as a rule without exceptions.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The question gives no reason why app A or app B works or fails.",
+      "inEvidence": "A difference across models.",
+      "severity": "none",
+      "explanation": "The benchmark is explicitly not used to judge the single apps.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "The benchmark result is not carried to the player's coding agent.",
+      "inEvidence": "16 frontier models in one benchmark.",
+      "severity": "none",
+      "explanation": "The correct answer makes the reach of the finding smaller and not larger.",
+      "suggestedFix": ""
+    }
+  ]
+}

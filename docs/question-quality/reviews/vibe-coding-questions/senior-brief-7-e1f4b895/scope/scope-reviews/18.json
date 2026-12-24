@@ -1,0 +1,100 @@
+{
+  "questionKey": "y3/+Ff4/GPbH",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "A small group of test users of a prototype that analyzes sales data.",
+      "inEvidence": "Small within-subjects studies (n=12 to 24) of research prototypes for AI-generated data analysis.",
+      "standing": "match",
+      "explanation": "The setup says 'prototype' and 'small group of test users', which agrees with 'Research prototypes, not commercial builders'.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "The display changes from finished code in a chat reply to a list of operations with intermediate tables, while the model, data and questions stay the same.",
+      "inEvidence": "Step-wise decomposition, helper columns and visual traces were compared with 'a chat reply with raw code'.",
+      "standing": "match",
+      "explanation": "The states before and after May are the two conditions that the studies compared.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The number of wrong analyses that users report, each confirmed as correct.",
+      "inEvidence": "Errors were easier to find.",
+      "standing": "match",
+      "explanation": "More confirmed error reports with unchanged output is the visible sign of errors that are easier to find.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Visible steps lead users to notice more errors.",
+      "inEvidence": "Visible steps 'made errors easier to find'.",
+      "standing": "match",
+      "explanation": "The effect goes the same way.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "No statement about commercial tools or about a complete detection of errors.",
+      "inEvidence": "Old code generators, prototypes, and a survey in which step formatting helped business users only partly.",
+      "standing": "match",
+      "explanation": "The answer says that users notice more, not that they notice all errors, so the partial help for business users does not change it.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "The users 'probably' notice errors that they did not see before.",
+      "inEvidence": "Moderate grade from four small studies.",
+      "standing": "match",
+      "explanation": "'Probably' fits the moderate grade.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "mixed",
+    "basis": "'Four small within-subjects studies from 2023 to 2025' and 'a 2025 survey'."
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The new display probably explains the extra reports.",
+      "inEvidence": "Within-subjects comparisons in which decomposition 'made errors easier to find'.",
+      "severity": "none",
+      "explanation": "The design compares displays with the same people, and the claim uses causal words, so the cause is supported.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "One group of test users, with a probable explanation.",
+      "inEvidence": "Average effects in small groups.",
+      "severity": "none",
+      "explanation": "The explanation is given as probable for a group and not as certain for one user.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "'probably notice errors'.",
+      "inEvidence": "Errors were easier to find.",
+      "severity": "none",
+      "explanation": "The question keeps the uncertainty in the answer.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "Asks why the reports doubled, and answers with the most probable reason.",
+      "inEvidence": "User studies of displays, not a benchmark across tasks.",
+      "severity": "none",
+      "explanation": "The setup holds the model, the data and the questions constant, and the answer is the cause that the evidence makes most likely.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "One prototype for data analysis.",
+      "inEvidence": "Research prototypes for data analysis.",
+      "severity": "none",
+      "explanation": "The question makes no statement about commercial builders or all AI tools.",
+      "suggestedFix": ""
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "questionKey": "2YDPutX6yVQi",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Results for three frameworks vary by popularity and by the number of conventions. Is 28 of 40 a sound forecast for a framework that is popular and has many conventions?",
+  "inferredObjective": "The player can separate two factors in a small table of results and use the larger one, the conventions, for a forecast.",
+  "givenInformation": [
+    "The same 40 backends were written in each framework, each from one prompt.",
+    "A: popular, minimal, 28 passed.",
+    "B: few users, minimal, 25 passed.",
+    "C: few users, many conventions, 15 passed.",
+    "D: as popular as A, as many conventions as C.",
+    "A colleague expects 28 passes in D."
+  ],
+  "explanationOnly": [
+    "Conventions are implicit, so a prompt and the visible code do not show them to the model.",
+    "The name of the benchmark for generated backends."
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "B and C have equal popularity and differ in conventions, and the passes fall by ten. A and B differ in popularity, and the gap is only three. D has the many conventions of C, so a result well below 28 is the better forecast.",
+  "confidence": 0.93,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "The effect of conventions in a popular framework is similar to the effect in one with few users.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The conventions explain the gap between B and C.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "Popularity decides the result, so D must equal A.", "answer": "C", "removedByText": true, "resolvedBy": "The gap of three between A and B shows a small effect of popularity, against ten for the conventions." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The only comparison that isolates conventions shows a fall from 25 to 15, and D shares those conventions.", "assumptions": ["The effect carries over to a popular framework"], "contradictsScenario": false, "standing": "defensible", "reason": "It uses the largest difference in the given results and the property that D shares with C.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Defaults reduce the amount of code, and less code has fewer places for a fault.", "assumptions": ["The model knows and follows the conventions"], "contradictsScenario": true, "standing": "wrong", "reason": "C has many conventions and the lowest result.", "resolvedBy": "" },
+    { "answer": "C", "argument": "A popular framework has many public examples, and these teach the model the conventions too.", "assumptions": ["Public code removes the full cost of conventions"], "contradictsScenario": false, "standing": "edge-case", "reason": "It needs an interaction that the results do not suggest, because popularity gave only three more passes.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Frequent changes make the knowledge of a model outdated, so a popular framework can suffer.", "assumptions": ["Popular frameworks change more often"], "contradictsScenario": true, "standing": "wrong", "reason": "The popular framework A has the best result, so the reason does not fit the data.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "secondReadWords": ["Your team plans framework D"],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "setup",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "'Your team plans framework D' can mean that the team builds a new framework. The next sentence, 'It is as popular as A', corrects this, because a planned framework has no users.",
+      "recommendation": "Write 'Your team plans to use framework D'."
+    }
+  ],
+  "verdict": "keep"
+}

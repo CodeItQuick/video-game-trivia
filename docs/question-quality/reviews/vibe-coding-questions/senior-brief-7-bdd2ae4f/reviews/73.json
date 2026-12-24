@@ -1,0 +1,51 @@
+{
+  "questionKey": "TZIeCM12nDAE",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Four AI-built systems each passed a test that used every part once with little data. In which system does that pass give the weakest evidence about real use?",
+  "inferredObjective": "The player knows that a single-pass functional test does not show faults that come from many users who change shared data at the same time.",
+  "givenInformation": [
+    "The agents had full requirements.",
+    "The test called each function, rule and page one time.",
+    "The test used a small set of data.",
+    "All four projects passed.",
+    "The answers name the type of each project."
+  ],
+  "explanationOnly": [
+    "The term race condition and the double booking that it causes",
+    "The study or benchmark that built the projects"
+  ],
+  "selectedAnswer": "D",
+  "selectedReason": "A seat booking service has many people who compete for the same seats at the same time. One call for each function never produces that conflict, so double bookings stay hidden. The other three do separate calculations or checks, or show fixed data, so one call shows much more about them.",
+  "confidence": 0.95,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    { "text": "In daily use, several customers of the booking service reserve seats at the same moment.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The checks and the fee rules do not affect each other.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The report page reads the same file in daily use as in the test.", "kind": "stated", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The test is weakest where one example for each rule leaves the most limit values unchecked.", "answer": "C", "removedByText": true, "resolvedBy": "The rules are separate and each was called, so only its limit values stay open. The booking service has the same gap and also shared state." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Real people type strange input, and one call for each check covers only one value of each field.", "assumptions": ["Odd input is the main risk in daily use"], "contradictsScenario": false, "standing": "wrong", "reason": "Each check stands alone and ran one time, so its main behavior is known. No interaction between users is involved.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Thirty charts on one page can be slow or look wrong, and a pass does not prove that the charts are right.", "assumptions": ["The page meets other data later"], "contradictsScenario": true, "standing": "wrong", "reason": "The file is fixed, so the test already saw nearly the same situation as daily use.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Fee rules have limits and rounding, and one example for each rule misses errors that cost money.", "assumptions": ["Many errors sit at limit values"], "contradictsScenario": false, "standing": "wrong", "reason": "The calculator gives the same result for the same input at any load. The untested part is smaller than for a service with shared seats.", "resolvedBy": "" },
+    { "answer": "D", "argument": "The hard part is two buyers for one seat, held seats that expire and a load at the start of a sale. A sequence of single calls touches none of it.", "assumptions": ["Buyers use the service at the same time"], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only project whose normal use differs in kind from the test: many simultaneous writes to shared data.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [
+    { "word": "the least", "decidedBy": "The size of the gap between the conditions of the test and the conditions of daily use", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "setup",
+      "category": "brevity",
+      "severity": "minor",
+      "explanation": "\"Nobody has read the code yet\" does not affect the answer, because the question asks only what the test shows.",
+      "recommendation": "Delete the sentence."
+    }
+  ],
+  "verdict": "keep"
+}

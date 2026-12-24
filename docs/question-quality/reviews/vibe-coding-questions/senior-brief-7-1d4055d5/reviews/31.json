@@ -1,0 +1,85 @@
+{
+  "questionKey": "e54sfRrNk5vz",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Non-coders and developers gave their own tools about the same score. The manager infers that non-coders can release alone. Which extra measurement shows whether that inference holds?",
+  "inferredObjective": "The player knows that a self-rating depends on the ability of the rater to see faults, and can pick a measurement of that ability.",
+  "givenInformation": [
+    "Both groups vibe code small internal tools.",
+    "Each builder rates only their own tool.",
+    "The average ratings are nearly equal.",
+    "The manager concludes that non-coders can release without help from a developer."
+  ],
+  "explanationOnly": [
+    "People with little skill in a field often overrate their own work in that field."
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "A release without help needs a builder who notices what is wrong. Equal self-ratings can hide faults that non-coders do not see. The same faulty tool for both groups measures that ability directly.",
+  "confidence": 0.9,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    {
+      "text": "A builder who releases alone must find the faults of the tool alone.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The ratings come from the builders themselves and not from an independent judge.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The measurement must show whether the equal averages are a reliable statistical result.",
+      "answer": "C",
+      "removedByText": true,
+      "resolvedBy": "The question asks about the conclusion of the manager, which is about release without help and not about the averages."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "Users are independent of the builders, so their opinion removes the bias of a self-rating.",
+      "assumptions": ["A first impression shows the faults that matter at release."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "A first impression covers look and ease of use. It does not show hidden faults such as wrong data or weak access control.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "The same tool with faults gives both groups an equal test, and the result shows whether non-coders can judge a tool before release.",
+      "assumptions": ["Fault finding is the skill that the help of a developer supplies."],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It tests the hidden premise of the conclusion, that a good self-rating from a non-coder means a good tool.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "A larger sample shows whether the near equality is an accident of a small group.",
+      "assumptions": ["The weak point of the conclusion is the sample size."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "More self-ratings repeat the same bias, so the conclusion stays untested.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "An equal build time shows that non-coders work as well as developers with AI.",
+      "assumptions": ["Speed stands for the ability to release safely."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Build time says nothing about the quality of the tool or the need for help.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [],
+  "verdict": "keep"
+}

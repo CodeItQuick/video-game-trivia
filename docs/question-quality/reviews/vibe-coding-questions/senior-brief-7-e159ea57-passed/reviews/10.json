@@ -1,0 +1,36 @@
+{
+  "questionKey": "ZS5AyhfdSOHZ",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Two student groups have equal general cognitive skill but different computer science grades. When both build apps only by prompts, does one group do better?",
+  "inferredObjective": "The player knows that computer science knowledge still helps when an AI writes the code, apart from general ability.",
+  "givenInformation": [
+    "Both groups are large",
+    "General cognitive test results are the same",
+    "Computer science grades differ",
+    "Each student builds from prompts and the AI writes the code"
+  ],
+  "explanationOnly": [],
+  "selectedAnswer": "A",
+  "selectedReason": "Computer science knowledge helps a person to specify, split and check an app, and equal cognitive scores leave that knowledge as the difference.",
+  "confidence": 0.9,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    { "text": "General cognitive skill is equal, so it cannot explain a difference", "kind": "stated", "changesAnswer": false, "resolvedBy": "" },
+    { "text": "Computer science knowledge improves prompts and the check of results", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Grades also reflect subject knowledge and practice in the breakdown of problems, and both help to direct an AI.", "assumptions": ["Subject knowledge carries over to prompts"], "contradictsScenario": false, "standing": "defensible", "reason": "People with this knowledge write more exact requirements and see faults earlier, and the groups differ in it.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Experts can force their own design on the AI and slow it down.", "assumptions": ["Interference costs more than guidance gives"], "contradictsScenario": false, "standing": "edge-case", "reason": "This happens at times, but informed guidance normally helps more than it hurts.", "resolvedBy": "" },
+    { "answer": "C", "argument": "A prompt is plain language, so general reasoning decides its quality.", "assumptions": ["Subject knowledge has no part in a good prompt"], "contradictsScenario": false, "standing": "wrong", "reason": "A prompt for an app needs knowledge of data, states and errors, which a general test does not measure.", "resolvedBy": "" },
+    { "answer": "D", "argument": "The AI writes all the code, so the skill to program no longer separates people.", "assumptions": ["The code is the only part that needs computer science knowledge"], "contradictsScenario": false, "standing": "wrong", "reason": "The person still decides what to request and whether the result is correct.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [
+    { "word": "better", "decidedBy": "The quality of the app that each student gets from the prompts", "isStated": false, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [],
+  "verdict": "keep"
+}

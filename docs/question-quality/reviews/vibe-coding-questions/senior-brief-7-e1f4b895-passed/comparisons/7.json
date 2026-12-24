@@ -1,0 +1,9 @@
+{
+  "questionKey": "WvB0nWj8AwkV",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "Both objectives separate a builder who touches the generated code from builders who see only its output, its errors or a summary. The reviewer adds the strict definition, which is the frame that the question uses for the same distinction. The type conceptual-understanding fits, because the player shows where a definition stops.",
+  "flags": [
+    { "kind": "no-knowledge", "explanation": "The blind reviewer marked the question as answerable without knowledge. The setup gives the test, \"never inspect the generated code\", and only Cem's answer names \"the generated files\". A player can match these words and does not have to think about what a summary or an error message shows.", "suggestedFix": "Describe Cem's contact without the words \"generated files\", for example by the result of his work in the editor, so that the player must decide if it is contact with the code." }
+  ]
+}

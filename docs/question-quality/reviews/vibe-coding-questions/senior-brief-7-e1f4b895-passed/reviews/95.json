@@ -1,0 +1,92 @@
+{
+  "questionKey": "BZwyDSdh3Ab5",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "The test requests must look like real messages of beginners to a debugging helper that already has their code. What does the typical message look like?",
+  "inferredObjective": "The player knows that beginners ask for help in short, vague words, and builds an evaluation set from that and not from expert requests.",
+  "givenInformation": [
+    "The users are students in a first programming course",
+    "The tool attaches the code by itself",
+    "The student types the rest of the request",
+    "Teachers wrote the present test requests",
+    "The new set must match what students will type"
+  ],
+  "explanationOnly": [],
+  "selectedAnswer": "D",
+  "selectedReason": "Beginners often type only 'it does not work' or 'fix this'. They lack the words and the habit for a good fault report, and the attached code lowers their effort more.",
+  "confidence": 0.88,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    {
+      "text": "Beginners usually write short help requests with little detail",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The form of the tool does not force the student to enter the input and the wrong output",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The question asks which request makes the best test of the tool",
+      "answer": "A",
+      "removedByText": true,
+      "resolvedBy": "The setup says that the new requests are like those that the students will type"
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "The student sees the wrong output on the screen, and it is easy to copy that into the request.",
+      "assumptions": ["Students learned to report input and output"],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "This is the report of a trained person. Beginners give such a precise pair less often than a vague complaint.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "A beginner cannot tell which details matter, so the message contains everything.",
+      "assumptions": ["Students are willing to type a long text"],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "It occurs, but most students do not type a long text when the tool already has the code.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "Beginners do not know the vocabulary, so an explanation of the goal contains wrong terms.",
+      "assumptions": ["Students explain the goal at length"],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Wrong terms are realistic, but a long explanation of the goal is not the usual message.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "The code is already there, so the student adds a few words and expects the tool to find the rest.",
+      "assumptions": ["Beginners behave as in other help channels"],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It agrees with the known behavior of beginners who ask for help, and with the automatic attachment of the code.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [
+    {
+      "word": "most common",
+      "decidedBy": "The frequency of each kind of request among the students who will use the tool",
+      "isStated": true,
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [],
+  "verdict": "keep"
+}

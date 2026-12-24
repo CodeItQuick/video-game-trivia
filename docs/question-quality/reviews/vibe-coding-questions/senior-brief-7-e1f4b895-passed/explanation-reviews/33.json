@@ -1,0 +1,15 @@
+{
+  "explanationKey": "k9gMm01UZXUs",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "b",
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"Another computer can show your order only if the order left your browser and was stored\" makes the view on the second computer the proof.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The cart, the order number, the digits of the card number, the smooth pages and the thank-you message all appear in the setup or the answers.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It gives the mechanism, because data in one browser cannot reach another computer without storage outside that browser.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A player who trusted the new number for each order learns that a browser can \"create an order number\" in a shop that has only pages.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The technical argument stands without a study. The benchmark and the platform study support only the reason why the check matters, and their sentences match the claim.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "Both sources carry the year 2026, and the six platforms are named as the sample. The check with a second computer does not depend on a model version.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "\"Smooth pages and a thank-you message do not show that an order exists\" tells a player not to accept a built shop on its looks.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup says that the order came from your laptop and that nobody read the code. What a browser can store or calculate is knowledge of the subject.", "suggestedFix": "" }
+  ]
+}

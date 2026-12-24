@@ -1,0 +1,15 @@
+{
+  "explanationKey": "rCxKDZJjnBIr",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "b",
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "It states the marked result: \"the faults are not special to one tool, and a second builder probably brings such faults too.\" The sentence about colors \"that no prompt names\" ends with \"weak contrast can appear in any part\", so it does not support the answer about poorly described parts.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It discusses the second builder, weak contrast, sizes, prompts and faults only in the code, which are all in the setup or the answers. The tested sites and tools are presented as research, and no answer has a letter or a position.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It gives evidence from several tools: ChatGPT-built sites, three website builders and five design tools all had such problems. This shows why a change of builder does not remove the faults.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A player who blamed poorly described parts reads that \"a clear description of a page does not remove them all\", with the reason that the builder chooses colors and sizes that the prompts do not name, in any part of the site.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The findings have years and counts and match the evidence. The conclusions are marked with \"So\", \"probably\" and \"The author also expects\", and the advice about time for repairs does not read as a study result.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It gives the years 2024 and 2025, ChatGPT as the tool, the 88 developers, and the small numbers of three builders and five design tools. The word \"probably\" keeps the conclusion within them. The omitted 2026 result points the same way and changes nothing for the player.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The last sentence gives a direct action: \"Keep time for the check and the repairs after a change of tool.\"", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup gives the first faults, the same prompts and the different builder, and the question gives the same check. That the builder chooses unnamed colors and sizes is knowledge of such tools, not a new fact about this team.", "suggestedFix": "" }
+  ]
+}

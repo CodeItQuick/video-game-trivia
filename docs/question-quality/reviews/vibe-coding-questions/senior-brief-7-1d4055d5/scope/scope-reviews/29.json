@@ -1,0 +1,20 @@
+{
+  "questionKey": "gAwZIrUNu34t",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    { "aspect": "population", "inQuestion": "Students from outside computer science", "inEvidence": "50 learners, 36 non-major students and the people of a 2023 experiment", "standing": "match", "explanation": "'Outside computer science' agrees with 'non-major students' and with learners without programming knowledge.", "suggestedFix": "" },
+    { "aspect": "conditions", "inQuestion": "Each student builds a small web app with ChatGPT, and the entry task comes before the course", "inEvidence": "Development of software with ChatGPT, with a score that predicted who could do it", "standing": "match", "explanation": "The tool and the activity are the studied ones, and an earlier measure is used to predict later success.", "suggestedFix": "" },
+    { "aspect": "outcome", "inQuestion": "The skill to split work into small ordered steps shows who is likely to fail", "inEvidence": "'The ability to break a task into parts predicts success', measured with a computational thinking score", "standing": "match", "explanation": "The entry task asks for the ability that the claim names. The studies used a score and not this short task, but the question asks only which task fits the goal best.", "suggestedFix": "" },
+    { "aspect": "direction", "inQuestion": "Weak decomposition points to likely failure", "inEvidence": "Stronger decomposition predicts success", "standing": "match", "explanation": "The question uses the same relation from its low end.", "suggestedFix": "" },
+    { "aspect": "limits", "inQuestion": "The other tasks measure communication, earlier ChatGPT use and knowledge of users", "inEvidence": "Technical expertise, and not AI familiarity or communication skill, predicted success. The authors call the 2023 experiment limited", "standing": "match", "explanation": "The limits do not favor another option. The boundary speaks against the hobby task and the earlier chats, and no option tests technical expertise directly.", "suggestedFix": "" },
+    { "aspect": "certainty", "inQuestion": "Find students who are 'likely to fail', with a task that 'fits the goal'", "inEvidence": "Moderate grade, 'predicts success'", "standing": "match", "explanation": "'Likely' and 'fits' keep the prediction at the level of the evidence.", "suggestedFix": "" }
+  ],
+  "design": { "kind": "mixed", "basis": "'A 2023 experiment with ChatGPT', 'a 2024 quasi-experiment with 50 learners' and 'a 2025 study of 36 non-major students' in which expertise 'predicted success'" },
+  "overstatements": [
+    { "kind": "cause", "inQuestion": "The entry task finds students who are likely to fail", "inEvidence": "A score that predicted success", "severity": "none", "explanation": "The question uses the skill as a predictor. It does not say that training in the skill produces success.", "suggestedFix": "" },
+    { "kind": "individual", "inQuestion": "Selection of students who are 'likely' to fail without a coach", "inEvidence": "Prediction across groups of learners", "severity": "none", "explanation": "The selection rests on likelihood for each student and declares no certain failure.", "suggestedFix": "" },
+    { "kind": "likelihood", "inQuestion": "'Likely to fail'", "inEvidence": "'Predicts success'", "severity": "none", "explanation": "Both are statements of probability.", "suggestedFix": "" },
+    { "kind": "diagnosis", "inQuestion": "The task runs before any app exists", "inEvidence": "Predictors of success in learner studies", "severity": "none", "explanation": "The question looks forward and explains no failed app.", "suggestedFix": "" },
+    { "kind": "generalization", "inQuestion": "Non-computer-science students with ChatGPT", "inEvidence": "Non-major students and learners with ChatGPT", "severity": "none", "explanation": "The tool and the type of student are both named as in the evidence, so nothing is extended.", "suggestedFix": "" }
+  ]
+}

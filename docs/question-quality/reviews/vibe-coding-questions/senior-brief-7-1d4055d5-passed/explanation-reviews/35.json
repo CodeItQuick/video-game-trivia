@@ -1,0 +1,15 @@
+{
+  "explanationKey": "hU+CK059XrMe",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "b",
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "It says that 'game rules and ending conditions were the hardest parts' and that the check one move before the end 'uses the rules of the move and also the ending condition'. Both support the marked situation.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It discusses the four displayed situations: near the end, the start, the middle with many pieces, and the very large board. Spec2Game appears as a finding and not as a part of the scenario.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It gives two reasons: endings are among the parts that models get wrong most, and a check near the end reaches the move rules and the ending together.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "For the middle position it says 'Many pieces in the middle look like the hardest case, and a wrong decision about the winner stays hidden there.' A player who picked it learns what the check misses.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The first two sentences name Spec2Game and report its result. The sentences about each loaded situation describe what the check exercises, and they do not read as results of the benchmark.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It gives the benchmark, the 14 models, the 3,330 projects and the year 2026. The other benchmarks in the boundary point in the same direction and do not change the choice.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns to aim a single check at the ending, and that 'One check does not prove that a game is correct.'", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup already gives the single check, the few moves and the comparison with the written rules. The explanation adds only knowledge about games and a finding.", "suggestedFix": "" }
+  ]
+}

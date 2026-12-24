@@ -1,0 +1,39 @@
+{
+  "questionKey": "6o+X9UbJO+S6",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Two success rates from different years come from different sets of tasks. Which objection explains why they do not prove that the models improved by that factor?",
+  "inferredObjective": "The player sees that success rates from different task types are not comparable as a measure of progress.",
+  "givenInformation": [
+    "2025: leading models, 153 cloud templates, about 25 percent worked at the first attempt",
+    "2026: new leading models, 136 Docker and Kubernetes tasks, about 65 percent worked at the first attempt",
+    "The colleague claims that the leading models became more than twice as good at deployment files"
+  ],
+  "explanationOnly": [
+    "Names of the benchmarks",
+    "Cloud templates often fail because of permissions and dependencies between resources"
+  ],
+  "selectedAnswer": "D",
+  "selectedReason": "The models and the kind of task both changed, so the higher rate can come from easier tasks. That breaks the inference of the colleague directly.",
+  "confidence": 0.96,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "The two tests used different kinds of files", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "Cloud templates and container files can differ in difficulty for a model", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "A gap of 40 points on more than 130 tasks in each test is too large for chance", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The claim is about the progress of one model", "answer": "B", "removedByText": true, "resolvedBy": "The colleague speaks of \"the leading models\" as a group" }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "A failure rate of 35 percent is too high to call the models good.", "assumptions": ["The claim is about reliability"], "contradictsScenario": true, "standing": "wrong", "reason": "The claim is about relative improvement, and a high remaining failure rate is compatible with it.", "resolvedBy": "" },
+    { "answer": "B", "argument": "A change of models between the tests means that no model was measured two times.", "assumptions": ["Progress needs the same model in both tests"], "contradictsScenario": true, "standing": "wrong", "reason": "The claim compares the leading models of two years, so different models are what the comparison needs.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Small samples give uncertain rates, and the second sample is smaller.", "assumptions": ["The samples are small in relation to the gap"], "contradictsScenario": true, "standing": "wrong", "reason": "The sampling error of each rate is about 4 points, and the gap is about 40 points.", "resolvedBy": "" },
+    { "answer": "D", "argument": "The task type changed together with the models, so the gain cannot be assigned to the models.", "assumptions": ["Task types can differ in difficulty"], "contradictsScenario": false, "standing": "defensible", "reason": "It names a second changed factor that can produce the same numbers without any progress.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [],
+  "verdict": "keep"
+}

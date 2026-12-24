@@ -1,0 +1,15 @@
+{
+  "explanationKey": "o7XkGpRbwiG6",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "a",
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "Women 'used generative AI less than men for coding', and for brainstorming 'the gap was minimal or reversed'. This matches less use for coding and about equal use for brainstorming.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It stays with coding, brainstorming and the same tools for each person. Prototyping, API integration and market research appear only as parts of the finding.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "The expected pattern rests on a measured pattern at a comparable event, split by the same two kinds of task. The text says openly that the data 'gives no cause'.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "For the player who expected less use everywhere it says: 'A gap in both kinds of task does not fit, because the gap in brainstorming was minimal or reversed.'", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The finding has its source and year, and the general statement about equal tools starts with 'So' and uses 'likely'. The text refuses a claim about causes or about who built more.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It names one large hackathon in 2025 and says that the data is 'self-reported use' and not build results. These are the limits that change how a player uses the pattern.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns to expect that the same tools for each person do not by themselves give equal use for coding.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup gives the past division of work, the equal tools and the survey on two kinds of task. The explanation adds no fact about this hackathon.", "suggestedFix": "" }
+  ]
+}

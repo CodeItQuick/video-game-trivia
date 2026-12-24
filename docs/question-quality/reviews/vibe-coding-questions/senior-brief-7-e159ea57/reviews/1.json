@@ -1,0 +1,36 @@
+{
+  "questionKey": "d5FYMD3G7phy",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "An agent passed 90 percent of API tests when it could choose its own structure. Does the pass rate rise, fall or stay when it must also follow layers, PostgreSQL and an ORM, and why?",
+  "inferredObjective": "The player knows that structural and data-layer constraints lower the functional correctness of agent-written backends, mostly through data access faults.",
+  "givenInformation": [
+    "With API descriptions alone, 90 percent of the API tests passed",
+    "The new backends are similar but need layers, PostgreSQL and an object-relational mapper",
+    "The tests check the responses only"
+  ],
+  "explanationOnly": [],
+  "selectedAnswer": "C",
+  "selectedReason": "Extra constraints add places to fail, and the mapper and a real database bring wrong queries, mappings and sessions that show up as wrong responses.",
+  "confidence": 0.8,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    { "text": "The API tests examine responses and not the code structure", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "Faults in queries and mappings change the API responses", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "Without rules, the agent picks a simpler stack that it handles well", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The tests also check that the company rules are followed", "answer": "B", "removedByText": true, "resolvedBy": "The setup says that the same kind of API tests checks the responses" }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Clear rules shrink the search space, and a specified stack removes unsuitable picks.", "assumptions": ["Free choice was the main source of the failed 10 percent"], "contradictsScenario": false, "standing": "wrong", "reason": "The agent already reached 90 percent with free choice, and each rule is one more requirement to satisfy without a direct gain in responses.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Agents often put code in the wrong layer, so a stricter target gives more failures.", "assumptions": ["The tests inspect the layers"], "contradictsScenario": true, "standing": "wrong", "reason": "Response tests cannot see in which layer the code is.", "resolvedBy": "" },
+    { "answer": "C", "argument": "A required relational database and mapper force relations, transactions and queries that the agent often gets wrong, and those faults reach the responses.", "assumptions": ["Data access is harder for the agent under the required stack"], "contradictsScenario": false, "standing": "defensible", "reason": "It gives a mechanism that response tests can detect and that practitioners see often.", "resolvedBy": "" },
+    { "answer": "D", "argument": "The contract of the API is the same, so an ideal implementation gives identical responses under any structure.", "assumptions": ["The agent implements the structure without additional faults"], "contradictsScenario": false, "standing": "wrong", "reason": "The rules also set the database and mapper, and an agent does not implement added constraints without faults.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [],
+  "verdict": "keep"
+}

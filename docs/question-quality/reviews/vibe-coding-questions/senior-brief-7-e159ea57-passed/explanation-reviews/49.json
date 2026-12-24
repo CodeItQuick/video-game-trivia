@@ -1,0 +1,15 @@
+{
+  "explanationKey": "lV+tk243enP8",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "a",
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"help with the edit fits these students\" is the marked plan, and \"struggled to write working prompts and also to edit them\" supports its reason.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The failed test, the easier problems, the same prompt again and the fit to the skill level are all in the displayed text. The 120 coders and the course of 900 students are findings.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "The reason is that beginners had difficulty with the edit as well as with the first prompt, \"for problems at their own skill level\".", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "For a player who trusts the failed test, the text says that students struggled to edit prompts and left out key details, \"So a failed test does not make the edit easy\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "\"The studies measured the difficulty and not the effect of help\" marks the advice as a conclusion of the author. The reported numbers agree with the evidence.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It names the population (beginning coders, students of a course), both years and the untested effect of help. The names of the models are absent, but the years already show the age of the results, and the scenario has the same type of student.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns to support the edit of the prompt and to \"watch if your help works\".", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "\"the problems already fit the skill of the students\" repeats the setup sentence \"The problems fit their skill level\". The absent details come from the reported course and from the wrong programs in the setup.", "suggestedFix": "" }
+  ]
+}

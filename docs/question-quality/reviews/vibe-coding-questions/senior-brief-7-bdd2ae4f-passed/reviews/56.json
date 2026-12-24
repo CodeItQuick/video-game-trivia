@@ -1,0 +1,50 @@
+{
+  "questionKey": "UHJ49mnxorP/",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Four statements are based on a survey about how people check AI-written code. Which one claims something that the survey results do not support?",
+  "inferredObjective": "The player can separate a link that a survey reports (trust with confidence) from a link that it does not report (trust with the way of checking).",
+  "givenInformation": [
+    "Most of the surveyed researchers only run the code that the AI tool writes.",
+    "Few of them write automated tests.",
+    "More trust in the tool and in their own skill goes with more confidence in the check.",
+    "Confidence has no link with the way they check."
+  ],
+  "explanationOnly": [
+    "The name and the size of the survey",
+    "The statistical method behind each link"
+  ],
+  "selectedAnswer": "D",
+  "selectedReason": "The survey links trust to confidence, and it finds no link between confidence and the way of checking. It reports nothing about trust and the way of checking, so D adds a link. A, B and C each follow from the missing link between confidence and method, together with the fact that most authors only run the code.",
+  "confidence": 0.95,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "The setup gives all the links that the survey reports, so a link that it omits is unsupported.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The authors are the surveyed researchers who produce code with the tool.", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" },
+    { "text": "No link between confidence and method means about equal confidence for each method.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "A result of no link is only absence of evidence, so a claim of about equal confidence goes too far.", "answer": "B", "removedByText": true, "resolvedBy": "The setup states flatly that confidence has no link with the way of checking, and B repeats that for one way." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The survey does not describe the very sure authors as a separate group, so a claim about their checks is an inference.", "assumptions": ["Some very sure authors could all use strong checks"], "contradictsScenario": true, "standing": "wrong", "reason": "Few authors write tests and confidence is unrelated to method, so very sure authors include people with weak checks. The claim stays inside the results.", "resolvedBy": "" },
+    { "answer": "B", "argument": "A missing link in a sample does not prove equal confidence, and few authors write tests, so the comparison is weak.", "assumptions": ["The statement of no link is only a failure to detect one"], "contradictsScenario": true, "standing": "wrong", "reason": "The setup says that confidence has no link with the method. About as sure is the same statement for the group with tests.", "resolvedBy": "" },
+    { "answer": "C", "argument": "The survey gives no count of authors who only run the code and feel sure.", "assumptions": ["Possibility needs a direct count"], "contradictsScenario": true, "standing": "wrong", "reason": "The claim is only that they can feel sure. This follows because the method has no link with confidence.", "resolvedBy": "" },
+    { "answer": "D", "argument": "It joins trust and weaker checks, a pair that the survey never relates. The only path between them goes through confidence, which has no link with the method.", "assumptions": ["The setup lists the relevant links"], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only statement that needs a result that the setup does not give.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [
+    { "word": "further than", "decidedBy": "Whether the statement follows from the listed results", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": ["Authors who trust the tool"],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "setup",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "The first sentence speaks of \"researchers\", and the third sentence and the answers speak of \"Authors\". The player must work out that both words name the same people.",
+      "recommendation": "Use \"researchers\" in the setup and in the four answers."
+    }
+  ],
+  "verdict": "keep"
+}

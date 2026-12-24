@@ -1,0 +1,127 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "senior.ts",
+  "seed": "1798126787435",
+  "questions": [
+    {
+      "position": 56,
+      "questionKey": "UHJ49mnxorP/",
+      "setup": "A survey asked researchers how they check code that an AI tool writes. Most of them only run it, and few write automated tests. Authors who trust the tool and their own skill more are also more sure of their check. How sure they are has no link with the way they check.",
+      "question": "Which conclusion of a colleague goes further than these survey results?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Authors who feel very sure did not always check in a strong way"
+        },
+        {
+          "label": "B",
+          "text": "Authors with automated tests are about as sure as the other authors"
+        },
+        {
+          "label": "C",
+          "text": "Authors who only run the code can feel sure of their check"
+        },
+        {
+          "label": "D",
+          "text": "Authors who trust the tool more choose weaker ways to check"
+        }
+      ]
+    },
+    {
+      "position": 58,
+      "questionKey": "l+QkBHwdMi+z",
+      "setup": "A class of beginners repaired 20 short programs with compiler errors in 60 minutes. These beginners could usually say what was wrong, and most of their time went to the choice of a change. A second class at the same level now gets the same programs. In place of each compiler message, it sees a correct explanation by GPT-4 in plain words. The explanation says what the error means, and it suggests no change.",
+      "question": "How much time do you plan for the repairs of the second class, compared with the first?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Less time, because plain words show the cause of an error sooner"
+        },
+        {
+          "label": "B",
+          "text": "More time, because the explanations are longer than the compiler messages"
+        },
+        {
+          "label": "C",
+          "text": "Less time, because the beginners need fewer attempts for each repair"
+        },
+        {
+          "label": "D",
+          "text": "The same time, because a clearer error still leaves the repair to find"
+        }
+      ]
+    },
+    {
+      "position": 73,
+      "questionKey": "TZIeCM12nDAE",
+      "setup": "AI agents built four projects from full requirements. For each project, a test then called each function, rule and page one time with a small set of data. All four projects passed. Nobody has read the code yet.",
+      "question": "For which project does this test say the least about how it will work in daily use?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "A tax form with 30 separate input checks"
+        },
+        {
+          "label": "B",
+          "text": "A report page with 30 charts from one fixed file"
+        },
+        {
+          "label": "C",
+          "text": "A loan calculator with 30 separate fee rules"
+        },
+        {
+          "label": "D",
+          "text": "A seat booking service for 30 theaters"
+        }
+      ]
+    },
+    {
+      "position": 80,
+      "questionKey": "uquGxxShowHg",
+      "setup": "It is early 2026. Your company vibe codes an order system: people describe it to an AI model and accept the code with little review. Published studies of vibe coding guide your plan where they exist. You can pay for one measurement of your own.",
+      "question": "Which measurement covers a question that the published studies mostly leave open?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The hours for each change in the second year"
+        },
+        {
+          "label": "B",
+          "text": "The hours to try three versions of one screen"
+        },
+        {
+          "label": "C",
+          "text": "The hours from the first prompt to a working prototype"
+        },
+        {
+          "label": "D",
+          "text": "The hours to build each screen from a finished design"
+        }
+      ]
+    },
+    {
+      "position": 91,
+      "questionKey": "B6ArzFpLN0De",
+      "setup": "Two similar groups of sales staff without SQL knowledge looked for errors in generated database queries. The first group saw the SQL text and the result, and it found about half of the errors. The second group also saw each query as steps in everyday words, and it found most of them. Your manager says: \"The second group has learned to check queries. Next month it can work without the steps.\"",
+      "question": "Which missing result does your manager need to support this plan?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The share of errors that database experts find with the steps"
+        },
+        {
+          "label": "B",
+          "text": "The share of errors that the first group finds when it also gets the steps"
+        },
+        {
+          "label": "C",
+          "text": "The share of errors that the second group finds with SQL text and result"
+        },
+        {
+          "label": "D",
+          "text": "The share of errors that the second group finds with the steps after more practice"
+        }
+      ]
+    }
+  ]
+}

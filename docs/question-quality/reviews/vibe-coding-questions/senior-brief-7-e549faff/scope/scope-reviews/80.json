@@ -1,0 +1,100 @@
+{
+  "questionKey": "tZPbepaZaBbV",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Vibe coded order systems that a company runs in production.",
+      "inEvidence": "Vibe coding in prototypes, user-interface work, and \"production, data-intensive and safety-critical use\".",
+      "standing": "match",
+      "explanation": "An order system that lives for five years is a production use, which the claim names.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "Code accepted with little review, then new features for five years.",
+      "inEvidence": "Production use, \"where maintainability evidence remains limited\".",
+      "standing": "match",
+      "explanation": "The long period of later features is the maintenance situation for which the claim says that evidence is thin.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The hours for each change in the second year say more about later cost than first-release hours, a release-day quality score or outages.",
+      "inEvidence": "Where evidence exists: strong for prototypes, weak for production and maintainability.",
+      "standing": "wider",
+      "explanation": "The claim separates early evidence from maintainability evidence, but it does not compare measures of maintainability. The missing fact is that the effort for later changes shows later cost better than a code quality score at release. The boundary says that the claim \"describes where evidence exists\".",
+      "suggestedFix": "Ask which gap the reports on first releases leave for this plan, with the answer that they do not show the effort for later changes, or add a claim that compares measures of maintenance effort."
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Evidence from the first release does not settle the cost of later features.",
+      "inEvidence": "Evidence is strongest for prototypes and weakest for production use.",
+      "standing": "match",
+      "explanation": "Both say that early results leave the later period open. No opposite effect is stated.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The question gives no failure rate and does not say that vibe coded systems cost more later.",
+      "inEvidence": "\"Not a measured failure rate\".",
+      "standing": "match",
+      "explanation": "The question stays neutral on the result of the report, so it respects this limit.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "One of four reports \"says most\" about the budget.",
+      "inEvidence": "Moderate grade, from a review of sources and a survey with interviews.",
+      "standing": "match",
+      "explanation": "\"Says most\" is a relative judgment, and it does not promise that three systems give a sure forecast.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "observational",
+    "basis": "\"A multivocal review of 28 peer-reviewed and 19 grey sources\" and a \"mixed-methods study of 85 surveyed users and 39 interviews\"."
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "No effect of vibe coding on cost is stated.",
+      "inEvidence": "A description of where evidence exists.",
+      "severity": "none",
+      "explanation": "The question selects a report and names no cause.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "A report on three systems informs the plan of one company.",
+      "inEvidence": "Findings about a body of sources and users.",
+      "severity": "none",
+      "explanation": "The question asks for the most informative report, and not for a certain result for this company.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "No frequency of budget overruns is given.",
+      "inEvidence": "No measured failure rate.",
+      "severity": "none",
+      "explanation": "Nothing in the question turns a likely result into a certain one.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "No failed system is explained.",
+      "inEvidence": "No benchmark is part of the claim.",
+      "severity": "none",
+      "explanation": "The question is about future cost and has no failure to diagnose.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "Order systems of a company, with no named tool.",
+      "inEvidence": "47 sources and a user study across vibe coding in general.",
+      "severity": "none",
+      "explanation": "The claim is about vibe coding as a whole and names production use, so no single tool is stretched.",
+      "suggestedFix": ""
+    }
+  ]
+}

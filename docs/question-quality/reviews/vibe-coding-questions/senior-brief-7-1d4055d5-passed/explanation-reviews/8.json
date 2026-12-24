@@ -1,0 +1,15 @@
+{
+  "explanationKey": "3uuvZocDVoFo",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "b",
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"So the test supports work by a developer\" is the marked answer, and the higher success of the developers has the right direction.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The 89 tools, the 29 failed requests and the shared platform match the setup. The figures 71.47 and 88.99 are presented as the study that the numbers follow.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It derives the answer from the counts: with 89 working tools, \"at least 18 of the 29 failed requests are possible for a developer as they are written\". The subtraction 89 minus 71 is correct.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A player who blames vague requests reads that the test \"does not point to missing details\", because the developers worked from the same requests.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The reasoning is about the test in the setup. The study comes last, only with its two measured rates, and no advice is credited to it.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It names one 2025 study, GPT-4o and prompts from non-technical users. The type of platform and the 14.55 percent of another platform do not change the reading of this test.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns where to put the time for the failed requests, and that a factor which was equal in both tests cannot explain the difference.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "\"The same requests and the same platform\" repeats the setup. The number 18 is calculated from given numbers and is not a new fact.", "suggestedFix": "" }
+  ]
+}

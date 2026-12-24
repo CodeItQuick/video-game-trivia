@@ -1,0 +1,15 @@
+{
+  "explanationKey": "ssIsJDKfyY41",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "a",
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "The best pair passed only 27.8 percent of the test cases, so the leading agent also fails most tests, as the marked answer says.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It treats the change to the leading agent, the corrections during the run, the common type of website and the special description. Each one is in the setup or in an answer.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "The benchmark matches the task in the setup: whole websites from scratch, checked with functional tests. The low rate of the best pair shows that the difficulty is not specific to a weaker agent.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "It accepts that corrections during the run are a good reason for hope, and then answers that 'the best pair still failed most tests'.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "Both rates are tied to named benchmarks and agree with the evidence. The statement that a change of agent was 'no way around the failures' follows after 'So' and is limited to 'that time'.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "The year 2025 is given, and 'Newer agents have other rates' tells the player not to apply the numbers to present agents. That is the limit with the most effect here.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns that a move to the top agent does not by itself repair a task that is too large for one run, and that the rates change with time.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The date, the ranks of the agents, the single run and the functional tests are in the setup. Only benchmark findings are new.", "suggestedFix": "" }
+  ]
+}

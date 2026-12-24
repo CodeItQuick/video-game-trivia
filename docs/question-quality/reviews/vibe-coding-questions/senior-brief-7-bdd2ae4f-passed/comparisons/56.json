@@ -1,0 +1,13 @@
+{
+  "questionKey": "UHJ49mnxorP/",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "Both objectives ask the player to separate what the survey shows about confidence from an unsupported claim about the choice of a check. The reviewer names the two links more exactly, but the task is the same, and the text tests it. The type evidence-interpretation fits, because the setup shows a result and the player says which conclusion goes past it.",
+  "flags": [
+    {
+      "kind": "no-knowledge",
+      "explanation": "The reviewer marked the question as answerable without knowledge. The setup gives each link, such as \"How sure they are has no link with the way they check\", and general logic then shows that only \"Authors who trust the tool more choose weaker ways to check\" adds a link. No knowledge of software work is necessary.",
+      "suggestedFix": "Give the raw pattern of the survey in place of the stated missing link, so that the player must interpret it. If the question must stay a pure reasoning task, state in the written objective that it tests inference from a shown result."
+    }
+  ]
+}

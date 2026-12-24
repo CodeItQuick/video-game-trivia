@@ -1,0 +1,97 @@
+{
+  "questionKey": "+OhDuCkmGG6k",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "A group of people who build a web app with ChatGPT in 2024",
+      "inEvidence": "26 participants with ChatGPT in one 2024 study",
+      "standing": "match",
+      "explanation": "The tool, the year and the activity are the same.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "A complex web app, and one unhelpful reply after another",
+      "inEvidence": "\"Persistent unhelpful responses\" in \"a complex web task\"",
+      "standing": "match",
+      "explanation": "A row of unhelpful replies is what \"persistent\" means. The other sources and the incomplete app are details of the case.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "What most of these people do \"next\", directly after the unhelpful replies",
+      "inEvidence": "If participants abandoned ChatGPT during the task: 17 of 26 did",
+      "standing": "wider",
+      "explanation": "The study counted abandonment at some point in the task. The claim does not report the next step after an unhelpful reply. A person can first rewrite the request and abandon ChatGPT later, so the word \"next\" says more than the count.",
+      "suggestedFix": "Change the question to \"How do you expect the work with ChatGPT to end for most of these people?\""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Unhelpful replies lead to the end of the use of ChatGPT",
+      "inEvidence": "Unhelpful responses \"drive builders to give up\" and raised the likelihood by a factor of 11",
+      "standing": "match",
+      "explanation": "More unhelpful replies go with more abandonment in both.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "\"It is 2024\", ChatGPT",
+      "inEvidence": "\"One 2024 study with ChatGPT of that year\"",
+      "standing": "match",
+      "explanation": "The setup carries the only limit that the boundary gives.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "\"What do you expect most of these people\"",
+      "inEvidence": "17 of 26 of all participants, and a likelihood 11 times as high after unhelpful responses",
+      "standing": "match",
+      "explanation": "A majority of all participants gave up, so a majority is a fair expectation for the people with the most unhelpful replies.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": { "kind": "observational", "basis": "\"17 of 26 participants abandoned ChatGPT in a complex web task\" and \"raised the likelihood of abandonment\". The words report what participants did and name no assigned condition" },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The setup gives the unhelpful replies, and the answer gives the expected behavior",
+      "inEvidence": "A raised likelihood of abandonment after unhelpful responses",
+      "severity": "none",
+      "explanation": "The question predicts behavior for a group with a known property. It contains no \"because\" and no change that a player makes.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "\"most of these people\"",
+      "inEvidence": "A count in a group of 26",
+      "severity": "none",
+      "explanation": "The question stays at the level of the group.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "\"expect most\"",
+      "inEvidence": "17 of 26, and a factor of 11",
+      "severity": "none",
+      "explanation": "\"Most\" leaves room for the people who continue.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "No failure of a system is explained",
+      "inEvidence": "Behavior of participants",
+      "severity": "none",
+      "explanation": "The question is about people and does not use a benchmark difference.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "ChatGPT in 2024",
+      "inEvidence": "ChatGPT of 2024",
+      "severity": "none",
+      "explanation": "The question names the same tool and the same year, so it does not extend to other tools.",
+      "suggestedFix": ""
+    }
+  ]
+}

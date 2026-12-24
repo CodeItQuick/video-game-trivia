@@ -1,0 +1,15 @@
+{
+  "explanationKey": "8ZFq3oFVkUS+",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "b",
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "It opens with \"Expect better results from the group with high grades\" and keeps that direction: \"higher achievement went with better results\".", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It speaks of the displayed groups, their equal cognitive skills and the AI that writes the code. The 100 students and the writing skill result are presented as study facts, not as parts of the scenario.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It gives the reason: achievement \"stayed significant after the researchers controlled for general cognitive skills\", so \"the grades hold information that the cognitive tests do not hold\".", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A player who relied on equal cognitive skills reads \"Equal cognitive skills do not make the groups equal\", directly after the controlled result that shows why.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The findings are attributed to the preregistered study, \"So\" starts the deduction from them, and the advice has the label \"The conclusion of the author\". The findings match the evidence.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It names the year, the \"100 tertiary students\" and the environment that \"mirrors commercial tools\". It also says that the study \"shows a prediction and not a cause\".", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The last sentence gives a usable lesson: \"do not treat computer science knowledge as unnecessary because an AI writes the code\".", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup already gives the equal cognitive results, the different grades and the AI that writes the code. The explanation adds only research findings.", "suggestedFix": "" }
+  ]
+}

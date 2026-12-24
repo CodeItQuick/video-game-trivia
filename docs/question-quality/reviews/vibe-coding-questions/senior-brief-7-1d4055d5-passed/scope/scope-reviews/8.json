@@ -1,0 +1,100 @@
+{
+  "questionKey": "Qo4EjC4KNP17",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Requests from office staff, with code from GPT-4o and from developers.",
+      "inEvidence": "'real prompts from non-technical users', with GPT-4o against 'humans'.",
+      "standing": "match",
+      "explanation": "Office staff are an example of non-technical users, and the model is the same. The claim says 'humans' and does not say that they were developers, but people who write and deploy working code do the work of a developer.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "A platform deploys the code automatically, and both sides get the same requests on the same platform.",
+      "inEvidence": "'with deployment abstracted away', on a function-as-a-service platform.",
+      "standing": "match",
+      "explanation": "The automatic deployment and the shared set of requests repeat the setting of the study.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The number of tools that work: 71 of 100 against 89 of 100.",
+      "inEvidence": "Working code for '71.47 percent' of the prompts against '88.99 percent for humans'.",
+      "standing": "match",
+      "explanation": "The measure is the same and the numbers are rounded. With these numbers, at least 18 of the 29 failed requests worked for the developers, so the total supports the choice for the 29 also.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Developers get more of the requests to work than GPT-4o.",
+      "inEvidence": "Humans have the higher rate.",
+      "standing": "match",
+      "explanation": "The answer sends the work to the side with the higher rate.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "GPT-4o, one platform and one set of requests.",
+      "inEvidence": "'One 2025 study with GPT-4o on a function-as-a-service platform'.",
+      "standing": "match",
+      "explanation": "The setup and the answer name GPT-4o. A player learns nothing about a later model or about code that a developer writes with the help of an AI tool.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "'Which work on the 29 requests does the test with the developers support?'",
+      "inEvidence": "Grade moderate, one study.",
+      "standing": "match",
+      "explanation": "The question asks what one test supports and does not promise that a developer completes all 29. The claim has no test of repeated runs, of more detailed requests or of a deployment repair.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "benchmark",
+    "basis": "GPT-4o, humans and an existing LLM app platform scored 'on the same prompts' by the percent of working code"
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The test with the developers supports work by a developer.",
+      "inEvidence": "Two success rates on the same prompts.",
+      "severity": "none",
+      "explanation": "The question uses the difference between the rates as support for a choice and names no cause for the difference.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "The 29 failed requests go to a developer as a set.",
+      "inEvidence": "Success rates over all prompts.",
+      "severity": "none",
+      "explanation": "The question does not say that one specific request will work. The numbers in the setup make most of the 29 solvable by a developer.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "89 of 100 tools from the developers worked.",
+      "inEvidence": "'88.99 percent for humans'",
+      "severity": "none",
+      "explanation": "The setup shows that the developers also had failures, so their success is not stated as certain.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "No reason is given for the 29 failures of GPT-4o.",
+      "inEvidence": "A difference in success rate across the prompts.",
+      "severity": "none",
+      "explanation": "The answer selects who does the work next. It does not explain why a specific request failed.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "'Give the requests to a developer without GPT-4o'",
+      "inEvidence": "GPT-4o in one 2025 study.",
+      "severity": "none",
+      "explanation": "The answer names the model that was tested and does not extend the result to all models.",
+      "suggestedFix": ""
+    }
+  ]
+}

@@ -1,0 +1,65 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "senior.ts",
+  "rubricVersion": "rubric-1",
+  "promptVersion": "reviewer-brief-7",
+  "verdicts": [
+    {
+      "position": 56,
+      "questionKey": "UHJ49mnxorP/",
+      "score": 96,
+      "verdict": "keep",
+      "why": "The score is 96 of 100, and that gives keep.",
+      "critical": [],
+      "improvements": [
+        "Question clarity: minor: setup: The first sentence speaks of \"researchers\", and the third sentence and the answers speak of \"Authors\". The player must work out that both words name the same people."
+      ],
+      "notReviewed": []
+    },
+    {
+      "position": 58,
+      "questionKey": "l+QkBHwdMi+z",
+      "score": 94,
+      "verdict": "keep",
+      "why": "The score is 94 of 100, and that gives keep.",
+      "critical": [],
+      "improvements": [
+        "Sufficient context: minor: setup: The explanation comes \"in place of each compiler message\", and a compiler message normally carries the line of the error. The setup does not say if the second class still sees that line. A loss of the line adds search time, although no answer uses that reason and the best answer stays the same.",
+        "Evidence alignment: minor: The question overstates the evidence a little (cause): The reason after \"because\" comes from the setup, where most time went to the choice of a change, and not from the claim. A player who learns the exact finding still makes the same plan."
+      ],
+      "notReviewed": []
+    },
+    {
+      "position": 73,
+      "questionKey": "TZIeCM12nDAE",
+      "score": 96,
+      "verdict": "keep",
+      "why": "The score is 96 of 100, and that gives keep.",
+      "critical": [],
+      "improvements": [
+        "Question clarity: minor: setup: \"Nobody has read the code yet\" does not affect the answer, because the question asks only what the test shows."
+      ],
+      "notReviewed": []
+    },
+    {
+      "position": 80,
+      "questionKey": "uquGxxShowHg",
+      "score": 100,
+      "verdict": "keep",
+      "why": "The score is 100 of 100, and that gives keep.",
+      "critical": [],
+      "improvements": [],
+      "notReviewed": []
+    },
+    {
+      "position": 91,
+      "questionKey": "B6ArzFpLN0De",
+      "score": 100,
+      "verdict": "keep",
+      "why": "The score is 100 of 100, and that gives keep.",
+      "critical": [],
+      "improvements": [],
+      "notReviewed": []
+    }
+  ]
+}

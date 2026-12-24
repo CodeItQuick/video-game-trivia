@@ -1,0 +1,15 @@
+{
+  "explanationKey": "TUY/2klyjZOn",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "a",
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"Knowledge of AI technology predicted prompt quality, and overall AI literacy did not\" points to the section on language models and away from the total score.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The six sections, the total score, the number of tools and the knowledge of products are all displayed. The 45 students are introduced as a study and not as the forty students of the setup.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "The first sentence gives the mechanism: a student who knows what a model can know in a chat \"also knows why a prompt needs context\".", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "It names the attraction of the total score, \"it covers more\", and then the fault: \"five of its six sections are general knowledge about AI\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "Each finding has its source, \"a 2024 study of 45 students\" and \"two more small studies\", and none goes past the claim. The comments on tools and products carry no study label.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "\"The three studies are small, and one is a preprint\" gives the limits that matter for a selection of people. The non-coding tasks of the first study are not a missing limit, because the setup asks about chatbot requests in general.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns to look at knowledge of the model and to \"also look at real prompts when you can\".", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup already says what each section asks, with the example of what a model can know in a chat, and it states the goal of clear tasks with context.", "suggestedFix": "" }
+  ]
+}

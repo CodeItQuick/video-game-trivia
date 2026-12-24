@@ -1,0 +1,97 @@
+{
+  "questionKey": "6qnFZqqEqqvN",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "A colleague who builds an app from prompts, and 'some builders'",
+      "inEvidence": "Builders in 7 live-streamed vibe coding sessions with 254 prompts",
+      "standing": "match",
+      "explanation": "The colleague is one vibe coding builder. The answer speaks only of 'some builders', as the claim speaks of 'some participants'.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "One session in which an app is built from 100 prompts",
+      "inEvidence": "'a vibe coding session', observed as a live stream",
+      "standing": "match",
+      "explanation": "The session has the same kind of work. That it was not streamed is a detail that the answer does not depend on.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "35 of 100 prompts ask again for something that an earlier prompt asked for",
+      "inEvidence": "'nearly 40 percent of prompts repeated an earlier intent'",
+      "standing": "match",
+      "explanation": "Both use the share of prompts that repeat an earlier request, and 35 percent lies below the share that was observed.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "The share alone does not point to a special cause",
+      "inEvidence": "Repetition is reported as a part of the sessions, with no cause named",
+      "standing": "match",
+      "explanation": "The answer declines to infer a cause, and the claim gives none that contradicts it.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "'some builders repeat this often'",
+      "inEvidence": "'Small sample, and the tools are those streamers chose in 2025'",
+      "standing": "match",
+      "explanation": "A small sample is enough to show that such a share occurs with some builders. The answer does not say how common it is.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "'The share needs no special cause'",
+      "inEvidence": "Moderate grade, one study of 7 sessions",
+      "standing": "match",
+      "explanation": "The answer says that a special cause is not needed. It does not say that no such cause exists, so it stays careful.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": { "kind": "observational", "basis": "'One 2025 grounded-theory study of 7 live-streamed sessions and 254 prompts'" },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The correct answer rejects a conclusion about a cause",
+      "inEvidence": "An observed share of repeated prompts",
+      "severity": "none",
+      "explanation": "The word 'because' supports the judgement that the share is not unusual. It does not name what produced the repeats.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "One colleague and one session",
+      "inEvidence": "Shares for some participants",
+      "severity": "none",
+      "explanation": "The question uses the finding to warn against a verdict about one person, which is the opposite of this overstatement.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "'some builders repeat this often'",
+      "inEvidence": "'for some participants nearly 40 percent'",
+      "severity": "none",
+      "explanation": "The answer keeps the word 'some' and does not say that all builders repeat this often.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "No reason is given for the repeats of this session",
+      "inEvidence": "No benchmark, and no cause for the repeats",
+      "severity": "none",
+      "explanation": "The three diagnoses in the options are the wrong answers.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "Builders in general, limited to 'some'",
+      "inEvidence": "Streamers with their own tools in 2025",
+      "severity": "none",
+      "explanation": "An existence statement about some builders does not extend the result to all builders or all tools.",
+      "suggestedFix": ""
+    }
+  ]
+}

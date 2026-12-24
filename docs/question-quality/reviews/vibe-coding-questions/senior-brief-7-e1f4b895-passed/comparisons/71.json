@@ -1,0 +1,13 @@
+{
+  "questionKey": "pYvVkZ4Rvr1e",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "The written objective interprets two scores from static and interactive parts, and the inferred one refuses a ranking from tasks of different difficulty. These are one concept. The player says what two shown results support, so evidence-interpretation fits.",
+  "flags": [
+    {
+      "kind": "no-knowledge",
+      "explanation": "The blind reviewer marked the question as answerable without knowledge. The setup shows that A got only \"static parts\" and B only \"interactive parts\", and general reasoning about unequal tests gives \"The choice is open, because B had the harder parts\".",
+      "suggestedFix": "Add a wrong answer that also keeps the choice open but names the static parts as the harder ones, so that the player must know which kind is harder."
+    }
+  ]
+}

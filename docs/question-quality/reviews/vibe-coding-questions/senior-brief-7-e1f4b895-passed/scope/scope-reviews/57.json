@@ -1,0 +1,100 @@
+{
+  "questionKey": "9mi9FYohx+f0",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Staff who do not know SQL, and queries that an AI model writes.",
+      "inEvidence": "'Non-experts' who check a 'generated database query'.",
+      "standing": "match",
+      "explanation": "Staff without SQL knowledge are non-experts, and the artifact is the same.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "First, users open step explanations of finished queries. Then the same explanations go to night reports that nobody reads before they are sent.",
+      "inEvidence": "Users saw 'interactive step-by-step explanations' and caught errors. A run without a reader was not a studied condition.",
+      "standing": "match",
+      "explanation": "The first situation is the studied one. The second removes the person who catches the error, and the claim places the whole gain in what 'non-experts catch'. The setup says that the query is finished before it is explained, so the answer follows without another fact.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The share of wrong queries in the reports that are sent.",
+      "inEvidence": "'How many errors non-experts catch', and accuracy that rose from 48 to 85 percent.",
+      "standing": "match",
+      "explanation": "The share of wrong queries after a check is the other side of accuracy after correction. With no check, no error is caught.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Explanations help a reader to find errors, and do not improve the query themselves.",
+      "inEvidence": "'How a generated database query is shown decides how many errors non-experts catch'.",
+      "standing": "match",
+      "explanation": "The claim gives the effect to the presentation to a person, which is the reason in the correct answer.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The question gives no numbers and does not name the prototype status.",
+      "inEvidence": "'Research prototypes', with text-to-SQL models of 2024 and small studies.",
+      "standing": "match",
+      "explanation": "The lesson is that a check needs a reader. It does not promise the measured gain for another product, so the missing limits do not lead a player outside the evidence.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "The share 'stays the same'.",
+      "inEvidence": "Grade moderate for the gain with a reader.",
+      "standing": "match",
+      "explanation": "The firm words rest on the facts of the setup, a finished query and no reader, and not on the size of the measured effect.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "experimental",
+    "basis": "'a 2024 user study' in which accuracy with the explanations is compared 'against 56 and 67 percent for two earlier correction methods', which shows compared conditions."
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "'because the steps help a reader to find errors'",
+      "inEvidence": "The way of display 'decides how many errors non-experts catch', from a comparison of methods.",
+      "severity": "none",
+      "explanation": "The claim uses causal words and rests on a comparison of conditions, so the reason in the answer is supported.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "The answer speaks of a share of queries in one team's reports.",
+      "inEvidence": "Accuracy across users and tasks.",
+      "severity": "none",
+      "explanation": "The team case does not depend on an average gain. It depends on the absence of any reader.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "With the screen, staff 'catch many more wrong queries'.",
+      "inEvidence": "Accuracy rose from 48 to 85 percent.",
+      "severity": "none",
+      "explanation": "'Many more' leaves room for missed errors and fits a rise to 85 percent.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "No failed query is explained.",
+      "inEvidence": "User studies and not a corpus of model failures.",
+      "severity": "none",
+      "explanation": "The question predicts a share and does not look for the reason of one wrong query.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "A new screen in a company, used by staff.",
+      "inEvidence": "SQLucid and other research prototypes with non-experts.",
+      "severity": "none",
+      "explanation": "The gain for the staff is a given fact of the scenario. The tested conclusion is that unread explanations catch nothing, and it does not carry a prototype score to a product.",
+      "suggestedFix": ""
+    }
+  ]
+}

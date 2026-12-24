@@ -1,0 +1,18 @@
+{
+  "questionKey": "l+QkBHwdMi+z",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "The written objective asks for an unchanged time plan when AI explanations replace compiler messages. The reviewer states the general idea behind that plan: help with a step that is not the slow one saves little time. This is a wider statement of one concept, and the player does the same thing. The type practical-application fits, because the player sets a time plan. Prediction fits also, so there is no type flag.",
+  "flags": [
+    {
+      "kind": "reading",
+      "explanation": "The setup says that the beginners \"could usually say what was wrong, and most of their time went to the choice of a change\", and that the explanation \"suggests no change\". A careful reader joins these two sentences and gets \"a clearer error still leaves the repair to find\". The written objective does not ask for this step.",
+      "suggestedFix": "Remove the clause \"and most of their time went to the choice of a change\", so that the player must know where beginners lose time in a repair."
+    },
+    {
+      "kind": "no-knowledge",
+      "explanation": "The reviewer marked the question as answerable without knowledge. The setup names the slow step and says that the new help does not touch it, so general reasoning gives \"The same time\" without experience of beginners, compiler messages or AI explanations.",
+      "suggestedFix": "Make the same cut in the setup, so that the choice depends on knowledge of what a clearer error message does for a repair."
+    }
+  ]
+}

@@ -1,0 +1,99 @@
+{
+  "questionKey": "WvB0nWj8AwkV",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "All four people say that they vibe coded. Which one looked at the generated code, and so falls outside the strict definition?",
+  "inferredObjective": "The player can apply the strict definition of vibe coding and tell contact with the code from contact with its output, its errors or a summary.",
+  "givenInformation": [
+    "The strict definition covers only builders who never inspect the generated code.",
+    "More builders than those use the term in practice.",
+    "All four colleagues built an app from prompts and call it vibe coding.",
+    "Each description gives the closest contact of that colleague with the code."
+  ],
+  "explanationOnly": [],
+  "selectedAnswer": "D",
+  "selectedReason": "Cem opens the generated files and changes a calculation, so he must inspect code. The closest contact of the other three is a summary, an error message or a screen, and none of these is the code.",
+  "confidence": 0.93,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    {
+      "text": "The wider sense includes each person who builds from prompts and uses the term, also one who edits by hand.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "A summary of a change is a text about the code and not the code itself.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "To read a summary of each change counts as an inspection of the code.",
+      "answer": "A",
+      "removedByText": true,
+      "resolvedBy": "The strict definition names \"the generated code\", and the setup says that the summary is the closest contact that Ben had with it."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "Ben reviews each change before he accepts it, so he does not accept output blindly as a strict vibe coder does.",
+      "assumptions": ["A summary counts as the generated code"],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "His closest contact is a summary, so he never inspects the code and fits the strict definition.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "Error messages often name files and lines, so Ana sees traces of the code.",
+      "assumptions": ["An error message counts as an inspection of the code"],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "She passes on text from the screen and does not look at the code. This is the classic strict case.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "Dana does careful quality work, which is more than a person who only accepts output.",
+      "assumptions": ["A test of the screens counts as an inspection of the code"],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "She examines behavior on the screen and not the code, so the strict definition covers her.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "Cem built the app from prompts and calls it vibe coding, but he read and changed a generated file.",
+      "assumptions": ["A correction by hand includes a look at the code"],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "He is the only colleague who inspects the code, so only he is outside the strict sense.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [
+    {
+      "word": "wider",
+      "decidedBy": "The use of the term by builders whom the strict definition does not cover",
+      "isStated": true,
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "setup",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "\"In practice, more builders use the term\" does not say whom the wider sense adds. The question then relies on \"the wider sense\", and the player must infer that it includes builders who look at the code.",
+      "recommendation": "Say that builders who do look at the code also use the term."
+    }
+  ],
+  "verdict": "keep"
+}

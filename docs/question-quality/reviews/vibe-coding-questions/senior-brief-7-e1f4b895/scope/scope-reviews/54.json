@@ -1,0 +1,97 @@
+{
+  "questionKey": "y6jPkZSo0s8O",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Sales staff who cannot program and who approve AI-written analyses.",
+      "inEvidence": "Marketing and sales professionals who judge AI-generated code.",
+      "standing": "match",
+      "explanation": "The staff have the profession and the lack of programming skill of the people in the survey study.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "The staff read a warning that the AI often errs, and the tool shows its work in steps.",
+      "inEvidence": "Users warned that the AI errs, with step-by-step reformatting of the output.",
+      "standing": "match",
+      "explanation": "Both aids of the setup, the warning and the steps, are the aids that the claim reports on.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "Whether serious flaws pass the check, measured with planted flaws.",
+      "inEvidence": "Users missed critical flaws.",
+      "standing": "match",
+      "explanation": "The share of known flaws that the staff report is a direct measure of missed flaws, which is the outcome of the claim.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Weekly reports of flaws do not show that the check is safe.",
+      "inEvidence": "Warned users still missed critical flaws.",
+      "standing": "match",
+      "explanation": "The doubt of the question goes the same way as the finding: a check by these people can let flaws pass.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The setup does not say that the steps solve the problem.",
+      "inEvidence": "Step-by-step reformatting helped only partly.",
+      "standing": "match",
+      "explanation": "The question treats the steps as an aid that still needs a test, which respects the partial help.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "'You want to know if serious flaws still pass.'",
+      "inEvidence": "Moderate grade for unreliable verification.",
+      "standing": "match",
+      "explanation": "The question leaves the result for this team open and asks for a measurement.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": { "kind": "observational", "basis": "A 2025 survey study of marketing and sales professionals, with consistent results for beginners judging generated code and editing prompts" },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "No cause of missed flaws is stated.",
+      "inEvidence": "A survey study that reports what users missed.",
+      "severity": "none",
+      "explanation": "The question asks what to measure and predicts no effect of the warning or the steps.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "The quality of the check of this staff is unknown.",
+      "inEvidence": "A result about a group of business users.",
+      "severity": "none",
+      "explanation": "The player learns to test this team and not to assume the group result for it.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "Serious flaws possibly pass.",
+      "inEvidence": "Warned users still missed critical flaws.",
+      "severity": "none",
+      "explanation": "The word 'if' in the setup keeps the missed flaws a possibility.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "No failure of the AI tool or of the staff is explained.",
+      "inEvidence": "A survey study, not a benchmark.",
+      "severity": "none",
+      "explanation": "There is no benchmark difference that the question could apply to one case.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "A team of sales staff with one AI tool.",
+      "inEvidence": "Marketing and sales professionals, with consistent results for beginners.",
+      "severity": "none",
+      "explanation": "The question stays with the studied profession and does not extend the result to programmers or to all tools.",
+      "suggestedFix": ""
+    }
+  ]
+}

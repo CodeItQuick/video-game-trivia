@@ -1,0 +1,97 @@
+{
+  "questionKey": "XbYZjABd7ZJh",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Two AI agents that evaluate one generated web app.",
+      "inEvidence": "Evaluators of generated apps in end-to-end web application benchmarks.",
+      "standing": "match",
+      "explanation": "The agents of the vendor and of the customer are automated evaluators of a generated web app, as in the claim.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "Both agents click through the same app and mark the same steps, and both use a leading model.",
+      "inEvidence": "Step-level agreement between evaluators in end-to-end benchmarks 'with frontier models'.",
+      "standing": "match",
+      "explanation": "The same app, the marks for each step and the strong models all fit the studied situation. The contract is a detail of the example.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The two agents disagree on which steps work: 93 percent against 64 percent.",
+      "inEvidence": "Pairwise step-level agreement from 31.8 to 93.6 percent, and agreement with human experts.",
+      "standing": "match",
+      "explanation": "The question gives pass rates and the claim gives agreement. A gap of 29 points on the same steps is possible only when the agents mark many steps differently, so both are about agreement.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "The verdict changes with the evaluator, so both sides need one evaluator that is checked against people.",
+      "inEvidence": "'Whether a generated app counts as working depends on who checks'.",
+      "standing": "match",
+      "explanation": "The answer removes the difference that the claim names. The comparison with human marks uses the same reference as the claim.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The marks of the shared agent are 'compared to human marks first'.",
+      "inEvidence": "Only a purpose-built evaluator reached 99 percent agreement with human experts.",
+      "standing": "match",
+      "explanation": "The answer does not say that any shared agent is good enough. The comparison before use covers the limit that most evaluators do not match people.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "'Which change to the next contract addresses the cause of this dispute?'",
+      "inEvidence": "Moderate grade, from two benchmarks.",
+      "standing": "match",
+      "explanation": "The question asks for the change that addresses the cause, and it does not promise that disputes end or that the marks become correct.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": { "kind": "benchmark", "basis": "'Two 2026 end-to-end web application benchmarks with frontier models'" },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The use of two different evaluators is the cause of the dispute.",
+      "inEvidence": "The verdict depends on who checks.",
+      "severity": "none",
+      "explanation": "The setup keeps the app and the steps the same and says that repeated runs agree. The evaluator is the only thing that differs, so the cause follows from the case itself.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "One dispute between one vendor and one customer.",
+      "inEvidence": "A range of agreement across pairs of evaluators.",
+      "severity": "none",
+      "explanation": "The disagreement is given as a fact of this case. It is not derived from the range in the benchmarks.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "The answer recommends a comparison with human marks.",
+      "inEvidence": "Agreement varied widely, with some pairs above 90 percent.",
+      "severity": "none",
+      "explanation": "The question does not say that two agents always disagree, or that one checked agent is always right.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The question explains a difference between two sets of marks.",
+      "inEvidence": "Differences between evaluators across benchmark steps.",
+      "severity": "none",
+      "explanation": "The question does not say which agent is wrong or why the app failed a step. It stays with the difference between evaluators that the setup shows.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "Two agents with leading models on a customer project.",
+      "inEvidence": "Several evaluators with frontier models on benchmark apps.",
+      "severity": "none",
+      "explanation": "The claim is not about one tool. The advice includes a new check against people, so it does not carry the 99 percent over to an untested agent.",
+      "suggestedFix": ""
+    }
+  ]
+}

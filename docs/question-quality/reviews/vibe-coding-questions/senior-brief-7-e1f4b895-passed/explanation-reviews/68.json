@@ -1,0 +1,15 @@
+{
+  "explanationKey": "h4KskjrS8gxn",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "a",
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "It opens with the marked direction: \"Expect a higher risk for the blind programmers.\"", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The invented functions, the screen reader, the equal experience and the output across views all match the setup.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "Beyond the finding, it says why the risk differs: \"a person must also find and check the output\", and that is where the blind programmers struggle.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A player who chose equal risk reads that \"the same assistant and equal experience do not make the risk equal\", with the reason.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "It reports the greater exposure as the studies do, and holds back on the cause: they \"do not prove that the unclear view alone causes the higher exposure\".", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "The year and the three designs are given, with 16 programmers and 39 interviews, so the player can see that the samples are small.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns to expect that a gain in speed can come with more exposure to invented functions when the output is hard to check.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup states the struggle \"across the editor, the chat and the terminal\", the equal experience and the invented functions before the answer.", "suggestedFix": "" }
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "questionKey": "ZWP6eU6kXvzQ",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A teacher punishes manual edits in a prompt-based course. Students with complete prompts still make tiny edits that work. What is the right interpretation of those edits?",
+  "inferredObjective": "The player sees a small, well-timed manual edit as a skill of work with an AI model and not as a failure of the prompt.",
+  "givenInformation": [
+    "The course teaches students to build programs with prompts",
+    "The teacher takes points for manual edits",
+    "The edits occur on harder tasks",
+    "The prompts state each requirement",
+    "The edits are one or two lines, and then the tests pass"
+  ],
+  "explanationOnly": [
+    "Observations of practitioners who move between prompts and manual edits in one session"
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "The prompts are complete and the edits are tiny and successful, so the students use the cheapest method for the last change. Nothing shows a bad prompt, distrust or a model that cannot continue.",
+  "confidence": 0.85,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "The prompts are complete", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "A two-line edit is often quicker by hand than by another prompt", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "\"Vibe coding\" has the broad meaning, which includes manual edits, and not the strict meaning, in which the person never works on the code", "kind": "missing", "changesAnswer": true, "resolvedBy": "A statement of what the course or the question means by vibe coding" }
+  ],
+  "otherReadings": [
+    { "reading": "Vibe coding in the strict original sense: the person accepts the AI code and does not touch it, so a manual edit is outside it", "answer": "B", "removedByText": false, "resolvedBy": "A definition of the term, or answers that do not depend on the term" }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The students finish the job with a deliberate small edit after a full prompt. People who work with AI models do this all the time.", "assumptions": ["The broad meaning of vibe coding applies"], "contradictsScenario": false, "standing": "defensible", "reason": "It agrees with the complete prompts, the small size of the edits and the passing tests.", "resolvedBy": "" },
+    { "answer": "B", "argument": "The edits appear on the harder tasks, where the output is not quite right, and a manual edit leaves the pure prompt method.", "assumptions": ["The model cannot make the last change", "The strict meaning of vibe coding applies"], "contradictsScenario": false, "standing": "edge-case", "reason": "The setup never says that another prompt failed, so a limit of the model is not shown. Only its second half gains support from the strict definition.", "resolvedBy": "" },
+    { "answer": "C", "argument": "If the output needs a change, something was absent from the request.", "assumptions": ["The prompts are incomplete"], "contradictsScenario": true, "standing": "wrong", "reason": "The setup says that the prompts state each requirement.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Programmers often prefer their own hands to a tool.", "assumptions": ["The students have an old habit of manual code"], "contradictsScenario": true, "standing": "wrong", "reason": "This is a first programming course, and students who distrust the model change more than one or two lines.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [],
+  "secondReadWords": ["vibe coding"],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "answers",
+      "category": "sufficient-information",
+      "severity": "major",
+      "explanation": "Answers A and B decide if a manual edit \"is a part of vibe coding\" or \"ends the vibe coding\". The setup never uses or defines the term. In the strict and well-known meaning, the person does not work on the code, so a player with that definition finds A false and moves to B.",
+      "recommendation": "Replace the term in A and B with a neutral phrase, such as \"a part of programming with an AI model\", or define it in the setup."
+    }
+  ],
+  "verdict": "reword"
+}

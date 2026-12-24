@@ -1,0 +1,97 @@
+{
+  "questionKey": "PsWMiqWqxh7e",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "An app that a doctor built with AI",
+      "inEvidence": "\"A clinician-built app\" in a single-case report",
+      "standing": "match",
+      "explanation": "The scenario retells the studied case.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "All 78 tests pass, and a second doctor finds 17 wrong expected results",
+      "inEvidence": "The app passed all 78 automated cases, and independent review corrected 17 expected results",
+      "standing": "match",
+      "explanation": "The numbers and the order of events agree. The disease risk is an added detail.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The app gives wrong risks in the 17 cases",
+      "inEvidence": "\"plausible but incomplete or incorrect outputs, not crashes\"",
+      "standing": "match",
+      "explanation": "Each test compares an app result with the expected result. A pass against a wrong expected result means that the app result is wrong too, which is the silent incorrect output of the claim.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "The tests confirm the wrong results",
+      "inEvidence": "The app passed all cases, \"yet\" the review corrected expected results",
+      "standing": "match",
+      "explanation": "In both, the passing tests hide the defect and do not show it.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "A statement about one app and its 17 cases",
+      "inEvidence": "Two single-case reports, models not named",
+      "standing": "match",
+      "explanation": "The question makes no statement on how often this occurs in other apps, so the limit of a single case does not change the answer.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "\"What does the discovery show\"",
+      "inEvidence": "Moderate grade, one case",
+      "standing": "match",
+      "explanation": "The firm answer follows from the facts of the setup: a pass, a wrong expected result and no change since. It does not depend on the strength of the study.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": { "kind": "observational", "basis": "\"Two 2026 single-case reports\"" },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The app results are wrong, and the tests confirm them",
+      "inEvidence": "A passed test set with 17 wrong expected results",
+      "severity": "none",
+      "explanation": "The answer describes a state and does not say why the errors came into the app.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "A firm statement on one app",
+      "inEvidence": "A report on one app",
+      "severity": "none",
+      "explanation": "The source is a single case and not an average that is moved to one case.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "The app calculates wrong risks in these 17 cases",
+      "inEvidence": "17 corrected expected results after a full pass",
+      "severity": "none",
+      "explanation": "The certainty comes from the comparison that each passed test makes, not from a frequency.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "Wrong results read from the tests of this app",
+      "inEvidence": "Case reports, no benchmark",
+      "severity": "none",
+      "explanation": "No corpus difference is used to explain this app.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "\"the app in these 17 cases\"",
+      "inEvidence": "One clinician-built app",
+      "severity": "none",
+      "explanation": "The words limit the answer to the case and do not speak of all AI-built apps.",
+      "suggestedFix": ""
+    }
+  ]
+}

@@ -1,0 +1,407 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "senior.ts",
+  "questions": [
+    {
+      "position": 27,
+      "questionKey": "3xBwO961EKIz",
+      "setup": "You build ten test pages with a chat model and the same ten with an AI design tool. Then you repeat this with \"make this page accessible\" in each prompt. The chat model pages now have fewer accessibility faults, but some menus still have no name for screen readers. The design tool pages have as many faults as before.",
+      "question": "Which conclusion of a colleague goes further than these pages allow?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The request helped the chat model pages, but blind users can still fail"
+        },
+        {
+          "label": "B",
+          "text": "A more detailed request removes the faults that are still there"
+        },
+        {
+          "label": "C",
+          "text": "A gain with the chat model is no forecast for the design tool"
+        },
+        {
+          "label": "D",
+          "text": "The chat model pages still need an audit after this request"
+        }
+      ],
+      "written": {
+        "learningObjective": "Distinguish what a trial of one accessibility request supports from a conclusion about a request that nobody tested.",
+        "assessmentType": "evidence-interpretation",
+        "requiredKnowledge": [
+          "that a screen reader announces the name of a menu to a blind user"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player can separate a conclusion that a small comparison supports from a claim about a condition that nobody tested.",
+        "selectedReason": "Only one short request was tested. Nothing in the pages shows what a more detailed request does, so the claim that it removes the remaining faults has no support. The other three statements restate or follow from the results.",
+        "answerableWithoutKnowledge": true
+      }
+    },
+    {
+      "position": 32,
+      "questionKey": "RJoUMkOsOa+u",
+      "setup": "Three teams, formed by lot, improve the same web page in rounds. The page must match a picture. In each round, somebody writes an instruction, a coding model carries it out, and somebody scores the new page. In team 1, people do both jobs. In team 2, people write the instructions and an AI model scores. In team 3, the AI model writes the instructions and people score. Team 2 ends closest to the picture, and team 3 ends farthest from it.",
+      "question": "Which opinion about the two jobs do the results of these three teams speak against?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "People still have a necessary job in these rounds"
+        },
+        {
+          "label": "B",
+          "text": "An AI model can lead if people score each page"
+        },
+        {
+          "label": "C",
+          "text": "People can get a better page if an AI model helps"
+        },
+        {
+          "label": "D",
+          "text": "An AI model can take over the scores from people"
+        }
+      ],
+      "written": {
+        "learningObjective": "Interpret the results of three divisions of work between people and an AI model.",
+        "assessmentType": "evidence-interpretation",
+        "requiredKnowledge": [
+          "how a coding model works from instructions in rounds"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player can read a three-way comparison and see that the model did well as the scorer and badly as the writer of the instructions.",
+        "selectedReason": "Team 3 is exactly the case in which the model directs the work and people score, and it ended farthest from the picture. The results of team 2 support C and D, and the poor result of team 3 agrees with A.",
+        "answerableWithoutKnowledge": true
+      }
+    },
+    {
+      "position": 54,
+      "questionKey": "V0cE3rqj6p4b",
+      "setup": "An AI tool writes sales analyses. Sales staff who cannot program approve each one. They read a warning that the AI often errs, and the tool shows its work in steps. Your manager trusts this check, because the staff report flaws every week. You want to know if serious flaws still pass.",
+      "question": "What do you measure to test the trust of your manager in this check?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "How many of your planted flaws the staff find"
+        },
+        {
+          "label": "B",
+          "text": "How many of the reported flaws a developer confirms"
+        },
+        {
+          "label": "C",
+          "text": "How many flaws the staff report in an average week"
+        },
+        {
+          "label": "D",
+          "text": "How often two staff members give the same verdict"
+        }
+      ],
+      "written": {
+        "learningObjective": "Choose a measurement that shows the flaws that non-programmers miss.",
+        "assessmentType": "practical-application",
+        "requiredKnowledge": [
+          "that a reviewer reports only the flaws that the reviewer sees"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player knows that reports of found flaws say nothing about missed flaws, and that a test with known flaws measures the misses.",
+        "selectedReason": "Only with flaws that you placed do you know the total, so only then can you count what the staff missed. The other measures look at reported flaws or at agreement, and a missed flaw is invisible in both.",
+        "answerableWithoutKnowledge": true
+      }
+    },
+    {
+      "position": 55,
+      "questionKey": "31snFN6bFZX/",
+      "setup": "Beginners in a programming course often paste a whole exercise into an AI assistant and hand in the program that it returns. The course stores each chat and each program. This month, nine of ten programs were correct. The teacher concludes that the students verify the programs before they hand them in.",
+      "question": "Which number tests the conclusion of the teacher about these programs?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "How many messages each student sent to the assistant for one exercise"
+        },
+        {
+          "label": "B",
+          "text": "How many programs were correct before the course allowed the assistant"
+        },
+        {
+          "label": "C",
+          "text": "How many students can explain their program in a talk afterwards"
+        },
+        {
+          "label": "D",
+          "text": "How many wrong programs from the assistant were handed in unchanged"
+        }
+      ],
+      "written": {
+        "learningObjective": "Choose the number that shows if beginners verify the programs that an AI assistant returns.",
+        "assessmentType": "practical-application",
+        "requiredKnowledge": [
+          "that an AI assistant returns correct and wrong programs"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player sees that correct output can come from the assistant alone, and that checking shows only where the assistant was wrong.",
+        "selectedReason": "A student who verifies notices a wrong program and changes it or asks again. A wrong program that arrives unchanged shows that no effective check took place. The stored chats and programs make the count possible.",
+        "answerableWithoutKnowledge": true
+      }
+    },
+    {
+      "position": 59,
+      "questionKey": "4jya46sJRMZt",
+      "setup": "Students build web pages, and one LLM writes all the code. The students who send more fix requests to the LLM are also more likely to end with a page that runs. The teacher must mark how well each page meets the assignment. To save time, the teacher wants to use the number of fix requests as the mark.",
+      "question": "What must the teacher learn before this number can replace the mark?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Whether the pages that run also do what the assignment asks"
+        },
+        {
+          "label": "B",
+          "text": "Whether students with another LLM show the same link"
+        },
+        {
+          "label": "C",
+          "text": "Whether the fix requests are the cause of the pages that run"
+        },
+        {
+          "label": "D",
+          "text": "Whether students with more web experience send more fix requests"
+        }
+      ],
+      "written": {
+        "learningObjective": "Distinguish code that runs from code that meets its assignment when the evidence covers only the first.",
+        "assessmentType": "conceptual-understanding",
+        "requiredKnowledge": [
+          "that code can run and still not meet its requirements"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player sees that a proxy was compared with one outcome, 'it runs', while the mark is about another outcome, 'it meets the assignment'.",
+        "selectedReason": "The known relation reaches only as far as pages that run. The mark is about the assignment, so the teacher must know if a page that runs also does what the assignment asks.",
+        "answerableWithoutKnowledge": true
+      }
+    },
+    {
+      "position": 70,
+      "questionKey": "2YDPutX6yVQi",
+      "setup": "An AI model wrote the same 40 small backends in three web frameworks, each from one prompt. Framework A is popular and minimal, and 28 backends passed their tests. Framework B is minimal and has few users: 25 passed. Framework C has as few users as B and many conventions, which are defaults that come from names and file locations: 15 passed. Your team plans framework D. It is as popular as A and has as many conventions as C. A colleague expects 28 passes in D.",
+      "question": "What do you think of 28 passes as the forecast for framework D?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "It is too high, because models fail more in frameworks with many conventions"
+        },
+        {
+          "label": "B",
+          "text": "It is too low, because conventions leave less code for the model to write"
+        },
+        {
+          "label": "C",
+          "text": "It fits, because the model saw much public code for both A and D"
+        },
+        {
+          "label": "D",
+          "text": "It is too high, because popular frameworks change their functions more often"
+        }
+      ],
+      "written": {
+        "learningObjective": "Predict that a popular framework with many conventions gives fewer working backends than a popular minimal one.",
+        "assessmentType": "prediction",
+        "requiredKnowledge": [
+          "what a web framework is"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player can separate two factors in a small table of results and use the larger one, the conventions, for a forecast.",
+        "selectedReason": "B and C have equal popularity and differ in conventions, and the passes fall by ten. A and B differ in popularity, and the gap is only three. D has the many conventions of C, so a result well below 28 is the better forecast.",
+        "answerableWithoutKnowledge": true
+      }
+    },
+    {
+      "position": 76,
+      "questionKey": "QBgGjjtOvk+m",
+      "setup": "An AI system generated a web app for expense claims. In a pilot, 20 employees sent claims from their paper receipts for two weeks. Each page looked right, each claim ended with the message \"Saved\", and the server log shows no error.",
+      "question": "Which step looks for failures that the app itself does not report?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Interview the employees, because people seldom report small failures"
+        },
+        {
+          "label": "B",
+          "text": "Compare stored claims with the receipts, because the message can be wrong"
+        },
+        {
+          "label": "C",
+          "text": "Set an alert on the log, because errors are easy to overlook"
+        },
+        {
+          "label": "D",
+          "text": "Extend the pilot, because more employees notice more failures"
+        }
+      ],
+      "written": {
+        "learningObjective": "Choose a check against an outside source to look for silent failures in a generated app.",
+        "assessmentType": "practical-application",
+        "requiredKnowledge": [
+          "what a server log records",
+          "that a success message and a stored record are separate results of the code"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player knows that a success message and a clean log are claims of the app, and that the stored data must be checked against an independent source.",
+        "selectedReason": "The receipts are a source of truth outside the app. A comparison with the stored claims shows lost or changed data although the message and the log report success.",
+        "answerableWithoutKnowledge": true
+      }
+    },
+    {
+      "position": 83,
+      "questionKey": "NC5APzG8889x",
+      "setup": "Fifty non-coders and fifty professional developers in a company vibe code similar tools. Each builder rates the quality of their own tool, and only a low rating starts a review by a developer. After three months, both groups had the same number of reviews. The manager concludes that non-coders make no more faults than professionals.",
+      "question": "What do the review counts say about the conclusion of the manager?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "They support it, because both groups built the same number of faulty tools"
+        },
+        {
+          "label": "B",
+          "text": "They contradict it, because the non-coders rated their own tools too low"
+        },
+        {
+          "label": "C",
+          "text": "They support it, because the reviewers found the same faults in both groups"
+        },
+        {
+          "label": "D",
+          "text": "They leave it open, because the opinion of the builder starts each review"
+        }
+      ],
+      "written": {
+        "learningObjective": "Judge what review counts can show when the quality rating of the builder decides which tools get a review.",
+        "assessmentType": "evidence-interpretation",
+        "requiredKnowledge": [
+          "what vibe coding is",
+          "what a code review is for"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player sees that a count which depends on self-assessment measures the opinion of the builders and not the number of faults.",
+        "selectedReason": "A fault that the builder does not notice never starts a review. The counts therefore show how often builders were unhappy, and the number of faults stays unknown.",
+        "answerableWithoutKnowledge": true
+      }
+    },
+    {
+      "position": 86,
+      "questionKey": "pmnyRVIN7KVB",
+      "setup": "Your team tested an AI agent on programs of 1,000 to 10,000 lines. The agent worked alone from published technical standards, for days on each program. Most programs passed strict tests. A colleague now wants the agent to build a booking tool of 5,000 lines from meeting notes, in the same way.",
+      "question": "Which need of the booking tool did the earlier programs not test?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Repair of errors without help from a developer"
+        },
+        {
+          "label": "B",
+          "text": "One consistent design for thousands of lines of code"
+        },
+        {
+          "label": "C",
+          "text": "Steady progress on one task over several days"
+        },
+        {
+          "label": "D",
+          "text": "Correct behavior where the input leaves a rule open"
+        }
+      ],
+      "written": {
+        "learningObjective": "Distinguish what success with precise standards shows about an agent from what it leaves untested.",
+        "assessmentType": "conceptual-understanding",
+        "requiredKnowledge": [
+          "that a published technical standard states rules in detail",
+          "that meeting notes seldom state each rule"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player finds the condition that differs between a successful trial and a new use: a precise specification against incomplete notes.",
+        "selectedReason": "Size, duration and lack of help are the same in both cases. The input is the difference: a standard states its rules, and meeting notes leave many of them out.",
+        "answerableWithoutKnowledge": true
+      }
+    },
+    {
+      "position": 87,
+      "questionKey": "i3wges5xklKE",
+      "setup": "Six coding agents hold places one to six in a public benchmark of general coding tasks. Your team wants one of them for project tasks in a specialized framework for robot control. You can pay for 120 test runs. Tests score each run.",
+      "question": "Which comparison do you pay for, to avoid missing the best agent for your project?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "All six agents, on 20 finished tasks from your project"
+        },
+        {
+          "label": "B",
+          "text": "All six agents, on 20 general tasks in your programming language"
+        },
+        {
+          "label": "C",
+          "text": "Places one and two, on 60 finished tasks from your project"
+        },
+        {
+          "label": "D",
+          "text": "Places one and two, on 60 example tasks from the framework manual"
+        }
+      ],
+      "written": {
+        "learningObjective": "Choose a comparison of all candidates on project tasks over a shortlist by general coding rank.",
+        "assessmentType": "practical-application",
+        "requiredKnowledge": [
+          "what a public benchmark of coding tasks measures"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player knows that a rank on a general benchmark does not transfer safely to a specialized domain, so the trial needs all candidates and tasks from the own project.",
+        "selectedReason": "The general rank can change on a rare framework, so an early cut to two agents can remove the best one. Tasks from the project measure the work that matters.",
+        "answerableWithoutKnowledge": true
+      }
+    },
+    {
+      "position": 99,
+      "questionKey": "9uIsFtQ9kRmk",
+      "setup": "An AI design tool made the screens of a new website. Nobody checked them for accessibility. Developers who know accessibility well now write the code by hand. They must keep each color and each size of the screens.",
+      "question": "What do you expect from the first accessibility check of the finished website?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Few faults, because skilled developers wrote all of the code"
+        },
+        {
+          "label": "B",
+          "text": "Missing labels for screen readers, because faults begin in the code"
+        },
+        {
+          "label": "C",
+          "text": "Weak contrast or small buttons, because the screens can contain them"
+        },
+        {
+          "label": "D",
+          "text": "Few faults, because a design tool can apply the public guidelines"
+        }
+      ],
+      "written": {
+        "learningObjective": "Predict that contrast and size faults of an AI-generated design reach a website with well-written code.",
+        "assessmentType": "prediction",
+        "requiredKnowledge": [
+          "that contrast and button size are accessibility requirements",
+          "that labels for screen readers are part of the code"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player knows that some accessibility faults are fixed in the visual design, so good code cannot remove them when the design is binding.",
+        "selectedReason": "Contrast comes from the colors and target size comes from the dimensions. The developers cannot change either one, so faults in the unchecked screens reach the website.",
+        "answerableWithoutKnowledge": true
+      }
+    }
+  ],
+  "withoutIntent": []
+}

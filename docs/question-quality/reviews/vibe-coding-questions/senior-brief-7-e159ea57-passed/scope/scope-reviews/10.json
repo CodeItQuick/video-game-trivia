@@ -1,0 +1,97 @@
+{
+  "questionKey": "ZS5AyhfdSOHZ",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Two large groups of university students",
+      "inEvidence": "100 tertiary students",
+      "standing": "match",
+      "explanation": "University students are tertiary students, and the question does not move to professionals.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "Equal general cognitive skills, different computer science grades, apps built from prompts",
+      "inEvidence": "A vibe coding environment, with control for general cognitive skills",
+      "standing": "match",
+      "explanation": "Two groups with equal cognitive results are a plain picture of the statistical control in the study.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "Better results from prompts",
+      "inEvidence": "Performance in vibe coding, predicted by computer-science achievement",
+      "standing": "match",
+      "explanation": "The result of the prompt work is the performance of the study. The claim does not say how achievement was measured, and grades are an ordinary measure of it.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "The group with high grades does better",
+      "inEvidence": "CS achievement \"stayed significant after controlling for general cognitive skills\" as a predictor of success",
+      "standing": "match",
+      "explanation": "Higher achievement goes with better performance in both, also at equal cognitive skill.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "Students, with no word on writing skill",
+      "inEvidence": "One study of students, where writing skill also predicted performance",
+      "standing": "match",
+      "explanation": "Writing skill is a second predictor, but nothing in the setup says that the groups differ in it. The setup keeps the limit to students.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "\"Which group do you expect\"",
+      "inEvidence": "Moderate grade, a significant predictor in a preregistered study",
+      "standing": "match",
+      "explanation": "An expectation for large groups is what a significant predictor supports.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": { "kind": "observational", "basis": "\"both writing skill and computer-science achievement predicted performance\" in \"a preregistered 2026 study of 100 tertiary students\". No condition was assigned" },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "\"because grades show more than cognitive skill\"",
+      "inEvidence": "Achievement predicts performance beyond general cognitive skills",
+      "severity": "none",
+      "explanation": "The words say what grades indicate. They do not say that grades or lessons produce the better results.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "\"two large groups\"",
+      "inEvidence": "A relation across 100 students",
+      "severity": "none",
+      "explanation": "The comparison is between groups, and no single student gets a prediction.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "\"do you expect\"",
+      "inEvidence": "A significant predictor",
+      "severity": "none",
+      "explanation": "The question asks for the more probable result and not for a fixed one.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "No failure is explained",
+      "inEvidence": "A study of students, no benchmark of systems",
+      "severity": "none",
+      "explanation": "The question compares people and does not ask why a system failed.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "University students who build apps from prompts",
+      "inEvidence": "Tertiary students in an environment that mirrors commercial tools",
+      "severity": "none",
+      "explanation": "The question stays with students, and the environment is close to the tools that the setup implies.",
+      "suggestedFix": ""
+    }
+  ]
+}

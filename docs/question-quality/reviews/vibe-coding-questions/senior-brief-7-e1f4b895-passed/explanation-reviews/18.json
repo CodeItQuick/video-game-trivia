@@ -1,0 +1,15 @@
+{
+  "explanationKey": "y+RIeomPz7GH",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "a",
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"The likely reason is that the test users now notice more of the errors\" is the marked answer, with the same degree of certainty.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The chat reply, the split into operations, the tables and the confirmation by the analyst are in the setup. Helper columns and visual traces are presented as examples from the studies.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It joins two reasons: \"only the display changed\", and people found errors more easily when they saw the steps.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "\"The split and the new display come after the code, so they do not change its quality\" tells a player why the split does not add errors.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The study result stands alone, and the conclusion starts with \"Here\" and uses \"likely\". The text does not say that a study measured a doubled number of reports.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It gives \"four small studies from 2023 to 2025\", the \"research prototypes\" and the 2025 survey where step formatting helped business users \"only partly\".", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "A player learns that more reports after a clearer display can mean better detection, and that the gain can differ: \"do not expect the same gain in each product\".", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup says that the finished code, the model, the data and the questions are the same, and that the analyst confirmed the reports. The claim that only the display changed follows from this.", "suggestedFix": "" }
+  ]
+}

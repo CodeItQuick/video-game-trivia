@@ -1,0 +1,13 @@
+{
+  "questionKey": "Qo4EjC4KNP17",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "Both statements use the developer test as a comparison with equal requests and an equal platform. The reviewer states the weak part, the code generation, and the author states the work that follows from it. The player says what a shown result supports, so evidence-interpretation fits.",
+  "flags": [
+    {
+      "kind": "no-knowledge",
+      "explanation": "The reviewer marked the question as answerable without knowledge. The question asks what \"the test with the developers\" supports, and only one answer, \"Give the requests to a developer without GPT-4o\", names a developer. The setup also says that the developers coded \"the same requests by hand\" and that more tools worked.",
+      "suggestedFix": "Ask what the developer test shows about the cause of the 29 failures, so that the player must use the equal requests and platform and cannot match the word \"developer\"."
+    }
+  ]
+}

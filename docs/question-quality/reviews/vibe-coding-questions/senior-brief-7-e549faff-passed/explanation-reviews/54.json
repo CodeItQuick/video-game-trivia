@@ -1,0 +1,15 @@
+{
+  "explanationKey": "bEIgjJrPUFvL",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "b",
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "'A planted flaw is known before the check, so you can count each miss' argues directly for the planted flaws.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It discusses planted flaws, the number of reports, confirmation by a developer and agreement of two staff members, which are the displayed answers. The 2025 study is labelled as a study.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "The reason is that the full set of flaws is known in advance, so the misses become countable.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "The share that a developer confirms describes 'only the flaws that somebody saw', which shows why confirmation does not reveal a miss.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The first two sentences report the study. 'So the open question is' then starts the conclusion of the author, and the measurement is not presented as a study result.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It gives the year, that it is one study, and the population: 'marketing and sales professionals'. That population matches the staff in the setup.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns to test a human check with known flaws and not to rely on the number of reports.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The warning, the steps, the weekly reports and the question about flaws that pass are in the setup. The rest is knowledge of measurement or the study.", "suggestedFix": "" }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "explanationKey": "XrtoZxUnxwwA",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "a",
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "It supports the grouping problem: \"a group of agent sessions can contain many changes with only human code, and these changes make the two groups look more alike.\" The remarks on the other choices say that they do not hide a difference.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The count for each line, the similar sizes, the same developers and the equal groups are all in the displayed words. The 18,000 sessions are presented as a separate \"2026 dataset\", not as the project in the setup.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It gives the mechanism: in 25 percent of agent sessions \"the human wrote all the committed code\", so the agent group is mixed with human code and a real difference becomes smaller.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A player who picked the count for each change reads that \"A count for each line changes little when the changes have similar sizes\". The setup gives those similar sizes, so the reason is complete.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The three shares are reported as results of the dataset and match the evidence. The conclusion starts with \"So a group of agent sessions can contain\", and the last sentence says that the shares \"do not say which code has more faults\", which prevents a claim that is too large.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It says that the source is one 2026 dataset, that the sessions are open-source, and that about 85 percent of them used Claude Code. The boundary has no other limit that changes the use of the answer.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns to expect that a session with an agent is not the same as code from an agent, and that a comparison by session can make two groups look alike. That is usable when a team reads or plans such a comparison.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup already says that the groups are changes from sessions with and without an agent, with the same developers and similar tasks and sizes. The share of human code in agent sessions is a research finding, not a new fact about this project.", "suggestedFix": "" }
+  ]
+}

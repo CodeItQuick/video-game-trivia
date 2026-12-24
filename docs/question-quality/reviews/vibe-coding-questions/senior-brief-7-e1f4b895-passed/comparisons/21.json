@@ -1,0 +1,7 @@
+{
+  "questionKey": "vpj61wfYgUjm",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "Both objectives separate a fault in the code from a fault in the prompt and connect the first one to a direct edit. The question goes from the edits of group 1 back to the wrong program, so the type diagnosis fits. The player must compare each prompt with the task and with its program, and does not need the numbers of a study.",
+  "flags": []
+}

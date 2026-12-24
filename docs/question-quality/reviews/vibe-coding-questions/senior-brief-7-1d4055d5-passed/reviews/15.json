@@ -1,0 +1,51 @@
+{
+  "questionKey": "sEFFJoHXuXtJ",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "200 people who cannot program each send one large app request, one time, to a free chat model. A strong paid model already missed 3 of the 16 functions. Which problem do most of these people meet first?",
+  "inferredObjective": "The player predicts that a one-shot build by a weaker free model is incomplete, so that missing functions come before polish or rare faults.",
+  "givenInformation": [
+    "The year is 2025",
+    "The request asks for 16 functions",
+    "A leading paid model built 13 of them",
+    "200 clients who cannot program send the request once to a free model of a chat tool",
+    "The help page covers the problem that most clients meet first"
+  ],
+  "explanationOnly": [
+    "The benchmark that counted built functions for each model",
+    "The number of functions that free models built in that benchmark"
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "The strong model left 3 of 16 functions out. A free model is usually weaker, so nearly every client gets an app with gaps. The other three topics start from functions that already work.",
+  "confidence": 0.94,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "The free model builds no more functions than the leading paid model", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The clients notice that functions are absent", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The first thing that a client sees is the screen, so the look is the first problem", "answer": "B", "removedByText": true, "resolvedBy": "Answer B speaks of an app that works, and the 13 of 16 shows that the app is incomplete" }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Even the best tool left gaps in this exact request. With a weaker model and no second message, each client opens an app that lacks something they asked for.", "assumptions": ["Free models are weaker than leading paid ones in 2025"], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only topic that the result of the paid model already shows, and the free model makes it more common.", "resolvedBy": "" },
+    { "answer": "B", "argument": "People who cannot program judge an app by its look, and generated screens look generic.", "assumptions": ["The app already works"], "contradictsScenario": true, "standing": "wrong", "reason": "The app is not complete for most clients, so the condition \"that works\" does not hold.", "resolvedBy": "" },
+    { "answer": "C", "argument": "All clients send the same request, so each one must fit the result to a different business.", "assumptions": ["The built functions are enough to start with"], "contradictsScenario": false, "standing": "wrong", "reason": "Adaptation comes after the requested functions exist, and the question asks for the first problem.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Generated code often handles the usual input and fails on unusual input, and these clients cannot read the code.", "assumptions": ["The usual cases work"], "contradictsScenario": false, "standing": "wrong", "reason": "Rare input is by definition not what most clients meet first.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [
+    { "word": "most clients", "decidedBy": "The number of the 200 clients who meet the problem", "isStated": true, "changesAnswer": false, "resolvedBy": "" },
+    { "word": "first", "decidedBy": "The order in time after the one request", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "answer D",
+      "category": "distractor-quality",
+      "severity": "minor",
+      "explanation": "\"Faults that only rare input causes\" contradicts \"the problem that most clients meet first\" by its own words. A player drops it without any knowledge of AI models. Two other wrong answers stay usable.",
+      "recommendation": "Remove \"only rare\" from answer D and name a fault that a client can meet early."
+    }
+  ],
+  "verdict": "keep"
+}

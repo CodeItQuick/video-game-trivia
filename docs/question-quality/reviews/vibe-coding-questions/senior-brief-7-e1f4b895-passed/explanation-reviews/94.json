@@ -1,0 +1,15 @@
+{
+  "explanationKey": "+r3smStlwQ44",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "e",
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"So more planted bugs can raise the share of code edits\" points to the exercises with a planted bug in a program that runs.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "Planted bugs, misleading prompts, prompts without a rule and correct first programs are the four displayed changes. The 2,636 sessions are introduced as a study and not as the course of this teacher.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "The reason is the link between fault and repair: students with a runnable bug \"tended to edit the code\", while a fault from the prompt led to a refined prompt.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "For the hard exercises with a forgotten rule it says that such prompts \"are faults of the prompt, so they fit more new prompts and not more edits\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The study is reported with \"tended to\", which fits an observed tendency. The application starts with \"So more planted bugs can raise\", a careful statement and not a claimed result.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "Year, sample, introductory level and the design with injected bugs are given. That the models are not named does not change the use of the answer.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The first sentence tells a player what to expect: the kind of repair follows the kind of fault. A shift in repairs is therefore no proof of more confidence, \"also if the students trust their skill no more than before\".", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The two kinds of repair, the statement of the teacher and the changed exercises are in the setup, and the planted bug is in the answer itself.", "suggestedFix": "" }
+  ]
+}

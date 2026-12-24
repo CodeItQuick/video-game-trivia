@@ -1,0 +1,13 @@
+{
+  "questionKey": "rXUmtQP9ZvJF",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "Both objectives separate the pass rate of test cases from the success rate of complete applications. The colleague uses a wrong denominator for a shown result, and that is a standard case of evidence-interpretation.",
+  "flags": [
+    {
+      "kind": "no-knowledge",
+      "explanation": "The reviewer marked the question as answerable without knowledge. The setup says that the agent \"passed 28 percent of the test cases\" and that \"a shop works when it passes all its tests\". The marked answer puts these two sentences together, so careful reasoning about the unit is enough.",
+      "suggestedFix": "Remove \"For you, a shop works when it passes all its tests\" from the setup, so that the player must bring the link between test cases and a complete shop."
+    }
+  ]
+}

@@ -1,0 +1,93 @@
+{
+  "questionKey": "4jya46sJRMZt",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "The count of fix requests goes together with a page that runs. The teacher wants to use that count as the mark for how well a page meets the assignment. Which unknown must be settled first?",
+  "inferredObjective": "The player separates a proxy for \"it runs\" from the real target \"it meets the requirements\" before a metric replaces a judgment.",
+  "givenInformation": [
+    "One LLM writes all the code",
+    "More fix requests go together with a page that runs",
+    "The mark must show how well a page meets the assignment",
+    "The teacher wants to use the number of requests as the mark"
+  ],
+  "explanationOnly": [
+    "The reason for the plan is to save time"
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "The known link ends at pages that run. The mark is about the assignment, so the step from \"runs\" to \"meets the assignment\" is the gap in the argument.",
+  "confidence": 0.94,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    {
+      "text": "A page can run and still not do what the assignment asks",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The mark must stay a measure of how well the page meets the assignment",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The number can replace the mark only if a request causes a better page, because students will react to the rule",
+      "answer": "D",
+      "removedByText": true,
+      "resolvedBy": "Answer D speaks of pages that run, and the setup says that the mark is about the assignment"
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "A link that holds for one LLM is weak evidence, and a course can change its tool.",
+      "assumptions": ["The teacher plans to use the number with another LLM"],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "One LLM writes all the code here, so a result for another LLM does not decide this mark.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "If experience drives the number of requests, the mark rewards what students knew before the course.",
+      "assumptions": ["The mark must show the progress of the student"],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The mark is for the page and not for the student, so the origin of the requests does not matter.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "The evidence covers pages that run. Without a link from there to the assignment, the number measures the wrong property.",
+      "assumptions": ["Running and meeting the assignment are different"],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It is the only answer about the property that the teacher must mark.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "The setup gives a correlation only, and a mark built on a correlation can be unfair.",
+      "assumptions": ["A stand-in measure needs a causal link"],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Even a proven cause of pages that run says nothing on how well the pages meet the assignment.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "secondReadWords": ["Students who often ask it to fix errors more often end with a page that runs"],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "setup",
+      "category": "comprehension",
+      "severity": "major",
+      "explanation": "In \"Students who often ask it to fix errors more often end with a page that runs\", the words \"more often\" attach first to \"fix errors\". The reader then meets \"end\" and must start the sentence again. This sentence holds the main fact of the question.",
+      "recommendation": "Separate the two parts, for example: \"The students who send more fix requests are also more likely to end with a page that runs.\""
+    }
+  ],
+  "verdict": "reword"
+}

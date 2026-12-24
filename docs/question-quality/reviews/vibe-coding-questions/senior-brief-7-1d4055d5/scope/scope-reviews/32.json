@@ -1,0 +1,97 @@
+{
+  "questionKey": "IDO1OYz5RhgG",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "A team that vibe codes a web page with an AI instructor and a coding model.",
+      "inEvidence": "737 participants in 20 vibe coding experiments with human-led, AI-led and hybrid instruction.",
+      "standing": "match",
+      "explanation": "The team is one case of vibe coding with an AI in the role of the instructor.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "In each round an AI model writes the next instruction, a coding model changes the page, and people score it.",
+      "inEvidence": "AI-led instruction compared with human-led instruction and hybrids.",
+      "standing": "match",
+      "explanation": "The setup is the condition with AI instructions. The claim does not name the task of the experiments, so the picture is an added detail that does not conflict with it.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "How close the page comes to the picture, as scored by people.",
+      "inEvidence": "\"performance\" in vibe coding.",
+      "standing": "match",
+      "explanation": "The score of the result is a plain form of performance on the task.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Later pages get worse under AI instructions, and a person as the instructor addresses this.",
+      "inEvidence": "\"AI-provided instructions often collapsed performance\", and human-led instruction beats AI-led instruction.",
+      "standing": "match",
+      "explanation": "The decline and the remedy both go the way of the claim.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The change concerns only who writes the instruction.",
+      "inEvidence": "Hybrids did best with human instructions and AI evaluation. The models are not named in the abstract.",
+      "standing": "match",
+      "explanation": "The answer moves the instruction to a person and does not say that AI must leave the evaluation. The unknown models do not change this choice.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "\"Which change addresses the most likely cause of the worse pages?\"",
+      "inEvidence": "\"often collapsed\", moderate grade.",
+      "standing": "match",
+      "explanation": "\"Most likely\" fits \"often\" and a moderate grade.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": { "kind": "experimental", "basis": "\"20 experiments with 737 participants, 2026\"" },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The AI-written instruction is the most likely cause of the decline.",
+      "inEvidence": "Experiments in which AI-provided instructions often collapsed performance.",
+      "severity": "none",
+      "explanation": "The design is experimental, and the claim itself uses the causal word \"collapsed\".",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "One team with one page.",
+      "inEvidence": "Results across experiments.",
+      "severity": "none",
+      "explanation": "The question asks for the most likely cause in this team and not for a certain one.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "\"most likely cause\"",
+      "inEvidence": "\"often collapsed performance\"",
+      "severity": "none",
+      "explanation": "The question keeps the probability and does not say that AI instructions always fail.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "It asks why the later pages of this team are worse.",
+      "inEvidence": "An experimental difference between human and AI instruction.",
+      "severity": "none",
+      "explanation": "The diagnosis is marked as the most likely one, and the experiments studied the same pattern of decline under AI instructions.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "Unnamed AI models in the work of a team.",
+      "inEvidence": "Models not named in the abstract, 737 participants.",
+      "severity": "none",
+      "explanation": "The question does not claim that the result holds for all models. It applies the result to one vibe coding loop of the studied kind.",
+      "suggestedFix": ""
+    }
+  ]
+}

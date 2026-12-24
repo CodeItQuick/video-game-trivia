@@ -1,0 +1,13 @@
+{
+  "questionKey": "+4bFGC6i44Dj",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "Both objectives concern the technical skill that an app from a non-technical builder needs in long-term use, and the choice of a developer over tools and prompts. The player picks one addition under a budget limit, so practical application fits.",
+  "flags": [
+    {
+      "kind": "no-knowledge",
+      "explanation": "The setup says that the nurse 'cannot program' and is 'the only person who works on it', and the question asks for 'the largest gap in this plan'. Only 'A developer who helps for two days each month' supplies a person who can program, so a match of the words gives the key without knowledge of maintenance.",
+      "suggestedFix": "Remove 'who cannot program' and 'The nurse is the only person who works on it' as separate hints, and ask which addition the clinic must buy for the three years of use. The player must then know what maintenance includes."
+    }
+  ]
+}

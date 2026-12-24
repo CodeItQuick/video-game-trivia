@@ -1,0 +1,13 @@
+{
+  "questionKey": "CT8Qx9vtUqXE",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "Both objectives say that the pace of a small tool does not carry over to a broad system. The reviewer adds the reason, that effort does not grow in proportion to the count of requirements, which is a narrower statement of the same concept. The setup shows a result and asks what is wrong with its use, so evidence interpretation fits.",
+  "flags": [
+    {
+      "kind": "no-knowledge",
+      "explanation": "The blind review says that the question is answerable without knowledge. The setup contrasts \"an inventory app\" with \"one system for stock, orders and staff accounts\", and the key names that contrast: \"the pace of a single-purpose tool\" and \"a much broader system\". General reasoning about a small and a large job is enough.",
+      "suggestedFix": "Let the key name the work that the first pace does not contain, such as the connections between stock, orders and accounts, and not the words \"single-purpose\" and \"much broader\". Then the player needs the listed knowledge of how the parts depend on each other."
+    }
+  ]
+}

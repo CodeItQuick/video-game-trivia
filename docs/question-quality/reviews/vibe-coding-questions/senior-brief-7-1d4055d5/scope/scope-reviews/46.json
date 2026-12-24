@@ -1,0 +1,100 @@
+{
+  "questionKey": "bWjYtkYdVL1z",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "An order app that a customer made with an AI app builder.",
+      "inEvidence": "Apps from six AI app builder platforms in three domains.",
+      "standing": "match",
+      "explanation": "The order app is one example of the output of an AI app builder platform.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "The builder generated the screens and the server part, and a team prepares the app for 200 users before it sees the code.",
+      "inEvidence": "The platforms produced interfaces and backends, and the study scored their engineering quality.",
+      "standing": "match",
+      "explanation": "The setup says that the builder made both parts, which is the output that was studied. The takeover and the 200 users are added details that make engineering quality relevant.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "Which part needs the most work.",
+      "inEvidence": "\"polished user interfaces over absent or broken backends\", and no platform above 60 percent on engineering quality.",
+      "standing": "match",
+      "explanation": "The study measured quality and not repair effort, but a polished part beside an absent or broken part directly supports an assumption about where the work is.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "The server part is weaker than the screens.",
+      "inEvidence": "The interfaces are polished and the backends are absent or broken.",
+      "standing": "match",
+      "explanation": "Both put the weakness in the backend.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The answer is a planning assumption for one app from an unnamed builder.",
+      "inEvidence": "18 evaluation cells in 2026, which the authors call descriptive of the sample.",
+      "standing": "match",
+      "explanation": "The small sample limits a firm conclusion, but the question asks only for a starting assumption that the team replaces when it sees the code.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "\"Which assumption\" goes into the \"first work plan before you see the code\".",
+      "inEvidence": "Moderate grade, descriptive result.",
+      "standing": "match",
+      "explanation": "The words \"assumption\" and \"first\" keep the statement provisional.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "benchmark",
+    "basis": "\"Six platforms, three domains and 18 evaluation cells in 2026\", with scores on engineering quality"
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The answer describes the expected state of the two parts.",
+      "inEvidence": "The study describes the same state.",
+      "severity": "none",
+      "explanation": "The question gives no reason for the weak server part and predicts no effect of a change.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "An assumption about one app.",
+      "inEvidence": "A pattern across six platforms.",
+      "severity": "none",
+      "explanation": "The question asks for the best assumption before the code is seen, so it does not state the pattern as certain for this app.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "The assumption can prove wrong when the team reads the code.",
+      "inEvidence": "A general description of the platforms that were scored.",
+      "severity": "none",
+      "explanation": "Nothing in the question says that each generated app has this problem.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "No failure is reported that needs an explanation.",
+      "inEvidence": "Quality scores across evaluation cells.",
+      "severity": "none",
+      "explanation": "The question plans work and does not explain why a system failed a task.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "\"an AI app builder\", with no platform name.",
+      "inEvidence": "Six AI app builder platforms with the same pattern.",
+      "severity": "none",
+      "explanation": "The finding covers a set of platforms of this kind, and the question uses it only as a prior for one more app.",
+      "suggestedFix": ""
+    }
+  ]
+}

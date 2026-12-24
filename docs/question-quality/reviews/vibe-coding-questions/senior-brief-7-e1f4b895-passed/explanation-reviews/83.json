@@ -1,0 +1,15 @@
+{
+  "explanationKey": "Y/GZ3Qiz0Iew",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "e",
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"Expect low ratings, and the reviews that follow them, in about the same number in both groups\" is the marked division.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It uses the two groups, the ratings, the reviews and \"the aim of the manager\" from the setup. Novices appear only as a group of the survey.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "The groups \"perceived the quality of vibe-coded software similarly\", and the reviews follow the ratings, so the numbers are alike.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "It says that the survey \"does not support\" a \"stricter view among the professionals\", and it moves the difference to the capacity to evaluate and debug.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The survey result comes first, and \"So expect\" marks the step to the reviews in this company. The remark about a weak signal is tied to the manager's aim.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "The player sees one source with its year and size: \"a 2026 survey of 162 vibe coders\". The think-aloud study in the boundary concerns context in prompts and does not affect this answer.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "\"A rating is a weak signal, because it does not show who can find and repair a fault\" warns against self-ratings as a filter for help.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The equal group sizes, the self-ratings and the review rule are in the setup. The similar perception is a finding.", "suggestedFix": "" }
+  ]
+}

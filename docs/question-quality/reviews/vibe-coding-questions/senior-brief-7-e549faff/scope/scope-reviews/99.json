@@ -1,0 +1,100 @@
+{
+  "questionKey": "9uIsFtQ9kRmk",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Website screens that an AI design tool made.",
+      "inEvidence": "\"Five AI design tools with 50 UIs in 2025\".",
+      "standing": "match",
+      "explanation": "Screens from an AI design tool are one of the artifacts that the claim covers.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "Nobody checked the screens, and developers copy each color and size by hand.",
+      "inEvidence": "Designs as the AI design tools produced them, with contrast and target size problems.",
+      "standing": "match",
+      "explanation": "The fixed colors and sizes carry the studied design unchanged into the website. The hand-written code is a scenario detail that does not alter these two properties.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "Weak contrast or small buttons.",
+      "inEvidence": "\"Contrast, target size and screen reader problems\".",
+      "standing": "match",
+      "explanation": "The answer names the two problems of the claim that depend on color and size. Screen reader labels depend on the code, which skilled developers write here.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "The faults start in the screens and reach the website.",
+      "inEvidence": "The AI design tools \"produced\" the problems.",
+      "standing": "match",
+      "explanation": "Both place the origin of the contrast and size faults in the generated design.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The question gives no rate for design tools.",
+      "inEvidence": "The 84 percent belongs to ChatGPT-built sites with GPT-3.5, and the design tools were a separate study.",
+      "standing": "match",
+      "explanation": "The question does not move the 84 percent to design tools, so the limit does not change the lesson.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "\"What do you expect\" and \"the screens can contain them\".",
+      "inEvidence": "Moderate grade, with problems found in the output of the tools.",
+      "standing": "match",
+      "explanation": "The word \"can\" keeps the answer at a possibility that is worth a check.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "observational",
+    "basis": "\"84 percent of ChatGPT-built sites from 88 developers had violations\", \"five AI design tools with 50 UIs\" and builders \"tested with a screen reader\", which are audits of finished artifacts."
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The website has the faults because the screens can contain them.",
+      "inEvidence": "Faults found in the designs of the tools.",
+      "severity": "none",
+      "explanation": "The setup makes the developers keep each color and size, so the transfer follows from the scenario and not from a correlation.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "An expectation for one website.",
+      "inEvidence": "Problems across 50 UIs from five tools.",
+      "severity": "none",
+      "explanation": "The question asks what to expect, and the reason says \"can\".",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "Contrast or size faults are the expected result.",
+      "inEvidence": "The tools produced these faults, with no rate for them in the claim.",
+      "severity": "none",
+      "explanation": "The answer does not say that each generated screen has faults.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The question looks ahead to a first check.",
+      "inEvidence": "Audits of sites and designs.",
+      "severity": "none",
+      "explanation": "No observed failure is explained from a difference across a corpus.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "An unnamed AI design tool.",
+      "inEvidence": "Five AI design tools, with similar faults from site builders and LLM-built sites.",
+      "severity": "none",
+      "explanation": "Several tools stand behind the finding, and the hedged answer does not speak for each tool.",
+      "suggestedFix": ""
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "questionKey": "50/pg6DoMjJC",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "Both objectives have the player expect a higher risk from hallucinations for blind programmers. The reviewer adds the mechanism, the cost of verification. The answers are outcomes under stated conditions, so prediction fits.",
+  "flags": [
+    {
+      "kind": "reading",
+      "explanation": "The setup says of the blind programmers that \"they struggle to interpret its output across the editor, the chat and the terminal\". A careful reader sees a disadvantage for one group only and picks that group.",
+      "suggestedFix": "Remove the clause about the struggle to interpret the output, and keep the screen reader and the three views as neutral facts."
+    },
+    {
+      "kind": "no-knowledge",
+      "explanation": "The blind reviewer marked the question as answerable without knowledge. With equal experience and the same assistant, the stated struggle is the only difference that bears on invented functions, so general reasoning gives the answer.",
+      "suggestedFix": "Let the player supply the difficulty of checking output with a screen reader, and do not state it in the setup."
+    }
+  ]
+}

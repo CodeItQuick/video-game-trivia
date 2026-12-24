@@ -1,0 +1,86 @@
+{
+  "questionKey": "wkZy4kYmNlyP",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A popular minimal framework got 28 of 40 passes, and a rare framework with many conventions got 16. Is 28 a good forecast for a framework that is popular and has many conventions?",
+  "inferredObjective": "The player knows that implicit conventions cause failures in generated backends, and that popularity does not cancel this.",
+  "givenInformation": [
+    "The same 40 backends were written in A and B, each from one prompt",
+    "A is popular and minimal, with 28 passes",
+    "B has few users and many conventions, with 16 passes",
+    "C is as popular as A and has as many conventions as B",
+    "A colleague forecasts 28 for C"
+  ],
+  "explanationOnly": [],
+  "selectedAnswer": "D",
+  "selectedReason": "C shares the popularity of A but also a property that A does not have. If conventions cause part of the gap, C lands below 28, and defaults from names and file locations are a known source of errors in one-prompt code.",
+  "confidence": 0.85,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    {
+      "text": "The many conventions, and not only the small number of users, cause a part of the gap between 28 and 16",
+      "kind": "missing",
+      "changesAnswer": true,
+      "resolvedBy": "A result that separates the two factors, for example the passes of a rare minimal framework, or the share of failures in B that broke a convention"
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The gap comes from the amount of public code, so equal popularity gives an equal score",
+      "answer": "B",
+      "removedByText": false,
+      "resolvedBy": "The cause of the failed backends in framework B"
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "A popular framework has many releases, and the model can mix old and new functions.",
+      "assumptions": ["C changes faster than A"],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "A is equally popular and got 28, so popularity cannot explain a lower score for C.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "Models know the conventions of popular frameworks well because public code shows them many times. The low score of B then comes from its few users.",
+      "assumptions": ["Training exposure explains the whole gap"],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "In the data, popularity and conventions change together, so the 12 missing passes can come from popularity alone.",
+      "resolvedBy": "A fact that ties the failures in B to its conventions"
+    },
+    {
+      "answer": "C",
+      "argument": "Defaults replace code, and less generated code has fewer places for a fault.",
+      "assumptions": ["Conventions help the model"],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "The one framework with many conventions has the lower score, so the data give no support for a score above 28.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "The model must respect rules that no line of code shows. A wrong name or folder breaks the backend, and popularity does not remove that burden.",
+      "assumptions": ["Conventions cause a part of the failures"],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It accounts for the property that C shares with the low-scoring framework, and it needs only a partial effect of conventions.",
+      "resolvedBy": "A fact that shows that conventions reduce the passes at equal popularity"
+    }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "setup",
+      "category": "one-defensible-answer",
+      "severity": "blocker",
+      "explanation": "Framework A is \"popular and minimal\" and framework B has \"few users and many conventions\". The two factors change together, so the results cannot show which one lost the 12 passes. A player with good experience of popular convention-heavy frameworks picks B with a sound reason. Answer D says as a fact that the conventions \"stay a problem\".",
+      "recommendation": "Add one fact that separates the factors, for example that most failed backends in B broke a convention, or that a minimal framework with few users also passed almost 28."
+    }
+  ],
+  "verdict": "reword"
+}

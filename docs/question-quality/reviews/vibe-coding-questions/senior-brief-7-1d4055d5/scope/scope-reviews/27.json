@@ -1,0 +1,20 @@
+{
+  "questionKey": "hYAXecFupqnR",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    { "aspect": "population", "inQuestion": "Web pages that a chat model generates", "inEvidence": "Sites generated with ChatGPT and Claude, and with five AI design tools", "standing": "match", "explanation": "The setup names 'a chat model', which selects the half of the finding where the request reduced violations.", "suggestedFix": "" },
+    { "aspect": "conditions", "inQuestion": "Each prompt asks for accessibility, and an audit against WCAG follows", "inEvidence": "Accessibility asked for in the prompt, evaluated against WCAG 2.1", "standing": "match", "explanation": "The request and the measure are those of the evaluations.", "suggestedFix": "" },
+    { "aspect": "outcome", "inQuestion": "Fewer faults, but the meaning of roles and labels can still be wrong", "inEvidence": "The request 'reduced violations but semantic barriers persisted'", "standing": "match", "explanation": "'Meaning' is the plain word for 'semantic'. The claim does not name roles and labels, so they are a concrete example of semantic barriers and not a reported result. The example keeps the finding intact.", "suggestedFix": "" },
+    { "aspect": "direction", "inQuestion": "The request lowers the number of faults and does not remove all of them", "inEvidence": "Fewer violations with the request, with barriers that remain", "standing": "match", "explanation": "The partial improvement is the same in both texts.", "suggestedFix": "" },
+    { "aspect": "limits", "inQuestion": "The setup limits the case to a chat model", "inEvidence": "Chat models and AI design tools of 2025, with no improvement in the design tools", "standing": "match", "explanation": "The question does not promise the reduction for design tools, and the evidence also speaks against the answer that changes to such a tool.", "suggestedFix": "" },
+    { "aspect": "certainty", "inQuestion": "The meaning 'can still be wrong'", "inEvidence": "Moderate grade, semantic barriers persisted", "standing": "match", "explanation": "'Can' states a possibility that needs a review, which is not stronger than the finding.", "suggestedFix": "" }
+  ],
+  "design": { "kind": "benchmark", "basis": "'Two 2025 evaluations against WCAG 2.1, of chat models and of AI design tools of that year': the output of systems scored against a fixed standard" },
+  "overstatements": [
+    { "kind": "cause", "inQuestion": "After the request is added, the audit finds fewer faults", "inEvidence": "Asking for accessibility 'reduced violations' with ChatGPT and Claude", "severity": "none", "explanation": "The setup reports an order of events, and the claim uses the stronger word 'reduced'.", "suggestedFix": "" },
+    { "kind": "individual", "inQuestion": "The remaining faults of one site need a review", "inEvidence": "Semantic barriers persisted in the evaluated sites", "severity": "none", "explanation": "The answer says only that the meaning can be wrong on these pages, so the review decides.", "suggestedFix": "" },
+    { "kind": "likelihood", "inQuestion": "'Can still be wrong'", "inEvidence": "Barriers persisted", "severity": "none", "explanation": "The answer does not say that roles and labels are always wrong.", "suggestedFix": "" },
+    { "kind": "diagnosis", "inQuestion": "Semantic faults are a possible part of what remains", "inEvidence": "Evaluations found semantic barriers after the request", "severity": "none", "explanation": "The answer directs a check and does not declare the cause of a specific fault.", "suggestedFix": "" },
+    { "kind": "generalization", "inQuestion": "An unnamed chat model", "inEvidence": "ChatGPT and Claude in 2025", "severity": "none", "explanation": "Two chat models support the statement, and a review of the pages is a careful action with another one.", "suggestedFix": "" }
+  ]
+}

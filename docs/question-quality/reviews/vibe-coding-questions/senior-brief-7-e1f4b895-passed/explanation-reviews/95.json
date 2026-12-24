@@ -1,0 +1,15 @@
+{
+  "explanationKey": "zHgL3FS29frP",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "b",
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"a realistic test set needs many short requests that say little\" matches the marked kind of request.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It speaks of the test set, of long requests with extra details or wrong terms, and of a short request with input and wrong output. The player sees each of them.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "The reason is the observed habit: novices \"mostly send short requests with little context\", and the test set must match what they type.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "The precise short request is ruled out because it \"already describes the problem, and many student requests did not\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "Two studies are described with their own samples, and \"So a realistic test set needs\" begins the advice. \"Many debugging queries\" keeps the strength of the claim.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "Both samples and years are present, and the last sentence says that the studies concern \"students on course tasks\" and must not be copied to professional developers.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "A builder learns to fill the test set with short, vague requests, and to limit this mix to beginners.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The student users, the first course and the replacement of the teacher requests are in the setup. The habit of novices is knowledge of the subject.", "suggestedFix": "" }
+  ]
+}

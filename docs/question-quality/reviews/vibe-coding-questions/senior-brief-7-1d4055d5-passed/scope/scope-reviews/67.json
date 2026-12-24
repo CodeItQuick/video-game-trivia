@@ -1,0 +1,100 @@
+{
+  "questionKey": "tE+5FMBPQvev",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Women and men at a large hackathon.",
+      "inEvidence": "Women and men at \"one of the largest hackathons\".",
+      "standing": "match",
+      "explanation": "The event type, its size and the two groups agree.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "Men did most of the technical building in the past, and each participant now gets the same generative AI tools.",
+      "inEvidence": "Generative AI \"has not evened out who does the technical building\" in a large hackathon.",
+      "standing": "match",
+      "explanation": "The past division of work is the one that the claim says still exists. The claim does not say if access was equal, but equal tools are a detail of the scenario and do not oppose the finding.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "How much each person used the tools for coding and for brainstorming, from a survey.",
+      "inEvidence": "Self-reported use for coding, prototyping, API integration, brainstorming and market research.",
+      "standing": "match",
+      "explanation": "The question asks for reported use by task and not for build results, as the boundary requires.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Less use by women for coding, and about equal use for brainstorming.",
+      "inEvidence": "Less use for coding, with \"minimal or reversed gaps\" for brainstorming.",
+      "standing": "match",
+      "explanation": "\"About equally\" is a fair form of a minimal gap, and no wrong answer describes a reversed gap for brainstorming with less coding.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "A survey after the event about the use of the tools.",
+      "inEvidence": "Self-reported use, models not named.",
+      "standing": "match",
+      "explanation": "The setup shows that the data is a survey, and it makes no claim about skill or about a named model.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "\"Which pattern do you expect\".",
+      "inEvidence": "Moderate grade, one hackathon study with a related student survey.",
+      "standing": "match",
+      "explanation": "The question asks for a forecast and does not present the pattern as sure.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "observational",
+    "basis": "\"A 2025 quantitative study of one of the largest hackathons, and a 2024 survey of 2,692 Norwegian students\", \"Self-reported use\""
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The answer gives a difference in use between two groups.",
+      "inEvidence": "The same difference in survey data.",
+      "severity": "none",
+      "explanation": "The setup puts the past division of work beside the survey, but neither it nor the answer names a cause of the gap.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "\"compares the women with the men\".",
+      "inEvidence": "Group differences.",
+      "severity": "none",
+      "explanation": "The comparison is between groups, and no single participant is judged.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "The pattern that the player expects at one event.",
+      "inEvidence": "The pattern at a comparable event.",
+      "severity": "none",
+      "explanation": "An expected pattern is the most likely one and leaves room for another result.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "No system fails a task in the scenario.",
+      "inEvidence": "Survey data on people.",
+      "severity": "none",
+      "explanation": "The question does not explain a failure.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "Another large hackathon.",
+      "inEvidence": "One of the largest hackathons.",
+      "severity": "none",
+      "explanation": "The finding moves to an event of the same kind and not to companies or to all developers.",
+      "suggestedFix": ""
+    }
+  ]
+}

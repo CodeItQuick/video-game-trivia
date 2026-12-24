@@ -1,0 +1,100 @@
+{
+  "questionKey": "TFo2+2qSgdTv",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Sessions of developers with an AI chat in the code editor.",
+      "inEvidence": "11,579 Cursor and GitHub Copilot sessions, plus 19 students on Replit.",
+      "standing": "match",
+      "explanation": "The IDE chat sessions of the claim are the same kind of artifact as the 200 sessions of the team.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "The first message describes the task, and later messages were not counted.",
+      "inEvidence": "Modification and debugging persisted \"once the opening turns had framed the task\".",
+      "standing": "match",
+      "explanation": "The setup shows the same opening pattern that the claim reports.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The type of each message, sorted into task description or repair.",
+      "inEvidence": "The share of debugging requests, and the types of consecutive turns.",
+      "standing": "match",
+      "explanation": "Both sort chat messages by their purpose.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Repair requests come after the opening, so a count of first messages misses them.",
+      "inEvidence": "Debugging persists \"across consecutive turns\" after the opening turns.",
+      "standing": "match",
+      "explanation": "The position of repair in the session is the same, and it makes a count of all messages the better test.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The team must count its own sessions. No outside rate is applied to it.",
+      "inEvidence": "The 61 percent is from 19 students, and the models are not named.",
+      "standing": "match",
+      "explanation": "The question does not use the student rate, so the small group does not change the answer.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "One count \"tests the conclusion about repairs best\".",
+      "inEvidence": "Moderate grade.",
+      "standing": "match",
+      "explanation": "The answer picks a test and leaves its result open.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "observational",
+    "basis": "\"19 students thinking aloud on Replit\" and \"11,579 Cursor and GitHub Copilot sessions\", which are recorded use."
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "A choice of the sample that tests a conclusion.",
+      "inEvidence": "Recorded types of messages.",
+      "severity": "none",
+      "explanation": "The question names no cause of repair requests.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "The habits of one team are unknown until the new count.",
+      "inEvidence": "Patterns across many sessions.",
+      "severity": "none",
+      "explanation": "The team gets a measurement and not a borrowed average.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "Most first messages describe a task and few ask for a repair.",
+      "inEvidence": "Opening turns frame the task, and debugging persists later.",
+      "severity": "none",
+      "explanation": "The setup keeps \"most\" and \"few\", and the answer predicts no rate.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "No system failure appears.",
+      "inEvidence": "Session data, with no scores of systems.",
+      "severity": "none",
+      "explanation": "The defect in the question is a sampling defect that the setup shows directly.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "Developers with a chat in the editor.",
+      "inEvidence": "Sessions from two IDE tools, and students on Replit.",
+      "severity": "none",
+      "explanation": "The answer rests on the IDE sessions and does not move the student rate to professionals.",
+      "suggestedFix": ""
+    }
+  ]
+}

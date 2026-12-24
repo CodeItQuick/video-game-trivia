@@ -1,0 +1,100 @@
+{
+  "questionKey": "zfMvsve44bBO",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "160 short programming tasks as prompts, run on several AI models.",
+      "inEvidence": "164 HumanEval prompts across several models.",
+      "standing": "match",
+      "explanation": "The number and the kind of the tasks, and the use of several models, copy the 2025 study.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "The same tasks in a fluent version and in the basic words of a person who learns English. The strongest model fails many tasks.",
+      "inEvidence": "The prompts were rewritten at CEFR levels, which are levels of English proficiency.",
+      "standing": "match",
+      "explanation": "Two versions at a high and a low proficiency are two of the studied levels. The failures of the strongest model are an added detail that the claim does not name and that does not oppose it.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The number of correct programs.",
+      "inEvidence": "\"more correct code\".",
+      "standing": "match",
+      "explanation": "Both count the correctness of the generated code.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "The fluent version gives more correct programs.",
+      "inEvidence": "Prompts at a higher English proficiency gave more correct code.",
+      "standing": "match",
+      "explanation": "The effect goes the same way.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "Short tasks in English only.",
+      "inEvidence": "HumanEval prompts in English. Other languages are in another claim.",
+      "standing": "match",
+      "explanation": "The setup says \"short programming tasks\" and compares two versions of English, so it stays inside both limits.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "\"How do the two versions compare\" with the answer \"leads on each of the models\", as a fact about a new run.",
+      "inEvidence": "Moderate grade, one study with the result for \"every model tested\".",
+      "standing": "wider",
+      "explanation": "The study supports the same pattern as the expected result, but the question states it as the known result for models that the study did not necessarily test.",
+      "suggestedFix": "Ask \"How do you expect the two versions to compare in the number of correct programs?\""
+    }
+  ],
+  "design": {
+    "kind": "mixed",
+    "basis": "\"CS achievement correlated at r = .39\" is observational, and the study that \"rewrote 164 HumanEval prompts at CEFR levels across several models\" assigned the versions. The question rests on the second one."
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The version of the prompt changes the number of correct programs.",
+      "inEvidence": "The researchers rewrote the same prompts at different levels.",
+      "severity": "none",
+      "explanation": "The wording was varied on the same tasks, so the design supports an effect of the version.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "The total for 160 tasks on each model.",
+      "inEvidence": "Totals of correct code for each model.",
+      "severity": "none",
+      "explanation": "The question compares totals and says nothing about a single task or a single writer.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "The fluent version leads on each model in this new run, with no word such as \"expect\".",
+      "inEvidence": "It led on every model that one study tested.",
+      "severity": "minor",
+      "explanation": "The question turns an observed pattern into a certain result. A player still learns to prefer fluent and exact prompts, as the finding supports.",
+      "suggestedFix": "Add \"do you expect\" to the question."
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The failures of the strongest model are mentioned but not explained.",
+      "inEvidence": "Differences across the full set of prompts.",
+      "severity": "none",
+      "explanation": "The answer compares two versions and gives no cause for a failed task.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "Several unnamed AI models.",
+      "inEvidence": "Several models, all with the same result.",
+      "severity": "none",
+      "explanation": "The finding does not come from one model, and the question does not speak of all models or of large tasks.",
+      "suggestedFix": ""
+    }
+  ]
+}

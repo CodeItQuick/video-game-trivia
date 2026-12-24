@@ -1,0 +1,46 @@
+{
+  "questionKey": "hCXkEOK4SUjW",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Can the security team treat the self-chosen label \"vibe coded\" as proof that the builder did not read the code?",
+  "inferredObjective": "The player knows that vibe coding covers a range of practices, some with code reading, so the label is not a safe filter for unread code.",
+  "givenInformation": [
+    "The list must hold only apps with code that the builder never read",
+    "The form has two labels: \"written by hand\" and \"vibe coded\"",
+    "Each builder chose the label",
+    "A colleague wants to select by the label"
+  ],
+  "explanationOnly": [
+    "Interviews or surveys that show how much code vibe coders read"
+  ],
+  "selectedAnswer": "D",
+  "selectedReason": "People use the term also for work in which they inspect and change the generated code. With only two labels, such a builder picks \"vibe coded\", so the label does not prove that nobody read the code.",
+  "confidence": 0.95,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "Some people who call their work vibe coding read parts of the code", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The form gave no definition of the labels", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "\"Vibe coded\" has its strict original meaning, code that the builder accepts and does not read", "answer": "B", "removedByText": true, "resolvedBy": "The builders chose the label themselves from two choices, so the strict meaning is not guaranteed" }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Generated code has faults, and a builder often has to look at the code to get past them.", "assumptions": ["No fault can be repaired by prompts only"], "contradictsScenario": false, "standing": "wrong", "reason": "Many vibe coders paste the error into the tool and never open the code, so \"must\" is false.", "resolvedBy": "" },
+    { "answer": "B", "argument": "The original description of vibe coding is to forget the code and look only at the result.", "assumptions": ["Each builder uses the strict definition"], "contradictsScenario": false, "standing": "wrong", "reason": "Practice varies, and many builders who prompt also read the output.", "resolvedBy": "" },
+    { "answer": "C", "argument": "A builder who knows the code can feel that \"vibe coded\" undersells the work and choose the other label.", "assumptions": ["Builders treat partly read generated code as written by hand"], "contradictsScenario": false, "standing": "wrong", "reason": "Generated code is not written by hand, so a builder who read some of it still has \"vibe coded\" as the closer label.", "resolvedBy": "" },
+    { "answer": "D", "argument": "One group of builders who read the code under this label is enough to break the filter.", "assumptions": ["Such builders exist"], "contradictsScenario": false, "standing": "defensible", "reason": "It is true in practice and it directly defeats the inference from the label.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "D",
+  "findings": [
+    {
+      "part": "answers",
+      "category": "guess-resistance",
+      "severity": "major",
+      "explanation": "D claims only that \"some vibe coders read\" the code. A says that they \"must\" read it, B says that they \"work only with the running app\", and C speaks of all builders who read some code. The one modest claim is the safe pick for a player who knows nothing about vibe coding, and \"alone show\" in the question also points to a No.",
+      "recommendation": "Give the other answers the same strength of claim: remove \"must\" from A and \"only\" from B, and write each with \"most\" or \"many\"."
+    }
+  ],
+  "verdict": "reword"
+}

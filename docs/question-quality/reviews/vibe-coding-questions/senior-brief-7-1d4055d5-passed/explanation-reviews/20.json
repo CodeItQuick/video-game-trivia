@@ -1,0 +1,15 @@
+{
+  "explanationKey": "83i+pG3FyTY7",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "a",
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"If both agents accept the same 20 broken steps, each agent has 20 wrong marks\" is the marked case, and 20 is more than the 12 of the colleague.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The 20 broken steps, the 188 equal marks, the 12 different steps, the second run and the faults outside the 200 steps are all displayed. The 31.8 to 93.6 percent range is presented as a research finding.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It gives the mechanism: equal marks show that the evaluators \"judge alike, and not that they judge correctly\", so shared errors stay hidden in the 188 equal marks.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "For the agent that is wrong on every differing step, it says that 12 wrong marks \"still fits the conclusion\". That is the exact reason why the case is no counterexample.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The logic about the 200 steps stands apart from \"In two 2026 benchmarks of generated web apps\", and the reported numbers match the evidence.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It names the year, the two benchmarks and the type of app. The use of frontier models does not change the counterexample.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns not to read agreement between two agents as correctness: they \"are two different measures\".", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The counts of 200, 188 and 12 are in the setup, and the 20 shared errors are in the answer. The explanation adds no scenario fact.", "suggestedFix": "" }
+  ]
+}

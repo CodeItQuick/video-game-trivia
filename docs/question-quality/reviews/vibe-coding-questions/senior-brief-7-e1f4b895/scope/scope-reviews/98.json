@@ -1,0 +1,100 @@
+{
+  "questionKey": "rPERCl37NKJr",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Requests of office staff, answered by GPT-4o and by developers.",
+      "inEvidence": "Real prompts from non-technical users, answered by GPT-4o and by \"humans\".",
+      "standing": "match",
+      "explanation": "Office staff are an example of non-technical users. The claim says \"humans\" and not \"developers\", but these humans built working code, so developers are a fair example.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "A platform deploys the code of both sides automatically.",
+      "inEvidence": "\"with deployment abstracted away\" on a function-as-a-service platform.",
+      "standing": "match",
+      "explanation": "The automatic deployment in the setup is the condition of the study.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The number of working tools from 100 requests.",
+      "inEvidence": "The percent of prompts with working code: 71.47 against 88.99.",
+      "standing": "match",
+      "explanation": "A count from 100 requests is the same measure as the percent in the claim.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "The developers have more working tools, and deployment is not the only obstacle for GPT-4o.",
+      "inEvidence": "Humans are ahead \"even with deployment abstracted away\".",
+      "standing": "match",
+      "explanation": "The gap that stays without deployment work shows both parts of the answer.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The setup fixes the year 2025 and the model GPT-4o.",
+      "inEvidence": "\"One 2025 study with GPT-4o on a function-as-a-service platform\".",
+      "standing": "match",
+      "explanation": "The two limits that change the result most, the model and the date, are in the setup.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "\"Which count do you expect\".",
+      "inEvidence": "Moderate grade, one study, a gap of about 17 points.",
+      "standing": "match",
+      "explanation": "An expectation about which side is ahead is no stronger than a gap of this size. The question gives no exact number.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "benchmark",
+    "basis": "\"built and deployed working code for 71.47 percent of real prompts\", \"against 88.99 percent for humans\", and another platform \"reached 14.55 percent on the same prompts\""
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "\"because GPT-4o has other obstacles than deployment\".",
+      "inEvidence": "GPT-4o fails on part of the prompts although the platform does the deployment.",
+      "severity": "none",
+      "explanation": "The reason says only that something other than deployment remains, which follows from the result. It names no specific cause that the study did not show.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "The totals of 100 requests for each side.",
+      "inEvidence": "Rates across a set of prompts.",
+      "severity": "none",
+      "explanation": "The question applies a rate to a set of requests, and it asks what to expect.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "More working tools from the developers.",
+      "inEvidence": "A higher success rate for humans.",
+      "severity": "none",
+      "explanation": "\"More\" is a comparison of totals. It does not say that developers always succeed or that GPT-4o always fails.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The difference is about the totals of both sides.",
+      "inEvidence": "A difference across many prompts.",
+      "severity": "none",
+      "explanation": "The question does not explain why one of the 100 tools does not work.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "GPT-4o in 2025.",
+      "inEvidence": "GPT-4o in a 2025 study.",
+      "severity": "none",
+      "explanation": "The question names the tested model and year and does not speak of AI models in general.",
+      "suggestedFix": ""
+    }
+  ]
+}

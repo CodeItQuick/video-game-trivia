@@ -1,0 +1,40 @@
+{
+  "questionKey": "9YLghMr0R791",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A teacher filtered exercises by one failed attempt of an AI model. What happens when a skilled person keeps working with the model on those failed exercises?",
+  "inferredObjective": "The player knows that one failed attempt is weak evidence of a limit, because a changed request solves many small exercises that failed at first.",
+  "givenInformation": [
+    "The teacher is an experienced programmer",
+    "The exercises are small and clear",
+    "Each of 40 exercises went to the model one time",
+    "18 failed and were kept",
+    "The teacher makes several more attempts with the model on the 18"
+  ],
+  "explanationOnly": [
+    "Measured rates of first-try success and of success after prompt changes on introductory exercises"
+  ],
+  "selectedAnswer": "D",
+  "selectedReason": "Small introductory exercises are usually within the reach of a code model. A failure on one try often comes from the wording or from random variation, and an experienced person who rewords the request or adds steps gets a correct program for most of them.",
+  "confidence": 0.87,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    { "text": "The exercises are small and clear", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The model of the school is an ordinary current model that can write small programs", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "An experienced programmer changes the request between attempts and does not only send it again", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The first filter selected exercises that are truly too hard for the model", "answer": "C", "removedByText": true, "resolvedBy": "The setup says small homework exercises and only one attempt for each" }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The teacher knows the solutions, and hints about the algorithm can slip into the new requests.", "assumptions": ["Rewording without solution content is not enough"], "contradictsScenario": false, "standing": "wrong", "reason": "The word \"only\" is too strong. A restated requirement or an example is normally sufficient for small exercises.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Models do sometimes break one case while they correct another in a long chat.", "assumptions": ["The programs are large enough for repairs to interfere"], "contradictsScenario": false, "standing": "edge-case", "reason": "This pattern belongs to larger code. Homework of this size leaves little room for a new fault in most cases.", "resolvedBy": "" },
+    { "answer": "C", "argument": "The 18 are a selected hard subset, so a higher failure rate than for the 40 is natural.", "assumptions": ["One failure shows a limit of ability"], "contradictsScenario": false, "standing": "wrong", "reason": "One sample of a model with random output does not measure ability, and the tasks are small.", "resolvedBy": "" },
+    { "answer": "D", "argument": "The same model often succeeds after a person rewords the task or adds intermediate steps.", "assumptions": ["The tasks are within normal reach"], "contradictsScenario": false, "standing": "defensible", "reason": "It agrees with the size of the tasks, the skill of the teacher and the known sensitivity of models to the request.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [],
+  "verdict": "keep"
+}

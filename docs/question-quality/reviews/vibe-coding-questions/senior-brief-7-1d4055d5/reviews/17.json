@@ -1,0 +1,38 @@
+{
+  "questionKey": "2bQX5O4EWj8O",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A lead counted 300 chat messages in which developers ask the AI if code is right. What do those messages prove about how the team checks code?",
+  "inferredObjective": "The player separates a request for a check by the AI from a review by a person, and claims no more than the log shows.",
+  "givenInformation": [
+    "The data is the saved editor chats of one month",
+    "There are 300 messages such as \"Is this correct?\" and \"Does this handle refunds?\"",
+    "The report is about how the team checks the code of the AI"
+  ],
+  "explanationOnly": [
+    "A study that classified validation behavior in developer chats",
+    "The weakness of a model that judges its own output"
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "Each message asks the AI to judge something. The log shows no reading, no found fault and no delayed change by a developer, so only the request itself is proven.",
+  "confidence": 0.95,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "The messages were addressed to the AI in the chat", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "All 300 messages are of the kind that the two examples show", "kind": "stated", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "A question to the AI counts as one form of review by the developer", "answer": "A", "removedByText": true, "resolvedBy": "The messages show only that the developer asked, and the question wants a sentence that the lead can defend from them" }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "A developer who asks about refunds thought about the code and used the chat as a tool of review.", "assumptions": ["The developer read the code before or after the message"], "contradictsScenario": false, "standing": "wrong", "reason": "The chats do not record that anyone read the code. A person can send \"Is this correct?\" without a look at it.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Every message is literally a request that the AI does the verification.", "assumptions": ["The messages are what the search shows"], "contradictsScenario": false, "standing": "defensible", "reason": "It states what is in the log and adds no action of the developer outside the chat.", "resolvedBy": "" },
+    { "answer": "C", "argument": "People ask about refunds when they suspect that refunds are not handled.", "assumptions": ["Each question came from a suspicion about a real fault"], "contradictsScenario": false, "standing": "wrong", "reason": "\"Is this correct?\" names no fault, and a routine question needs no suspicion.", "resolvedBy": "" },
+    { "answer": "D", "argument": "A developer who asks first does not accept the code at once, so the change waits.", "assumptions": ["The question came before the acceptance of the change"], "contradictsScenario": false, "standing": "wrong", "reason": "The chat does not show when the code was accepted or merged. Several messages can also concern one change.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [],
+  "verdict": "keep"
+}

@@ -1,0 +1,15 @@
+{
+  "explanationKey": "LRnXMQoTEoXw",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "a",
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "'The loaded rows are an intermediate table, and the invoices supply the known value' maps the behavior in the studies directly to the marked comparison.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It speaks of the loaded rows, the invoices, the small test file, the second run and the second model. All of them are in the displayed answers.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It names the hidden failure: 'A script can skip rows in an unusual format and still print a normal average.' Only a comparison of the loaded rows with an outside list shows this.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "It grants that a small test file 'shows that the calculation works', and then says that the file 'does not contain the unusual rows of the real files'. That is the exact gap of this answer.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The study sentences say what people did: they compared results with known values and inspected intermediate tables. The text does not claim that the studies measured skipped rows or the success of a check.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "'Two small 2024 studies watched people' gives the size, the year and the observational method. The exact numbers of 22 and 8 people do not change the use of the answer.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns to compare what a script loaded with a known outside value, because a normal average does not show that all rows are present.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup says that the invoices list each order of the year, which is the fact that the answer needs. That a script can skip rows is general knowledge, introduced with 'can'.", "suggestedFix": "" }
+  ]
+}

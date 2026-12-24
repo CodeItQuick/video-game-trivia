@@ -1,0 +1,45 @@
+{
+  "questionKey": "QBgGjjtOvk+m",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A generated expense app gave only signs of success in a pilot. Which activity finds failures that the app hides?",
+  "inferredObjective": "The player knows that a success message and a clean log are claims of the app, and that the stored data must be checked against an independent source.",
+  "givenInformation": [
+    "An AI system generated the app",
+    "20 employees sent claims from paper receipts for two weeks",
+    "Each page looked right",
+    "Each claim ended with the message \"Saved\"",
+    "The server log shows no error"
+  ],
+  "explanationOnly": ["Generated code can catch an error and still show a success message"],
+  "selectedAnswer": "B",
+  "selectedReason": "The receipts are a source of truth outside the app. A comparison with the stored claims shows lost or changed data although the message and the log report success.",
+  "confidence": 0.96,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "The paper receipts still exist and can be compared with the stored claims", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The message \"Saved\" can appear when the data was not stored correctly", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "Which step collects complaints that the users did not send", "answer": "A", "removedByText": true, "resolvedBy": "The question asks for failures that the app does not report, and the employees saw only correct pages and \"Saved\"" }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Users notice small problems and do not send them in, so interviews bring out failures that no log shows.", "assumptions": ["The employees noticed the failures"], "contradictsScenario": false, "standing": "edge-case", "reason": "It finds only failures that an employee saw. The setup says that each page looked right and each claim showed \"Saved\", so a storage fault stays invisible to them.", "resolvedBy": "" },
+    { "answer": "B", "argument": "The receipts and the database are both available, and a difference between them is a failure whatever the app says.", "assumptions": ["The receipts are available"], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only step that checks the result against evidence that the app did not produce.", "resolvedBy": "" },
+    { "answer": "C", "argument": "An alert makes sure that nobody misses an error in the log.", "assumptions": ["The app writes its failures to the log"], "contradictsScenario": true, "standing": "wrong", "reason": "The log is a report of the app itself, so an alert on it cannot show an unreported failure.", "resolvedBy": "" },
+    { "answer": "D", "argument": "More users enter more varied claims, so more faults come up.", "assumptions": ["The users can see the faults"], "contradictsScenario": false, "standing": "wrong", "reason": "New employees see the same pages and the same message, so a hidden failure stays hidden.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "question",
+      "category": "one-defensible-answer",
+      "severity": "minor",
+      "explanation": "\"Which step looks for failures that the app itself does not report?\" fits an interview in a literal sense, because an interview also looks for unreported failures. The setup makes B clearly stronger, so the marked answer does not change.",
+      "recommendation": "Ask which step is most likely to find such failures."
+    }
+  ],
+  "verdict": "keep"
+}

@@ -1,0 +1,7 @@
+{
+  "questionKey": "2m2oC6WlTOWy",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "Both statements concern what a number of reports from an AI tester means: reports are claims, and only confirmed ones count as bugs. The reviewer states the conclusion that the author left open. The setup shows the counts 90 and 20 and the player names the missing count, which is evidence-interpretation.",
+  "flags": []
+}

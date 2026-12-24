@@ -1,0 +1,41 @@
+{
+  "questionKey": "HP0SOU4MoQJL",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Requested changes work, but data isolation, long tasks and an integration fail in ways that nobody anticipated. Which role removes the common cause?",
+  "inferredObjective": "The player diagnoses unstated system requirements as the common cause and picks the person who can name them.",
+  "givenInformation": [
+    "The app is on its way to production",
+    "Each requested change is built and works",
+    "A customer sees the data of another customer",
+    "A long export blocks the page",
+    "New orders do not reach the accounting system"
+  ],
+  "explanationOnly": [
+    "The technical names of the gaps: tenant isolation, background jobs and reliable integration"
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "The tool delivers what the team asks for. The three failures are properties that nobody asked for: isolation, a responsive page and delivery to another system. The team lacks a person who knows that these must be required.",
+  "confidence": 0.94,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    { "text": "The requested changes work, so the tool can implement what is requested", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "Isolation, background work and reliable delivery are standard duties of a production system that a non-engineer often does not mention", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The surprises are defects in the code that the tool wrote badly", "answer": "A", "removedByText": true, "resolvedBy": "The setup says that the tool builds each requested change and that it works" }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Access control and integration are difficult, and an experienced developer can write them safely.", "assumptions": ["The failures come from code that was too hard for the tool"], "contradictsScenario": true, "standing": "wrong", "reason": "The tool succeeds at what it is asked. A person who only writes difficult parts still waits for somebody to say that the part is necessary.", "resolvedBy": "" },
+    { "answer": "B", "argument": "One person who lists the guarantees of a multi-customer order system prevents all three surprises before a customer meets them.", "assumptions": ["The common cause is a requirement that nobody stated"], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only role that covers the three different symptoms and the fact that each request was met.", "resolvedBy": "" },
+    { "answer": "C", "argument": "The AI does what the prompt says, so a more complete prompt gives a more complete system.", "assumptions": ["The specialist also knows which requirements are absent"], "contradictsScenario": false, "standing": "wrong", "reason": "The role improves the wording of requests that the team already has. The absent requests stay absent.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Better tests before release catch surprises.", "assumptions": ["The failures show as a difference between a screen and its request"], "contradictsScenario": true, "standing": "wrong", "reason": "Each change already meets its request, so this comparison passes while the problem remains.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [
+    { "word": "fits", "decidedBy": "The match between the role and the cause of the surprises", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [],
+  "verdict": "keep"
+}

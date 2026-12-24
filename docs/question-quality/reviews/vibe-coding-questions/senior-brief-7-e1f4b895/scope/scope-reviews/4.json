@@ -1,0 +1,100 @@
+{
+  "questionKey": "0/WVoFCTDkux",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Developers in a trial, some new and some experienced.",
+      "inEvidence": "26 participants who built with ChatGPT. The claim does not give their experience.",
+      "standing": "match",
+      "explanation": "Developers who build with ChatGPT are an example of the participants. The split by experience is a detail of the scenario, and the answer needs it only to hold experience constant.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "A complex web app is built with ChatGPT, and many developers stop after several unhelpful replies.",
+      "inEvidence": "'17 of 26 participants abandoned ChatGPT in a complex web task' after persistent unhelpful responses.",
+      "standing": "match",
+      "explanation": "The task, the tool and the event before the stop are the same.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "Giving up ChatGPT before the end.",
+      "inEvidence": "The likelihood of abandonment.",
+      "standing": "match",
+      "explanation": "The question tests the same factor and the same result as the study.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Unhelpful replies are a possible reason to give up, next to experience.",
+      "inEvidence": "Unhelpful responses 'raised the likelihood of abandonment by a factor of 11'.",
+      "standing": "match",
+      "explanation": "The comparison looks for an effect of replies on abandonment, which is the direction in the claim.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "One trial with ChatGPT.",
+      "inEvidence": "'One 2024 study with ChatGPT of that year'.",
+      "standing": "match",
+      "explanation": "The scenario stays with one trial and one tool. The claim does not say that new developers get more unhelpful replies, but the setup gives this only as data of its own trial.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "Asks how to 'test if the unhelpful replies matter too'.",
+      "inEvidence": "Moderate grade from one study.",
+      "standing": "match",
+      "explanation": "The question leaves the effect open and asks for a test, which is less certain than the claim.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "unknown",
+    "basis": "'One 2024 study with ChatGPT of that year' with 26 participants. The text does not say if conditions were assigned."
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "A comparison that separates the replies from the experience.",
+      "inEvidence": "Unhelpful responses raised the likelihood of abandonment, in a design that is not named.",
+      "severity": "none",
+      "explanation": "The question does not state the cause. It asks for the comparison that can check it, and it challenges a colleague who states a single cause.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "Groups of new developers are compared.",
+      "inEvidence": "A rate across 26 participants.",
+      "severity": "none",
+      "explanation": "The question speaks of groups only.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "'Many of them give up', 'most often after several unhelpful replies'.",
+      "inEvidence": "17 of 26 gave up, with a higher likelihood after unhelpful responses.",
+      "severity": "none",
+      "explanation": "The words 'many' and 'most often' keep the result a frequency.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "No failure of ChatGPT on a task is explained.",
+      "inEvidence": "Behavior of participants, not a benchmark.",
+      "severity": "none",
+      "explanation": "The subject is why people stop, and the answer is a comparison of groups.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "Developers who use ChatGPT in one trial.",
+      "inEvidence": "Participants who used ChatGPT in one study.",
+      "severity": "none",
+      "explanation": "The result is not applied to other tools.",
+      "suggestedFix": ""
+    }
+  ]
+}

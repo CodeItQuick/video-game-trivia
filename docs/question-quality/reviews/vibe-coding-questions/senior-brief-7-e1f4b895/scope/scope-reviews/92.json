@@ -1,0 +1,100 @@
+{
+  "questionKey": "zmuOAtX9VcPX",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Business users who check data analyses that an AI tool wrote.",
+      "inEvidence": "People who check AI-generated data analysis in four small studies, and business users in a 2025 survey.",
+      "standing": "match",
+      "explanation": "The artifact is the same, \"AI-generated data analysis\", and the boundary names business users.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "The users see each step with its result, or the raw code in a chat reply.",
+      "inEvidence": "Step-wise or phase-wise decomposition compared with \"a chat reply with raw code\".",
+      "standing": "match",
+      "explanation": "The two displays of the setup are the two displays that the claim compares. The developer review is a detail of the scenario.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "More errors found with the steps does not tell how many wrong analyses the users still accept.",
+      "inEvidence": "The steps \"made errors easier to find\". The claim gives no count of errors that stay.",
+      "standing": "match",
+      "explanation": "The question keeps the measured outcome apart from the accepted wrong analyses, and calls the second one a missing fact. The claim also does not supply it.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Users find more errors with the steps than with raw code.",
+      "inEvidence": "Visible steps help people check the analysis better than raw code.",
+      "standing": "match",
+      "explanation": "Both say that the steps improve the check.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The gain from the steps is not enough to stop the developer review.",
+      "inEvidence": "Small studies of research prototypes, and a survey in which step formatting helped business users \"only partly\".",
+      "standing": "match",
+      "explanation": "The caution of the answer agrees with the partial help in the boundary, so the player does not trust the steps too much.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "The gain is the result of the team's own test, and the answer asks for one more measurement.",
+      "inEvidence": "Moderate grade, small samples.",
+      "standing": "match",
+      "explanation": "The question does not present the gain as a general law. It asks for a fact before a decision.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "mixed",
+    "basis": "\"Four small within-subjects studies from 2023 to 2025\" and \"a 2025 survey\""
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "Users found more errors with the steps in a comparison of two displays.",
+      "inEvidence": "Within-subjects studies compared the displays.",
+      "severity": "none",
+      "explanation": "The setup reports a test result, and the within-subjects design supports an effect of the display.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "The team has its own test result and must measure its own accepted errors.",
+      "inEvidence": "Group results of small studies.",
+      "severity": "none",
+      "explanation": "The question does not carry a group result over to this team. It gives the team's own data.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "Users can still accept wrong analyses with the steps.",
+      "inEvidence": "Errors became easier to find, not always found.",
+      "severity": "none",
+      "explanation": "The answer leaves the number open and does not say that the steps always work.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "No cause of a single failure is given.",
+      "inEvidence": "No benchmark difference is in the claim.",
+      "severity": "none",
+      "explanation": "The question asks for a missing number, not for the reason of one failure.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "One AI tool of one company, with a test of its own.",
+      "inEvidence": "Research prototypes, not commercial builders.",
+      "severity": "none",
+      "explanation": "The gain comes from the local test, so the question does not apply the prototype result to all products.",
+      "suggestedFix": ""
+    }
+  ]
+}

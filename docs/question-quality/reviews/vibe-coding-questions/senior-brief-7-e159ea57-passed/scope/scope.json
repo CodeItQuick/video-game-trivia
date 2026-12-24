@@ -1,0 +1,267 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "senior.ts",
+  "withoutClaim": [],
+  "questions": [
+    {
+      "position": 1,
+      "questionKey": "d5FYMD3G7phy",
+      "setup": "In a trial, a coding agent built several backends from API descriptions alone, and 90 percent of the API tests passed. Now it must build similar backends with your company rules: separate code layers, PostgreSQL and an object-relational mapper. The same kind of API tests checks the responses.",
+      "question": "Which pass rate do you expect for the backends with the company rules?",
+      "correctAnswer": "Below 90 percent, because the agent makes more faults in data access",
+      "wrongAnswers": [
+        "Above 90 percent, because the rules leave the agent fewer wrong choices",
+        "About 90 percent, because rules on structure do not change the responses",
+        "Below 90 percent, because the tests reject code in the wrong layer"
+      ],
+      "claims": [
+        {
+          "id": "vibe_coding-18",
+          "claim": "As structural requirements accumulate, agent-built backends fail more: assertion pass rates fell 27.28 points on average from baseline to fully specified tasks, with data-layer defects the leading cause",
+          "grade": "moderate",
+          "boundary": "80 greenfield and 20 feature tasks across eight web frameworks, 2026. Mid-tier models did well on minimal frameworks such as Flask and worse on convention-heavy ones such as Django"
+        }
+      ]
+    },
+    {
+      "position": 3,
+      "questionKey": "c1Y04k/sw3Ju",
+      "setup": "In 2025, a leading coding agent gets 40 feature requests for your large, existing product. The requests use everyday words and give no hints about the code. Tests check each new feature and the old functions. The agent completes 12 of the 40. Your manager asks if this result shows a special problem in your team.",
+      "question": "What is the best answer to your manager about the 12 completed requests?",
+      "correctAnswer": "No, leading agents of 2025 fail most tasks of this kind",
+      "wrongAnswers": [
+        "Yes, the agent most likely has a wrong setup for your product",
+        "Yes, your code is most likely harder to change than other code",
+        "No, the agent first has to learn your code from such tasks"
+      ],
+      "claims": [
+        {
+          "id": "vibe_coding-17",
+          "claim": "Implementing a feature in an existing repository from a pure natural-language request is hard: the best agent and model pairing succeeded on 29.94 percent of tasks",
+          "grade": "moderate",
+          "boundary": "FeatBench, two agent frameworks with four leading models of 2025, with pass-to-pass tests guarding against regressions"
+        }
+      ]
+    },
+    {
+      "position": 5,
+      "questionKey": "PsWMiqWqxh7e",
+      "setup": "A doctor built an app with AI that calculates the risk of a disease. Each of its 78 automated tests compares one result of the app with an expected result, and all 78 pass. A second doctor then finds that 17 of the expected results are medically wrong. Nobody changed the app or the tests yet.",
+      "question": "What does the discovery show about the app in these 17 cases?",
+      "correctAnswer": "The app calculates wrong risks, and the tests confirm them",
+      "wrongAnswers": [
+        "The app calculates correctly, and the mistakes are only in the tests",
+        "The tests never ran the app code that calculates these cases",
+        "The app results stay unknown until corrected tests run again"
+      ],
+      "claims": [
+        {
+          "id": "vibe_coding-19",
+          "claim": "The most consequential defects in deployed AI-built tools are silent: plausible but incomplete or incorrect outputs, not crashes",
+          "grade": "moderate",
+          "boundary": "Two 2026 single-case reports. A clinician-built app passed all 78 automated cases and scored 92 on usability, yet independent review corrected 17 expected results and found a privacy breach. A research catalog built with a coding agent failed silently. Models not named"
+        }
+      ]
+    },
+    {
+      "position": 10,
+      "questionKey": "ZS5AyhfdSOHZ",
+      "setup": "You compare two large groups of university students. Both groups have the same results in tests of general cognitive skills. One group has high grades in computer science, and the other has low grades. Each student builds an app from prompts, and the AI writes the code.",
+      "question": "Which group do you expect to get the better results from prompts?",
+      "correctAnswer": "The group with high grades, because grades show more than cognitive skill",
+      "wrongAnswers": [
+        "Neither group, because the AI does the programming work",
+        "Neither group, because equal cognitive skills give equal prompts",
+        "The group with low grades, because it lets the AI work without interference"
+      ],
+      "claims": [
+        {
+          "id": "vibe_coding-04",
+          "claim": "Programming knowledge still predicts vibe coding success: both writing skill and computer-science achievement predicted performance, and CS achievement stayed significant after controlling for general cognitive skills",
+          "grade": "moderate",
+          "boundary": "A preregistered 2026 study of 100 tertiary students in a vibe coding environment that mirrors commercial tools. A 2025 case study found that debugging demanded a foundation in programming concepts"
+        }
+      ]
+    },
+    {
+      "position": 42,
+      "questionKey": "6qnFZqqEqqvN",
+      "setup": "A colleague built an app from prompts in one session. The log has 100 prompts. In 35 of them, she asked again for something that an earlier prompt already asked for. You know no other facts about the session.",
+      "question": "Which conclusion about the 35 repeated requests do you accept?",
+      "correctAnswer": "The share needs no special cause, because some builders repeat this often",
+      "wrongAnswers": [
+        "She writes unclear prompts, because a clear request works the first time",
+        "The tool has a fault, because a good tool needs each request only once",
+        "The app is too complex, because a simple app needs few repeated requests"
+      ],
+      "claims": [
+        {
+          "id": "vibe_coding-07",
+          "claim": "Much of a vibe coding session is waiting and repetition: builders spent over 20 percent of session time waiting for the model, and for some participants nearly 40 percent of prompts repeated an earlier intent",
+          "grade": "moderate",
+          "boundary": "One 2025 grounded-theory study of 7 live-streamed sessions and 254 prompts. Small sample, and the tools are those streamers chose in 2025"
+        }
+      ]
+    },
+    {
+      "position": 43,
+      "questionKey": "y+Tyu3KjpO3E",
+      "setup": "Your team made a site with an AI website builder. An accessibility check found text with weak contrast and buttons that are too small. The team now uses the same prompts in a different AI website builder.",
+      "question": "What do you expect when the second site gets the same accessibility check?",
+      "correctAnswer": "Such faults appear again, because such tools share them",
+      "wrongAnswers": [
+        "The faults are gone, because they came from the first builder",
+        "The faults stay only in parts that the prompts describe poorly",
+        "The visible faults are gone, and only faults in the code remain"
+      ],
+      "claims": [
+        {
+          "id": "vibe_coding-77",
+          "claim": "Websites built from prompts mostly ship with accessibility failures: 84 percent of ChatGPT-built sites from 88 developers had violations, and AI design tools and website builders produced contrast, target size and screen reader problems",
+          "grade": "moderate",
+          "boundary": "GPT-3.5 in 2024, five AI design tools with 50 UIs in 2025, three generative website builders tested with a screen reader in 2024, and the LLM-built sites of 20 professional developers in 2026 with consistent structural failures. `-19` holds one clinical app's accessibility failures"
+        }
+      ]
+    },
+    {
+      "position": 45,
+      "questionKey": "+4bFGC6i44Dj",
+      "setup": "A nurse who cannot program built a realistic prototype of a booking app in a cloud AI tool. The clinic wants to put the app into use for three years. The nurse is the only person who works on it. The clinic can pay for one addition.",
+      "question": "Which addition fits the largest gap in this plan?",
+      "correctAnswer": "A developer who helps for two days each month",
+      "wrongAnswers": [
+        "A platform that deploys the app with one click",
+        "A larger AI model with more prompts each month",
+        "A course that teaches the nurse to write better prompts"
+      ],
+      "claims": [
+        {
+          "id": "vibe_coding-10",
+          "claim": "Non-technical users can build high-fidelity throw-away prototypes by vibe coding, but deployment and long-term maintenance stay dependent on technical expertise",
+          "grade": "moderate",
+          "boundary": "A 2026 survey of 85 users with 39 interviews, a 2025 hackathon, and a 2026 first-person account from a health educator. Cloud development environments of 2025 to 2026"
+        }
+      ]
+    },
+    {
+      "position": 47,
+      "questionKey": "6AZq++AC706i",
+      "setup": "Office workers who cannot program ask an AI chat tool for small programs. Colleagues understand each wish at once, but the tool often builds something else. Developers get such programs from the tool at the first try. A new rule demands at least ten sentences in each prompt.",
+      "question": "Which cause of the wrong programs does the new rule leave in place?",
+      "correctAnswer": "The workers lack the terms that the tool can act on",
+      "wrongAnswers": [
+        "The tool is too weak to write programs of this kind",
+        "The workers do not know what their programs must do",
+        "The workers do not find the errors in the finished code"
+      ],
+      "claims": [
+        {
+          "id": "vibe_coding-38",
+          "claim": "People who cannot program hit a communication barrier when they prompt a code model: they lack the shared vocabulary and technical understanding to say what they want in terms the model can act on",
+          "grade": "moderate",
+          "boundary": "A 2024 controlled study of 67 non-programmers, and a 2024 user study of 10 low-code customers editing an app through GPT-4 Turbo. Pre-agent chat tools"
+        }
+      ]
+    },
+    {
+      "position": 49,
+      "questionKey": "nIDsHiBLv4Fa",
+      "setup": "Students in a first programming course describe small programs to an AI model, which writes the code. The problems fit their skill level. Many first prompts give a wrong program. The teacher shows each student a failed test and plans the next step, an edit of the prompt.",
+      "question": "Which plan for the edit of the prompt fits these students?",
+      "correctAnswer": "Help them with the edit, because a correction in words is also difficult",
+      "wrongAnswers": [
+        "Let them edit alone, because the failed test shows what is missing",
+        "Give them easier problems, because they do not understand these problems",
+        "Let them send the prompt again, because the model caused the wrong program"
+      ],
+      "claims": [
+        {
+          "id": "vibe_coding-87",
+          "claim": "Beginners cannot reliably describe in words a program that they could write: 120 beginning coders struggled to write and edit working prompts for problems at their own skill level, and the most common failure of more than 900 CS1 students was leaving out key details",
+          "grade": "moderate",
+          "boundary": "A 2024 controlled study with a code model of 2023 on 48 problems, and a 2026 course with GPT-4o mini. Programming students, not non-programmers, whose vocabulary barrier is `-38`"
+        }
+      ]
+    },
+    {
+      "position": 61,
+      "questionKey": "gRUFG/M9Y1tT",
+      "setup": "A team vibe codes an internal app. The log shows the same course for almost every feature: a prompt, a try-out of the result, and two or three changed requests. The manager planned one prompt for each feature.",
+      "question": "What can the manager conclude from this log about the team?",
+      "correctAnswer": "It follows the normal course of vibe coding",
+      "wrongAnswers": [
+        "It writes first prompts that leave out important requirements",
+        "It uses a model that is too weak for these features",
+        "It changes the scope while it builds the features"
+      ],
+      "claims": [
+        {
+          "id": "vibe_coding-33",
+          "claim": "Vibe coding in practice is an iterative loop of generation, evaluation and revision, not a single prompt",
+          "grade": "moderate",
+          "boundary": "A multivocal review of 47 sources to October 2025 and two 2025 qualitative studies of recorded sessions"
+        }
+      ]
+    },
+    {
+      "position": 62,
+      "questionKey": "CT8Qx9vtUqXE",
+      "setup": "A clinician with no coding experience built an inventory app with an AI tool. The app met its eight requirements after 13 hours. The hospital now wants one system for stock, orders and staff accounts, with 80 requirements. It plans 130 hours for the same clinician.",
+      "question": "What is the main weakness of the 130 hours as an estimate?",
+      "correctAnswer": "It applies the pace of a single-purpose tool to a much broader system",
+      "wrongAnswers": [
+        "It ignores the practice that the clinician gained in the first project",
+        "It counts requirements, although the number of prompts decides the hours",
+        "It uses the pace of one AI model, although newer models work faster"
+      ],
+      "claims": [
+        {
+          "id": "vibe_coding-31",
+          "claim": "Domain experts with little or no coding experience can build working single-purpose tools quickly: an omics analysis platform in under 10 minutes and four prompts, and a clinical inventory app meeting all eight requirements in about 13 hours",
+          "grade": "moderate",
+          "boundary": "2026 case reports written by the builders, one with Claude Code on Claude Sonnet 4.6. Self-evaluated, narrow scope, and silent on long-term upkeep"
+        }
+      ]
+    },
+    {
+      "position": 64,
+      "questionKey": "zMX5spiUKOLl",
+      "setup": "Developers with no accessibility training built a site with GitHub Copilot. Copilot wrote almost all the code, and an audit found many accessibility faults. The team lead concludes: \"Copilot cannot write accessible code. We need another assistant.\" You have the chat logs.",
+      "question": "Which fact from the chat logs do you need first to test this conclusion?",
+      "correctAnswer": "Whether the developers asked for accessible code in their prompts",
+      "wrongAnswers": [
+        "Whether the same accessibility faults occur in code from several chats",
+        "Whether the developers edited the code before they accepted it",
+        "Whether the developers used the newest model in each chat"
+      ],
+      "claims": [
+        {
+          "id": "vibe_coding-102",
+          "claim": "Developers without accessibility training rarely ask an AI coding assistant for accessible code, and they skip the manual steps it suggests, such as replacing placeholder alt text",
+          "grade": "moderate",
+          "boundary": "GitHub Copilot, a 2024 formative study of 16 developers and a 2025 controlled study of 20 novice developers, both by one research group. Gives a cause for `-77`"
+        }
+      ]
+    },
+    {
+      "position": 65,
+      "questionKey": "KDkrlVmeAl9a",
+      "setup": "You plan a start page for each of two groups that vibe code. Non-developers do not program at all. Novices already write small programs of their own. A survey first asks both groups why they vibe code.",
+      "question": "Which reason do you expect more often from the novices than from the non-developers?",
+      "correctAnswer": "They want to learn and to try things out",
+      "wrongAnswers": [
+        "They want to create an app without programming skill",
+        "They want to finish their daily work in less time",
+        "They want to avoid the cost of a developer"
+      ],
+      "claims": [
+        {
+          "id": "vibe_coding-03",
+          "claim": "What draws people to vibe coding differs by experience: non-developers come for accessibility, novices for learning and experimentation, and professionals use it most in work contexts",
+          "grade": "moderate",
+          "boundary": "The same 2026 survey as `-02`, with a 2025 grey literature review of 518 first-hand accounts naming speed and accessibility as the main motives"
+        }
+      ]
+    }
+  ]
+}

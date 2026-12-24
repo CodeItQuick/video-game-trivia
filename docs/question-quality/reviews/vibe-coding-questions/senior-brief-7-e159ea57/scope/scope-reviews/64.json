@@ -1,0 +1,97 @@
+{
+  "questionKey": "zMX5spiUKOLl",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Developers with no accessibility training who use GitHub Copilot",
+      "inEvidence": "\"Developers without accessibility training\", studied with GitHub Copilot",
+      "standing": "match",
+      "explanation": "The people and the assistant are the same as in the two studies.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "A site that Copilot wrote almost completely, with many accessibility faults in an audit",
+      "inEvidence": "Developers who build with the assistant and rarely ask for accessible code",
+      "standing": "match",
+      "explanation": "The setup is a case in which the finding applies. The audit is an added detail that gives the team lead a reason for the conclusion.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "Whether the prompts asked for accessible code",
+      "inEvidence": "Developers \"rarely ask an AI coding assistant for accessible code\"",
+      "standing": "match",
+      "explanation": "The fact to look for in the logs is the behavior that the studies observed.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "A missing request is a rival explanation for the faults",
+      "inEvidence": "The rare requests give \"a cause for `-77`\"",
+      "standing": "match",
+      "explanation": "The boundary itself treats the missing request as a cause of another finding. The question goes less far, because it only asks for a check. The text of `-77` is not given here.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "One team with Copilot",
+      "inEvidence": "16 and 20 developers, one research group, Copilot only",
+      "standing": "match",
+      "explanation": "The question names the studied assistant, so the player gets no wider rule. The claim does not say that a request produces accessible code, and the question does not say it either.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "The fact that is needed first to test a conclusion",
+      "inEvidence": "Moderate grade, \"rarely ask\"",
+      "standing": "match",
+      "explanation": "The answer starts with \"Whether\" and leaves the result of the check open.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": { "kind": "mixed", "basis": "\"A 2024 formative study of 16 developers and a 2025 controlled study of 20 novice developers\"" },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The prompts can explain the faults, so the lead must check them",
+      "inEvidence": "Rare requests, named as a cause for a related finding",
+      "severity": "none",
+      "explanation": "The question tests a causal conclusion of the lead and asserts no cause of its own.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "The logs of this team decide",
+      "inEvidence": "A tendency in two groups of developers",
+      "severity": "none",
+      "explanation": "The player does not assume that this team left out the request. The player looks it up.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "It is open if the developers asked",
+      "inEvidence": "They ask \"rarely\"",
+      "severity": "none",
+      "explanation": "Nothing in the setup or the answer turns \"rarely\" into \"never\".",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The lead blames Copilot for the faults, and the answer asks for evidence first",
+      "inEvidence": "Observed behavior of developers, no benchmark",
+      "severity": "none",
+      "explanation": "The correct answer holds back a diagnosis and does not make one.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "GitHub Copilot and untrained developers",
+      "inEvidence": "GitHub Copilot, in part with novice developers",
+      "severity": "none",
+      "explanation": "The tool is the studied one. The first study speaks of developers and not only of novices, so the team fits.",
+      "suggestedFix": ""
+    }
+  ]
+}

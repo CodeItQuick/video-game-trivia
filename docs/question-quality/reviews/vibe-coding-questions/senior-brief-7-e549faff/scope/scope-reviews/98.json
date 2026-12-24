@@ -1,0 +1,100 @@
+{
+  "questionKey": "GHVIdqaDZl3i",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Requests from office staff for small tools, with code from GPT-4o or from developers.",
+      "inEvidence": "\"Real prompts from non-technical users\", with GPT-4o and \"humans\".",
+      "standing": "match",
+      "explanation": "Office staff are an example of non-technical users, and GPT-4o is the studied model. The claim says \"humans\" and not \"developers\", but these humans built and deployed code for the prompts, which is the role in the setup.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "One platform deploys all code automatically, in the same way for both sides.",
+      "inEvidence": "\"Even with deployment abstracted away\", on a function-as-a-service platform.",
+      "standing": "match",
+      "explanation": "Automatic deployment for both sides is the studied situation in plain words.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The number of tools that do what the request asks.",
+      "inEvidence": "The share of prompts with \"working code\", 71.47 against 88.99 percent.",
+      "standing": "match",
+      "explanation": "Both count working results for each request.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "The developers have more working tools.",
+      "inEvidence": "Humans reached the higher share.",
+      "standing": "match",
+      "explanation": "The order of the two sides is the same.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "GPT-4o is named, and the question is about \"this platform\".",
+      "inEvidence": "\"One 2025 study with GPT-4o on a function-as-a-service platform\".",
+      "standing": "match",
+      "explanation": "The question keeps the model and one platform, so a player does not learn a rule for newer models.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "\"Which side do you expect\" over 100 requests.",
+      "inEvidence": "Moderate grade, with a gap of about 17 points.",
+      "standing": "match",
+      "explanation": "An expectation about a large set of requests is no stronger than the measured gap.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "benchmark",
+    "basis": "\"Working code for 71.47 percent of real prompts\" against \"88.99 percent for humans\", and another platform scored \"on the same prompts\"."
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The developers lead \"because GPT-4o also fails in the code itself\".",
+      "inEvidence": "Failures remained \"even with deployment abstracted away\".",
+      "severity": "none",
+      "explanation": "The platform removes deployment as the obstacle for both sides, so the remaining failures lie in what was built, as the answer says.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "A comparison of totals over 100 requests.",
+      "inEvidence": "Shares over a set of prompts.",
+      "severity": "none",
+      "explanation": "No result is stated for one request or one developer.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "One side is expected to have more working tools.",
+      "inEvidence": "A higher share for humans.",
+      "severity": "none",
+      "explanation": "\"More\" leaves room for failures of the developers and for successes of GPT-4o.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "GPT-4o also fails in the code, stated over all requests.",
+      "inEvidence": "A failure share over all prompts.",
+      "severity": "none",
+      "explanation": "The reason explains the total, and not why one tool failed.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "GPT-4o, one platform and small tools.",
+      "inEvidence": "The same model, one platform and prompts from non-technical users.",
+      "severity": "none",
+      "explanation": "The model is named in the setup and in the answer, so the result is not carried to all models.",
+      "suggestedFix": ""
+    }
+  ]
+}

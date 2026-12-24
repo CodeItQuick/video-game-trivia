@@ -1,0 +1,15 @@
+{
+  "explanationKey": "u8e7k5f0lVdK",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "e",
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"Faster screens do not touch this work, so the time after it stays about the same\" gives the marked prediction and its cause.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It covers the screens, the new version, the backends, the pipelines and the code review, which the player sees.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It places the main bottleneck in \"the work with backends, APIs and deployment pipelines\", which the faster tool does not change.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "The code review answer is met with \"A code review takes time, but it was not the main bottleneck that the teams described\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "\"They described the work\" shows that the bottleneck is a report from teams. The prediction for faster screens follows with \"so\".", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "The first sentence gives the kind of evidence, the sizes and the years: \"interviews with 22 product team members in 2025 and a 2026 study with a survey of 85 users\".", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "A player learns to expect no gain after the minimum viable product when only the screen generation becomes faster.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup states the integration work, the identical screens and \"It changes nothing else\". The slow part is a research finding.", "suggestedFix": "" }
+  ]
+}

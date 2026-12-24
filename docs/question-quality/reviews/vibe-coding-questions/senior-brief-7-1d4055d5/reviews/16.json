@@ -1,0 +1,49 @@
+{
+  "questionKey": "pz1bCgwSY0+w",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "An agent got ten two-step finance sheets right. Do you trust its results as much when it builds one model of 30 equally simple steps that depend on each other?",
+  "inferredObjective": "The player knows that success on short tasks does not carry over to a long dependent task, because one early error spoils the later results.",
+  "givenInformation": [
+    "Ten sheets with two calculations each, all correct after a check by an accountant",
+    "The new model has 30 calculations",
+    "Each calculation uses the result of an earlier one",
+    "No calculation is harder than those in the small sheets"
+  ],
+  "explanationOnly": [
+    "The arithmetic of a small error rate for each step over 30 steps",
+    "Benchmarks of agents on long spreadsheet tasks"
+  ],
+  "selectedAnswer": "D",
+  "selectedReason": "A small chance of error in each step adds up over 30 steps, and a wrong early value makes each dependent value wrong. Twenty correct calculations do not prove that the error rate is zero.",
+  "confidence": 0.97,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "The agent has a chance of error above zero in each calculation", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "Nobody checks or repairs values between the steps", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "Reliability means the chance that one calculation, taken alone, is done correctly", "answer": "A", "removedByText": true, "resolvedBy": "The question asks about \"the results of the whole model\", and the setup says that each calculation uses an earlier result" }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The difficulty of a step did not change, and the agent made no error in 20 such steps.", "assumptions": ["Reliability depends on the difficulty of one step only"], "contradictsScenario": true, "standing": "wrong", "reason": "The steps depend on each other in the new model, so equal steps do not give equal end results.", "resolvedBy": "" },
+    { "answer": "B", "argument": "One model holds all the context, so the agent can keep the figures consistent across the business.", "assumptions": ["The small sheets failed for lack of context"], "contradictsScenario": true, "standing": "wrong", "reason": "The small sheets were all correct, so more context has nothing to improve. The added length brings risk.", "resolvedBy": "" },
+    { "answer": "C", "argument": "The rules of finance are the same, and the agent proved that it knows them.", "assumptions": ["Errors come only from a lack of finance knowledge"], "contradictsScenario": false, "standing": "wrong", "reason": "Agents also fail through wrong references and lost details, and those errors spread through dependent cells.", "resolvedBy": "" },
+    { "answer": "D", "argument": "With 30 linked steps, one slip is more likely and it damages all that follows it.", "assumptions": ["Each step can fail"], "contradictsScenario": false, "standing": "defensible", "reason": "It names the one property that changed between the two tasks, and that property lowers the chance of a fully correct result.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [
+    { "word": "how reliable, compared with the small sheets", "decidedBy": "The chance that the results are correct", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "answer D",
+      "category": "guess-resistance",
+      "severity": "minor",
+      "explanation": "The reason \"the calculations now form a long chain\" repeats the setup sentence \"Each calculation uses the result of an earlier one\". It is also the only answer that says \"less reliable\". A careful reader matches the two without a view on AI agents.",
+      "recommendation": "Give one of the two \"As reliable\" answers a \"Less reliable\" start with a wrong reason."
+    }
+  ],
+  "verdict": "keep"
+}

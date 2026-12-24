@@ -1,0 +1,399 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "senior.ts",
+  "rubricVersion": "rubric-1",
+  "promptVersion": "reviewer-brief-7",
+  "verdicts": [
+    {
+      "position": 4,
+      "questionKey": "0/WVoFCTDkux",
+      "score": 100,
+      "verdict": "keep",
+      "why": "The score is 100 of 100, and that gives keep.",
+      "critical": [],
+      "improvements": [],
+      "notReviewed": []
+    },
+    {
+      "position": 7,
+      "questionKey": "WvB0nWj8AwkV",
+      "score": 96,
+      "verdict": "keep",
+      "why": "The score is 96 of 100, and that gives keep.",
+      "critical": [],
+      "improvements": [
+        "Question clarity: minor: setup: \"In practice, more builders use the term\" does not say whom the wider sense adds. The question then relies on \"the wider sense\", and the player must infer that it includes builders who look at the code."
+      ],
+      "notReviewed": []
+    },
+    {
+      "position": 12,
+      "questionKey": "D3Af+KVsfNxr",
+      "score": 100,
+      "verdict": "keep",
+      "why": "The score is 100 of 100, and that gives keep.",
+      "critical": [],
+      "improvements": [],
+      "notReviewed": []
+    },
+    {
+      "position": 13,
+      "questionKey": "5TmUjOL1zfp0",
+      "score": 100,
+      "verdict": "keep",
+      "why": "The score is 100 of 100, and that gives keep.",
+      "critical": [],
+      "improvements": [],
+      "notReviewed": []
+    },
+    {
+      "position": 18,
+      "questionKey": "y3/+Ff4/GPbH",
+      "score": 100,
+      "verdict": "keep",
+      "why": "The score is 100 of 100, and that gives keep.",
+      "critical": [],
+      "improvements": [],
+      "notReviewed": []
+    },
+    {
+      "position": 21,
+      "questionKey": "vpj61wfYgUjm",
+      "score": 100,
+      "verdict": "keep",
+      "why": "The score is 100 of 100, and that gives keep.",
+      "critical": [],
+      "improvements": [],
+      "notReviewed": []
+    },
+    {
+      "position": 24,
+      "questionKey": "eWfY3srdMEX7",
+      "score": 96,
+      "verdict": "keep",
+      "why": "The score is 96 of 100, and that gives keep.",
+      "critical": [],
+      "improvements": [
+        "Question clarity: minor: answer D: \"They replace the model\" can also mean that the students change to a different model. The rest of the sentence shows the intended meaning, and the answer is wrong in both senses."
+      ],
+      "notReviewed": []
+    },
+    {
+      "position": 29,
+      "questionKey": "lBgUOdvJycQs",
+      "score": 100,
+      "verdict": "keep",
+      "why": "The score is 100 of 100, and that gives keep.",
+      "critical": [],
+      "improvements": [],
+      "notReviewed": []
+    },
+    {
+      "position": 33,
+      "questionKey": "YxApeOxxrU0/",
+      "score": 100,
+      "verdict": "keep",
+      "why": "The score is 100 of 100, and that gives keep.",
+      "critical": [],
+      "improvements": [],
+      "notReviewed": []
+    },
+    {
+      "position": 44,
+      "questionKey": "6o+X9UbJO+S6",
+      "score": 100,
+      "verdict": "keep",
+      "why": "The score is 100 of 100, and that gives keep.",
+      "critical": [],
+      "improvements": [],
+      "notReviewed": []
+    },
+    {
+      "position": 50,
+      "questionKey": "eGFEfUoDl8j8",
+      "score": 100,
+      "verdict": "keep",
+      "why": "The score is 100 of 100, and that gives keep.",
+      "critical": [],
+      "improvements": [],
+      "notReviewed": []
+    },
+    {
+      "position": 51,
+      "questionKey": "fKtHerzVIa0W",
+      "score": 96,
+      "verdict": "keep",
+      "why": "The score is 96 of 100, and that gives keep.",
+      "critical": [],
+      "improvements": [
+        "Question clarity: minor: answer C: \"keeps its connection after it ends\" does not say which connection. A player can think for a moment of the network connection of the client, although the setup points to the database."
+      ],
+      "notReviewed": []
+    },
+    {
+      "position": 53,
+      "questionKey": "wxbgrILxqCVj",
+      "score": 96,
+      "verdict": "keep",
+      "why": "The score is 96 of 100, and that gives keep.",
+      "critical": [],
+      "improvements": [
+        "Question clarity: minor: answer C: \"a general lead does not reliably reach specialized frameworks\" is unusual wording. A lead does not \"reach\" a framework, although the meaning is clear from the context."
+      ],
+      "notReviewed": []
+    },
+    {
+      "position": 57,
+      "questionKey": "9mi9FYohx+f0",
+      "score": 100,
+      "verdict": "keep",
+      "why": "The score is 100 of 100, and that gives keep.",
+      "critical": [],
+      "improvements": [],
+      "notReviewed": []
+    },
+    {
+      "position": 60,
+      "questionKey": "UYfD1Nbfp7aD",
+      "score": 100,
+      "verdict": "keep",
+      "why": "The score is 100 of 100, and that gives keep.",
+      "critical": [],
+      "improvements": [],
+      "notReviewed": []
+    },
+    {
+      "position": 68,
+      "questionKey": "50/pg6DoMjJC",
+      "score": 100,
+      "verdict": "keep",
+      "why": "The score is 100 of 100, and that gives keep.",
+      "critical": [],
+      "improvements": [],
+      "notReviewed": []
+    },
+    {
+      "position": 71,
+      "questionKey": "pYvVkZ4Rvr1e",
+      "score": 100,
+      "verdict": "keep",
+      "why": "The score is 100 of 100, and that gives keep.",
+      "critical": [],
+      "improvements": [],
+      "notReviewed": []
+    },
+    {
+      "position": 72,
+      "questionKey": "BmuC1ItUS0TE",
+      "score": 100,
+      "verdict": "keep",
+      "why": "The score is 100 of 100, and that gives keep.",
+      "critical": [],
+      "improvements": [],
+      "notReviewed": []
+    },
+    {
+      "position": 74,
+      "questionKey": "08cDS0pbzC/x",
+      "score": 97,
+      "verdict": "keep",
+      "why": "The score is 97 of 100, and that gives keep.",
+      "critical": [],
+      "improvements": [
+        "Sufficient context: minor: answer C: \"programs by their teacher\" brings a second difference: the students already know the style of their own teacher. The answer stays the best one, but the comparison is not as clean as it can be."
+      ],
+      "notReviewed": []
+    },
+    {
+      "position": 77,
+      "questionKey": "rs3exzdZXXZy",
+      "score": 99,
+      "verdict": "keep",
+      "why": "The score is 99 of 100, and that gives keep.",
+      "critical": [],
+      "improvements": [
+        "Resistance to guesses: minor: answers: The question asks about \"the plan of the teacher\", and only answer A names the tool that the plan is about. The other three name the \"expert style\" or the first half of the trial. A reader who does not understand the balanced design still finds A."
+      ],
+      "notReviewed": []
+    },
+    {
+      "position": 78,
+      "questionKey": "V4cCZEzKFM7V",
+      "score": 100,
+      "verdict": "keep",
+      "why": "The score is 100 of 100, and that gives keep.",
+      "critical": [],
+      "improvements": [],
+      "notReviewed": []
+    },
+    {
+      "position": 79,
+      "questionKey": "TFo2+2qSgdTv",
+      "score": 97,
+      "verdict": "keep",
+      "why": "The score is 97 of 100, and that gives keep.",
+      "critical": [],
+      "improvements": [
+        "Sufficient context: minor: answer D: \"All messages of 40 sessions\" does not say how the 40 sessions are chosen. A careful player can object to the selection, although D stays the best count."
+      ],
+      "notReviewed": []
+    },
+    {
+      "position": 81,
+      "questionKey": "XltlKutKjM0A",
+      "score": 97,
+      "verdict": "keep",
+      "why": "The score is 97 of 100, and that gives keep.",
+      "critical": [],
+      "improvements": [
+        "Evidence alignment: minor: The question overstates the evidence a little (cause): The prediction goes one step past reports from interviews and a survey. The step follows from the reported bottleneck, so a player would plan the same work with the exact finding."
+      ],
+      "notReviewed": []
+    },
+    {
+      "position": 82,
+      "questionKey": "nh21MyAoNuJx",
+      "score": 96,
+      "verdict": "keep",
+      "why": "The score is 96 of 100, and that gives keep.",
+      "critical": [],
+      "improvements": [
+        "Question clarity: minor: answer D: \"a request in each prompt\" does not say what the prompt requests, and the setup mentions no such request. The player must infer that it is a request for accessible screens."
+      ],
+      "notReviewed": []
+    },
+    {
+      "position": 83,
+      "questionKey": "eK1AMv3B2Pq+",
+      "missing": "a second blind review, because the answer is not the key"
+    },
+    {
+      "position": 84,
+      "questionKey": "U5Rywoskyvia",
+      "score": 100,
+      "verdict": "keep",
+      "why": "The score is 100 of 100, and that gives keep.",
+      "critical": [],
+      "improvements": [],
+      "notReviewed": []
+    },
+    {
+      "position": 85,
+      "questionKey": "UKf2j8EKncE7",
+      "score": 100,
+      "verdict": "keep",
+      "why": "The score is 100 of 100, and that gives keep.",
+      "critical": [],
+      "improvements": [],
+      "notReviewed": []
+    },
+    {
+      "position": 88,
+      "questionKey": "rXUmtQP9ZvJF",
+      "score": 100,
+      "verdict": "keep",
+      "why": "The score is 100 of 100, and that gives keep.",
+      "critical": [],
+      "improvements": [],
+      "notReviewed": []
+    },
+    {
+      "position": 89,
+      "questionKey": "ZVjFH3NXbr5+",
+      "score": 99,
+      "verdict": "keep",
+      "why": "The score is 99 of 100, and that gives keep.",
+      "critical": [],
+      "improvements": [
+        "Natural language: minor: answer C: The vendor speaks of \"serious errors\", but the answer says only \"the errors that you planted\". An exact player can object that planted small errors do not test the claim."
+      ],
+      "notReviewed": []
+    },
+    {
+      "position": 90,
+      "questionKey": "XbYZjABd7ZJh",
+      "score": 100,
+      "verdict": "keep",
+      "why": "The score is 100 of 100, and that gives keep.",
+      "critical": [],
+      "improvements": [],
+      "notReviewed": []
+    },
+    {
+      "position": 92,
+      "questionKey": "zmuOAtX9VcPX",
+      "score": 100,
+      "verdict": "keep",
+      "why": "The score is 100 of 100, and that gives keep.",
+      "critical": [],
+      "improvements": [],
+      "notReviewed": []
+    },
+    {
+      "position": 93,
+      "questionKey": "MSNJRjzkNHuY",
+      "score": 100,
+      "verdict": "keep",
+      "why": "The score is 100 of 100, and that gives keep.",
+      "critical": [],
+      "improvements": [],
+      "notReviewed": []
+    },
+    {
+      "position": 94,
+      "questionKey": "PC1hTUkCWPcT",
+      "score": 93,
+      "verdict": "keep",
+      "why": "The score is 93 of 100, and that gives keep.",
+      "critical": [],
+      "improvements": [
+        "Question clarity: minor: answer B: The setup says that 'an AI model writes the programs'. Answer B speaks of 'a bug that the teacher planted' in a returned program, and the text does not say how the teacher gets a bug into the output of the model. The meaning is clear, but the fit with the scenario is loose.",
+        "Evidence alignment: minor: The question overstates the evidence a little (cause): \"Explains\" states an effect, while the boundary shows sessions without a stated assignment. The player still learns the right action: look at the fault type before a change in repairs is read as trust."
+      ],
+      "notReviewed": []
+    },
+    {
+      "position": 95,
+      "questionKey": "BZwyDSdh3Ab5",
+      "score": 100,
+      "verdict": "keep",
+      "why": "The score is 100 of 100, and that gives keep.",
+      "critical": [],
+      "improvements": [],
+      "notReviewed": []
+    },
+    {
+      "position": 96,
+      "questionKey": "GoWHf+QuwP3c",
+      "score": 100,
+      "verdict": "keep",
+      "why": "The score is 100 of 100, and that gives keep.",
+      "critical": [],
+      "improvements": [],
+      "notReviewed": []
+    },
+    {
+      "position": 97,
+      "questionKey": "uB78uVJdI0K+",
+      "score": 100,
+      "verdict": "keep",
+      "why": "The score is 100 of 100, and that gives keep.",
+      "critical": [],
+      "improvements": [],
+      "notReviewed": []
+    },
+    {
+      "position": 100,
+      "questionKey": "uSgZcYPVo8GE",
+      "score": 96,
+      "verdict": "keep",
+      "why": "The score is 96 of 100, and that gives keep.",
+      "critical": [],
+      "improvements": [
+        "Sufficient context: minor: question: The question says 'if the developers keep their usual habits', but the setup names no habit. The player must infer that the developers skip the manual steps. The answer stays the same.",
+        "Resistance to guesses: minor: setup: The setup says that the assistant reads 'no images', and only answer A is about photos. A reader without software knowledge can match the two words."
+      ],
+      "notReviewed": []
+    }
+  ]
+}

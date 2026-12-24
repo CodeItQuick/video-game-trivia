@@ -1,0 +1,32 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "senior.ts",
+  "results": [
+    {
+      "position": 83,
+      "questionKey": "eK1AMv3B2Pq+",
+      "status": "to-investigate",
+      "conflicts": [
+        "both reviewers chose an answer that is not the key"
+      ],
+      "first": {
+        "selectedAnswer": "B",
+        "selectedSlot": "e",
+        "agreesWithKey": false,
+        "verdict": "keep",
+        "inferredObjective": "The player knows that people without coding skill tend to rate generated software more favorably than professionals do, and sees that a filter on self-ratings then sends reviews to the wrong group.",
+        "contextFailures": [],
+        "missingFacts": []
+      },
+      "second": {
+        "selectedAnswer": "B",
+        "selectedSlot": "e",
+        "agreesWithKey": false,
+        "verdict": "keep",
+        "inferredObjective": "The player knows that professionals judge AI-generated code more critically than non-coders do, and can see that a self-rating trigger therefore sends reviews to the group that needs them less.",
+        "contextFailures": [],
+        "missingFacts": []
+      }
+    }
+  ]
+}

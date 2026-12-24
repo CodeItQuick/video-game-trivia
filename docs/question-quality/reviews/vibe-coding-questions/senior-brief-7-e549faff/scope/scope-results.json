@@ -1,0 +1,281 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "senior.ts",
+  "promptVersion": "evidence-scope-brief-2",
+  "withoutClaim": [],
+  "results": [
+    {
+      "position": 27,
+      "questionKey": "3xBwO961EKIz",
+      "claimIds": [
+        "vibe_coding-78"
+      ],
+      "design": {
+        "kind": "benchmark",
+        "basis": "\"Two 2025 evaluations against WCAG 2.1, of chat models and of AI design tools\""
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 32,
+      "questionKey": "RJoUMkOsOa+u",
+      "claimIds": [
+        "vibe_coding-29"
+      ],
+      "design": {
+        "kind": "experimental",
+        "basis": "\"20 experiments with 737 participants\""
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 54,
+      "questionKey": "V0cE3rqj6p4b",
+      "claimIds": [
+        "vibe_coding-21"
+      ],
+      "design": {
+        "kind": "unknown",
+        "basis": "\"A 2025 survey study of marketing and sales professionals, with consistent results for beginners\" does not say if the researchers assigned the warning and the step-by-step format"
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 55,
+      "questionKey": "31snFN6bFZX/",
+      "claimIds": [
+        "vibe_coding-45"
+      ],
+      "design": {
+        "kind": "observational",
+        "basis": "\"15 CS1 students with ChatGPT in 2024, about a third of cases pasting the full task, and a 2025 Replit think-aloud study of students\""
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 56,
+      "questionKey": "7t15xu4u1Ro3",
+      "claimIds": [
+        "vibe_coding-53"
+      ],
+      "design": {
+        "kind": "observational",
+        "basis": "\"527 accounts from a 2025 survey of researchers who write code, with a 2025 grey literature review\""
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 58,
+      "questionKey": "uNmy2znNKW0i",
+      "claimIds": [
+        "vibe_coding-27"
+      ],
+      "design": {
+        "kind": "experimental",
+        "basis": "\"A 2024 within-subjects study of 106 students with GPT-4\", in which explanations and compiler messages were compared on six tasks"
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 59,
+      "questionKey": "4jya46sJRMZt",
+      "claimIds": [
+        "vibe_coding-47"
+      ],
+      "design": {
+        "kind": "observational",
+        "basis": "\"more likely to end with runnable code when their queries asked it to fix errors\", in \"One 2025 study of students restricted to LLM-written code\""
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 70,
+      "questionKey": "2YDPutX6yVQi",
+      "claimIds": [
+        "vibe_coding-42"
+      ],
+      "design": {
+        "kind": "benchmark",
+        "basis": "\"BaxBench, 392 backend tasks in 2025 with OpenAI o1 best at 62 percent correct, and the 2026 constraint study in eight frameworks\""
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 73,
+      "questionKey": "3zDHoOXQWDDq",
+      "claimIds": [
+        "vibe_coding-37"
+      ],
+      "design": {
+        "kind": "benchmark",
+        "basis": "\"ProjDevBench with six agents in 2026, and the 2026 backend constraint study\""
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 76,
+      "questionKey": "QBgGjjtOvk+m",
+      "claimIds": [
+        "vibe_coding-100"
+      ],
+      "design": {
+        "kind": "mixed",
+        "basis": "\"14 coding systems in 2026 with a best joint score\" is a benchmark, and \"23 failures across 4 apps\" and \"audited deliveries\" are measurements of finished artifacts."
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 80,
+      "questionKey": "tZPbepaZaBbV",
+      "claimIds": [
+        "vibe_coding-09"
+      ],
+      "design": {
+        "kind": "observational",
+        "basis": "\"A multivocal review of 28 peer-reviewed and 19 grey sources\" and a \"mixed-methods study of 85 surveyed users and 39 interviews\"."
+      },
+      "passes": false,
+      "flags": [
+        {
+          "aspect": "outcome",
+          "inQuestion": "The hours for each change in the second year say more about later cost than first-release hours, a release-day quality score or outages.",
+          "inEvidence": "Where evidence exists: strong for prototypes, weak for production and maintainability.",
+          "standing": "wider",
+          "explanation": "The claim separates early evidence from maintainability evidence, but it does not compare measures of maintainability. The missing fact is that the effort for later changes shows later cost better than a code quality score at release. The boundary says that the claim \"describes where evidence exists\".",
+          "suggestedFix": "Ask which gap the reports on first releases leave for this plan, with the answer that they do not show the effort for later changes, or add a claim that compares measures of maintenance effort."
+        }
+      ],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 86,
+      "questionKey": "pmnyRVIN7KVB",
+      "claimIds": [
+        "vibe_coding-63"
+      ],
+      "design": {
+        "kind": "benchmark",
+        "basis": "\"The best solved 19 of 22 standards-driven tasks\", with SWE-AGI and MirrorCode as the task sets."
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 87,
+      "questionKey": "i3wges5xklKE",
+      "claimIds": [
+        "vibe_coding-81"
+      ],
+      "design": {
+        "kind": "benchmark",
+        "basis": "\"DomainCodeBench with ten LLMs\" and \"KOCO-BENCH\", with scores across 12 application domains."
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 91,
+      "questionKey": "CpS9rc1D92ne",
+      "claimIds": [
+        "vibe_coding-101"
+      ],
+      "design": {
+        "kind": "experimental",
+        "basis": "\"A 2024 user study\" in which accuracy with the explanations is set \"against 56 and 67 percent for two earlier correction methods\"."
+      },
+      "passes": false,
+      "flags": [
+        {
+          "aspect": "conditions",
+          "inQuestion": "A group works for one hour with the steps, then loses them and checks queries from the SQL text and the result.",
+          "inEvidence": "Accuracy with interactive step-by-step explanations against accuracy without them and with two earlier methods.",
+          "standing": "wider",
+          "explanation": "The claim compares ways to show a query. It does not report people who used the steps first and then worked without them. The missing fact is that the practice hour leaves no lasting skill, and the first wrong answer depends on that same fact.",
+          "suggestedFix": "Let the manager give the pull requests to a third similar group that never saw the steps, and ask for the share that this group finds."
+        }
+      ],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 98,
+      "questionKey": "GHVIdqaDZl3i",
+      "claimIds": [
+        "vibe_coding-35"
+      ],
+      "design": {
+        "kind": "benchmark",
+        "basis": "\"Working code for 71.47 percent of real prompts\" against \"88.99 percent for humans\", and another platform scored \"on the same prompts\"."
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 99,
+      "questionKey": "9uIsFtQ9kRmk",
+      "claimIds": [
+        "vibe_coding-77"
+      ],
+      "design": {
+        "kind": "observational",
+        "basis": "\"84 percent of ChatGPT-built sites from 88 developers had violations\", \"five AI design tools with 50 UIs\" and builders \"tested with a screen reader\", which are audits of finished artifacts."
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 83,
+      "questionKey": "NC5APzG8889x",
+      "claimIds": [
+        "vibe_coding-02"
+      ],
+      "design": {
+        "kind": "observational",
+        "basis": "\"A 2026 survey of 162 vibe coders, and a 2025 think-aloud study\"."
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "questionKey": "PqR/m0PHoTGl",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Two models get the same pass rate on the same five features, but one extends a clean small codebase and the other builds the whole shop. Which result is the stronger sign of skill, if any?",
+  "inferredObjective": "The player adjusts an equal benchmark score for the difficulty of the starting point, and knows that a whole build from zero is harder for a model than an addition to a clean small codebase.",
+  "givenInformation": [
+    "Both models deliver the same five features",
+    "Model A starts from a stable, small and documented codebase",
+    "Model B builds the whole shop from zero, with the five features in it",
+    "The same tests score the five features over many runs",
+    "Both models pass 60 percent"
+  ],
+  "explanationOnly": [
+    "Measured pass rates of models on builds from zero compared with feature additions"
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "Model B must also produce the data model, the structure and the base functions that the features depend on, and an error there breaks the features. Model A gets a sound base and patterns to copy. An equal pass rate on the harder start shows more skill.",
+  "confidence": 0.8,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    { "text": "The features depend on base code that Model B must first write correctly", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The existing codebase is easy for a model to work in", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The equal pass rate is not an accident of one run", "kind": "stated", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "Skill means only the pass rate on the features, so equal rates mean equal skill", "answer": "C", "removedByText": true, "resolvedBy": "The setup gives different starts, and the question asks about skill in the comparison and not about the score" }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Each start has its own cost: one model must learn code and the other must write more of it, so the costs can cancel.", "assumptions": ["The cost to learn a small documented codebase equals the cost to write a whole shop"], "contradictsScenario": true, "standing": "wrong", "reason": "The codebase is small, stable and documented, so the cost to learn it is low, while the whole shop is much more work.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Model B reached the same rate although it also had to create everything below the features.", "assumptions": ["Faults in the base code cause feature tests to fail"], "contradictsScenario": false, "standing": "defensible", "reason": "The setup removes the usual difficulties of existing code and leaves the larger scope with Model B.", "resolvedBy": "" },
+    { "answer": "C", "argument": "One test suite on one set of features is a controlled measure, and the results are equal.", "assumptions": ["The starting point has no effect on the result"], "contradictsScenario": true, "standing": "wrong", "reason": "The tests are equal but the task is not, so the equal score does not show equal skill.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Models often fail in existing code because they miss conventions and break other parts, and a build from zero has no such limits.", "assumptions": ["The codebase is large, old or badly documented"], "contradictsScenario": true, "standing": "wrong", "reason": "This holds for large legacy code. The setup says that the code is stable, small and documented.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [
+    { "word": "most likely", "decidedBy": "The difficulty of each start at an equal pass rate", "isStated": true, "changesAnswer": false, "resolvedBy": "" },
+    { "word": "greater skill", "decidedBy": "The same pass rate on the harder task", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [],
+  "verdict": "keep"
+}

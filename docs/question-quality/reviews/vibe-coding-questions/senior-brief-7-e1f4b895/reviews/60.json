@@ -1,0 +1,91 @@
+{
+  "questionKey": "UYfD1Nbfp7aD",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Novice students open an AI help chat with a vague complaint and get a poor answer. A designer trusts them to improve their messages. What do most of them really write next?",
+  "inferredObjective": "The player knows that novices do not repair a vague prompt by themselves, so the tool must ask for the missing context.",
+  "givenInformation": [
+    "The students are in their first programming course",
+    "A typical first message is \"It does not work\" with some code",
+    "The first answer often misses the problem",
+    "A designer expects that the students correct this in later messages"
+  ],
+  "explanationOnly": [],
+  "selectedAnswer": "D",
+  "selectedReason": "Novices do not know which facts a helper needs. A missed answer does not teach them that, so their follow-ups stay short and vague.",
+  "confidence": 0.88,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    {
+      "text": "Beginners lack the skill to see which context is missing",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The chat answers directly and does not ask the student for the missing details",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The question asks what the students must write to get good help",
+      "answer": "C",
+      "removedByText": true,
+      "resolvedBy": "The question says \"do you expect\" and \"most of these students\", so it asks for a prediction"
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "When an answer misses the point, the natural reaction is to say what the program must do.",
+      "assumptions": ["The student knows that the intended behavior is the missing fact"],
+      "contradictsScenario": false,
+      "standing": "edge-case",
+      "reason": "Some students do this, but \"It does not work\" shows that the typical student does not think of the expected behavior as information.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "A failed broad question pushes a person to a narrower one.",
+      "assumptions": ["The student can break a fault into parts"],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The division of a problem is a skill that a first course still teaches, so it is not typical for this group.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "After the student tries the first answer and it fails, there is a new attempt to report.",
+      "assumptions": ["The student reports the attempt and its result, not only that it failed"],
+      "contradictsScenario": false,
+      "standing": "edge-case",
+      "reason": "The usual report of a novice is \"still does not work\", which has no attempt and no observed result.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "The cause of the vague first message is a lack of debugging skill, and that cause is still there in the second message.",
+      "assumptions": ["Nothing in the chat prompts for more context"],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "The scenario gives no event that teaches the students to write better messages.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [
+    {
+      "word": "most",
+      "decidedBy": "The behavior of more than half of the students",
+      "isStated": true,
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [],
+  "verdict": "keep"
+}

@@ -1,0 +1,29 @@
+{
+  "questionKey": "y+Tyu3KjpO3E",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A site from one AI builder failed on contrast and button size. If the same prompts go into another AI builder, will the accessibility check still find such problems?",
+  "inferredObjective": "The player knows that basic accessibility faults are common to AI site builders, so a change of tool does not replace an accessibility check and a fix.",
+  "givenInformation": ["The first site has weak contrast and small buttons", "The prompts do not change", "The builder changes", "The same check runs again"],
+  "explanationOnly": ["The names of the builders that a comparison measured", "The accessibility standard behind the check"],
+  "selectedAnswer": "C",
+  "selectedReason": "Builders learn from similar web code and favor similar visual styles, so low contrast and small targets recur across them unless someone demands and checks otherwise.",
+  "confidence": 0.93,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    { "text": "AI site builders have similar accessibility weaknesses.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The second builder has no special accessibility enforcement.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Default colors and component sizes come from the templates of a builder, so another builder brings other defaults.", "assumptions": ["The faults are specific to the first product"], "contradictsScenario": false, "standing": "wrong", "reason": "Weak contrast and small targets are among the most common faults in generated sites in general, not a trait of one product.", "resolvedBy": "" },
+    { "answer": "B", "argument": "The builder fills the gaps in a prompt with its defaults, so well described parts can pass.", "assumptions": ["A detailed description of a part also covers its contrast and button size"], "contradictsScenario": false, "standing": "wrong", "reason": "A prompt can describe a part well and still not mention accessibility, and builders also miss such demands. The word 'only' makes the claim too strong.", "resolvedBy": "" },
+    { "answer": "C", "argument": "The tools share training material and design habits, and the prompts add nothing new.", "assumptions": ["The weakness is common to the category of tools"], "contradictsScenario": false, "standing": "defensible", "reason": "It agrees with what checks of generated sites generally show, and it does not claim the identical list of faults.", "resolvedBy": "" },
+    { "answer": "D", "argument": "A newer builder can produce a better look while the markup still lacks labels and roles.", "assumptions": ["Builders handle visual accessibility reliably"], "contradictsScenario": false, "standing": "wrong", "reason": "Contrast faults are visual and stay frequent in generated sites, so there is no reason to expect that they vanish.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [],
+  "verdict": "keep"
+}

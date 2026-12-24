@@ -1,0 +1,15 @@
+{
+  "explanationKey": "i0m1UmI3BY+J",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "a",
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"The choice of the moment for an edit by hand is a skill, and not a sign of failure\" supports the marked answer directly.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The prompts that state each requirement, the harder tasks, the short edits and the rule of the teacher are all displayed. The 355 students are attributed to 2025 research.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It does more than repeat the answer. A framework analysis names the decision as a core skill, and the usual edit is a short repair near the end, as in the setup.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "\"The prompts here state each requirement, so weak descriptions do not explain the edits\" removes the reading that the students describe hard tasks badly.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The skill label is attributed to the 2025 framework analysis, and the move to edits by hand to the 13,305 interactions. \"The prompts here\" starts the part that is the author's own reading.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It states the introductory students, their number and the year. It also says that the skill comes from a framework analysis and not from a measurement.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "\"The rule of the teacher punishes a useful decision\" tells a player not to treat a short edit by hand as a failure.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "\"The students keep almost all generated code\" follows from the setup, where they change one or two lines. No new fact of the course appears.", "suggestedFix": "" }
+  ]
+}

@@ -3407,7 +3407,20 @@ defects of the audit.
 - **Most frequent reasons for a failed draft:** the setup lacks the fact that decides between two answers, and the key
   says more than the claim.
 - **Guesses by form:** the longest answer is the key in 35 percent of the choices. It was 52 percent before. In
-  `senior.ts` and `staff.ts`, which did not change yet, it is 43 and 46 percent.
+  `senior.ts` and `staff.ts`, which did not change at that time, it was 43 and 46 percent.
+
+**Result for `senior.ts`, 2026-12-24:** 92 of the 100 questions are new and passed the same four reviews. Seven questions
+did not change. For 98, three drafts failed, so the original question is back. It still has the defects of the audit.
+
+- **Cost:** 72 agents and 5.8 million tokens. One accepted question costs about 64,000 tokens.
+- **Rounds:** five. The first three rounds drafted new questions and revised failed ones at the same time.
+- **Two reviewers, one wrong answer:** for 83, two blind reviewers chose the same wrong answer with confidence and kept
+  the question. The survey result contradicts what most experts expect. The new draft gives the result in the setup and
+  asks what it shows.
+- **Most frequent reasons for a failed draft:** the setup lacks the fact that decides between two answers, and a
+  sentence needs a second read.
+- **Guesses by form:** the longest answer is the key in 17 percent of the choices. It was 43 percent before, and chance
+  gives 25 percent. In `staff.ts`, which did not change yet, it is 46 percent.
 
 **Acceptance Criteria:**
 - Each file goes through `docs/question-quality/remediation.md`

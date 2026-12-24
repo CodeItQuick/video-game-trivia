@@ -1,0 +1,13 @@
+{
+  "questionKey": "zmuOAtX9VcPX",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "Both objectives separate a relative gain from the absolute quality that the end of the review needs. The reviewer calls that quality the residual errors, and the author calls it proof that the check can replace a review. The player shows what a comparison does not cover, so conceptual-understanding fits.",
+  "flags": [
+    {
+      "kind": "no-knowledge",
+      "explanation": "The blind reviewer marked the question as answerable without knowledge. The condition \"no more wrong analyses reach the managers than today\" almost repeats the marked answer \"How many wrong analyses the users accept by mistake\". A player can match the two phrases by general reasoning.",
+      "suggestedFix": "State the condition in the words of the business, for example that the managers must be able to trust the reports as much as today, so that the player must work out which number it limits."
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "questionKey": "V4cCZEzKFM7V",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Beginners keep adding to a failing prompt and hardly ever press \"Start over\". The manager reads the low use as no need. Is that right, and why?",
+  "inferredObjective": "The player knows that low use of a feature is not low need, and that a fresh prompt often beats further additions to a failing one.",
+  "givenInformation": [
+    "Each prompt extends the earlier one until \"Start over\" is clicked",
+    "Many programs still fail their tests",
+    "Beginners almost never click the button",
+    "The manager wants to remove the button because of the low use"
+  ],
+  "explanationOnly": [],
+  "selectedAnswer": "A",
+  "selectedReason": "The failures show that the extended prompts do not work well. A wrong start stays in the context and steers later output, and beginners do not notice that a reset helps. Low use thus shows a habit, not a lack of need.",
+  "confidence": 0.92,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    { "text": "A fresh prompt sometimes works better than one more extension of a failing prompt", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "Many beginners stay with failing programs and do not reset", "kind": "stated", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Failing programs together with an unused reset show that beginners are stuck on a bad path. The button is the way out, so keep it and make it more visible.", "assumptions": ["A bad early prompt continues to affect the output"], "contradictsScenario": false, "standing": "defensible", "reason": "It explains both observations, the failures and the low use, and it fits how models react to a polluted context.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Models need context, and a reset throws away requirements that the beginner already typed.", "assumptions": ["The collected detail is mostly correct and useful"], "contradictsScenario": false, "standing": "wrong", "reason": "The collected detail did not make the programs pass, and a beginner can restate the useful part in a new prompt.", "resolvedBy": "" },
+    { "answer": "C", "argument": "A failing program often lacks one requirement, and one more sentence supplies it without a reset.", "assumptions": ["The failures come from missing detail only"], "contradictsScenario": false, "standing": "wrong", "reason": "The beginners already extend their prompts, and many programs still fail. Added detail also does not remove a wrong instruction.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Novices change strategy when they gain experience, so the button becomes useful later in the course.", "assumptions": ["Practice alone teaches the habit"], "contradictsScenario": false, "standing": "wrong", "reason": "Nothing in the setup shows that use of the button grows with practice, and the reason does not address the present failures.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [],
+  "verdict": "keep"
+}

@@ -1,0 +1,13 @@
+{
+  "questionKey": "C16EtqBy8gCP",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "Both objectives separate the agreement of two automated testers from the correctness of their marks. The question tests it with a counterexample in which both agents make the same mistake.",
+  "flags": [
+    {
+      "kind": "no-knowledge",
+      "explanation": "The reviewer marked the question as answerable without knowledge. The setup gives 200 steps and 188 equal marks, and only \"Both agents accept the same 20 steps where the app loses the data\" gives more than 12 wrong marks in this run. Logic and a count are enough.",
+      "suggestedFix": "Ask which conclusion about the app the 188 equal marks support, so that the player must notice the possibility of shared errors without the prompt that the conclusion is false."
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "questionKey": "C16EtqBy8gCP",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Two agents gave equal marks on 188 of 200 test steps. A colleague concludes that neither can have more than 12 wrong marks. Which situation disproves that?",
+  "inferredObjective": "The player knows that agreement between two AI testers is not correctness, because both can make the same mistake.",
+  "givenInformation": [
+    "Two agents mark the same 200 steps as \"works\" or \"fails\"",
+    "The marks are equal on 188 steps and differ on 12",
+    "The claim is that each agent has at most 12 wrong marks in this run"
+  ],
+  "explanationOnly": [
+    "Measures of agreement between raters",
+    "The tendency of similar models to share the same errors"
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "If both agents mark 20 broken steps as working, their marks are equal and wrong. Each agent then has at least 20 wrong marks, which is more than 12.",
+  "confidence": 0.98,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "\"Accept\" means that the agent marks the step \"works\"", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "A step where the app loses the data must be marked \"fails\"", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The conclusion is about the quality of the app and not about the marks", "answer": "D", "removedByText": true, "resolvedBy": "The colleague speaks of \"wrong marks\" of each agent" }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "A different count on a repeat shows that the marks are unstable, so the figure 12 cannot be trusted.", "assumptions": ["The claim covers all runs"], "contradictsScenario": true, "standing": "wrong", "reason": "The colleague limits the claim to \"this run\", so a second run does not disprove it.", "resolvedBy": "" },
+    { "answer": "B", "argument": "It shows that one agent can carry all the disagreement, so the errors are not shared equally.", "assumptions": ["The claim is about an equal share of errors"], "contradictsScenario": true, "standing": "wrong", "reason": "Twelve wrong marks are exactly the permitted maximum, so the case agrees with the claim.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Shared errors sit inside the 188 equal marks, where the colleague assumes that there are none.", "assumptions": ["Loss of data makes a step fail"], "contradictsScenario": false, "standing": "defensible", "reason": "It gives each agent at least 20 wrong marks and still fits 188 equal marks.", "resolvedBy": "" },
+    { "answer": "D", "argument": "The agents missed 20 real faults, which is more than 12.", "assumptions": ["A fault without a step counts as a wrong mark"], "contradictsScenario": true, "standing": "wrong", "reason": "No step covers these parts, so no mark exists there that can be wrong.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [
+    { "word": "at most", "decidedBy": "The number of wrong marks of one agent in this run", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [],
+  "verdict": "keep"
+}

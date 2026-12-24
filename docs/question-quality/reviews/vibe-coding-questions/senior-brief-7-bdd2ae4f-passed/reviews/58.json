@@ -1,0 +1,131 @@
+{
+  "questionKey": "l+QkBHwdMi+z",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "One beginner class took 60 minutes to repair 20 programs, and spent most of that time on the choice of a repair, not on the meaning of the error. An equal class gets correct plain-word explanations with no suggested repair in place of the compiler messages. Will it need less, more or the same time?",
+  "inferredObjective": "The player can find the slow step of a task and see that help with a different step does not shorten the task by much.",
+  "givenInformation": [
+    "The first class repaired 20 short programs with compiler errors in 60 minutes.",
+    "The first class could usually say what was wrong.",
+    "Most of the time of the first class went to the choice of a change.",
+    "The second class has the same level and gets the same programs.",
+    "The second class sees a correct plain-word explanation in place of each compiler message.",
+    "The explanation gives the meaning of the error and suggests no change."
+  ],
+  "explanationOnly": [
+    "The explanations come from GPT-4.",
+    "The exact numbers, 20 programs and 60 minutes, are not necessary for the comparison."
+  ],
+  "selectedAnswer": "D",
+  "selectedReason": "The beginners already understood most errors, and their time went to the choice of a repair. The explanation helps only with the meaning of the error and says nothing about the repair, so the slow step stays as it was.",
+  "confidence": 0.93,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    {
+      "text": "The meaning of the error was not the slow step for these beginners.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The explanation gives no help with the choice of a repair.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The two classes have equal skill and equal programs.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "A few extra sentences to read for each error cost little time next to about three minutes for each program.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The second class still sees the file and line of each error, which a compiler message normally gives.",
+      "kind": "missing",
+      "changesAnswer": false,
+      "resolvedBy": "A statement that the explanation keeps the line number of the error."
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The question asks for any difference at all, so the small part of the time that went to the meaning of the error becomes shorter.",
+      "answer": "A",
+      "removedByText": true,
+      "resolvedBy": "The setup says that the beginners could usually say what was wrong, and the question asks for a planned time, not for a difference of seconds."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "Compiler messages are often cryptic for beginners. A plain explanation removes the minutes that they lose on the messages that they do not understand, and some time did go to that step.",
+      "assumptions": [
+        "A large part of the 60 minutes went to the search for the cause."
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The setup says that they could usually name the problem and that most time went elsewhere. A faster view of the cause saves little.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "The second class reads a paragraph where the first class read a line, gets no new help with the repair, and so adds reading time to an unchanged task.",
+      "assumptions": [
+        "The explanations are much longer than the messages.",
+        "The extra reading is a noticeable part of three minutes for each program."
+      ],
+      "contradictsScenario": false,
+      "standing": "edge-case",
+      "reason": "The setup gives no length for the explanations. A few plain sentences take seconds, and they also replace the effort to decode a terse message, so the plan does not change.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "A person who understands the error well makes better guesses, so fewer compile attempts fail before the correct repair.",
+      "assumptions": [
+        "The failed attempts came from a wrong idea of the error."
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The first class usually had the correct idea of the error and still spent its time on the choice of a change. The explanation gives no information that removes a wrong attempt.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "The help goes to a step that was already fast. The slow step, the choice of a repair, gets no help, so the total stays near 60 minutes.",
+      "assumptions": [
+        "The same time means about the same time for a plan."
+      ],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It follows from the stated use of the time and from the stated limit of the explanation. No other answer agrees with both facts.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [
+    {
+      "word": "compared with the first",
+      "decidedBy": "The total repair time of the second class against the 60 minutes of the first class.",
+      "isStated": true,
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "setup",
+      "category": "sufficient-information",
+      "severity": "minor",
+      "explanation": "The explanation comes \"in place of each compiler message\", and a compiler message normally carries the line of the error. The setup does not say if the second class still sees that line. A loss of the line adds search time, although no answer uses that reason and the best answer stays the same.",
+      "recommendation": "Say that the explanation keeps the line number of the error."
+    }
+  ],
+  "verdict": "keep"
+}

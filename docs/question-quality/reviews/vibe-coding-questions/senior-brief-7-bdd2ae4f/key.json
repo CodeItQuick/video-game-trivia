@@ -1,0 +1,340 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "senior.ts",
+  "seed": "1798126787435",
+  "questions": [
+    {
+      "position": 56,
+      "questionKey": "UHJ49mnxorP/",
+      "slots": {
+        "A": "e",
+        "B": "b",
+        "C": "a",
+        "D": "c"
+      },
+      "correct": "D",
+      "tags": [
+        "Checking Unread Code",
+        "Confidence in Checks"
+      ],
+      "intent": {
+        "learningObjective": "Distinguish conclusions about confidence that a survey of AI-assisted authors supports from one about their choice of checks.",
+        "assessmentType": "evidence-interpretation",
+        "intendedAudience": "an experienced developer who directs AI tools",
+        "requiredKnowledge": [
+          "what an automated test is",
+          "that two results which each involve confidence do not link the other two factors"
+        ],
+        "essentialContext": [
+          "trust goes with how sure the authors are",
+          "how sure the authors are has no link with the way they check",
+          "no result compares trust with the way of checking"
+        ],
+        "misconceptionTested": "authors who trust an AI tool more are known to check its code less, because they are also more sure",
+        "evidenceClaimIds": [
+          "vibe_coding-53"
+        ],
+        "distractors": [
+          {
+            "optionId": "a",
+            "misconception": "An author who only runs the code knows that the check is weak and feels unsure.",
+            "whyPlausible": "An experienced developer often feels unsure about code that has no tests.",
+            "whyIncorrect": "The feeling has no link with the way of checking, so authors who only run the code can feel sure.",
+            "isInvented": true
+          },
+          {
+            "optionId": "b",
+            "misconception": "Automated tests make their authors more sure than other authors.",
+            "whyPlausible": "Many developers write tests to become more sure of their code.",
+            "whyIncorrect": "The survey found no link between the way of checking and how sure the authors are.",
+            "isInvented": true
+          },
+          {
+            "optionId": "e",
+            "misconception": "A person who feels very sure must have a good reason in the check.",
+            "whyPlausible": "Teams often accept a confident answer as a sign of careful work.",
+            "whyIncorrect": "Most authors only run the code, and the feeling does not follow the way of checking.",
+            "isInvented": true
+          }
+        ]
+      }
+    },
+    {
+      "position": 58,
+      "questionKey": "l+QkBHwdMi+z",
+      "slots": {
+        "A": "a",
+        "B": "b",
+        "C": "e",
+        "D": "c"
+      },
+      "correct": "D",
+      "tags": [
+        "Iteration & Repair",
+        "Error Explanations"
+      ],
+      "intent": {
+        "learningObjective": "Choose an unchanged time plan for beginners who get AI explanations in place of compiler messages.",
+        "assessmentType": "practical-application",
+        "intendedAudience": "an experienced developer who directs AI tools",
+        "requiredKnowledge": [
+          "what a compiler message is"
+        ],
+        "essentialContext": [
+          "both classes are beginners at the same level with the same programs",
+          "most of the time went to the choice of a change",
+          "the explanation is correct and suggests no change"
+        ],
+        "misconceptionTested": "a clearer explanation of an error also makes a beginner repair it faster",
+        "evidenceClaimIds": [
+          "vibe_coding-27"
+        ],
+        "distractors": [
+          {
+            "optionId": "a",
+            "misconception": "A plain explanation is what a beginner needs to repair an error faster.",
+            "whyPlausible": "Compiler messages are hard to read, so a plain text seems to remove the obstacle.",
+            "whyIncorrect": "The first class usually knew the cause, and studies found no reliable gain in speed.",
+            "evidenceClaimId": "vibe_coding-28"
+          },
+          {
+            "optionId": "b",
+            "misconception": "The length of a message decides how long a repair takes.",
+            "whyPlausible": "An explanation in plain words does have more text than a compiler message.",
+            "whyIncorrect": "Most of the time goes to the choice of a change, and not to the text of the message.",
+            "isInvented": true
+          },
+          {
+            "optionId": "e",
+            "misconception": "A beginner who understands an error better also makes fewer wrong attempts.",
+            "whyPlausible": "Developers with much experience often repair an error at once when they understand it.",
+            "whyIncorrect": "The explanation suggests no change, and studies found no reliable gain for beginners.",
+            "isInvented": true
+          }
+        ]
+      }
+    },
+    {
+      "position": 73,
+      "questionKey": "TZIeCM12nDAE",
+      "slots": {
+        "A": "e",
+        "B": "b",
+        "C": "a",
+        "D": "c"
+      },
+      "correct": "D",
+      "tags": [
+        "Whole-App Generation",
+        "Data Layer"
+      ],
+      "intent": {
+        "learningObjective": "Distinguish a generated project that depends on its data layer from projects that a basic function test mostly covers.",
+        "assessmentType": "conceptual-understanding",
+        "intendedAudience": "a senior developer who works with AI coding tools",
+        "requiredKnowledge": [
+          "that a booking service stores data that many users change"
+        ],
+        "essentialContext": [
+          "agents built the whole projects",
+          "the test called each function, rule and page one time",
+          "the test used a small set of data"
+        ],
+        "misconceptionTested": "the number of rules in a generated project decides how much risk stays after a passed function test",
+        "evidenceClaimIds": [
+          "vibe_coding-37"
+        ],
+        "distractors": [
+          {
+            "optionId": "a",
+            "misconception": "Complex business rules are the part that agents get wrong after a passed test.",
+            "whyPlausible": "Fee rules are detailed, and a wrong fee costs money.",
+            "whyIncorrect": "The rules are separate and the test called each one, and no shared data connects them.",
+            "isInvented": true
+          },
+          {
+            "optionId": "b",
+            "misconception": "A page with many charts hides the most faults, because a person must judge each chart.",
+            "whyPlausible": "Charts can look correct and show wrong values.",
+            "whyIncorrect": "The charts read one fixed file, so daily use brings no new data and no shared writes.",
+            "isInvented": true
+          },
+          {
+            "optionId": "e",
+            "misconception": "Unusual input is the largest open risk of generated software.",
+            "whyPlausible": "Users do type values that a developer did not expect.",
+            "whyIncorrect": "The input checks are separate basic functions, and the test called each of them.",
+            "isInvented": true
+          }
+        ]
+      }
+    },
+    {
+      "position": 80,
+      "questionKey": "uquGxxShowHg",
+      "slots": {
+        "A": "c",
+        "B": "e",
+        "C": "a",
+        "D": "b"
+      },
+      "correct": "A",
+      "tags": [
+        "Prototype to Production",
+        "Limited Evidence"
+      ],
+      "intent": {
+        "learningObjective": "Choose a measurement of later changes, because studies of vibe coding mostly cover prototypes and screens.",
+        "assessmentType": "practical-application",
+        "intendedAudience": "a senior developer who works with AI coding tools",
+        "requiredKnowledge": [
+          "what a prototype is",
+          "that later changes are a part of maintenance"
+        ],
+        "essentialContext": [
+          "published studies guide the plan where they exist",
+          "the date is early 2026",
+          "there is money for one measurement"
+        ],
+        "misconceptionTested": "the speed of the first version is the open question about vibe coding",
+        "evidenceClaimIds": [
+          "vibe_coding-09"
+        ],
+        "distractors": [
+          {
+            "optionId": "a",
+            "misconception": "Nobody has good evidence yet on how fast a prototype appears with vibe coding.",
+            "whyPlausible": "Many claims about fast prototypes come from vendors and not from studies.",
+            "whyIncorrect": "Prototypes are one of the two uses with the strongest evidence.",
+            "isInvented": true
+          },
+          {
+            "optionId": "b",
+            "misconception": "Studies look at the logic of generated software and leave out its screens.",
+            "whyPlausible": "Well-known benchmarks of AI models test functions and not screens.",
+            "whyIncorrect": "User-interface work is one of the two uses with the strongest evidence.",
+            "isInvented": true
+          },
+          {
+            "optionId": "e",
+            "misconception": "The use of vibe coding to explore designs is too new for studies.",
+            "whyPlausible": "Teams started this way of work only recently.",
+            "whyIncorrect": "Versions of a screen are prototype and user-interface work, where the evidence is strongest.",
+            "isInvented": true
+          }
+        ]
+      }
+    },
+    {
+      "position": 91,
+      "questionKey": "B6ArzFpLN0De",
+      "slots": {
+        "A": "a",
+        "B": "b",
+        "C": "c",
+        "D": "e"
+      },
+      "correct": "C",
+      "tags": [
+        "Checking Unread Code",
+        "Query Display"
+      ],
+      "intent": {
+        "learningObjective": "Interpret a good check result with explained steps as no evidence for a check without them.",
+        "assessmentType": "evidence-interpretation",
+        "intendedAudience": "a senior developer who decides who approves generated queries",
+        "requiredKnowledge": [
+          "what SQL text is"
+        ],
+        "essentialContext": [
+          "the second group had the steps during the whole test",
+          "the first group saw only the SQL text and the result",
+          "the manager wants the second group to work without the steps"
+        ],
+        "misconceptionTested": "a good check result is a skill of the people, and it stays when the display changes",
+        "evidenceClaimIds": [
+          "vibe_coding-101"
+        ],
+        "distractors": [
+          {
+            "optionId": "a",
+            "misconception": "A comparison with experts shows whether non-experts can work alone.",
+            "whyPlausible": "Teams often use the result of experts as the standard for approval.",
+            "whyIncorrect": "Experts with the steps say nothing about sales staff without the steps.",
+            "isInvented": true
+          },
+          {
+            "optionId": "b",
+            "misconception": "A second group that also gains from the steps proves that people learn from them.",
+            "whyPlausible": "A repeated gain does make the effect of the display more certain.",
+            "whyIncorrect": "It shows again what people find with the steps, and the plan is about work without them.",
+            "isInvented": true
+          },
+          {
+            "optionId": "e",
+            "misconception": "A better result after practice shows that the steps are no longer necessary.",
+            "whyPlausible": "A rise with practice looks like learning.",
+            "whyIncorrect": "The steps are still on the screen, so the result cannot separate the people from the display.",
+            "isInvented": true
+          }
+        ]
+      }
+    },
+    {
+      "position": 98,
+      "questionKey": "C7P7WvAGwja7",
+      "slots": {
+        "A": "c",
+        "B": "a",
+        "C": "e",
+        "D": "b"
+      },
+      "correct": "A",
+      "tags": [
+        "Prototype to Production",
+        "Automatic Deployment"
+      ],
+      "intent": {
+        "learningObjective": "Predict that most small tools by GPT-4o work after automatic deployment and that many requests still fail.",
+        "assessmentType": "prediction",
+        "intendedAudience": "an experienced developer who plans AI tools for office staff",
+        "requiredKnowledge": [
+          "what deployment is",
+          "that code can deploy and still do the wrong thing"
+        ],
+        "essentialContext": [
+          "the model is GPT-4o, and no developer corrects its code",
+          "the requests are for small tools in plain words",
+          "a platform now does the deployment"
+        ],
+        "misconceptionTested": "deployment is the last obstacle between a plain request and a small tool that works",
+        "evidenceClaimIds": [
+          "vibe_coding-35"
+        ],
+        "distractors": [
+          {
+            "optionId": "a",
+            "misconception": "GPT-4o writes small tools without faults, and only the deployment stops the staff.",
+            "whyPlausible": "Deployment does stop many people who build software with an AI model.",
+            "whyIncorrect": "With automatic deployment, GPT-4o still failed on more than a quarter of real requests.",
+            "isInvented": true
+          },
+          {
+            "optionId": "b",
+            "misconception": "A model cannot build a correct tool from the plain words of a person who cannot program.",
+            "whyPlausible": "Developers know that plain requests often leave out important details.",
+            "whyIncorrect": "GPT-4o built working code for most real requests from non-technical users.",
+            "isInvented": true
+          },
+          {
+            "optionId": "e",
+            "misconception": "Generated code usually deploys but does the wrong thing.",
+            "whyPlausible": "Many developers saw generated code that ran and gave a wrong result.",
+            "whyIncorrect": "In the study, most requests ended as deployed code that also worked.",
+            "isInvented": true
+          }
+        ]
+      }
+    }
+  ]
+}

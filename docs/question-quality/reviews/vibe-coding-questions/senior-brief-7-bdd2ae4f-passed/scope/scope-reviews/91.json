@@ -1,0 +1,100 @@
+{
+  "questionKey": "B6ArzFpLN0De",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Sales staff without SQL knowledge.",
+      "inEvidence": "Non-experts, with \"no significant gap by expertise\".",
+      "standing": "match",
+      "explanation": "Sales staff who do not know SQL are one example of the non-experts who check generated queries.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "One group sees the SQL text and the result, and the other also sees the query as steps in everyday words.",
+      "inEvidence": "Accuracy without and with \"interactive step-by-step explanations\" of a generated query.",
+      "standing": "match",
+      "explanation": "The contrast is the presence of the step explanation. The setup does not mention that the studied steps were interactive, but the answer does not depend on that detail. Work after the steps are removed was not studied, and the question treats it as missing.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The share of errors found: about half, and then most.",
+      "inEvidence": "How many errors non-experts catch, with accuracy from 48 to 85 percent.",
+      "standing": "match",
+      "explanation": "\"About half\" and \"most\" agree with the two figures, and the claim itself speaks of errors that people catch.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "The steps go with more errors found. It is open if the staff learned to do this without them.",
+      "inEvidence": "The way a query is shown \"decides how many errors non-experts catch\".",
+      "standing": "match",
+      "explanation": "The claim gives the gain to the display and reports no learning, so the manager does need a result without the steps.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "An invented comparison of two groups, with a plan to remove the aid.",
+      "inEvidence": "Research prototypes, 2024 models, and small studies of 24 and 26 participants.",
+      "standing": "match",
+      "explanation": "The key asks for a new measurement with the staff, so the limits of the prototypes do not lead to a wrong action.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "The manager lacks a result for the plan.",
+      "inEvidence": "Moderate grade, with no result about work after the explanations are gone.",
+      "standing": "match",
+      "explanation": "The question states a gap and does not say that the staff will do worse without the steps.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "experimental",
+    "basis": "\"a 2024 user study\" in which accuracy with step explanations is compared with \"56 and 67 percent for two earlier correction methods\""
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The second group found more errors with the steps. The learning that the manager assumes is treated as not shown.",
+      "inEvidence": "A comparison of display methods in user studies, with the word \"decides\".",
+      "severity": "none",
+      "explanation": "The setup only reports the two results, and the key questions the cause that the manager adds.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "Results for two groups of staff.",
+      "inEvidence": "Accuracy of groups of participants.",
+      "severity": "none",
+      "explanation": "The shares are group results, and no single employee is judged.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "\"about half\" and \"most of them\".",
+      "inEvidence": "48 and 85 percent.",
+      "severity": "none",
+      "explanation": "The words leave room for errors that the second group did not find.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "No reason is given for one wrong query.",
+      "inEvidence": "User studies of error detection.",
+      "severity": "none",
+      "explanation": "The question is about the proof for a plan and not about why a model made an error.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "Staff in a company check generated queries.",
+      "inEvidence": "Research prototypes with non-experts.",
+      "severity": "none",
+      "explanation": "The numbers belong to the invented groups, and the key calls for a local measurement in place of a transfer from the prototypes.",
+      "suggestedFix": ""
+    }
+  ]
+}

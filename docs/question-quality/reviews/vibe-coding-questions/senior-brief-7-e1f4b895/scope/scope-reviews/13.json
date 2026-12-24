@@ -1,0 +1,100 @@
+{
+  "questionKey": "5TmUjOL1zfp0",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Twelve student teams that build products with an AI model.",
+      "inEvidence": "A student hackathon, team experiments with 47 students and ten design teams of 40 students.",
+      "standing": "match",
+      "explanation": "Student teams are the studied group, and the boundary 'Teams, not solo builders' is respected.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "A four-week event where all teams have the same model, and a plan to give all teams a stronger model.",
+      "inEvidence": "'A four-week student hackathon in 2025', and team experiments that compared teamwork with AI access.",
+      "standing": "match",
+      "explanation": "The event is the studied one. The stronger model is a proposal that the player compares with the result. The claim does not test model strength, but it does rank teamwork above 'access to AI', which is enough to say that the plan does not address what separated the teams.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The scores of the teams.",
+      "inEvidence": "Hackathon success and results in team experiments.",
+      "standing": "match",
+      "explanation": "Scores at the event are a measure of hackathon success.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Clear roles and regular meetings go with higher scores, and programming skill does not.",
+      "inEvidence": "Success 'depended on team structure and communication, not computational expertise'.",
+      "standing": "match",
+      "explanation": "Roles are team structure and meetings are communication, with the same sign as in the claim.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The judgment is about the same kind of event with student teams.",
+      "inEvidence": "Students only, models mostly not named, teams only.",
+      "standing": "match",
+      "explanation": "The question does not carry the result to companies or to solo builders.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "The plan 'misses the result, because the gap goes with the way the teams work'.",
+      "inEvidence": "Moderate grade, 'decides the result more than technical expertise or access to AI'.",
+      "standing": "match",
+      "explanation": "The answer judges the fit between the plan and the observed result. It does not promise that a stronger model has no effect.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "mixed",
+    "basis": "'A four-week student hackathon' and 'ten design teams' next to 'team experiments of 47 students'."
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "'the gap goes with the way the teams work'.",
+      "inEvidence": "Success depended on structure and communication, and strong teamwork beat AI access in experiments.",
+      "severity": "none",
+      "explanation": "'Goes with' states an association, which is weaker than the words 'decides' and 'depended on' in the claim.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "A judgment about the pattern across twelve teams.",
+      "inEvidence": "Patterns across student teams.",
+      "severity": "none",
+      "explanation": "No single team gets a certain result.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "The setup reports what happened at one event.",
+      "inEvidence": "Team factors decided the result more than expertise.",
+      "severity": "none",
+      "explanation": "The question does not say that organized teams always win.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The gap is between teams and not between systems.",
+      "inEvidence": "Studies of teams, with no benchmark of models.",
+      "severity": "none",
+      "explanation": "No benchmark difference is used to explain a failed task.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "Student teams at a next event of the same type.",
+      "inEvidence": "Student teams in a hackathon and in experiments.",
+      "severity": "none",
+      "explanation": "The lesson stays with student teams.",
+      "suggestedFix": ""
+    }
+  ]
+}

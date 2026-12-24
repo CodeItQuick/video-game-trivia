@@ -1,0 +1,7 @@
+{
+  "questionKey": "UYfD1Nbfp7aD",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "Both objectives say that beginners do not improve a vague debugging request by themselves. The reviewer adds the consequence for the tool, which only widens it. The question asks what comes next, so prediction fits, and the design of the chat depends on the answer.",
+  "flags": []
+}

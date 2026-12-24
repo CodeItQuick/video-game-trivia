@@ -1,0 +1,39 @@
+{
+  "questionKey": "Qo4EjC4KNP17",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Developers made 89 of the same 100 requests work on the same platform, against 71 for GPT-4o. Given that result, what is the sensible next step for the 29 failures?",
+  "inferredObjective": "The player uses a control test to locate the cause of failures: requests and platform are the same, so the code generation is the weak part.",
+  "givenInformation": [
+    "100 requests from office staff",
+    "71 tools worked with code from GPT-4o and automatic deployment",
+    "89 tools worked with code that developers wrote by hand",
+    "Both tests used the same requests and the same platform",
+    "There is time for the 29 failed requests"
+  ],
+  "explanationOnly": [
+    "The name of the model and the source of the two tests"
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "At most 11 requests failed for the developers, so at least 18 of the 29 worked when a developer coded them. The test shows directly that this route works, with unchanged requests and an unchanged platform.",
+  "confidence": 0.88,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "The developers got the requests with no added details", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The deployment was the same in both tests", "kind": "stated", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "Which work improves the results of GPT-4o itself", "answer": "C", "removedByText": true, "resolvedBy": "The question asks what the test with the developers supports, and that test did not change the requests" }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Model output varies, so a new attempt can succeed, and it costs little.", "assumptions": ["The failures are random"], "contradictsScenario": false, "standing": "wrong", "reason": "It can work, but the developer test holds no data about repeated runs of the model.", "resolvedBy": "" },
+    { "answer": "B", "argument": "The test is a direct trial of this work, and it succeeded for most of the failed requests.", "assumptions": ["A new developer performs like those in the test"], "contradictsScenario": false, "standing": "defensible", "reason": "The numbers guarantee that at least 18 of the 29 requests are possible by this route.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Office staff often write vague requests, and developers can fill the gaps from experience where a model cannot.", "assumptions": ["Missing details caused the failures"], "contradictsScenario": false, "standing": "wrong", "reason": "The developers succeeded with the same words, so the test points away from the requests as the main cause and says nothing about the effect of added details.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Automatic deployment is a common place for failure, and 11 hand-coded tools also failed on the platform.", "assumptions": ["The deployment broke most of the 29 tools"], "contradictsScenario": true, "standing": "wrong", "reason": "The same platform ran 89 tools, so it cannot explain most of the 29 failures.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [],
+  "verdict": "keep"
+}

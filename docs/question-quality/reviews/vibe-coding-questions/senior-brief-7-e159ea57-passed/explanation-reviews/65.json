@@ -1,0 +1,15 @@
+{
+  "explanationKey": "RAhQBQEHgVWv",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "b",
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"Novices came for learning and experimentation\" is the marked reason, in the direction that the question asks.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It treats the two displayed groups and the four displayed reasons. The professionals and the 518 accounts come from the research and are not presented as part of the scenario.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "The question asks for an expected difference, and the text gives the observed one: novices came to learn, while non-developers came to \"create software without programming skill\".", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A player who chose less time for daily work reads that professionals used it most in work contexts, and that speed \"is not the reason that marks novices\" although it is a common motive.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "\"A 2026 survey found\" covers only the three group reasons in the evidence, and \"So the wish to learn separates\" starts the conclusion. The sentence about the cost of a developer names no study and follows from the reason that the survey gives for novices.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It says that the group difference comes from one 2026 survey, and it keeps the 2025 review of 518 accounts apart as the source for speed. The boundary gives no other limit that changes the expectation.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns what to expect from each group: novices want to learn, and non-developers want an app without the skill. That is enough to plan two different pages.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup defines both groups by their programming skill. The explanation adds only findings about their reasons.", "suggestedFix": "" }
+  ]
+}

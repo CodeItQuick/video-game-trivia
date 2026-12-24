@@ -1,0 +1,37 @@
+{
+  "questionKey": "c1Y04k/sw3Ju",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A top 2025 agent finished 30 percent of plain-language feature requests in a big product. Is that abnormal for the team, or normal for such work?",
+  "inferredObjective": "The player has a realistic expectation of agent success on feature work in large codebases and can tell a manager that a low rate is normal.",
+  "givenInformation": [
+    "The year is 2025 and the agent is a leading one",
+    "40 feature requests in everyday words, without code hints",
+    "The product is large and exists already",
+    "Tests check the new features and the old functions",
+    "12 of 40 are complete"
+  ],
+  "explanationOnly": [],
+  "selectedAnswer": "A",
+  "selectedReason": "Agents of 2025 completed only a minority of realistic feature tasks in large codebases, so 30 percent needs no team-specific cause.",
+  "confidence": 0.9,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    { "text": "The comparison is with realistic feature work and not with small, well-described bug fixes, where scores were much higher", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "Leading agents of 2025 completed less than half of such feature tasks", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Published results on long feature tasks in real repositories were far below half, so the result is in the normal range.", "assumptions": ["The tasks resemble those of realistic feature benchmarks"], "contradictsScenario": false, "standing": "defensible", "reason": "Vague requests, a large product and regression tests are the conditions under which agents of that year failed most often.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Vendors reported scores above 70 percent in 2025, so 30 percent points to difficult code.", "assumptions": ["High scores on bug-fix benchmarks carry over to feature work"], "contradictsScenario": false, "standing": "wrong", "reason": "Those scores come from smaller tasks with detailed descriptions, so they are not a baseline that singles out this code.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Teams see better output after the agent gets project context over time.", "assumptions": ["The agent learns from completed tasks"], "contradictsScenario": false, "standing": "wrong", "reason": "A coding agent does not train itself on the tasks of a team. Context must be written for it.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Missing instructions or a broken test environment lowers the success of an agent a lot.", "assumptions": ["The setup of the agent is faulty"], "contradictsScenario": false, "standing": "edge-case", "reason": "Nothing in the scenario indicates a setup fault, and the rate is normal without one.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [
+    { "word": "best", "decidedBy": "Whether the result differs from what leading agents reach on such tasks", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [],
+  "verdict": "keep"
+}

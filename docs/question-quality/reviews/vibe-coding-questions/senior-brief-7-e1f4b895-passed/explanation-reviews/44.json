@@ -1,0 +1,15 @@
+{
+  "explanationKey": "6BotygC9fTqM",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "a",
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"Cloud templates and Docker or Kubernetes tasks are different work\" supports the objection that the kinds of files differ.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It uses the displayed 153 and 136 tasks and the 25 and 65 percent. The benchmark figures are introduced as separate: \"The numbers of this example are close to two benchmarks\".", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It gives the mechanism: \"If the second set is easier, the rate rises without better models.\"", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A player who objects to the change of models reads that the colleague speaks about the leading models of each year, \"so new models are part of the statement and not an objection\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The benchmark results are named with their ranges, 20.8 to 30.2 and 52.9 to 75 percent, as in the evidence. The argument about difficulty comes before them and is not credited to a study.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It names both benchmarks, their years, the number of models and the kinds of task, and says that \"together they do not measure the progress of a year\".", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns not to read a higher rate on different work as progress, and to expect that deployment files are \"a weak step in going live\".", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup already gives the two kinds of files, the task counts, the rates and the change of models. The easier second set is only a condition: \"If the second set is easier\".", "suggestedFix": "" }
+  ]
+}

@@ -1,0 +1,100 @@
+{
+  "questionKey": "lBgUOdvJycQs",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Students from outside computer science.",
+      "inEvidence": "50 learners in a quasi-experiment, 36 non-major students, and learners without programming knowledge.",
+      "standing": "match",
+      "explanation": "Non-major students and learners without programming knowledge are the group in the setup.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "Each student builds a small web app with ChatGPT, and those who failed did not know what to request next.",
+      "inEvidence": "Learners developed software with ChatGPT, and some 'could not turn a task into requests the model could act on'.",
+      "standing": "match",
+      "explanation": "The failure in the setup is the failure that the claim describes, with the same tool.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The entry task must find students who will probably fail to build the app.",
+      "inEvidence": "'The ability to break a task into parts predicts success', shown with a computational thinking score.",
+      "standing": "match",
+      "explanation": "Dividing an app into small ordered parts is a direct sample of the ability that the claim names. The studies used a score and not this exact task, but the task is an example of it.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Weak division of the work points to a need for coaching.",
+      "inEvidence": "More of the ability predicts more success.",
+      "standing": "match",
+      "explanation": "The task uses the prediction in its measured direction.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "Tasks on description and on familiarity with ChatGPT are wrong answers.",
+      "inEvidence": "'technical expertise, not AI familiarity or communication skill, predicted success'.",
+      "standing": "match",
+      "explanation": "The boundary rejects the same alternatives. Technical expertise also predicts success, but it is not one of the options.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "Asks which task 'fits the goal' of the teacher.",
+      "inEvidence": "Moderate grade, with one experiment that its authors call limited.",
+      "standing": "match",
+      "explanation": "The question asks for the best fit among four tasks and does not say that the task finds each weak student.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "mixed",
+    "basis": "'A 2023 experiment with ChatGPT', 'a 2024 quasi-experiment with 50 learners' and a 2025 study in which expertise 'predicted success'."
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The task is a way to find students, not a way to improve them.",
+      "inEvidence": "The score predicted who could develop software.",
+      "severity": "none",
+      "explanation": "Selection needs a prediction only, and the question states no effect of training.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "Students are divided into those with and without coaching from a short task.",
+      "inEvidence": "Prediction across groups of learners.",
+      "severity": "none",
+      "explanation": "The question asks which task fits the goal and gives no certain result for one student.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "No statement that students who fail the task always fail the course.",
+      "inEvidence": "The ability predicts success.",
+      "severity": "none",
+      "explanation": "The prediction is not turned into a rule.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The setup itself says what the failed students lacked.",
+      "inEvidence": "Studies of learners, not a benchmark of systems.",
+      "severity": "none",
+      "explanation": "The question does not use a benchmark result to explain a failure.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "Non-computer-science students with ChatGPT.",
+      "inEvidence": "Learners and non-major students, with ChatGPT in two studies.",
+      "severity": "none",
+      "explanation": "The tool and the learners are the studied ones.",
+      "suggestedFix": ""
+    }
+  ]
+}

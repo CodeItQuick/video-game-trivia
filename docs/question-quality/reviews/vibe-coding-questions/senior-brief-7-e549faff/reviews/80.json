@@ -1,0 +1,38 @@
+{
+  "questionKey": "tZPbepaZaBbV",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A company plans five years of extensions to a vibe-coded order system on a fixed budget. Which one of four reports gives the best evidence about the cost of those extensions?",
+  "inferredObjective": "The player chooses evidence that measures the outcome of the decision, the effort of later change, over larger samples that measure something else.",
+  "givenInformation": [
+    "The code is accepted with little review",
+    "New features follow for five years",
+    "The budget is fixed",
+    "All four reports are about such order systems",
+    "Only one report can be studied"
+  ],
+  "explanationOnly": ["Unreviewed code often becomes more expensive to change as it grows"],
+  "selectedAnswer": "C",
+  "selectedReason": "The budget depends on the effort of changes after release. Only this report measures that effort, and a small direct sample tells more than a large sample of another quantity.",
+  "confidence": 0.94,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "The cost of a feature is mostly developer hours", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The effort for a feature after release can differ much from the effort in the first release", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The reports cover systems that were built in the same way", "kind": "stated", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Code quality predicts how easy later change is, and twenty systems give a stable figure.", "assumptions": ["The score predicts maintenance hours well"], "contradictsScenario": false, "standing": "wrong", "reason": "A score from release day is an indirect predictor and gives no cost, while C gives the measured hours of later work.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Thirty systems give reliable hours per feature, in the unit of the budget.", "assumptions": ["Later features cost the same as first features"], "contradictsScenario": false, "standing": "wrong", "reason": "First features start on an empty code base. The question is about later features, which must fit into existing, little-reviewed code.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Hours for each change in year two show directly what work on an aged system costs.", "assumptions": ["Year two resembles the later years more than the first release does"], "contradictsScenario": false, "standing": "defensible", "reason": "It alone measures the right quantity at the right time. The sample of three limits precision but not relevance.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Two years of operation is a long period, and outages use money and time.", "assumptions": ["Outages dominate the budget"], "contradictsScenario": false, "standing": "wrong", "reason": "Outages describe reliability. They do not tell how many hours a new feature takes.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [
+    { "word": "most", "decidedBy": "Relevance of the measured quantity to the cost of later features", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [],
+  "verdict": "keep"
+}

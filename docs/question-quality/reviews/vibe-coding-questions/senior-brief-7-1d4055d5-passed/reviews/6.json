@@ -1,0 +1,40 @@
+{
+  "questionKey": "pFGkM7pdKXkt",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Staff without programming skills already send complete fault reports to an AI tool, and some faults still persist. What must a training day teach so that they can solve those faults?",
+  "inferredObjective": "The player recognizes that, when good prompts do not remove a fault, the missing skill is to trace the code and find the cause.",
+  "givenInformation": [
+    "The staff cannot program",
+    "The scripts are short",
+    "The tool already receives the whole script, the exact fault and the full error text",
+    "Some faults stay after ten prompts",
+    "The training day is for the faults that stay"
+  ],
+  "explanationOnly": [
+    "Research on how people without programming skills get stuck when they debug generated code"
+  ],
+  "selectedAnswer": "D",
+  "selectedReason": "The prompts already hold all the information, so a better report is not the gap. Someone must find where the script goes wrong, and to follow a value through the steps is the basic way to do that. It is also teachable in a day for short scripts.",
+  "confidence": 0.9,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    { "text": "A located cause lets the staff or the tool repair the fault", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "People who cannot program can learn to trace a short script in one day", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The reports to the tool are already complete", "kind": "stated", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The training must give the fastest escape from a stuck tool, with no new understanding", "answer": "A", "removedByText": true, "resolvedBy": "The question asks what the staff need, and a full day is available" }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Another model has other blind spots and can see a cause that the first one misses.", "assumptions": ["The second tool succeeds where ten prompts failed"], "contradictsScenario": false, "standing": "edge-case", "reason": "It sometimes helps, but it needs no training day and leaves the staff stuck when the second tool also fails.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Several proposals reduce the risk that the staff follow one wrong idea.", "assumptions": ["One of the proposals is correct", "The staff can judge a repair"], "contradictsScenario": true, "standing": "wrong", "reason": "Staff who cannot follow the code have no basis to compare repairs, and ten attempts did not hold a correct one.", "resolvedBy": "" },
+    { "answer": "C", "argument": "More inputs show if a repair works and can narrow the conditions of the fault.", "assumptions": ["The staff do not notice that a repair failed"], "contradictsScenario": false, "standing": "wrong", "reason": "The staff already know that the fault is still there. More tests confirm it and do not show the place of the cause.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Tracing shows the step where a value becomes wrong, which is the information that the prompts lack.", "assumptions": ["Short scripts can be traced by beginners"], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only topic that finds the cause, and the setup excludes a poor report as the reason.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [],
+  "verdict": "keep"
+}

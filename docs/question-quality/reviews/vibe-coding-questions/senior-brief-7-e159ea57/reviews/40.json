@@ -1,0 +1,37 @@
+{
+  "questionKey": "doO9rS2wtLqT",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "If you take a snapshot of 200 open coding-agent conversations during a busy hour, what is going on in most of them?",
+  "inferredObjective": "The player knows that human reading and thinking time dominates an interactive agent conversation, so the number of open conversations is not the number of concurrent model requests.",
+  "givenInformation": ["The company hosts its own model server", "There are 200 developers with one agent conversation each", "All 200 conversations are in use in the busy hour", "The purpose is capacity planning"],
+  "explanationOnly": ["The year 2026", "The measured share of idle time in real agent traces"],
+  "selectedAnswer": "D",
+  "selectedReason": "A developer reads output, reviews changes, tests by hand and thinks between turns. In interactive use these gaps are longer than the agent turns, so most conversations put no load on the server at a given moment.",
+  "confidence": 0.68,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    { "text": "The developers work interactively with short agent turns, and do not give the agent long autonomous tasks.", "kind": "missing", "changesAnswer": true, "resolvedBy": "A statement of how the developers use the agent, for example short requests with a review after each one" },
+    { "text": "A conversation counts as in use while the developer reads or thinks.", "kind": "missing", "changesAnswer": true, "resolvedBy": "A definition of 'in use', for example that the conversation is open and gets a new request during the hour" },
+    { "text": "People read and decide more slowly than an agent completes a short turn.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "'In use' means that the agent is at work in each conversation at that time, so the question asks what an active agent does most.", "answer": "B", "removedByText": false, "resolvedBy": "Say that a conversation is open during the hour, not that it is active at each moment" }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Coding agents spend many of their steps on file reads and searches before they edit.", "assumptions": ["The count of steps equals the share of time"], "contradictsScenario": false, "standing": "wrong", "reason": "A file read takes milliseconds, so it holds a very small share of the time even when it is a frequent step.", "resolvedBy": "" },
+    { "answer": "B", "argument": "While an agent works, token generation takes most of the time, and the setup says that all conversations are in use in a busy hour.", "assumptions": ["The agents run long tasks with few human pauses"], "contradictsScenario": false, "standing": "edge-case", "reason": "It holds when agents run autonomously for long periods. The setup describes a developer who works with an agent in a conversation, which suggests turns with pauses.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Test suites and builds can run for minutes, longer than one model reply.", "assumptions": ["The projects have slow test suites that the agent runs in most turns"], "contradictsScenario": false, "standing": "edge-case", "reason": "Only slow builds give tool runs a majority of the time, and the setup does not mention them.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Each turn ends with output that a person must read, judge and answer, and the person also has other work in the hour.", "assumptions": ["The use is interactive"], "contradictsScenario": false, "standing": "defensible", "reason": "One agent for each developer in a conversation is interactive use, where human pauses are the longest part of the cycle.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [
+    { "word": "most", "decidedBy": "The state with the largest share of conversations at a random moment", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": ["in use"],
+  "answerShownByForm": "",
+  "findings": [
+    { "part": "setup", "category": "sufficient-information", "severity": "major", "explanation": "The setup does not say if the developers give short requests or long autonomous tasks. With long autonomous tasks, model generation or tool runs can hold most of the time, and the answer changes from D to B.", "recommendation": "Add one fact about the use, for example that the developers send short requests and check each result." },
+    { "part": "setup", "category": "comprehension", "severity": "major", "explanation": "'When all 200 conversations are in use' can mean that each agent is active, which argues against an agent that waits. The player must guess that an idle conversation still counts as in use.", "recommendation": "Replace 'in use' with 'open', and say that each developer sends requests during the hour." }
+  ],
+  "verdict": "reword"
+}

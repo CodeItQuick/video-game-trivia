@@ -1,0 +1,85 @@
+{
+  "questionKey": "y3/+Ff4/GPbH",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Only the display changed, and correct reports of wrong analyses doubled. What is the probable cause of the rise?",
+  "inferredObjective": "The player can tell a rise in detected errors from a rise in errors, and knows that visible intermediate steps help users find faults.",
+  "givenInformation": [
+    "Before May the tool showed its finished code in a chat reply.",
+    "Since May it shows the same code as operations with intermediate tables.",
+    "The model, the data and the weekly questions did not change.",
+    "Reports of wrong analyses doubled, and an analyst confirms that they are correct."
+  ],
+  "explanationOnly": [
+    "The tool is a prototype.",
+    "The data is sales data."
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "Nothing that produces the analyses changed, so the number of errors is probably the same. The intermediate tables let users see where an analysis goes wrong, so they report more of the errors.",
+  "confidence": 0.95,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    {
+      "text": "The change in May affects only the display and not the generation of the code.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "Users overlooked some errors when they saw only the finished code.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The group of test users did not grow much in May.",
+      "kind": "prior-knowledge",
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "New tables on the screen can confuse users, who then report a partial result as a wrong one.",
+      "assumptions": ["Many of the new reports are false alarms"],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The analyst confirms that the reports are correct, so the users did not report good analyses by mistake.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "The same analyses are now open to inspection step by step, so faults that were hidden in the code become visible.",
+      "assumptions": ["The rate of real errors stayed about the same"],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It explains more correct reports with the one thing that changed, which is what the users see.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "The reports started with the split, and more steps often mean more places for a fault.",
+      "assumptions": ["The split changes what the code computes"],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The tool shows \"the same code\" in parts, so the computation did not change.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "A demand for a new output format can reduce the quality of generated code.",
+      "assumptions": ["The model now writes different code"],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The setup says that the model and the code are the same.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [],
+  "verdict": "keep"
+}

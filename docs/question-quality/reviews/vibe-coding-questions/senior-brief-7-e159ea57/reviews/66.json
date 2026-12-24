@@ -1,0 +1,52 @@
+{
+  "questionKey": "1L0wfNs76pm2",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A project flags a change when an agent session took part in it, whatever the agent did. How is agent code and human code likely spread over the flagged changes?",
+  "inferredObjective": "The player knows that \"an agent was used\" does not mean \"an agent wrote the code\", so a flag on sessions is a poor signal for agent code.",
+  "givenInformation": [
+    "Developers can use the agent for code, questions or debugging",
+    "The mark depends on a session with an agent and not on the author of the lines",
+    "Marked changes get an extra review for typical agent faults"
+  ],
+  "explanationOnly": [],
+  "selectedAnswer": "D",
+  "selectedReason": "The mark covers sessions for questions and debugging too. The developer can write all the lines after such a session, so a good part of the marked changes can have no agent code. This is also the fact that matters for the extra review.",
+  "confidence": 0.76,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "The mark is set for any session, also one that produced no code", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "A considerable part of the sessions is for questions or debugging and leaves no agent lines in the change", "kind": "missing", "changesAnswer": true, "resolvedBy": "A statement of how often the developers of this project use the agent for questions or debugging only" }
+  ],
+  "otherReadings": [
+    { "reading": "Developers use a coding agent mainly to write code, and the other uses are rare", "answer": "C", "removedByText": false, "resolvedBy": "The setup must give the frequency of sessions without code" }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Developers and agents work on a change together, so the lines are often mixed.", "assumptions": ["Most changes are evenly co-written"], "contradictsScenario": false, "standing": "wrong", "reason": "Use for code tends to give mostly agent lines and use for questions gives none, so an even mix is not the usual case.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Maintainers of open-source projects rewrite much of what an agent proposes, so nearly pure agent changes are rare.", "assumptions": ["Heavy manual edits are the norm"], "contradictsScenario": false, "standing": "wrong", "reason": "An agent often writes a complete change, and developers accept much of it with few edits.", "resolvedBy": "" },
+    { "answer": "C", "argument": "A coding agent edits files by design, so a change from a session with it nearly always has some agent lines.", "assumptions": ["Sessions for questions or debugging are rare or do not lead to a marked change"], "contradictsScenario": false, "standing": "edge-case", "reason": "The setup lists questions and debugging as uses. It does not say how common they are, so this case is not excluded.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Two of the three listed uses can end in code that the developer types, and the mark does not separate them.", "assumptions": ["These uses are common"], "contradictsScenario": false, "standing": "defensible", "reason": "It fits the definition of the mark and the listed uses best.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [
+    { "word": "Most / Few / Almost none / Many", "decidedBy": "The share of marked changes with each mix of code", "isStated": false, "changesAnswer": true, "resolvedBy": "The frequency of sessions that produce no code, and a number for \"many\"" }
+  ],
+  "secondReadWords": ["change from a session with an agent"],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "setup",
+      "category": "sufficient-information",
+      "severity": "major",
+      "explanation": "The setup says that developers \"can use\" the agent for questions or debugging, but not how often they do. Answers C and D are opposite estimates of exactly that share. A player who sees agents write most changes at work picks C with good reason.",
+      "recommendation": "Add one fact on use, for example that the developers often use the agent only for questions or debugging."
+    },
+    {
+      "part": "setup",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "The words \"each change from a session with an agent\" can suggest that the session produced the change, which conflicts with a change that holds only human code.",
+      "recommendation": "Write \"each change for which the developer had a session with an agent\"."
+    }
+  ],
+  "verdict": "reword"
+}

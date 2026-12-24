@@ -1,0 +1,7 @@
+{
+  "questionKey": "fKtHerzVIa0W",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "A resource leak in the written objective and a slow connection leak in the inferred one are the same fault, and both ask for a diagnosis. The answers are causes, and the player must know how a pool, a lock and a missing index behave over time and after a restart.",
+  "flags": []
+}

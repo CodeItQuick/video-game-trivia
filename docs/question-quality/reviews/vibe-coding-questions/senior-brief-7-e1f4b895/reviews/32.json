@@ -1,0 +1,51 @@
+{
+  "questionKey": "jT2/8QMVKWsj",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "An AI model steers a coding model round by round toward a target picture, and the result first improves and then drifts away. Which change to the loop fixes the cause of the drift?",
+  "inferredObjective": "The player can find the weak link in an AI-only feedback loop, the AI that judges and directs, and put human direction there.",
+  "givenInformation": [
+    "The page must match a picture",
+    "An AI model compares the page with the picture and writes the next instruction",
+    "The coding model does exactly what the instruction says",
+    "People score the page",
+    "Early pages come closer to the picture and later pages move away"
+  ],
+  "explanationOnly": [
+    "A study in which human instructions kept improving the result while AI instructions made it drift"
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "The coding model obeys exactly, so the fault is in the instructions. A person who sees the real difference between page and picture replaces the source of the wrong instructions. A second AI model can have the same weakness.",
+  "confidence": 0.85,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    { "text": "The wrong instructions cause the drift, because the coding model follows them exactly", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "A person compares the page with the picture more reliably over many rounds than the AI model", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "A second AI model that corrects the instructions does not catch the errors of the first one", "kind": "missing", "changesAnswer": true, "resolvedBy": "A fact in the setup that other AI models judge the same pages wrongly in the same way" }
+  ],
+  "otherReadings": [
+    { "reading": "The fault is that wrong instructions go to the coding model without a check, so any check of the instruction addresses it", "answer": "D", "removedByText": false, "resolvedBy": "A statement that other AI models make the same errors when they compare the page with the picture" },
+    { "reading": "The fault is that the coding model forgets earlier pages", "answer": "B", "removedByText": true, "resolvedBy": "The coding model does exactly what the instruction says" }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Separate scores show which part of the page becomes worse, so the team can direct the work there.", "assumptions": ["The scores go into the next instruction"], "contradictsScenario": true, "standing": "wrong", "reason": "The setup gives the scores no role in the next instruction, so finer scores measure the drift and do not stop it.", "resolvedBy": "" },
+    { "answer": "B", "argument": "With all earlier pages, the coding model can see that an older page was closer and keep its good parts.", "assumptions": ["The coding model can decide against the instruction"], "contradictsScenario": true, "standing": "wrong", "reason": "The coding model does exactly what the instruction says, so more history does not change a wrong instruction.", "resolvedBy": "" },
+    { "answer": "C", "argument": "The instruction is the faulty part, and a person sees what still differs from the picture. This replaces the faulty source.", "assumptions": ["People judge the visual difference better than the AI model"], "contradictsScenario": false, "standing": "defensible", "reason": "It replaces the only step that can produce the drift with a judge that does not depend on the same kind of model.", "resolvedBy": "" },
+    { "answer": "D", "argument": "The instruction is the faulty part, and a separate critic model that corrects it before use is a common pattern that catches many errors.", "assumptions": ["The second model does not share the errors of the first one"], "contradictsScenario": false, "standing": "edge-case", "reason": "It acts on the correct step, but it helps only if the second model judges the picture better, and the setup does not suggest that.", "resolvedBy": "A fact about how other AI models judge the same pages" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [
+    { "word": "worse", "decidedBy": "The distance of the page from the picture, as people score it", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "setup",
+      "category": "sufficient-information",
+      "severity": "major",
+      "explanation": "Answers C and D both act on the faulty step, the instruction. The question asks what \"addresses the fault\", and a critic model is a common way to do that. The setup does not say if another AI model makes the same errors, so the player must guess this to reject \"A second AI model corrects each instruction\".",
+      "recommendation": "Add one fact to the setup, for example that other AI models also misjudge how far the later pages are from the picture."
+    }
+  ],
+  "verdict": "reword"
+}

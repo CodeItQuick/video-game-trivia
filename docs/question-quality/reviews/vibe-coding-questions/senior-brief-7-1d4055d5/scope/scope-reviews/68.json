@@ -1,0 +1,100 @@
+{
+  "questionKey": "1CbcmMtzlug5",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Blind programmers in a company who use a screen reader, beside sighted colleagues.",
+      "inEvidence": "Blind and low-vision programmers, among them 16 screen reader programmers and 39 interviewed software professionals.",
+      "standing": "match",
+      "explanation": "Professional screen reader users are in the studied group, and the claim also compares them with sighted colleagues.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "An AI code assistant that sometimes invents functions and shows output in an editor, a chat panel and a terminal.",
+      "inEvidence": "AI code assistants with output across views and with hallucinations.",
+      "standing": "match",
+      "explanation": "The three places are an example of \"across views\", and invented functions are an example of hallucinations. The good knowledge of the tools is an added detail.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The speed of the work and the risk from invented functions.",
+      "inEvidence": "\"gain speed and access\" and \"more exposed to hallucinations than sighted colleagues\".",
+      "standing": "match",
+      "explanation": "Both parts of the answer have their own part in the claim.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Faster than before, with a higher risk than sighted colleagues.",
+      "inEvidence": "A gain in speed, and more exposure than sighted colleagues.",
+      "standing": "match",
+      "explanation": "Each comparison uses the same reference: the past for speed and sighted colleagues for risk.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The setup shows the split output and the use of a screen reader.",
+      "inEvidence": "Small studies and interviews. The barriers also include a flood of suggestions and trouble with intent.",
+      "standing": "match",
+      "explanation": "The other barriers are not named, but the claim reports a gain in speed together with them, so they do not change the answer.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "\"What do you expect\", with no size of the gain or the risk.",
+      "inEvidence": "Moderate grade from three 2025 studies.",
+      "standing": "match",
+      "explanation": "A direction without a number, asked as an expectation, fits evidence of this strength.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "observational",
+    "basis": "\"task study of developers with visual impairments\", \"two-week 2025 study of 16 screen reader programmers with GitHub Copilot, and 39 interviews\". No assigned comparison is named."
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The programmers work faster than before when they get the assistant.",
+      "inEvidence": "They \"gain speed and access from AI code assistants\".",
+      "severity": "none",
+      "explanation": "The claim itself attributes the gain to the assistants, and the question adds no other cause and only asks what to expect.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "The blind programmers of a company as a group.",
+      "inEvidence": "Results for groups of programmers.",
+      "severity": "none",
+      "explanation": "The question predicts for the group and promises nothing for one person.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "An expected gain and a higher risk.",
+      "inEvidence": "A general gain and more exposure.",
+      "severity": "none",
+      "explanation": "\"Risk\" and \"expect\" are words of likelihood, so the answer does not say that harm always occurs.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "No failed task is described.",
+      "inEvidence": "Studies of people and not benchmark scores.",
+      "severity": "none",
+      "explanation": "The answer predicts speed and risk and does not explain an event.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "An unnamed AI code assistant in a company.",
+      "inEvidence": "GitHub Copilot in one study, an AI coding assistant in another, and interviews with professionals.",
+      "severity": "none",
+      "explanation": "The evidence is not from one tool only and includes software professionals.",
+      "suggestedFix": ""
+    }
+  ]
+}

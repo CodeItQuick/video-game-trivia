@@ -1,0 +1,15 @@
+{
+  "explanationKey": "/VLh25ojn6h6",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "a",
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "'the days of a developer address the gap' supports the developer who helps each month.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The three years of use, the one-click platform, the larger model and the better prompts are all displayed. The survey, the hackathon and the health educator are named as evidence.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It connects the need for technical expertise in deployment and maintenance with a plan that has 'three years of use and no person with that expertise'.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "The one-click platform 'starts the app, but it does not bring a person who can maintain it', which grants its benefit and shows what is still absent.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The general finding is followed by its sources, and 'This plan has' begins the application to the clinic. No study is said to have tested a developer for two days each month.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It lists the survey of 85 users with 39 interviews, the hackathon and the single account, with years for the first two, so the player can weigh the evidence.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns to add technical expertise when a prototype by a non-technical person goes into long-term use, and not only more tools or prompts.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup says that the nurse cannot program, works alone and that the app must serve for three years. The gap follows from these facts.", "suggestedFix": "" }
+  ]
+}

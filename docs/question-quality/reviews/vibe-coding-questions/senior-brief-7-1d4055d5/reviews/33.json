@@ -1,0 +1,115 @@
+{
+  "questionKey": "aZXxJDabXQiq",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "An AI-built shop looks finished after a click-through, and nobody read its code. Which property comes first in the checks before real customers order?",
+  "inferredObjective": "The player knows that a good look proves nothing about hidden properties, and gives priority to access control over visible polish.",
+  "givenInformation": [
+    "An agent built the shop from one request.",
+    "You clicked through each page on a laptop.",
+    "The last page thanks you for the order.",
+    "You did not read the code.",
+    "Real orders start tomorrow."
+  ],
+  "explanationOnly": [
+    "Generated web apps often lack a check on the server that a record belongs to the user who asks for it."
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "Missing access control is a common fault of generated apps. A click-through as one user cannot show it, and it leaks personal data that nobody can take back.",
+  "confidence": 0.6,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    {
+      "text": "The order that the last page confirmed was really saved on the server.",
+      "kind": "missing",
+      "changesAnswer": true,
+      "resolvedBy": "A statement that your test order appears complete in the order list of the owner."
+    },
+    {
+      "text": "Harm to the privacy of customers ranks above the loss of orders.",
+      "kind": "missing",
+      "changesAnswer": true,
+      "resolvedBy": "A criterion in the question, for example the check that protects the data of customers."
+    },
+    {
+      "text": "The shop has pages on which a customer can open an order.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The first check is the one without which the shop cannot do its basic job, because the thank-you page can appear although nothing was stored.",
+      "answer": "D",
+      "removedByText": false,
+      "resolvedBy": "A fact that the test order was stored with all its items."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "A wrong address leads to a parcel that never arrives, so the form must stop it.",
+      "assumptions": ["Wrong addresses are frequent."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "The damage is small, and the owner can correct one order by hand. Many live shops do not verify that an address exists.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "Many customers buy on a phone, and the test used only a laptop.",
+      "assumptions": ["Most customers of this shop use a phone."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "A slow or ugly page loses some sales, but it does not expose data or lose accepted orders.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "One user who clicks through never sees this fault. It exposes names and addresses, it is common in generated code, and the leak is permanent.",
+      "assumptions": ["Orders are stored and can be opened by an address or a number."],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "The harm is severe and the evidence of the setup does not cover it.",
+      "resolvedBy": "A fact that the order storage works"
+    },
+    {
+      "answer": "D",
+      "argument": "The thank-you page is the only evidence of an order. A generated shop can show that page and save nothing, and then the shop fails on its first real order.",
+      "assumptions": ["Nobody looked at the stored order."],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "The setup points at this gap, and a shop that loses paid orders is useless. This check also comes before C in a natural order, because C needs stored orders.",
+      "resolvedBy": "A fact that you found the test order complete in the database"
+    }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [
+    {
+      "word": "first",
+      "decidedBy": "Either the severity of the harm or the basic function that the other checks depend on",
+      "isStated": false,
+      "changesAnswer": true,
+      "resolvedBy": "A stated criterion, or a fact that the server already saves the orders"
+    }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "answers",
+      "category": "one-defensible-answer",
+      "severity": "blocker",
+      "explanation": "Answers C and D are both sound first checks. The setup says that \"the last page thanks you for the order\" and that you did not read the code, so nothing shows that the server saved the order. An expert who sees that gap picks D, and an expert who thinks of data leaks picks C.",
+      "recommendation": "Add to the setup that your test order is stored with all its items, and replace answer D with a check of lower risk."
+    },
+    {
+      "part": "question",
+      "category": "sufficient-information",
+      "severity": "major",
+      "explanation": "The word \"first\" has no criterion. Severity of harm leads to C, and the basic function of the shop leads to D.",
+      "recommendation": "Name the criterion in the question, for example the risk to the customers."
+    }
+  ],
+  "verdict": "reword"
+}

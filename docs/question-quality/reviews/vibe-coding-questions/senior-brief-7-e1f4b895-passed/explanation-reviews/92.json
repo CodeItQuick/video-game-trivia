@@ -1,0 +1,15 @@
+{
+  "explanationKey": "wi1nl0eONggt",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "a",
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"So the open question is how many wrong analyses the users still accept\" is the marked fact.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "\"The test compares two displays\" and \"raw code in a chat reply\" repeat the setup. The three remaining sentences on gain, rejected correct analyses and display parts match the displayed answers.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It shows the gap between the test and the decision: better than raw code \"does not show that users with the steps can replace a developer\". The accepted wrong analyses are what the managers would receive.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "For the size of the gain it says that \"a large gain can start from a low level\", which tells the player why a relative number is not enough.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "Studies are marked with \"Four small studies from 2023 to 2025\" and \"In a 2025 survey study\". The conclusion follows with \"So the open question is\", and the reported findings do not exceed the claim.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "Small size, participant range, years and the partial help for business users are present. The use of research prototypes is absent, but the player has a test of the own tool, so that limit changes nothing here.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns not to drop a review because one display beats another, and to measure the errors that still pass.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The review by a developer, the comparison and the condition about the managers all come from the setup.", "suggestedFix": "" }
+  ]
+}

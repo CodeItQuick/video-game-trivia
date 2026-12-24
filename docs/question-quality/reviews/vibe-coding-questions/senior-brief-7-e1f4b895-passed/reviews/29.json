@@ -1,0 +1,76 @@
+{
+  "questionKey": "lBgUOdvJycQs",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Students failed because they could not decide the next request, although they described the app well. Which short task reveals that weakness before the course starts?",
+  "inferredObjective": "The player can recognize that the missing skill is the division of a project into ordered steps, and can choose a task that measures that skill directly.",
+  "givenInformation": [
+    "The students are not from computer science and each build a small web app with ChatGPT.",
+    "The teacher can coach only half of them.",
+    "Students who failed earlier described the app clearly but did not know what to request next.",
+    "The entry task must be one short task that finds such students."
+  ],
+  "explanationOnly": [],
+  "selectedAnswer": "C",
+  "selectedReason": "To know what to request next, a student must divide the work into parts and put them in order. This task asks for exactly that, so students with the weakness do badly on it.",
+  "confidence": 0.95,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    {
+      "text": "To know the next request is the same skill as to divide work into ordered parts.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The new students are similar to the students of the earlier courses.",
+      "kind": "stated",
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "A clear specification is the base of each project with an AI model, so a weak one predicts trouble.",
+      "assumptions": ["Failed students describe their app badly"],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The students who failed described their app clearly, so they pass this task and stay hidden.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "A student who knows the limits of ChatGPT can choose sensible requests.",
+      "assumptions": ["Knowledge of the tool decides the next step"],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "A list of good and bad uses shows general knowledge of the tool. It does not show if the student can plan the sequence of one project.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "The output is a sequence of steps, which is the plan that the earlier students lacked.",
+      "assumptions": ["A recipe app is familiar to each student"],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It is the only task whose result depends directly on the weakness that the setup names.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "Real chats show how a student continues from one request to the next.",
+      "assumptions": ["The earlier chats were projects with several steps"],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "The student selects successes, which can be single questions, so the chats can hide the weakness. A student without earlier chats has nothing to show.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [],
+  "verdict": "keep"
+}

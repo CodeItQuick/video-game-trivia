@@ -1,0 +1,15 @@
+{
+  "explanationKey": "S5xNScrNdob4",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "e",
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"Faster repairs with help do not show what the beginners can do alone\" supports the marked question about repairs without the tool.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "\"Each beginner used both styles\", \"Each task appeared equally often with each style\" and \"Half of the group started with each style\" all repeat facts of the setup. The two studies appear as findings.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It gives the cause: \"the trial measured speed while the tool helped\", so the skill without the tool was not measured.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A player who worried about practice reads \"Half of the group started with each style, so practice helped both styles equally\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The finding is limited to repair speed in \"two studies of beginners\". The limit on learning and the advice \"Test the beginners without the tool\" read as the author's reasoning about the design.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It names the population and the years: \"Two studies of beginners, in 2024 and 2025\". The larger effect of the task does not change which question stays open.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "\"Test the beginners without the tool before you remove the lessons\" is a direct action.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup gives the crossed design, the speed result and the plan to replace the lessons. That debugging lessons teach debugging is general knowledge.", "suggestedFix": "" }
+  ]
+}

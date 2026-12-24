@@ -1,0 +1,15 @@
+{
+  "explanationKey": "bvG8VqVaJLVE",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "b",
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"At night nobody reads the steps, so nobody stops a wrong query\" leads to an unchanged share, as marked.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The night reports, the finished query, the steps and the length of the queries all occur in the setup or the answers. SQLucid is introduced as a research tool.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It locates the benefit in the reader: \"The measured gain is in what people catch.\"", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "For the idea that steps expose wrong queries, it says that \"an exposed error stays in the report until somebody acts on it\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The study is credited with the rise from 48 to 85 percent only. The night reports are discussed after it as reasoning, with no claim that SQLucid tested them.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It says \"a research tool of 2024\" and names non-experts as the people measured. No other limit in the boundary changes the result for a report without a reader.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns that explanations of queries pay off only where a person reads them and acts before the send.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The two decisive facts are in the setup: the screen explains \"each finished query\", and nobody reads the reports before they are sent.", "suggestedFix": "" }
+  ]
+}

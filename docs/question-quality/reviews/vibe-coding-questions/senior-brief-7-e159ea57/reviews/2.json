@@ -1,0 +1,54 @@
+{
+  "questionKey": "BtD9vCNjALl9",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Two models were scored on the same five features, but one extended a stable codebase and one built everything. Which model got the easier start?",
+  "inferredObjective": "The player sees that the starting point is a confounder in a model comparison and knows in which direction it acts.",
+  "givenInformation": [
+    "Model A added five features to a stable team codebase",
+    "Model B built the whole shop, with the features, from zero",
+    "The same tests scored the five features",
+    "Model A passed 70 percent and model B 60 percent"
+  ],
+  "explanationOnly": ["The exact scores of 70 and 60 percent"],
+  "selectedAnswer": "C",
+  "selectedReason": "Model A stands on a working base, while model B must also get the base right, and a fault in its base also fails the feature tests.",
+  "confidence": 0.6,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    { "text": "The team codebase works and gives a sound base", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The codebase is small and clear enough that the cost to understand it is less than the cost to build a shop", "kind": "missing", "changesAnswer": true, "resolvedBy": "The size and clarity of the team codebase, or a statement on what the feature tests need from the rest of the shop" }
+  ],
+  "otherReadings": [
+    { "reading": "The old codebase is large and has hidden conventions, so work in it is the harder task", "answer": "D", "removedByText": false, "resolvedBy": "The size and clarity of the codebase" },
+    { "reading": "The question asks which model has the better score", "answer": "C", "removedByText": true, "resolvedBy": "The question names the difference between the two starts" }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Identical features and tests make the measurement equal for both.", "assumptions": ["The start has no effect on the features"], "contradictsScenario": true, "standing": "wrong", "reason": "The tests are equal but the work before them is not, so the start is a confounder.", "resolvedBy": "" },
+    { "answer": "B", "argument": "A model that wrote all the code knows its own conventions and has no mismatch to handle.", "assumptions": ["The generated base is consistent"], "contradictsScenario": false, "standing": "wrong", "reason": "Code that a model generates over a full shop often drifts in design, so the claimed consistency is not reliable.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Data model, checkout and accounts already work, so the model writes only the features and inherits a tested base.", "assumptions": ["The base is easy enough to understand"], "contradictsScenario": false, "standing": "defensible", "reason": "A stable base removes many failure causes that a from-zero build carries into the feature tests.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Practitioners report that AI does well on greenfield work and struggles in existing codebases, because it must find and respect old code.", "assumptions": ["The old code is large or hard to understand"], "contradictsScenario": false, "standing": "defensible", "reason": "The greenfield advantage is common experience, and only the word 'stable' speaks against it.", "resolvedBy": "A fact that the codebase is small and well documented, or that faults in model B's base broke feature tests" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [
+    { "word": "most likely", "decidedBy": "Which start needs less correct work before the feature tests pass", "isStated": false, "changesAnswer": true, "resolvedBy": "The size and clarity of the team codebase against the work for the rest of the shop" }
+  ],
+  "secondReadWords": ["Which model does the difference between the two starts most likely favor"],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "setup",
+      "category": "one-defensible-answer",
+      "severity": "blocker",
+      "explanation": "Answers C and D are both defensible. 'Stable shop codebase' says that the code works, but not that it is easy to understand. A player who knows that AI does better on greenfield work picks D for a sound reason.",
+      "recommendation": "Add one fact on the codebase that settles the direction, for example that it is small, documented and already holds the parts that the five features need."
+    },
+    {
+      "part": "question",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "'Which model does the difference between the two starts most likely favor' puts the subject late, and 'starts' is an unusual noun here.",
+      "recommendation": "Ask which model had the easier starting point."
+    }
+  ],
+  "verdict": "reword"
+}

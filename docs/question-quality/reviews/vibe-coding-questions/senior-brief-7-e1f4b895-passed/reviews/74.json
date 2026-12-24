@@ -1,0 +1,44 @@
+{
+  "questionKey": "08cDS0pbzC/x",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Beginners explain AI-written programs correctly only a third of the time, and a colleague blames the AI style. Which extra measurement shows whether the AI style is the cause?",
+  "inferredObjective": "The player sees that a claim about a cause needs a baseline: the same students on human-written code of equal difficulty.",
+  "givenInformation": [
+    "Students in a first programming course read short AI-written programs",
+    "About one third of the explanations were correct",
+    "A colleague claims that the AI style confuses beginners",
+    "One measurement can be added, with programs of the same difficulty"
+  ],
+  "explanationOnly": [],
+  "selectedAnswer": "C",
+  "selectedReason": "Only this measurement keeps the readers and the difficulty equal and changes the origin of the code from AI to human. If the rate is also about one third, the AI style is not the cause.",
+  "confidence": 0.95,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "The programs of the teacher have the same difficulty as the AI programs", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The teacher writes the programs by hand, in an ordinary human style", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The claim is about how the students feel about the style, so a survey tests it", "answer": "D", "removedByText": true, "resolvedBy": "The setup measures correct explanations, and the claim is offered as the reason for that rate" }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "A second model shows if the low rate holds for AI code in general or for one model only.", "assumptions": ["Different models write in clearly different styles"], "contradictsScenario": false, "standing": "wrong", "reason": "Both sets are AI code, so an equal rate does not separate the AI style from the general difficulty that beginners have with code.", "resolvedBy": "" },
+    { "answer": "B", "argument": "If experts explain the programs well, the programs are clear and the difficulty lies with beginners.", "assumptions": ["Experts have the same trouble with a confusing style"], "contradictsScenario": false, "standing": "wrong", "reason": "It changes the reader and not the style. Experts read almost any short program well, so the result says nothing about the style.", "resolvedBy": "" },
+    { "answer": "C", "argument": "The same students read human code of the same difficulty, so a difference in the rate points to the origin of the code.", "assumptions": ["The teacher does not use AI for these programs"], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only comparison in which the AI style is the thing that changes.", "resolvedBy": "" },
+    { "answer": "D", "argument": "The claim says that students are confused, so asking them about it is the direct route.", "assumptions": ["Students can identify the source of their confusion"], "contradictsScenario": false, "standing": "wrong", "reason": "An opinion of beginners has no comparison with other code, and beginners do not know which style is usual.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "answer C",
+      "category": "sufficient-information",
+      "severity": "minor",
+      "explanation": "\"programs by their teacher\" brings a second difference: the students already know the style of their own teacher. The answer stays the best one, but the comparison is not as clean as it can be.",
+      "recommendation": "Replace \"by their teacher\" with \"by another teacher\" or \"by human authors\"."
+    }
+  ],
+  "verdict": "keep"
+}

@@ -1,0 +1,100 @@
+{
+  "questionKey": "uSgZcYPVo8GE",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Developers with no accessibility training who use an AI coding assistant.",
+      "inEvidence": "\"Developers without accessibility training\", 16 developers and 20 novice developers.",
+      "standing": "match",
+      "explanation": "The setup names the same lack of training that defines the group in the claim.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "The assistant writes accessible code without a request and lists manual steps after each reply.",
+      "inEvidence": "Developers rarely ask for accessible code, and they skip \"the manual steps it suggests\".",
+      "standing": "match",
+      "explanation": "The fixed instruction removes the first problem by the terms of the setup. The second one, a suggested manual step, is still the studied situation.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "Photos keep a placeholder description.",
+      "inEvidence": "Developers skip steps \"such as replacing placeholder alt text\".",
+      "standing": "match",
+      "explanation": "The fault in the answer is the example that the claim gives.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "A skipped manual step leaves the fault in the product.",
+      "inEvidence": "The claim gives this behavior as a cause of accessibility failures in shipped sites.",
+      "standing": "match",
+      "explanation": "Both go from the skipped step to the fault that users meet.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "Developers who \"keep their usual habits\".",
+      "inEvidence": "GitHub Copilot only, small studies, one research group.",
+      "standing": "match",
+      "explanation": "The limits lower the confidence, but the answer depends on the behavior of untrained developers and not on a feature of Copilot alone.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "The fault still reaches the users if the habits stay the same.",
+      "inEvidence": "Moderate grade, stated as what these developers do.",
+      "standing": "match",
+      "explanation": "The \"if\" makes the result depend on the habit in the claim, so the question does not promise it for each developer.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "mixed",
+    "basis": "\"a 2024 formative study of 16 developers and a 2025 controlled study of 20 novice developers\""
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The fault remains because nobody does the manual step.",
+      "inEvidence": "Developers skip the replacement of placeholder alt text, and the boundary says that this \"gives a cause\" for the failures.",
+      "severity": "none",
+      "explanation": "A placeholder that nobody replaces stays in the product. The setup adds that the assistant cannot read images, so it cannot do the step.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "\"if the developers keep their usual habits\".",
+      "inEvidence": "Behavior of small groups of developers.",
+      "severity": "none",
+      "explanation": "The condition sets the behavior of this team, so the group result is not used as proof about the team.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "The fault \"still reaches the users\" under the stated condition.",
+      "inEvidence": "\"they skip the manual steps it suggests\".",
+      "severity": "none",
+      "explanation": "The claim states the skipping without a rate, and the question depends on that same habit through its \"if\".",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The fault comes from a habit of people.",
+      "inEvidence": "Studies of developers, not scores of assistants.",
+      "severity": "none",
+      "explanation": "No score across tasks is used to explain a failure of the assistant.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "An AI coding assistant without a name, used by untrained developers.",
+      "inEvidence": "GitHub Copilot with developers and novice developers.",
+      "severity": "none",
+      "explanation": "The setup gives the relevant behavior of the assistant itself, and the group is limited to developers without training. The result is not applied to trained professionals.",
+      "suggestedFix": ""
+    }
+  ]
+}

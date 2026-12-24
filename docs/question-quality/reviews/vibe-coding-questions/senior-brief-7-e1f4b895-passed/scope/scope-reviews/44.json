@@ -1,0 +1,97 @@
+{
+  "questionKey": "6o+X9UbJO+S6",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Leading AI models of 2025 and of 2026 that write deployment files.",
+      "inEvidence": "Six LLMs on infrastructure templates in 2025 and seven models on deployment tasks in 2026.",
+      "standing": "match",
+      "explanation": "Both tests of the setup use groups of models on deployment configuration, as the two studies do.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "153 cloud templates in one test, and 136 Docker and Kubernetes tasks in the other.",
+      "inEvidence": "DPIaC-Eval with 153 cloud scenarios, and FDE-Bench with 136 Docker, Compose and Kubernetes tasks.",
+      "standing": "match",
+      "explanation": "The two task sets have the size and the kind of the two sets in the boundary.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "About 25 and about 65 percent of the files worked at the first attempt.",
+      "inEvidence": "20.8 to 30.2 percent deployable on the first attempt, and 52.9 to 75 percent of tasks resolved.",
+      "standing": "match",
+      "explanation": "The rates are inside the two ranges. The claim gives 'first attempt' only for the first set, but the second test here is an own test of the team, and the correct answer does not rest on that detail.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "The higher later rate does not show that the models improved.",
+      "inEvidence": "Two separate rates from two different sets of tasks, with no statement of progress.",
+      "standing": "match",
+      "explanation": "The claim says 'later resolved' and draws no line from one rate to the other, so the objection agrees with it.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The difference between the kinds of files is the reason to reject the comparison.",
+      "inEvidence": "The boundary names cloud scenarios for one set and container tasks for the other.",
+      "standing": "match",
+      "explanation": "The question teaches the limit of the evidence itself: the sets are not the same.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "The difficulty 'can differ'.",
+      "inEvidence": "Moderate grade, with no measure of the relative difficulty of the two sets.",
+      "standing": "match",
+      "explanation": "The word 'can' claims only a possible difference, which is all that two unlike sets support.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": { "kind": "benchmark", "basis": "DPIaC-Eval with 153 cloud scenarios in 2025, and FDE-Bench with 136 Docker, Compose and Kubernetes tasks in 2026" },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The kind of file is a possible reason for the different rates.",
+      "inEvidence": "Rates on two unlike sets of tasks.",
+      "severity": "none",
+      "explanation": "The answer rejects a conclusion and names an open alternative. It does not state that the files caused the difference.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "Rates of groups of leading models.",
+      "inEvidence": "Ranges across six and seven models.",
+      "severity": "none",
+      "explanation": "The question stays at the level of the group and predicts nothing for one model or one file.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "'About 25 percent' and 'about 65 percent' worked.",
+      "inEvidence": "Ranges of 20.8 to 30.2 and 52.9 to 75 percent.",
+      "severity": "none",
+      "explanation": "The question keeps the results as rates and turns none of them into a rule.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "No single failed deployment is explained.",
+      "inEvidence": "Service readiness is the largest failure stage across tasks.",
+      "severity": "none",
+      "explanation": "The question judges the comparison of two scores and not the reason for a failure.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "The colleague makes a broad statement about leading models, and the correct answer rejects it.",
+      "inEvidence": "Two specific benchmarks from two years.",
+      "severity": "none",
+      "explanation": "The generalization is the error that the player must find, so the question teaches against it.",
+      "suggestedFix": ""
+    }
+  ]
+}

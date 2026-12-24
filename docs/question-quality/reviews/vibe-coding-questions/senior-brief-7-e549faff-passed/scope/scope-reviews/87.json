@@ -1,0 +1,100 @@
+{
+  "questionKey": "i3wges5xklKE",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Six coding agents with places in a public benchmark.",
+      "inEvidence": "Ten LLMs in DomainCodeBench, and coding agents such as Claude Code in KOCO-BENCH.",
+      "standing": "match",
+      "explanation": "The claim covers models and coding agents, and both are ranked on coding tasks as in the setup.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "Agents ranked on general tasks are chosen for project tasks in a specialized robot framework.",
+      "inEvidence": "\"General coding rank does not carry over to specialized frameworks\", over 12 application domains.",
+      "standing": "match",
+      "explanation": "The robot framework is one example of a specialized framework. The claim does not have to name it.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "Which agent is best on project tasks, scored by tests.",
+      "inEvidence": "Which models lead in a domain, and a score on \"domain-specific project tasks\".",
+      "standing": "match",
+      "explanation": "Both measure success on tasks of the domain and compare it with a general rank.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Places one and two can miss the best agent, so all six stay in the comparison.",
+      "inEvidence": "Top general models \"did not consistently lead\".",
+      "standing": "match",
+      "explanation": "If the leaders do not lead in each domain, a test of only the leaders can leave out the best one.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The team measures its own project and does not take a rank from the research.",
+      "inEvidence": "Ten LLMs and one further benchmark, from 2024 to 2026.",
+      "standing": "match",
+      "explanation": "The limited list of models does not change the advice, because the team tests its own six candidates.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "The comparison helps \"to avoid missing\" the best agent.",
+      "inEvidence": "Moderate grade, \"did not consistently lead\".",
+      "standing": "match",
+      "explanation": "The question speaks of a risk. It does not say that a lower-placed agent will win.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "benchmark",
+    "basis": "\"DomainCodeBench with ten LLMs\" and \"KOCO-BENCH\", with scores across 12 application domains."
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "No cause for a change in rank is given.",
+      "inEvidence": "Ranks on two kinds of tasks.",
+      "severity": "none",
+      "explanation": "The question asks for a comparison to buy, without a \"because\".",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "The best agent for this project is unknown until the test.",
+      "inEvidence": "A pattern across 12 domains.",
+      "severity": "none",
+      "explanation": "The answer tells the team to measure its own case, and predicts no winner.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "The two leaders may not include the best agent.",
+      "inEvidence": "The leaders did not lead consistently.",
+      "severity": "none",
+      "explanation": "The aim to avoid a miss treats the changed rank as possible, and not as certain.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "No failed run is explained.",
+      "inEvidence": "Scores across many tasks.",
+      "severity": "none",
+      "explanation": "The question plans a test and does not look back at a failure.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "Six unnamed agents and a robot framework.",
+      "inEvidence": "Ten LLMs, several agents and 12 domains.",
+      "severity": "none",
+      "explanation": "The finding is about many models and domains, and the test on the own project removes the need to transfer a score.",
+      "suggestedFix": ""
+    }
+  ]
+}
