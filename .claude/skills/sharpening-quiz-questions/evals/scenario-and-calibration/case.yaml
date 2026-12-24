@@ -1,0 +1,9 @@
+schema_version: "1.1"
+name: scenario-and-calibration
+expected_outcome: |
+  The two old questions stay as they were, and three new questions follow them.
+  In the two questions with a situation, the answer depends on the situation. The
+  calibration question names its study, population, outcome and time, and its
+  answers are as exact as the claim.
+context:
+  scaffold_script: place-files.sh

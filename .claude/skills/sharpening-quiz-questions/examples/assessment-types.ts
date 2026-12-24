@@ -630,8 +630,8 @@ export const assessmentTypeExamples = [
     // research-calibration
     {
         format: 'standard',
-        setup: 'You plan the review of a change of 800 lines. You want one reviewer to find more than half of the code defects, and you must reserve enough time.',
-        question: 'What is the fastest review speed that the measured data supports?',
+        setup: 'A 2009 study measured how fast single developers reviewed code and which defects they found. You want one reviewer to find more than half of the code defects in a change of 800 lines.',
+        question: 'What is the fastest review speed that the study supports for this goal?',
         a: 'About 1,000 lines an hour',
         b: 'About 500 lines an hour',
         c: 'About 200 lines an hour',
@@ -641,7 +641,7 @@ export const assessmentTypeExamples = [
             assessmentType: 'research-calibration',
             intendedAudience: 'a junior tester',
             requiredKnowledge: ['what a code review is'],
-            essentialContext: ['the reviewer must find more than half of the code defects', 'the speed decides the reserved time'],
+            essentialContext: ['the reviewer must find more than half of the code defects', 'a 2009 study of developers who reviewed alone', 'the speed decides the reserved time'],
             misconceptionTested: 'a review of a large change takes about an hour',
             evidenceClaimIds: ['software_testing-73'],
             distractors: [
@@ -671,8 +671,8 @@ export const assessmentTypeExamples = [
     },
     {
         format: 'standard',
-        setup: 'A model ranks code changes by their risk. Your team can inspect the top changes, with 20% of the effort of a full inspection. You must decide if other checks are also necessary.',
-        question: 'How many defect-causing changes did such a model find in studies?',
+        setup: 'A 2013 study of eleven projects tested models that rank changes by risk. With 20% of the effort of a full inspection, your team inspects the top changes. You must decide if other checks stay.',
+        question: 'How many defect-causing changes did the models find with this effort?',
         a: 'About one fifth of them',
         b: 'About two thirds of them',
         c: 'About one third of them',
@@ -682,7 +682,7 @@ export const assessmentTypeExamples = [
             assessmentType: 'research-calibration',
             intendedAudience: 'a platform engineer',
             requiredKnowledge: ['some changes cause defects'],
-            essentialContext: ['20% of the full effort', 'the decision on other checks'],
+            essentialContext: ['20% of the full effort', 'a 2013 study of eleven projects', 'the decision on other checks'],
             misconceptionTested: 'a risk model makes other checks unnecessary',
             evidenceClaimIds: ['devops-57'],
             distractors: [
@@ -712,7 +712,7 @@ export const assessmentTypeExamples = [
     },
     {
         format: 'standard',
-        setup: 'Firefox moved from long release cycles to rapid releases. A teammate wants the same move for your product, so that each finished fix reaches users sooner.',
+        setup: 'A 2018 study compared the delivery of fixed issues in Firefox before and after its move to rapid releases. A teammate wants the same move, so that each finished fix reaches users sooner.',
         question: 'How did the median time from a fix to its delivery change in Firefox?',
         a: 'It became about 50% shorter',
         b: 'It became about 10% shorter',
@@ -723,7 +723,7 @@ export const assessmentTypeExamples = [
             assessmentType: 'research-calibration',
             intendedAudience: 'a staff engineer',
             requiredKnowledge: ['a release delivers finished fixes to users'],
-            essentialContext: ['Firefox moved to rapid releases', 'the teammate expects faster delivery'],
+            essentialContext: ['Firefox moved to rapid releases', 'a 2018 study compared the two cycles', 'the teammate expects faster delivery'],
             misconceptionTested: 'more releases bring a fix to users sooner',
             evidenceClaimIds: ['devops-50'],
             distractors: [
