@@ -1,0 +1,49 @@
+{
+  "questionKey": "DfPgevOrqGmd",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A lab lets authors skip peer review when they rate their own confidence in an AI-written script as high. One script got a high rating after a poor check. Why was the rating probably high?",
+  "inferredObjective": "The player knows that self-rated confidence can come from trust in the AI tool and not from the quality of the check, so it is a poor gate for review.",
+  "givenInformation": ["Authors write scripts with an AI tool", "Each author checks the script and scores their own confidence in it from 1 to 5", "A 4 or a 5 skips the review by a colleague", "One script with such a score had only a weak check"],
+  "explanationOnly": ["That the authors are researchers in a lab", "That the scripts do analysis"],
+  "selectedAnswer": "D",
+  "selectedReason": "The score is a feeling of certainty. Trust in the tool gives that feeling without a strong check, and this overconfidence is common. The others need an unusual mistake or dishonesty.",
+  "confidence": 0.95,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "The author made the weak check, and no one told the author that it was weak", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" },
+    { "text": "Trust in an AI tool often raises confidence and lowers the effort of the check", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The score measures confidence in the script", "kind": "stated", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The author wanted to avoid the review and gave a high score on purpose", "answer": "B", "removedByText": true, "resolvedBy": "The question asks for the most likely cause, and the setup gives no sign of dishonesty." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "People mix up belief in their hypothesis with belief in the code that tests it.", "assumptions": ["The author misread what to score"], "contradictsScenario": true, "standing": "wrong", "reason": "The setup says that the author scores confidence in the script.", "resolvedBy": "" },
+    { "answer": "B", "argument": "A 4 saves the author a review, so there is an incentive to hide a poor check.", "assumptions": ["The author is dishonest"], "contradictsScenario": false, "standing": "wrong", "reason": "Honest overconfidence is much more common than deliberate concealment, and nothing in the text suggests the latter.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Generated scripts change quickly, so a check can apply to a version that is gone.", "assumptions": ["The script changed after the check"], "contradictsScenario": false, "standing": "edge-case", "reason": "This needs a later change that the setup does not mention, and it explains a stale check better than a weak one.", "resolvedBy": "" },
+    { "answer": "D", "argument": "A person who trusts the tool sees little need for a deep check and still feels certain.", "assumptions": ["The author trusts the tool"], "contradictsScenario": false, "standing": "defensible", "reason": "It explains both the high score and the weak check, with no unusual event.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [
+    { "word": "most likely", "decidedBy": "How common each cause is among honest users of AI tools", "isStated": false, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": ["had only a weak check"],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "answer D",
+      "category": "guess-resistance",
+      "severity": "minor",
+      "explanation": "\"felt sure of the script\" says again what a high confidence score means, so a careful reader matches it to the setup without knowledge of trust in AI tools.",
+      "recommendation": "Remove \"and felt sure of the script\" and keep the trust in the AI tool as the cause."
+    },
+    {
+      "part": "answer A",
+      "category": "distractor-quality",
+      "severity": "minor",
+      "explanation": "The setup says that authors score \"their own confidence in it\", the script. Answer A denies this, so a reader drops it at once. B and C stay possible picks.",
+      "recommendation": "Give A a cause that agrees with the setup, such as a script that ran without an error."
+    }
+  ],
+  "verdict": "keep"
+}

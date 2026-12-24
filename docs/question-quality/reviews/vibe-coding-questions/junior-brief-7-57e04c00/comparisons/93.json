@@ -1,0 +1,13 @@
+{
+  "questionKey": "6OUKMFnemjPv",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "Both objectives explain the rise from 50 to 80 percent by the departure of unhappy users and not by better replies. The setup shows a result and a claim that goes past it, and the player picks the number that tests the claim, so evidence-interpretation fits.",
+  "flags": [
+    {
+      "kind": "no-knowledge",
+      "explanation": "The setup says that the survey \"goes to the people who used ChatGPT that week\", and only one answer, \"The number of week-one users in the week-eight survey\", is about who answers. The other three are about prompts and reply time, so general reasoning finds the answer.",
+      "suggestedFix": "Replace one usage answer with a number that is also about the survey group but does not show who left, such as the total number of answers in both weeks."
+    }
+  ]
+}

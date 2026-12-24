@@ -1,0 +1,45 @@
+{
+  "questionKey": "m/VwqI5+dWix",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Two phone-cleaning scripts that I cannot read agree on ten rows. What do I do next to find out which one is better?",
+  "inferredObjective": "The player knows that only inputs on which two implementations disagree can separate them, and that unusual inputs are where to look.",
+  "givenInformation": [
+    "One model wrote two different scripts that clean phone numbers",
+    "The player does not understand the code of either script",
+    "Both scripts give the same correct output on ten rows of the player's data"
+  ],
+  "explanationOnly": [],
+  "selectedAnswer": "D",
+  "selectedReason": "Equal outputs give no reason to choose. Unusual phone numbers are the likely place for a difference, and a person can judge which of two cleaned numbers is right without the code.",
+  "confidence": 0.95,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "The player can tell which output is correct when the two differ", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" },
+    { "text": "The word 'odd' means unusual, not odd-numbered", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "'Odd rows' means rows 1, 3, 5 and so on, so answer D is an arbitrary half of the same data and answer C covers more of it", "answer": "C", "removedByText": false, "resolvedBy": "A word such as 'unusual' in answer D, or an example of such a phone number" }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The model wrote both scripts and can list the formats that each one handles, which the player cannot read from the code.", "assumptions": ["The model's description of its code is accurate"], "contradictsScenario": false, "standing": "wrong", "reason": "It gives a claim that the player cannot verify, while a run gives observed behavior.", "resolvedBy": "" },
+    { "answer": "B", "argument": "With equal results, less code is easier to maintain.", "assumptions": ["The scripts behave the same on all input"], "contradictsScenario": false, "standing": "wrong", "reason": "Length says nothing about correctness, and the shorter script can be the one that skips cases.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Ten rows is a small sample, so a larger run can uncover a rare failure.", "assumptions": ["The larger sample contains something unlike the first ten rows"], "contradictsScenario": false, "standing": "wrong", "reason": "The answer says that the rows are like the first ten, on which the scripts already agree, so more agreement is the expected result.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Extensions, country codes and blanks are where cleaners differ, and the first difference shows which script fails.", "assumptions": ["Unusual rows can be found or made"], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only step that looks for evidence that separates the scripts.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [
+    { "word": "best", "decidedBy": "Which step gives evidence that separates the two scripts", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": ["odd rows"],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "answer D",
+      "category": "comprehension",
+      "severity": "major",
+      "explanation": "'Run both scripts on odd rows' has two meanings. Next to 'ten rows' of data, 'odd rows' reads easily as odd-numbered rows, and then the step looks arbitrary. The player must read it again to get 'unusual'.",
+      "recommendation": "Replace 'odd rows' with 'unusual rows' or 'rows with strange formats'."
+    }
+  ],
+  "verdict": "reword"
+}

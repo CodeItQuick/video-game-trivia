@@ -1,0 +1,20 @@
+{
+  "questionKey": "Ty5h36WSXHjG",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    { "aspect": "population", "inQuestion": "A person who checks a sales script that an AI wrote", "inEvidence": "22 analysts and 8 users who checked AI-generated data analysis", "standing": "match", "explanation": "The person has the same role as the people in the two studies.", "suggestedFix": "" },
+    { "aspect": "conditions", "inQuestion": "A regional total of 1.4 million does not agree with a published total of 1.0 million", "inEvidence": "People \"compare results with values they already know and inspect intermediate tables\"", "standing": "match", "explanation": "The published total is a value that is already known, and the table before and after the added regions is an intermediate table.", "suggestedFix": "" },
+    { "aspect": "outcome", "inQuestion": "Which check tells most about the place of the fault", "inEvidence": "Which checks people use", "standing": "wider", "explanation": "The studies describe what people do. They do not measure how well a check locates a fault, so \"tells you most\" needs a result that the claim does not give.", "suggestedFix": "Ask \"Which check inspects the intermediate data of the script?\" or cite a claim that measures how well such checks locate a fault." },
+    { "aspect": "direction", "inQuestion": "A look at the data between the steps helps the check", "inEvidence": "People check \"the data as much as the code\"", "standing": "match", "explanation": "Both favor a check of the data, and nothing in the claim points the other way.", "suggestedFix": "" },
+    { "aspect": "limits", "inQuestion": "One simple script with one join of regions", "inEvidence": "Small samples, with tools of 2023 and 2024", "standing": "match", "explanation": "The check does not depend on the tool version, so the missing limits do not change how a player uses it.", "suggestedFix": "" },
+    { "aspect": "certainty", "inQuestion": "One check is the most informative of four", "inEvidence": "Moderate grade, \"Small qualitative samples\"", "standing": "wider", "explanation": "A ranking of checks is firmer than a qualitative description of practice. The ranking comes from the logic of the scenario and not from the studies.", "suggestedFix": "Write \"Which check can show if the added regions changed the total?\"" }
+  ],
+  "design": { "kind": "observational", "basis": "\"A 2024 qualitative study of 22 analysts\" and \"a 2024 formative study of 8 users\"" },
+  "overstatements": [
+    { "kind": "cause", "inQuestion": "Asks where the fault is, and names no cause for it", "inEvidence": "A description of checking practice", "severity": "none", "explanation": "The question does not say that the added regions caused the difference. It asks how to find out.", "suggestedFix": "" },
+    { "kind": "individual", "inQuestion": "A useful check for one script", "inEvidence": "Practice across two small samples", "severity": "none", "explanation": "No average or rate is carried over to this person.", "suggestedFix": "" },
+    { "kind": "likelihood", "inQuestion": "The check that tells the most", "inEvidence": "Checks that people use, without a rate of success", "severity": "none", "explanation": "The question does not promise that the check finds the fault each time.", "suggestedFix": "" },
+    { "kind": "diagnosis", "inQuestion": "The player must locate the fault with a check", "inEvidence": "No benchmark or corpus difference", "severity": "none", "explanation": "The fault is left open, and no measured difference is used to explain it.", "suggestedFix": "" },
+    { "kind": "generalization", "inQuestion": "\"An AI\" wrote the script", "inEvidence": "Code Interpreter and ChatGPT data analysis", "severity": "none", "explanation": "The scenario is one script of the same type. It makes no statement about all tools.", "suggestedFix": "" }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "explanationKey": "ZBrNfKaHE3Ar",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "e",
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"Members who share their parts only at the end communicate little during the work\" connects the marked team with the factor that decided success in the hackathon.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "\"Other subjects, free tools or a first app\" are the three other teams on the screen. The 2025 hackathon and the 47 students are presented as research.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It gives two steps: success depended on structure and communication, and a team that shares only at the end has little communication.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A player who feared the team with a first app reads that success depended \"not on computational expertise\", and that a first app is a \"weaker\" warning.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The opening rule stays inside the claim in the evidence, and the two studies follow it with their own results. The ranking of the four teams starts with \"So\", and the advice to visit the team first is clearly from the author.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It gives the student population, the 47 students and \"not about solo builders or companies\". The omitted study of ten design teams does not change which team the mentor visits.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "\"Visit this team first and look at the others later\" is a direct action for a mentor, and the reason for it transfers to other student teams.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The answer itself says that the members share only at the end. That they communicate little is a reading of this fact and not a new event in the scenario.", "suggestedFix": "" }
+  ]
+}

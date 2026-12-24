@@ -1,0 +1,100 @@
+{
+  "questionKey": "hR5EUEVpvLLa",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Copilot in 2022 on 166 small first-year programming problems.",
+      "inEvidence": "\"Codex-based Copilot in 2022\" on \"166 CS1 problems\".",
+      "standing": "match",
+      "explanation": "CS1 is a first programming course, so \"first-year programming problems\" is a plain name for the same set.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "The attempt \"before anyone reworded the requests\".",
+      "inEvidence": "The result \"first time\", before the \"natural-language changes\".",
+      "standing": "match",
+      "explanation": "The setup isolates the first attempt, which the claim reports apart from the later gain.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The share of problems solved at the first attempt.",
+      "inEvidence": "\"Copilot solved about half of 166 CS1 problems first time\".",
+      "standing": "match",
+      "explanation": "The measure and the value are the same.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "A first-attempt level of about half.",
+      "inEvidence": "A first-attempt level of about half, then a recovery of 60 percent of the rest.",
+      "standing": "match",
+      "explanation": "The question uses only the starting level and says nothing that contradicts the later recovery.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The setup says \"2022\", \"small\" and \"first-year\".",
+      "inEvidence": "The result is for small exercises, \"not for whole apps or complex web tasks\".",
+      "standing": "match",
+      "explanation": "The size of the task and the age of the tool are both visible. The limit about who wrote the feedback applies only to the later attempts.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "\"About what share\", answered with \"About half\".",
+      "inEvidence": "\"About half\", with a moderate grade.",
+      "standing": "match",
+      "explanation": "The question keeps the approximate word of the claim.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "benchmark",
+    "basis": "Copilot was scored on \"166 CS1 problems\" and ChatGPT on \"184 bioinformatics exercises\", which are fixed sets of tasks"
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "A share of solved problems.",
+      "inEvidence": "The same share.",
+      "severity": "none",
+      "explanation": "The setup mentions rewording only to fix the point in time and claims no effect of it.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "A share across 166 problems.",
+      "inEvidence": "A share across 166 problems.",
+      "severity": "none",
+      "explanation": "The question predicts no result for a single problem or a single student.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "About half were solved.",
+      "inEvidence": "About half were solved.",
+      "severity": "none",
+      "explanation": "The proportion is reported as a proportion.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "No unsolved problem is explained.",
+      "inEvidence": "The claim gives totals for the set.",
+      "severity": "none",
+      "explanation": "The question asks for the total and gives no reason for a failure.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "Copilot in 2022 only.",
+      "inEvidence": "Codex-based Copilot in 2022.",
+      "severity": "none",
+      "explanation": "The tool, the year and the type of problem are named, so the result is not extended to later tools or to professional work.",
+      "suggestedFix": ""
+    }
+  ]
+}

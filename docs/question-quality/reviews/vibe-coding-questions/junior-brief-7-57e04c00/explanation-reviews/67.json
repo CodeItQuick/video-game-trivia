@@ -1,0 +1,15 @@
+{
+  "explanationKey": "l8Pm2XX3lN3z",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "b",
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "It calls the form that saves one booking \"a small part that the owner can test before the next one\", and it rejects the other three requests.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "\"A role, a full list or a request for tests\" matches the three displayed wrong answers by content, and the owner and the complete app come from the setup.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It names the cause, \"the model must decide each part alone\", and the benefit of the small request, which the owner can test before the work continues.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "The complete list attracts a player who thinks that the request had too few details. The text says that this request \"still\" asks for the complete app and that a full list \"does not break the work into parts\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The advice about the form stands before the studies and is not credited to them. The studies are reported as a score that \"predicted\" and learners who \"did not turn a task into requests\", and the text adds that they \"show a link\" and not a cause.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It says that the studies \"were small and used older models\" and gives the years and the 50 learners. The 2025 study about technical expertise is absent, but it does not change the choice of a smaller request.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns to ask for one part, test it and then ask for the next one, when requests for the whole app fail.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The five equal requests, the failures in different places and the missing programming background are all in the setup. The explanation uses no other fact about the salon.", "suggestedFix": "" }
+  ]
+}

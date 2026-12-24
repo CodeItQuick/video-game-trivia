@@ -1,0 +1,9 @@
+{
+  "questionKey": "+SKIopmvJ8+L",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "Both statements ask for the check that shows real use of vibe coding at work. The inferred objective describes the same choice in general terms, as recent behavior over indirect signs. The player picks a check to do, so practical application fits.",
+  "flags": [
+    { "kind": "no-knowledge", "explanation": "The manager's claim is about hobby or work, and \"how they completed their last five tasks\" is the only answer that looks at present work. Public profiles, paid tools and the first motive are visibly indirect, so general reasoning about evidence gives the answer without knowledge of how developers use these tools.", "suggestedFix": "Replace the answer about the first motive with a check that also looks at current work but misses unlicensed use, so that the listed required knowledge decides." }
+  ]
+}

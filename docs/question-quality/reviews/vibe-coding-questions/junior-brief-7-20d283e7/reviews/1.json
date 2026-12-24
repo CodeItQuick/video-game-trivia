@@ -1,0 +1,39 @@
+{
+  "questionKey": "16ESCuCubLU+",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A manager wants to drop programming basics from a vibe coding workshop. Which study result gives the best reason to keep those lessons?",
+  "inferredObjective": "The player can match evidence to a claim: only a link between computer science knowledge and better output speaks for lessons on programming basics.",
+  "givenInformation": [
+    "In vibe coding, a person builds from prompts and does not edit the code.",
+    "The workshop is for office staff.",
+    "The manager wants to delete the lessons on programming basics because the AI writes the code.",
+    "A study tested students in vibe coding."
+  ],
+  "explanationOnly": [
+    "The name of the study and the size of each correlation",
+    "Whether the effect stays when general reasoning skill is held constant"
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "The lessons at risk teach programming basics. Only this result ties knowledge of that subject to better software, even when the AI writes the code.",
+  "confidence": 0.92,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "Computer science results are a fair stand-in for knowledge of programming basics.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "A result for students also says something about office staff.", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The manager says that code knowledge is useless when the AI writes the code. This result shows that people with that knowledge still get better software.", "assumptions": ["Computer science results reflect programming knowledge"], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only result about the subject that the manager wants to delete.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Prompts are text, so writing skill matters, and the workshop must teach more than tool use.", "assumptions": ["The plan of the manager also touches writing lessons"], "contradictsScenario": false, "standing": "wrong", "reason": "It supports writing lessons. It gives no reason to keep programming lessons, and it can even support the swap that the manager wants.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Programming lessons train reasoning, so a gain from reasoning is an indirect case for them.", "assumptions": ["Short programming lessons raise general reasoning skill"], "contradictsScenario": false, "standing": "wrong", "reason": "The link to the lessons needs an extra step that nothing supports. It also suggests that talent and not the lessons matters.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Experience matters, so staff need practice and not only a tool.", "assumptions": ["Practice with AI replaces no lesson"], "contradictsScenario": false, "standing": "wrong", "reason": "It favors more time with the AI tool, which agrees with the plan to delete the basics.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [
+    { "word": "strongest", "decidedBy": "How directly the result supports the lessons that the manager wants to delete", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [],
+  "verdict": "keep"
+}

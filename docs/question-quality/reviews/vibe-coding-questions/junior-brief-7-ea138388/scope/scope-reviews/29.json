@@ -1,0 +1,100 @@
+{
+  "questionKey": "UdWK1vDERMhc",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Coding agent sessions that end in committed code, in a report about them.",
+      "inEvidence": "Almost 18,000 open-source coding agent sessions.",
+      "standing": "match",
+      "explanation": "The unit is the session in both. The question asks the lead to look at more data for the sessions of the report, so it does not carry the open-source percentages to the team.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "A person and an agent both can write the code that a session commits.",
+      "inEvidence": "The study recorded how much of the committed code the agent wrote and how much the human wrote.",
+      "standing": "match",
+      "explanation": "The division of committed code between person and agent is the studied situation.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The number of sessions at each share of agent code shows if shared sessions are common.",
+      "inEvidence": "'in 41 percent of sessions the agent wrote virtually all committed code, and in 25 percent the human wrote all of it'",
+      "standing": "match",
+      "explanation": "The finding is itself a count of sessions by share of agent code. It shows two peaks that an average of 60 percent does not show.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "An average in the middle does not prove that most sessions are in the middle.",
+      "inEvidence": "Use is 'bimodal', with large groups at the two ends.",
+      "standing": "match",
+      "explanation": "The claim gives a real case in which the ends hold most sessions, as the question implies is possible.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "No tool or type of developer is named, and the player must ask for the distribution.",
+      "inEvidence": "'Open-source developers only', about 85 percent Claude Code.",
+      "standing": "match",
+      "explanation": "The limits restrict where the two peaks apply. The lesson is to get the distribution, and that is safe in a group with a different one.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "Which data 'best shows whether' shared sessions are common.",
+      "inEvidence": "Moderate grade, one dataset.",
+      "standing": "match",
+      "explanation": "'Whether' leaves the result open. The question does not say that the sessions of the report are bimodal.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "observational",
+    "basis": "'One 2026 dataset of almost 18,000 open-source sessions'"
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The question selects data and states no effect.",
+      "inEvidence": "A distribution of sessions.",
+      "severity": "none",
+      "explanation": "Neither the setup nor the answer says that one thing produces another.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "The lead must not read the average as the typical session.",
+      "inEvidence": "Percentages of sessions at the two ends.",
+      "severity": "none",
+      "explanation": "The question warns against the use of an average for single sessions, which is the reverse of this overstatement.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "It stays open if shared sessions are common.",
+      "inEvidence": "41 percent and 25 percent of sessions are at the ends.",
+      "severity": "none",
+      "explanation": "No frequency is stated as a rule.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "No failed task is in the scenario.",
+      "inEvidence": "Session data, with no scores of systems.",
+      "severity": "none",
+      "explanation": "The scenario is a plan for a review process and not an explanation of a fault.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "A team lead of an unspecified team plans from a report.",
+      "inEvidence": "Open-source developers, mostly with Claude Code.",
+      "severity": "none",
+      "explanation": "The question does not tell the player that the 41 and 25 percent hold for this team. It tells them to look at the counts.",
+      "suggestedFix": ""
+    }
+  ]
+}

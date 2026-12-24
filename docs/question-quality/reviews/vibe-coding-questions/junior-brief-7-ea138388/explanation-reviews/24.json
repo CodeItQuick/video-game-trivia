@@ -1,0 +1,15 @@
+{
+  "explanationKey": "84AE/SmtkIHw",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "b",
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"12 of 20 is no sign that something special went wrong\" supports a usual amount of repair.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It uses the displayed count, 12 of 20, and the displayed causes: \"A weak tool, a vague first prompt or a lack of skill\".", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It compares 60 percent in the scenario with a known base: \"61 percent of the prompts were debugging requests\".", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "The first prompt with few details is the easiest wrong pick. The text admits that it \"can add repairs\", then says that a common share \"does not point to one of them\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The results are tied to \"a 2025 study of 19 students\" and \"11,579 chat sessions\". The opening general sentence stays inside the claim, and \"So plan prompts for repair\" reads as advice.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It gives the small sample, the population, the tool and the years: 19 students, Replit, 2025, and sessions from 2025 to 2026.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns to expect repair and to \"plan prompts for repair from the start\".", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The student, the tool and both counts are in the setup. The explanation supplies only research and its interpretation.", "suggestedFix": "" }
+  ]
+}

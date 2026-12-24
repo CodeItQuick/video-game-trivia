@@ -1,0 +1,236 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "junior.ts",
+  "rubricVersion": "rubric-1",
+  "promptVersion": "reviewer-brief-7",
+  "verdicts": [
+    {
+      "position": 2,
+      "questionKey": "K8loKWDBK/Ct",
+      "score": 96,
+      "verdict": "keep",
+      "why": "The score is 96 of 100, and that gives keep.",
+      "critical": [],
+      "improvements": [
+        "Question clarity: minor: setup: The setup says \"stores each order without the tax\" and does not say that this is wrong. Some shops store the net amount on purpose, so a developer learns only from \"the tax fault\" in the question that it is a defect."
+      ],
+      "notReviewed": []
+    },
+    {
+      "position": 3,
+      "questionKey": "rm0zdwa4OcvS",
+      "score": 97,
+      "verdict": "keep",
+      "why": "The score is 97 of 100, and that gives keep.",
+      "critical": [],
+      "improvements": [
+        "Sufficient context: minor: answer D: \"Unhelpful replies\" is a judgment, while prompts, errors and minutes are plain counts. The text does not say how a live screen knows that a reply is unhelpful, so a practical player can doubt that the number exists."
+      ],
+      "notReviewed": []
+    },
+    {
+      "position": 6,
+      "questionKey": "R9P+BupqeUTm",
+      "score": 97,
+      "verdict": "keep",
+      "why": "The score is 97 of 100, and that gives keep.",
+      "critical": [],
+      "improvements": [
+        "Sufficient context: minor: setup: The setup makes the commands and the order equal, but it does not say that the wrong names are equally easy to see in both groups. A careful player can suspect that the AI names are only slightly wrong, although no answer offers this cause."
+      ],
+      "notReviewed": []
+    },
+    {
+      "position": 8,
+      "questionKey": "Aej1bOkJB0L0",
+      "score": 100,
+      "verdict": "keep",
+      "why": "The score is 100 of 100, and that gives keep.",
+      "critical": [],
+      "improvements": [],
+      "notReviewed": []
+    },
+    {
+      "position": 9,
+      "questionKey": "clWR9CeFUWmO",
+      "score": 91,
+      "verdict": "reword",
+      "why": "The score is 91 of 100, and that gives keep. A critical defect overrides the score: research-misstated. The blind reviewer said keep.",
+      "critical": [
+        {
+          "kind": "research-misstated",
+          "reason": "The limits is wider: A player does not learn that the builder judged the success, or that nothing is known about the time after the build. A repair tracker is useful only in continued use, so the player can apply the result where the evidence stops. Fix: Write 'The clinician reported that the app met its eight requirements after about 13 hours', and ask 'Which project do you give to the nurse as a first trial?'"
+        }
+      ],
+      "improvements": [
+        "Evidence alignment: major: limits of the question against its evidence, 'wider': A player does not learn that the builder judged the success, or that nothing is known about the time after the build. A repair tracker is useful only in continued use, so the player can apply the result where the evidence stops."
+      ],
+      "notReviewed": [
+        "explanation"
+      ]
+    },
+    {
+      "position": 10,
+      "questionKey": "J50JHNRZrpKA",
+      "missing": "a second blind review, because the question fails"
+    },
+    {
+      "position": 12,
+      "questionKey": "HmHYc+39g5J/",
+      "score": 99,
+      "verdict": "keep",
+      "why": "The score is 99 of 100, and that gives keep.",
+      "critical": [],
+      "improvements": [
+        "Resistance to guesses: minor: answers: Only answer D mentions the \"names\" of the scenario. Answers A, B and C are general prompt advice that fits any program, so a careful reader matches D to \"Ana\" and \"ana\" from the text."
+      ],
+      "notReviewed": []
+    },
+    {
+      "position": 13,
+      "questionKey": "+SKIopmvJ8+L",
+      "score": 87,
+      "verdict": "reword",
+      "why": "The score is 87 of 100, and that gives keep with small improvements. A critical defect overrides the score: research-misstated. The blind reviewer said keep.",
+      "critical": [
+        {
+          "kind": "research-misstated",
+          "reason": "The outcome is different: The claim says where professionals vibe code. It does not compare ways to find that out, so it does not support 'Ask them how they completed their last five tasks' over the other checks. The missing fact is that questions about recent tasks show real use better than public profiles, first motives or paid tools. Fix: Ask 'What does the survey suggest about the statement of the manager?', with the correct answer 'Some of the 40 probably vibe code at work, so ask them first'. As an alternative, add a claim about questions on recent behavior."
+        }
+      ],
+      "improvements": [
+        "Question clarity: minor: setup: The sentence \"In a 2026 survey, professional developers used vibe coding most in work contexts\" does not help to choose a check. The last sentence already limits the question to these 40 people. The phrase \"most in work contexts\" also needs a second read.",
+        "Question clarity: minor: answer C: \"Their last five tasks\" does not say that these are tasks at work, and the difference between work and hobby is the point of the question.",
+        "Evidence alignment: major: outcome of the question against its evidence, 'different': The claim says where professionals vibe code. It does not compare ways to find that out, so it does not support 'Ask them how they completed their last five tasks' over the other checks. The missing fact is that questions about recent tasks show real use better than public profiles, first motives or paid tools."
+      ],
+      "notReviewed": [
+        "explanation"
+      ]
+    },
+    {
+      "position": 14,
+      "questionKey": "DCI8jF6a7JmH",
+      "score": 91,
+      "verdict": "reword",
+      "why": "The score is 91 of 100, and that gives keep. A critical defect overrides the score: research-misstated. The blind reviewer said keep.",
+      "critical": [
+        {
+          "kind": "research-misstated",
+          "reason": "The outcome is wider: The finding supports the problem, 'flooded by suggestions'. It does not say that a flood makes a programmer lose the plan, or that a key press for each suggestion helps. Those two facts are missing from the claim. Fix: Ask which barrier the colleague meets, or add to the ledger a finding that supports suggestions on request."
+        }
+      ],
+      "improvements": [
+        "Evidence alignment: major: outcome of the question against its evidence, 'wider': The finding supports the problem, 'flooded by suggestions'. It does not say that a flood makes a programmer lose the plan, or that a key press for each suggestion helps. Those two facts are missing from the claim.",
+        "Evidence alignment: minor: The question overstates the evidence a little (cause): The answer predicts the effect of a change that was not tested. The words 'try first' keep it a trial, and a player who knows the exact finding would also start with the flood of suggestions."
+      ],
+      "notReviewed": [
+        "explanation"
+      ]
+    },
+    {
+      "position": 15,
+      "questionKey": "Dcpfedo/IgNQ",
+      "score": 98,
+      "verdict": "keep",
+      "why": "The score is 98 of 100, and that gives keep.",
+      "critical": [],
+      "improvements": [
+        "Distractor quality: minor: answer B: \"The server saves the booking\" directly contradicts \"sent no request to a server\" with the same word. A reader drops it by a match of words. Answers A and D still attract a person who does not connect the request to the storage."
+      ],
+      "notReviewed": []
+    },
+    {
+      "position": 16,
+      "questionKey": "VKiqwbl2s2Pd",
+      "missing": "a second blind review, because the question fails"
+    },
+    {
+      "position": 17,
+      "questionKey": "2L2tc41FmRzj",
+      "score": 97,
+      "verdict": "keep",
+      "why": "The score is 97 of 100, and that gives keep.",
+      "critical": [],
+      "improvements": [
+        "Evidence alignment: minor: The question overstates the evidence a little (cause): 'Most improves' predicts the effect of a change that the study did not make. The list supplies the items that were missing, so a player with the exact finding would do the same."
+      ],
+      "notReviewed": []
+    },
+    {
+      "position": 18,
+      "questionKey": "C1S6n7jcYkUl",
+      "score": 88,
+      "verdict": "reword",
+      "why": "The score is 88 of 100, and that gives keep with small improvements. A critical defect overrides the score: research-misstated. The blind reviewer said keep.",
+      "critical": [
+        {
+          "kind": "research-misstated",
+          "reason": "The outcome is wider: The claim says where faults are, and not how visible each one is. It puts the data layer beside resource management, so it does not separate the correct answer from the query that returns past events. The missing fact is that a few open connections have no visible effect in a demo with one user. Fix: Replace the wrong answer about the database query with a fault in basic functionality, such as a search button that does nothing."
+        }
+      ],
+      "improvements": [
+        "Sufficient context: minor: answer C: The text does not say that the person knows the correct seat. A \"wrong seat number\" can then pass without notice, which gives this answer a weak defense. The best answer does not change.",
+        "Evidence alignment: major: outcome of the question against its evidence, 'wider': The claim says where faults are, and not how visible each one is. It puts the data layer beside resource management, so it does not separate the correct answer from the query that returns past events. The missing fact is that a few open connections have no visible effect in a demo with one user."
+      ],
+      "notReviewed": [
+        "explanation"
+      ]
+    },
+    {
+      "position": 19,
+      "questionKey": "kP1UOjcOMVy+",
+      "score": 87,
+      "verdict": "reword",
+      "why": "The score is 87 of 100, and that gives keep with small improvements. A critical defect overrides the score: research-misstated. The blind reviewer said keep.",
+      "critical": [
+        {
+          "kind": "research-misstated",
+          "reason": "The outcome is wider: The claim measures habits. It has no result about a rule, about expected results worked out in advance, or about how many wrong solutions a beginner notices. Fix: Ask 'Which rule addresses the habit that the study found?', or cite a finding about the effect of expected results."
+        },
+        {
+          "kind": "research-misstated",
+          "reason": "The certainty is wider: 'Helps them most' states a ranking of effects as settled, and the boundary contains no comparison of rules. Fix: Change the question to 'Which rule do you try first?'"
+        },
+        {
+          "kind": "research-misstated",
+          "reason": "The cause is overstated: 'Which rule for each exercise helps them most?' predicts the effect of a teaching change. The correct answer depends on that effect, and the evidence shows only that verification is rare. Fix: Ask 'Which rule makes them verify the solution themselves?', so that the answer rests on the observed gap and not on an untested effect."
+        }
+      ],
+      "improvements": [
+        "Question clarity: minor: setup: The sentence \"In a 2024 study, first-year students often pasted the full exercise into ChatGPT and rarely verified the solution\" is not necessary for the answer. The aim in the last sentence is sufficient.",
+        "Evidence alignment: major: outcome of the question against its evidence, 'wider': The claim measures habits. It has no result about a rule, about expected results worked out in advance, or about how many wrong solutions a beginner notices.",
+        "Evidence alignment: major: certainty of the question against its evidence, 'wider': 'Helps them most' states a ranking of effects as settled, and the boundary contains no comparison of rules.",
+        "Evidence alignment: major: The question overstates the evidence (cause): 'Which rule for each exercise helps them most?' predicts the effect of a teaching change. The correct answer depends on that effect, and the evidence shows only that verification is rare."
+      ],
+      "notReviewed": [
+        "explanation"
+      ]
+    },
+    {
+      "position": 20,
+      "questionKey": "pdZDojLGgzNI",
+      "score": 88,
+      "verdict": "keep",
+      "why": "The score is 88 of 100, and that gives keep with small improvements. The blind reviewer said reword.",
+      "critical": [],
+      "improvements": [
+        "Question clarity: major: setup: \"Such confidence followed trust in the tool and in oneself, not the kind of check\" needs a second read. \"Followed\" can mean order in time or a statistical link, and \"not the kind of check\" has no verb of its own.",
+        "Question clarity: minor: question: \"To choose the script\" does not say what the choice is for. The reader must go back to the last sentence of the setup to learn that it is the script to review.",
+        "Question clarity: minor: setup: \"In a 2025 survey of 527 researchers\" gives a year and a sample size that the answer does not need."
+      ],
+      "notReviewed": [
+        "explanation"
+      ]
+    },
+    {
+      "position": 21,
+      "questionKey": "CyaveX5f444m",
+      "score": 100,
+      "verdict": "keep",
+      "why": "The score is 100 of 100, and that gives keep.",
+      "critical": [],
+      "improvements": [],
+      "notReviewed": []
+    }
+  ]
+}

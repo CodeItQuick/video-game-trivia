@@ -1,0 +1,48 @@
+{
+  "questionKey": "Z8/ep6AwfOF0",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Non-programmers who are aware that AI makes mistakes look for ten planted errors in an AI report, half technical and half visible to any attentive reader. What do they probably find and miss?",
+  "inferredObjective": "The player knows that awareness of AI errors does not make a reviewer find them, and that people miss even errors that need no technical skill.",
+  "givenInformation": ["The checkers are marketing staff who cannot program", "They know that the AI often errs", "Ten errors are hidden in one report", "Five need knowledge of code and five need only careful reading"],
+  "explanationOnly": ["That the staff work in marketing"],
+  "selectedAnswer": "C",
+  "selectedReason": "The staff cannot find most code errors. People who check a report also seldom find all planted errors, because they skim fluent text, so some reading errors stay too. General awareness does not change this much.",
+  "confidence": 0.66,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    { "text": "Staff who cannot program miss most of the errors that need knowledge of code", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The staff do not read carefully enough to find nearly all five reading errors", "kind": "missing", "changesAnswer": true, "resolvedBy": "How the staff check a report, for example the time that they spend or that they skim it as in normal work" }
+  ],
+  "otherReadings": [
+    { "reading": "The staff check with care because they distrust the AI, so their lack of code knowledge is the only limit", "answer": "A", "removedByText": false, "resolvedBy": "A fact on how the staff check reports in practice, such as a quick look before they send them" }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The two groups of errors differ only in the skill that they need. The staff have the skill for one group and not for the other, and they expect errors.", "assumptions": ["The staff read carefully", "\"Find the reading errors\" allows one or two misses"], "contradictsScenario": false, "standing": "edge-case", "reason": "It needs a careful check that the scenario does not describe. As written it says that the reading errors are found, which is rare in a search for planted errors.", "resolvedBy": "How carefully the staff read" },
+    { "answer": "B", "argument": "People who expect many errors can mark correct figures as wrong.", "assumptions": ["Distrust leads to many false reports"], "contradictsScenario": false, "standing": "wrong", "reason": "Reviewers of fluent AI output usually accept too much, not too little.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Lack of skill hides the code errors, and lapses of attention hide part of the reading errors.", "assumptions": ["The check is an ordinary one and not an exhaustive one"], "contradictsScenario": false, "standing": "defensible", "reason": "It needs only a few misses in each group, which is the usual result of a human check.", "resolvedBy": "" },
+    { "answer": "D", "argument": "The staff are warned and use the reports, so odd results catch their eye.", "assumptions": ["Code errors show in the results"], "contradictsScenario": true, "standing": "wrong", "reason": "Five errors need knowledge of code that the staff do not have.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [
+    { "word": "most likely", "decidedBy": "The usual detection rate of people who check AI reports", "isStated": false, "changesAnswer": true, "resolvedBy": "How carefully the staff check a report" }
+  ],
+  "secondReadWords": ["data reports that an AI tool writes with code"],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "setup",
+      "category": "sufficient-information",
+      "severity": "major",
+      "explanation": "Five errors \"need only careful reading\", but the setup does not say if the staff read carefully. \"They know that the AI often errs\" can suggest that they do. With a careful check A is the natural result, and with an ordinary check C is. The player must guess which one applies.",
+      "recommendation": "Add how the staff check, for example that they give a report the same short check as in normal work."
+    },
+    {
+      "part": "setup",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "\"data reports that an AI tool writes with code\" is not clear on the first read. It can mean that the report contains code or that the tool runs code to calculate the figures.",
+      "recommendation": "Say that the AI tool writes code to calculate the figures and that the staff see this code with the report."
+    }
+  ],
+  "verdict": "reword"
+}

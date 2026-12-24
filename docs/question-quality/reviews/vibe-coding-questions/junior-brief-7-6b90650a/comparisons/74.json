@@ -1,0 +1,9 @@
+{
+  "questionKey": "zNYo3qlnWrsJ",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "Both ask the player to recognize the table between the input and the result, and to separate a check of it from checks of the other parts. The reviewer adds the search for rows without a match, which is the content of the marked check.",
+  "flags": [
+    { "kind": "no-knowledge", "explanation": "The ordinary meaning of \"intermediate\" is enough. The other answers name their own category: \"the line of code\", \"each printed total\" and \"the two input files\". A player removes them and keeps the last one, with no knowledge of data checks.", "suggestedFix": "Ask which check finds a stated fault of the join, such as sales that disappear from the totals, instead of which check fits the term \"intermediate table\". The written objective is also weak, because it asks only for a classification. It needs the fault that such a check finds." }
+  ]
+}

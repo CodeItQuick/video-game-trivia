@@ -1,0 +1,15 @@
+{
+  "explanationKey": "+dC1f+b9GnsF",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "e",
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"The trial speaks against the step from clarity to speed\" is the contradicted assumption in the marked answer.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It uses the displayed clarity scores and repair time, and it discusses the three other assumptions by content. The studies of 106 and 103 people are kept apart from the trial by \"The trial is like\".", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It joins the two measurements: \"The errors became clearer to the beginners, and the repair time did not move\".", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A player who blamed incorrect AI explanations reads that the trial did not record \"if each explanation was correct\", and that \"these numbers do not show it\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The one of six tasks and the perceived gains agree with the claim, and each has its study. The advice to measure the repair time follows as a conclusion with \"So\".", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It states the year and size of both studies, the student population of the first one and the model GPT-4.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "\"Measure the repair time, and do not take it from the clarity score\" tells the player how to judge such a tool.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The scores, the equal time of about 12 minutes and the goal of the course are in the setup. The explanation only points out what the trial does not report.", "suggestedFix": "" }
+  ]
+}

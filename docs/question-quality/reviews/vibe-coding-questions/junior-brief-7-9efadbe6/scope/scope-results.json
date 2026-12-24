@@ -1,0 +1,328 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "junior.ts",
+  "promptVersion": "evidence-scope-brief-2",
+  "withoutClaim": [],
+  "results": [
+    {
+      "position": 2,
+      "questionKey": "K8loKWDBK/Ct",
+      "claimIds": [
+        "vibe_coding-06"
+      ],
+      "design": {
+        "kind": "observational",
+        "basis": "'A 2025 grey literature review of 101 practitioner sources, a 2025 Replit think-aloud study with students, and a 2025 hackathon observing limited engagement'"
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 3,
+      "questionKey": "rm0zdwa4OcvS",
+      "claimIds": [
+        "vibe_coding-25"
+      ],
+      "design": {
+        "kind": "observational",
+        "basis": "'17 of 26 participants abandoned ChatGPT in a complex web task' and a raised 'likelihood of abandonment'. The words show no assigned conditions."
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 6,
+      "questionKey": "R9P+BupqeUTm",
+      "claimIds": [
+        "vibe_coding-22"
+      ],
+      "design": {
+        "kind": "observational",
+        "basis": "'32 CS1 students on 160 task instances' and 'understood ... in only 32.5 percent of task instances'. The words name a measured rate and no assigned conditions."
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 8,
+      "questionKey": "Aej1bOkJB0L0",
+      "claimIds": [
+        "vibe_coding-10"
+      ],
+      "design": {
+        "kind": "observational",
+        "basis": "'A 2026 survey of 85 users with 39 interviews, a 2025 hackathon, and a 2026 first-person account from a health educator'"
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 9,
+      "questionKey": "clWR9CeFUWmO",
+      "claimIds": [
+        "vibe_coding-31"
+      ],
+      "design": {
+        "kind": "observational",
+        "basis": "'2026 case reports written by the builders' and 'self-evaluated'"
+      },
+      "passes": false,
+      "flags": [
+        {
+          "aspect": "limits",
+          "inQuestion": "The setup states as a plain fact that the app met its requirements, and it gives the nurse a tool for hospital use with no word on upkeep.",
+          "inEvidence": "'Case reports written by the builders', 'self-evaluated' and 'silent on long-term upkeep'.",
+          "standing": "wider",
+          "explanation": "A player does not learn that the builder judged the success, or that nothing is known about the time after the build. A repair tracker is useful only in continued use, so the player can apply the result where the evidence stops.",
+          "suggestedFix": "Write 'The clinician reported that the app met its eight requirements after about 13 hours', and ask 'Which project do you give to the nurse as a first trial?'"
+        }
+      ],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 10,
+      "questionKey": "J50JHNRZrpKA",
+      "claimIds": [
+        "vibe_coding-03"
+      ],
+      "design": {
+        "kind": "observational",
+        "basis": "'2026 survey' and 'a 2025 grey literature review of 518 first-hand accounts'"
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 12,
+      "questionKey": "HmHYc+39g5J/",
+      "claimIds": [
+        "vibe_coding-87"
+      ],
+      "design": {
+        "kind": "mixed",
+        "basis": "'A 2024 controlled study with a code model of 2023 on 48 problems, and a 2026 course with GPT-4o mini'"
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 13,
+      "questionKey": "+SKIopmvJ8+L",
+      "claimIds": [
+        "vibe_coding-03"
+      ],
+      "design": {
+        "kind": "observational",
+        "basis": "'The same 2026 survey as `-02`, with a 2025 grey literature review of 518 first-hand accounts'"
+      },
+      "passes": false,
+      "flags": [
+        {
+          "aspect": "outcome",
+          "inQuestion": "Which check gives the most useful answer about the 40 people.",
+          "inEvidence": "The motives and the contexts of use for each experience group.",
+          "standing": "different",
+          "explanation": "The claim says where professionals vibe code. It does not compare ways to find that out, so it does not support 'Ask them how they completed their last five tasks' over the other checks. The missing fact is that questions about recent tasks show real use better than public profiles, first motives or paid tools.",
+          "suggestedFix": "Ask 'What does the survey suggest about the statement of the manager?', with the correct answer 'Some of the 40 probably vibe code at work, so ask them first'. As an alternative, add a claim about questions on recent behavior."
+        }
+      ],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 14,
+      "questionKey": "DCI8jF6a7JmH",
+      "claimIds": [
+        "vibe_coding-93"
+      ],
+      "design": {
+        "kind": "observational",
+        "basis": "'task study of developers with visual impairments', 'two-week 2025 study of 16 screen reader programmers' and '39 interviews'. No assigned conditions are named."
+      },
+      "passes": false,
+      "flags": [
+        {
+          "aspect": "outcome",
+          "inQuestion": "The colleague loses track of the planned code, and suggestions on request are the remedy to try first.",
+          "inEvidence": "The claim names barriers: intent is hard to convey, output is hard to interpret, and suggestions flood the user. It reports no remedy and no loss of the planned code.",
+          "standing": "wider",
+          "explanation": "The finding supports the problem, 'flooded by suggestions'. It does not say that a flood makes a programmer lose the plan, or that a key press for each suggestion helps. Those two facts are missing from the claim.",
+          "suggestedFix": "Ask which barrier the colleague meets, or add to the ledger a finding that supports suggestions on request."
+        }
+      ],
+      "overstated": [],
+      "notes": [
+        {
+          "kind": "cause",
+          "inQuestion": "Fewer automatic suggestions will help the colleague to keep track of the planned code.",
+          "inEvidence": "Observed programmers were flooded by suggestions. No study in the boundary tested a change to the assistant.",
+          "severity": "minor",
+          "explanation": "The answer predicts the effect of a change that was not tested. The words 'try first' keep it a trial, and a player who knows the exact finding would also start with the flood of suggestions.",
+          "suggestedFix": "Ask 'Which change addresses the barrier that the studies found?'"
+        }
+      ]
+    },
+    {
+      "position": 15,
+      "questionKey": "Dcpfedo/IgNQ",
+      "claimIds": [
+        "vibe_coding-44"
+      ],
+      "design": {
+        "kind": "benchmark",
+        "basis": "'FullStack-Bench with frontend, backend and database tests, 2026, and six app builder platforms in 2026'."
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 16,
+      "questionKey": "VKiqwbl2s2Pd",
+      "claimIds": [
+        "vibe_coding-97"
+      ],
+      "design": {
+        "kind": "benchmark",
+        "basis": "'Spec2Game, 14 LLMs and 3,330 generated projects', 'GameXpert-Bench, 97 games across 11 genres' and 'Boardwalk'."
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 17,
+      "questionKey": "2L2tc41FmRzj",
+      "claimIds": [
+        "vibe_coding-65"
+      ],
+      "design": {
+        "kind": "observational",
+        "basis": "'One 2026 study of 300 artifacts from three coding agents', which ran the artifacts in a clean environment and counted the reasons for the failures."
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": [
+        {
+          "kind": "cause",
+          "inQuestion": "A list of packages and settings improves the chance of a start.",
+          "inEvidence": "Half of the failures came from missing dependencies and configuration. The claim reports no test of an added list.",
+          "severity": "minor",
+          "explanation": "'Most improves' predicts the effect of a change that the study did not make. The list supplies the items that were missing, so a player with the exact finding would do the same.",
+          "suggestedFix": "Ask 'Which addition addresses the most common reason that such an app does not start?'"
+        }
+      ]
+    },
+    {
+      "position": 18,
+      "questionKey": "C1S6n7jcYkUl",
+      "claimIds": [
+        "vibe_coding-37"
+      ],
+      "design": {
+        "kind": "mixed",
+        "basis": "'ProjDevBench with six agents in 2026' is a benchmark, and 'the 2026 backend constraint study naming data-layer defects the leading root cause' is an analysis of defects."
+      },
+      "passes": false,
+      "flags": [
+        {
+          "aspect": "outcome",
+          "inQuestion": "Which fault stays invisible in a short demo, with an open connection as the answer and a wrong database query as a wrong answer.",
+          "inEvidence": "Which areas the projects fail in: 'system design, the data layer and resource management'.",
+          "standing": "wider",
+          "explanation": "The claim says where faults are, and not how visible each one is. It puts the data layer beside resource management, so it does not separate the correct answer from the query that returns past events. The missing fact is that a few open connections have no visible effect in a demo with one user.",
+          "suggestedFix": "Replace the wrong answer about the database query with a fault in basic functionality, such as a search button that does nothing."
+        }
+      ],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 19,
+      "questionKey": "kP1UOjcOMVy+",
+      "claimIds": [
+        "vibe_coding-45"
+      ],
+      "design": {
+        "kind": "observational",
+        "basis": "'15 CS1 students with ChatGPT in 2024, about a third of cases pasting the full task, and a 2025 Replit think-aloud study of students'."
+      },
+      "passes": false,
+      "flags": [
+        {
+          "aspect": "outcome",
+          "inQuestion": "Which rule helps beginners most to notice a wrong solution.",
+          "inEvidence": "What novices do: they 'hand it the whole task and rarely verify the solution'.",
+          "standing": "wider",
+          "explanation": "The claim measures habits. It has no result about a rule, about expected results worked out in advance, or about how many wrong solutions a beginner notices.",
+          "suggestedFix": "Ask 'Which rule addresses the habit that the study found?', or cite a finding about the effect of expected results."
+        },
+        {
+          "aspect": "certainty",
+          "inQuestion": "One rule 'helps them most'.",
+          "inEvidence": "Moderate grade for the habit, and no evidence for a ranking of rules.",
+          "standing": "wider",
+          "explanation": "'Helps them most' states a ranking of effects as settled, and the boundary contains no comparison of rules.",
+          "suggestedFix": "Change the question to 'Which rule do you try first?'"
+        }
+      ],
+      "overstated": [
+        {
+          "kind": "cause",
+          "inQuestion": "The rule makes beginners notice wrong solutions, more than the other three rules do.",
+          "inEvidence": "Observed habits of novices, with no intervention.",
+          "severity": "material",
+          "explanation": "'Which rule for each exercise helps them most?' predicts the effect of a teaching change. The correct answer depends on that effect, and the evidence shows only that verification is rare.",
+          "suggestedFix": "Ask 'Which rule makes them verify the solution themselves?', so that the answer rests on the observed gap and not on an untested effect."
+        }
+      ],
+      "notes": []
+    },
+    {
+      "position": 20,
+      "questionKey": "pdZDojLGgzNI",
+      "claimIds": [
+        "vibe_coding-53"
+      ],
+      "design": {
+        "kind": "observational",
+        "basis": "'527 accounts from a 2025 survey of researchers who write code, with a 2025 grey literature review of skipped testing'."
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 21,
+      "questionKey": "CyaveX5f444m",
+      "claimIds": [
+        "vibe_coding-100"
+      ],
+      "design": {
+        "kind": "mixed",
+        "basis": "'VISTA, 14 coding systems in 2026 with a best joint score' is a benchmark. 'FlowCheck, 23 failures across 4 apps' and the 'study of 450 scripts' count failures in generated software."
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    }
+  ]
+}

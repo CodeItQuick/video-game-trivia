@@ -1,0 +1,9 @@
+{
+  "questionKey": "q/iLMgk+qAk7",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "The author asks for the habit that prepares a learner for work without the AI, and the reviewer names that habit and its effect: an explanation of the generated code builds understanding. It is one concept and one choice.",
+  "flags": [
+    { "kind": "no-knowledge", "explanation": "The question asks what \"best prepares you for the change without the assistant\", and only \"Explain each change before you accept it\" acts on the learner. The prompts, the tests and the twenty lines act on the records or the code. General reasoning about learning gives the answer.", "suggestedFix": "Replace one wrong answer with a habit that also seems to build understanding, such as reading the explanation that the assistant writes for each change." }
+  ]
+}

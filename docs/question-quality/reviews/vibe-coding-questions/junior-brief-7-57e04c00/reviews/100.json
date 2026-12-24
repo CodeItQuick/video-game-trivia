@@ -1,0 +1,94 @@
+{
+  "questionKey": "vI0sfkjwrrZ8",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "All owners passed the start wizard of a site generator. They must later maintain their sites without help. Which single extra test task will best expose their difficulties?",
+  "inferredObjective": "The player tests the part of the product that the trial did not cover, the later edit of a generated site, and not the first generation again.",
+  "givenInformation": [
+    "The shop owners have no technical skill.",
+    "They will run their sites alone.",
+    "All twelve owners completed the start wizard and got a good site.",
+    "There is time for one more task."
+  ],
+  "explanationOnly": [
+    "Generators make the first version easy, and exact later changes are often the hard part.",
+    "A usability trial must include the tasks that users repeat after the start."
+  ],
+  "selectedAnswer": "D",
+  "selectedReason": "The owners must change their sites alone, and the trial tested only the creation. A precise change to an existing layout is new to them and is typical of the later work.",
+  "confidence": 0.93,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    {
+      "text": "To run a site alone includes changes to its content and layout.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The trial covered the wizard only and no later edit.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The risk is the scale of the shop, so the trial must stress the generator with a harder case.",
+      "answer": "B",
+      "removedByText": true,
+      "resolvedBy": "The setup says that the owners will run their sites alone, which points to the work after the wizard."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "At home the owners have no instructions, so this is a more realistic form of the same test.",
+      "assumptions": ["The first trial gave written instructions that the owners needed"],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "A wizard leads the user with questions, and all twelve owners know it now, so a second pass will show few failures.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "Real shops can have hundreds of products, and the wizard can become slow or confusing with them.",
+      "assumptions": ["The owners have far more products than in the trial", "The wizard handles the products"],
+      "contradictsScenario": false,
+      "standing": "edge-case",
+      "reason": "It applies only to owners with large shops, and it mostly tests the tool in a step that the owners already passed.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "Customers use phones, so a mobile check can reveal a poor site.",
+      "assumptions": ["The owner fails when the page is hard to read on a phone"],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "This is a task of a visitor. It tests the site and not the ability of the owner to run it.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "The first site is only the start. An owner alone must make exact changes, and no wizard question leads that work.",
+      "assumptions": ["Owners will want changes to the generated site"],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It is the only task that tests an edit of an existing site, which the owners need and the trial left out.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [
+    {
+      "word": "most likely",
+      "decidedBy": "The task that covers work which the owners must do alone and which the trial did not test.",
+      "isStated": true,
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [],
+  "verdict": "keep"
+}

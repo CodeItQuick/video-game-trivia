@@ -1,0 +1,100 @@
+{
+  "questionKey": "aJBRCAf4+nfX",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Beginning coders who prompt for code.",
+      "inEvidence": "'120 beginning coders with a code model of 2023'.",
+      "standing": "match",
+      "explanation": "The setup names beginning coders, the same group as in the boundary.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "A prompt produced wrong code, and the beginners kept adding to it.",
+      "inEvidence": "'beginners kept extending a failing prompt'.",
+      "standing": "match",
+      "explanation": "The failing prompt and the repeated additions are the studied behavior.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "Which approach would have worked better.",
+      "inEvidence": "The claim reports the beginners' behavior and also says 'a fresh one would have worked better'.",
+      "standing": "match",
+      "explanation": "The main finding is about behavior, but the claim directly makes the comparison between a fresh prompt and an extended one.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "A fresh prompt beats more detail.",
+      "inEvidence": "Beginners extended the prompt 'even when a fresh one would have worked better'.",
+      "standing": "match",
+      "explanation": "Both texts put the fresh prompt ahead of the extended prompt.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "Gives no date and no model.",
+      "inEvidence": "The result about the fresh prompt comes from a code model of 2023. The 2026 study reports that students clarified their intent, not that a fresh prompt worked better.",
+      "standing": "wider",
+      "explanation": "A player can take the advantage of a fresh prompt as a fact about current assistants, and the boundary supports it only for a 2023 model.",
+      "suggestedFix": "Start the setup with 'In a study with a 2023 code model, beginning coders kept adding to a prompt that produced wrong code.'"
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "A fresh prompt 'would often have worked better'.",
+      "inEvidence": "'even when a fresh one would have worked better', with no frequency.",
+      "standing": "wider",
+      "explanation": "'Even when' says that such cases existed. It does not say that they were frequent. A rate of cases in which a fresh prompt won is the missing fact.",
+      "suggestedFix": "Remove 'often': 'They did this even when another approach would have worked better. Which one?'"
+    }
+  ],
+  "design": {
+    "kind": "observational",
+    "basis": "'beginners kept extending a failing prompt' and '120 beginning coders with a code model of 2023, whose prompting did not improve during the study'. The text reports observed behavior and names no assigned conditions"
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "A fresh prompt would have given a better result.",
+      "inEvidence": "The claim itself says that a fresh prompt 'would have worked better'.",
+      "severity": "none",
+      "explanation": "The question repeats the comparison in the claim and adds no reason or mechanism.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "Speaks about beginning coders as a group.",
+      "inEvidence": "120 beginning coders.",
+      "severity": "none",
+      "explanation": "No single coder is promised a better result.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "The fresh prompt 'often' works better.",
+      "inEvidence": "Cases existed in which a fresh prompt was better, with no count.",
+      "severity": "minor",
+      "explanation": "'Often' adds a frequency that the claim does not give. The lesson for the player stays the same: consider a fresh prompt when additions fail. The answer also stays correct without the word.",
+      "suggestedFix": "Remove 'often' and ask about the cases in which another approach would have worked better."
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "Does not say why the code was wrong.",
+      "inEvidence": "The finding is about the response to wrong code.",
+      "severity": "none",
+      "explanation": "The question compares next steps and diagnoses no system.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "Names no model or period.",
+      "inEvidence": "One code model of 2023 for the result about the fresh prompt.",
+      "severity": "minor",
+      "explanation": "The setup keeps the group of beginners but drops the single older model. A player would still try the same low-cost step, so the practical effect is small.",
+      "suggestedFix": "Name the 2023 code model in the setup."
+    }
+  ]
+}

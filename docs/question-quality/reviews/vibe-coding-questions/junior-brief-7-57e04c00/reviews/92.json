@@ -1,0 +1,92 @@
+{
+  "questionKey": "/hxLngFha0gy",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "The server log records exceptions and failed requests only. Which of four faults can users hit without either event, so that the log shows nothing?",
+  "inferredObjective": "The player knows that an unwired user interface control causes no error and no request, so an empty error log does not prove that an app works.",
+  "givenInformation": [
+    "An AI tool generated the web app and all pages look right.",
+    "The server log records each exception and each failed request.",
+    "Users work in the app every day.",
+    "The log stays empty."
+  ],
+  "explanationOnly": [
+    "AI generated interfaces often contain controls that have no behavior behind them.",
+    "A click test or a report from users finds this type of fault."
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "A button that calls no code sends no request and throws nothing, so the server has no event to record. Each of the other faults causes a failed query, a failed request or a failed mail call.",
+  "confidence": 0.97,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    {
+      "text": "The log records only exceptions and failed requests, and it records all of them.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "A click on a button without a handler sends nothing to the server.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "A call to a route that does not exist counts as a request that fails.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The generated code catches the mail error and hides it, so the expired key leaves no trace.",
+      "answer": "D",
+      "removedByText": true,
+      "resolvedBy": "The setup says that the log records each exception and each request that fails."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "Nothing runs after the click. The user sees no sort, and the server never learns of the click.",
+      "assumptions": ["The button has no handler at all"],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It is the only fault that causes neither an exception nor a failed request.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "The page can still render with an empty field, so a user can meet the fault without a visible crash.",
+      "assumptions": ["The database error is hidden before the log sees it"],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "A query on a missing column raises a database error on the server, and the log records each exception.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "No server code exists for the route, so no server code can write a log line.",
+      "assumptions": ["The log ignores requests without a matching route"],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The request reaches the server and gets a 404 response, which is a request that fails.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "Generated code often swallows a mail error and shows a success message.",
+      "assumptions": ["The code catches the refusal and records nothing"],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The mail service refuses the expired key, and this failure is an exception or a failed request that the log records.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [],
+  "verdict": "keep"
+}

@@ -1,0 +1,15 @@
+{
+  "explanationKey": "OUCdv3qpcAvr",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "a",
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"A draw by lot spreads such differences over both groups\" supports the comparison of students drawn by lot, and no sentence favors another comparison.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The larger course, the look back from the pages, the later pages and the draw by lot all match displayed answers. No answer is named by a letter or a position.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It names the confounders, \"patience or time\", says that they \"can also lead to a page that runs\", and says that the draw spreads them over both groups.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "\"A larger course repeats the same comparison with more people\" tells the player that size does not remove the differences between students who choose to ask and students who do not.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The finding is called a \"link\" from one study, and the advice is set apart: \"a sensible habit, but this study alone does not prove its effect\".", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It gives one 2025 study, students with only LLM-written code, a frontend framework, and no comparison of models. These are all the limits in the boundary.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns to distrust a comparison of people who chose a habit themselves, and to treat the return of errors to the LLM as sensible but unproven.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup already says that the teacher only counts requests and wants a cause. Patience, time and practice are possible differences, not new facts about these students.", "suggestedFix": "" }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "questionKey": "n0ORtP/+efMH",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    { "aspect": "population", "inQuestion": "A model that works on a shop app", "inEvidence": "\"a model\" that works on an application in the ViBench study", "standing": "match", "explanation": "The shop app is one application, and the claim speaks of a model without a narrower group.", "suggestedFix": "" },
+    { "aspect": "conditions", "inQuestion": "Features added to a stable, tested app, then the whole app again from an empty folder", "inEvidence": "\"Extending a stable reference codebase\" against \"building the same application from zero\"", "standing": "match", "explanation": "Both sides of the comparison are in the setup, and it is the same app on both sides.", "suggestedFix": "" },
+    { "aspect": "outcome", "inQuestion": "The share of checks that pass", "inEvidence": "Which of the two tasks is \"easier for a model\"", "standing": "match", "explanation": "A lower pass rate is the direct reading of a harder task. The claim does not name its measure, but the question asks only for the direction and gives no size.", "suggestedFix": "" },
+    { "aspect": "direction", "inQuestion": "The start from zero is harder, so 80 percent is too high", "inEvidence": "The extension is easier than the build from zero", "standing": "match", "explanation": "A rate that was earned on the easier task overestimates the harder one.", "suggestedFix": "" },
+    { "aspect": "limits", "inQuestion": "Same model, same app", "inEvidence": "The boundary only points to the study of another claim", "standing": "match", "explanation": "The boundary states no limit that changes the answer. The setup holds the model and the app constant, which keeps the comparison narrow.", "suggestedFix": "" },
+    { "aspect": "certainty", "inQuestion": "\"most likely compare\"", "inEvidence": "Moderate grade", "standing": "match", "explanation": "The question asks for a likely direction, which is in step with a moderate finding.", "suggestedFix": "" }
+  ],
+  "design": { "kind": "benchmark", "basis": "\"The same 2026 ViBench study\", and a claim that compares how easy two types of task are \"for a model\"" },
+  "overstatements": [
+    { "kind": "cause", "inQuestion": "\"because a start from zero is harder for a model\"", "inEvidence": "The extension \"is easier for a model than building the same application from zero\"", "severity": "none", "explanation": "The reason after \"because\" is the finding itself, and it supports a forecast and not a new mechanism.", "suggestedFix": "" },
+    { "kind": "individual", "inQuestion": "The forecast for one app", "inEvidence": "A general comparison of two types of task", "severity": "none", "explanation": "\"Most likely\" keeps the forecast open for this one app.", "suggestedFix": "" },
+    { "kind": "likelihood", "inQuestion": "\"most likely\"", "inEvidence": "One task type is easier than the other", "severity": "none", "explanation": "The question does not say that a rebuild always scores lower.", "suggestedFix": "" },
+    { "kind": "diagnosis", "inQuestion": "Predicts a pass rate before the work starts", "inEvidence": "A benchmark difference between task types", "severity": "none", "explanation": "No failure occurred that the question explains with the benchmark.", "suggestedFix": "" },
+    { "kind": "generalization", "inQuestion": "\"a model\"", "inEvidence": "The claim also says \"a model\"", "severity": "none", "explanation": "The question uses the same reach as the claim and adds no other group of tools or users.", "suggestedFix": "" }
+  ]
+}

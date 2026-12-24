@@ -1,0 +1,13 @@
+{
+  "questionKey": "T4DMxfOnGSKC",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "Both objectives ask the player to recognize knowledge of how a model works and to separate it from other knowledge about AI. The blind review describes this as a match between a test item and the knowledge that it measures, which is how the question puts the distinction to use. The player shows what the idea covers, so conceptual-understanding fits.",
+  "flags": [
+    {
+      "kind": "no-knowledge",
+      "explanation": "The blind reviewer marked the question as answerable without knowledge. The setup names \"how a language model works\", and the other answers ask about time at work, new products and the motives of companies. Only one answer is about the behavior of a model, so elimination gives it.",
+      "suggestedFix": "Replace the answer about companies with a question that sounds technical and needs only familiarity, for example which settings a chatbot offers its users."
+    }
+  ]
+}

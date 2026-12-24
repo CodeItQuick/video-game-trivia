@@ -1,0 +1,97 @@
+{
+  "questionKey": "pJ4OWjo7k/rT",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "A teacher who cannot program.",
+      "inEvidence": "Non-technical users, including a health educator.",
+      "standing": "match",
+      "explanation": "The teacher is a non-technical user.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "A finished-looking app from prompts, in the preview window of a cloud tool.",
+      "inEvidence": "High-fidelity prototypes by vibe coding in \"Cloud development environments of 2025 to 2026\".",
+      "standing": "match",
+      "explanation": "The preview in a cloud tool is the prototype stage that the claim describes.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The need for a technical person to keep the app online all year.",
+      "inEvidence": "\"Deployment and long-term maintenance stay dependent on technical expertise\".",
+      "standing": "match",
+      "explanation": "To keep an app online for a school all year is deployment plus long-term maintenance.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Changes to the prototype need less help than permanent operation.",
+      "inEvidence": "Users can build prototypes, \"but\" deployment and maintenance depend on expertise.",
+      "standing": "match",
+      "explanation": "The three wrong answers are prototype work, and the correct answer is on the other side of the same contrast.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "A quiz app in a cloud tool, with no year.",
+      "inEvidence": "85 survey users, 39 interviews, a hackathon and one first-person account.",
+      "standing": "match",
+      "explanation": "The sources are self-reports, but the question asks only for a ranking of needs and gives no rate.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "\"For which wish does the teacher most need a technical person?\"",
+      "inEvidence": "Moderate grade from three kinds of sources.",
+      "standing": "match",
+      "explanation": "\"Most need\" compares the wishes and does not say that the other wishes need no help.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": { "kind": "observational", "basis": "\"A 2026 survey of 85 users with 39 interviews, a 2025 hackathon, and a 2026 first-person account\"" },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "One wish needs more technical help than the others.",
+      "inEvidence": "Deployment and maintenance depend on technical expertise.",
+      "severity": "none",
+      "explanation": "The question describes a dependency that the claim names and predicts no effect of a change.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "One teacher with four wishes.",
+      "inEvidence": "Reports from many non-technical users.",
+      "severity": "none",
+      "explanation": "The question ranks the wishes with \"most need\" and does not state that this teacher will fail alone.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "The greatest need among four options.",
+      "inEvidence": "A dependency that stays for deployment and maintenance.",
+      "severity": "none",
+      "explanation": "No word such as \"always\" or \"never\" is in the question or in the answer.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "Planning of future work on an app.",
+      "inEvidence": "Survey, interviews and accounts.",
+      "severity": "none",
+      "explanation": "Nothing failed in the setup, and no benchmark is used.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "A person without technical skill and a cloud tool.",
+      "inEvidence": "Non-technical users in cloud development environments.",
+      "severity": "none",
+      "explanation": "The person and the type of tool are inside the studied group.",
+      "suggestedFix": ""
+    }
+  ]
+}

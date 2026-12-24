@@ -1,0 +1,100 @@
+{
+  "questionKey": "Gio38O4fZzg8",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "A blind colleague who writes code with a screen reader and an AI assistant.",
+      "inEvidence": "Developers with visual impairments, 16 screen reader programmers and 39 blind and low-vision software professionals.",
+      "standing": "match",
+      "explanation": "The colleague is a member of the group that all three studies describe.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "The output of one request is spread over a chat panel, files and a terminal.",
+      "inEvidence": "Programmers use AI code assistants and \"interpret output across views\".",
+      "standing": "match",
+      "explanation": "The three places in the setup are a specific form of the \"views\" in the claim.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "Coding is faster, but the check of one change takes a long time.",
+      "inEvidence": "The programmers \"gain speed and access\" but \"struggle\" to interpret output across views.",
+      "standing": "match",
+      "explanation": "A slow check is a concrete form of the struggle to interpret output, and the gain in speed is also in the claim.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Output in separate views makes the checks slow, so one text targets that cause.",
+      "inEvidence": "Output across views is named as a barrier.",
+      "standing": "match",
+      "explanation": "The answer removes the split between views, which is the barrier that the claim reports.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The answer proposes one list of edits, reasons and test results.",
+      "inEvidence": "The claim names barriers and does not report a test of a remedy.",
+      "standing": "match",
+      "explanation": "The question asks which change \"targets\" the cause. It does not say that the change was measured or that it works, so the absent remedy test does not change the answer.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "\"The most likely cause\".",
+      "inEvidence": "Moderate grade from small studies and interviews in 2025.",
+      "standing": "match",
+      "explanation": "The words \"most likely\" leave room for another cause, which agrees with a moderate grade.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "observational",
+    "basis": "\"task study of developers with visual impairments\", \"two-week 2025 study of 16 screen reader programmers\" and \"39 interviews\", with no assigned conditions named"
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The spread of the output is the most likely cause of the slow checks.",
+      "inEvidence": "The programmers struggle to interpret output across views.",
+      "severity": "none",
+      "explanation": "The claim itself names the views as the barrier, and the question asks only for the most likely cause.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "One blind colleague has slow checks.",
+      "inEvidence": "Barriers reported for a group of blind and low-vision programmers.",
+      "severity": "none",
+      "explanation": "The setup gives the slow checks as a fact of the case, and the question asks for a likely cause, not a certain one.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "\"Most likely cause\".",
+      "inEvidence": "The struggle is reported without a rate.",
+      "severity": "none",
+      "explanation": "Nothing in the question says that each such programmer always has this problem.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "An explanation for the slow checks of one person.",
+      "inEvidence": "Studies of people, not a benchmark or a corpus.",
+      "severity": "none",
+      "explanation": "No benchmark difference is used, and the wording is \"most likely\".",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "An unnamed AI assistant at work.",
+      "inEvidence": "GitHub Copilot, another AI coding assistant and interviews with software professionals.",
+      "severity": "none",
+      "explanation": "The evidence includes professionals and is not limited to one tool.",
+      "suggestedFix": ""
+    }
+  ]
+}

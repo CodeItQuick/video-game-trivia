@@ -1,0 +1,13 @@
+{
+  "questionKey": "w2kJzuYSTmqL",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "Both objectives identify missing vocabulary as the cause of the wrong results. The reviewer lists the causes to exclude (intent, tool, code), and the written objective names only the cause to find, so the difference is one of width. The question goes from symptoms back to a cause, which is diagnosis.",
+  "flags": [
+    {
+      "kind": "no-knowledge",
+      "explanation": "The setup removes each other cause by plain logic: \"the list that the baker drew on paper\" excludes an unclear idea, \"code that runs\" weakens the errors, and \"The first reply is correct\" excludes a limit of the tool. A careful person with no experience of AI tools arrives at the words of the baker by elimination.",
+      "suggestedFix": "Replace the answer about the ability of the tool, which the correct reply excludes directly, with a cause that a player must know chat tools to reject, for example that the tool needed more attempts at the same prompt."
+    }
+  ]
+}

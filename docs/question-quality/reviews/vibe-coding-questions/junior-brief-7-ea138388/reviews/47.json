@@ -1,0 +1,40 @@
+{
+  "questionKey": "a2BnjMSVWw0R",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Two people use the same words, \"vibe coded\", for their work. What do you ask to find out who really dealt with the code that the AI wrote?",
+  "inferredObjective": "The player knows that \"vibe coding\" covers different practices, and that direct edits of the code separate them better than effort or results do.",
+  "givenInformation": [
+    "Each colleague built an internal tool with prompts to an AI model",
+    "Both describe the work as vibe coding",
+    "You want to know who worked closely with the generated code"
+  ],
+  "explanationOnly": [
+    "People use the term both for work without a look at the code and for any work with AI help"
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "A person who names parts that they changed by hand opened, read and edited the code. Time, prompt count and faults can all come from a person who never saw a line of it.",
+  "confidence": 0.94,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    { "text": "\"By hand\" means a direct edit of the code and not a prompt", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "A person can find faults through use of the tool alone", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The colleagues answer honestly", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "You want to know who checked the tool with more care", "answer": "D", "removedByText": true, "resolvedBy": "The setup names close work with the generated code as the thing to find out" }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "A manual change is possible only after the person finds and understands the place in the code, so the reply is direct evidence of contact with it.", "assumptions": ["Close work usually leads to at least some direct edits"], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only question whose reply is about contact with the code itself. A careful reader who edits nothing is an exception, and no other option detects that person better.", "resolvedBy": "" },
+    { "answer": "B", "argument": "A longer project gives more time to read and learn the code.", "assumptions": ["Time on the tool is time in the code"], "contradictsScenario": false, "standing": "wrong", "reason": "Weeks can pass with prompts and tests of the screen only.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Many small prompts suggest a person who directs each part of the code in detail.", "assumptions": ["Many prompts mean many inspections of the code"], "contradictsScenario": false, "standing": "wrong", "reason": "Many prompts fit just as well with a person who repeats requests without a look at the output code.", "resolvedBy": "" },
+    { "answer": "D", "argument": "A person who read the code can name faults inside it, such as a missing check, and the detail of the reply shows depth.", "assumptions": ["The reply is about faults in the code and not in the behavior"], "contradictsScenario": false, "standing": "wrong", "reason": "The question asks for faults in the tool, and a user who only clicks through it finds those too.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [
+    { "word": "best", "decidedBy": "How directly the reply shows close work with the generated code", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [],
+  "verdict": "keep"
+}

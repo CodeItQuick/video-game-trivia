@@ -1,0 +1,46 @@
+{
+  "questionKey": "y0tAour74mEQ",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A colleague tested a shop only by clicking through it. Which of four faults does that kind of test not reveal?",
+  "inferredObjective": "The player knows that a manual walk through the pages shows visible failures and hides security faults in storage.",
+  "givenInformation": [
+    "The shop was built from prompts.",
+    "The colleague opened each page, logged in and bought a product.",
+    "Nobody read the code."
+  ],
+  "explanationOnly": [
+    "Most such builders check software by using it",
+    "Passwords must be stored as salted hashes"
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "Login works the same with plain text passwords, so no page shows the fault. The three other faults appear during the steps that the colleague did.",
+  "confidence": 0.98,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "The colleague did not look into the database.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The pages behave now as they did during the check.", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The storage format of a password has no visible effect on a user who logs in.", "assumptions": ["The check covered only the screens"], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only fault with no symptom on a page.", "resolvedBy": "" },
+    { "answer": "B", "argument": "A payment can fail only for some cards, which one purchase does not show.", "assumptions": ["The error occurs only in some cases"], "contradictsScenario": true, "standing": "wrong", "reason": "The colleague bought a product, so the payment page worked. The answer names no special case.", "resolvedBy": "" },
+    { "answer": "C", "argument": "A person who looks at layout can overlook absent prices.", "assumptions": ["The colleague was careless"], "contradictsScenario": true, "standing": "wrong", "reason": "The colleague opened each page and bought an item, so a page with no prices was in plain view.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Login can fail for other accounts, for example with special characters.", "assumptions": ["Only some correct passwords fail"], "contradictsScenario": true, "standing": "wrong", "reason": "The colleague logged in with success, and the answer states a general failure.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [
+    { "word": "most likely", "decidedBy": "Whether the steps of the colleague make the fault visible", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "answers",
+      "category": "distractor-quality",
+      "severity": "major",
+      "explanation": "The setup says that the colleague \"opened each page, logged in and bought a product\". Those three steps cancel C, D and B one by one, so no wrong answer stays tempting. The player matches words and does not think about what a check by use can hide.",
+      "recommendation": "Change at least two wrong answers to faults that sound hidden but that these steps do show, for example a fault in the order total or in the stock count after a purchase."
+    }
+  ],
+  "verdict": "reword"
+}

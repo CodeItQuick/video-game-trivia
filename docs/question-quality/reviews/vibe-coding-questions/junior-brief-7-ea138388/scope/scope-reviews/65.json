@@ -1,0 +1,20 @@
+{
+  "questionKey": "BrR4peAteByh",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    { "aspect": "population", "inQuestion": "A person, a chat model and a coding model that build a web page together", "inEvidence": "Humans and AI that share the work of vibe coding, 737 participants", "standing": "match", "explanation": "The team is one example of the hybrid human and AI arrangement in the claim.", "suggestedFix": "" },
+    { "aspect": "conditions", "inQuestion": "The AI writes each instruction and the person scores, over ten rounds", "inEvidence": "\"AI-led instruction\" in vibe coding, and hybrids that divide instruction and evaluation", "standing": "match", "explanation": "The setup is the role split in which the AI instructs, which the experiments compared with the reverse. The web page is a permitted detail.", "suggestedFix": "" },
+    { "aspect": "outcome", "inQuestion": "The page gets worse over the rounds", "inEvidence": "\"AI-provided instructions often collapsed performance\"", "standing": "match", "explanation": "A later version that is worse than round two is a concrete form of collapsed performance.", "suggestedFix": "" },
+    { "aspect": "direction", "inQuestion": "The person must instruct and the chat model must score", "inEvidence": "\"hybrids did best when humans gave the instructions and the AI evaluated\"", "standing": "match", "explanation": "An exchange of the two jobs gives exactly the arrangement that did best.", "suggestedFix": "" },
+    { "aspect": "limits", "inQuestion": "No model is named", "inEvidence": "\"Models not named in the abstract\"", "standing": "match", "explanation": "The only stated gap is the model names, and the question makes no statement about a specific model.", "suggestedFix": "" },
+    { "aspect": "certainty", "inQuestion": "\"the most likely cause\"", "inEvidence": "Moderate grade, \"often collapsed\"", "standing": "match", "explanation": "\"Most likely\" agrees with \"often\". The setup also removes the coding model as a cause, because it follows the instructions correctly.", "suggestedFix": "" }
+  ],
+  "design": { "kind": "experimental", "basis": "\"20 experiments with 737 participants\"" },
+  "overstatements": [
+    { "kind": "cause", "inQuestion": "The AI instruction role is the likely cause of the worse page", "inEvidence": "Experiments that compared who gives the instructions", "severity": "none", "explanation": "The design is experimental and the claim itself says that AI instructions \"collapsed performance\".", "suggestedFix": "" },
+    { "kind": "individual", "inQuestion": "One team with one page", "inEvidence": "Results across 20 experiments", "severity": "none", "explanation": "The question asks for the most likely cause and promises no result for this team.", "suggestedFix": "" },
+    { "kind": "likelihood", "inQuestion": "\"most likely cause\"", "inEvidence": "\"often collapsed performance\"", "severity": "none", "explanation": "The wording keeps the result a likelihood.", "suggestedFix": "" },
+    { "kind": "diagnosis", "inQuestion": "Names a likely cause for one decline", "inEvidence": "Experimental comparison of roles", "severity": "none", "explanation": "The source is not a benchmark, and the question asks only for what the evidence makes most likely.", "suggestedFix": "" },
+    { "kind": "generalization", "inQuestion": "A chat model and a coding model in one team", "inEvidence": "Vibe coding in general, with unnamed models", "severity": "none", "explanation": "The question does not extend the result to all models or to a type of company.", "suggestedFix": "" }
+  ]
+}

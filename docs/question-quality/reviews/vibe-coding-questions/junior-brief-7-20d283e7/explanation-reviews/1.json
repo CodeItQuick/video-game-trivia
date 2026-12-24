@@ -1,0 +1,15 @@
+{
+  "explanationKey": "azb6JwJLVlS7",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "a",
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"Only a link between computer science results and better software speaks against that belief\" names the marked answer as the one argument against the manager.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The manager, the workshop, the programming basics and the four results (computer science, writing, AI experience, general reasoning) are all on the screen. The 100 students and the control for cognitive skills are presented as study findings.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It states the belief behind the plan, \"programming knowledge does not matter when the AI writes the code\", and says that the link contradicts that belief.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "Writing skill is the strongest wrong answer, because prompts are text. The explanation admits that link and says that it \"is an argument for lessons on writing\", so it does not defend the programming lessons.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "\"A 2026 study of 100 students found this link\" marks the finding. \"So it is a reason to keep the basics, and not a proof that they work\" marks the conclusion. Both reported links and the control match the evidence.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It gives the year, the size and the population of students, and it says that the study \"shows a link and does not test a workshop\". That is the limit that matters for office staff.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns to keep the programming basics in such a training, and to treat the link as a reason and not as a proof.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup already gives the plan to delete the basics and its reason, \"because the AI writes the code\". The explanation adds only research findings.", "suggestedFix": "" }
+  ]
+}

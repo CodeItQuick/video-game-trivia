@@ -1,0 +1,13 @@
+{
+  "questionKey": "vt6yoQqEpmRL",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "Both objectives say that a clean automated accessibility report proves the presence of a description and not its quality. The question asks what the second report shows, which is an interpretation of a shown result.",
+  "flags": [
+    {
+      "kind": "no-knowledge",
+      "explanation": "The reviewer marked knowledge as necessary, but the answers give the key by logic. A description that helps customers, matches the image or suits a screen reader must first exist, so each wrong answer implies \"They exist in the code\". The setup also says that the model \"adds the descriptions\". The one modest claim shows itself.",
+      "suggestedFix": "Give the answers equal strength: ask which fault in the new descriptions the second report can still hide, or which check must follow it, so that the player must know what the checker cannot judge."
+    }
+  ]
+}

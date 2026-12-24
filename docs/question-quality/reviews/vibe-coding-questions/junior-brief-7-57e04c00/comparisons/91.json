@@ -1,0 +1,7 @@
+{
+  "questionKey": "nQbIbj51TULd",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "An input that makes two unreadable queries give different results is the written concept. The reviewer describes the same input as a small case with a known result that the test data lacks. The answers are next steps, so practical application fits. The player must know that a query can list a customer one time for each order, which the setup does not say.",
+  "flags": []
+}

@@ -1,0 +1,100 @@
+{
+  "questionKey": "4rQLZFclI47v",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Websites that 88 developers built with ChatGPT in 2024.",
+      "inEvidence": "'ChatGPT-built sites from 88 developers', with GPT-3.5 in 2024.",
+      "standing": "match",
+      "explanation": "The number of developers, the tool and the year agree. The claim does not state that each developer built exactly one site, but the answer does not depend on that detail.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "Developers prompted ChatGPT for a site, and the sites then got an accessibility check.",
+      "inEvidence": "'Websites built from prompts' had their violations counted.",
+      "standing": "match",
+      "explanation": "The setup retells the studied situation and adds no other event.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The share of sites with accessibility violations.",
+      "inEvidence": "'84 percent of ChatGPT-built sites from 88 developers had violations'.",
+      "standing": "match",
+      "explanation": "Both use the share of sites with violations as the measure.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Most sites had violations.",
+      "inEvidence": "84 percent had violations.",
+      "standing": "match",
+      "explanation": "84 percent is most of the sites, and it is far from 'About half'.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The setup names the year and the tool.",
+      "inEvidence": "The 84 percent comes from GPT-3.5 in 2024. Other tools and later sites also showed failures.",
+      "standing": "match",
+      "explanation": "'In 2024' and 'ChatGPT' keep the number with the study that produced it. The model version is absent, but the date carries the age of the result.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "'Most of them' for a past set of sites.",
+      "inEvidence": "A measured 84 percent, moderate grade.",
+      "standing": "match",
+      "explanation": "The answer is less precise than the measured number and claims nothing beyond it.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "observational",
+    "basis": "'84 percent of ChatGPT-built sites from 88 developers had violations' and 'three generative website builders tested with a screen reader'. The text describes measured artifacts and names no assigned conditions"
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "Asks for a share and gives no reason for the violations.",
+      "inEvidence": "A count of sites with violations.",
+      "severity": "none",
+      "explanation": "The question does not say that ChatGPT caused more violations than another method.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "Asks about the whole set of sites.",
+      "inEvidence": "A rate across the set.",
+      "severity": "none",
+      "explanation": "'What share of the sites' keeps the result at group level.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "'Most of them'.",
+      "inEvidence": "84 percent.",
+      "severity": "none",
+      "explanation": "The word 'most' leaves room for the 16 percent without violations.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "No individual site failure is explained.",
+      "inEvidence": "A rate across many sites.",
+      "severity": "none",
+      "explanation": "The question asks how many sites had violations, not why one had them.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "Limits the result to ChatGPT sites in 2024.",
+      "inEvidence": "GPT-3.5 in 2024 for this number.",
+      "severity": "none",
+      "explanation": "The question asks about 'the sites' in the setup and does not extend the share to other tools.",
+      "suggestedFix": ""
+    }
+  ]
+}

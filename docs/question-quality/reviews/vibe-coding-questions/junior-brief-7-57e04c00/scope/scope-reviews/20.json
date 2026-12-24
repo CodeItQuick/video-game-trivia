@@ -1,0 +1,100 @@
+{
+  "questionKey": "Hh755uEfbbO4",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "\"In a survey, people who trusted the tool and themselves were more confident\". Ana and Ben have no stated profession.",
+      "inEvidence": "\"527 accounts from a 2025 survey of researchers who write code\"",
+      "standing": "wider",
+      "explanation": "The setup says \"people\" where the survey asked researchers who write code. A player from a software team reads the result as one about all people who code with AI.",
+      "suggestedFix": "Change \"In a survey, people who trusted\" to \"In a survey of researchers who write code, those who trusted\"."
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "Two persons each checked a script from an AI tool and state how sure they are.",
+      "inEvidence": "People who code with AI, check its output and report confidence in that check.",
+      "standing": "match",
+      "explanation": "The scenario has the same parts: AI output, a check by the user and a stated confidence.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "Confidence does not show what check was done, so the player asks for the check itself.",
+      "inEvidence": "\"confidence in the check tracks confidence in the tool and in oneself, not the strategy used\"",
+      "standing": "match",
+      "explanation": "The answer asks for the strategy, which the claim separates from confidence. The wrong answers ask about experience with the tool or with code, which can feed the two kinds of trust.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "More trust goes with more confidence, \"whatever check they did\".",
+      "inEvidence": "Confidence tracks trust in the tool and in oneself, and \"not the strategy used\".",
+      "standing": "match",
+      "explanation": "The setup gives the same relation with the same sign.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The setup names a survey and no year or model.",
+      "inEvidence": "\"Tools of 2025, models not named\"",
+      "standing": "match",
+      "explanation": "The year and the unknown models do not change the advice to ask for the check. The limit on the group is given under `population`.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "\"helps you most to choose\"",
+      "inEvidence": "Moderate grade.",
+      "standing": "match",
+      "explanation": "The question asks for the most useful information and does not say that Ana or Ben is wrong.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "observational",
+    "basis": "\"527 accounts from a 2025 survey of researchers who write code, with a 2025 grey literature review of skipped testing\""
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "\"people who trusted the tool and themselves were more confident\"",
+      "inEvidence": "Confidence \"tracks\" trust, in a survey.",
+      "severity": "none",
+      "explanation": "The setup reports what the survey found as an association and does not say that trust produces confidence.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "Ana is very sure and Ben is less sure, and the player still has to ask both.",
+      "inEvidence": "An association across the persons of a survey.",
+      "severity": "none",
+      "explanation": "The question does not conclude that Ana trusts the tool too much. It asks for facts about each script.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "People with more trust \"were more confident\".",
+      "inEvidence": "Confidence tracks trust.",
+      "severity": "none",
+      "explanation": "The words state a tendency in the survey and not a rule for each case.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "No script is known to be wrong.",
+      "inEvidence": "Survey answers, no benchmark.",
+      "severity": "none",
+      "explanation": "The question sets a review priority and explains no failure.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "The survey result is about \"people\", with no group named.",
+      "inEvidence": "Researchers who write code.",
+      "severity": "minor",
+      "explanation": "The setup drops the studied group. The action stays the same with the exact finding, because the player still asks what each person compared.",
+      "suggestedFix": "Change \"In a survey, people who trusted\" to \"In a survey of researchers who write code, those who trusted\"."
+    }
+  ]
+}

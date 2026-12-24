@@ -1,0 +1,57 @@
+{
+  "questionKey": "Mz4KbicOawzH",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "The mean share of agent code is 60 percent. Which additional data shows whether many sessions are really near that mix, and not at the extremes?",
+  "inferredObjective": "The player knows that an average can hide two separate groups, and that the distribution shows if the average session is typical.",
+  "givenInformation": [
+    "The agent wrote 60 percent of the committed code in an average session.",
+    "The team lead plans one review process for sessions with this shared mix."
+  ],
+  "explanationOnly": [
+    "The measure counts committed code."
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "An average of 60 percent can come from sessions near 0 and near 100 percent. Only the count of sessions at each share shows how many are near 60.",
+  "confidence": 0.96,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    { "text": "An average does not show how the single sessions are spread.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "\"Such sessions\" are sessions in which person and agent both write a substantial part.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The spread in the report is similar to the spread in the team.", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "Which number performs best as a test, on the condition that such sessions are common?", "answer": "A", "removedByText": false, "resolvedBy": "The word \"whether\" in place of \"if\" in the question." },
+    { "reading": "\"Such sessions\" are all sessions with an agent, so the question is about how often developers use agents.", "answer": "B", "removedByText": true, "resolvedBy": "The setup describes sessions in which person and agent share the code." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "A stable monthly value shows that 60 percent is not an accident of one period.", "assumptions": ["A stable average means similar sessions."], "contradictsScenario": false, "standing": "wrong", "reason": "It is another set of averages, and each one hides the spread in the same way.", "resolvedBy": "" },
+    { "answer": "B", "argument": "It shows if agent sessions are frequent across the team, so it shows if the process has many uses.", "assumptions": ["Each agent session has a mixed share."], "contradictsScenario": false, "standing": "wrong", "reason": "It counts sessions but says nothing about the share of code in them.", "resolvedBy": "" },
+    { "answer": "C", "argument": "It shows the complete spread, so the lead can count the sessions near 60 percent directly.", "assumptions": [], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only data that separates mixed sessions from sessions that one side wrote almost alone.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Totals weigh large sessions correctly, so they check the 60 percent claim against real volume.", "assumptions": ["The total share describes the usual session."], "contradictsScenario": false, "standing": "wrong", "reason": "A total removes the sessions from the data, so no one can see which mix is common.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [
+    { "word": "best", "decidedBy": "Which data shows how many sessions have the shared mix.", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": [
+    "tests best if such sessions are common"
+  ],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "question",
+      "category": "comprehension",
+      "severity": "major",
+      "explanation": "\"Which extra number tests best if such sessions are common?\" reads at first as a condition: which number does best in a test when such sessions are common. The player must read it again to find the meaning \"tests whether such sessions are common\".",
+      "recommendation": "Replace \"tests best if\" with \"best shows whether\"."
+    },
+    {
+      "part": "question",
+      "category": "consistent-style",
+      "severity": "minor",
+      "explanation": "The question asks for one \"extra number\", but answer C is a set of counts, one for each share. Answers A and B are also sets of numbers.",
+      "recommendation": "Replace \"number\" with \"data\"."
+    }
+  ],
+  "verdict": "reword"
+}

@@ -1,0 +1,31 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "junior.ts",
+  "seed": "1798116355904",
+  "questions": [
+    {
+      "position": 69,
+      "questionKey": "n0ORtP/+efMH",
+      "setup": "A model added five features to the stable, tested shop app of your team. The features passed 80 percent of their checks. A colleague now wants the same model to build the whole shop app again from an empty folder. The colleague plans with 80 percent again.",
+      "question": "How does the planned 80 percent most likely compare with the real pass rate?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "It is too high, because a start from zero is harder for a model"
+        },
+        {
+          "label": "B",
+          "text": "It is too low, because old code limits what a model can do"
+        },
+        {
+          "label": "C",
+          "text": "It is too low, because old code fills the memory of a model"
+        },
+        {
+          "label": "D",
+          "text": "It is about right, because the model and its skills stay the same"
+        }
+      ]
+    }
+  ]
+}

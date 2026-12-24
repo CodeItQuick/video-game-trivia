@@ -1,0 +1,95 @@
+{
+  "questionKey": "pJ4OWjo7k/rT",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A teacher without programming skill has a prompted quiz app in a preview. Which of four next steps is hardest to do with prompts alone?",
+  "inferredObjective": "The player knows that prompts handle changes to features and looks, while hosting and long-term operation need technical skill.",
+  "givenInformation": [
+    "The teacher cannot program and built the app from prompts.",
+    "The app runs only in the preview window of a cloud tool, as far as the setup says.",
+    "The app looks finished.",
+    "The teacher has four wishes."
+  ],
+  "explanationOnly": [
+    "A preview is a temporary environment and not a production host.",
+    "Operation includes accounts, backups, costs, updates and repairs after an outage."
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "A year of reliable service needs deployment, monitoring, data protection and repairs. The other three wishes are visible changes that the teacher can prompt for and judge by eye.",
+  "confidence": 0.93,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    {
+      "text": "A preview window is not a stable host for a school.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The cloud tool does not also run the published app for the teacher.",
+      "kind": "missing",
+      "changesAnswer": false,
+      "resolvedBy": "A statement of what the tool offers after the preview, such as a publish function."
+    }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "To run a service for a year is a duty that continues. Somebody must act when it fails, and prompts in a preview do not cover that.",
+      "assumptions": ["The school depends on the app through the year"],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It is the only wish outside the build loop that the teacher already masters.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "Scoring is logic, and a mistake in logic is harder to see than a mistake in style.",
+      "assumptions": ["The teacher cannot test the rule by hand"],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "The teacher can state the rule in one prompt and test it with one wrong answer.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "A rebuild of each screen touches the whole app and can break features that work.",
+      "assumptions": ["The app is large"],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Screens are what these tools make best, and the teacher can judge the result by eye.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "A chart needs stored scores, so the app can need a database that it does not have.",
+      "assumptions": ["The app does not store scores yet", "The tool cannot add storage from a prompt"],
+      "contradictsScenario": false,
+      "standing": "edge-case",
+      "reason": "It becomes hard only if storage is absent and the tool cannot add it, and the setup suggests neither.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [
+    {
+      "word": "most",
+      "decidedBy": "How far the wish goes beyond what a person can reach and test with prompts. The setup gives the skill of the teacher and the preview state.",
+      "isStated": true,
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "setup",
+      "category": "sufficient-information",
+      "severity": "minor",
+      "explanation": "The setup says that the app \"runs in the preview window of a cloud tool\" but not if the tool can publish and host it. Several such tools have a publish button, which makes the marked wish look easier. The answer stays the same, because a year of operation still needs more than a prompt.",
+      "recommendation": "Add that the tool offers only the preview and no hosting."
+    }
+  ],
+  "verdict": "keep"
+}

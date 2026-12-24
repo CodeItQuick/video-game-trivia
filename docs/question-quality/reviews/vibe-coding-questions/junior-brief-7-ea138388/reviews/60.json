@@ -1,0 +1,41 @@
+{
+  "questionKey": "uTmlMu3vJlrs",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Agent turns fill only about 12 of 120 minutes. Which data explains the rest of the session?",
+  "inferredObjective": "The player adds up the logged agent time, sees that most of the session is outside the turns, and looks there before a faster model is bought.",
+  "givenInformation": [
+    "The session lasted two hours.",
+    "There were 12 agent turns of about one minute each.",
+    "A turn runs from the message of the developer to the end of the reply.",
+    "The team wants shorter sessions."
+  ],
+  "explanationOnly": [
+    "A colleague proposes a faster model."
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "The turns account for about 12 minutes. The other 108 minutes lie between a reply and the next message, which is the time of the developer.",
+  "confidence": 0.96,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "Model time and tool calls are inside a turn.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The log contains all turns of the session.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "Most of the time outside the turns comes after a reply, not before the first message.", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "Which information shows whether the faster model helps?", "answer": "A", "removedByText": true, "resolvedBy": "The question asks where the two hours went, and the turn lengths already limit the gain from a model." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The proposal is a faster model, so the reply time of the model is the number to examine.", "assumptions": ["Reply time is a large share of the session."], "contradictsScenario": true, "standing": "wrong", "reason": "Reply time is part of turns that total about 12 minutes, so it leaves 108 minutes unexplained.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Everything outside the turns happens after a reply: reading, tests, thought or a break. That is about 90 percent of the session.", "assumptions": ["The log is complete."], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only answer about the time that the turns do not contain.", "resolvedBy": "" },
+    { "answer": "C", "argument": "One slow turn often dominates an agent session, so the longest turn is the first place to look.", "assumptions": ["One turn is much longer than the others."], "contradictsScenario": true, "standing": "wrong", "reason": "Each turn takes about one minute, so no turn explains two hours.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Builds and test runs that the agent starts are frequently slower than the model.", "assumptions": ["Tool calls run outside the counted turns."], "contradictsScenario": true, "standing": "wrong", "reason": "The definition of a turn includes everything up to the end of the reply, so tool calls are in the 12 minutes.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [
+    { "word": "most", "decidedBy": "The share of the two hours that the information explains.", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [],
+  "verdict": "keep"
+}

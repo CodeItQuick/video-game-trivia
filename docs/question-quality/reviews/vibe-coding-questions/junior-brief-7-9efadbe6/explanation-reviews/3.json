@@ -1,0 +1,15 @@
+{
+  "explanationKey": "wmEkrXASfMIm",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "a",
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"A person gives up on a tool when its replies do not help\" and \"one unhelpful reply after another\" both point to the count of unhelpful replies in a row.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "\"Errors, minutes and prompts\" are exactly the three other numbers on display, and the workshop is the displayed scenario. The study is support, not a part of the question.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It links the signal to the outcome: unhelpful replies \"raised the likelihood of this by a factor of 11\", while the other numbers do not separate the two groups.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A player who picked the errors reads that errors grow \"also for a person who makes progress\", so they do not show who is stuck.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The counts 26 and 17 and the factor of 11 are inside the sentences about the 2024 study and match the evidence. The comparison with errors, minutes and prompts is given as reasoning, with \"So\", and is not credited to the study.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "\"The study covers ChatGPT in 2024 only\" gives the full boundary, and \"26 people\" shows the small size.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "\"go to the person who gets one unhelpful reply after another\" tells the workshop leader what to do.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The complex task, ChatGPT and the live numbers are all in the setup. The growth of errors and time in a complex task is subject knowledge.", "suggestedFix": "" }
+  ]
+}

@@ -1,0 +1,119 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "junior.ts",
+  "withoutIntent": [],
+  "results": [
+    {
+      "position": 33,
+      "questionKey": "HOvwNRFZpkD7",
+      "sameConcept": true,
+      "reason": "Both objectives use the popularity of a framework and its number of conventions to judge which one suits generated code. The reviewer says \"choose\" and the author says \"predict\", but the player does the same comparison.",
+      "flags": [
+        {
+          "kind": "no-knowledge",
+          "explanation": "The setup defines a convention as behavior that comes from names or file locations, and then says that \"most failed tests were about behavior that no line of the code showed\". That gives \"few conventions\". A general guess that a popular thing is safer than a \"little-known one\" gives the other half.",
+          "suggestedFix": "Delete the last sentence of the setup, so that the player must know that hidden behavior is a problem for a model."
+        }
+      ]
+    },
+    {
+      "position": 38,
+      "questionKey": "NfbXr2xBM3iu",
+      "sameConcept": true,
+      "reason": "Both say that reviewers without technical skill also miss the errors that need no such skill. The question tests this with a result for each of the two kinds of error, and the usual guess (they find the non-technical errors) is an answer.",
+      "flags": []
+    },
+    {
+      "position": 40,
+      "questionKey": "oPzvTjdKS0g2",
+      "sameConcept": true,
+      "reason": "Both are about the step that beginners skip after a generated program fails: to trace the code instead of a new prompt. The author asks for the hint, and the reviewer names the knowledge behind that hint.",
+      "flags": [
+        {
+          "kind": "no-knowledge",
+          "explanation": "Three answers are one action, a better request: \"Explain the goal again in clearer words\", \"Describe the wanted result in more detail\" and \"Add the forgotten cases to your prompt\". Only one hint can fit, so a player can pick the one that differs, \"Follow the failed test through the code\", without knowledge of beginners.",
+          "suggestedFix": "Replace one of the three prompt answers with a step outside the prompt that beginners already take, such as another run of the program."
+        }
+      ]
+    },
+    {
+      "position": 50,
+      "questionKey": "0klChPSqCJjq",
+      "sameConcept": true,
+      "reason": "Both rank a teamwork problem above low expertise and limited tools as a risk for the team. The reviewer calls it late integration and the author calls it poor communication, but both point at members who work apart until the end.",
+      "flags": [
+        {
+          "kind": "no-knowledge",
+          "explanation": "\"Share their parts only at the end\" describes an obvious mistake in any group project, while \"free AI tools\", \"for the first time\" and \"subjects outside computing\" are neutral facts about a team. General experience with group work gives the answer.",
+          "suggestedFix": "State the communication problem as a neutral fact, such as a plan where each member builds one part alone, so that it does not sound worse than the other three facts."
+        }
+      ]
+    },
+    {
+      "position": 59,
+      "questionKey": "VKdxY/5su7Qp",
+      "sameConcept": true,
+      "reason": "A fault of the specification needs an edit of the prompt, and a fault of the implementation needs an edit of the code. Both objectives ask the player to separate these two.",
+      "flags": [
+        {
+          "kind": "no-knowledge",
+          "explanation": "The setup names the source of each fault: \"The prompt asks for the highest average first, but the program shows the lowest first\" and \"The prompt does not mention missed tests\". The question asks for the edit that \"fits the source\", so a careful reader matches the words.",
+          "suggestedFix": "Show the text of the prompt and the output of the program, and remove the sentences that say what the prompt asks and does not mention. Then the player must find the source."
+        }
+      ]
+    },
+    {
+      "position": 65,
+      "questionKey": "8Jv09RiSUobf",
+      "sameConcept": true,
+      "reason": "Both give the direction of the work to the person when a loop with AI instructions gets worse. The reviewer adds the search for the weak role, which is the step before the same choice. The setup clears the scores and the coding model, but the player must still know that a second or a larger chat model does not repair the instructions.",
+      "flags": []
+    },
+    {
+      "position": 74,
+      "questionKey": "zNYo3qlnWrsJ",
+      "sameConcept": true,
+      "reason": "Both ask the player to recognize the table between the input and the result, and to separate a check of it from checks of the other parts. The reviewer adds the search for rows without a match, which is the content of the marked check.",
+      "flags": [
+        {
+          "kind": "no-knowledge",
+          "explanation": "The ordinary meaning of \"intermediate\" is enough. The other answers name their own category: \"the line of code\", \"each printed total\" and \"the two input files\". A player removes them and keeps the last one, with no knowledge of data checks.",
+          "suggestedFix": "Ask which check finds a stated fault of the join, such as sales that disappear from the totals, instead of which check fits the term \"intermediate table\". The written objective is also weak, because it asks only for a classification. It needs the fault that such a check finds."
+        }
+      ]
+    },
+    {
+      "position": 80,
+      "questionKey": "q/iLMgk+qAk7",
+      "sameConcept": true,
+      "reason": "The author asks for the habit that prepares a learner for work without the AI, and the reviewer names that habit and its effect: an explanation of the generated code builds understanding. It is one concept and one choice.",
+      "flags": [
+        {
+          "kind": "no-knowledge",
+          "explanation": "The question asks what \"best prepares you for the change without the assistant\", and only \"Explain each change before you accept it\" acts on the learner. The prompts, the tests and the twenty lines act on the records or the code. General reasoning about learning gives the answer.",
+          "suggestedFix": "Replace one wrong answer with a habit that also seems to build understanding, such as reading the explanation that the assistant writes for each change."
+        }
+      ]
+    },
+    {
+      "position": 89,
+      "questionKey": "+fQXfAIWw9xV",
+      "sameConcept": true,
+      "reason": "Both state that people who build from prompts usually do not study the returned code. The question asks for the least likely habit of a typical builder, so the player needs a picture of that practice and predicts from it.",
+      "flags": []
+    },
+    {
+      "position": 96,
+      "questionKey": "4o0KZOcBhDPu",
+      "sameConcept": true,
+      "reason": "The \"second explanation that fits the same pattern\" of the author is the confounder of the reviewer. Both ask the player to test a possible cause against the direction of the link and the control for prior knowledge.",
+      "flags": [
+        {
+          "kind": "no-knowledge",
+          "explanation": "The setup gives the direction (\"more likely to end with code that runs\") and the control (\"students with little and with much prior knowledge\"). Two answers say \"ask for fixes less\", and one names prior knowledge, so logic alone leaves the answer about longer work.",
+          "suggestedFix": "The written objective is the weak part, because it asks for general reasoning about a third factor and for no knowledge of software work. Extend it to the decision that the teacher can make from this link, and ask for that decision."
+        }
+      ]
+    }
+  ]
+}

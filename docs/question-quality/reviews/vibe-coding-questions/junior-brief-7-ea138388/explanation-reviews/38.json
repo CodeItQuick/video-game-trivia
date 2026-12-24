@@ -1,0 +1,15 @@
+{
+  "explanationKey": "OjN53An8iUiP",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "a",
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "Staff \"still missed critical flaws\" and \"Many of these flaws needed no technical knowledge\" support missed errors of both kinds.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It treats the displayed staff, their awareness that the AI errs, the code knowledge and the false reports. \"your test\" is the test in the setup.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It gives the reason in two parts: \"a lack of code knowledge does not explain all missed errors, and a warning does not make a person find them\".", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "The split between found reading errors and missed code errors is the strongest wrong pick. The text answers it with the flaws that needed no technical knowledge and were still missed.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": false, "reason": "\"The study reported missed flaws, and not a flood of false reports\" reads as a result about false reports. The evidence says nothing about false reports, so the sentence claims more than it gives.", "suggestedFix": "Change the sentence to say that the finding is about missed flaws and gives no result on false reports." },
+    { "check": "states-limits", "passes": true, "reason": "It names one 2025 survey study of marketing and sales staff, the same population as in the setup, and says that it \"does not give an exact number for your test\".", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "\"do not rely on the staff alone, also for errors that look easy to see\" is a usable rule for a review process.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup already says that the staff cannot program, know that the AI errs and face five errors of each kind. No new fact of the scenario appears.", "suggestedFix": "" }
+  ]
+}

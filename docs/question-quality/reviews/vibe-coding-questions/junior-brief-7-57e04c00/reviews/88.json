@@ -1,0 +1,36 @@
+{
+  "questionKey": "bsU8RQRjZ8FN",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A Kotlin app compiles cleanly. Which of these four defects does a clean build not rule out?",
+  "inferredObjective": "The player knows which faults a compiler catches and that a successful build says nothing about missing behavior.",
+  "givenInformation": [
+    "The app is a mobile app in Kotlin",
+    "A model generated it",
+    "It builds without an error"
+  ],
+  "explanationOnly": [
+    "Kotlin checks names and types at compile time",
+    "Generated code often contains empty placeholder functions"
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "An empty function is valid Kotlin, so the build passes. An absent library, an undefined function and a wrong argument type each stop the compiler.",
+  "confidence": 0.98,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    { "text": "Kotlin is compiled and statically typed, so unresolved names and wrong types are build errors.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The build compiles all the files of the app.", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The compiler checks that the function exists, not that it saves anything.", "assumptions": [], "contradictsScenario": false, "standing": "defensible", "reason": "An empty body is legal code, so this fault survives a clean build.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Dependency problems sometimes appear only when an app runs.", "assumptions": ["The code loads the library by name at run time"], "contradictsScenario": true, "standing": "wrong", "reason": "A normal import of an absent library is an unresolved reference and fails the build.", "resolvedBy": "" },
+    { "answer": "C", "argument": "In some languages a call to an undefined function fails only when the line runs.", "assumptions": ["The language resolves function names at run time"], "contradictsScenario": true, "standing": "wrong", "reason": "Kotlin resolves function names during compilation, and the setup names Kotlin.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Type mix-ups are a frequent fault in generated code and can hide until a user enters data.", "assumptions": ["The language has no static type check"], "contradictsScenario": true, "standing": "wrong", "reason": "Kotlin rejects a String argument for a number parameter at build time.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "secondReadWords": ["gets a text"],
+  "answerShownByForm": "",
+  "findings": [],
+  "verdict": "keep"
+}

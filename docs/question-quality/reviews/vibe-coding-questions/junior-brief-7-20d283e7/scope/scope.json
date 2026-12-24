@@ -1,0 +1,207 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "junior.ts",
+  "withoutClaim": [],
+  "questions": [
+    {
+      "position": 1,
+      "questionKey": "16ESCuCubLU+",
+      "setup": "In vibe coding, a person builds software from prompts and does not edit the code. A workshop teaches this to office staff. The manager wants to delete the lessons on programming basics, because the AI writes the code. You look at a study that tested students in vibe coding.",
+      "question": "Which result of the study is the strongest argument against the plan of the manager?",
+      "correctAnswer": "Students with better computer science results built better software",
+      "wrongAnswers": [
+        "Students with better writing skills built better software",
+        "Students with more AI experience built better software",
+        "Students with better general reasoning skills built better software"
+      ],
+      "claims": [
+        {
+          "id": "vibe_coding-04",
+          "claim": "Programming knowledge still predicts vibe coding success: both writing skill and computer-science achievement predicted performance, and CS achievement stayed significant after controlling for general cognitive skills",
+          "grade": "moderate",
+          "boundary": "A preregistered 2026 study of 100 tertiary students in a vibe coding environment that mirrors commercial tools. A 2025 case study found that debugging demanded a foundation in programming concepts"
+        }
+      ]
+    },
+    {
+      "position": 2,
+      "questionKey": "y0tAour74mEQ",
+      "setup": "You take over a web shop that a colleague built from prompts. The colleague checked the shop as most such builders do: by using it. The colleague opened each page, logged in and bought a product. Nobody read the code.",
+      "question": "Which fault did the check of your colleague most likely miss?",
+      "correctAnswer": "The database stores passwords as readable text",
+      "wrongAnswers": [
+        "The login page rejects correct passwords",
+        "The payment page stops with an error",
+        "The product page shows no prices"
+      ],
+      "claims": [
+        {
+          "id": "vibe_coding-06",
+          "claim": "Vibe coders mostly verify by running the app: quality assurance is often skipped, outputs are kept unmodified, or checks are delegated back to the AI, and builders rarely analyze or edit the code",
+          "grade": "moderate",
+          "boundary": "A 2025 grey literature review of 101 practitioner sources, a 2025 Replit think-aloud study with students, and a 2025 hackathon observing limited engagement with engineering practice. Models not named"
+        }
+      ]
+    },
+    {
+      "position": 3,
+      "questionKey": "z4zK96cq5/oa",
+      "setup": "Beginners build web pages with an AI chat tool in your workshop. You are the only helper, and several people raise their hands. You want to help first the person who is most likely to give up on the tool.",
+      "question": "Whom do you help first?",
+      "correctAnswer": "Someone with few errors, but four useless replies in a row",
+      "wrongAnswers": [
+        "Someone with slow replies, but useful code in each one",
+        "Someone with many errors, but one fixed by each reply",
+        "Someone with a useless first reply, but a useful second one"
+      ],
+      "claims": [
+        {
+          "id": "vibe_coding-25",
+          "claim": "Persistent unhelpful responses drive builders to give up: 17 of 26 participants abandoned ChatGPT in a complex web task, and unhelpful responses raised the likelihood of abandonment by a factor of 11",
+          "grade": "moderate",
+          "boundary": "One 2024 study with ChatGPT of that year"
+        }
+      ]
+    },
+    {
+      "position": 5,
+      "questionKey": "/uC85iePiZnu",
+      "setup": "An AI agent wrote a script that copies software records from 40 universities into a catalog each night. For three weeks, each run reached all 40 universities and ended without an error. One university now reports that its 25 records never appeared. They are not in the catalog database.",
+      "question": "What is the most likely cause of the missing records?",
+      "correctAnswer": "The script skips records that it cannot read",
+      "wrongAnswers": [
+        "The script crashes when it reads these records",
+        "The website of the university was offline",
+        "The catalog page shows an old copy"
+      ],
+      "claims": [
+        {
+          "id": "vibe_coding-19",
+          "claim": "The most consequential defects in deployed AI-built tools are silent: plausible but incomplete or incorrect outputs, not crashes",
+          "grade": "moderate",
+          "boundary": "Two 2026 single-case reports. A clinician-built app passed all 78 automated cases and scored 92 on usability, yet independent review corrected 17 expected results and found a privacy breach. A research catalog built with a coding agent failed silently. Models not named"
+        }
+      ]
+    },
+    {
+      "position": 6,
+      "questionKey": "SrgvG8zp2c2G",
+      "setup": "An AI tool writes a function of three lines with the name \"average\". The function returns the middle value. A beginner reads it and says: \"It returns the average.\" Last week, a classmate wrote the same three lines with the same wrong name. The beginner saw that fault at once.",
+      "question": "What is the most likely cause of the mistake with the AI function?",
+      "correctAnswer": "The beginner checks code from an AI tool less carefully",
+      "wrongAnswers": [
+        "The beginner does not know what a middle value is",
+        "The wrong name hides what the three lines do",
+        "The three lines are too difficult for a beginner"
+      ],
+      "claims": [
+        {
+          "id": "vibe_coding-22",
+          "claim": "Beginning programmers understood what LLM-generated code does in only 32.5 percent of task instances, with automation bias among the causes",
+          "grade": "moderate",
+          "boundary": "32 CS1 students on 160 task instances, 2025. Comprehension of one's own AI-assisted code belongs to `ai_workflow`; this is comprehension of code the builder did not write"
+        }
+      ]
+    },
+    {
+      "position": 7,
+      "questionKey": "1g7RcpRbwJXq",
+      "setup": "You read the log of your last session with an AI coding tool. You look for prompts that ask again for something that you already asked for. An early prompt says: \"Make the menu close after a click.\"",
+      "question": "Which later prompt asks again for the same result?",
+      "correctAnswer": "The menu stays open when I choose an item",
+      "wrongAnswers": [
+        "Make the menu open after a click",
+        "Make the menu close after ten seconds",
+        "The menu closes too slowly after a click"
+      ],
+      "claims": [
+        {
+          "id": "vibe_coding-07",
+          "claim": "Much of a vibe coding session is waiting and repetition: builders spent over 20 percent of session time waiting for the model, and for some participants nearly 40 percent of prompts repeated an earlier intent",
+          "grade": "moderate",
+          "boundary": "One 2025 grounded-theory study of 7 live-streamed sessions and 254 prompts. Small sample, and the tools are those streamers chose in 2025"
+        }
+      ]
+    },
+    {
+      "position": 8,
+      "questionKey": "jGjToK9ha1Oq",
+      "setup": "A shop owner who cannot program built a booking app with an AI tool. It runs only on the laptop of the owner. The owner changes screens and adds features with prompts, without help. Customers will use the app for two years. The owner can pay a developer for ten days.",
+      "question": "Which work do you give to the developer?",
+      "correctAnswer": "Put the app online and plan its upkeep",
+      "wrongAnswers": [
+        "Improve the screens before customers see them",
+        "Add the features that customers want most",
+        "Write better prompts for the next features"
+      ],
+      "claims": [
+        {
+          "id": "vibe_coding-10",
+          "claim": "Non-technical users can build high-fidelity throw-away prototypes by vibe coding, but deployment and long-term maintenance stay dependent on technical expertise",
+          "grade": "moderate",
+          "boundary": "A 2026 survey of 85 users with 39 interviews, a 2025 hackathon, and a 2026 first-person account from a health educator. Cloud development environments of 2025 to 2026"
+        }
+      ]
+    },
+    {
+      "position": 9,
+      "questionKey": "/tKBOBawkzYv",
+      "setup": "In a 2026 report, a clinician with little coding experience built an app that counts medical supplies. An AI tool wrote the code. The app met its eight requirements after about 13 hours. Your manager says: \"Then one of our nurses can build our new patient record system in a month.\"",
+      "question": "Which fact from the report weakens the conclusion of the manager most?",
+      "correctAnswer": "The app did one small job",
+      "wrongAnswers": [
+        "The builder had little coding experience",
+        "The builder worked in health care",
+        "The app took about 13 hours"
+      ],
+      "claims": [
+        {
+          "id": "vibe_coding-31",
+          "claim": "Domain experts with little or no coding experience can build working single-purpose tools quickly: an omics analysis platform in under 10 minutes and four prompts, and a clinical inventory app meeting all eight requirements in about 13 hours",
+          "grade": "moderate",
+          "boundary": "2026 case reports written by the builders, one with Claude Code on Claude Sonnet 4.6. Self-evaluated, narrow scope, and silent on long-term upkeep"
+        }
+      ]
+    },
+    {
+      "position": 10,
+      "questionKey": "zku4Ipi9qw0W",
+      "setup": "A free AI tool builds apps from prompts. Its start page says: \"Learn programming by experiment.\" People who learn to program often sign up. People who do not program visit the page equally often, but few sign up. Those who do sign up soon finish an app.",
+      "question": "What is the most likely reason that so few people who do not program sign up?",
+      "correctAnswer": "They want a product and not a lesson",
+      "wrongAnswers": [
+        "They find the tool too difficult",
+        "They do not hear about the tool",
+        "They want a tool that costs less"
+      ],
+      "claims": [
+        {
+          "id": "vibe_coding-03",
+          "claim": "What draws people to vibe coding differs by experience: non-developers come for accessibility, novices for learning and experimentation, and professionals use it most in work contexts",
+          "grade": "moderate",
+          "boundary": "The same 2026 survey as `-02`, with a 2025 grey literature review of 518 first-hand accounts naming speed and accessibility as the main motives"
+        }
+      ]
+    },
+    {
+      "position": 11,
+      "questionKey": "w2kJzuYSTmqL",
+      "setup": "A baker who cannot program asks an AI chat tool: \"Make the order list better.\" Each reply gives code that runs, but never the list that the baker drew on paper. A developer sees the drawing and types: \"Group the orders by customer and hide closed orders.\" The first reply is correct.",
+      "question": "What most likely blocked the baker?",
+      "correctAnswer": "The baker lacked the words to describe the list",
+      "wrongAnswers": [
+        "The baker had no clear idea of the list",
+        "The tool was not able to build the list",
+        "The code had errors that the baker did not see"
+      ],
+      "claims": [
+        {
+          "id": "vibe_coding-38",
+          "claim": "People who cannot program hit a communication barrier when they prompt a code model: they lack the shared vocabulary and technical understanding to say what they want in terms the model can act on",
+          "grade": "moderate",
+          "boundary": "A 2024 controlled study of 67 non-programmers, and a 2024 user study of 10 low-code customers editing an app through GPT-4 Turbo. Pre-agent chat tools"
+        }
+      ]
+    }
+  ]
+}

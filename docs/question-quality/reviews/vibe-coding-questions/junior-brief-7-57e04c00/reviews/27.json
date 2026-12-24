@@ -1,0 +1,46 @@
+{
+  "questionKey": "EaCBVJl1QZca",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Generated front ends are hard to connect to existing systems. Which of four first projects needs the least of that connection?",
+  "inferredObjective": "The player can recognize which small projects depend on existing data or services, and picks a throwaway prototype as a first use of vibe coding.",
+  "givenInformation": [
+    "The team has no experience with vibe coding.",
+    "Other teams have the most difficulty with the connection of a generated front end to existing systems.",
+    "The team must pick a first job that avoids this difficulty."
+  ],
+  "explanationOnly": [
+    "The team is a product team."
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "Sample screens for interviews can show invented data and need no live system. Invoices, accounts and orders all live in systems that already exist.",
+  "confidence": 0.97,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "Sample screens can use invented data.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "A signup form on a live site must send its data to the existing account system.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The invoices and the orders are already in a system of the company.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The screens exist to start a conversation about an idea. Nothing behind them must work.", "assumptions": ["The interviews need no real customer data."], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only job that is complete with no link to an existing system.", "resolvedBy": "" },
+    { "answer": "B", "argument": "The chat window is small, so there is little front end to connect.", "assumptions": ["Small size means little integration."], "contradictsScenario": true, "standing": "wrong", "reason": "The window must identify the customer and read real invoices, so it needs the login and the billing data.", "resolvedBy": "" },
+    { "answer": "C", "argument": "A form is only a few fields, and the service that receives them already exists and works.", "assumptions": ["The new form can send exactly what the old form sent."], "contradictsScenario": false, "standing": "wrong", "reason": "Even in the easy case the form must fit the existing service and its checks. The sample screens need no such work.", "resolvedBy": "" },
+    { "answer": "D", "argument": "The page is internal and only reads data, so an error has a small effect and the link is simple.", "assumptions": ["One read-only link counts as almost no difficulty."], "contradictsScenario": false, "standing": "wrong", "reason": "The page has no value without the live orders, so it needs a link to the order system.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [
+    { "word": "least", "decidedBy": "How much connection to existing systems the job needs.", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "answer B",
+      "category": "distractor-quality",
+      "severity": "minor",
+      "explanation": "\"Shows customers their invoices\" names existing private data directly, so a reader who knows the difficulty from the setup drops this answer at once. Answers C and D still attract a reader, because a form looks self-contained and an internal page looks simple.",
+      "recommendation": "Give answer B a job in which the link to an existing system is less visible."
+    }
+  ],
+  "verdict": "keep"
+}

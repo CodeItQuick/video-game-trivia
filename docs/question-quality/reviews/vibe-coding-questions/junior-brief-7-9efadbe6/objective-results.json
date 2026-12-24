@@ -1,0 +1,203 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "junior.ts",
+  "withoutIntent": [],
+  "results": [
+    {
+      "position": 2,
+      "questionKey": "K8loKWDBK/Ct",
+      "sameConcept": true,
+      "reason": "Both statements say that a check of the running app cannot show wrong stored data. The written objective goes from the missed fault to the check, and the inferred one states the lesson from it. The question text asks for that cause, and the answers are four causes, so diagnosis fits.",
+      "flags": [
+        {
+          "kind": "no-knowledge",
+          "explanation": "The setup says \"Each page shows the correct price with tax\" and \"The database stores each order without the tax\". The answer \"only saw its pages\" names the one place that the setup calls correct, so elimination gives the answer without experience of how such apps are checked.",
+          "suggestedFix": "Replace the answer about a few database orders, which \"from the first order\" rules out at once, with a check that a junior person trusts and that also misses stored values."
+        }
+      ]
+    },
+    {
+      "position": 3,
+      "questionKey": "rm0zdwa4OcvS",
+      "sameConcept": true,
+      "reason": "Both statements treat a series of failed replies as the sign that a person will abandon the AI tool. The inferred objective only adds the rejected signals. The player chooses which number to act on in a workshop, so practical application fits.",
+      "flags": [
+        {
+          "kind": "no-knowledge",
+          "explanation": "\"The number of unhelpful replies in a row\" is the only answer that already describes failure of the tool that the person \"gives up on\". The other three are neutral counts, so general reasoning about frustration selects it.",
+          "suggestedFix": "Give at least one wrong answer the same negative tone and link to the tool, for example a count of prompts that the person had to write again, if the evidence can still rank it lower."
+        }
+      ]
+    },
+    {
+      "position": 6,
+      "questionKey": "R9P+BupqeUTm",
+      "sameConcept": true,
+      "reason": "Both statements ask the player to identify too much trust in AI code from a difference between two groups of functions. The inferred objective also names the rejection of causes that act on both groups, which is the method for the same diagnosis. The answers are causes, so the type fits.",
+      "flags": [
+        {
+          "kind": "no-knowledge",
+          "explanation": "The setup gives a difference between \"a classmate or an AI tool\", and only the answer \"trusts the AI tool\" mentions either author. A player can match that word, or use general logic about what differs, and does not need to know the habit.",
+          "suggestedFix": "Make one wrong answer also depend on the author, such as a difference in the style of AI-written functions, and keep a setup fact that rules it out."
+        }
+      ]
+    },
+    {
+      "position": 8,
+      "questionKey": "Aej1bOkJB0L0",
+      "sameConcept": true,
+      "reason": "Release and upkeep in the written objective are the deployment and maintenance of the inferred one, and both give that work to a developer because the owner cannot program. The answers are plans under a limit of ten days, so practical application fits.",
+      "flags": [
+        {
+          "kind": "no-knowledge",
+          "explanation": "\"It works on the laptop of the owner\" asks for the online step, and \"Customers must be able to use it for two years\" asks for later repairs. The marked plan covers the two stated needs one to one, so a player can match them without knowledge of where prompts stop.",
+          "suggestedFix": "Make the two-year need less direct in the setup, so that the player must supply the fact that upkeep is the work that the owner cannot do with prompts."
+        }
+      ]
+    },
+    {
+      "position": 9,
+      "questionKey": "clWR9CeFUWmO",
+      "sameConcept": true,
+      "reason": "Both statements ask for the project whose scope fits a builder with little coding experience and an AI tool. The inferred objective is wider, because it adds low harm and no link to other systems to the narrow job. The player assigns a project under a two-day limit, so practical application fits.",
+      "flags": [
+        {
+          "kind": "no-knowledge",
+          "explanation": "The setup shows a success with an app that \"counts medical supplies\", and \"A tracker that shows which wheelchairs need repair\" is the only similar item. The others carry visible risk: patient records, advice about medicines and the payroll system. Similarity and general caution give the answer.",
+          "suggestedFix": "Replace the medicine or patient record answer with a harmless project that looks small but has several jobs, so that the narrow scope decides and not the risk."
+        }
+      ]
+    },
+    {
+      "position": 10,
+      "questionKey": "J50JHNRZrpKA",
+      "sameConcept": true,
+      "reason": "Both statements say that people who do not program want easy access, in contrast to a wish to learn code or to connect work systems. The answers are changes, which leans to practical application, but the question asks which group motive each change serves, so conceptual understanding also fits.",
+      "flags": [
+        {
+          "kind": "reading",
+          "explanation": "The setup says \"Each user first installs it and sets up a project\" and that people who do not program \"rarely start\". The answer \"Let people start in the browser with one prompt\" removes that exact obstacle and repeats the word \"start\", so a careful reader finds it without the motives of the groups.",
+          "suggestedFix": "Remove the sentence about installation and project setup, or state it as a neutral fact that is not next to the low number of starts.",
+          "rule": "QQ030"
+        },
+        {
+          "kind": "no-knowledge",
+          "explanation": "The other changes, a programming course, an explanation of each line and a connection to company systems, fit people who want to code or who have work systems. General reasoning about people who do not program removes them.",
+          "suggestedFix": "Change one wrong answer to a benefit that people who do not program plausibly want, but that the survey ranks below easy access."
+        }
+      ]
+    },
+    {
+      "position": 12,
+      "questionKey": "HmHYc+39g5J/",
+      "sameConcept": true,
+      "reason": "Both statements trace the failed test to a rule that the prompt does not contain. The written objective adds that the author knew the rule, and the setup shows this through the first program that passes. The player goes from a symptom to a cause, so diagnosis fits.",
+      "flags": [
+        {
+          "kind": "no-knowledge",
+          "explanation": "The symptom \"keeps both \\\"Ana\\\" and \\\"ana\\\"\" is about which names are the same, and \"did not say which names count as equal\" is the only answer about names. The other three are general prompt advice, so the match of symptom and answer is enough.",
+          "suggestedFix": "Make one wrong answer also explain this symptom, for example a cause about the list that the student gave, and let the setup rule it out."
+        }
+      ]
+    },
+    {
+      "position": 13,
+      "questionKey": "+SKIopmvJ8+L",
+      "sameConcept": true,
+      "reason": "Both statements ask for the check that shows real use of vibe coding at work. The inferred objective describes the same choice in general terms, as recent behavior over indirect signs. The player picks a check to do, so practical application fits.",
+      "flags": [
+        {
+          "kind": "no-knowledge",
+          "explanation": "The manager's claim is about hobby or work, and \"how they completed their last five tasks\" is the only answer that looks at present work. Public profiles, paid tools and the first motive are visibly indirect, so general reasoning about evidence gives the answer without knowledge of how developers use these tools.",
+          "suggestedFix": "Replace the answer about the first motive with a check that also looks at current work but misses unlicensed use, so that the listed required knowledge decides."
+        }
+      ]
+    },
+    {
+      "position": 14,
+      "questionKey": "DCI8jF6a7JmH",
+      "sameConcept": true,
+      "reason": "Both objectives ask the player to stop unrequested suggestions that interrupt a screen reader user and to keep the assistant available. The reviewer states the means, control of when a suggestion appears, and the author states the goal. The answers are changes to try, so practical-application fits.",
+      "flags": [
+        {
+          "kind": "no-knowledge",
+          "explanation": "The reviewer marked the question as answerable without knowledge. The setup says that a suggestion comes \"at each pause in the typing\" and that the colleague \"often loses track\". Only \"Give a suggestion only after a key press\" changes when a suggestion comes, so general reasoning about interruptions gives the answer.",
+          "suggestedFix": "Replace one wrong answer with another change to the timing or the amount of speech, such as a longer pause before each suggestion, so that the player must know why a trigger under the control of the user is better."
+        }
+      ]
+    },
+    {
+      "position": 15,
+      "questionKey": "Dcpfedo/IgNQ",
+      "sameConcept": true,
+      "reason": "Both objectives go from a confirmed but missing booking to a fault in the page, before any server or database. The reviewer adds the browser tools as the evidence, which is a narrower statement of the same diagnosis. The answers are causes, so diagnosis fits.",
+      "flags": [
+        {
+          "kind": "no-knowledge",
+          "explanation": "The reviewer marked the question as answerable without knowledge. The setup says that the click \"sent no request to a server\", and the key says that the page confirms \"without a step that saves\". The words \"database\" and \"server\" in two wrong answers then conflict with the setup, so a player can match the text and eliminate them.",
+          "suggestedFix": "Replace the wrong answers about the server and the database with causes that also fit a click that sends no request, so that the text alone does not eliminate them."
+        }
+      ]
+    },
+    {
+      "position": 16,
+      "questionKey": "VKiqwbl2s2Pd",
+      "sameConcept": true,
+      "reason": "Both objectives send the remaining test time to the end of the game, which the first session did not reach. The reviewer states the wider rule about untested behavior and names the end as the example. The answers are uses of ten minutes, so practical-application fits.",
+      "flags": [
+        {
+          "kind": "no-knowledge",
+          "explanation": "The reviewer marked the question as answerable without knowledge. The setup lists what was seen: the game \"started, dealt the cards and accepted each move\". The missing part is the end, and only \"Set up the last moves and finish the game\" names it. The answers \"Play the first five minutes again\" and \"start it\" openly repeat seen parts.",
+          "suggestedFix": "Replace the two answers that repeat seen parts with tests of other unseen behavior, such as an illegal move, and add the setup fact that makes the end the better target."
+        }
+      ]
+    },
+    {
+      "position": 17,
+      "questionKey": "2L2tc41FmRzj",
+      "sameConcept": true,
+      "reason": "Both objectives are about the packages and settings that an app needs on another machine, and about the need to write them down. The player chooses one addition for a stated goal, so practical-application fits. The choice needs the expected knowledge that packages are installed apart from the code, because an archive of \"all the source files\" looks complete without it.",
+      "flags": []
+    },
+    {
+      "position": 18,
+      "questionKey": "C1S6n7jcYkUl",
+      "sameConcept": true,
+      "reason": "Both objectives separate a resource fault that grows over many orders from faults that one purchase makes visible. The question asks what a short demo does not show, which is the limit of an idea, so conceptual-understanding fits. The player must know that one open connection has no visible effect and that connections run out later.",
+      "flags": []
+    },
+    {
+      "position": 19,
+      "questionKey": "kP1UOjcOMVy+",
+      "sameConcept": true,
+      "reason": "Both objectives rest on a comparison between the AI solution and a result that does not come from the assistant. The reviewer adds that the result is decided before the run, which the key also says. The mentor chooses a rule, so practical-application fits, and the 2024 study is only background.",
+      "flags": [
+        {
+          "kind": "no-knowledge",
+          "explanation": "The reviewer marked the question as answerable without knowledge. The goal is \"to notice when a solution is wrong\", and \"Work out two expected results before you run the solution\" is the only answer in which the beginner compares the output with something. General reasoning about how to check work gives it.",
+          "suggestedFix": "Change one wrong answer to a check that also produces a comparison but takes its expected results from the assistant, so that the player must see why the source must be independent."
+        }
+      ]
+    },
+    {
+      "position": 20,
+      "questionKey": "pdZDojLGgzNI",
+      "sameConcept": true,
+      "reason": "Both objectives ask for evidence of what a check covered in place of the confidence of the person. The reviewer also names experience as a poor substitute, which two wrong answers show. The player chooses a question to ask under a limit of one review, so practical-application fits.",
+      "flags": [
+        {
+          "kind": "no-knowledge",
+          "explanation": "The reviewer marked the question as answerable without knowledge. The setup says that confidence followed \"trust in the tool and in oneself, not the kind of check\". That sentence discounts the three answers about time with the tool, scripts without AI and wrong code from the tool. Only \"Which outputs did you compare with a known result?\" asks about the check.",
+          "suggestedFix": "Change one or two wrong answers to questions about the check itself that give weaker evidence, such as whether the script ran without an error."
+        }
+      ]
+    },
+    {
+      "position": 21,
+      "questionKey": "CyaveX5f444m",
+      "sameConcept": true,
+      "reason": "Both objectives add a check of behavior to an app whose appearance already passed. The reviewer explains why the screenshot is not enough, and the author names the choice that follows. The player picks one check with time for only one, so practical-application fits. The choice needs the knowledge that a control can look correct and do nothing, and no number from a study is necessary.",
+      "flags": []
+    }
+  ]
+}

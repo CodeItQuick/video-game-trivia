@@ -1,0 +1,97 @@
+{
+  "questionKey": "VKdxY/5su7Qp",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "A learner with a program that a model generated from a prompt.",
+      "inEvidence": "917 introductory students in a prompt-centered course.",
+      "standing": "match",
+      "explanation": "The learner is one example of the students in the course.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "The program runs. One fault contradicts the prompt, and one fault comes from a case that the prompt omits.",
+      "inEvidence": "\"A runnable bug in generated code\" and \"a wrong program caused by the prompt\".",
+      "standing": "match",
+      "explanation": "The wrong order is a runnable bug in the code. The omitted case is a fault that the prompt caused. These are the two situations of the claim.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "Which edit \"fits\" each fault, so which repair is the right one.",
+      "inEvidence": "Which edit learners tend to make. Success on the next attempt is reported for the code edit only.",
+      "standing": "wider",
+      "explanation": "For the prompt fault, the claim says only that it \"leads them to refine the prompt\". It does not say that this edit succeeds more. The question gives both edits as the right choice, so half of the answer rests on behavior and not on a measured benefit.",
+      "suggestedFix": "Ask \"Which edit do learners usually make for each fault?\""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Fault in the code: edit the code. Fault from the prompt: edit the prompt.",
+      "inEvidence": "Runnable bug: \"edit the code directly\". Fault from the prompt: \"refine the prompt\".",
+      "standing": "match",
+      "explanation": "The pairs of source and edit are the same, and no wrong answer has these pairs.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "A small program of a learner.",
+      "inEvidence": "Introductory students, injected bugs, models not named.",
+      "standing": "match",
+      "explanation": "The scenario is a small exercise of a learner. That the bugs were injected does not change which edit goes with which source.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "One edit fits each source.",
+      "inEvidence": "Moderate grade, learners \"tend to\" make these edits.",
+      "standing": "match",
+      "explanation": "The question asks for a fit between source and edit and does not promise that the edit repairs the program.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": { "kind": "observational", "basis": "\"2,636 sessions from 917 introductory students in a 2026 prompt-centered course with injected bugs\": the claim describes what learners did in the sessions and names no assigned groups" },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "An edit fits the source of a fault.",
+      "inEvidence": "Learners who edited the code after a runnable bug succeeded more often on the next attempt.",
+      "severity": "none",
+      "explanation": "The question does not say that the edit produces the success. The sources of the two faults are facts of the setup.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "The two faults of one learner.",
+      "inEvidence": "Tendencies across 917 students.",
+      "severity": "none",
+      "explanation": "The question does not say what this learner will do or if the learner will succeed.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "A match between edit and source, with no result.",
+      "inEvidence": "\"Tend to\" and \"more often\".",
+      "severity": "none",
+      "explanation": "No sentence turns the higher success into a sure success.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The source of each fault follows from the prompt and the output in the setup.",
+      "inEvidence": "Sessions of learners, and no benchmark of systems.",
+      "severity": "none",
+      "explanation": "The player finds the source from the case and not from an average.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "\"A learner\".",
+      "inEvidence": "Introductory students of one course.",
+      "severity": "none",
+      "explanation": "The question names a learner and makes no statement about professionals.",
+      "suggestedFix": ""
+    }
+  ]
+}

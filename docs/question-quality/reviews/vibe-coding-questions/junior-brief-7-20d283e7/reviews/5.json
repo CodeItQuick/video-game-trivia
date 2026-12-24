@@ -1,0 +1,39 @@
+{
+  "questionKey": "/uC85iePiZnu",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A nightly import looks healthy, yet all records of one source are absent from the database. What explains both facts?",
+  "inferredObjective": "The player can recognize a silent failure: code that drops bad input without a report ends cleanly and loses data.",
+  "givenInformation": [
+    "An AI agent wrote the import script.",
+    "Each run for three weeks reached all 40 universities.",
+    "Each run ended without an error.",
+    "The 25 records of one university are not in the catalog database."
+  ],
+  "explanationOnly": [
+    "Generated code often catches an exception and continues",
+    "A count of read and stored records per source reveals the loss"
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "A script that skips unreadable records reaches the source, ends without an error and stores nothing. This fits each given fact.",
+  "confidence": 0.97,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    { "text": "The skip leaves no message that counts as an error.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The 25 records have a shared property, such as their format, that the script cannot handle.", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Scripts often catch a parse failure and go on to the next record, so the run looks clean.", "assumptions": ["The script does not report skipped records"], "contradictsScenario": false, "standing": "defensible", "reason": "It explains the clean run, the contact with the source and the empty database together.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Bad data often crashes a parser, and then the records are not stored.", "assumptions": ["Nobody notices the crash"], "contradictsScenario": true, "standing": "wrong", "reason": "A crash ends the run with an error, and each run ended without one.", "resolvedBy": "" },
+    { "answer": "C", "argument": "If a source is down at night, the script gets nothing from it.", "assumptions": ["The site was down on each of the nights"], "contradictsScenario": true, "standing": "wrong", "reason": "The runs reached all 40 universities, this one included.", "resolvedBy": "" },
+    { "answer": "D", "argument": "A stale cache is a common reason that new data does not show on a page.", "assumptions": ["The records are stored"], "contradictsScenario": true, "standing": "wrong", "reason": "The records are absent from the database itself, so the page is not the cause.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [
+    { "word": "most likely", "decidedBy": "The fit with the clean runs, the contact with each source and the state of the database", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [],
+  "verdict": "keep"
+}

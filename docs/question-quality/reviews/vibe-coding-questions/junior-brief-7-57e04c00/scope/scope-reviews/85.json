@@ -1,0 +1,97 @@
+{
+  "questionKey": "POpELoLoZ00S",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Successful and struggling students with an AI coding assistant.",
+      "inEvidence": "50 senior students, 52 eighth graders and 21 novices.",
+      "standing": "match",
+      "explanation": "The question stays with students and does not move to professionals.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "Students chose to plan in the study. A teacher then requires a plan.",
+      "inEvidence": "Students who succeeded 'planned significantly more'. No required plan is described.",
+      "standing": "match",
+      "explanation": "The required plan is a new situation, but the question presents it as the doubtful step and asks what weakens it.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The amount of planning before prompts, compared between successful and struggling students.",
+      "inEvidence": "'Planning before prompting marks the students who succeed'.",
+      "standing": "match",
+      "explanation": "The study in the setup compares the same two things as the claim.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Success and planning go together, and experience can explain both.",
+      "inEvidence": "Planning 'marks' success, which is an association.",
+      "standing": "match",
+      "explanation": "The correct answer teaches that the association does not prove that planning gives success, and the word 'marks' allows this reading.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The experience of the students is a possible other explanation, introduced with 'if true'.",
+      "inEvidence": "Small groups of students. The boundary does not report experience as a factor.",
+      "standing": "match",
+      "explanation": "The words 'if true' make the experience a supposed fact, so the question does not credit it to the research.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "The teacher 'expects' an improvement, and the player weakens this expectation.",
+      "inEvidence": "Moderate grade.",
+      "standing": "match",
+      "explanation": "The question lowers the certainty of the step from the study to the classroom and does not raise it.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": { "kind": "observational", "basis": "'marks the students who succeed', '21 observed novices' and 'A 2025 log study'" },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "A teacher reads the association as a cause, and the correct answer attacks that reading.",
+      "inEvidence": "An association between planning and success.",
+      "severity": "none",
+      "explanation": "The causal step belongs to the teacher, and the question treats it as weak.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "The struggling students as a group are expected to improve.",
+      "inEvidence": "Differences between groups of students.",
+      "severity": "none",
+      "explanation": "No certain result is stated for one student.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "Successful students 'planned more'.",
+      "inEvidence": "High-resilience students 'planned significantly more'.",
+      "severity": "none",
+      "explanation": "The setup reports a group difference in the past tense and does not say that planners always succeed.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The player judges an inference from a study.",
+      "inEvidence": "Studies of students, with no scores of systems.",
+      "severity": "none",
+      "explanation": "The question does not explain why a system failed a task.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "Students in a class of a teacher.",
+      "inEvidence": "Seniors, eighth graders and novices.",
+      "severity": "none",
+      "explanation": "The finding about students is applied to students only.",
+      "suggestedFix": ""
+    }
+  ]
+}

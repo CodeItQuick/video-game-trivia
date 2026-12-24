@@ -1,0 +1,27 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "junior.ts",
+  "withoutClaim": [],
+  "questions": [
+    {
+      "position": 69,
+      "questionKey": "n0ORtP/+efMH",
+      "setup": "A model added five features to the stable, tested shop app of your team. The features passed 80 percent of their checks. A colleague now wants the same model to build the whole shop app again from an empty folder. The colleague plans with 80 percent again.",
+      "question": "How does the planned 80 percent most likely compare with the real pass rate?",
+      "correctAnswer": "It is too high, because a start from zero is harder for a model",
+      "wrongAnswers": [
+        "It is too low, because old code limits what a model can do",
+        "It is about right, because the model and its skills stay the same",
+        "It is too low, because old code fills the memory of a model"
+      ],
+      "claims": [
+        {
+          "id": "vibe_coding-16",
+          "claim": "Extending a stable reference codebase is easier for a model than building the same application from zero",
+          "grade": "moderate",
+          "boundary": "The same 2026 ViBench study as `-15`"
+        }
+      ]
+    }
+  ]
+}

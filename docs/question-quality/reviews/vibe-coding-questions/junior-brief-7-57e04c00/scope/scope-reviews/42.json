@@ -1,0 +1,97 @@
+{
+  "questionKey": "Xgl8a+HsssRs",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Students in a first programming course.",
+      "inEvidence": "355 introductory students.",
+      "standing": "match",
+      "explanation": "The course in the setup has the same kind of student as the data.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "At each step, students send a prompt or change the code by hand.",
+      "inEvidence": "13,305 interactions in which builders move between prompts and manual edits.",
+      "standing": "match",
+      "explanation": "The choice at each step is the situation that the interactions record. The design of an editor is only the reason for the question.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The most frequent manual change is a correction of a condition or a value.",
+      "inEvidence": "Most manual edits are 'short last-mile repairs, often a single line'.",
+      "standing": "match",
+      "explanation": "A corrected condition or value is an example of a short repair. The claim does not count conditions and values apart, but the other three options are large edits or edits before generation.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Small repairs outnumber larger changes by hand.",
+      "inEvidence": "'most of those edits are short'.",
+      "standing": "match",
+      "explanation": "Both put the small repair of generated code first.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The expectation is for one introductory course.",
+      "inEvidence": "Introductory students in 2025.",
+      "standing": "match",
+      "explanation": "The setup carries the main limit, because it names a first programming course.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "'do you expect most often'",
+      "inEvidence": "Moderate grade, with 'most' and 'often'.",
+      "standing": "match",
+      "explanation": "An expectation about frequency agrees with a measured majority.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": { "kind": "observational", "basis": "13,305 interactions from 355 introductory students in 2025, and a 2025 framework analysis" },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "Which manual change is most frequent.",
+      "inEvidence": "Counts of edits in logged interactions.",
+      "severity": "none",
+      "explanation": "The question asks for a frequency and gives no reason for it.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "The students of a course as a group.",
+      "inEvidence": "A group of 355 students.",
+      "severity": "none",
+      "explanation": "No single student gets a certain result.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "'most often'",
+      "inEvidence": "'most of those edits'",
+      "severity": "none",
+      "explanation": "The question leaves room for other kinds of edit.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "No failed task is described.",
+      "inEvidence": "Interaction data and not a benchmark.",
+      "severity": "none",
+      "explanation": "The question explains no failure.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "Students in a first course with an AI model.",
+      "inEvidence": "Introductory students.",
+      "severity": "none",
+      "explanation": "The result stays with students and is not moved to professionals.",
+      "suggestedFix": ""
+    }
+  ]
+}

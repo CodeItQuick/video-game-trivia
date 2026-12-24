@@ -1,0 +1,7 @@
+{
+  "questionKey": "yR0LiuzIalip",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "Both objectives separate a feature that removes the technical step after the code exists from features that show or teach code. The player shows where the idea of accessibility applies, so conceptual-understanding fits. The player needs to know that files alone are not an app that others can open, which is the expected knowledge.",
+  "flags": []
+}

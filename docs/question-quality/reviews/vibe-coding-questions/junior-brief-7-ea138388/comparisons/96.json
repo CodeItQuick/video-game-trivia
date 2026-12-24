@@ -1,0 +1,13 @@
+{
+  "questionKey": "cSwBvEb+U1/q",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "The written objective asks for a second explanation of the link between requests and runnable code, and the reviewer inferred a confounder for the same correlation. The player judges what a shown result supports, so evidence interpretation fits.",
+  "flags": [
+    {
+      "kind": "no-knowledge",
+      "explanation": "The blind reviewer marked the question as answerable without knowledge. General reasoning about direction is sufficient: \"stop asking and finish early\" and \"ask less often and succeed more often\" give the opposite pattern, and the setup removes prior knowledge with \"students with little and with much prior knowledge\". Nothing about work with an LLM is necessary.",
+      "suggestedFix": "The written objective is the weak part, because it asks for general reasoning about correlation. Tie it to a decision about fix requests to an LLM, or accept the question as a test of reasoning."
+    }
+  ]
+}

@@ -1,0 +1,97 @@
+{
+  "questionKey": "8Jv09RiSUobf",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "A team in which a person, a chat model and a coding model build a web page.",
+      "inEvidence": "Vibe coding with people and AI in the roles of instructor and evaluator, 737 participants.",
+      "standing": "match",
+      "explanation": "The web page is one product of vibe coding, and the roles are those of the study.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "Repeated rounds. The person scores, and the AI writes the instructions.",
+      "inEvidence": "\"AI-led instruction\" and \"hybrids\" that divide instruction and evaluation.",
+      "standing": "match",
+      "explanation": "The team uses the hybrid with the roles in the weaker order. The accurate scores and the correct coding model remove other explanations.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The quality of the page after ten rounds.",
+      "inEvidence": "\"Performance\" of the vibe coding.",
+      "standing": "match",
+      "explanation": "A page that is worse than an earlier version is an example of a fall in performance.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Instructions from the AI made the page worse. The person must instruct, and the AI must score.",
+      "inEvidence": "AI instructions \"often collapsed performance\", and hybrids \"did best when humans gave the instructions and the AI evaluated\".",
+      "standing": "match",
+      "explanation": "The correct answer is the division of roles that the claim names as best.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "Unnamed models. One wrong answer proposes a larger chat model.",
+      "inEvidence": "\"Models not named in the abstract\".",
+      "standing": "match",
+      "explanation": "The claim cannot tell how a larger model performs, but it gives that option no support. The missing model names do not change the answer.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "\"The most likely cause of the worse page\".",
+      "inEvidence": "Moderate grade, \"often collapsed\".",
+      "standing": "match",
+      "explanation": "\"Most likely\" is in step with \"often\".",
+      "suggestedFix": ""
+    }
+  ],
+  "design": { "kind": "experimental", "basis": "\"20 experiments with 737 participants, 2026\"" },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "AI instruction is the likely cause of the decline.",
+      "inEvidence": "Experiments compared who gave the instructions.",
+      "severity": "none",
+      "explanation": "Twenty experiments on the instruction role can support a causal statement about that role.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "The page of one team.",
+      "inEvidence": "Results across the experiments.",
+      "severity": "none",
+      "explanation": "The question asks for the likely cause and does not promise that the change repairs this page.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "\"Addresses the most likely cause\".",
+      "inEvidence": "The collapse occurred \"often\".",
+      "severity": "none",
+      "explanation": "The question does not say that AI instruction always makes the result worse.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "A cause for one decline, limited by \"most likely\".",
+      "inEvidence": "An experimental effect of the instruction role, and no benchmark gap.",
+      "severity": "none",
+      "explanation": "The setup rules out bad scores and bad coding, so the instruction is what the evidence makes most likely.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "A team with unnamed models.",
+      "inEvidence": "737 participants in 20 experiments, with no statement about one tool or a student sample.",
+      "severity": "none",
+      "explanation": "The claim is general about vibe coding, and the scenario is one case of it.",
+      "suggestedFix": ""
+    }
+  ]
+}

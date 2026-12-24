@@ -1,0 +1,40 @@
+{
+  "questionKey": "Q/h/saBiIMeo",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A generated program sorts the wrong way although the prompt was clear, and it handles missed tests badly because the prompt was silent. For each fault, must the code or the prompt change?",
+  "inferredObjective": "The player can separate a fault of implementation (the prompt was right, the code disobeyed) from a fault of specification (the prompt left a case open).",
+  "givenInformation": [
+    "The prompt asks for the highest average first.",
+    "The program shows the lowest average first.",
+    "The prompt does not mention missed tests.",
+    "The program counts missed tests as 0.",
+    "Both behaviors are called faults."
+  ],
+  "explanationOnly": [
+    "The author of the prompt is a learner."
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "The prompt already states the order, so the deviation is in the code. The prompt never states a rule for missed tests, so the gap starts in the prompt.",
+  "confidence": 0.96,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "The source of a fault is the first artifact that is wrong or incomplete.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The value 0 for a missed test is not what the learner wants.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "After an edit of the prompt, the code is generated or changed to follow it.", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "Which edits make the program behave correctly, wherever the fault began?", "answer": "A", "removedByText": true, "resolvedBy": "The words 'at its source' ask for the origin of each fault." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Both faults show in the behavior of the program, and two small code edits correct both.", "assumptions": ["The place where a fault shows is its source."], "contradictsScenario": true, "standing": "wrong", "reason": "The code broke no instruction about missed tests, because the prompt gave none. The code edit leaves the gap in the prompt.", "resolvedBy": "" },
+    { "answer": "B", "argument": "The order is specified and disobeyed, so the code is at fault. The missed-test rule is absent, so the prompt is at fault.", "assumptions": ["The prompt is the specification of the program."], "contradictsScenario": false, "standing": "defensible", "reason": "It matches the two stated facts about what the prompt says and omits.", "resolvedBy": "" },
+    { "answer": "C", "argument": "A stronger order instruction can make the model obey, and the zero is a line in the code.", "assumptions": ["The order instruction was unclear."], "contradictsScenario": true, "standing": "wrong", "reason": "The setup says that the prompt asks for the correct order, and it says that the prompt is silent on missed tests. This answer inverts both.", "resolvedBy": "" },
+    { "answer": "D", "argument": "With generated code, a person changes the prompt and generates again, so all repairs belong in the prompt.", "assumptions": ["The order instruction lacks something."], "contradictsScenario": true, "standing": "wrong", "reason": "The order instruction is already correct, so no edit of it repairs a source.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [],
+  "verdict": "keep"
+}

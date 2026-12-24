@@ -1,0 +1,9 @@
+{
+  "questionKey": "CU1z/e2sJRxU",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "Both objectives separate a resource fault that needs many orders from wrong output that one purchase shows. The question asks for the limit of what a demo reveals, so conceptual-understanding fits.",
+  "flags": [
+    { "kind": "no-knowledge", "explanation": "The setup lists the steps 'searches for events on a date, selects a seat, pays and reads the confirmation page', and three answers name a wrong date, seat or fee in those steps. 'leaves its database connection open' is the only one without a visible result, so a player can eliminate the others without knowledge of connection limits.", "suggestedFix": "Change one wrong answer to a technical fault inside the code that still stops a single purchase, such as an order function that never saves the order, so that the player must know what each fault does in one run." }
+  ]
+}

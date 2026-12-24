@@ -1,0 +1,143 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "junior.ts",
+  "withoutIntent": [],
+  "results": [
+    {
+      "position": 1,
+      "questionKey": "16ESCuCubLU+",
+      "sameConcept": true,
+      "reason": "Both objectives ask the player to connect a link between computer science results and better software to the decision to keep programming basics. The reviewer states it as a match of evidence to a claim, which is the same task in wider words. The text tests it: the player picks the result that speaks against the plan.",
+      "flags": [
+        {
+          "kind": "no-knowledge",
+          "explanation": "The plan is to \"delete the lessons on programming basics\", and only one answer names a neighboring subject, \"better computer science results\". Writing, AI experience and general reasoning are plainly other subjects. A player can match the topic without knowledge of vibe coding or of evidence.",
+          "suggestedFix": "Replace one wrong answer with a result that also concerns programming knowledge but does not support the lessons, for example a result about the confidence of the students in their programming skill. The player must then judge what the result supports, and not only match the subject."
+        }
+      ]
+    },
+    {
+      "position": 2,
+      "questionKey": "y0tAour74mEQ",
+      "sameConcept": true,
+      "reason": "Both objectives separate faults that show during use of an app from faults that stay hidden in the code or the data. The question text asks for that difference through the check that the colleague did.",
+      "flags": [
+        {
+          "kind": "no-knowledge",
+          "explanation": "The setup lists the steps \"opened each page, logged in and bought a product\". The three wrong answers name a failure of exactly those steps: the login page, the product page and the payment page. A player removes them by a match of steps to pages, and does not need to know why readable passwords are a fault.",
+          "suggestedFix": "Replace at least one wrong answer with a fault that is not on a page that the colleague used, but that still shows itself to a person who uses the shop in the normal way."
+        }
+      ]
+    },
+    {
+      "position": 3,
+      "questionKey": "z4zK96cq5/oa",
+      "sameConcept": true,
+      "reason": "Both objectives use a run of useless replies as the sign that a person will give up on the tool. The question asks the player to act on that sign when the player picks whom to help.",
+      "flags": [
+        {
+          "kind": "no-knowledge",
+          "explanation": "The answers alone give the key. Each wrong answer ends with good news: \"a useful second one\", \"useful code in each one\" and \"one fixed by each reply\". Only the key ends with bad news, \"four useless replies in a row\". Common sense about frustration is sufficient.",
+          "suggestedFix": "Remove the good news from the wrong answers, so that each person has a real problem, for example many errors or slow replies, and the player must know which problem predicts that a person gives up."
+        }
+      ]
+    },
+    {
+      "position": 5,
+      "questionKey": "/uC85iePiZnu",
+      "sameConcept": true,
+      "reason": "Both name a silent failure: the script loses records and still ends cleanly. Both ask the player to recognize it from the symptoms. The question asks for \"the most likely cause\", so diagnosis fits. The player must know that a crash normally shows as an error, that code can drop bad input without one, and that an old page does not empty a database.",
+      "flags": []
+    },
+    {
+      "position": 6,
+      "questionKey": "SrgvG8zp2c2G",
+      "sameConcept": true,
+      "reason": "Both objectives compare the same code from two authors and trace the missed fault to less careful reading of AI output. The question asks for that cause.",
+      "flags": [
+        {
+          "kind": "no-knowledge",
+          "explanation": "The setup says that the classmate wrote \"the same three lines with the same wrong name\" and that the beginner \"saw that fault at once\". Only the author differs, and only one answer names \"an AI tool\". General reasoning about one difference gives the key, without knowledge of code or of how people read AI output.",
+          "suggestedFix": "Add a second difference between the two cases that a wrong answer can use, and an observation that rules it out, so that the player must weigh the symptoms and not only find the one changed item."
+        }
+      ]
+    },
+    {
+      "position": 7,
+      "questionKey": "1g7RcpRbwJXq",
+      "sameConcept": true,
+      "reason": "The written objective separates a repeated goal in new words from a new goal. The reviewer inferred the same act: find a repeated request by its meaning, also when it is a complaint. The four later prompts test exactly this difference, and a question about where the idea of a repeat applies fits conceptual understanding.",
+      "flags": [
+        {
+          "kind": "no-knowledge",
+          "explanation": "The player compares the meaning of \"Make the menu close after a click\" with four short sentences. Everyday experience of menus is sufficient to see that \"The menu stays open when I choose an item\" reports the same missing behavior. No knowledge of AI tools or of software work is necessary.",
+          "suggestedFix": "Use an early prompt and later prompts about behavior that a player must understand from software work, such as a form that saves twice, so that the shared goal is visible only to a player who knows how the behavior shows itself."
+        }
+      ]
+    },
+    {
+      "position": 8,
+      "questionKey": "jGjToK9ha1Oq",
+      "sameConcept": true,
+      "reason": "Both objectives give release and upkeep to the developer because an owner who cannot program needs an expert there. The question asks for that choice of work.",
+      "flags": [
+        {
+          "kind": "reading",
+          "explanation": "The setup says that the owner \"changes screens and adds features with prompts, without help\". That sentence removes the answers about screens, features and prompts. \"It runs only on the laptop of the owner\" and \"for two years\" then point to \"Put the app online and plan its upkeep\".",
+          "suggestedFix": "Remove the sentence that says which work the owner does without help, so that the player must know which work an AI tool leaves to a developer.",
+          "rule": "QQ030"
+        },
+        {
+          "kind": "no-knowledge",
+          "explanation": "Customers cannot use an app that is on one laptop, so general reasoning selects the only answer that puts the app online. The player does not need to know what is hard about a release or about upkeep.",
+          "suggestedFix": "Make each wrong answer a task that the app also needs before customers can use it, so that the choice depends on which task needs a developer."
+        }
+      ]
+    },
+    {
+      "position": 9,
+      "questionKey": "/tKBOBawkzYv",
+      "sameConcept": true,
+      "reason": "Both objectives limit what a success with a small app proves about a large system. The question asks which fact of the report sets that limit.",
+      "flags": [
+        {
+          "kind": "no-knowledge",
+          "explanation": "\"The app did one small job\" is the only answer that speaks about size, and the manager moves from an app that \"counts medical supplies\" to a \"new patient record system\". The facts \"worked in health care\" and \"had little coding experience\" make the builder similar to a nurse, so they support the manager. General reasoning about small and large gives the key.",
+          "suggestedFix": "Replace the word \"small\" in the key with a neutral fact about the scope of the app, such as its eight requirements, and give at least one wrong answer that also appears to weaken the conclusion."
+        }
+      ]
+    },
+    {
+      "position": 10,
+      "questionKey": "zku4Ipi9qw0W",
+      "sameConcept": true,
+      "reason": "Both objectives explain the few sign-ups by a page that offers learning to visitors who want a finished app. The question asks for that cause.",
+      "flags": [
+        {
+          "kind": "reading",
+          "explanation": "One phrase of the setup contradicts each wrong answer directly: \"visit the page equally often\" removes \"They do not hear about the tool\", \"free\" removes \"They want a tool that costs less\", and \"soon finish an app\" removes \"They find the tool too difficult\". A careful reader finds the key by elimination.",
+          "suggestedFix": "Replace the answer about cost, which the word \"free\" makes impossible, with a cause that fits some of the symptoms, so that the player must compare the motives of the two groups.",
+          "rule": "QQ030"
+        },
+        {
+          "kind": "no-knowledge",
+          "explanation": "The page says \"Learn programming by experiment\", and the key says \"a product and not a lesson\". The word \"lesson\" repeats the offer of the page, so everyday reasoning connects the two without experience of products or sign-ups.",
+          "suggestedFix": "Write the key without the echo of the page text, for example as a mismatch between the page and the goal of the visitor, and give the wrong answers the same link to the page."
+        }
+      ]
+    },
+    {
+      "position": 11,
+      "questionKey": "w2kJzuYSTmqL",
+      "sameConcept": true,
+      "reason": "Both objectives identify missing vocabulary as the cause of the wrong results. The reviewer lists the causes to exclude (intent, tool, code), and the written objective names only the cause to find, so the difference is one of width. The question goes from symptoms back to a cause, which is diagnosis.",
+      "flags": [
+        {
+          "kind": "no-knowledge",
+          "explanation": "The setup removes each other cause by plain logic: \"the list that the baker drew on paper\" excludes an unclear idea, \"code that runs\" weakens the errors, and \"The first reply is correct\" excludes a limit of the tool. A careful person with no experience of AI tools arrives at the words of the baker by elimination.",
+          "suggestedFix": "Replace the answer about the ability of the tool, which the correct reply excludes directly, with a cause that a player must know chat tools to reject, for example that the tool needed more attempts at the same prompt."
+        }
+      ]
+    }
+  ]
+}

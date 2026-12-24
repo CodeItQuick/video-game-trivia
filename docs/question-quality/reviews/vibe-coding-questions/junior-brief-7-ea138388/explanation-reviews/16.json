@@ -1,0 +1,15 @@
+{
+  "explanationKey": "cg0m+DRngrD8",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "b",
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"Game rules and ending conditions were the hardest parts\" points to the line about the end of the game.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "\"A page that opens, a click and visible cards\" matches the three other lines of the report, and \"check all four\" matches the four lines in the setup.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It classes the line as an ending condition and gives the benchmark result that such conditions are the hardest to get right.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "The click is the strongest wrong answer, because it is also behavior in the game. The text puts \"a click\" in the playable base, which agents build better.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The two results have their sources, \"In Spec2Game\" and \"In another 2026 benchmark\". The sentences about the lines of this report and the advice to check all four come after them and claim no study.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It gives the year and the size of both benchmarks, and \"Each line can be wrong\" stops a player who wants to use the result as a certainty.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "\"check all four, and start with the end of the game\" is a clear order of work.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The agent, the specification, the four lines and the unopened game are all in the setup. The rest is research or knowledge of the subject.", "suggestedFix": "" }
+  ]
+}

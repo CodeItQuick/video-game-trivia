@@ -1,0 +1,97 @@
+{
+  "questionKey": "ni/HR9pTtyMi",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "A team that vibe codes web pages, with people and an AI in the two roles.",
+      "inEvidence": "737 participants in 20 vibe coding experiments with human, AI and hybrid roles.",
+      "standing": "match",
+      "explanation": "The team is one case of people and AI that share vibe coding work. Web pages are a scenario detail.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "Rounds with an instruction role and a scoring role, and two hybrid trials with the roles exchanged.",
+      "inEvidence": "Human-led and AI-led instruction, and hybrids where 'humans gave the instructions and the AI evaluated'.",
+      "standing": "match",
+      "explanation": "Trial 1 is the best hybrid of the claim, and trial 2 is the same split with the roles exchanged.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The quality of the pages, and which comparison isolates the effect of the instruction writer.",
+      "inEvidence": "Performance under human-led and AI-led instruction.",
+      "standing": "match",
+      "explanation": "Better pages are an example of better performance. The correct answer holds the scorer constant and changes only the instruction writer, which is the factor in the claim.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "The trial with human instructions gives better pages than the trial with AI instructions.",
+      "inEvidence": "'Human-led instruction beats AI-led instruction'.",
+      "standing": "match",
+      "explanation": "The result in the setup goes the same way as the finding.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "No model is named, and no general size of the effect is given.",
+      "inEvidence": "The models are not named in the abstract.",
+      "standing": "match",
+      "explanation": "The choice of the comparison does not depend on the model, so the limit does not change the answer.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "The conclusion belongs to a teammate, and the question asks how to test it.",
+      "inEvidence": "Moderate grade, from 20 experiments.",
+      "standing": "match",
+      "explanation": "The question treats the effect of the writer as open until a test, which is not more certain than the evidence.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": { "kind": "experimental", "basis": "'20 experiments with 737 participants'" },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "A teammate says that the instruction writer made the difference, and the player selects a test.",
+      "inEvidence": "Experiments that compared who gave the instructions.",
+      "severity": "none",
+      "explanation": "The question does not accept the cause. It asks for the comparison that tests it, and the design can support a cause.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "One team sees better pages in trial 1.",
+      "inEvidence": "Results across 737 participants.",
+      "severity": "none",
+      "explanation": "The result of the team is a given fact of the scenario, not a prediction from the group result.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "Trial 1 was better in this case.",
+      "inEvidence": "AI instructions 'often collapsed performance'.",
+      "severity": "none",
+      "explanation": "The question does not say that human instructions always win.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The player finds a comparison and does not explain a failure.",
+      "inEvidence": "Experiments, with no benchmark of systems.",
+      "severity": "none",
+      "explanation": "No failure of one system is explained by a result across tasks.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "A team with an unnamed AI builds web pages.",
+      "inEvidence": "Vibe coding experiments with models that the abstract does not name.",
+      "severity": "none",
+      "explanation": "The question makes no statement about all models or all teams.",
+      "suggestedFix": ""
+    }
+  ]
+}

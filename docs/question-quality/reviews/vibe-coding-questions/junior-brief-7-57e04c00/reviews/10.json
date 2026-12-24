@@ -1,0 +1,41 @@
+{
+  "questionKey": "yR0LiuzIalip",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "People who cannot program use an AI app builder because they need no coding skill. The tool stops when it hands over files. Which new feature serves that motive?",
+  "inferredObjective": "The player sees that a non-programmer is still blocked after the code exists, because files are not a running app, and that features about code do not serve this user.",
+  "givenInformation": [
+    "The tool writes the code from prompts",
+    "The user receives files",
+    "The users do not program",
+    "Their reason is that they can create software without coding skill"
+  ],
+  "explanationOnly": [
+    "The reason comes from a survey"
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "To turn files into an app that people can open normally takes technical skill. A publish button removes that step, while the other three features ask the user to work with code.",
+  "confidence": 0.92,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    { "text": "To put a set of code files online takes technical skill", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The app is of a type that can run at a public address", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "Accessibility means support for users with a disability", "answer": "B", "removedByText": true, "resolvedBy": "The setup defines the term after the colon" },
+    { "reading": "The addition must help the users to gain coding skill", "answer": "C", "removedByText": true, "resolvedBy": "The stated reason is to create software without that skill" }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The user now holds files and no usable app. One click gives a working address with no server knowledge.", "assumptions": ["Deployment is a technical barrier"], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only feature that removes a remaining need for technical skill.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Simple words open the code to a person who cannot read it.", "assumptions": ["The user wants to understand the code"], "contradictsScenario": true, "standing": "wrong", "reason": "The users value that they do not need the code. Comments leave them with the same files and a reading task.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Short lessons lower the threshold for a beginner and help with later changes.", "assumptions": ["The user wants to learn to program"], "contradictsScenario": true, "standing": "wrong", "reason": "A lesson builds the skill that the users want to do without.", "resolvedBy": "" },
+    { "answer": "D", "argument": "One window for prompts and code removes a separate program to install.", "assumptions": ["The user edits code by hand"], "contradictsScenario": true, "standing": "wrong", "reason": "An editor is useful only to a person who can edit code.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [
+    { "word": "best", "decidedBy": "How well the feature serves the wish to create software without coding skill", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [],
+  "verdict": "keep"
+}

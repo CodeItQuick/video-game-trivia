@@ -1,0 +1,9 @@
+{
+  "questionKey": "gre5Ro9XFwX5",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "Both objectives rest on an expected result that comes from a source other than the AI solution. The mentor chooses a rule for a stated case, so practical-application fits.",
+  "flags": [
+    { "kind": "no-knowledge", "explanation": "The question asks for the 'missing check of the results', and the marked rule is the only one with the word 'results'. The comments and the smaller parts clearly check nothing, so a player can match the words and does not need to know why output is not proof.", "suggestedFix": "Ask 'Which rule most likely stops this?' without the words 'check of the results', so that the player must find the missing comparison from the setup." }
+  ]
+}

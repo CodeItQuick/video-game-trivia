@@ -1,0 +1,100 @@
+{
+  "questionKey": "AQpKQhfrJ4cc",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Developers without accessibility training who use GitHub Copilot.",
+      "inEvidence": "'Developers without accessibility training' with GitHub Copilot, in studies of 16 developers and 20 novice developers.",
+      "standing": "match",
+      "explanation": "The setup names both the missing training and the one tool that was studied.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "Copilot suggested manual steps, such as the replacement of placeholder alt text.",
+      "inEvidence": "'the manual steps it suggests, such as replacing placeholder alt text'.",
+      "standing": "match",
+      "explanation": "The event and the example are the same as in the claim.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "What the developers did with the suggested steps.",
+      "inEvidence": "Whether the developers did or skipped the steps.",
+      "standing": "match",
+      "explanation": "Both concern the follow-up behavior and not the accessibility of the final page.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "They skipped the steps.",
+      "inEvidence": "'they skip the manual steps it suggests'.",
+      "standing": "match",
+      "explanation": "The answer uses the verb of the claim.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "Tied to Copilot, to manual steps and to untrained developers.",
+      "inEvidence": "Two small studies by one research group.",
+      "standing": "match",
+      "explanation": "The limits that change the use of the answer, the tool and the lack of training, are in the setup. The small samples do not reverse or restrict the answer.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "What the developers 'usually' did.",
+      "inEvidence": "A general statement that they skip the steps, moderate grade, no rate.",
+      "standing": "match",
+      "explanation": "'Usually' is softer than the unqualified 'they skip' in the claim.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "mixed",
+    "basis": "'a 2024 formative study of 16 developers' is observational, and 'a 2025 controlled study of 20 novice developers' is experimental"
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "Reports a behavior of developers without training.",
+      "inEvidence": "The claim reports the same behavior in the same group.",
+      "severity": "none",
+      "explanation": "The setup mentions the lack of training as a description and does not say that it caused the skipped steps.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "Asks about 'those developers' together.",
+      "inEvidence": "Behavior seen across the participants.",
+      "severity": "none",
+      "explanation": "The result stays with the group.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "'usually'.",
+      "inEvidence": "The claim states the behavior without an exception.",
+      "severity": "none",
+      "explanation": "The question allows for developers who completed the steps, so it does not present the behavior as universal.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "Contains no system failure to explain.",
+      "inEvidence": "The finding is about human follow-up.",
+      "severity": "none",
+      "explanation": "Neither text uses a benchmark or corpus difference.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "Names GitHub Copilot and developers without accessibility training.",
+      "inEvidence": "GitHub Copilot, 16 developers and 20 novice developers.",
+      "severity": "none",
+      "explanation": "The question does not extend the behavior to other assistants or to trained developers.",
+      "suggestedFix": ""
+    }
+  ]
+}

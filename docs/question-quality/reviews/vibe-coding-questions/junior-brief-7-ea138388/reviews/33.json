@@ -1,0 +1,41 @@
+{
+  "questionKey": "HOvwNRFZpkD7",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A model must generate a small working backend in one attempt. Does a popular or an obscure framework, with few or many implicit defaults, give the best chance that it works?",
+  "inferredObjective": "The player knows that models do better with frameworks that are frequent in their training data and that state behavior explicitly in the code.",
+  "givenInformation": ["One prompt produces a small backend", "Functional tests judge it", "The player chooses the framework", "A convention is a default behavior that comes from names or file locations"],
+  "explanationOnly": [],
+  "selectedAnswer": "A",
+  "selectedReason": "A popular framework is well covered in training data. With few conventions the behavior is written in the code, so the model has fewer hidden rules to break in one attempt.",
+  "confidence": 0.75,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    { "text": "Models write better code for frameworks that are frequent in their training data", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "For a popular framework, hidden conventions cause more faults than the code that they save", "kind": "missing", "changesAnswer": true, "resolvedBy": "A statement in the setup that the model often breaks conventions that the code does not show, or a measured result that compares the two types" }
+  ],
+  "otherReadings": [
+    { "reading": "Conventions reduce the code that the model must write and fix one standard structure, so they help", "answer": "C", "removedByText": false, "resolvedBy": "A fact in the setup on how the model handles conventions, for example that its earlier faults were in names and file locations" }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The model saw many examples, and each route and setting is explicit, so nothing depends on a correct file name.", "assumptions": ["Implicit rules are a larger source of faults than extra code"], "contradictsScenario": false, "standing": "defensible", "reason": "A small backend needs little code, so explicit code costs little and removes hidden points of failure.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Strong conventions leave few decisions to the model.", "assumptions": ["The model knows the conventions of an obscure framework"], "contradictsScenario": false, "standing": "wrong", "reason": "The model saw few examples, so it guesses the hidden rules.", "resolvedBy": "" },
+    { "answer": "C", "argument": "The conventions of a popular framework are repeated in thousands of projects, so the model knows them and writes less code of its own. Many practitioners recommend such frameworks for AI work for this reason.", "assumptions": ["The model applies well-known conventions reliably in one attempt"], "contradictsScenario": false, "standing": "edge-case", "reason": "It needs reliable use of implicit rules. The example in the setup points to names and locations as things that can go wrong, but the text does not say that they do.", "resolvedBy": "How often the model breaks conventions of a popular framework" },
+    { "answer": "D", "argument": "Explicit code is easy to reason about even with little training data.", "assumptions": ["Popularity has little effect"], "contradictsScenario": false, "standing": "wrong", "reason": "The model invents functions of a framework that it seldom saw, and the popular equivalent is always better.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [
+    { "word": "most likely", "decidedBy": "The measured pass rate of the model for each type of framework", "isStated": false, "changesAnswer": true, "resolvedBy": "A fact on whether conventions of a popular framework help or hurt the model" }
+  ],
+  "secondReadWords": ["A convention is a default behavior that comes from names or file locations"],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "setup",
+      "category": "sufficient-information",
+      "severity": "major",
+      "explanation": "The setup defines a convention but does not say if conventions help or hurt the model. A person who works with popular frameworks that have many conventions can argue that the model knows them well and writes less code. That person picks C, and the text does not remove this reading.",
+      "recommendation": "Add one fact to the setup, for example that the model's earlier backends failed where the code did not show a needed behavior."
+    }
+  ],
+  "verdict": "reword"
+}

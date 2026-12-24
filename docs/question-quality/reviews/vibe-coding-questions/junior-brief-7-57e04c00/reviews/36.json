@@ -1,0 +1,91 @@
+{
+  "questionKey": "F4Sh/vVYzJ5/",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Generated code gives some bonuses that seem too high. You know the rules and cannot read code. What do you request from the tool to locate the wrong step?",
+  "inferredObjective": "The player can check generated code through its intermediate values when the code itself is not readable to them.",
+  "givenInformation": [
+    "The code calculates a yearly bonus per salesperson from a sales sheet.",
+    "Some bonuses look too high.",
+    "You know the bonus rules.",
+    "You cannot read the code."
+  ],
+  "explanationOnly": [
+    "A model's description of its code can differ from what the code does."
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "Intermediate values come from the real run. A person who knows the rules can calculate each step for one salesperson and see the first column that differs.",
+  "confidence": 0.95,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    {
+      "text": "The calculation has steps between the sales and the bonus, such as totals, rates or thresholds.",
+      "kind": "prior-knowledge",
+      "changesAnswer": false,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The user can judge an intermediate value because the user knows the rules.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "A plain summary from the AI is not proof of what the code does.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The fault is a misunderstood rule, so a description of the method is enough to find it.",
+      "answer": "A",
+      "removedByText": true,
+      "resolvedBy": "Only some bonuses are too high, and the question asks where the calculation goes wrong, which needs the calculated values."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "The user knows the rules and reads plain language, so a wrong rule in the summary stands out at once.",
+      "assumptions": ["The summary describes the code correctly.", "The fault is in the rule and not in the data or the implementation."],
+      "contradictsScenario": false,
+      "standing": "edge-case",
+      "reason": "It works only if the summary is faithful and the method itself is wrong. It does not show a double-counted sale or a wrong value for one person.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "The columns expose each step for each person in a sheet the user already understands, so the first wrong value marks the faulty step.",
+      "assumptions": ["The columns come from the same run as the bonuses."],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It needs no code reading, uses the known rules and points to a location.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "A chart makes the outliers visible, so the user knows which salespeople to examine.",
+      "assumptions": ["The problem is to find the suspicious people."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "It shows whose bonus is high, which the user already sees, and not which step made it high.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "An independent second calculation that disagrees confirms a fault and identifies the affected rows.",
+      "assumptions": ["The new chat does not make the same mistake."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Two different end results tell that something differs. They do not tell which step is wrong or which result is right.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [],
+  "verdict": "keep"
+}

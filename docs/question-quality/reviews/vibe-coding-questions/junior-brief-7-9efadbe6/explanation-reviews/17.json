@@ -1,0 +1,15 @@
+{
+  "explanationKey": "VA3LAcedpywA",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "e",
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"A list lets each colleague install them first\" supports the list of packages and settings, and the finding on missing dependencies points the same way.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The laptop, the colleagues, the tests, the error messages and the archive are all on the screen. The 300 apps are reported as a study and not as part of the scenario.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It names the hidden difference between the machines: \"Your laptop can already hold packages and settings that the app uses, and a new laptop does not.\"", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "The archive looks like a complete delivery, and the text says why it is not: it \"moves the code and leaves the packages behind\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The reasons about lists, tests and archives come first with no source claimed. The study part starts at \"In a 2026 study\" and reports only the 68 percent and the half of the failures, as the evidence does.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It gives the year, the 300 apps, the three agents and the clean environment. The lower Java rate is absent, but it does not change the choice of a list.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "A player learns to ship a list of packages and settings, and to expect that a generated app can fail on a new laptop without one.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup gives the working laptop and the five other laptops. That a laptop \"can already hold packages\" is general knowledge, and it is worded as a possibility.", "suggestedFix": "" }
+  ]
+}

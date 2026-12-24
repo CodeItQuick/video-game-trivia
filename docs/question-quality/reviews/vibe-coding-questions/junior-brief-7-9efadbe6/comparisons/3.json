@@ -1,0 +1,9 @@
+{
+  "questionKey": "rm0zdwa4OcvS",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "Both statements treat a series of failed replies as the sign that a person will abandon the AI tool. The inferred objective only adds the rejected signals. The player chooses which number to act on in a workshop, so practical application fits.",
+  "flags": [
+    { "kind": "no-knowledge", "explanation": "\"The number of unhelpful replies in a row\" is the only answer that already describes failure of the tool that the person \"gives up on\". The other three are neutral counts, so general reasoning about frustration selects it.", "suggestedFix": "Give at least one wrong answer the same negative tone and link to the tool, for example a count of prompts that the person had to write again, if the evidence can still rank it lower." }
+  ]
+}

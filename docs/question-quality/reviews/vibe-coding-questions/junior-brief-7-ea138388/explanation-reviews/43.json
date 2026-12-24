@@ -1,0 +1,15 @@
+{
+  "explanationKey": "P94IZ8na3IVd",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "b",
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "It identifies the weekend rule as customization work, the part where completion fell, so it supports that task as the best trial.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "\"The weekend rule\" and \"the other three tasks\" refer to displayed answers without letters or positions. The percentages are presented as a study result.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "The reason is that the rule \"is a change to a site that already exists\", and that novices fail more in this type of work.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "The novices \"finished the onboarding tasks\" and then failed at customization, so a player who chose the setup steps sees that a success there \"says little about later work\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The rates are tied to \"a 2025 study\" of twelve novices and match the evidence. The conclusion about the hotel is separate: \"its rates do not predict the result of this hotel\".", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It names twelve novices, Wix ADI, the year, and \"small and tested one tool\". The second study in the boundary points the same way, so its absence changes nothing for the player.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "A buyer learns to test a specific change with the real users, and not the first generation: \"The hotel needs its own trial.\"", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup says that novices will manage the site alone, and the question asks about later. The explanation needs no other fact about the hotel.", "suggestedFix": "" }
+  ]
+}

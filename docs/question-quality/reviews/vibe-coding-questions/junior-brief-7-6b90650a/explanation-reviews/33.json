@@ -1,0 +1,15 @@
+{
+  "explanationKey": "d7PcelQLmYXK",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "a",
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"So a popular framework with few conventions avoids both properties\" names the marked answer as the best choice, and the finding points the same way.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It discusses popularity and conventions, which are the two properties in the answers. \"That is where this model failed before\" repeats a fact of the setup. BaxBench appears as research and not as a part of the scenario.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It gives a mechanism for conventions: \"A convention adds behavior that no line of the code shows\". For popularity it gives the finding that backends fail more in less popular frameworks, which is a reason, although it gives no mechanism.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A player who likes a popular framework with many conventions reads that conventions \"save typing for a person, but that did not give the models an advantage\", and that hidden behavior caused the earlier failures.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The conclusion starts with \"So\", and the finding is attributed to BaxBench and to a 2026 study. The advice \"so keep the tests\" follows visibly from the 62 percent figure and does not read as a study result.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It gives the 392 tasks, the year 2025, the eight frameworks of the 2026 study and the ceiling of 62 percent for the best model. The name of that model changes nothing for the player.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "A player learns to prefer a popular framework with few conventions for generated code, and to \"keep the tests with each framework\".", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup already gives the definition of a convention and the earlier failures on behavior that no line showed. The explanation adds only research findings.", "suggestedFix": "" }
+  ]
+}

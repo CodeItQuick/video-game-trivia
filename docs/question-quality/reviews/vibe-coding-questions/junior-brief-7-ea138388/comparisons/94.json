@@ -1,0 +1,13 @@
+{
+  "questionKey": "ZlPyQ/9UE2rH",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "Both objectives ask the player to see that a higher clarity score came without a faster repair. The setup shows the result and the player says which assumption it contradicts, so evidence interpretation fits. All numbers are in the setup, so no recall of a study is necessary.",
+  "flags": [
+    {
+      "kind": "no-knowledge",
+      "explanation": "The blind reviewer marked the question as answerable without knowledge. The setup reports only clarity (\"5 of 10\" and \"9 of 10\") and time (\"about 12 minutes with either one\"), and the key is the only answer that contains both, \"faster when it is clearer\". A player can match the words.",
+      "suggestedFix": "Change one wrong answer so that it also joins two measures of the trial, such as an assumption about clarity and the source of the message that the scores support."
+    }
+  ]
+}

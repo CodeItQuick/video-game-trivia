@@ -1,0 +1,7 @@
+{
+  "questionKey": "WeOlbjA+PDeQ",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "The author asks which job after a front-end prototype exceeds its plan, and the reviewer names the reason, that quick screens do not predict the effort of integration. This is one concept, and the reviewer states it with more detail. The player says what will happen to a plan, so prediction fits. The setup does not say that integration is slow, so the player must bring that knowledge.",
+  "flags": []
+}

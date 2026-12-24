@@ -1,0 +1,7 @@
+{
+  "questionKey": "srfD/kh5XRmd",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "Both objectives separate a gap in the prompt from a defect in the generated code. The text tests this: the prompt gives an average and an order, and says nothing about a missed test. The player assigns a fault to its source, so diagnosis fits. The player must know how code can drop a zero or sort numbers as text, so the text alone does not give the answer.",
+  "flags": []
+}

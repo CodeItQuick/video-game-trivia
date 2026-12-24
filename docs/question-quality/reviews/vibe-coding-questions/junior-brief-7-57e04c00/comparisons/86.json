@@ -1,0 +1,7 @@
+{
+  "questionKey": "QTxLRqmJIjra",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "The written objective traces one fault in several features to the first version below them. The reviewer calls this a shared source, which is the wider name of the same diagnosis. The player goes from the same ten wrong bookings to a cause, so the diagnosis type fits, and the player needs to know that features read common stored data.",
+  "flags": []
+}

@@ -1,0 +1,97 @@
+{
+  "questionKey": "+fQXfAIWw9xV",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "A colleague who \"works like most people who build apps in this way\".",
+      "inEvidence": "Vibe coders in 101 practitioner sources, a student think-aloud study and a hackathon.",
+      "standing": "match",
+      "explanation": "The setup makes the colleague a typical vibe coder, and practitioner sources cover people outside a course.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "An app built from prompts that the builder calls ready.",
+      "inEvidence": "How vibe coders verify what they build.",
+      "standing": "match",
+      "explanation": "The questions before the release ask about the checks that the builder already did, which is the subject of the claim.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "Which practice the builder most likely did not do.",
+      "inEvidence": "How usual each practice is: running the app, delegation to the AI, unmodified output, analysis of the code.",
+      "standing": "match",
+      "explanation": "Each of the four questions asks about one practice that the claim describes.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Study of the code gets the \"no\". The other three practices are more usual.",
+      "inEvidence": "Builders \"rarely analyze or edit the code\", but \"mostly verify by running the app\".",
+      "standing": "match",
+      "explanation": "\"Rarely\" is the lowest frequency in the claim. The claim says that delegation to the AI occurs but gives no rate for it, and \"rarely\" still puts the study of code below it.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "No model or tool is named.",
+      "inEvidence": "Grey literature, students and a hackathon. \"Models not named\".",
+      "standing": "match",
+      "explanation": "The words \"you know only that\" keep the answer to the typical builder, so the kind of source does not change it.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "\"Most likely gets the answer no\".",
+      "inEvidence": "Moderate grade, with \"mostly\", \"often\" and \"rarely\".",
+      "standing": "match",
+      "explanation": "The question asks for a likelihood, as the words of the claim do.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": { "kind": "observational", "basis": "\"A 2025 grey literature review of 101 practitioner sources, a 2025 Replit think-aloud study with students, and a 2025 hackathon observing limited engagement\"" },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "A guess about past behavior.",
+      "inEvidence": "Observed behavior of builders.",
+      "severity": "none",
+      "explanation": "The question gives no reason for the behavior and no effect of it.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "The answer of one colleague, as \"most likely\".",
+      "inEvidence": "What builders in general do.",
+      "severity": "none",
+      "explanation": "The setup says that only the general pattern is known, and the question asks for the likely answer.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "\"Most likely\" a \"no\".",
+      "inEvidence": "\"Rarely analyze\".",
+      "severity": "none",
+      "explanation": "A rare practice becomes a likely \"no\" and not a sure one.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The app has no stated fault.",
+      "inEvidence": "Practices of people.",
+      "severity": "none",
+      "explanation": "The question does not connect the missing study of code with a defect.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "A colleague at work.",
+      "inEvidence": "Two sources have students or hackathon participants, and one has 101 practitioner sources.",
+      "severity": "none",
+      "explanation": "The practitioner review supports the pattern outside the classroom, so the step to a colleague does not rest on students alone.",
+      "suggestedFix": ""
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "questionKey": "9yfYRdVCoVaG",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A generated simulator script is accepted and runs to the end without an error, but the physics is wrong. What kind of mistake is in the script?",
+  "inferredObjective": "The player knows that valid syntax and a clean run do not prove correct meaning, and traces a wrong result to a wrong but legal value.",
+  "givenInformation": [
+    "The parser accepts the script",
+    "The simulation finishes with no error message",
+    "Water freezes at 60 degrees Celsius in the result"
+  ],
+  "explanationOnly": [],
+  "selectedAnswer": "A",
+  "selectedReason": "A legal command with a wrong number passes the parser and the run, and it changes the physical result. The other three faults normally stop the parser or the run.",
+  "confidence": 0.97,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "The parser rejects unknown command names", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The simulator reports a data file that it cannot find", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The syntax is correct and only the number is wrong, so nothing complains and the water behaves incorrectly.", "assumptions": [], "contradictsScenario": false, "standing": "defensible", "reason": "It explains the accepted script, the silent run and the wrong freezing point together.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Models mix versions, and a command can have another default in the older simulator.", "assumptions": ["The installed version also knows the command, with another meaning"], "contradictsScenario": false, "standing": "edge-case", "reason": "An older parser usually does not know a newer command and rejects it. A silent change of meaning is a special case.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Without the file with the water parameters, the simulator can fall back to general defaults.", "assumptions": ["The simulator hides the absent file"], "contradictsScenario": true, "standing": "wrong", "reason": "A command that cannot open its file stops with an error, and the setup reports none.", "resolvedBy": "" },
+    { "answer": "D", "argument": "A misspelled command can be skipped, so the setting never takes effect.", "assumptions": ["The parser ignores unknown names"], "contradictsScenario": true, "standing": "wrong", "reason": "The parser accepted the script, and a misspelled command name is what a parser catches.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [
+    { "word": "most likely", "decidedBy": "Which fault agrees with the accepted script, the run without errors and the wrong result", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "answer A",
+      "category": "guess-resistance",
+      "severity": "minor",
+      "explanation": "Only this answer says \"for the water\", and the setup ends with \"water freezes at 60 degrees Celsius\". A player can match the word and skip the reasoning about the parser and the run.",
+      "recommendation": "Remove the echo, for example \"A command sets a wrong value\"."
+    }
+  ],
+  "verdict": "keep"
+}

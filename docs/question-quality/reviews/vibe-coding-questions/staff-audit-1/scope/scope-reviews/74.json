@@ -1,0 +1,97 @@
+{
+  "questionKey": "8uS6zkuvDC8L",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "527 research coders in a 2025 survey.",
+      "inEvidence": "'527 accounts from a 2025 survey of researchers who write code'.",
+      "standing": "match",
+      "explanation": "'Research coders' is a short name for researchers who write code, and the number and the year agree.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "They check code that AI wrote for them.",
+      "inEvidence": "People who code with AI check its output.",
+      "standing": "match",
+      "explanation": "The situation is the check of AI output in both texts.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The most common way to check.",
+      "inEvidence": "They 'mostly check its output by running it', and automated tests and review by another person are 'rare'.",
+      "standing": "match",
+      "explanation": "The most frequent method is what the claim reports. It also names two of the wrong answers, tests and peer review, as rare.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Execution of the code ranks above tests and review.",
+      "inEvidence": "Execution is the main check, and the other two are rare.",
+      "standing": "match",
+      "explanation": "The order of the methods is the same.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The setup gives the survey, the year and the type of people.",
+      "inEvidence": "'Tools of 2025, models not named'.",
+      "standing": "match",
+      "explanation": "The question reports what people said they do. It does not say that execution is a sufficient check, so no limit is lost.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "'What was their most common check?'",
+      "inEvidence": "Grade moderate, with 'mostly'.",
+      "standing": "match",
+      "explanation": "The past tense and 'their' keep the statement a survey result.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": { "kind": "observational", "basis": "'527 accounts from a 2025 survey of researchers who write code, with a 2025 grey literature review'" },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "A ranking of reported practices.",
+      "inEvidence": "Survey accounts of those practices.",
+      "severity": "none",
+      "explanation": "The question does not say why the coders prefer execution or what follows from it.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "The practice of the surveyed group.",
+      "inEvidence": "The practice of the surveyed group.",
+      "severity": "none",
+      "explanation": "'Their most common check' speaks of all respondents together.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "Execution was the 'most common' check.",
+      "inEvidence": "People 'mostly' check in this way.",
+      "severity": "none",
+      "explanation": "'Most common' does not say that every coder does it each time.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "No defect or failed task is present.",
+      "inEvidence": "The survey is about habits.",
+      "severity": "none",
+      "explanation": "A habit is reported, and nothing is diagnosed from it.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "The result belongs to 527 research coders.",
+      "inEvidence": "Researchers who write code.",
+      "severity": "none",
+      "explanation": "The setup names the research setting, so the result is not given as a fact about professional developers.",
+      "suggestedFix": ""
+    }
+  ]
+}

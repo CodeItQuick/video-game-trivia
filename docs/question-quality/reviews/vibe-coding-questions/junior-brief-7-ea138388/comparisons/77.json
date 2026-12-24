@@ -1,0 +1,13 @@
+{
+  "questionKey": "jxHROMtlqfMa",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "Both objectives separate a measured gain in repair time from opinions, estimates and use counts. The answers are possible trial results, and the player says which one supports the claim, so evidence interpretation fits.",
+  "flags": [
+    {
+      "kind": "no-knowledge",
+      "explanation": "The setup says that the goal is to \"lose less time on errors\", and the answer \"Students get from an error to a working build sooner\" says the same in other words. The verbs \"rate\", \"estimate\" and \"open\" mark the other three as indirect.",
+      "suggestedFix": "Replace at least one wrong answer with a measured result that looks like a time gain but does not show it, such as a time that covers only a part of the repair."
+    }
+  ]
+}

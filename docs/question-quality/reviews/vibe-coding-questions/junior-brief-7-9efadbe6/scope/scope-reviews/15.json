@@ -1,0 +1,100 @@
+{
+  "questionKey": "Dcpfedo/IgNQ",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "A booking website that an AI agent built in 2026.",
+      "inEvidence": "Websites from agents, measured with FullStack-Bench and six app builder platforms in 2026.",
+      "standing": "match",
+      "explanation": "The site is one example of 'Agents asked to build a website', in the studied year.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "The site must store a booking, and it shows an animated confirmation although no request leaves the browser.",
+      "inEvidence": "Agents 'tend to generate the frontend only', and 'fancy visual effects mask missing data processing and storage'.",
+      "standing": "match",
+      "explanation": "The animated page is the visual effect, and the booking that never arrives is the missing storage.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The step that saves the booking does not exist behind the confirmation.",
+      "inEvidence": "Data processing and storage are missing.",
+      "standing": "match",
+      "explanation": "The correct answer names the same defect as the claim, in plain words.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "The missing save step causes the lost booking, and the page hides it.",
+      "inEvidence": "The effects 'mask' the missing storage.",
+      "standing": "match",
+      "explanation": "In both, the frontend hides a missing backend part, and not the reverse.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The setup dates the site to 2026.",
+      "inEvidence": "'Models of 2026'.",
+      "standing": "match",
+      "explanation": "The date in the setup carries the main limit of the boundary.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "'What is the most likely cause'.",
+      "inEvidence": "Moderate grade, with the word 'tend'.",
+      "standing": "match",
+      "explanation": "'Most likely' has the same strength as a tendency.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "benchmark",
+    "basis": "'FullStack-Bench with frontend, backend and database tests, 2026, and six app builder platforms in 2026'."
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The absent save step explains the lost booking.",
+      "inEvidence": "Generated sites lack data processing and storage behind a finished frontend.",
+      "severity": "none",
+      "explanation": "The link is the mechanism in the claim, and the setup shows that no request was sent. It is not built on a correlation.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "One restaurant site has the defect.",
+      "inEvidence": "A tendency across generated sites.",
+      "severity": "none",
+      "explanation": "The question asks for the 'most likely' cause and does not treat the tendency as certain for this site.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "The defect is the most likely one.",
+      "inEvidence": "Agents 'tend to' build the frontend only.",
+      "severity": "none",
+      "explanation": "Nothing in the question says that agents always omit storage.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The cause of one failure is inferred for one site.",
+      "inEvidence": "Tests across many sites of the benchmark.",
+      "severity": "none",
+      "explanation": "The question asks for the most likely cause, and the browser tools give evidence from this site itself.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "An unnamed AI agent of 2026.",
+      "inEvidence": "A benchmark of agents and six platforms in 2026.",
+      "severity": "none",
+      "explanation": "The evidence covers more than one system, and the question speaks of one site from the same year.",
+      "suggestedFix": ""
+    }
+  ]
+}

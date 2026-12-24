@@ -1,0 +1,9 @@
+{
+  "questionKey": "Aej1bOkJB0L0",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "Release and upkeep in the written objective are the deployment and maintenance of the inferred one, and both give that work to a developer because the owner cannot program. The answers are plans under a limit of ten days, so practical application fits.",
+  "flags": [
+    { "kind": "no-knowledge", "explanation": "\"It works on the laptop of the owner\" asks for the online step, and \"Customers must be able to use it for two years\" asks for later repairs. The marked plan covers the two stated needs one to one, so a player can match them without knowledge of where prompts stop.", "suggestedFix": "Make the two-year need less direct in the setup, so that the player must supply the fact that upkeep is the work that the owner cannot do with prompts." }
+  ]
+}

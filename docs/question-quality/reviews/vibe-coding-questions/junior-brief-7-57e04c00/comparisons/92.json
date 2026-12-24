@@ -1,0 +1,7 @@
+{
+  "questionKey": "/hxLngFha0gy",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "Both objectives ask the player to separate a fault that gives no exception and no failed request from faults that a server log records. The reviewer adds the consequence that an empty log does not prove a working app, which is a wider statement of the same concept. The question asks where the log stops, so conceptual-understanding fits. The player must know which faults reach the server.",
+  "flags": []
+}

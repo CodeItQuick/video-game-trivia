@@ -1,0 +1,7 @@
+{
+  "questionKey": "HOvwNRFZpkD7",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "Both objectives connect the success of a generated backend with a popular framework that has few conventions. The reviewer adds the mechanism, training data and explicit code, which the written objective leaves out. The player says what the tests will show under stated conditions, so prediction fits. The setup defines a convention but does not say if it helps a model, so the player must know the direction, and it affects the choice of a framework.",
+  "flags": []
+}

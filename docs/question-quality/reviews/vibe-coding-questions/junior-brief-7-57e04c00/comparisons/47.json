@@ -1,0 +1,13 @@
+{
+  "questionKey": "dkVbCkf86XWk",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "Both objectives ask the player to find evidence of contact with the generated code, and to separate it from evidence of use or of prompts.",
+  "flags": [
+    {
+      "kind": "no-knowledge",
+      "explanation": "The setup says that vibe coders \"differ in how closely they look at the generated code\", and only \"Which parts of it did you change by hand?\" is about work in the code. General reasoning removes the prompts, the model and the faults in use.",
+      "suggestedFix": "Remove the sentence \"Vibe coders differ in how closely they look at the generated code\", so that the player must bring the fact that the written objective expects."
+    }
+  ]
+}

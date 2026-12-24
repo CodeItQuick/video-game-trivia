@@ -1,0 +1,13 @@
+{
+  "questionKey": "Gio38O4fZzg8",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "The written objective targets output split across views for a screen reader user, and the reviewer inferred the same split with one linear summary as the remedy. The answers are changes to the assistant, so practical application fits.",
+  "flags": [
+    {
+      "kind": "no-knowledge",
+      "explanation": "The blind reviewer marked the question as answerable without knowledge. The setup names the three places, \"a chat panel\", \"several files\" and \"a terminal\", and says that the screen reader \"reads the screen aloud\". The key is the only answer that joins them \"in one text\", so general reasoning finds it.",
+      "suggestedFix": "Replace the sound option, which no player needs knowledge to reject, with a plausible change that keeps the output in separate views, such as a spoken summary in each view."
+    }
+  ]
+}

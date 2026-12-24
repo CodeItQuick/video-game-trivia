@@ -1,0 +1,47 @@
+{
+  "questionKey": "SrgvG8zp2c2G",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A beginner caught a misleading function name in the code of a classmate but missed the identical fault in AI code. Why?",
+  "inferredObjective": "The player can isolate the one thing that differs between two cases and see that trust in AI output lowers scrutiny.",
+  "givenInformation": [
+    "The AI function has three lines, the name \"average\", and returns the middle value.",
+    "The beginner said that it returns the average.",
+    "A classmate wrote the same lines with the same wrong name a week before.",
+    "The beginner saw the fault of the classmate at once."
+  ],
+  "explanationOnly": [
+    "The term automation bias",
+    "The word median for the middle value"
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "The code, the name and the reader are the same in both cases. Only the author differs, so the attitude to AI code explains the miss.",
+  "confidence": 0.95,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "The beginner knows that the AI tool wrote the function.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The beginner did not lose the skill within one week.", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Someone who confuses the two terms accepts the name without doubt.", "assumptions": ["The beginner cannot tell a middle value from an average"], "contradictsScenario": true, "standing": "wrong", "reason": "The beginner spotted this exact confusion a week before.", "resolvedBy": "" },
+    { "answer": "B", "argument": "A misleading name is a classic trap: people read the name and skip the body.", "assumptions": ["The name misleads this reader each time"], "contradictsScenario": true, "standing": "wrong", "reason": "The same name on the same lines did not hide the fault in the work of the classmate.", "resolvedBy": "" },
+    { "answer": "C", "argument": "People tend to trust the output of a tool and to question the work of a peer.", "assumptions": ["The beginner knows the source of the code"], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only cause that differs between the two cases.", "resolvedBy": "" },
+    { "answer": "D", "argument": "A beginner can fail to follow code with a sort and an index.", "assumptions": ["The lines exceed the skill of the beginner"], "contradictsScenario": true, "standing": "wrong", "reason": "The beginner understood these three lines before.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [
+    { "word": "most likely", "decidedBy": "The one difference between the AI case and the classmate case", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "answers",
+      "category": "distractor-quality",
+      "severity": "major",
+      "explanation": "The last sentence, \"The beginner saw that fault at once\", shows that the beginner knows the middle value and can read the lines. A and D fall at once, and only B stays tempting.",
+      "recommendation": "Replace A or D with a cause that also differs between the two cases, or that sounds as if it does, for example that the beginner forgot the lesson after a week."
+    }
+  ],
+  "verdict": "reword"
+}

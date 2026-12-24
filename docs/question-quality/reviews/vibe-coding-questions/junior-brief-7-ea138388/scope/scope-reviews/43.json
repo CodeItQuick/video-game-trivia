@@ -1,0 +1,100 @@
+{
+  "questionKey": "x+g8R1tKO+GV",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Office staff with no web experience.",
+      "inEvidence": "Twelve novices, and non-technical users in a 2026 study.",
+      "standing": "match",
+      "explanation": "Staff without web experience are novices in a site generator.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "An AI tool makes a full site, and the staff then manage it alone.",
+      "inEvidence": "Novices in an AI full-site generator move from onboarding to customization.",
+      "standing": "match",
+      "explanation": "A rule for one room is a change to a generated site. The claim does not list its customization tasks, but the rule is a fair example of one.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The risk that the staff get stuck.",
+      "inEvidence": "Task completion fell to 67 and then 33 percent, and non-technical users were blocked past prototyping.",
+      "standing": "match",
+      "explanation": "\"Get stuck\" is a plain form of a task that is not completed or a user who is blocked.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "The later change shows more of the risk than setup or generation does.",
+      "inEvidence": "Novices finish onboarding but fail more as the work moves to customization.",
+      "standing": "match",
+      "explanation": "The wrong answer about setup steps is the onboarding that novices finish, and the correct answer is in the stage where they fail.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The hotel tests its own staff on its own candidate tool.",
+      "inEvidence": "Twelve novices with Wix ADI in 2025.",
+      "standing": "match",
+      "explanation": "The small sample and the single tool do not mislead the player, because the answer is a trial and not a predicted failure rate.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "\"Tells the hotel most about the risk\".",
+      "inEvidence": "Moderate grade.",
+      "standing": "match",
+      "explanation": "The question speaks of a risk and ranks four trial tasks. It does not say that the staff will fail.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "observational",
+    "basis": "\"Twelve novices with Wix ADI and eye tracking in 2025, with a 2026 mixed-methods study\": completion was measured in one tool, and no assigned conditions are named."
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "A trial task that shows a risk.",
+      "inEvidence": "Completion was lower in later stages.",
+      "severity": "none",
+      "explanation": "The question gives no reason for the difficulty and predicts no effect of a change.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "The staff of one hotel, with an open trial result.",
+      "inEvidence": "Completion rates across twelve novices.",
+      "severity": "none",
+      "explanation": "The trial finds out what these staff can do. The group rate is not placed on them.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "\"The risk that the staff get stuck later\".",
+      "inEvidence": "Completion of 67 and then 33 percent.",
+      "severity": "none",
+      "explanation": "\"Risk\" keeps the result uncertain, as the partial completion rates do.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "No failure is explained.",
+      "inEvidence": "Rates by stage of work.",
+      "severity": "none",
+      "explanation": "The question looks forward to a purchase and does not explain a past fault.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "An unnamed AI site generator for a hotel.",
+      "inEvidence": "Wix ADI, plus a second study of non-technical users.",
+      "severity": "none",
+      "explanation": "The product is of the same kind, and the answer tests the actual product instead of assuming the Wix ADI result.",
+      "suggestedFix": ""
+    }
+  ]
+}

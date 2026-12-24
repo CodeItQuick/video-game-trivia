@@ -1,0 +1,97 @@
+{
+  "questionKey": "F4Sh/vVYzJ5/",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "A person who knows the bonus rules but cannot read code.",
+      "inEvidence": "'People' who check AI-generated data analysis, in four small studies, and business users in a survey.",
+      "standing": "match",
+      "explanation": "A business person who checks a generated calculation is a case of the people in the claim. The claim does not limit the benefit to people who read code.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "AI code calculates bonuses from a sheet of sales, and some results look too high.",
+      "inEvidence": "AI-generated data analysis, compared between visible steps and a chat reply with raw code.",
+      "standing": "match",
+      "explanation": "A calculation over a sheet is data analysis, and the person has raw code that does not help. That is the baseline of the studies.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The output helps to find where the calculation goes wrong.",
+      "inEvidence": "Decomposition, helper columns and visual traces 'made errors easier to find'.",
+      "standing": "match",
+      "explanation": "Extra columns with intermediate values are helper columns, and the measure in both is how errors are found.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Visible intermediate values help the search for the error.",
+      "inEvidence": "Visible steps help people check the analysis.",
+      "standing": "match",
+      "explanation": "The effect goes the same way.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "No limit is named.",
+      "inEvidence": "Research prototypes, small samples, and step formatting that helped business users 'only partly'.",
+      "standing": "match",
+      "explanation": "The question asks which output to request and does not promise success. A partial benefit still supports the request for the columns.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "The columns are the output to ask for 'to find' the error.",
+      "inEvidence": "Moderate grade, errors 'easier to find'.",
+      "standing": "match",
+      "explanation": "'To find' states the purpose of the request and not a guaranteed result.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": { "kind": "mixed", "basis": "Four small within-subjects studies from 2023 to 2025, and a 2025 survey" },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The columns help to locate the error.",
+      "inEvidence": "Within-subjects studies in which the formats 'made errors easier to find'.",
+      "severity": "none",
+      "explanation": "The studies compared the formats with the same participants, so the design supports the effect.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "One person selects an output.",
+      "inEvidence": "Results for groups of 12 to 24 people.",
+      "severity": "none",
+      "explanation": "The question does not say that this person will find the error.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "Which output to ask for.",
+      "inEvidence": "Errors were easier to find.",
+      "severity": "none",
+      "explanation": "The question gives a choice of the best aid and states no certain result.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The cause of the high bonuses stays open.",
+      "inEvidence": "No benchmark difference is used.",
+      "severity": "none",
+      "explanation": "The question asks how to look for the fault and does not name it.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "'An AI tool' that is not named.",
+      "inEvidence": "Several research prototypes with different code generators, not commercial builders.",
+      "severity": "none",
+      "explanation": "The person asks for the columns in the output, so the advice does not depend on a feature of a prototype.",
+      "suggestedFix": ""
+    }
+  ]
+}

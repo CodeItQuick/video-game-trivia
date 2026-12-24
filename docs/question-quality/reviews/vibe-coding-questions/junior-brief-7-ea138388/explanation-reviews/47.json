@@ -1,0 +1,15 @@
+{
+  "explanationKey": "Rukfgplc4kUE",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "b",
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"A question about changes by hand asks for this difference directly\" supports the marked question.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "Prompts, faults, weeks and changes by hand are the four displayed subjects, and the quoted \"vibe coded\" comes from the setup.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It describes builders who do not inspect the code and builders who \"read the code and adapt it\", then connects changes by hand to that split.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A builder can \"find many faults in use\" and \"never open a file\", so a player who chose the question about faults sees that faults show up without contact with the code.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The spectrum is attributed to the three studies in the terms of the evidence. The advice starts with \"So ask\" and reads as a conclusion of the author.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It says that the three studies are qualitative and names their 2025 sources. The unnamed models do not change which question a player asks a colleague.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "\"Ask what a colleague did with the code\" is a direct action for work.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The aim, to learn who worked closely with the generated code, is in the setup. The builder who never opens a file is a general possibility, not a claim about either colleague.", "suggestedFix": "" }
+  ]
+}

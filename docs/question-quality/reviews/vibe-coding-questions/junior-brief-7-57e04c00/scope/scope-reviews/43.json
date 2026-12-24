@@ -1,0 +1,97 @@
+{
+  "questionKey": "JyFSzgmhFCpo",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Office staff with no web experience.",
+      "inEvidence": "Twelve novices, and non-technical users in a 2026 study.",
+      "standing": "match",
+      "explanation": "Staff without web experience are novices and non-technical users.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "An AI generator makes a complete site from a description, and the staff then manage it.",
+      "inEvidence": "'an AI full-site generator', with work that moves from onboarding to customization.",
+      "standing": "match",
+      "explanation": "The product type is the same, and the change to a special hotel rule is customization after the first generation.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The risk that the staff get stuck.",
+      "inEvidence": "Task completion fell to 67 and then 33 percent, and users were 'blocked past prototyping'.",
+      "standing": "match",
+      "explanation": "Failure to complete a task is a measure of a user who gets stuck.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "The customization task shows more of the risk than setup or first generation.",
+      "inEvidence": "Novices 'finish onboarding but fail more as the work moves to customization'.",
+      "standing": "match",
+      "explanation": "The wrong answers about setup and first generation are the early stage where novices succeed.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The tool is not Wix ADI by name.",
+      "inEvidence": "Twelve novices with one product, and a second study.",
+      "standing": "match",
+      "explanation": "The answer is a trial of the tool that the hotel wants to buy, so the hotel gets its own data and does not depend on the rates of one product.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "The task tells the hotel 'most about the risk'.",
+      "inEvidence": "Moderate grade from a small study and a second study.",
+      "standing": "match",
+      "explanation": "The question ranks trial tasks and does not say that the staff will fail.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": { "kind": "observational", "basis": "Twelve novices with Wix ADI and eye tracking in 2025, with a 2026 mixed-methods study; no words show assigned conditions" },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "Which trial task reveals the risk.",
+      "inEvidence": "Completion fell as the work moved to customization.",
+      "severity": "none",
+      "explanation": "The question uses the stage where failures were seen and states no reason for them.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "The staff of one hotel.",
+      "inEvidence": "Completion rates of a small group.",
+      "severity": "none",
+      "explanation": "The word 'risk' and the trial itself leave the result for this staff open.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "'the risk that the staff get stuck'",
+      "inEvidence": "A completion rate of 33 percent at the last stage.",
+      "severity": "none",
+      "explanation": "A risk is not a certainty.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "No failure occurred yet.",
+      "inEvidence": "Rates by stage of work.",
+      "severity": "none",
+      "explanation": "The question plans a test and explains no failed task.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "Another AI site generator in a business.",
+      "inEvidence": "Wix ADI with twelve novices, and non-technical users in a second study.",
+      "severity": "none",
+      "explanation": "The finding only selects what to test. The trial measures the actual tool and the actual staff, so no rate is carried over to them.",
+      "suggestedFix": ""
+    }
+  ]
+}

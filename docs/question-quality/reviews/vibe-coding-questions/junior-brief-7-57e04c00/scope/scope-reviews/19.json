@@ -1,0 +1,100 @@
+{
+  "questionKey": "gre5Ro9XFwX5",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Beginners who solve programming exercises with an AI assistant.",
+      "inEvidence": "\"Novices given an AI assistant\": 15 CS1 students, and students in a Replit study.",
+      "standing": "match",
+      "explanation": "Beginners with exercises are the same kind of people as students of a first programming course.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "They paste the full exercise, run the solution once, see output and hand it in.",
+      "inEvidence": "Novices \"often hand it the whole task and rarely verify the solution it returns\".",
+      "standing": "match",
+      "explanation": "The setup shows both studied habits. One run without a look at the result is an example of a missing verification.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The check of the results is missing, and a rule must address it.",
+      "inEvidence": "How rarely novices verify a returned solution.",
+      "standing": "match",
+      "explanation": "The question is about the measured habit. It asks which rule contains a check by the student, and it does not say that a study tested the rule.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "The missing step is the comparison by the beginner of the output with an expected result.",
+      "inEvidence": "The novice does not verify what the assistant returns.",
+      "standing": "match",
+      "explanation": "The answer puts the verification with the novice, where the claim finds it missing. The option with smaller parts addresses the other habit, the whole task.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "\"They often paste the full exercise\"",
+      "inEvidence": "\"about a third of cases pasting the full task\", a small group of 15 students.",
+      "standing": "match",
+      "explanation": "The setup describes the beginners of one mentor and not a rate for all beginners. The share of pasted tasks does not affect the answer.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "\"Which rule addresses the missing check\"",
+      "inEvidence": "Moderate grade.",
+      "standing": "match",
+      "explanation": "A rule that contains the check addresses its absence by its content. The question promises no better grades and no fewer errors.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "observational",
+    "basis": "\"15 CS1 students with ChatGPT in 2024, about a third of cases pasting the full task, and a 2025 Replit think-aloud study of students\""
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The rule \"addresses\" the missing check.",
+      "inEvidence": "Observed habits, with no test of a rule.",
+      "severity": "none",
+      "explanation": "The question matches a rule to a missing step and does not predict a measured effect.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "The habits of one group of beginners, given as facts of the scenario.",
+      "inEvidence": "Habits of novices as a group.",
+      "severity": "none",
+      "explanation": "The mentor saw these habits, so the question does not derive them from the group result.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "\"They often paste the full exercise\"",
+      "inEvidence": "\"often hand it the whole task and rarely verify\"",
+      "severity": "none",
+      "explanation": "The word \"often\" is the word of the claim, and the question does not say \"always\".",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "Several solutions were wrong, and the question does not ask why the assistant failed.",
+      "inEvidence": "Studies of student behavior, no benchmark.",
+      "severity": "none",
+      "explanation": "Only the missing check by the students is the subject.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "Beginners with exercises and an unnamed AI assistant.",
+      "inEvidence": "Students with ChatGPT and with Replit.",
+      "severity": "none",
+      "explanation": "The question stays with learners and does not move the finding to professionals.",
+      "suggestedFix": ""
+    }
+  ]
+}

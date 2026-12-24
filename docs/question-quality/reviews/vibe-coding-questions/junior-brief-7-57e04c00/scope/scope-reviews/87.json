@@ -1,0 +1,97 @@
+{
+  "questionKey": "ffgTzO5UJS4X",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "A notes website that an AI agent built.",
+      "inEvidence": "'Agents asked to build a website', and six app builder platforms.",
+      "standing": "match",
+      "explanation": "The website is a direct example of what the agents built.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "The site has smooth animations and a login that works in two browsers, but the note stays in one browser.",
+      "inEvidence": "'Fancy visual effects mask missing data processing and storage'.",
+      "standing": "match",
+      "explanation": "The login suggests that a part of the backend exists, so the site is not frontend only. The missing storage of notes behind a polished page is still the situation in the second half of the claim.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The notes never reach a server.",
+      "inEvidence": "Missing data processing and storage, found with frontend, backend and database tests.",
+      "standing": "match",
+      "explanation": "Notes that are not sent to a server are a concrete form of missing storage.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "The page looks complete, but the storage behind it is absent.",
+      "inEvidence": "The visible part is present, and the data part is missing.",
+      "standing": "match",
+      "explanation": "In both, the frontend is the part that exists and the data layer is the part that lacks.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "No year and no agent is named.",
+      "inEvidence": "'Models of 2026'.",
+      "standing": "match",
+      "explanation": "The symptom in the second browser points to the cause for any agent, so the year does not change the answer.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "'The most likely cause'.",
+      "inEvidence": "Agents 'tend to' omit the backend, at a moderate grade.",
+      "standing": "match",
+      "explanation": "A probable cause fits a tendency.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": { "kind": "benchmark", "basis": "'FullStack-Bench with frontend, backend and database tests, 2026, and six app builder platforms'" },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The empty list comes from notes that are not sent to a server.",
+      "inEvidence": "Agents leave out data storage.",
+      "severity": "none",
+      "explanation": "The link from absent storage to an empty list is how this site works, not a correlation that the question turns into a cause.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "The probable fault of one website.",
+      "inEvidence": "A tendency across websites.",
+      "severity": "none",
+      "explanation": "The word 'likely' keeps the statement about this site open.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "This agent left out the storage of notes.",
+      "inEvidence": "Agents 'tend to generate the frontend only'.",
+      "severity": "none",
+      "explanation": "The question does not say that agents always leave out the storage.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The cause of an empty list in one site.",
+      "inEvidence": "Benchmark results across many sites.",
+      "severity": "none",
+      "explanation": "The symptoms, a correct name and a note that only the first browser shows, carry the diagnosis, and the question asks for the most likely cause.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "One unnamed agent.",
+      "inEvidence": "Agents in a benchmark and six platforms.",
+      "severity": "none",
+      "explanation": "The evidence covers more than one tool, and the question speaks of one site only.",
+      "suggestedFix": ""
+    }
+  ]
+}

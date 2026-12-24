@@ -1,0 +1,13 @@
+{
+  "questionKey": "SKk+eTeO5bi8",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "Both objectives ask for a conclusion of the correct size: the team result limits the use of the general rank and does not prove that the rank is wrong. The player interprets two shown results, so evidence-interpretation fits.",
+  "flags": [
+    {
+      "kind": "no-knowledge",
+      "explanation": "The reviewer marked the question as answerable without knowledge. The setup contrasts \"general coding tasks\" with tasks in \"the robot control framework\" of the team. The correct answer is the only one limited to \"this team\", and the others claim a change in model A, an incorrect benchmark or \"most coding work\". A player can pick the narrowest claim by general reasoning.",
+      "suggestedFix": "Limit one or two wrong answers to this team or this framework also, so that the narrow scope of the correct answer does not show it."
+    }
+  ]
+}

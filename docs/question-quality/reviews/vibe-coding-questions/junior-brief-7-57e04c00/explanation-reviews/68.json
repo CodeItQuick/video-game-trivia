@@ -1,0 +1,15 @@
+{
+  "explanationKey": "YbIysyQKltQ9",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "b",
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "It credits the learner who \"names the delivery cost\" with the reflection, and says that the other messages \"give the judgement to the assistant\".", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The cause, the new plan and the comparison of code with plan are the three displayed wrong messages. \"The last one\" closes the count \"one ... one ... the last one\" and is identified by its content, so it does not point to a place on the screen.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It shows what makes the message reflective: the learner \"used the wrong total to find a gap in the plan, and then changed the plan\", which is one turn of \"plan, try, judge, change\".", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "The request for a better plan looks like doubt about the plan. The text says that this learner \"asks it for a new plan\" and so leaves the judgement to the assistant.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The analysis of the four messages is separate from \"A 2025 study observed 50 senior students\". The result matches the evidence, and the text denies a causal reading: \"not that reflection causes success\".", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "The year, the 50 senior students and the limit to a link are given. The other samples in the boundary do not change how a player recognizes reflection.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "A player learns to use a wrong result to examine the plan first, and learns that a request for the cause or for a new plan is a sign of reactive use.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup gives the plan, the totals 12 and 10, and the mentor who looks for reflection. The delivery cost is in the displayed message, so the explanation is not the first place that gives it.", "suggestedFix": "" }
+  ]
+}

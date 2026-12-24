@@ -1,0 +1,13 @@
+{
+  "questionKey": "rVTPghmt/6yz",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "Both objectives ask for the comparison that isolates the test rule from other differences between models. The setup shows a correlation and the player picks the comparison that decides, which fits evidence interpretation.",
+  "flags": [
+    {
+      "kind": "no-knowledge",
+      "explanation": "The question is about the effect of a rule, and only one answer has \"once with the rule and once without it\". A player who knows the general idea of a controlled comparison needs nothing about AI models or tests.",
+      "suggestedFix": "Give a wrong answer that also has runs with and without the rule but changes a second factor, such as the model, so that the player must see why model strength matters."
+    }
+  ]
+}

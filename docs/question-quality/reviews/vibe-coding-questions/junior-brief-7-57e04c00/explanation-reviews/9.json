@@ -1,0 +1,15 @@
+{
+  "explanationKey": "qncZO0kGXJQ4",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "b",
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "'The list does one narrow job, as the app that counts supplies does' supports the wheelchair repair list, and each other project is described as wider or riskier.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It speaks of the list, the supply app, the record system in a small ward, the shared login page and the chat page, which are all displayed. It uses no letter or position.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "The reason is the match in scope: one narrow job, like the reported app, and 'The reports do not show the same for wider work'.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "The login page is tempting because it is one page. The text meets that thought: it 'looks small, but it must work with each app and protect all of them'.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The finding is marked with 'In 2026 case reports', and the advice starts with 'So treat the list as a trial'. The claim of 'minutes or hours' agrees with the under 10 minutes and about 13 hours in the evidence.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It gives the year, the type of source, the self-evaluation ('The builders judged their own tools') and the silence on 'long-term upkeep'. The model version changes nothing for the player.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns to start with a narrow tool, to 'let another person check it' and to 'decide who maintains it'.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The little coding experience, the supply app and the small ward are in the setup or the answers. The scope of a login page or a record system is subject knowledge.", "suggestedFix": "" }
+  ]
+}

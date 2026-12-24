@@ -1,0 +1,7 @@
+{
+  "questionKey": "8Jv09RiSUobf",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "Both give the direction of the work to the person when a loop with AI instructions gets worse. The reviewer adds the search for the weak role, which is the step before the same choice. The setup clears the scores and the coding model, but the player must still know that a second or a larger chat model does not repair the instructions.",
+  "flags": []
+}

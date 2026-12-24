@@ -1,0 +1,15 @@
+{
+  "explanationKey": "7xpVC9nmwW2c",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "e",
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "'The button removes the step, so it fits the wish to create software without coding skill' supports the publish button directly.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The files, the button, the lesson, the comments and the code editor are all on the screen of the player. The novice programmers are introduced as a finding of the survey, not as a part of the scenario.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It names the obstacle that remains: files must go on a server, 'and that step needs technical skill'. The button takes that obstacle away.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "Comments in simple words seem friendly to a person who does not program. The text says that they 'explain the code' and suit novices who came 'for learning and experimentation', which is a different reason.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "'The survey asked why people use such tools, and it did not test these additions' separates the reported motives from the design conclusion.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It dates the survey to 2026 and says that the survey covered motives only. The separate literature review in the boundary does not change the choice.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns to remove the technical step that still blocks the user, and to 'offer the button to a few people first' and count who publishes.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup already says that the tool 'gives the user the files' and that the users want software without coding skill. The need for a server is subject knowledge.", "suggestedFix": "" }
+  ]
+}

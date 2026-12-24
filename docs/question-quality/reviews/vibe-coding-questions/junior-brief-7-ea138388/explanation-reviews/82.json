@@ -1,0 +1,15 @@
+{
+  "explanationKey": "3vWSM9qElLNr",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "b",
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"Expect faults in the generated parts too\" is the marked answer, and the study results point the same way.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The mouse click, the changed colors and the generated parts are all in the displayed words. The 84 percent and the 88 developers are presented as study results, not as facts about the colleague's site.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It gives the mechanism: \"A click with a mouse does not show what a person hears from a screen reader\". It then shows that generated sites often have such faults.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A player who trusted the working links and forms reads that a mouse click does not show what a screen reader user hears, so the manual test does not support a clean result.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The results have their own sentences with \"In 2024\" and \"In 2026\", and they match the claim. The conclusion is marked by \"These results do not prove a fault in this one site, so do the check\".", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It names ChatGPT, the years 2024 and 2026, the 88 developers and the 20 professional developers. It omits that only three website builders were tested, but the advice to do the check stays the same with that fact.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns to expect faults in a generated site that works with a mouse, and to \"do the check\".", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The AI builder, the colors changed by hand, the click test and the absent accessibility check are all in the setup. The explanation adds only subject knowledge and findings.", "suggestedFix": "" }
+  ]
+}

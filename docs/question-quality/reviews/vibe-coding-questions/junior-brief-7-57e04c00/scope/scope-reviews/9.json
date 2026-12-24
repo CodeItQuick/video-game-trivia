@@ -1,0 +1,100 @@
+{
+  "questionKey": "zDDLtvf5HN+o",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "A clinician, then a nurse, both with little coding experience, who build with an AI tool.",
+      "inEvidence": "\"Domain experts with little or no coding experience\", with a clinical inventory app as one case.",
+      "standing": "match",
+      "explanation": "A nurse with little coding experience is a domain expert of the kind that the claim names.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "A first trial of two days with the same tool, for a small list of wheelchairs that need repair.",
+      "inEvidence": "Single-purpose tools with a \"narrow scope\", one of them a clinical inventory app built in about 13 hours.",
+      "standing": "match",
+      "explanation": "The wheelchair list is a single-purpose inventory tool, so it stays in the situation of the case report. The time of two days is close to the reported effort.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The app met its eight requirements after about 13 hours, and a similar project fits the report.",
+      "inEvidence": "\"a clinical inventory app meeting all eight requirements in about 13 hours\"",
+      "standing": "match",
+      "explanation": "The setup repeats the measured result, and the answer asks only for the project that is most like it.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "A narrow tool is the project that the report supports. A record system, a login page and a medicine chat are not.",
+      "inEvidence": "The success is for \"single-purpose tools\" with a \"narrow scope\".",
+      "standing": "match",
+      "explanation": "The answer points to the narrow tool, as the claim does. No wrong answer is a case that the claim reports.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The clinician \"reported\" the result, and the nurse does a \"first trial\".",
+      "inEvidence": "\"Self-evaluated, narrow scope, and silent on long-term upkeep\"",
+      "standing": "match",
+      "explanation": "The word \"reported\" shows the self-evaluation, and the answer applies the narrow scope. The question makes no statement about long-term use.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "Asks which project \"fits this report best\".",
+      "inEvidence": "Moderate grade, case reports written by the builders.",
+      "standing": "match",
+      "explanation": "The question asks for a fit with one report and does not promise that the nurse succeeds.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "observational",
+    "basis": "\"2026 case reports written by the builders\", \"Self-evaluated\""
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "An AI tool wrote the code, and the clinician reported a complete app.",
+      "inEvidence": "Case reports that describe what the builders made and in what time.",
+      "severity": "none",
+      "explanation": "The setup tells the events of the report and does not claim an effect of the tool.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "The nurse needs a suitable first trial.",
+      "inEvidence": "Single cases of domain experts who built narrow tools.",
+      "severity": "none",
+      "explanation": "The question asks for the best fit and does not say that the nurse will get the same result.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "\"fits this report best\"",
+      "inEvidence": "Domain experts \"can build\" such tools.",
+      "severity": "none",
+      "explanation": "The question ranks projects and does not state that such a project always works.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "No failure is explained.",
+      "inEvidence": "The claim is not a comparison of systems across tasks.",
+      "severity": "none",
+      "explanation": "The question selects a project and gives no cause for a failed task.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "The nurse uses \"the same tool\" for another small inventory list.",
+      "inEvidence": "Case reports, one with Claude Code on Claude Sonnet 4.6, narrow scope.",
+      "severity": "none",
+      "explanation": "The tool stays the same and the project is of the same kind, so the finding is not moved to other tools or to large products.",
+      "suggestedFix": ""
+    }
+  ]
+}

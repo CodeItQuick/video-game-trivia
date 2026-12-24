@@ -1,0 +1,94 @@
+{
+  "questionKey": "WeOlbjA+PDeQ",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A team made the main screens of an expense app fast, with sample data. Which of the four remaining two-day jobs will probably overrun?",
+  "inferredObjective": "The player knows that fast screen generation does not predict the effort for integration with real company systems.",
+  "givenInformation": [
+    "The main screens took two days of vibe coding.",
+    "The screens use sample data, and users like them.",
+    "Four jobs remain before the first production release.",
+    "The plan gives each job two days."
+  ],
+  "explanationOnly": [
+    "Integration work depends on access, approvals, security reviews and the owners of other systems.",
+    "A prototype with sample data hides the backend work."
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "Payroll and company sign-in are two outside systems with real data, access rights and security checks. The other jobs are screen work, which this team already does fast.",
+  "confidence": 0.97,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    {
+      "text": "Integration with payroll and sign-in needs credentials, real data mapping and work with other teams.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "No connection to these systems exists yet, because the screens use sample data.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "Ten users give comments that conflict, and each change can start a new round.",
+      "assumptions": ["The comments ask for large changes"],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "Users already like the screens, and small changes to screens are fast with this method.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "Twelve screens can be more than the main ones, which already used two days.",
+      "assumptions": ["The remaining screens are as hard as the main screens"],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "The team has a pattern to repeat, and the tool generates similar screens fast. An overrun here is smaller and less certain.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "The team controls neither system. Access, test accounts, error cases and a security review each take days.",
+      "assumptions": ["The company systems have normal access controls"],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It is the only job that leaves the sample data behind and depends on systems and people outside the team.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "Responsive layouts for tables and forms need tests on many devices.",
+      "assumptions": ["The generated screens have fixed layouts"],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Layout changes are common work for these tools, and the team can see and correct the result at once.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [
+    {
+      "word": "most likely",
+      "decidedBy": "The risk that the real effort is more than the two days of the plan.",
+      "isStated": true,
+      "changesAnswer": false,
+      "resolvedBy": ""
+    },
+    {
+      "word": "more than",
+      "decidedBy": "The limit of two days for each job in the plan.",
+      "isStated": true,
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [],
+  "verdict": "keep"
+}

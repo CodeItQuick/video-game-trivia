@@ -1,0 +1,15 @@
+{
+  "explanationKey": "u2abvA7su8MM",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "e",
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"It extends code that already holds faults, and new code that depends on a fault can fail too\" is the marked effect.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "Learning, more time and repair are the displayed wrong answers, and the app with faults is the one in the setup. ViBench is a finding in support.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It gives the mechanism, the dependence of new code on faulty code, and a measured decline for seven of nine models.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "To the player who expects repairs it says that \"a request for a feature does not ask for that\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The finding has its source, \"ViBench tested this in 2026\", and matches the evidence. The advice to test and repair comes at the end, after the argument about repair, and does not read as a benchmark result.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It gives the benchmark, the year 2026 and the nine models, and it says that two of them did not decline by the count \"seven of the nine\". The number of artifacts changes nothing for the player.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "\"Test the current version, and repair it before you add the next feature\" is a clear action.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup says that 8 of 10 workflows work, so the player knows that faults exist, and that the same model adds the features.", "suggestedFix": "" }
+  ]
+}

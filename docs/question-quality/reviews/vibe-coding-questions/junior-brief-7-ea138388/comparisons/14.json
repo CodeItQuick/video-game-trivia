@@ -1,0 +1,13 @@
+{
+  "questionKey": "1ge2xMDZudA8",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "The written objective chooses a setting that lowers the number of interruptions. The reviewer names the same choice as the control that acts on suggestions that arrive unasked. The player picks a setting for a case, so practical application fits.",
+  "flags": [
+    {
+      "kind": "no-knowledge",
+      "explanation": "The colleague states the cause: \"A new suggestion starts at almost each pause.\" Only one answer changes when a suggestion starts, \"after the programmer requests one\". A person who matches the complaint with the answers needs no knowledge of screen readers or of AI assistants.",
+      "suggestedFix": "Let the complaint give the effect and not the trigger, for example that the colleague loses the place in the code because of the speech. Then the player must know that unrequested suggestions cause it."
+    }
+  ]
+}

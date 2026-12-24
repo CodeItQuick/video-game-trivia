@@ -1,0 +1,36 @@
+{
+  "questionKey": "6Su5UiFOzvEG",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A generated service gets slower day by day, and a restart makes it fast again for a time. What causes this pattern?",
+  "inferredObjective": "The player diagnoses a memory leak from gradual decline plus recovery after a restart.",
+  "givenInformation": [
+    "The service passed its functional tests",
+    "Replies become slower each day in production",
+    "A restart of the service makes replies fast again",
+    "The slowdown then returns"
+  ],
+  "explanationOnly": ["The functional tests passed, which explains why the fault was not found earlier"],
+  "selectedAnswer": "D",
+  "selectedReason": "A restart clears the memory of the process and leaves the database, the code and the server size unchanged. Only data that collects in memory grows by the day and disappears with a restart.",
+  "confidence": 0.98,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    { "text": "A restart of the service clears its memory", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The database rows stay after a restart of the service", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "More rows make queries without an index slower each day, which gives the gradual decline.", "assumptions": ["The restart also empties the tables"], "contradictsScenario": true, "standing": "wrong", "reason": "The rows remain after a restart, so replies do not become fast again.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Generated code often works but is inefficient, and functional tests do not measure speed.", "assumptions": ["The cost of the method grows over time"], "contradictsScenario": true, "standing": "wrong", "reason": "A slow method is slow from the first request, also directly after a restart.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Too little capacity makes requests wait, and a restart drops the queue for a short time.", "assumptions": ["Requests pile up for days"], "contradictsScenario": false, "standing": "edge-case", "reason": "Overload follows the number of users during the day. It does not normally build up over days and go away with a restart.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Data that is never released fills the memory, the process slows down, and a restart gives it a clean start.", "assumptions": [], "contradictsScenario": false, "standing": "defensible", "reason": "It accounts for the slow growth, the recovery and the return of the fault.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [
+    { "word": "most likely", "decidedBy": "Which cause fits the daily growth and the recovery after a restart", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [],
+  "verdict": "keep"
+}

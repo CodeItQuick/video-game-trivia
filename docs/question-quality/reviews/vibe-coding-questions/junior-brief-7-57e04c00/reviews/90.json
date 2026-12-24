@@ -1,0 +1,49 @@
+{
+  "questionKey": "HpApBpmSLOkT",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "An AI rewrote discount code that must behave as before, and only the AI checked it. Which additional item proves most that the discounts did not change?",
+  "inferredObjective": "The player can prefer evidence from a source outside the assistant, here known old results, over claims and tests by the assistant itself.",
+  "givenInformation": [
+    "The rewrite must keep the discounts the same",
+    "No person read the code or looked at its output",
+    "The assistant checked its own work and calls it correct"
+  ],
+  "explanationOnly": [
+    "Tests by the author of the code can repeat the misunderstanding of the author",
+    "A type checker and a linter do not check business rules"
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "The paid totals come from before the rewrite and do not depend on the assistant. Equal totals show directly that the discounts stayed the same for real cases.",
+  "confidence": 0.94,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    { "text": "The paid totals are correct and come from the old code.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The three old invoices contain discounts, because the record is offered as evidence about discounts.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The assistant wrote the twelve tests from its own understanding, without the old results.", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The strongest evidence is the one that covers the most cases, and twelve is more than three.", "answer": "C", "removedByText": true, "resolvedBy": "The setup stresses that only the assistant checked the work, and answer C says that the assistant wrote the tests." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "A line-by-line account lets a reviewer find a wrong change.", "assumptions": ["The account describes the code truthfully", "A person compares it with the code"], "contradictsScenario": false, "standing": "wrong", "reason": "It is one more statement from the same source and shows no result of the code.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Real invoices with known amounts show if the new code gives the old result.", "assumptions": ["The invoices use the discount rules"], "contradictsScenario": false, "standing": "defensible", "reason": "It compares output with an independent reference, and the requirement is exactly that the output stays the same.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Twelve tests execute the code and can reach more rules than three invoices.", "assumptions": ["The expected values in the tests are right"], "contradictsScenario": false, "standing": "wrong", "reason": "The assistant chose the expected values. If it misread a rule, the code and the tests agree on the same mistake.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Neutral tools, not the assistant, made this report.", "assumptions": ["A discount fault appears as a type or style fault"], "contradictsScenario": false, "standing": "wrong", "reason": "These tools do not calculate an invoice, so a wrong percentage passes both.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [
+    { "word": "strongest", "decidedBy": "Independence from the assistant, together with a direct look at the discount results", "isStated": false, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": ["extra record"],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "answer B",
+      "category": "sufficient-information",
+      "severity": "minor",
+      "explanation": "\"Three old invoices\" does not say that these invoices had a discount. The context implies it, but a strict player can object that invoices without a discount prove nothing.",
+      "recommendation": "Write \"three old discounted invoices\"."
+    }
+  ],
+  "verdict": "keep"
+}

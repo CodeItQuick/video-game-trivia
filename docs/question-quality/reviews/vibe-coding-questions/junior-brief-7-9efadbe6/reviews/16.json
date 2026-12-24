@@ -1,0 +1,112 @@
+{
+  "questionKey": "VKiqwbl2s2Pd",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A generated card game worked in a short first session. How do you spend ten more minutes to get the best chance of a rule that the game implements differently from the specification?",
+  "inferredObjective": "The player directs limited manual test time at behavior that the first session did not reach, such as the end of the game and the score.",
+  "givenInformation": [
+    "An AI model wrote a card game for two players from a written specification.",
+    "You played for five minutes.",
+    "The game started, dealt the cards and accepted each move.",
+    "Ten minutes remain to look for differences from the specification."
+  ],
+  "explanationOnly": [],
+  "selectedAnswer": "A",
+  "selectedReason": "The setup lists the start, the deal and the moves as seen, and it names no end. The end holds rules for the last move, the score and the winner, so an untested part gives the best chance of a difference.",
+  "confidence": 0.9,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    {
+      "text": "The first five minutes did not reach the end of a game.",
+      "kind": "missing",
+      "changesAnswer": true,
+      "resolvedBy": "A statement in the setup of how far the first session went."
+    },
+    {
+      "text": "The tester can put the game in a state near its end within ten minutes.",
+      "kind": "missing",
+      "changesAnswer": false,
+      "resolvedBy": "A statement that the game can start from a chosen position."
+    },
+    {
+      "text": "Faults are more likely in behavior that nobody exercised yet.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The five minutes covered one or more complete short games, and all of it worked.",
+      "answer": "C",
+      "removedByText": false,
+      "resolvedBy": "A statement that the session stopped before the end of the game."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "The end of a game combines the last move, the score and the winner, and the first session showed none of them.",
+      "assumptions": ["The first session stopped before the end."],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "The list of observed behavior contains no end, so this use reaches the largest group of unseen rules.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "The model can compare all the code with all the rules faster than a person can play.",
+      "assumptions": ["The model reports its own errors reliably."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "The author of the code often repeats its own misreading of a rule, and its answer is a claim and not an observation of the game.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "Other cards can trigger special rules that the first hand did not contain.",
+      "assumptions": ["The rules that differ depend on particular cards early in the game."],
+      "contradictsScenario": false,
+      "standing": "edge-case",
+      "reason": "It repeats the phase that already worked. It wins only when the first session already covered the end.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "Browsers differ, and a game that works in one can fail in another.",
+      "assumptions": ["The specification has rules for browser support."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "The start of the game already worked, and another browser rarely changes the rules of a card game.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [
+    {
+      "word": "most likely",
+      "decidedBy": "The amount of specified behavior that the ten minutes reach for the first time.",
+      "isStated": false,
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "secondReadWords": ["Set up the last moves"],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "setup",
+      "category": "sufficient-information",
+      "severity": "major",
+      "explanation": "\"You played it for five minutes\" does not say if you reached the end of a game. A short card game can finish in five minutes. If it did, answer A repeats seen behavior and answer C becomes the better use.",
+      "recommendation": "Say how far the session went, for example that you stopped in the middle of the first game."
+    },
+    {
+      "part": "answer A",
+      "category": "comprehension",
+      "severity": "major",
+      "explanation": "\"Set up the last moves\" needs a second read. It can mean that you play quickly to the end, or that you put the game in a prepared position near its end.",
+      "recommendation": "Name the action plainly, for example that you start from a position near the end and finish the game."
+    }
+  ],
+  "verdict": "reword"
+}

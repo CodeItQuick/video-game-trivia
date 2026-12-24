@@ -1,0 +1,15 @@
+{
+  "explanationKey": "EWKme3jtM5OA",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "b",
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"They clarified their intent and did not trace the code or the failing tests\" shows that tracing is the step that beginners leave out, which is the marked hint.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "\"More detail, forgotten cases and clearer words\" matches the three displayed wrong answers by their content, with no letter or position.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "The teacher wants a step that most beginners do not take. The explanation shows from the course study that students with failed prompts did not trace the code.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A player who chose the forgotten cases reads that this is \"work on the request, so most beginners already do them without a hint\". That is exactly why the hint misses the wish of the teacher.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The study behavior stands in its own sentences, the conclusion follows after \"so\", and \"They did not test this hint\" separates the advice from the results.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It names the populations (120 beginning coders, more than 900 students in a first course) and the models (\"a code model of 2023 and GPT-4o mini\"). The absence of improvement in prompting during the study does not change the choice of the hint.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "A player learns to direct beginners to the code and the failed test, and to \"measure if it helps your students\".", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup gives the course, the failed test and the wish for a step that beginners do not take. What beginners usually do is a research finding and not a fact of the scenario.", "suggestedFix": "" }
+  ]
+}

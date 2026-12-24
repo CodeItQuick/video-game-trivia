@@ -1,0 +1,100 @@
+{
+  "questionKey": "dkVbCkf86XWk",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Two colleagues who say that they vibe coded a tool.",
+      "inEvidence": "Builders in sessions, videos, interviews and forum posts about vibe coding.",
+      "standing": "match",
+      "explanation": "People who describe their own work as vibe coding are the group that the studies looked at.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "The label \"vibe coded\" is known, but the way of work behind it is not.",
+      "inEvidence": "Vibe coding is \"a spectrum of practice, not one practice\".",
+      "standing": "match",
+      "explanation": "The handover of a tool is an added detail. The label hides different practices, as the claim says.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "Changes by hand show who studied the code, and through that \"who can explain the code to you\".",
+      "inEvidence": "Whether builders inspect, read and adapt the generated code.",
+      "standing": "wider",
+      "explanation": "The claim puts \"read and adapt\" together, so a question about own changes separates the two practices. It does not report that builders who adapted the code could explain it. That fact is missing, and the setup makes it the purpose of the question.",
+      "suggestedFix": "Replace \"You want to know who can explain the code to you\" with \"You want to know who worked closely with the code\"."
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "A builder who changed parts of the code is the one who studied it.",
+      "inEvidence": "One end does not inspect the code, and the other end reads and adapts it.",
+      "standing": "match",
+      "explanation": "Adaptation sits at the same end of the spectrum as reading, and reliance on the AI sits at the other end.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "No tool or model is named as relevant for the answer.",
+      "inEvidence": "Qualitative studies of 2025, with models that are not named in the abstracts.",
+      "standing": "match",
+      "explanation": "The unknown models do not change which practice a builder followed, and the question gives no share of builders for each practice.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "The question asks which of four questions \"best separates\" the builders.",
+      "inEvidence": "Moderate grade from three qualitative studies.",
+      "standing": "match",
+      "explanation": "\"Best\" is a comparison between the options and does not promise a perfect separation.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "observational",
+    "basis": "\"Three qualitative studies of 2025 sessions, videos, interviews and forum posts\""
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "Changes by hand are a sign that a builder studied the code.",
+      "inEvidence": "Reading and adapting occur together in some builders.",
+      "severity": "none",
+      "explanation": "The question uses the changes as a signal to \"separate\" builders and does not say that they cause understanding.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "The player asks each colleague and does not assume a practice for either one.",
+      "inEvidence": "Practice differs between builders.",
+      "severity": "none",
+      "explanation": "The variation in the group is the reason to ask the single person.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "\"Vibe coders differ in how closely they look at the generated code.\"",
+      "inEvidence": "\"Some builders\" do not inspect, \"while others\" do.",
+      "severity": "none",
+      "explanation": "The setup states variation, not a frequency or a rule for all.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "No failure of a system is explained.",
+      "inEvidence": "Descriptions of practice.",
+      "severity": "none",
+      "explanation": "The scenario contains no failed task.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "Colleagues at work who built a tool.",
+      "inEvidence": "Builders from several kinds of sources, with no limit to students or to one tool.",
+      "severity": "none",
+      "explanation": "The question carries over only that practices vary, which the claim states for vibe coding as a whole.",
+      "suggestedFix": ""
+    }
+  ]
+}

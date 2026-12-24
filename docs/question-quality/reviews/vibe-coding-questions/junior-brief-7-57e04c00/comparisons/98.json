@@ -1,0 +1,7 @@
+{
+  "questionKey": "KvDzmWHu3js1",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "Both objectives ask for the diagnosis of a missing shared backend from data that follows the device. The answers are causes, and the demo on one laptop and the split between phones separate them, so diagnosis fits. The player needs to know that a browser can store data on one device, as the author expects.",
+  "flags": []
+}

@@ -1,0 +1,13 @@
+{
+  "questionKey": "DfPgevOrqGmd",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "Both objectives trace a high confidence score back to trust in the AI tool and not to the quality of the check. The reviewer adds the consequence for the review gate, which is a wider statement of the same concept. The player goes from a symptom to its cause, so diagnosis fits.",
+  "flags": [
+    {
+      "kind": "no-knowledge",
+      "explanation": "The question asks for the most likely reason of a high confidence score, and the key says that the author \"felt sure of the script\", which almost repeats a high score. The others need a lie (\"hid it\") or a mix-up (\"an older version\", \"the research idea\"). A player can remove these unusual events by general reasoning.",
+      "suggestedFix": "Remove \"and felt sure of the script\" from the key, and replace the lie with an ordinary cause of confidence, such as long experience with such scripts, together with a fact in the setup that does not fit it."
+    }
+  ]
+}

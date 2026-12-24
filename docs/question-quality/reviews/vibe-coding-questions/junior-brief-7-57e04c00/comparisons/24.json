@@ -1,0 +1,7 @@
+{
+  "questionKey": "l5FPUnsvA7qa",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "Both objectives say that the first version is only a part of the session, so a faster first version does not halve the total. The reviewer adds that repair requests are the large remaining part, which is the cause that the written diagnosis looks for. The answers are causes, so diagnosis fits.",
+  "flags": []
+}

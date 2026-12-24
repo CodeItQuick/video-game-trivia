@@ -1,0 +1,36 @@
+{
+  "questionKey": "IZmOFV8vOoLz",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "The web app container and the database container build and show \"running\". Which single check gives the strongest evidence that users can use the app?",
+  "inferredObjective": "The player knows that a running container is not a working app, and checks the full path from the page to the database.",
+  "givenInformation": [
+    "An AI model wrote the container files for the app and its database",
+    "Both containers build without an error",
+    "The platform shows \"running\" for both",
+    "The release is tomorrow"
+  ],
+  "explanationOnly": [],
+  "selectedAnswer": "A",
+  "selectedReason": "A page with data from the database proves that the app answers, that the network path is open and that the connection settings work. The status shows only that the processes are alive.",
+  "confidence": 0.97,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "The status \"running\" does not test the connection between the containers", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The page is opened in the deployed app", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "It does what a user does, and it exercises both containers and the link between them.", "assumptions": [], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only check that observes the app at work and not its files, build or status.", "resolvedBy": "" },
+    { "answer": "B", "argument": "A clean build finds files that exist only on the first computer.", "assumptions": ["The main risk is a build that cannot be repeated"], "contradictsScenario": false, "standing": "wrong", "reason": "A second successful build still does not show that the app answers or reaches its database.", "resolvedBy": "" },
+    { "answer": "C", "argument": "A restart shows that the containers come up again after an interruption.", "assumptions": ["The status reflects the health of the app"], "contradictsScenario": false, "standing": "wrong", "reason": "It reads the same shallow signal a second time.", "resolvedBy": "" },
+    { "answer": "D", "argument": "A second model can see a wrong port or an exposed password in the files.", "assumptions": ["The review finds each real fault"], "contradictsScenario": false, "standing": "wrong", "reason": "A review gives an opinion on the files and no evidence from the deployed app.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [
+    { "word": "best", "decidedBy": "How directly the check shows that users can use the app", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [],
+  "verdict": "keep"
+}

@@ -1,0 +1,13 @@
+{
+  "questionKey": "m/VwqI5+dWix",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "Both objectives say that two unread scripts are separated by inputs on which their outputs differ, and that unusual inputs are the place to look. The answers are next steps, so practical application fits.",
+  "flags": [
+    {
+      "kind": "no-knowledge",
+      "explanation": "The setup says that both scripts \"give the same correct output\" and the question asks which one to prefer. Only one answer says \"until the outputs differ\", so general reasoning about a choice between equal things selects it. \"Many more rows like the first ten\" announces its own weakness.",
+      "suggestedFix": "Remove \"until the outputs differ\" from the marked answer and \"like the first ten\" from the wrong one, so that the player must know which rows can separate the scripts."
+    }
+  ]
+}

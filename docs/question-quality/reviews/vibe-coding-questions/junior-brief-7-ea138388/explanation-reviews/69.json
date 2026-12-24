@@ -1,0 +1,15 @@
+{
+  "explanationKey": "TnWGkD4bQR0L",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "b",
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "It calls the first pass rate \"most likely too optimistic for the second\" job, which is the same direction as \"too high\".", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It discusses the pass rate, the stable code, the start from zero and the limits and memory effects that the answers name. ViBench appears only as supporting research.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "The reason is the finding that a model \"extends a stable reference codebase more easily than it builds the same application from zero\", so the rate of the easier job does not carry over.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "\"The model is the same, but the job is harder, so an equal rate is unlikely\" answers a player who expected the same rate from the same model.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The study sentence says \"found\", and the conclusion for the plan starts with \"therefore most likely\". The finding matches the claim and has no invented size.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "\"This is one benchmark, so treat it as a direction and not as an exact size\" gives the limit that matters, and the year 2026 is present.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "It tells the player to \"measure the model on a small part that starts from zero\" before the plan.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The stable app, the 80 percent, the same model and the empty folder are all in the setup. The explanation adds only the finding and general knowledge of old code.", "suggestedFix": "" }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "questionKey": "1g7RcpRbwJXq",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "The written objective separates a repeated goal in new words from a new goal. The reviewer inferred the same act: find a repeated request by its meaning, also when it is a complaint. The four later prompts test exactly this difference, and a question about where the idea of a repeat applies fits conceptual understanding.",
+  "flags": [
+    {
+      "kind": "no-knowledge",
+      "explanation": "The player compares the meaning of \"Make the menu close after a click\" with four short sentences. Everyday experience of menus is sufficient to see that \"The menu stays open when I choose an item\" reports the same missing behavior. No knowledge of AI tools or of software work is necessary.",
+      "suggestedFix": "Use an early prompt and later prompts about behavior that a player must understand from software work, such as a form that saves twice, so that the shared goal is visible only to a player who knows how the behavior shows itself."
+    }
+  ]
+}

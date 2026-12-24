@@ -1,0 +1,100 @@
+{
+  "questionKey": "O6l8hY8isPaV",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Two models on one set of small coding exercises.",
+      "inEvidence": "Copilot on 166 CS1 problems and ChatGPT on 184 bioinformatics exercises.",
+      "standing": "match",
+      "explanation": "The set in the question is of the kind \"small, well-specified exercises\".",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "One score is for the first attempt. The other includes feedback from engineers after each failure.",
+      "inEvidence": "First-attempt scores against scores after a person \"rewords the request or gives feedback\", with researchers as the writers.",
+      "standing": "match",
+      "explanation": "The two scores differ in the same condition that the studies changed, and skilled people write the feedback in both.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The share of exercises solved.",
+      "inEvidence": "The percentage of exercises solved, 75.5 and then 97.3.",
+      "standing": "match",
+      "explanation": "The measure is the same in both.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Feedback can raise a score, so a fair comparison needs feedback for both models.",
+      "inEvidence": "Feedback \"recovers most first-attempt failures\".",
+      "standing": "match",
+      "explanation": "The rise with feedback is the reason that a first-attempt score and a feedback score are not comparable.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "\"a set of small coding exercises\"",
+      "inEvidence": "\"the gain holds for small exercises, not for whole apps or complex web tasks\".",
+      "standing": "match",
+      "explanation": "The setup states the main limit, and the correct answer stays with the same set.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "Asks which number is needed most, and predicts no score.",
+      "inEvidence": "Moderate grade, with Copilot of 2022 and ChatGPT of 2023.",
+      "standing": "match",
+      "explanation": "The player learns to measure with similar feedback, and not that the score will rise to a given number.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "benchmark",
+    "basis": "Copilot scored on \"166 CS1 problems\" and ChatGPT scored on \"184 bioinformatics exercises\""
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "Implies that feedback can account for a part of the difference.",
+      "inEvidence": "Scores of the same system before and after feedback.",
+      "severity": "none",
+      "explanation": "The question asks for a number that makes the comparison fair, and it does not say that feedback made the difference.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "Your model, with an unknown score after feedback.",
+      "inEvidence": "Gains of two named systems.",
+      "severity": "none",
+      "explanation": "The score with feedback is the missing number, so no gain is promised for this model.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "No frequency of recovery is stated.",
+      "inEvidence": "\"most first-attempt failures\" recovered.",
+      "severity": "none",
+      "explanation": "The question does not say that feedback always repairs a failure.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "Compares shares over a full set.",
+      "inEvidence": "Shares over full sets.",
+      "severity": "none",
+      "explanation": "No single failed exercise is explained.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "Two unnamed models.",
+      "inEvidence": "Copilot in 2022 and ChatGPT in 2023.",
+      "severity": "none",
+      "explanation": "The question asks for a new measurement of the user's model and does not transfer the old gains to it.",
+      "suggestedFix": ""
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "explanationKey": "FkMDMMz8pOQm",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "a",
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "A beginner 'needs a correct result from another source', and 'the two expected results give that'. This is the marked rule.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It discusses the test by the assistant, the comments, the smaller parts and the habit to paste the full exercise. The player sees all of them.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It says why the present habit fails, 'Output alone does not look wrong', and why a result from another source repairs it.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "For the rule that lets the assistant test, it says that the test 'can repeat its wrong idea of the exercise, and the beginner still checks nothing'.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "'The rule is practical advice, and the studies did not test it' draws the line. The reported numbers agree with the evidence.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "The small sample of '15 first-year students', the year 2024 and the share of 'about a third of cases' are all present, and the second study is dated and limited to students.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "A mentor learns to ask for expected results before the run, because comments, smaller parts and a test by the assistant leave the result unchecked.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The pasted exercise, the single run and the unnoticed wrong results come from the setup. The explanation adds only reasoning and research.", "suggestedFix": "" }
+  ]
+}

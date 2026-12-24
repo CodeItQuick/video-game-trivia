@@ -1,0 +1,9 @@
+{
+  "questionKey": "+swkPyYVzUQe",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "Both objectives explain the missed file by information that sits in two places while a screen reader gives one place at a time. The four answers are causes of a symptom, so diagnosis fits.",
+  "flags": [
+    { "kind": "no-knowledge", "explanation": "The setup puts the chat ('changed one file') against the editor ('marks changes in two files'), and only 'speaks one view of the tool at a time' uses that contrast. The other answers are broad claims such as 'cannot read the code in an editor', which conflict with 'Both check each change before they accept it'. General reasoning is sufficient.", "suggestedFix": "Replace the answer 'works only with the text of websites' with a believable cause that also concerns the chat and the editor, such as a setting that silences the change marks, and add the symptom that rules it out." }
+  ]
+}

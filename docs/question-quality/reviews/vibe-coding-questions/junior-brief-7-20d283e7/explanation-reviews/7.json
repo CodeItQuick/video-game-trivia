@@ -1,0 +1,15 @@
+{
+  "explanationKey": "eKzxSWBDbpoq",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "e",
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "It says that the prompt about the menu that stays open \"wants the same result\", which is the marked answer.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It identifies the prompts by content: a menu that opens, a time limit, a faster close. The remark that the others \"share more words with the first one\" is true of the displayed prompts.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It names the shared goal, \"a click closes the menu\", and says that only the wording is new. That is the reason that the complaint counts as a repeat.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "The complaint about a slow close is the strongest wrong answer, because it is also a complaint about the click. The explanation classifies it as a new goal, \"a faster close\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The figure is limited to \"some builders\" in \"a 2025 study of seven live-streamed sessions\", as in the evidence. The advice to compare goals is a separate instruction to the player.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "The year, the seven sessions and \"The study was small\" are all given. The choice of tools by the streamers does not change how a player reads a log.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "\"Compare the goals of your prompts, and not their words\" is a method that a player can apply to a real session log.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The first prompt and the search for repeated requests are in the setup. That a person chooses a menu item with a click is ordinary knowledge of menus, not a hidden fact.", "suggestedFix": "" }
+  ]
+}

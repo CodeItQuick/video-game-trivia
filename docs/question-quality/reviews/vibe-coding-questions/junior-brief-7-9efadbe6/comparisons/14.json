@@ -1,0 +1,13 @@
+{
+  "questionKey": "DCI8jF6a7JmH",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "Both objectives ask the player to stop unrequested suggestions that interrupt a screen reader user and to keep the assistant available. The reviewer states the means, control of when a suggestion appears, and the author states the goal. The answers are changes to try, so practical-application fits.",
+  "flags": [
+    {
+      "kind": "no-knowledge",
+      "explanation": "The reviewer marked the question as answerable without knowledge. The setup says that a suggestion comes \"at each pause in the typing\" and that the colleague \"often loses track\". Only \"Give a suggestion only after a key press\" changes when a suggestion comes, so general reasoning about interruptions gives the answer.",
+      "suggestedFix": "Replace one wrong answer with another change to the timing or the amount of speech, such as a longer pause before each suggestion, so that the player must know why a trigger under the control of the user is better."
+    }
+  ]
+}

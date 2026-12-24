@@ -1,0 +1,100 @@
+{
+  "questionKey": "faLREmcK4fmM",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "A web app that an AI tool built from a prompt.",
+      "inEvidence": "\"vibe-coded software\" on its way to production, from one team with two systems and from interviews.",
+      "standing": "match",
+      "explanation": "The app is generated software that real users now use.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "The prompt asked only for an import page, and the import runs inside the web request.",
+      "inEvidence": "Constraints \"the generator leaves out, such as tenant isolation, background processing and integration\".",
+      "standing": "match",
+      "explanation": "The prompt did not state background processing and the tool did not add it, which is the omission in the claim.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The requirement to add is a server job that runs after the upload.",
+      "inEvidence": "The effort moves to \"stating and auditing constraints\", with background processing as a named example.",
+      "standing": "match",
+      "explanation": "A job on the server after the upload is background processing in plain words, and the player states it as a requirement.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "The builder adds the missing requirement, and then the imports can finish.",
+      "inEvidence": "People must state the constraints that the generator leaves out.",
+      "standing": "match",
+      "explanation": "Both go from an omission by the tool to a constraint that the person states. That a server job continues after the page closes is the meaning of background processing.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "One import that needs ten minutes.",
+      "inEvidence": "Small samples, with access control left to `security`.",
+      "standing": "match",
+      "explanation": "The question does not touch access control, and the small samples do not change the requirement for this import.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "\"Which requirement do you add so that these imports finish?\"",
+      "inEvidence": "Moderate grade, from an experience report and interviews.",
+      "standing": "match",
+      "explanation": "The question is about these imports only. It does not say that each generated app has this omission.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "observational",
+    "basis": "\"A 2026 experience report from one full-stack team on two systems, and the 2025 product team interviews\""
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "\"so that these imports finish\" gives the purpose of the requirement.",
+      "inEvidence": "Background processing is a constraint that people had to state.",
+      "severity": "none",
+      "explanation": "The effect comes from the described mechanism, a closed page that ends the request, and not from an observed correlation.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "One app in which the omission is a given fact.",
+      "inEvidence": "The experience of one team and the answers of product teams.",
+      "severity": "none",
+      "explanation": "The setup states the omission, so the question does not infer it from a group result.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "Tells what one tool did with one prompt.",
+      "inEvidence": "No rate of omissions is given.",
+      "severity": "none",
+      "explanation": "The question does not say how often a tool leaves out a background job.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The setup states why the imports do not finish.",
+      "inEvidence": "No benchmark or corpus is in the claim.",
+      "severity": "none",
+      "explanation": "The reason is given to the player and does not come from a difference across tasks.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "\"An AI tool\" built one app.",
+      "inEvidence": "Two systems of one team, and interviews.",
+      "severity": "none",
+      "explanation": "The scenario is one example, and it makes no statement about every tool.",
+      "suggestedFix": ""
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "questionKey": "NgXHlin0J2QU",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "How do I test an AI tester so that I learn how far to trust it when it says that an app has no bugs?",
+  "inferredObjective": "The player can evaluate a detector for missed defects by a trial with known defects.",
+  "givenInformation": [
+    "The agent uses generated web apps and writes a bug report",
+    "The player does not depend on it yet",
+    "The player wants to know the worth of a 'no bugs found' report"
+  ],
+  "explanationOnly": [],
+  "selectedAnswer": "D",
+  "selectedReason": "A clean report is worth something only if the agent rarely misses bugs. The miss rate is visible only when the bugs are known beforehand.",
+  "confidence": 0.97,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "The known bugs are similar to the bugs in the player's real apps", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" },
+    { "text": "The worth of a clean report depends on how many real bugs the agent misses", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "An independent confirmation separates real bugs from false alarms and so measures the quality of the reports.", "assumptions": ["False alarms are the concern"], "contradictsScenario": true, "standing": "wrong", "reason": "It examines bugs that were reported. The concern is a report with none, where there is nothing to confirm.", "resolvedBy": "" },
+    { "answer": "B", "argument": "If two runs on one app disagree, a single clean report is clearly unreliable.", "assumptions": ["The agent's misses vary between runs"], "contradictsScenario": false, "standing": "wrong", "reason": "It measures consistency. An agent that misses the same bug in both runs looks perfect.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Real apps are the most realistic material, and a high count shows that the agent can find things.", "assumptions": ["The number of bugs in the apps is known"], "contradictsScenario": false, "standing": "wrong", "reason": "Without the true number of bugs, the count does not show what was missed.", "resolvedBy": "" },
+    { "answer": "D", "argument": "The share of known bugs found is a direct estimate of how often silence means that no bug exists.", "assumptions": ["The known bugs are realistic"], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only trial with a reference for missed bugs.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [
+    { "word": "best", "decidedBy": "How well the trial shows the worth of a 'no bugs found' report", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [],
+  "verdict": "keep"
+}

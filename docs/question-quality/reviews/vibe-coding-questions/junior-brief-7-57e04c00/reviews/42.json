@@ -1,0 +1,101 @@
+{
+  "questionKey": "Xgl8a+HsssRs",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Beginners can prompt an AI or edit code themselves. When they edit, which kind of edit occurs most?",
+  "inferredObjective": "The player can predict that beginners make small local corrections to generated code and leave larger work to the model.",
+  "givenInformation": [
+    "The students are in a first programming course.",
+    "They solve tasks with an AI model.",
+    "At each step they can prompt or edit by hand.",
+    "The player designs the editor."
+  ],
+  "explanationOnly": [
+    "Records of student sessions that count the types of manual edits."
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "A small correction of a value or condition is within the skill of a beginner and is faster than a prompt. The larger changes need design skill or are easier to request from the model.",
+  "confidence": 0.93,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    {
+      "text": "Beginners have little skill to write or restructure whole functions.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The students are free to choose between a prompt and a manual edit.",
+      "kind": "stated",
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "Generated code is often almost right. A wrong limit or comparison is easy to see after a failed test and takes one edit.",
+      "assumptions": ["The generated code is mostly near the solution."],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It is the smallest edit, it fits the skill level, and a small correction occurs many times in one task.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "Students in a course must learn to write functions, so some replace AI code that they do not understand with their own.",
+      "assumptions": ["Students prefer their own code over a working result."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "It costs much more effort than a new prompt, and beginners are the group least able to do it often.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "Long generated functions are hard to read, and a course teaches students to divide problems.",
+      "assumptions": ["Course tasks produce long functions, and students care about structure."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Tasks in a first course are short, and restructuring is a later skill.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "A student who wants to learn does the central part and gives the routine work to the model.",
+      "assumptions": ["The student can recognize and write the hard part."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Beginners need the most help with the hard part, so they give that part to the model.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [
+    {
+      "word": "most often",
+      "decidedBy": "The number of manual edits of each type.",
+      "isStated": true,
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "setup",
+      "category": "practical-relevance",
+      "severity": "minor",
+      "explanation": "\"You design the code editor for this course\" promises a design decision, but the question asks only for a prediction about students. The role has no effect on the answer.",
+      "recommendation": "Connect the question to the role, for example ask which manual change the editor must make easiest because it occurs most often."
+    },
+    {
+      "part": "answer D",
+      "category": "consistent-style",
+      "severity": "minor",
+      "explanation": "The question asks for a \"change by hand\". Answers A to C name an edit of generated code, while \"write the hard part first and let the AI add the rest\" names a way of working before any code is generated.",
+      "recommendation": "Reword D as an edit of existing code, such as the manual addition of a missing feature."
+    }
+  ],
+  "verdict": "keep"
+}

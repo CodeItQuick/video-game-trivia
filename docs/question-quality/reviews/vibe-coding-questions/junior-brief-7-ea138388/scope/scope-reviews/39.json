@@ -1,0 +1,100 @@
+{
+  "questionKey": "cTDgtlbxJ/qV",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Students who build web pages with code from an LLM only.",
+      "inEvidence": "Students building a frontend through an LLM alone, restricted to LLM-written code.",
+      "standing": "match",
+      "explanation": "\"Students build web pages with code from an LLM only\" is the studied group in plain words.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "A course in which students ask the LLM to fix errors, and a teacher counts the requests.",
+      "inEvidence": "Students whose queries asked the LLM to fix errors, on a frontend framework.",
+      "standing": "match",
+      "explanation": "The course is one case of the studied situation. The count of requests is a detail that keeps the link between fix requests and runnable code.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "A page that runs.",
+      "inEvidence": "Students \"were more likely to end with runnable code\".",
+      "standing": "match",
+      "explanation": "A page that runs is runnable code. The setup claims no other quality of the page.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "More fix requests go with pages that run. It is open if the requests cause this.",
+      "inEvidence": "Runnable code was more likely when queries asked for fixes, regardless of prior knowledge.",
+      "standing": "match",
+      "explanation": "The setup repeats the positive link and asks for a test of the cause, so it does not assume the cause.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The link alone does not settle the cause, and a comparison by lot is needed.",
+      "inEvidence": "One study only, with no comparison of models.",
+      "standing": "match",
+      "explanation": "The answer sends the player to a new test. That agrees with a single study that reports a likelihood. The value of a draw by lot is a rule of method that the claim does not give.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "\"More likely\" for the link, and \"wants to know if\" for the cause.",
+      "inEvidence": "Moderate grade, one 2025 study, \"more likely\".",
+      "standing": "match",
+      "explanation": "The setup keeps the word \"likely\" and leaves the cause unproven.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "observational",
+    "basis": "\"were more likely to end with runnable code when their queries asked it to fix errors\": the students chose their queries, and the restriction to LLM-written code applied to all."
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The teacher asks if the requests cause the result.",
+      "inEvidence": "An association between fix requests and runnable code.",
+      "severity": "none",
+      "explanation": "The question treats the cause as unknown and asks how to test it.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "A statement about students with many requests as a group.",
+      "inEvidence": "A likelihood across students.",
+      "severity": "none",
+      "explanation": "No single student gets a predicted result.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "\"A page that runs is more likely\".",
+      "inEvidence": "\"more likely to end with runnable code\".",
+      "severity": "none",
+      "explanation": "The setup uses the same strength as the claim.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "No failed page is explained.",
+      "inEvidence": "The claim compares students, not causes of one failure.",
+      "severity": "none",
+      "explanation": "The question selects a comparison and gives no diagnosis.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "Students of one course with an LLM.",
+      "inEvidence": "Students in one study, models not compared.",
+      "severity": "none",
+      "explanation": "The setup stays with students and does not extend the link to professionals or to all tools.",
+      "suggestedFix": ""
+    }
+  ]
+}

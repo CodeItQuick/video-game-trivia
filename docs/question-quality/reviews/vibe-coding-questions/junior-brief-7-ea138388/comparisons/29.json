@@ -1,0 +1,13 @@
+{
+  "questionKey": "UdWK1vDERMhc",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "Both objectives say that an average share does not show that a typical session is mixed. The question tests it through the data that is missing, the distribution. To name the missing data for a shown result is evidence interpretation.",
+  "flags": [
+    {
+      "kind": "no-knowledge",
+      "explanation": "The question asks if \"shared sessions are common\", and the key is the only answer that counts sessions by share: \"The count of sessions at each share of agent code\". General reasoning about averages, or a match of the words \"sessions\" and \"share\", gives the answer without knowledge of how people use coding agents.",
+      "suggestedFix": "Ask what the lead can conclude from the 60 percent about a typical session, and keep the words of the key out of the question. The player then interprets the average, as the written objective says."
+    }
+  ]
+}

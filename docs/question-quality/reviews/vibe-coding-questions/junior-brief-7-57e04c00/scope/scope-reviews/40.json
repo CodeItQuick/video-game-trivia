@@ -1,0 +1,97 @@
+{
+  "questionKey": "wbVt+murHXkO",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "A beginner who asks an AI model for a function.",
+      "inEvidence": "120 beginning coders and more than 900 CS1 students.",
+      "standing": "match",
+      "explanation": "The person in the setup is a novice, as in both studies.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "The generated function is wrong, and four additions to the prompt did not repair it.",
+      "inEvidence": "'beginners kept extending a failing prompt' and clarified their intent when a prompt failed.",
+      "standing": "match",
+      "explanation": "The four added sentences are an example of the pattern that the studies saw.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "A trace of one child ticket through the function is the step most likely to show why the price is wrong.",
+      "inEvidence": "The studies measured what novices do after a failure. The only alternative with a reported advantage is a fresh prompt, which 'would have worked better' in some cases.",
+      "standing": "wider",
+      "explanation": "The claim says that students did not trace the code. It does not say that students who traced found the fault more often. That is the missing fact.",
+      "suggestedFix": "Ask which step the beginner left out, with the answer that the beginner did not trace the code for one child ticket."
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "More detail in the prompt is the weak path, and a look at the code is the better one.",
+      "inEvidence": "Novices add detail 'instead of starting over or reading the code'.",
+      "standing": "match",
+      "explanation": "The claim also presents the extension of the prompt as the unproductive habit and the code as the neglected source.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The question asks for the reason of the fault and not for the fastest repair.",
+      "inEvidence": "A code model of 2023 and GPT-4o mini, and another claim holds the choice between editing and re-prompting.",
+      "standing": "match",
+      "explanation": "The words 'show why' keep the question away from the choice of repair that the boundary excludes. No wrong answer is a fresh prompt.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "'most likely to show why'",
+      "inEvidence": "Moderate grade for the habit of novices.",
+      "standing": "match",
+      "explanation": "The question ranks four steps with hedged words and does not promise that the trace succeeds.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": { "kind": "observational", "basis": "'beginners kept extending a failing prompt' and 'students whose prompts failed clarified their intent'; the boundary gives the groups and names no assigned conditions" },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The trace leads to the reason of the wrong price.",
+      "inEvidence": "The claim reports that novices skip the trace, with no measured effect of a trace.",
+      "severity": "minor",
+      "explanation": "The benefit of the trace is implied and not measured. A player who learns the exact finding also stops the additions to the prompt and turns to the code, so the action is almost the same.",
+      "suggestedFix": "Ask which source of information the beginner did not use yet."
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "The next step for one beginner.",
+      "inEvidence": "Patterns across groups of novices.",
+      "severity": "none",
+      "explanation": "The question asks what is most likely and does not state a sure result for this person.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "'most likely'",
+      "inEvidence": "A frequent pattern of behavior.",
+      "severity": "none",
+      "explanation": "The question keeps the form of a likelihood.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The reason of the wrong price stays unknown.",
+      "inEvidence": "No benchmark difference is given.",
+      "severity": "none",
+      "explanation": "The question asks how to find the reason and does not name one.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "A beginner with 'an AI model'.",
+      "inEvidence": "Beginners with a code model of 2023 and with GPT-4o mini.",
+      "severity": "none",
+      "explanation": "The question stays with beginners, and two different models showed the pattern.",
+      "suggestedFix": ""
+    }
+  ]
+}

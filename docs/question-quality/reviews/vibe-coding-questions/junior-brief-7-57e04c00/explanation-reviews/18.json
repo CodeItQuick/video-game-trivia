@@ -1,0 +1,15 @@
+{
+  "explanationKey": "P/WaU6BT6myO",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "a",
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "'One order leaves one connection open, and the shop still works' says that the demo hides the marked fault.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The price, the date and the seat match the three other faults, and the single purchase matches the demo. The benchmark is presented as research and not as a part of the scenario.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It gives the mechanism: the fault 'appears after many orders, when the database accepts no new connection', and the demo has one order.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A player can think that a double fee is easy to overlook. The text answers that one purchase 'puts a wrong price' on the screen, so the demo exposes it.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The result is tied to 'ProjDevBench, a 2026 benchmark of six coding agents' and repeats the claim without an increase. The advice follows in a separate sentence with 'so review'.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "The name, the year and the number of agents show that the result comes from one benchmark. The backend study in the boundary only adds support.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The last sentence tells the player to 'review the use of connections and other resources separately' from a demo.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup gives the one person, the short demo and each step of the purchase. The limit on database connections is subject knowledge.", "suggestedFix": "" }
+  ]
+}

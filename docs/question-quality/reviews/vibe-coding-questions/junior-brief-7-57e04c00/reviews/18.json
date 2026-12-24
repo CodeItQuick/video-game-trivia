@@ -1,0 +1,37 @@
+{
+  "questionKey": "CU1z/e2sJRxU",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "One person walks one time through search, seat choice, payment and confirmation in a ticket shop. Which of four faults probably stays hidden in that walk?",
+  "inferredObjective": "The player knows that a demo with one user shows wrong output but hides resource faults that need load or time.",
+  "givenInformation": [
+    "A coding agent built the whole shop",
+    "The demo takes ten minutes and has one person",
+    "The person searches by date, selects a seat, pays and reads the confirmation page"
+  ],
+  "explanationOnly": [
+    "The demo is before the launch"
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "One order leaves one connection open, and the page still looks correct. The fault appears only after many orders use up the connections.",
+  "confidence": 0.97,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "A database accepts many connections, so one leaked connection causes no visible effect", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The person looks at the dates, the total and the seat number on the screen", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "If the test data has events on one date only, the ignored date changes nothing on the screen.", "assumptions": ["All demo events have the same date"], "contradictsScenario": false, "standing": "edge-case", "reason": "With events on several dates, the result list shows the fault in the first step.", "resolvedBy": "" },
+    { "answer": "B", "argument": "The leak has no output, and a single order is far below the connection limit.", "assumptions": ["The limit is higher than a few connections"], "contradictsScenario": false, "standing": "defensible", "reason": "No step of the walk displays it, and the low volume does not trigger a failure.", "resolvedBy": "" },
+    { "answer": "C", "argument": "A person can read the page quickly and not compare the seat with the earlier choice.", "assumptions": ["The person does not remember the seat"], "contradictsScenario": true, "standing": "wrong", "reason": "The person selects the seat and then reads the page that shows the wrong one.", "resolvedBy": "" },
+    { "answer": "D", "argument": "A total with a fee that is too high can look normal to a person who does not calculate it.", "assumptions": ["The page does not show the fee as a separate line"], "contradictsScenario": false, "standing": "wrong", "reason": "The amount is on the screen during the payment, so there is a chance to notice it. The open connection is on no screen.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [
+    { "word": "least likely", "decidedBy": "The visibility of the fault in the steps that the setup lists", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [],
+  "verdict": "keep"
+}

@@ -1,0 +1,167 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "junior.ts",
+  "withoutClaim": [],
+  "questions": [
+    {
+      "position": 4,
+      "questionKey": "poL2dNpNPuW8",
+      "setup": "A review of 47 academic and practitioner sources mapped where vibe coding has been shown to work.",
+      "question": "Where is the evidence for vibe coding strongest?",
+      "correctAnswer": "UI prototypes",
+      "wrongAnswers": [
+        "Production backends",
+        "Safety-critical code",
+        "Data pipelines"
+      ],
+      "claims": [
+        {
+          "id": "vibe_coding-09",
+          "claim": "The evidence for vibe coding is strongest for prototypes and user-interface work and weakest for production, data-intensive and safety-critical use, where maintainability evidence remains limited",
+          "grade": "moderate",
+          "boundary": "A multivocal review of 28 peer-reviewed and 19 grey sources to October 2025, and a 2026 mixed-methods study of 85 surveyed users and 39 interviews. Describes where evidence exists, not a measured failure rate"
+        }
+      ]
+    },
+    {
+      "position": 26,
+      "questionKey": "4rQLZFclI47v",
+      "setup": "In 2024, 88 developers each built a website by prompting ChatGPT. The sites were then checked for accessibility.",
+      "question": "What share of the sites had violations?",
+      "correctAnswer": "Most of them",
+      "wrongAnswers": [
+        "Almost none",
+        "About a quarter",
+        "About half"
+      ],
+      "claims": [
+        {
+          "id": "vibe_coding-77",
+          "claim": "Websites built from prompts mostly ship with accessibility failures: 84 percent of ChatGPT-built sites from 88 developers had violations, and AI design tools and website builders produced contrast, target size and screen reader problems",
+          "grade": "moderate",
+          "boundary": "GPT-3.5 in 2024, five AI design tools with 50 UIs in 2025, three generative website builders tested with a screen reader in 2024, and the LLM-built sites of 20 professional developers in 2026 with consistent structural failures. `-19` holds one clinical app's accessibility failures"
+        }
+      ]
+    },
+    {
+      "position": 30,
+      "questionKey": "6j0tzT0t3m/n",
+      "setup": "In 2024, nine code models received the same programming requests in English and in Chinese.",
+      "question": "How did the Chinese requests change first-try success?",
+      "correctAnswer": "Lowered it",
+      "wrongAnswers": [
+        "Raised it",
+        "Left it alone",
+        "Doubled it"
+      ],
+      "claims": [
+        {
+          "id": "vibe_coding-69",
+          "claim": "Writing the request in a language other than English costs accuracy, and the cost shrinks with current commercial models: Chinese instructions cut pass@1 by at least 13 percent across nine code models, while GPT-5, Gemini 2.5 Pro and DeepSeek V3.2 showed only a slight English advantage",
+          "grade": "moderate",
+          "boundary": "Function-level benchmarks: nine code models in 2024, three reasoning models on HumanEval-XL in 2026, and a 2026 Verilog benchmark where open-source models lost up to 23.9 percent and commercial models stayed near parity. A 2024 study found non-native English speaking students could solve problems by prompting in their own language but struggled to name programming terms"
+        }
+      ]
+    },
+    {
+      "position": 31,
+      "questionKey": "P9SJoldGZ2JI",
+      "setup": "A 2025 study rewrote 164 programming prompts at several levels of English proficiency and ran them on several models.",
+      "question": "Which level of English gave the most correct code?",
+      "correctAnswer": "Advanced English",
+      "wrongAnswers": [
+        "Basic English",
+        "Any level",
+        "Intermediate English"
+      ],
+      "claims": [
+        {
+          "id": "vibe_coding-95",
+          "claim": "Of the two skills that predict vibe coding performance, programming knowledge outweighs writing: CS achievement correlated at r = .39 and writing skill at r = .29, with CS adding about twice the unique variance, and prompts written at a higher English proficiency gave more correct code with every model tested",
+          "grade": "moderate",
+          "boundary": "The preregistered 2026 study of 100 tertiary students behind `-04`, and a 2025 study that rewrote 164 HumanEval prompts at CEFR levels across several models. Extends `-04` with the order of the effects. `-69` holds prompts in other languages"
+        }
+      ]
+    },
+    {
+      "position": 40,
+      "questionKey": "aJBRCAf4+nfX",
+      "setup": "Beginning coders kept adding to a prompt that produced wrong code. Writing a fresh prompt was another option.",
+      "question": "Which approach would often have worked better?",
+      "correctAnswer": "Fresh prompt",
+      "wrongAnswers": [
+        "More detail",
+        "Same prompt",
+        "Pasted error"
+      ],
+      "claims": [
+        {
+          "id": "vibe_coding-88",
+          "claim": "When a generated program is wrong, novices add detail to the request instead of starting over or reading the code: beginners kept extending a failing prompt even when a fresh one would have worked better, and students whose prompts failed clarified their intent instead of tracing the code or the failing tests",
+          "grade": "moderate",
+          "boundary": "120 beginning coders with a code model of 2023, whose prompting did not improve during the study, and more than 900 CS1 students with GPT-4o mini in 2026. `-61` holds the choice between editing and re-prompting by bug source"
+        }
+      ]
+    },
+    {
+      "position": 45,
+      "questionKey": "AQpKQhfrJ4cc",
+      "setup": "GitHub Copilot suggested manual accessibility steps, such as replacing placeholder alt text, to developers without accessibility training.",
+      "question": "What did those developers usually do with the steps?",
+      "correctAnswer": "Skipped them",
+      "wrongAnswers": [
+        "Completed them all",
+        "Asked for more",
+        "Automated them"
+      ],
+      "claims": [
+        {
+          "id": "vibe_coding-102",
+          "claim": "Developers without accessibility training rarely ask an AI coding assistant for accessible code, and they skip the manual steps it suggests, such as replacing placeholder alt text",
+          "grade": "moderate",
+          "boundary": "GitHub Copilot, a 2024 formative study of 16 developers and a 2025 controlled study of 20 novice developers, both by one research group. Gives a cause for `-77`"
+        }
+      ]
+    },
+    {
+      "position": 57,
+      "questionKey": "LL0F44fY0dWP",
+      "setup": "Developers chatted with Cursor and GitHub Copilot inside their editors and committed those sessions to public repositories.",
+      "question": "Who did they rely on to understand the code?",
+      "correctAnswer": "AI assistant",
+      "wrongAnswers": [
+        "Teammates",
+        "Official docs",
+        "Code comments"
+      ],
+      "claims": [
+        {
+          "id": "vibe_coding-46",
+          "claim": "Developers in real IDE chat sessions delegate diagnosis, comprehension and validation to the AI rather than checking code and outputs themselves",
+          "grade": "moderate",
+          "boundary": "11,579 Cursor and GitHub Copilot sessions from 899 developers committed to public repositories, 2025 to 2026, with a 2025 grey literature review of checks delegated back to the AI"
+        }
+      ]
+    },
+    {
+      "position": 99,
+      "questionKey": "26SuteomwC7l",
+      "setup": "Product team members in 2025 described which part of a product they build by vibe coding.",
+      "question": "Which part do they mostly vibe code?",
+      "correctAnswer": "Front end",
+      "wrongAnswers": [
+        "Database layer",
+        "Billing system",
+        "Release pipeline"
+      ],
+      "claims": [
+        {
+          "id": "vibe_coding-51",
+          "claim": "Product teams use vibe coding for early front-end prototypes and rarely for production: integration with backends, APIs and deployment pipelines is the main bottleneck after the minimum viable product",
+          "grade": "moderate",
+          "boundary": "Interviews with 22 product team members in 2025, and a 2026 mixed-methods study of 85 surveyed users. Tools of 2025, models not named"
+        }
+      ]
+    }
+  ]
+}

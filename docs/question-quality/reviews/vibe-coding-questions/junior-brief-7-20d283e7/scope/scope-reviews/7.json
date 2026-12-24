@@ -1,0 +1,100 @@
+{
+  "questionKey": "1g7RcpRbwJXq",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "The prompts in one log of a person who uses an AI coding tool.",
+      "inEvidence": "254 prompts from 7 live-streamed vibe coding sessions.",
+      "standing": "match",
+      "explanation": "The object is the same: the prompts of a coding session. The question says nothing about how builders in general behave.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "An early prompt and a later prompt in the same session.",
+      "inEvidence": "Prompts that \"repeated an earlier intent\" within a session.",
+      "standing": "match",
+      "explanation": "The comparison of a later prompt with an earlier one is the situation behind the finding.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "A complaint that the menu stays open asks for the same result as the first prompt.",
+      "inEvidence": "The study counted prompts that repeated an earlier intent.",
+      "standing": "match",
+      "explanation": "The question applies the category \"repeated an earlier intent\": different words, same wanted result. The claim does not say how the researchers coded a complaint, but the other three prompts ask for another behavior and thus cannot be the repeat.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "The later prompt repeats the earlier one.",
+      "inEvidence": "Prompts repeat an earlier intent.",
+      "standing": "match",
+      "explanation": "The order in time is the same, and the question states no effect.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "No share of repeated prompts and no share of waiting time.",
+      "inEvidence": "Small sample. Nearly 40 percent holds only for some participants.",
+      "standing": "match",
+      "explanation": "The limits apply to the figures, and the question teaches none of the figures.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "One prompt asks again for the same result.",
+      "inEvidence": "Moderate grade for the frequency of repeats.",
+      "standing": "match",
+      "explanation": "The firm wording concerns the meaning of four given sentences and not how often repeats occur.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "observational",
+    "basis": "\"One 2025 grounded-theory study of 7 live-streamed sessions and 254 prompts\""
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "No cause of the repeat is stated.",
+      "inEvidence": "A description of sessions.",
+      "severity": "none",
+      "explanation": "The player classifies prompts and learns no effect.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "One log has a repeated prompt.",
+      "inEvidence": "Shares for some participants.",
+      "severity": "none",
+      "explanation": "The question does not tell the player that a certain part of the own prompts are repeats.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "No frequency is given.",
+      "inEvidence": "Nearly 40 percent for some participants.",
+      "severity": "none",
+      "explanation": "The question has no word that turns this share into a rule.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The reason for the open menu is not asked.",
+      "inEvidence": "No benchmark.",
+      "severity": "none",
+      "explanation": "The question stops at the recognition of the repeat and does not explain the failed first attempt.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "One session with an unnamed AI coding tool.",
+      "inEvidence": "The tools that the streamers chose in 2025.",
+      "severity": "none",
+      "explanation": "Whether two prompts share an intent does not depend on the tool, and the question makes no claim about all tools.",
+      "suggestedFix": ""
+    }
+  ]
+}

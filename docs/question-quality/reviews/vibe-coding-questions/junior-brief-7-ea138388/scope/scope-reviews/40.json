@@ -1,0 +1,100 @@
+{
+  "questionKey": "rwSFx4C3hMWb",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "A beginner who gets a function from an AI model.",
+      "inEvidence": "120 beginning coders and more than 900 CS1 students.",
+      "standing": "match",
+      "explanation": "\"A beginner\" is one member of the studied group of novices.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "The generated function is wrong, and the beginner adds a sentence to the prompt four times.",
+      "inEvidence": "When a generated program is wrong, novices add detail and keep extending a failing prompt.",
+      "standing": "match",
+      "explanation": "The four added sentences are the studied behavior in one case.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The beginner has no idea why the price is wrong, and the missing trace explains that.",
+      "inEvidence": "What novices do after a failure: they clarify their intent \"instead of tracing the code or the failing tests\".",
+      "standing": "wider",
+      "explanation": "The claim measured the next action of novices. It does not report if they knew the cause of the fault, or if a trace gave them that knowledge. The answer needs the fact that a trace through the code shows the cause.",
+      "suggestedFix": "Ask for the step that beginners in this situation usually skip, such as \"Which step do beginners most often skip here?\""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "The beginner extends the prompt and does not read the code.",
+      "inEvidence": "Novices add detail instead of starting over or reading the code.",
+      "standing": "match",
+      "explanation": "The omission in the answer is the one that the claim names, and it goes the same way.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "No limit is given. One wrong answer is that the beginner never started again.",
+      "inEvidence": "A fresh prompt would sometimes have worked better. The choice between editing and re-prompting is held by another claim.",
+      "standing": "match",
+      "explanation": "The question asks about knowledge of the cause, not about the best way to a correct program. The result about fresh prompts therefore does not make the wrong answer correct.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "\"Which omission best explains\".",
+      "inEvidence": "Moderate grade, two groups of novices.",
+      "standing": "match",
+      "explanation": "\"Best explains\" ranks the four options and does not claim that this is the only reason.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "observational",
+    "basis": "\"beginners kept extending a failing prompt\" and \"students whose prompts failed clarified their intent\": the claim describes what novices did, and names no assigned condition."
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The missing trace explains why the beginner does not know the cause.",
+      "inEvidence": "Novices do not trace the code. No effect of a trace on their understanding is reported.",
+      "severity": "minor",
+      "explanation": "\"Explains why\" adds a causal link that the claim does not state. A player still learns to read the code after repeated failures, which is the step that the claim says novices leave out.",
+      "suggestedFix": "Replace \"best explains why the beginner does not know the cause\" with a question about the step that beginners usually skip."
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "One beginner whose actions the setup states.",
+      "inEvidence": "A pattern across groups of novices.",
+      "severity": "none",
+      "explanation": "The setup gives the behavior as a fact of the story and asks for the best explanation, not for a certain one.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "This beginner added detail four times.",
+      "inEvidence": "Beginners kept extending failing prompts.",
+      "severity": "none",
+      "explanation": "The question does not say that all beginners always do this.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The question explains the lack of knowledge of the beginner, not the fault of the model.",
+      "inEvidence": "No score of models across tasks.",
+      "severity": "none",
+      "explanation": "No benchmark difference is used, and \"best explains\" asks for the strongest option.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "A beginner with an unnamed AI model.",
+      "inEvidence": "Novices with a code model of 2023 and with GPT-4o mini.",
+      "severity": "none",
+      "explanation": "The scenario stays with a beginner, and the same behavior was found with two models.",
+      "suggestedFix": ""
+    }
+  ]
+}

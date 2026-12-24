@@ -1,0 +1,101 @@
+{
+  "questionKey": "V0fAL3azCs+g",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A founder who cannot code has data faults in a prompted booking app and plans two days for repairs. Which work that the plan omits do the repairs require?",
+  "inferredObjective": "The player knows that faults in stored data and simultaneous use need an understanding of the app, so repair takes longer than the first build.",
+  "givenInformation": [
+    "The founder has no coding experience.",
+    "The app was built in two days with prompts.",
+    "Users report double bookings and lost changes.",
+    "The founder plans two days for the repairs."
+  ],
+  "explanationOnly": [
+    "Double bookings and lost changes often come from two users who write the same data at the same time."
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "Both faults concern how bookings are saved and changed. Without that understanding, the founder cannot direct a repair or tell if it worked.",
+  "confidence": 0.84,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    {
+      "text": "Double bookings and lost changes are faults of storage and simultaneous changes.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The AI tool does not repair the faults from a good description alone.",
+      "kind": "missing",
+      "changesAnswer": true,
+      "resolvedBy": "A statement that the founder already described the faults exactly to the tool and the faults stayed."
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The question asks which activity the founder will spend the most extra time on in practice, and a person who builds with prompts writes more prompts.",
+      "answer": "A",
+      "removedByText": false,
+      "resolvedBy": "A fact that exact descriptions of the faults were already tried without success."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "The founder works only with prompts. \"Double booking\" is a short complaint, and a current tool often repairs such a fault when it gets exact steps and the expected result.",
+      "assumptions": ["The tool can find and repair the cause from the description."],
+      "contradictsScenario": false,
+      "standing": "edge-case",
+      "reason": "It is enough only if the tool repairs data faults from symptoms. The scenario does not say this, but it also does not exclude it.",
+      "resolvedBy": "A statement that exact fault descriptions did not lead to a repair."
+    },
+    {
+      "answer": "B",
+      "argument": "Models differ in skill, so another one can repair what the first cannot.",
+      "assumptions": ["The model is the limit."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "The founder still cannot judge if a repair is right, because the fault appears only when several users act.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "The faults lie in the data flow of a booking. The founder must know it to describe, test and accept a repair, and the two-day build did not teach it.",
+      "assumptions": ["The repair needs human direction."],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It matches the type of both faults and the stated lack of experience, and it explains why the plan is too short.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "The first build took only two days, so a new build seems cheaper than a search for faults.",
+      "assumptions": ["A new version does not have the same faults."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "A new app from the same understanding can repeat the faults, and it puts the data of present users at risk.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [
+    {
+      "word": "most likely",
+      "decidedBy": "Which work the repairs require, or which work the founder in practice does.",
+      "isStated": false,
+      "changesAnswer": true,
+      "resolvedBy": "A fact in the setup that exact prompts about the faults already failed."
+    }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "setup",
+      "category": "sufficient-information",
+      "severity": "major",
+      "explanation": "The setup does not say if the founder already described the faults to the tool. A player who sees current tools repair faults from exact steps can choose \"longer and more exact prompts\" as the most likely extra work. The words \"most likely demand\" do not settle if the necessary work or the usual work counts.",
+      "recommendation": "Add one fact to the setup, for example that exact descriptions of the faults to the tool did not repair them."
+    }
+  ],
+  "verdict": "reword"
+}

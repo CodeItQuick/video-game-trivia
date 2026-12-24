@@ -1,0 +1,100 @@
+{
+  "questionKey": "IZmOFV8vOoLz",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Container files from an AI model for a web app and its database",
+      "inEvidence": "Docker, Compose and Kubernetes tasks solved by seven models, and infrastructure templates from six LLMs",
+      "standing": "match",
+      "explanation": "Two containers that deploy an app are a normal case of the Docker and Compose tasks in FDE-Bench.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "The build succeeded and the platform shows \"running\", but nobody used the app",
+      "inEvidence": "Deployment in stages, \"with service readiness the largest failure stage\"",
+      "standing": "match",
+      "explanation": "The setup stops after the early stages and before readiness is shown, which is where the most failures occurred.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The app is ready for users",
+      "inEvidence": "Service readiness as a stage of a deployment task",
+      "standing": "match",
+      "explanation": "A page that reads from the database shows that the app and the database answer together. The claim does not define how readiness was tested, but a service that answers is the plain meaning of the word.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "A good build and a good status do not prove readiness",
+      "inEvidence": "Readiness is a separate stage and fails more than the others",
+      "standing": "match",
+      "explanation": "Both treat readiness as something that an earlier success does not give.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "A functional check before a release, with no word about security",
+      "inEvidence": "The security compliance rate belongs to another area",
+      "standing": "match",
+      "explanation": "The question does not present the check as proof of a secure deployment, so the excluded subject stays out.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "Which check \"shows best\" that the app is ready",
+      "inEvidence": "Moderate grade, with 52.9 to 75 percent of the tasks resolved",
+      "standing": "match",
+      "explanation": "The answer is the strongest of four checks. The text does not say that one page proves the full app.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "benchmark",
+    "basis": "\"DPIaC-Eval with 153 cloud scenarios in 2025, and FDE-Bench with 136 Docker, Compose and Kubernetes tasks in 2026\""
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "Nothing is said to cause a failed deployment",
+      "inEvidence": "Success rates and a failure stage",
+      "severity": "none",
+      "explanation": "The player selects evidence of readiness and learns no causal rule.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "One app needs a check before its release",
+      "inEvidence": "Rates across deployment tasks",
+      "severity": "none",
+      "explanation": "The question does not predict that this deployment fails.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "No frequency of failure is given",
+      "inEvidence": "A quarter to about half of the later tasks were not resolved",
+      "severity": "none",
+      "explanation": "A reason to verify is all that the player takes from the rate.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "Both containers look healthy and no fault is reported",
+      "inEvidence": "The largest failure stage across the benchmark",
+      "severity": "none",
+      "explanation": "There is no failed task to explain. The benchmark result only shows where to look.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "An unnamed AI model and an unnamed platform",
+      "inEvidence": "Six LLMs in one benchmark and seven models in the other",
+      "severity": "none",
+      "explanation": "The weak step appeared with all these models, and the check does not depend on one of them.",
+      "suggestedFix": ""
+    }
+  ]
+}

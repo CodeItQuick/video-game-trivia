@@ -1,0 +1,100 @@
+{
+  "questionKey": "1ge2xMDZudA8",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "A blind programmer who uses a screen reader.",
+      "inEvidence": "Developers with visual impairments, 16 screen reader programmers, and 39 interviews with blind and low-vision professionals.",
+      "standing": "match",
+      "explanation": "The colleague is one example of the people who were studied.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "An assistant offers code during typing, and suggestions start at almost each pause.",
+      "inEvidence": "Programmers used an AI coding assistant, and one study used GitHub Copilot for two weeks.",
+      "standing": "match",
+      "explanation": "Work with a code assistant that offers suggestions is the studied situation. The pause is a scenario detail.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The colleague is faster but flooded, and suggestions on request address that complaint most directly.",
+      "inEvidence": "Programmers 'gain speed and access' and 'are flooded by suggestions'.",
+      "standing": "match",
+      "explanation": "Both reported effects are in the claim. The studies as described tested no setting, but the question asks only which setting fits a complaint about unrequested suggestions, and the quote in the setup supplies that link.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "The assistant helps speed, and its suggestions create the burden.",
+      "inEvidence": "Assistants give speed and also bring 'new barriers', with the flood of suggestions among them.",
+      "standing": "match",
+      "explanation": "The gain and the barrier point the same way in both texts.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The answer is for this complaint of this colleague.",
+      "inEvidence": "Small studies of 2025. Other barriers are the expression of intent, the interpretation of output, and hallucinations.",
+      "standing": "match",
+      "explanation": "The words 'this complaint' keep the other barriers out of the answer, so a player does not learn that the setting solves them.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "The setting 'addresses this complaint most directly'.",
+      "inEvidence": "Moderate grade for the barrier.",
+      "standing": "match",
+      "explanation": "The question ranks how directly four settings fit the complaint. It promises no measured size of improvement.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "observational",
+    "basis": "'A 2025 task study of developers with visual impairments', 'a two-week 2025 study of 16 screen reader programmers' and '39 interviews', with no assigned conditions named"
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The colleague reports that suggestions at each pause flood them.",
+      "inEvidence": "Studied programmers are flooded by suggestions.",
+      "severity": "none",
+      "explanation": "The source of the flood is given in the setup by the person who has it. It is not derived from a correlation.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "One colleague is faster and flooded.",
+      "inEvidence": "A group finding for blind and low-vision programmers.",
+      "severity": "none",
+      "explanation": "These are given facts of the scenario. The question does not predict them from the group.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "No frequency is stated for blind programmers in general.",
+      "inEvidence": "The flood is a barrier that the group meets.",
+      "severity": "none",
+      "explanation": "The setup does not say that each screen reader user is always flooded.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The complaint itself names the problem.",
+      "inEvidence": "The research is on people at work and has no benchmark scores.",
+      "severity": "none",
+      "explanation": "No measured difference between systems is used to explain a failure.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "An AI assistant that is not named.",
+      "inEvidence": "GitHub Copilot in one study, an AI coding assistant in another, and interviews with professionals.",
+      "severity": "none",
+      "explanation": "The evidence goes past one product and includes professionals, and the scenario limits itself to an assistant that offers code during typing.",
+      "suggestedFix": ""
+    }
+  ]
+}

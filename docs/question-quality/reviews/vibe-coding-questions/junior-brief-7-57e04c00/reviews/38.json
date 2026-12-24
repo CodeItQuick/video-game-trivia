@@ -1,0 +1,78 @@
+{
+  "questionKey": "1xOMmOMuSZa1",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Reviewers approved a report whose sentence contradicted its own table, although a warning was present. Which process change makes them catch such contradictions?",
+  "inferredObjective": "The player can replace a general warning about AI errors with a concrete verification step that fits the reviewers.",
+  "givenInformation": [
+    "Marketing staff check the AI-generated reports.",
+    "Each report already warns that the AI can be wrong.",
+    "An approved report claimed growth in all regions.",
+    "The table in the same report showed a fall in two regions."
+  ],
+  "explanationOnly": [
+    "People get used to a general warning and stop acting on it."
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "The evidence against the statement was in the report. A step that makes staff put each statement beside its numbers exposes the contradiction, and marketing staff can do it.",
+  "confidence": 0.97,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    {
+      "text": "The numbers that contradict the statement are in the report itself.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "An AI confidence score can be high for a wrong statement.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "A score per statement directs limited attention to the doubtful sentences, which is more specific than one general warning.",
+      "assumptions": ["The score is low when the statement is wrong."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Models state wrong claims with high confidence, so the score can lead staff past the exact sentence that is wrong.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "The staff overlooked the present warning, so a more visible one reminds them to be careful.",
+      "assumptions": ["The staff did not see the warning."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "A warning names no action. Greater size does not tell staff what to compare.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "The task turns a vague duty to check into a comparison that fails visibly when the table disagrees.",
+      "assumptions": ["Staff can read the table."],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It acts directly on a mismatch between a sentence and its table, which is the described error.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "A technical review finds the cause of wrong output for all later reports.",
+      "assumptions": ["The error comes from the report code."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "The table held the right signal and the sentence was wrong. A review of code does not compare the sentence with the table.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [],
+  "verdict": "keep"
+}

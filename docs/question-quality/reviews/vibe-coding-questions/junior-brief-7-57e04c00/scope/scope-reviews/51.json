@@ -1,0 +1,100 @@
+{
+  "questionKey": "i5cFrCsw1id6",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "\"One of the strongest AI models of 2026\".",
+      "inEvidence": "Frontier models of 2026, with the best of 16 and Claude Opus 4.6 reported.",
+      "standing": "match",
+      "explanation": "The year and the class of model in the setup are those of the benchmarks.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "The model gets the specification of a whole web app and builds it in one run without help.",
+      "inEvidence": "\"Building a whole working application from a specification\", with a result for the \"first time\".",
+      "standing": "match",
+      "explanation": "One run from a specification is the studied situation. The good result on small tasks is context that the claim does not give, and the answer does not depend on it.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "Which user workflows pass a test.",
+      "inEvidence": "61.8 percent of held-out workflows for the best model, and a fully correct app in 46 percent of tasks.",
+      "standing": "match",
+      "explanation": "The test of each workflow in the setup is the same type of measure as the workflow score.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "The app works in part.",
+      "inEvidence": "More than half of the workflows pass for the best model, and less than half of the apps are fully correct.",
+      "standing": "match",
+      "explanation": "The two numbers point to a partial result. The claim does not give the share of apps in which no workflow passes, but 61.8 percent of workflows does not favor that option.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "A strong model of 2026 and its \"first version\".",
+      "inEvidence": "Four benchmarks of 2026.",
+      "standing": "match",
+      "explanation": "The setup carries the year and the first attempt, so a player does not learn it for later models or for an app after repairs.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "\"The most likely\" result.",
+      "inEvidence": "Strong grade, four independent benchmarks, and 46 percent of tasks fully correct.",
+      "standing": "match",
+      "explanation": "The question leaves room for an app that is fully correct, which the evidence shows in a minority of tasks.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "benchmark",
+    "basis": "\"Four independent 2026 benchmarks: Vibe Code Bench with 16 frontier models, ViBench\", \"ProjDevBench with six agents, and RepoZero\""
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "Only a result is predicted, with no reason for it.",
+      "inEvidence": "Scores on applications.",
+      "severity": "none",
+      "explanation": "No word in the setup or the answer says why a workflow gives a wrong result.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "The \"most likely\" result for one app.",
+      "inEvidence": "Averages and rates across tasks.",
+      "severity": "none",
+      "explanation": "The rate is used as a probability for this app, and the question says so.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "\"Which result is the most likely\".",
+      "inEvidence": "Fully correct in 46 percent of tasks, so not in the other 54 percent.",
+      "severity": "none",
+      "explanation": "A partial failure is presented as probable and not as what always happens.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The player predicts a result and does not explain one.",
+      "inEvidence": "Scores across many tasks.",
+      "severity": "none",
+      "explanation": "The scores are used for an expectation, which is what they support.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "An unnamed model among the strongest of 2026.",
+      "inEvidence": "Several frontier models across four benchmarks.",
+      "severity": "none",
+      "explanation": "The finding does not rest on one tool, and the best scores in the claim are for the class of model in the setup.",
+      "suggestedFix": ""
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "questionKey": "SrgvG8zp2c2G",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "Both objectives compare the same code from two authors and trace the missed fault to less careful reading of AI output. The question asks for that cause.",
+  "flags": [
+    {
+      "kind": "no-knowledge",
+      "explanation": "The setup says that the classmate wrote \"the same three lines with the same wrong name\" and that the beginner \"saw that fault at once\". Only the author differs, and only one answer names \"an AI tool\". General reasoning about one difference gives the key, without knowledge of code or of how people read AI output.",
+      "suggestedFix": "Add a second difference between the two cases that a wrong answer can use, and an observation that rules it out, so that the player must weigh the symptoms and not only find the one changed item."
+    }
+  ]
+}

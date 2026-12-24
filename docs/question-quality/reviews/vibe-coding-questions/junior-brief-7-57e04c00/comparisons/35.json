@@ -1,0 +1,13 @@
+{
+  "questionKey": "FZxFr9bMHUzI",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "Both objectives ask the player to select a visual comparison because a page made from a screenshot fails through missing, distorted or misplaced elements. The question text asks for that check.",
+  "flags": [
+    {
+      "kind": "no-knowledge",
+      "explanation": "The blind reviewer marked the question as answerable without knowledge. \"Compare each visible element with the screenshot\" includes the text comparison, so it is the widest check, and the setup already names the screenshot as the source. General reasoning selects it.",
+      "suggestedFix": "Give the element check a visible cost or a narrower scope, such as the position and presence of the images and sections, so that it no longer contains the text check and the player must know which faults are common."
+    }
+  ]
+}

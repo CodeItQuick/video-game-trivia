@@ -1,0 +1,13 @@
+{
+  "questionKey": "C90fI5hPFBv7",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "Both objectives ask for the trial that isolates the effect on repair time. The written one names the rivals as practice and perceived help, and the inferred one names them as before-and-after, self-estimates and ratings, which are the same three wrong answers. The player chooses a trial, so practical application fits.",
+  "flags": [
+    {
+      "kind": "no-knowledge",
+      "explanation": "The setup says \"make repairs faster\" and \"They can time each repair\", which removes the answers that \"estimate the time\" and \"rate how clear each is\". The marked answer is then visible as the controlled trial through \"the same programs, and chance decides\", a general rule of experiments.",
+      "suggestedFix": "Make the wrong trials measure repair time also, for example a timed trial in which students choose if they get explanations, so that the player must find the confounding factor."
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "questionKey": "xtJLPz0RPwbL",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "Both objectives ask the player to trace an inflated total to repeated customers in the lookup list, with the growth from 5,000 to 7,000 rows as the evidence. The question text asks for exactly that cause. The answers are causes, so diagnosis fits.",
+  "flags": []
+}

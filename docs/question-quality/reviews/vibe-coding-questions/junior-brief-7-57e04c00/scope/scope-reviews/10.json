@@ -1,0 +1,100 @@
+{
+  "questionKey": "yR0LiuzIalip",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "\"people who do not program\" and who use tools that write an app from prompts.",
+      "inEvidence": "\"non-developers come for accessibility\"",
+      "standing": "match",
+      "explanation": "The two phrases name the same group.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "A tool writes an app from prompts and gives the user the files. The tool can get one addition.",
+      "inEvidence": "The motives of people who are drawn to vibe coding.",
+      "standing": "match",
+      "explanation": "The tool is an example of vibe coding. The step from files to a running app is a scenario detail, and the motive still applies to it.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The stated reason to use such tools is accessibility, explained as software without coding skill. The player selects the addition that serves this reason.",
+      "inEvidence": "What draws non-developers is \"accessibility\". The claim does not define the word.",
+      "standing": "match",
+      "explanation": "The question stays with the motive and does not claim that the button was measured. The definition in the setup is the plain reading for people who do not develop software, but the claim does not give the definition of the survey.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "The reason leads to an addition that removes a technical step, not to one that teaches or shows code.",
+      "inEvidence": "Non-developers come for accessibility, and novices come \"for learning and experimentation\".",
+      "standing": "match",
+      "explanation": "The claim separates accessibility from learning. That supports the button over the lesson and the comments on code.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "One survey is named as the source of the reason.",
+      "inEvidence": "A 2026 survey, with a grey literature review of 518 accounts that names speed and accessibility as the main motives.",
+      "standing": "match",
+      "explanation": "No limit in the boundary changes the answer. The second motive, speed, does not favor a wrong answer.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "\"fits this reason best\"",
+      "inEvidence": "Moderate grade.",
+      "standing": "match",
+      "explanation": "The question asks for a fit with a stated reason and does not predict how many people will use the button.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "observational",
+    "basis": "\"The same 2026 survey as `-02`, with a 2025 grey literature review of 518 first-hand accounts\""
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "People \"named accessibility as their reason\".",
+      "inEvidence": "A survey of what draws people to vibe coding.",
+      "severity": "none",
+      "explanation": "The setup reports a stated reason and predicts no effect of the button.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "The addition is for the users of the tool as a group.",
+      "inEvidence": "A motive of non-developers as a group.",
+      "severity": "none",
+      "explanation": "No single user gets a certain motive.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "People who do not program named accessibility as their reason.",
+      "inEvidence": "\"non-developers come for accessibility\"",
+      "severity": "none",
+      "explanation": "The setup is as strong as the claim and adds no \"all\" or \"always\".",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "No system fails in the scenario.",
+      "inEvidence": "The claim has no benchmark or corpus comparison.",
+      "severity": "none",
+      "explanation": "The question matches an addition to a motive.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "\"such tools\", which write an app from prompts.",
+      "inEvidence": "Vibe coding in general, not one product.",
+      "severity": "none",
+      "explanation": "The claim is about the practice, so an unnamed tool of this kind is inside it.",
+      "suggestedFix": ""
+    }
+  ]
+}

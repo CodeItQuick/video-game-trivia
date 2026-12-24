@@ -1,0 +1,94 @@
+{
+  "questionKey": "cSwBvEb+U1/q",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "More fix requests go together with working code, at each level of prior knowledge. Which explanation, other than cause and effect, gives the same correlation?",
+  "inferredObjective": "The player finds a confounder that fits a correlation, and rejects one that the data already controls for and ones that give the opposite direction.",
+  "givenInformation": [
+    "An LLM writes all the code of the frontend.",
+    "A higher number of fix requests goes with code that runs.",
+    "The pattern holds for little and for much prior knowledge.",
+    "The teacher claims that the requests cause the success."
+  ],
+  "explanationOnly": [
+    "The technical name for the third factor is a confounder.",
+    "An experiment that sets the number of requests can test the causal claim."
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "Time on the task can raise both the number of requests and the chance of success. The setup already excludes prior knowledge, and the other two answers link fewer requests with success.",
+  "confidence": 0.95,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    {
+      "text": "The pattern is that a higher number of requests goes with success.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "Students did not all work for the same time.",
+      "kind": "missing",
+      "changesAnswer": false,
+      "resolvedBy": "A statement that students chose how long they worked."
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The words \"more often\" belong to \"end with code that runs\", so the pattern compares students who ask with students who do not ask.",
+      "answer": "A",
+      "removedByText": false,
+      "resolvedBy": "A word order that ties \"more often\" to the requests only."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "More hours give more chances to ask and more chances to finish, so both numbers rise together without a causal link.",
+      "assumptions": ["Working time differs between students"],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It gives the right direction and also works inside each group of prior knowledge.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "Experienced students notice more errors, ask about them and also succeed more.",
+      "assumptions": ["Prior knowledge drives the whole pattern"],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The pattern also holds among students with little knowledge and among students with much, so a difference in knowledge does not explain it.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "Success can control the number of requests, so the cause can run backward.",
+      "assumptions": ["Students stop as soon as the code runs"],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "This gives successful students fewer requests, which is the reverse of the pattern.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "The quality of the first version is a hidden factor that affects both numbers.",
+      "assumptions": ["The first versions differ in quality"],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "It ties few requests to success, so it predicts a negative link and not the positive one.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [],
+  "secondReadWords": ["Students who ask the LLM to fix errors more often end with code that runs"],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "setup",
+      "category": "comprehension",
+      "severity": "major",
+      "explanation": "In \"Students who ask the LLM to fix errors more often end with code that runs\", the words \"more often\" can belong to \"ask\" or to \"end\". The player reads the sentence twice, and this sentence carries the whole pattern.",
+      "recommendation": "Split the two parts, for example: \"The more fix requests a student sends, the more often the final code runs.\""
+    }
+  ],
+  "verdict": "reword"
+}

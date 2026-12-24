@@ -1,0 +1,115 @@
+{
+  "questionKey": "K8loKWDBK/Ct",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A shop built from prompts shows correct prices, but its stored orders lack the tax. Which kind of check before the release explains why nobody saw this?",
+  "inferredObjective": "The player knows that a correct screen does not prove correct stored data, so a check of an AI-built app must go past the pages.",
+  "givenInformation": [
+    "The code was kept as the AI tool returned it.",
+    "The colleague checked the shop before the release.",
+    "Each page shows the correct price with tax.",
+    "The database stores each order without the tax, from the first order on."
+  ],
+  "explanationOnly": [
+    "The shop was built from prompts."
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "The pages are correct and the stored data is wrong in every order. A check that looks only at pages sees nothing wrong, and each other check touches a place where the fault is visible.",
+  "confidence": 0.96,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    {
+      "text": "The pages do not show that the stored order lacks the tax.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": "The setup says that each page shows the correct price with tax."
+    },
+    {
+      "text": "The fault was present in every order, so a sample of orders shows it.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": "The setup says that each order lacks the tax from the first order."
+    },
+    {
+      "text": "An order without the tax is a fault and not a design choice.",
+      "kind": "stated",
+      "changesAnswer": false,
+      "resolvedBy": "The question calls it the tax fault."
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The colleague looked at the code, but a single pass was too quick to notice the missing tax.",
+      "answer": "A",
+      "removedByText": true,
+      "resolvedBy": "The contrast between correct pages and wrong stored data points to a check of the pages."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "One pass through unfamiliar generated code easily misses a line that saves the wrong amount.",
+      "assumptions": [
+        "The colleague read the code at all."
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "It is possible, but it leaves the correct pages without a role. A check of the pages alone misses the fault with certainty, and one reading only can miss it.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "Every page is right, so a person who clicks through the shop gets no sign that the saved amount is wrong.",
+      "assumptions": [
+        "The pages are the only thing that the colleague looked at."
+      ],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It accounts for both facts: correct pages and a fault that exists only in the database.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "A small sample of rows can miss a fault that occurs in some rows only.",
+      "assumptions": [
+        "Some stored orders were correct."
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "Each order is wrong, so a few rows are enough to show the fault.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "Tests with a narrow range of inputs miss faults outside that range.",
+      "assumptions": [
+        "The fault depends on the size of the order."
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The fault is in each order, so the size of the tested orders does not matter.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [
+    {
+      "word": "most likely",
+      "decidedBy": "Which check fits correct pages together with a fault in every stored order.",
+      "isStated": true,
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "setup",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "The setup says \"stores each order without the tax\" and does not say that this is wrong. Some shops store the net amount on purpose, so a developer learns only from \"the tax fault\" in the question that it is a defect.",
+      "recommendation": "Say in the setup that the stored total must include the tax."
+    }
+  ],
+  "verdict": "keep"
+}

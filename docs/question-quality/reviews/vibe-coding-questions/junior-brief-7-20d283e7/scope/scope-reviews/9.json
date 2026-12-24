@@ -1,0 +1,100 @@
+{
+  "questionKey": "/tKBOBawkzYv",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "A clinician with little coding experience, and then a nurse in the manager's plan.",
+      "inEvidence": "Domain experts with little or no coding experience, one of whom built a clinical inventory app.",
+      "standing": "match",
+      "explanation": "The report in the setup is the inventory case of the claim. The nurse is a similar domain expert, and the question does not dispute that part of the plan.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "The report covers an app that counts supplies. The manager wants a patient record system.",
+      "inEvidence": "\"single-purpose tools\" with a \"narrow scope\".",
+      "standing": "match",
+      "explanation": "The patient record system is outside the studied situation, and that is the point of the question. The answer keeps the finding inside its conditions.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The app met its eight requirements after about 13 hours.",
+      "inEvidence": "\"meeting all eight requirements in about 13 hours\"",
+      "standing": "match",
+      "explanation": "The setup repeats the measured result with the same numbers.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "The small job of the app weakens a conclusion about a large system.",
+      "inEvidence": "Fast success is reported for single-purpose tools only.",
+      "standing": "match",
+      "explanation": "The scope limit restricts the finding in the way that the answer says. The other options are facts that fit the manager's view or do not oppose it.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The narrow job is named. The self-evaluation and the missing data on upkeep are not.",
+      "inEvidence": "\"Self-evaluated, narrow scope, and silent on long-term upkeep\".",
+      "standing": "match",
+      "explanation": "The question teaches the limit that matters for the step to a large system. The two omitted limits would make the player more careful in the same direction.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "The fact \"weakens the conclusion\" most.",
+      "inEvidence": "Case reports with a moderate grade.",
+      "standing": "match",
+      "explanation": "The question says that the report does not carry the conclusion. It does not say that a nurse cannot build the system.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "observational",
+    "basis": "\"2026 case reports written by the builders\""
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The small size of the job is a reason to doubt the conclusion.",
+      "inEvidence": "Success was seen for single-purpose tools.",
+      "severity": "none",
+      "explanation": "The question judges an inference. It does not say that the small job caused the fast result.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "The manager applies one report to \"one of our nurses\".",
+      "inEvidence": "Single cases.",
+      "severity": "none",
+      "explanation": "That overstatement belongs to the manager, and the question asks the player to argue against it.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "One reported result, told as one event.",
+      "inEvidence": "One inventory app.",
+      "severity": "none",
+      "explanation": "The setup does not say that such builds usually succeed in 13 hours.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "No failure is explained.",
+      "inEvidence": "No benchmark.",
+      "severity": "none",
+      "explanation": "The patient record system does not exist yet, so there is nothing to diagnose.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "The step from a supply counter to a patient record system is the error to find.",
+      "inEvidence": "Narrow scope.",
+      "severity": "none",
+      "explanation": "The correct answer warns against exactly this generalization.",
+      "suggestedFix": ""
+    }
+  ]
+}

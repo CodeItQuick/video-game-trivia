@@ -1,0 +1,100 @@
+{
+  "questionKey": "MNJAMU1biOLK",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "A builder who generates an interface with AI prompts.",
+      "inEvidence": "Sites generated with \"ChatGPT and Claude\" and with \"five AI design tools\".",
+      "standing": "match",
+      "explanation": "The builder is one example of a person who uses such tools, and the artifact is AI-generated output.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "Each prompt asks for accessibility, and nobody tests the result.",
+      "inEvidence": "\"Asking for accessibility in the prompt\", then an evaluation against WCAG 2.1.",
+      "standing": "match",
+      "explanation": "The request in the prompt is the condition that was studied. The plan to skip tests is the decision that the finding informs.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "If the prompt can replace accessibility testing.",
+      "inEvidence": "The prompt \"does not make a generated site accessible\", and \"semantic barriers persisted\".",
+      "standing": "match",
+      "explanation": "The studies did not measure the benefit of testing. But barriers that stay after the prompt mean that the prompt cannot stand in for a check, and that is all the answer says.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "The prompt is not sufficient.",
+      "inEvidence": "Fewer violations with chat models but barriers remained, and no better compliance with design tools.",
+      "standing": "match",
+      "explanation": "Both results point against \"Prompt is enough\". The answer does not deny that the prompt can help.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "\"What does the 2025 evidence say\".",
+      "inEvidence": "Two 2025 evaluations of tools \"of that year\".",
+      "standing": "match",
+      "explanation": "The question states the year, which is the limit that matters most for later tools.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "The evidence says that testing is still needed.",
+      "inEvidence": "Moderate grade, from two evaluations that agree that the prompt is not enough.",
+      "standing": "match",
+      "explanation": "The question attributes the answer to dated evidence and does not say that the site will fail.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "experimental",
+    "basis": "\"Two 2025 evaluations against WCAG 2.1\" of the effect of \"asking for accessibility in the prompt\", where it \"reduced violations\" or \"did not improve compliance\". The wording implies a comparison with and without the request, but it does not describe the assignment."
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The request in the prompt does not remove the need for tests.",
+      "inEvidence": "The evaluations report the effect of the request on violations and compliance.",
+      "severity": "none",
+      "explanation": "The claim itself speaks of what the request did, and the question adds no other cause.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "One builder's plan.",
+      "inEvidence": "Results across generated sites and tools.",
+      "severity": "none",
+      "explanation": "The question asks what the evidence says about the plan. It does not predict that this builder's site has a barrier.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "\"Testing still needed\".",
+      "inEvidence": "Barriers persisted after the request.",
+      "severity": "none",
+      "explanation": "A need to test follows from a risk of barriers and does not say that barriers always occur.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "No failure has occurred yet.",
+      "inEvidence": "Results across several tools.",
+      "severity": "none",
+      "explanation": "The question evaluates a plan and does not explain a past defect.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "The tool of the builder is not named.",
+      "inEvidence": "Two chat models and five design tools of 2025.",
+      "severity": "none",
+      "explanation": "The evidence covers seven tools of two kinds, and \"the 2025 evidence\" keeps the answer tied to them.",
+      "suggestedFix": ""
+    }
+  ]
+}

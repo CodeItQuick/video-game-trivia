@@ -1,0 +1,100 @@
+{
+  "questionKey": "CyaveX5f444m",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "A web app that an AI system generated in 2026.",
+      "inEvidence": "Web apps from 14 coding systems in VISTA and from 3 vibe coding systems in FlowCheck, 2026.",
+      "standing": "match",
+      "explanation": "The app has the same type, origin and year as the apps that were measured.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "Each page agrees with the design in a screenshot check, and behavior is not checked yet.",
+      "inEvidence": "'A generated web app can look right and still fail in behavior'.",
+      "standing": "match",
+      "explanation": "A pass on screenshots is the 'look right' state of the claim.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "Faults in what the controls do, compared with the specification.",
+      "inEvidence": "Lower scores on behavior than on visual match, unresponsive controls, and silent failures.",
+      "standing": "match",
+      "explanation": "The use of each control finds the unresponsive ones, and the comparison of the effect finds failures without a message.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Behavior is weaker than appearance.",
+      "inEvidence": "'13 of 14 systems scored lower on behavior than on visual match'.",
+      "standing": "match",
+      "explanation": "The answer looks for faults on the side where the systems scored lower.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "A web app of 2026, without a named system.",
+      "inEvidence": "Web and mobile scores of 2026, four apps in FlowCheck, and scripts from three small models.",
+      "standing": "match",
+      "explanation": "The setup keeps to web apps and to the year. The four-app sample limits the rate of silent failures, but the question gives no rate.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "'The most likely remaining faults'.",
+      "inEvidence": "Moderate grade, with a consistent result in 13 of 14 systems.",
+      "standing": "match",
+      "explanation": "A statement about the likeliest type of fault is not stronger than this result.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "mixed",
+    "basis": "'VISTA, 14 coding systems in 2026 with a best joint score' is a benchmark. 'FlowCheck, 23 failures across 4 apps' and the 'study of 450 scripts' count failures in generated software."
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "A check of the controls covers the likeliest faults.",
+      "inEvidence": "Behavior faults are common in apps that look right.",
+      "severity": "none",
+      "explanation": "The question matches a check to a type of fault and does not say what causes the fault.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "One app before its launch.",
+      "inEvidence": "Results over systems and audited deliveries.",
+      "severity": "none",
+      "explanation": "The words 'most likely' do not make a behavior fault certain in this app.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "Behavior faults are the most likely ones that remain.",
+      "inEvidence": "Unresponsive controls in 90.1 percent of audited deliveries, and a lower behavior score in 13 of 14 systems.",
+      "severity": "none",
+      "explanation": "The question keeps a frequent result as a likely result.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The player adds a check for faults that are not found yet.",
+      "inEvidence": "Differences between behavior and visual scores.",
+      "severity": "none",
+      "explanation": "The scores guide where to look. They do not explain why this system failed a task.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "An unnamed AI system of 2026.",
+      "inEvidence": "14 systems, of which 13 show the same gap.",
+      "severity": "none",
+      "explanation": "The result holds for nearly all of the tested systems, so one unnamed system of that year is a fair example.",
+      "suggestedFix": ""
+    }
+  ]
+}

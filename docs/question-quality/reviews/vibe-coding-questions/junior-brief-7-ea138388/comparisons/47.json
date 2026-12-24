@@ -1,0 +1,7 @@
+{
+  "questionKey": "a2BnjMSVWw0R",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "Both objectives ask for the signal that separates a builder who worked with the code from one who saw only results. The blind review states it as direct edits against effort or results, which is the same distinction. The player chooses a question to ask at work, so practical-application fits. To reject the question about faults, the player must know that a builder can find faults without the code.",
+  "flags": []
+}

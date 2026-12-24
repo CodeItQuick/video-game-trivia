@@ -1,0 +1,100 @@
+{
+  "questionKey": "DfPgevOrqGmd",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Researchers in a lab who write analysis scripts with an AI tool.",
+      "inEvidence": "'a 2025 survey of researchers who write code'",
+      "standing": "match",
+      "explanation": "The authors in the setup are the same type of people as the respondents.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "Each author checks AI-made code and then scores their own confidence. One check was weak.",
+      "inEvidence": "Researchers told how they check AI output and how confident they are in that check.",
+      "standing": "match",
+      "explanation": "Self-rated confidence after a check by the author is the studied situation. The rule that skips the colleague review is an added detail.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The score is high because the author trusts the tool and 'felt sure of the script'.",
+      "inEvidence": "Confidence in the check tracks confidence 'in the tool and in oneself, not the strategy used'.",
+      "standing": "different",
+      "explanation": "The first half of the answer agrees with the claim. The second half does not: the claim names confidence in oneself, and the answer names confidence in the script. The score already measures confidence in the script, so that half repeats the score and does not explain it.",
+      "suggestedFix": "Change the correct answer to 'The author trusts the AI tool and their own skill'."
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Trust in the tool 'explains' the high score.",
+      "inEvidence": "Confidence in the check 'tracks' confidence in the tool and in oneself.",
+      "standing": "wider",
+      "explanation": "'Tracks' shows that the two move together. 'Explains' makes trust the source of the score, and the survey does not show which comes first.",
+      "suggestedFix": "Change the question to 'What does the high score of this script most likely go together with?'"
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "An AI tool without a name, in a research lab.",
+      "inEvidence": "Survey accounts of 2025, with models not named.",
+      "standing": "match",
+      "explanation": "The scenario stays with researchers, and no missing limit changes what the player does with the score.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "'most likely'",
+      "inEvidence": "Moderate grade from 527 accounts.",
+      "standing": "match",
+      "explanation": "The question asks for the most probable option and leaves other reasons open.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "observational",
+    "basis": "'527 accounts from a 2025 survey of researchers who write code, with a 2025 grey literature review'"
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "Trust in the tool is what 'explains' the score.",
+      "inEvidence": "A survey shows that the two kinds of confidence track each other.",
+      "severity": "minor",
+      "explanation": "The word 'explains' turns an association into a cause. A player who learns the exact finding does the same thing: they do not accept a high self-score as proof of a good check.",
+      "suggestedFix": "Replace 'explains' with 'goes together with'."
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "One script and one author, with 'most likely'.",
+      "inEvidence": "A pattern across the survey accounts.",
+      "severity": "none",
+      "explanation": "The question asks for the likely option for this script and does not state it as certain.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "The likely background of a high score.",
+      "inEvidence": "Confidence does not track the strategy used.",
+      "severity": "none",
+      "explanation": "The question does not say that a high score always comes with a weak check.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The case is a human score, not a failed task of a system.",
+      "inEvidence": "Survey accounts, with no benchmark.",
+      "severity": "none",
+      "explanation": "No measured difference between systems is used.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "Researchers in a lab with an AI tool.",
+      "inEvidence": "Researchers who write code, with models not named.",
+      "severity": "none",
+      "explanation": "The scenario does not move the finding to professional developers or to a different type of product.",
+      "suggestedFix": ""
+    }
+  ]
+}

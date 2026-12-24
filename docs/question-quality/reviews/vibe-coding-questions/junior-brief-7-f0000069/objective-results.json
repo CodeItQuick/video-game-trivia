@@ -1,0 +1,14 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "junior.ts",
+  "withoutIntent": [],
+  "results": [
+    {
+      "position": 69,
+      "questionKey": "n0ORtP/+efMH",
+      "sameConcept": true,
+      "reason": "Both objectives say that a pass rate from feature work on a stable app is too optimistic for a build from zero. The player predicts a direction after a stated change, and the plan of the colleague depends on it. The answers offer a believable reason for each direction, so the player must know which effect wins.",
+      "flags": []
+    }
+  ]
+}

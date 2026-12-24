@@ -1,0 +1,13 @@
+{
+  "questionKey": "ni/HR9pTtyMi",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "Both objectives ask the player to separate two factors that changed together, the writer and the scorer, with a comparison that changes only the writer. The question \"Which comparison tests the conclusion of the teammate?\" asks for exactly that.",
+  "flags": [
+    {
+      "kind": "no-knowledge",
+      "explanation": "The setup names both jobs and says who does each one in both trials. A player with no software experience can find the answer by logic: \"Trial 1, against a trial where the AI does both jobs\" is the one pair where only the writer differs.",
+      "suggestedFix": "Do not list the two jobs as a pair in the setup (\"Each round has two jobs\"). Mention the scorer only as a detail of each trial, so that the player must notice the second factor."
+    }
+  ]
+}

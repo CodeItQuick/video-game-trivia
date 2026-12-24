@@ -1,0 +1,182 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "junior.ts",
+  "questions": [
+    {
+      "position": 2,
+      "questionKey": "K8loKWDBK/Ct",
+      "explanationKey": "FTUTCiEhKHtv",
+      "setup": "A colleague built a web shop from prompts and kept the code as the AI tool returned it. The colleague checked the shop before the release. Each page shows the correct price with tax. The database stores each order without the tax, and this was so from the first order.",
+      "question": "What is the most likely reason that the check missed the tax fault?",
+      "correctAnswer": "The colleague used the shop but only saw its pages",
+      "wrongAnswers": {
+        "a": "The colleague read the code but only one time",
+        "b": "The colleague wrote tests but only for small orders",
+        "e": "The colleague read the database but only for a few orders"
+      },
+      "explanation": "The pages are correct and only the stored orders are wrong, so a person who runs the shop sees no fault. This is also the usual check. A 2025 review of 101 practitioner sources found that people who build from prompts mostly check by running the app. They often skip other checks, and they rarely analyze or edit the code. So a careful reading of the code is a less likely story. The fault is in each order, so a look at a few stored orders shows it. The size of an order does not matter, so tests of small orders do not explain the miss. When you take over such an app, ask how it was checked, and look at the stored data yourself.",
+      "evidence": [
+        {
+          "claimId": "vibe_coding-06",
+          "claim": "Vibe coders mostly verify by running the app: quality assurance is often skipped, outputs are kept unmodified, or checks are delegated back to the AI, and builders rarely analyze or edit the code",
+          "grade": "moderate",
+          "boundary": "A 2025 grey literature review of 101 practitioner sources, a 2025 Replit think-aloud study with students, and a 2025 hackathon observing limited engagement with engineering practice. Models not named"
+        }
+      ]
+    },
+    {
+      "position": 3,
+      "questionKey": "rm0zdwa4OcvS",
+      "explanationKey": "wmEkrXASfMIm",
+      "setup": "In your workshop, beginners build a web page with ChatGPT. The task is complex and new for each person. A screen shows you live numbers for each beginner. You want to help a person before that person gives up on ChatGPT.",
+      "question": "Which number is the best warning that a person is about to give up?",
+      "correctAnswer": "The number of unhelpful replies in a row",
+      "wrongAnswers": {
+        "a": "The number of errors on the web page",
+        "b": "The number of minutes since the start",
+        "e": "The number of prompts since the start"
+      },
+      "explanation": "A person gives up on a tool when its replies do not help. In a 2024 study, 26 people did a complex web task with ChatGPT, and 17 of them abandoned it. Unhelpful replies raised the likelihood of this by a factor of 11. Errors, minutes and prompts all grow in a complex task, also for a person who makes progress. So these three numbers do not separate a person who is stuck from a person who works. The study covers ChatGPT in 2024 only. In your workshop, go to the person who gets one unhelpful reply after another.",
+      "evidence": [
+        {
+          "claimId": "vibe_coding-25",
+          "claim": "Persistent unhelpful responses drive builders to give up: 17 of 26 participants abandoned ChatGPT in a complex web task, and unhelpful responses raised the likelihood of abandonment by a factor of 11",
+          "grade": "moderate",
+          "boundary": "One 2024 study with ChatGPT of that year"
+        }
+      ]
+    },
+    {
+      "position": 6,
+      "questionKey": "R9P+BupqeUTm",
+      "explanationKey": "oupmc20yeciw",
+      "setup": "A beginner reads 20 short functions in mixed order. Each one shows its author: a classmate or an AI tool. All use the same basic commands, and each has a name that does not match its result. The beginner finds most wrong names in the functions of classmates, but few in those of the AI tool.",
+      "question": "Which cause explains these results best?",
+      "correctAnswer": "The beginner trusts the AI tool and reads its functions less carefully",
+      "wrongAnswers": {
+        "a": "The beginner becomes tired and reads later functions less carefully",
+        "b": "The beginner believes the name of a function before its code",
+        "e": "The beginner knows too few commands to follow the functions"
+      },
+      "explanation": "The functions are alike, and only the author differs. So the cause must change with the author, and too much trust in the tool does. This habit has the name automation bias. A tired reader misses faults of both authors, because the order is mixed. Belief in names and too few commands also harm the reading of both groups. In a 2025 study, 32 beginners understood AI-written code in only 32.5 percent of 160 cases. Automation bias was one of the causes. So ask a beginner to follow the code with real numbers, also when an AI tool wrote it.",
+      "evidence": [
+        {
+          "claimId": "vibe_coding-22",
+          "claim": "Beginning programmers understood what LLM-generated code does in only 32.5 percent of task instances, with automation bias among the causes",
+          "grade": "moderate",
+          "boundary": "32 CS1 students on 160 task instances, 2025. Comprehension of one's own AI-assisted code belongs to `ai_workflow`; this is comprehension of code the builder did not write"
+        }
+      ]
+    },
+    {
+      "position": 8,
+      "questionKey": "Aej1bOkJB0L0",
+      "explanationKey": "pNxx6ctJw2cL",
+      "setup": "A shop owner who cannot program built a booking app from prompts. It works on the laptop of the owner. Customers must be able to use it for two years. The owner can pay a developer for ten days and does all other work with prompts.",
+      "question": "Which plan for the ten days do you recommend?",
+      "correctAnswer": "Five days to put the app online, and five for later repairs",
+      "wrongAnswers": {
+        "a": "Five days to put the app online, and five to add features",
+        "b": "Five days to clean the code, and five to test the app",
+        "e": "Five days to put the app online, and five to teach better prompts"
+      },
+      "explanation": "The developer must do the work that the owner cannot do with prompts. A 2026 survey of 85 users with 39 interviews found where that limit is. People without technical skills built detailed prototypes, but the release and the long-term upkeep still depended on technical expertise. New features are work that the owner can try alone. Clean and tested code on a laptop reaches no customer. Better prompts do not replace the expertise that upkeep needs. So pay for the release, and keep days for the repairs that come in two years of use.",
+      "evidence": [
+        {
+          "claimId": "vibe_coding-10",
+          "claim": "Non-technical users can build high-fidelity throw-away prototypes by vibe coding, but deployment and long-term maintenance stay dependent on technical expertise",
+          "grade": "moderate",
+          "boundary": "A 2026 survey of 85 users with 39 interviews, a 2025 hackathon, and a 2026 first-person account from a health educator. Cloud development environments of 2025 to 2026"
+        }
+      ]
+    },
+    {
+      "position": 12,
+      "questionKey": "HmHYc+39g5J/",
+      "explanationKey": "77cOk5GM+qil",
+      "setup": "A student writes a program that removes repeated names from a list, and it passes every test. The student then asks an AI model for the same program: \"Remove the repeated names from my list.\" The AI version runs, but it keeps both \"Ana\" and \"ana\", and one test fails.",
+      "question": "What is the most likely reason that the AI version fails the test?",
+      "correctAnswer": "The prompt did not say which names count as equal",
+      "wrongAnswers": {
+        "a": "The prompt did not ask the model to test its code",
+        "b": "The prompt did not ask for a solution in small steps",
+        "e": "The prompt did not use exact programming terms"
+      },
+      "explanation": "The student knew that \"Ana\" and \"ana\" are one name and put that rule into the first program, but not into the prompt. The model then had to guess. A request for tests or for small steps does not give the model the absent rule. An exact term, such as \"deduplicate\", leaves the same gap. In a 2024 study, 120 beginning coders struggled to write working prompts for problems at their own skill level. In a 2026 course with more than 900 students, the most common prompt failure was to leave out key details. So write down the rules that seem clear to you.",
+      "evidence": [
+        {
+          "claimId": "vibe_coding-87",
+          "claim": "Beginners cannot reliably describe in words a program that they could write: 120 beginning coders struggled to write and edit working prompts for problems at their own skill level, and the most common failure of more than 900 CS1 students was leaving out key details",
+          "grade": "moderate",
+          "boundary": "A 2024 controlled study with a code model of 2023 on 48 problems, and a 2026 course with GPT-4o mini. Programming students, not non-programmers, whose vocabulary barrier is `-38`"
+        }
+      ]
+    },
+    {
+      "position": 15,
+      "questionKey": "Dcpfedo/IgNQ",
+      "explanationKey": "0LK/9wcikxXS",
+      "setup": "In 2026, an AI agent built a booking website for a restaurant. You book a table, and an animated page confirms it. The restaurant does not see the booking in its list. The browser tools show that your click on \"Book\" sent no request to a server.",
+      "question": "What is the most likely cause of the lost booking?",
+      "correctAnswer": "The page shows the confirmation without a step that saves",
+      "wrongAnswers": {
+        "a": "The database rejects the booking because a field is empty",
+        "b": "The server saves the booking under the wrong date",
+        "e": "The list of the restaurant shows an old copy of the data"
+      },
+      "explanation": "The click sent nothing, so the booking never left the browser. The confirmation is only a display. A rejected booking, a wrong date and an old list all need a booking that first reached the server. In 2026, FullStack-Bench tested the frontend, the backend and the database of generated websites. Agents tended to generate the frontend only. A study of six app builder platforms found that fancy visual effects masked missing data processing and storage. So follow one record from the page to the place that stores it.",
+      "evidence": [
+        {
+          "claimId": "vibe_coding-44",
+          "claim": "Agents asked to build a website tend to generate the frontend only, and fancy visual effects mask missing data processing and storage",
+          "grade": "moderate",
+          "boundary": "FullStack-Bench with frontend, backend and database tests, 2026, and six app builder platforms in 2026. Models of 2026"
+        }
+      ]
+    },
+    {
+      "position": 17,
+      "questionKey": "2L2tc41FmRzj",
+      "explanationKey": "VA3LAcedpywA",
+      "setup": "A coding agent built a complete app on your laptop, and the app runs well there. Five colleagues want to start the app on their own laptops. You can ask the agent for one addition before you share the app.",
+      "question": "Which addition most improves the chance that the app starts for them?",
+      "correctAnswer": "A list of the packages and settings it needs",
+      "wrongAnswers": {
+        "a": "Automated tests for the main functions of the app",
+        "b": "Clear error messages for each step of the start",
+        "e": "A single archive that contains all the source files"
+      },
+      "explanation": "Your laptop can already hold packages and settings that the app uses, and a new laptop does not. A list lets each colleague install them first. Tests that pass on your laptop use the same hidden packages. Error messages explain a failed start but do not prevent it. An archive moves the code and leaves the packages behind. In a 2026 study, researchers ran 300 apps from three coding agents in a clean environment. About 68 percent ran without changes. Half of the failures came from missing dependencies and configuration, and not from faulty code.",
+      "evidence": [
+        {
+          "claimId": "vibe_coding-65",
+          "claim": "A complete app generated by a coding agent often does not run on another machine: 68.3 percent of artifacts ran out of the box in a clean environment, and half of the failures were missing dependencies and configuration rather than faulty code",
+          "grade": "moderate",
+          "boundary": "One 2026 study of 300 artifacts from three coding agents across Python, JavaScript and Java. Java ran at 44 percent"
+        }
+      ]
+    },
+    {
+      "position": 21,
+      "questionKey": "CyaveX5f444m",
+      "explanationKey": "K4C2pZbE5hfD",
+      "setup": "In 2026, an AI system generated a web app from your design and your specification. An automatic check compares a screenshot of each page with the design, and every page passes. You have time to add one more automatic check before the launch.",
+      "question": "Which added check covers the most likely remaining faults?",
+      "correctAnswer": "Use each control and compare the effect with the specification",
+      "wrongAnswers": {
+        "a": "Compare the screenshots at two more screen sizes",
+        "b": "Load each page and look for error messages",
+        "e": "Compare the text of each page with the specification"
+      },
+      "explanation": "A screenshot shows a button, but it does not show if the button does its work. More screen sizes and a comparison of the text also check only what a page shows. A page can load with no error message while its form saves nothing, which is a silent failure. In VISTA, a 2026 benchmark, 13 of 14 coding systems scored lower on behavior than on visual match. Audited deliveries had unresponsive controls 90.1 percent of the time. In another study, each of four apps held a silent failure. So test what each control does.",
+      "evidence": [
+        {
+          "claimId": "vibe_coding-100",
+          "claim": "A generated web app can look right and still fail in behavior: 13 of 14 systems scored lower on behavior than on visual match, audited deliveries had unresponsive controls 90.1 percent of the time, and every app in a four-app study held a silent failure",
+          "grade": "moderate",
+          "boundary": "VISTA, 14 coding systems in 2026 with a best joint score of 0.553 on web and 0.378 on mobile. FlowCheck, 23 failures across 4 apps from 3 vibe coding systems in 2026. A 2026 study of 450 scripts from Claude 3.5 Haiku, GPT-4o-mini and Gemini 2.5 Flash, where about 85 percent ran and about 45 percent of those failed silently. Extends `-19` with rates"
+        }
+      ]
+    }
+  ]
+}

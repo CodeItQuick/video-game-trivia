@@ -1,0 +1,13 @@
+{
+  "questionKey": "VkJp9U0IOo7K",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "Both objectives ask the player to check an automated evaluator against human experts. The reviewer also names the trap, which is to take consistency for correctness. The player picks a comparison to run before the team relies on the number, so practical-application fits.",
+  "flags": [
+    {
+      "kind": "no-knowledge",
+      "explanation": "The question asks if the verdicts \"are correct\", and only one answer has a trusted source: \"experts who use the apps\". The other three compare the machine with itself, with another machine or with other apps, so general reasoning gives the answer.",
+      "suggestedFix": "Give the wrong answers a human element too, for example experts who read the reports of the evaluator and do not use the apps, so that the player must know that the reference has to be independent."
+    }
+  ]
+}

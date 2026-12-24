@@ -1,0 +1,104 @@
+{
+  "questionKey": "C1S6n7jcYkUl",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "One person walks once through search, purchase and confirmation in a ticket shop. Which of four faults stays hidden in that walk?",
+  "inferredObjective": "The player separates faults with a visible result in one use from faults that collect over many uses, such as a resource leak.",
+  "givenInformation": [
+    "A coding agent built a complete ticket shop.",
+    "The demo takes ten minutes and comes before the launch.",
+    "One person searches for an event, buys a ticket and reads the confirmation page."
+  ],
+  "explanationOnly": [],
+  "selectedAnswer": "A",
+  "selectedReason": "One order leaves one open connection, which changes nothing on the screen. The shop fails only after many orders use all the connections.",
+  "confidence": 0.96,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    {
+      "text": "A server handles many open connections before a user sees an effect.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "Nobody watches the connection count of the server in the demo.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The person in the demo knows the correct seat and the correct price.",
+      "kind": "missing",
+      "changesAnswer": false,
+      "resolvedBy": "A statement that the person compares the pages with the requirements."
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "\"Show\" means that the viewer recognizes the fault, and a wrong seat number looks like a normal seat number.",
+      "answer": "C",
+      "removedByText": true,
+      "resolvedBy": "The person reads the confirmation page, so the wrong seat is on the screen. The open connection is on no page."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "The leak has no output on any page, and a single purchase is far too few to exhaust the server.",
+      "assumptions": ["The connection limit is higher than a few orders."],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It is the only fault without a trace on the pages that the person visits.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "The search can be for an event with no earlier editions, and then no old event appears.",
+      "assumptions": ["The shop holds past events, and the search term matches none of them."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "The demo includes a search, and its result list is the place where old events appear.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "A seat number that is wrong looks as valid as a correct one, so the reader can miss it.",
+      "assumptions": ["The shop assigns the seat, and the person never saw the correct one."],
+      "contradictsScenario": false,
+      "standing": "edge-case",
+      "reason": "The value is on the confirmation page that the person reads. It passes unseen only if nobody knows the correct seat, and even then the leak is less visible.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "A total without the fee looks like a normal price to a person who forgot the requirement.",
+      "assumptions": ["The person does not know that a fee applies."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "The purchase displays a price, and you wrote the requirements with the fee.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [
+    {
+      "word": "least likely",
+      "decidedBy": "Whether one pass through the three steps produces a visible effect of the fault.",
+      "isStated": true,
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "answer C",
+      "category": "sufficient-information",
+      "severity": "minor",
+      "explanation": "The text does not say that the person knows the correct seat. A \"wrong seat number\" can then pass without notice, which gives this answer a weak defense. The best answer does not change.",
+      "recommendation": "Say in the setup that the person selects a seat when they buy the ticket."
+    }
+  ],
+  "verdict": "keep"
+}

@@ -1,0 +1,15 @@
+{
+  "explanationKey": "e1U5TormaOzS",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "a",
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "Python runs the rounding program and 'reports no error', so the helper 'must ask what the student wants'. This supports the marked fault.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The rounded prices, the other three faults and the button that sends the error message are in the displayed text. The 2023 course is presented as a study.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "The cause is clear: no error message exists for this fault, and 'Only the student knows if that result is wrong'.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A player who picked the missing file learns that this fault stops the program 'with an error message, and the button sends that message', so the helper already has the clue.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The reasoning about errors stands before the study and is not credited to it. The study sentences report only what the students sent, as the evidence does.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It names one 2023 course, 52 students and the number of questions. The older model does not change which fault gives no error message.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns to expect that a fault without an error message needs the intended behavior from the person, and that such requests often omit it.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup says that the button sends the code and the last error message and that many students add no words. How Python treats each fault is subject knowledge.", "suggestedFix": "" }
+  ]
+}

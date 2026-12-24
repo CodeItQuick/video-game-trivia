@@ -1,0 +1,100 @@
+{
+  "questionKey": "28iJX85zmnfi",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "A generated Android screen with accessibility faults",
+      "inEvidence": "Generated native Android screens of seven mobile UI types",
+      "standing": "match",
+      "explanation": "The screen in the setup is one of the artifacts that the claim says \"carry accessibility faults too\".",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "A person asks the model to make the screen accessible and scans the new version",
+      "inEvidence": "\"explicit requests for accessibility\" to the AI tools",
+      "standing": "match",
+      "explanation": "The boundary reports on this same type of request. The layout toolkit from the main claim has no role here, and the answer does not need it.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "Which faults each version has, and not only how many",
+      "inEvidence": "Accessibility issues in the screens, and problems that a request added",
+      "standing": "match",
+      "explanation": "If a request can add problems, an equal total can contain new faults, and only a comparison fault by fault shows that. The claim does not say that requests also remove faults, but the question does not state it as a finding.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "The request possibly changed the set of faults although the total stayed at six",
+      "inEvidence": "Requests for accessibility \"often added problems\"",
+      "standing": "match",
+      "explanation": "The evidence says that such a request has an effect on the faults, which gives a reason to doubt \"changed nothing\".",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "One Android screen, with no recommendation to send such requests",
+      "inEvidence": "One paper with ChatGPT, Sabiá and GitHub Copilot",
+      "standing": "match",
+      "explanation": "The answer is a way to compare two versions. A player does not learn that the request helps, so the finding about added problems is not contradicted.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "Which check tests the statement of the colleague",
+      "inEvidence": "Moderate grade from one paper",
+      "standing": "match",
+      "explanation": "The question leaves the result of the check open, so it claims less than the evidence.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "experimental",
+    "basis": "\"four studies of seven mobile UI types\" that compare screens by layout toolkit and with \"explicit requests for accessibility\""
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "Only the colleague speaks about an effect of the request, and that statement is under test",
+      "inEvidence": "Requests often added problems",
+      "severity": "none",
+      "explanation": "The answer does not say what the request did. It says how to find out.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "Two versions of one screen",
+      "inEvidence": "702 issues across four studies",
+      "severity": "none",
+      "explanation": "No pattern from the set of screens is stated as true for this screen.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "No statement about how often requests add or remove faults",
+      "inEvidence": "\"often added problems\"",
+      "severity": "none",
+      "explanation": "The question leaves out the word \"often\" and puts no stronger word in its place.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The reason for the six faults is not asked",
+      "inEvidence": "Differences between toolkits and requests",
+      "severity": "none",
+      "explanation": "The player does not explain why the model failed to correct the screen.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "An unnamed AI model",
+      "inEvidence": "Three AI tools in one paper",
+      "severity": "none",
+      "explanation": "A comparison of two fault lists is valid for each tool, so the answer does not lean on the behavior of one model.",
+      "suggestedFix": ""
+    }
+  ]
+}

@@ -1,0 +1,604 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "junior.ts",
+  "seed": "1798115482849",
+  "promptVersion": "reviewer-brief-7",
+  "date": "2026-12-24T12:34:00.196Z",
+  "results": [
+    {
+      "bank": "vibe-coding-questions",
+      "file": "junior.ts",
+      "position": 2,
+      "questionKey": "K8loKWDBK/Ct",
+      "tags": [
+        "Checking Unread Code",
+        "Quality Assurance"
+      ],
+      "selectedAnswer": "B",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "A",
+      "confidence": 0.96,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [
+        {
+          "reading": "The colleague looked at the code, but a single pass was too quick to notice the missing tax.",
+          "answer": "A",
+          "removedByText": true,
+          "resolvedBy": "The contrast between correct pages and wrong stored data points to a check of the pages."
+        }
+      ],
+      "inferredObjective": "The player knows that a correct screen does not prove correct stored data, so a check of an AI-built app must go past the pages.",
+      "answerableWithoutKnowledge": true,
+      "categories": [
+        "comprehension"
+      ],
+      "seriousCategories": []
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "junior.ts",
+      "position": 3,
+      "questionKey": "rm0zdwa4OcvS",
+      "tags": [
+        "Iteration & Repair",
+        "Dead Ends"
+      ],
+      "selectedAnswer": "D",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "B",
+      "confidence": 0.95,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [
+        {
+          "text": "The screen can tell that a reply was unhelpful, for example from a rating by the beginner.",
+          "resolvedBy": "A statement of how the screen counts an unhelpful reply."
+        }
+      ],
+      "otherReadings": [
+        {
+          "reading": "The person gives up on the web page, so the state of the page is the signal.",
+          "answer": "B",
+          "removedByText": true,
+          "resolvedBy": "The setup says that the person gives up on ChatGPT."
+        }
+      ],
+      "inferredObjective": "The player knows that repeated failure of the conversation, and not effort, time or ordinary errors, comes before a person abandons an AI tool.",
+      "answerableWithoutKnowledge": true,
+      "categories": [
+        "sufficient-information"
+      ],
+      "seriousCategories": []
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "junior.ts",
+      "position": 6,
+      "questionKey": "R9P+BupqeUTm",
+      "tags": [
+        "Checking Unread Code",
+        "Comprehension"
+      ],
+      "selectedAnswer": "A",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "D",
+      "confidence": 0.96,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [
+        {
+          "text": "The wrong names of the AI tool are not harder to notice than those of the classmates.",
+          "resolvedBy": "A statement that the mismatches are equally clear in both groups."
+        }
+      ],
+      "otherReadings": [
+        {
+          "reading": "The question asks why the beginner misses a wrong name in general.",
+          "answer": "D",
+          "removedByText": true,
+          "resolvedBy": "The setup contrasts most names found for classmates with few found for the AI tool."
+        }
+      ],
+      "inferredObjective": "The player can recognize misplaced trust in AI code from evidence, and can reject causes that act on both groups equally.",
+      "answerableWithoutKnowledge": true,
+      "categories": [
+        "sufficient-information"
+      ],
+      "seriousCategories": []
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "junior.ts",
+      "position": 8,
+      "questionKey": "Aej1bOkJB0L0",
+      "tags": [
+        "Prototype to Production",
+        "Deployment"
+      ],
+      "selectedAnswer": "B",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "D",
+      "confidence": 0.93,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [
+        {
+          "reading": "The owner can put the app online with prompts, so the developer must make the code sound first.",
+          "answer": "C",
+          "removedByText": true,
+          "resolvedBy": "The two years of use need help after the release, and answer C spends all days before it."
+        },
+        {
+          "reading": "The owner does the other work with prompts, so better prompts give value for the full two years.",
+          "answer": "D",
+          "removedByText": true,
+          "resolvedBy": "The setup says that the owner cannot program, so the owner cannot judge a difficult repair."
+        }
+      ],
+      "inferredObjective": "The player knows that deployment and maintenance are the parts of a prompt-built app where a non-programmer most needs a developer.",
+      "answerableWithoutKnowledge": true,
+      "categories": [],
+      "seriousCategories": []
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "junior.ts",
+      "position": 9,
+      "questionKey": "clWR9CeFUWmO",
+      "tags": [
+        "Prototype to Production",
+        "Domain Experts"
+      ],
+      "selectedAnswer": "C",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "A",
+      "confidence": 0.97,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [
+        {
+          "reading": "The hospital wants the project with the most clinical value.",
+          "answer": "A",
+          "removedByText": true,
+          "resolvedBy": "The setup asks for a similar success and gives a near-beginner two days."
+        }
+      ],
+      "inferredObjective": "The player can choose a project for a non-programmer with an AI tool: small, separate from other systems, and with low harm when it is wrong.",
+      "answerableWithoutKnowledge": true,
+      "categories": [],
+      "seriousCategories": []
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "junior.ts",
+      "position": 10,
+      "questionKey": "J50JHNRZrpKA",
+      "tags": [
+        "Builders & Skills",
+        "Motivation"
+      ],
+      "selectedAnswer": "C",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "D",
+      "confidence": 0.88,
+      "verdict": "reword",
+      "contextFailures": [
+        {
+          "reason": "assumption-missing",
+          "text": "The main motive of people who do not program is an easy and quick way to an app, and not a wish to learn.",
+          "resolvedBy": "The reason that the survey found for people who do not program."
+        },
+        {
+          "reason": "comparison-undecided",
+          "text": "main: The rank of the reasons that the 2026 survey found for people who do not program.",
+          "resolvedBy": "The motive that this group named most often."
+        }
+      ],
+      "missingFacts": [
+        {
+          "text": "The main motive of people who do not program is an easy and quick way to an app, and not a wish to learn.",
+          "resolvedBy": "The reason that the survey found for people who do not program."
+        }
+      ],
+      "otherReadings": [
+        {
+          "reading": "People who do not program use such tools mainly to learn how software is made.",
+          "answer": "D",
+          "removedByText": false,
+          "resolvedBy": "A statement of the main motive that the survey found for this group."
+        },
+        {
+          "reading": "The group does not start because it lacks the basics, so it must learn them first.",
+          "answer": "A",
+          "removedByText": true,
+          "resolvedBy": "The tool builds apps from prompts, so a user does not need to program."
+        }
+      ],
+      "inferredObjective": "It appears to test that non-programmers want an easy way to a working app, and not to learn code or to connect work systems. It depends in part on a survey result that is not given.",
+      "answerableWithoutKnowledge": true,
+      "categories": [
+        "comprehension",
+        "sufficient-information"
+      ],
+      "seriousCategories": [
+        "comprehension",
+        "sufficient-information"
+      ]
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "junior.ts",
+      "position": 12,
+      "questionKey": "HmHYc+39g5J/",
+      "tags": [
+        "Builders & Skills",
+        "Describing Programs"
+      ],
+      "selectedAnswer": "D",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "C",
+      "confidence": 0.97,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [
+        {
+          "reading": "The missing exact term is \"case-insensitive\", so the lack of technical words is the cause.",
+          "answer": "C",
+          "removedByText": true,
+          "resolvedBy": "The kept pair of names shows a missing rule, and plain words can state that rule."
+        }
+      ],
+      "inferredObjective": "The player can trace a failed test to a rule that the prompt left open, here whether upper and lower case matter.",
+      "answerableWithoutKnowledge": true,
+      "categories": [
+        "guess-resistance"
+      ],
+      "seriousCategories": []
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "junior.ts",
+      "position": 13,
+      "questionKey": "+SKIopmvJ8+L",
+      "tags": [
+        "Builders & Skills",
+        "Motives"
+      ],
+      "selectedAnswer": "C",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "B",
+      "confidence": 0.96,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [
+        {
+          "reading": "The check must show if the company supports AI tools at work.",
+          "answer": "B",
+          "removedByText": true,
+          "resolvedBy": "The setup asks if the manager is right about what the 40 people do."
+        }
+      ],
+      "inferredObjective": "The player can choose evidence about real, recent work behavior over indirect signs such as licenses, public projects or first motives.",
+      "answerableWithoutKnowledge": true,
+      "categories": [
+        "brevity",
+        "comprehension"
+      ],
+      "seriousCategories": []
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "junior.ts",
+      "position": 14,
+      "questionKey": "DCI8jF6a7JmH",
+      "tags": [
+        "Builders & Skills",
+        "Assistive Access"
+      ],
+      "selectedAnswer": "D",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "C",
+      "confidence": 0.96,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [
+        {
+          "reading": "The aim is to keep the speed that the colleague likes, so the change must shorten the time that each suggestion takes.",
+          "answer": "C",
+          "removedByText": true,
+          "resolvedBy": "The setup names the lost plan as the problem and the speed as the part that already works."
+        }
+      ],
+      "inferredObjective": "The player connects the lost train of thought to unrequested interruptions, and gives the user control of when a suggestion appears.",
+      "answerableWithoutKnowledge": true,
+      "categories": [],
+      "seriousCategories": []
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "junior.ts",
+      "position": 15,
+      "questionKey": "Dcpfedo/IgNQ",
+      "tags": [
+        "Whole-App Generation",
+        "Missing Backends"
+      ],
+      "selectedAnswer": "C",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "D",
+      "confidence": 0.97,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [],
+      "inferredObjective": "The player uses the evidence of the browser network tools to place a fault in the page and not in the server or the database.",
+      "answerableWithoutKnowledge": true,
+      "categories": [
+        "distractor-quality"
+      ],
+      "seriousCategories": []
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "junior.ts",
+      "position": 16,
+      "questionKey": "VKiqwbl2s2Pd",
+      "tags": [
+        "Whole-App Generation",
+        "Generated Games"
+      ],
+      "selectedAnswer": "A",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "C",
+      "confidence": 0.9,
+      "verdict": "reword",
+      "contextFailures": [
+        {
+          "reason": "assumption-missing",
+          "text": "The first five minutes did not reach the end of a game.",
+          "resolvedBy": "A statement in the setup of how far the first session went."
+        }
+      ],
+      "missingFacts": [
+        {
+          "text": "The first five minutes did not reach the end of a game.",
+          "resolvedBy": "A statement in the setup of how far the first session went."
+        },
+        {
+          "text": "The tester can put the game in a state near its end within ten minutes.",
+          "resolvedBy": "A statement that the game can start from a chosen position."
+        }
+      ],
+      "otherReadings": [
+        {
+          "reading": "The five minutes covered one or more complete short games, and all of it worked.",
+          "answer": "C",
+          "removedByText": false,
+          "resolvedBy": "A statement that the session stopped before the end of the game."
+        }
+      ],
+      "inferredObjective": "The player directs limited manual test time at behavior that the first session did not reach, such as the end of the game and the score.",
+      "answerableWithoutKnowledge": true,
+      "categories": [
+        "comprehension",
+        "sufficient-information"
+      ],
+      "seriousCategories": [
+        "comprehension",
+        "sufficient-information"
+      ]
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "junior.ts",
+      "position": 17,
+      "questionKey": "2L2tc41FmRzj",
+      "tags": [
+        "Whole-App Generation",
+        "Portability"
+      ],
+      "selectedAnswer": "D",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "C",
+      "confidence": 0.95,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [
+        {
+          "reading": "The colleagues do not have the code yet, so the addition must deliver it.",
+          "answer": "B",
+          "removedByText": true,
+          "resolvedBy": "The setup says that the addition comes before you share the app, so the sharing itself is a separate step."
+        }
+      ],
+      "inferredObjective": "The player knows that an app depends on installed packages and settings of the machine, and that these must be written down before the app runs elsewhere.",
+      "answerableWithoutKnowledge": false,
+      "categories": [],
+      "seriousCategories": []
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "junior.ts",
+      "position": 18,
+      "questionKey": "C1S6n7jcYkUl",
+      "tags": [
+        "Whole-App Generation",
+        "Basic Functionality"
+      ],
+      "selectedAnswer": "A",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "C",
+      "confidence": 0.96,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [
+        {
+          "text": "The person in the demo knows the correct seat and the correct price.",
+          "resolvedBy": "A statement that the person compares the pages with the requirements."
+        }
+      ],
+      "otherReadings": [
+        {
+          "reading": "\"Show\" means that the viewer recognizes the fault, and a wrong seat number looks like a normal seat number.",
+          "answer": "C",
+          "removedByText": true,
+          "resolvedBy": "The person reads the confirmation page, so the wrong seat is on the screen. The open connection is on no page."
+        }
+      ],
+      "inferredObjective": "The player separates faults with a visible result in one use from faults that collect over many uses, such as a resource leak.",
+      "answerableWithoutKnowledge": false,
+      "categories": [
+        "sufficient-information"
+      ],
+      "seriousCategories": []
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "junior.ts",
+      "position": 19,
+      "questionKey": "kP1UOjcOMVy+",
+      "tags": [
+        "Checking Unread Code",
+        "Handing Over"
+      ],
+      "selectedAnswer": "B",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "A",
+      "confidence": 0.96,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [
+        {
+          "reading": "The rule must help the beginners to learn the code in general.",
+          "answer": "A",
+          "removedByText": true,
+          "resolvedBy": "The last sentence of the setup limits the aim to the detection of a wrong solution."
+        }
+      ],
+      "inferredObjective": "The player knows that an expected result, decided independently before the run, is what exposes a wrong solution.",
+      "answerableWithoutKnowledge": true,
+      "categories": [
+        "brevity"
+      ],
+      "seriousCategories": []
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "junior.ts",
+      "position": 20,
+      "questionKey": "pdZDojLGgzNI",
+      "tags": [
+        "Checking Unread Code",
+        "Confidence"
+      ],
+      "selectedAnswer": "A",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "D",
+      "confidence": 0.95,
+      "verdict": "reword",
+      "contextFailures": [],
+      "missingFacts": [
+        {
+          "text": "An error in either script has a similar cost.",
+          "resolvedBy": "A statement that both scripts have the same importance."
+        }
+      ],
+      "otherReadings": [
+        {
+          "reading": "The purpose is to find how reliable the tool is, so that you can estimate the risk of each script.",
+          "answer": "D",
+          "removedByText": true,
+          "resolvedBy": "Both scripts come from the same tool, so its reliability does not separate them."
+        }
+      ],
+      "inferredObjective": "The player asks for evidence of what a check covered and does not use confidence or experience as a substitute.",
+      "answerableWithoutKnowledge": true,
+      "categories": [
+        "brevity",
+        "comprehension"
+      ],
+      "seriousCategories": [
+        "comprehension"
+      ]
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "junior.ts",
+      "position": 21,
+      "questionKey": "CyaveX5f444m",
+      "tags": [
+        "Checking Unread Code",
+        "Looks Right"
+      ],
+      "selectedAnswer": "C",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "D",
+      "confidence": 0.95,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [],
+      "inferredObjective": "The player knows that a screenshot proves appearance only, and that the behavior of buttons and forms needs its own check against the specification.",
+      "answerableWithoutKnowledge": false,
+      "categories": [],
+      "seriousCategories": []
+    }
+  ]
+}

@@ -1,0 +1,93 @@
+{
+  "questionKey": "wbVt+murHXkO",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Four prompt additions did not repair the child price in a generated function. What does the beginner do next to discover the reason for the wrong price?",
+  "inferredObjective": "The player knows when to stop prompt changes and trace a concrete value through the code to find a fault.",
+  "givenInformation": [
+    "The function calculates ticket prices.",
+    "The child price is wrong.",
+    "Four added sentences about children did not help.",
+    "The person is a beginner."
+  ],
+  "explanationOnly": [
+    "Beginners tend to add prompt text repeatedly and do not inspect the code."
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "The question asks for the reason. A trace of one child ticket shows the line where the price departs from the expected value. The other steps only produce new output.",
+  "confidence": 0.95,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    {
+      "text": "The beginner can follow one value through a small function, by reading or with printed values.",
+      "kind": "prior-knowledge",
+      "changesAnswer": false,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The goal is to see the cause and not only to get a right price.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The step that most likely repairs the price.",
+      "answer": "D",
+      "removedByText": true,
+      "resolvedBy": "The question says \"show why the price is wrong\"."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "Models can give less weight to text late in a prompt, so a new position tests if the sentences were ignored.",
+      "assumptions": ["The position in the prompt is the cause."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "It is one more prompt change after four failures, and the result does not show which part of the function is wrong.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "One known input and its path show if the child branch runs, which value it uses and where the result changes.",
+      "assumptions": ["The function is available to inspect."],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It is the only step that looks at the code that makes the wrong price.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "A stronger model can satisfy the full prompt, which tells that the first model was the limit.",
+      "assumptions": ["The prompt is complete and the smaller model failed on it."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "It can give a right function, but the cause in the present function stays unknown.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "A worked example is more precise than sentences, and it gives the model a target to compare with.",
+      "assumptions": ["The model misunderstood the wanted price."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "It is a good step toward a repair. It does not show the cause, and the model can write the example as a special case.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [
+    {
+      "word": "most likely",
+      "decidedBy": "The chance that the step reveals the cause of the wrong price.",
+      "isStated": true,
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [],
+  "verdict": "keep"
+}

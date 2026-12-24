@@ -1,0 +1,69 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "junior.ts",
+  "results": [
+    {
+      "position": 33,
+      "questionKey": "HOvwNRFZpkD7",
+      "explanationKey": "d7PcelQLmYXK",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "a",
+      "failures": []
+    },
+    {
+      "position": 40,
+      "questionKey": "oPzvTjdKS0g2",
+      "explanationKey": "EWKme3jtM5OA",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "b",
+      "failures": []
+    },
+    {
+      "position": 50,
+      "questionKey": "0klChPSqCJjq",
+      "explanationKey": "ZBrNfKaHE3Ar",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "e",
+      "failures": []
+    },
+    {
+      "position": 74,
+      "questionKey": "zNYo3qlnWrsJ",
+      "explanationKey": "QDV7/+jte+nE",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "e",
+      "failures": []
+    },
+    {
+      "position": 80,
+      "questionKey": "q/iLMgk+qAk7",
+      "explanationKey": "+bNVkEUQLFFj",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "b",
+      "failures": []
+    },
+    {
+      "position": 89,
+      "questionKey": "+fQXfAIWw9xV",
+      "explanationKey": "OcGTkNVp0/oS",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "b",
+      "failures": []
+    },
+    {
+      "position": 96,
+      "questionKey": "4o0KZOcBhDPu",
+      "explanationKey": "yj1kIL+CmV6Q",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "a",
+      "failures": []
+    }
+  ]
+}

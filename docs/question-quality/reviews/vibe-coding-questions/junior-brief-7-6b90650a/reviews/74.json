@@ -1,0 +1,46 @@
+{
+  "questionKey": "zNYo3qlnWrsJ",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "The script reads, joins and totals. Which of four checks looks at the data between the input and the printed result?",
+  "inferredObjective": "The player can identify the joined table as the intermediate result, and knows to look there for rows without a match.",
+  "givenInformation": [
+    "The script reads a sales file.",
+    "It adds the region of each customer from a second file.",
+    "It prints a total for each region.",
+    "Analysts read the code and also inspect intermediate tables."
+  ],
+  "explanationOnly": [
+    "A join can leave rows without a match, and the totals then silently omit them."
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "The table after the join is the only intermediate table. A count of sales without a region is a check of that table. The other checks look at the code, the output or the input.",
+  "confidence": 0.95,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "An intermediate table is the data after a step and before the final output.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The sales with their added regions exist as a table inside the script.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "Each table that the script loads is an intermediate table.", "answer": "D", "removedByText": true, "resolvedBy": "Answer D itself calls the files \"input files\", and the setup puts the added region after the read." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "This line creates the intermediate table, so to read it is to check that table.", "assumptions": ["To read code is the same as to inspect data."], "contradictsScenario": true, "standing": "wrong", "reason": "The setup names the reading of code as a separate activity.", "resolvedBy": "" },
+    { "answer": "B", "argument": "The count needs the sales after the region was added and before the totals.", "assumptions": [], "contradictsScenario": false, "standing": "defensible", "reason": "Only the joined table holds this information.", "resolvedBy": "" },
+    { "answer": "C", "argument": "A comparison of totals finds an error of any step.", "assumptions": ["A trusted total exists."], "contradictsScenario": false, "standing": "wrong", "reason": "It inspects the final output and not a table between the steps.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Empty cells in the inputs cause missing regions later.", "assumptions": ["The inputs count as intermediate."], "contradictsScenario": true, "standing": "wrong", "reason": "It inspects the data before the first step. A customer who is absent from the second file also leaves no empty cell there.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "secondReadWords": ["the published total"],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "answer C",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "\"The published total\" refers to a total that the setup does not mention, so the player looks back for it.",
+      "recommendation": "Write \"with a total from another report\"."
+    }
+  ],
+  "verdict": "keep"
+}

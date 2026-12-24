@@ -1,0 +1,41 @@
+{
+  "questionKey": "rwSFx4C3hMWb",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A beginner changed the prompt four times and the child price is still wrong. Which step that the beginner skipped accounts for the fact that the reason of the fault is still unknown?",
+  "inferredObjective": "The player knows that a cause is found by a trace of a value through the code, and that prompt changes and output checks do not show it.",
+  "givenInformation": [
+    "An AI model wrote a function that calculates ticket prices",
+    "The price for children is wrong",
+    "The beginner added a sentence to the prompt four times and ran each new function",
+    "The price stays wrong and the beginner does not know why"
+  ],
+  "explanationOnly": [
+    "Beginners often stay in a loop of prompt and run without a look at the code"
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "The beginner looked only at the prompt and the result. The cause is a step in the function where the child price goes wrong, and a trace of one price shows that step.",
+  "confidence": 0.93,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    { "text": "The fault is visible in the code of the function", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The question is about knowledge of the cause and not about a correct price", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The beginner can follow a short function", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "Which omission explains why the price is still wrong after four prompts", "answer": "D", "removedByText": true, "resolvedBy": "The question asks why the beginner does not know the cause" }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Results for adults and seniors tell if the fault is only in the child branch or in the whole calculation, which narrows the search.", "assumptions": ["A narrower symptom is enough to know the cause"], "contradictsScenario": false, "standing": "wrong", "reason": "More outputs show where the symptom occurs. They do not show which step produces it.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Four added sentences can conflict with each other, and a clean prompt removes that noise.", "assumptions": ["The accumulated prompt is the source of the fault"], "contradictsScenario": false, "standing": "wrong", "reason": "A new prompt gives a new function. Even if it works, the beginner still does not know what was wrong.", "resolvedBy": "" },
+    { "answer": "C", "argument": "The wrong value comes from a specific line, and a walk through the code with one child ticket finds that line.", "assumptions": ["The beginner can open the code"], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only listed step that looks at the mechanism that produces the price.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Without an expected value the model must guess the child rule, and the comparison of expected and actual value is the start of diagnosis.", "assumptions": ["The purpose is a correct function"], "contradictsScenario": false, "standing": "wrong", "reason": "An example helps the model to repair the function. The beginner already knows that the price is wrong and learns nothing about the cause.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [
+    { "word": "best explains", "decidedBy": "Whether the skipped step shows the cause of the wrong price to the beginner", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [],
+  "verdict": "keep"
+}

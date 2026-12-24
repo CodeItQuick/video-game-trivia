@@ -1,0 +1,101 @@
+{
+  "questionKey": "Gio38O4fZzg8",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A blind developer needs a long time to verify what the assistant did, because the output is in a chat, in files and in a terminal. Which change to the assistant removes the probable reason?",
+  "inferredObjective": "The player can see that output spread over several places is costly for a person who hears one thing at a time, and can select one linear summary as the remedy.",
+  "givenInformation": [
+    "The assistant explains in a chat panel, edits several files and prints test results in a terminal.",
+    "The colleague is blind and uses a screen reader that reads the screen aloud.",
+    "Code production with the assistant is faster.",
+    "The check of the changes from one request is slow."
+  ],
+  "explanationOnly": [
+    "The colleague writes code faster with the assistant."
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "A screen reader gives one stream of speech. The colleague must move between three places and join the parts from memory. One text that holds the edits, reasons and results removes that work.",
+  "confidence": 0.95,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    {
+      "text": "A screen reader user moves through content in sequence and cannot scan several areas at once.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The results of one request are spread over three places.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The colleague is slow because the explanation has too little detail.",
+      "answer": "A",
+      "removedByText": true,
+      "resolvedBy": "The setup describes three separate output places and does not say that the explanation lacks content."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "The chat panel is already text, and a fuller explanation there can reduce the need to open the files.",
+      "assumptions": [
+        "The explanation has too little detail now."
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "More detail gives more speech to listen to, and the edits and test results stay in other places.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "One ordered text joins what changed, why it changed and if it works, so that the colleague does not navigate between places.",
+      "assumptions": [
+        "The movement between places causes the delay."
+      ],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It is the only change that joins the three outputs in a form that a screen reader reads well.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "A blind person does not see that a panel updated, so an audio signal tells the colleague where to look.",
+      "assumptions": [
+        "The colleague loses time because updates are not noticed."
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "The slow part is the check of what changed. A sound tells that something changed, not what, and it competes with speech.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "A layout with all three areas visible removes window changes for a person who reviews edits.",
+      "assumptions": [
+        "The person can see the layout."
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "A visual layout does not help a person who hears the screen one part at a time.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [
+    {
+      "word": "most likely",
+      "decidedBy": "The evidence in the setup: three separate output places and a tool that reads aloud.",
+      "isStated": true,
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [],
+  "verdict": "keep"
+}

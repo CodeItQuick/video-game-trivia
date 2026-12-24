@@ -1,0 +1,50 @@
+{
+  "questionKey": "e681rq/7T9d2",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Early in a four-week student hackathon you know a single fact about each team. Which fact is the strongest warning of a poor product at the end?",
+  "inferredObjective": "The player knows that late integration of separate work is a larger project risk than free tools, a different subject of study or a lack of experience.",
+  "givenInformation": [
+    "The hackathon lasts four weeks and three days are over",
+    "Each team builds a product with generative AI",
+    "The teams have a mentor",
+    "One fact is known for each team and nothing else"
+  ],
+  "explanationOnly": [
+    "Generative AI lowers the entry barrier for people without a computing background",
+    "Parts that are built separately often do not fit together"
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "A team that combines its work only at the end finds the conflicts between the parts when no time is left. The other three facts are limits that AI tools, four weeks and a mentor can reduce.",
+  "confidence": 0.88,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "\"Work apart\" means that the members build separate parts and combine them only at the end", "kind": "missing", "changesAnswer": true, "resolvedBy": "A statement in answer B that the members do not combine their parts before the end" },
+    { "text": "Late integration leaves too little time to repair conflicts", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "Beginners can build a usable product with generative AI in four weeks", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "\"Work apart\" describes members in different places who still share and combine their work often. Then this team has no special risk, and inexperience weighs more.", "answer": "D", "removedByText": false, "resolvedBy": "Words in answer B about when the members combine their work" }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Free tools have usage limits and weaker models, and a team can lose time when it reaches a limit.", "assumptions": ["The limits stop the work for a long time"], "contradictsScenario": false, "standing": "wrong", "reason": "Free tools are enough for a student prototype, and the team can change its tool in four weeks.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Separate parts, often from separate AI sessions, rest on different assumptions, and the team sees this only when the deadline is near.", "assumptions": ["The parts are not combined before the end"], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only fact about a way of work that hides problems until they are too late to repair.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Without a computing background, the members cannot judge or repair generated code.", "assumptions": ["No member learned to program elsewhere"], "contradictsScenario": false, "standing": "wrong", "reason": "The members can bring knowledge of the problem, and AI and a mentor cover part of the technical gap.", "resolvedBy": "" },
+    { "answer": "D", "argument": "A first app brings unknown work such as deployment and data storage, and the team underestimates it.", "assumptions": ["Four weeks and a mentor do not compensate for the lack of experience"], "contradictsScenario": false, "standing": "edge-case", "reason": "It wins only if the members of team B combine their work often in spite of the distance. A first app that the team tests together from the start has time to recover.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [
+    { "word": "most at risk", "decidedBy": "Which single fact makes a poor product at the end of the four weeks most probable", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": ["work apart until the end"],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "answer B",
+      "category": "comprehension",
+      "severity": "major",
+      "explanation": "\"whose members work apart until the end\" has two meanings: the members are in different places, or they build separate parts that they combine only at the end. Remote members who share their work each day have no special risk, and then the team with its first app is a reasonable choice.",
+      "recommendation": "Say in answer B that the members combine their parts only at the end."
+    }
+  ],
+  "verdict": "reword"
+}

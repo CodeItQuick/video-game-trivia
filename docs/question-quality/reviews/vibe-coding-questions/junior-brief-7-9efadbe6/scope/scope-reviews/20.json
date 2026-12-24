@@ -1,0 +1,100 @@
+{
+  "questionKey": "pdZDojLGgzNI",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Two people who checked scripts from an AI tool, beside a survey of 527 researchers.",
+      "inEvidence": "527 accounts from a survey of researchers who write code.",
+      "standing": "match",
+      "explanation": "The setup names the studied group openly, and Ana and Ben are two people who code with AI, as in the claim.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "Each person checked AI output and reports a level of confidence.",
+      "inEvidence": "People check AI output and have 'confidence in the check'.",
+      "standing": "match",
+      "explanation": "The survey asked about the same event: a person checks code from an AI tool and feels more or less sure.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "Confidence does not show what was checked, so ask what was checked.",
+      "inEvidence": "Confidence 'tracks confidence in the tool and in oneself, not the strategy used'.",
+      "standing": "match",
+      "explanation": "The correct answer asks for the strategy, which confidence does not reveal. Two of the wrong answers ask about experience with the tool and about own skill, which are near the two things that confidence already reflects.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Confidence 'followed trust in the tool and in oneself, not the kind of check'.",
+      "inEvidence": "Confidence in the check 'tracks' the other two and not the strategy.",
+      "standing": "match",
+      "explanation": "The setup restates the association with the same terms on each side.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The setup gives the year, the number and the group of the survey.",
+      "inEvidence": "Researchers in 2025, with 'models not named'.",
+      "standing": "match",
+      "explanation": "The player sees who was studied and when. The unnamed models do not change which question to ask.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "The question that 'helps you most to choose the script'.",
+      "inEvidence": "Moderate grade, from a survey.",
+      "standing": "match",
+      "explanation": "The survey result is reported as a survey result, and the choice is only among four questions to a person.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "observational",
+    "basis": "'527 accounts from a 2025 survey of researchers who write code, with a 2025 grey literature review of skipped testing'."
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "'Such confidence followed trust in the tool and in oneself'.",
+      "inEvidence": "Confidence 'tracks' trust in the tool and in oneself.",
+      "severity": "none",
+      "explanation": "The setup reports the survey in the past tense as what it found, and 'followed' is an association here. It says neither 'because' nor 'drives'.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "Ana is very sure and Ben is less sure.",
+      "inEvidence": "A pattern over 527 accounts.",
+      "severity": "none",
+      "explanation": "The question does not say that Ana trusts the tool too much. It tells the player to ask both people for the facts.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "Confidence is not a reliable sign of the kind of check.",
+      "inEvidence": "Confidence does not track the strategy.",
+      "severity": "none",
+      "explanation": "No statement says that confident people always check badly.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The player chooses a script to review.",
+      "inEvidence": "Survey answers of people.",
+      "severity": "none",
+      "explanation": "No script failed, and no benchmark or corpus difference is used.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "Ana and Ben have no stated profession.",
+      "inEvidence": "Researchers who write code.",
+      "severity": "none",
+      "explanation": "The setup limits the result to 'a 2025 survey of 527 researchers' and does not extend it to all developers.",
+      "suggestedFix": ""
+    }
+  ]
+}

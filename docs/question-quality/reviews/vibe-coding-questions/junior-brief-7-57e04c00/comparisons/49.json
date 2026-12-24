@@ -1,0 +1,13 @@
+{
+  "questionKey": "rDr48ZEBn8Db",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "Both objectives separate knowledge of how a language model works from general awareness of AI, and both connect the first one to better prompts.",
+  "flags": [
+    {
+      "kind": "no-knowledge",
+      "explanation": "The setup asks who will \"write good prompts\", and \"Why does one prompt give two different answers?\" is the only answer with the word \"prompt\". A player can match the word and not know that knowledge of the model goes with prompt quality.",
+      "suggestedFix": "Remove the word \"prompt\" from the correct answer, or use it in a wrong answer about general familiarity too."
+    }
+  ]
+}

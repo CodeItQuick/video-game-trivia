@@ -1,0 +1,97 @@
+{
+  "questionKey": "kaRXJ14yfoqM",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "355 introductory students in 2025.",
+      "inEvidence": "'355 introductory students in 2025'.",
+      "standing": "match",
+      "explanation": "The setup names exactly the group that was studied, and 'their manual edits' keeps the answer with that group.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "The students switched between prompts to an AI and manual edits.",
+      "inEvidence": "Builders 'move from prompting to manual editing as tasks get harder'.",
+      "standing": "match",
+      "explanation": "The switch between the two modes is the studied situation. The setup leaves out the task difficulty, which the answer does not need.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The role of most manual edits.",
+      "inEvidence": "'most of those edits are short last-mile repairs, often a single line'.",
+      "standing": "match",
+      "explanation": "The question asks for the type of edit, and the claim classifies the edits in the same way.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "The edits finish code that the AI produced.",
+      "inEvidence": "The edits come after prompting and are last-mile repairs.",
+      "standing": "match",
+      "explanation": "'Last-mile' places the edit at the end of the generated work in both texts.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The year, the number of people and their student status are visible.",
+      "inEvidence": "13,305 interactions from introductory students in 2025.",
+      "standing": "match",
+      "explanation": "The most important limit, that the people are beginners, is in the setup.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "'Most of their manual edits'.",
+      "inEvidence": "'most of those edits', grade moderate.",
+      "standing": "match",
+      "explanation": "The question uses the same quantity word and reports a past result.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": { "kind": "observational", "basis": "'13,305 interactions from 355 introductory students in 2025, and a 2025 framework analysis'" },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "A description of what the edits were for.",
+      "inEvidence": "A count of edit types in recorded interactions.",
+      "severity": "none",
+      "explanation": "The question says nothing about why the students edited by hand or what the edits achieved.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "The result is for the edits of the whole group.",
+      "inEvidence": "A result across 13,305 interactions.",
+      "severity": "none",
+      "explanation": "No single student or edit receives the group result.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "Most edits were last-mile repairs.",
+      "inEvidence": "Most edits were last-mile repairs.",
+      "severity": "none",
+      "explanation": "'Most' leaves room for other edits and does not become 'all'.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "No failure is explained.",
+      "inEvidence": "The data describe edits and not system failures.",
+      "severity": "none",
+      "explanation": "The question classifies behavior, so this overstatement cannot occur.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "The statement covers 355 introductory students only.",
+      "inEvidence": "355 introductory students.",
+      "severity": "none",
+      "explanation": "The setup names the students and does not speak of professionals.",
+      "suggestedFix": ""
+    }
+  ]
+}

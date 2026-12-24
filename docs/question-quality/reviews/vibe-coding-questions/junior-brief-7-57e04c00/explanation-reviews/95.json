@@ -1,0 +1,15 @@
+{
+  "explanationKey": "AKlrVHB6yRC2",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "b",
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "The study result, faster repairs with the expert style while students \"still preferred the normal style\", is the case that the marked answer describes.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It uses the two styles, the likes and the repair goal of the setup, and it covers equal likes, late likes and more likes for the expert style, which are all displayed.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "\"Likes measure what beginners enjoy, and the goal is speed. The two can point in opposite directions\" says why the rule can drop the faster style.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "For a win of the expert style, it says that this moves the tool \"toward the style that was faster in the study\". So that outcome helps the goal and is not its main risk.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The speed and the preference are attributed to one 2025 study and agree with the claim. The general statement uses \"can\", and the advice to measure repair time follows as a conclusion.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It names 80 students, a first programming course, GPT-4o and the year. It also says that the task affected reruns and failures more than the style did.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "\"Measure the repair time of both styles on the same tasks\" gives a direct action: measure the goal and not the likes.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The weekly rule and the goal of faster repairs are in the setup. That the expert style is faster comes from research and is not asserted about this course.", "suggestedFix": "" }
+  ]
+}

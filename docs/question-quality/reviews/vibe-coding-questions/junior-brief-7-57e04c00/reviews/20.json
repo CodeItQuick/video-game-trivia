@@ -1,0 +1,38 @@
+{
+  "questionKey": "Hh755uEfbbO4",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Two people checked AI scripts and differ in confidence, but confidence does not reveal the quality of a check. What do you ask them to find the script that needs your review more?",
+  "inferredObjective": "The player asks for evidence of verification and does not use confidence, trust or experience as a substitute.",
+  "givenInformation": [
+    "Ana and Ben each checked a script from the same tool",
+    "Ana is very sure and Ben is less sure",
+    "In a survey, trust in the tool and in oneself went with more confidence, whatever the check was",
+    "There is time to review one script"
+  ],
+  "explanationOnly": [],
+  "selectedAnswer": "C",
+  "selectedReason": "The answers show what each person verified against a known result. The script with the weaker evidence gets the review.",
+  "confidence": 0.96,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "A comparison with a known result is stronger evidence than general experience", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "A fault in either script costs about the same", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "Find the person whose confidence is best founded, from skill or from experience with the tool", "answer": "B", "removedByText": true, "resolvedBy": "The survey sentence separates confidence from the check, and the choice is about a script" }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "A person who saw many errors from the tool knows its weak points and checks more carefully.", "assumptions": ["Past errors predict the quality of this check"], "contradictsScenario": false, "standing": "wrong", "reason": "Both scripts come from the same tool. The answer describes earlier code and not these two scripts.", "resolvedBy": "" },
+    { "answer": "B", "argument": "A person who writes scripts alone can read one critically, so the other person's script has more risk.", "assumptions": ["Skill was applied in this check"], "contradictsScenario": false, "standing": "wrong", "reason": "Skill shows what a person can check, not what the person did check. It also feeds the trust in oneself that the survey warns about.", "resolvedBy": "" },
+    { "answer": "C", "argument": "It asks for the evidence itself, and the two replies can be compared directly.", "assumptions": ["Both report their checks honestly"], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only question about the check of these scripts, so it separates them by evidence.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Long use of a tool teaches a person where it fails.", "assumptions": ["Time with the tool makes a check better"], "contradictsScenario": false, "standing": "wrong", "reason": "Long use can raise trust with no better check, and it says nothing about either script.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [
+    { "word": "most", "decidedBy": "The value of the reply for the choice between the two scripts", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [],
+  "verdict": "keep"
+}

@@ -1,0 +1,100 @@
+{
+  "questionKey": "Mz4KbicOawzH",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Coding agent sessions in a report, which a team lead uses for a plan.",
+      "inEvidence": "Almost 18,000 open-source sessions, about 85 percent of them Claude Code.",
+      "standing": "match",
+      "explanation": "The question does not say that the team has the open-source pattern. It asks for the number that shows which pattern the sessions have.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "An average share of agent code across sessions, read as if a usual session is shared work.",
+      "inEvidence": "Sessions in which the agent wrote virtually all code or the human wrote all of it.",
+      "standing": "match",
+      "explanation": "A mean of two groups at the extremes can fall near the middle, and that is the case in which the lead's reading fails.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The count of sessions at each share of agent code.",
+      "inEvidence": "The percentage of sessions at each extreme of the share of committed code.",
+      "standing": "match",
+      "explanation": "The answer is the same measure as the claim: a distribution of sessions over the agent's share of committed code.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "The average can hide that shared sessions are not common.",
+      "inEvidence": "Use is \"bimodal\": 41 percent at one end and 25 percent at the other.",
+      "standing": "match",
+      "explanation": "Two thirds of the studied sessions lie at the ends, which supports the doubt about the average.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The setup does not name open source or the agent.",
+      "inEvidence": "\"Open-source developers only\", and one dataset.",
+      "standing": "match",
+      "explanation": "The advice is to look at the distribution. It stays correct for a team outside open source, because the team checks its pattern and does not assume it.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "The number \"tests best if such sessions are common\".",
+      "inEvidence": "Moderate grade from one dataset.",
+      "standing": "match",
+      "explanation": "The word \"if\" keeps the result open, so the question claims less than the finding.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "observational",
+    "basis": "\"One 2026 dataset of almost 18,000 open-source sessions\""
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "Which number tests an assumption about sessions.",
+      "inEvidence": "A distribution of the share of agent code.",
+      "severity": "none",
+      "explanation": "Neither the setup nor the answer gives a reason for the pattern or an effect of it.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "The lead applies an average to the sessions, and the answer asks for the real spread.",
+      "inEvidence": "Shares of sessions in a large dataset.",
+      "severity": "none",
+      "explanation": "The correct answer warns against the use of an average for a single session, which is the opposite of this overstatement.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "Shared sessions are possibly common and possibly not.",
+      "inEvidence": "66 percent of sessions at the two ends, so the others lie between them.",
+      "severity": "none",
+      "explanation": "The question does not say that shared sessions never occur.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "No agent failed a task.",
+      "inEvidence": "Who wrote the committed code in each session.",
+      "severity": "none",
+      "explanation": "The dataset is used to select a measure and not to explain a failure.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "A team and an agent of unknown type.",
+      "inEvidence": "Open-source developers, mostly with Claude Code.",
+      "severity": "none",
+      "explanation": "The question transfers the check and not the 41 and 25 percent, so it says nothing false about another tool or a company team.",
+      "suggestedFix": ""
+    }
+  ]
+}

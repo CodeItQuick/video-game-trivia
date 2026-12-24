@@ -1,0 +1,15 @@
+{
+  "explanationKey": "l5ovKuATzb1l",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "b",
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"The rank for general tasks does not decide who leads in one special framework\" supports the statement that the public rank is a poor guide for this team.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It uses the models A and B, the general rank and the team result from the setup, and it rejects the three displayed wrong conclusions by content. The two named benchmarks appear as outside support.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "The reason is that \"The two tests measure different work, so both results can be true\". The team therefore learns more from its own framework tasks.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A player who called the public ranking incorrect reads that the team result does not show \"that the public rank is wrong for general tasks\", because the two tests measure different work.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The findings carry the benchmark names and match the claim. \"So test models on your own tasks\" is an instruction introduced as a conclusion, not a reported result. The 34.2 percent shows difficulty and not rank, but the text does not claim that it shows rank.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It gives ten models, 12 domains, and the year and the agent for KOCO-BENCH. The publication period of DomainCodeBench is absent, but it does not change the advice to test on your own tasks.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The final sentence gives the action: \"So test models on your own tasks\".", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup states that the benchmark has general tasks, that the team tasks use a robot control framework and that model B solves more of them. The explanation needs no other scenario fact.", "suggestedFix": "" }
+  ]
+}

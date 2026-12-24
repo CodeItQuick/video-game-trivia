@@ -1,0 +1,97 @@
+{
+  "questionKey": "RbflxhBSRMPG",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Two models with very high single-function scores, and 16 other models in RAL-Bench.",
+      "inEvidence": "16 frontier models in RAL-Bench, and Web-Bench against a HumanEval Pass@1 of 99.4 percent.",
+      "standing": "match",
+      "explanation": "Models A and B are examples of models with 'near-saturated function-level scores'. The setup says openly that the 16 tested models are others.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "The models generate whole internal apps from a description.",
+      "inEvidence": "Application-level generation, zero-shot.",
+      "standing": "match",
+      "explanation": "A whole app from a description is the application-level situation, and the correct trial repeats it.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "Scores on single functions do not settle which model builds better apps, so the trial must measure whole apps.",
+      "inEvidence": "Function-level scores 'do not carry over to whole applications', with functional scores of 45 percent or less.",
+      "standing": "match",
+      "explanation": "The question keeps the two measures apart, as the claim does, and quotes the functional score by name.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "High scores on functions stand beside low scores on applications.",
+      "inEvidence": "Near-saturated function scores beside a ceiling of 45 percent for applications.",
+      "standing": "match",
+      "explanation": "The gap has the same direction, and the question does not say that model B is the better one.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The setup gives the year, the benchmark, the number of models and the type of score. It omits zero-shot.",
+      "inEvidence": "RAL-Bench was zero-shot, in 2026.",
+      "standing": "match",
+      "explanation": "The omitted zero-shot limit does not change the choice, because the correct trial measures the team's own use directly.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "Which trial 'helps you most' to choose.",
+      "inEvidence": "Grade moderate, from two benchmarks.",
+      "standing": "match",
+      "explanation": "The answer ranks four trials. It does not promise that two apps decide the matter.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": { "kind": "benchmark", "basis": "'RAL-Bench with 16 frontier models in 2026, zero-shot, and Web-Bench in 2025 against a HumanEval Pass@1 of 99.4 percent'" },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "No reason for the low application scores is given.",
+      "inEvidence": "Scores on fixed task sets.",
+      "severity": "none",
+      "explanation": "The setup reports results only, with no 'because' and no predicted effect.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "The scores of models A and B on whole apps are unknown and need a trial.",
+      "inEvidence": "No model of the 16 passed 45 percent.",
+      "severity": "none",
+      "explanation": "The question does not assign the 45 percent ceiling to either model. It asks the player to measure them.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "'No model got a functional score above 45 percent' in RAL-Bench.",
+      "inEvidence": "'no model of 16 exceeded a 45 percent functional score'.",
+      "severity": "none",
+      "explanation": "The absolute word 'no' is the literal finding for the tested set, and the setup ties it to that set.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "No failed task appears in the scenario.",
+      "inEvidence": "A gap between benchmarks across many tasks.",
+      "severity": "none",
+      "explanation": "The gap is used to select a trial and not to explain a failure.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "The result for 16 other models is a reason to test two more models on whole apps.",
+      "inEvidence": "16 frontier models, and a second benchmark that shows the same gap.",
+      "severity": "none",
+      "explanation": "The question discloses that the models differ, and its answer is a direct trial instead of a transfer of the score.",
+      "suggestedFix": ""
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "junior.ts",
+  "seed": "1798116355904",
+  "promptVersion": "reviewer-brief-7",
+  "date": "2026-12-24T12:48:43.606Z",
+  "results": [
+    {
+      "bank": "vibe-coding-questions",
+      "file": "junior.ts",
+      "position": 69,
+      "questionKey": "n0ORtP/+efMH",
+      "tags": [
+        "Whole-App Generation",
+        "Stable Base"
+      ],
+      "selectedAnswer": "A",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "B",
+      "confidence": 0.9,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [
+        {
+          "reading": "New projects are the easy case for a model, because no legacy code is in the way.",
+          "answer": "B",
+          "removedByText": true,
+          "resolvedBy": "The old app is 'stable, tested', and the new task is the whole app, not a small prototype."
+        }
+      ],
+      "inferredObjective": "The player knows that a success rate from feature work in a sound codebase does not transfer to the construction of a whole system, which goes worse.",
+      "answerableWithoutKnowledge": false,
+      "categories": [
+        "comprehension",
+        "factual-correctness"
+      ],
+      "seriousCategories": []
+    }
+  ]
+}

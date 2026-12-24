@@ -1,0 +1,37 @@
+{
+  "questionKey": "CgIBaiRMQX8V",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "An AI helper receives only the code and the last error message. For which bug do these two not reveal the problem, so that the helper must ask what the student wanted?",
+  "inferredObjective": "The player separates faults that raise an error from logic faults, which are visible only when the intended behavior is known.",
+  "givenInformation": [
+    "The programs are in Python and the students are beginners",
+    "The help button sends the code and the last error message",
+    "Many students add no words of their own"
+  ],
+  "explanationOnly": [],
+  "selectedAnswer": "D",
+  "selectedReason": "To round a price down is valid Python and raises no error. Only the student or the exercise can say that another result was intended.",
+  "confidence": 0.95,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    { "text": "Python raises an error for a number plus text, for an index outside a list and for a file that does not exist", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The helper does not have the text of the exercise", "kind": "stated", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "For which fault does the repair need a fact about the student's computer?", "answer": "C", "removedByText": true, "resolvedBy": "The error message names the missing file, and the text calls it a fault that the file is not in its folder" }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The helper does not know if the student wants a sum or a joined text.", "assumptions": ["The rest of the code does not show the purpose"], "contradictsScenario": false, "standing": "edge-case", "reason": "A type error names the line and both types, and the code around it usually shows the purpose. The helper can also explain both repairs.", "resolvedBy": "" },
+    { "answer": "B", "argument": "The list can be too short or the index too high, and the helper cannot know which one is wrong.", "assumptions": ["The code does not show how the list is built"], "contradictsScenario": false, "standing": "wrong", "reason": "The index error gives the line, and the code shows the list and the loop. That is normally sufficient for useful help.", "resolvedBy": "" },
+    { "answer": "C", "argument": "The code does not show where the file is on the student's disk.", "assumptions": ["The helper must give the exact path"], "contradictsScenario": false, "standing": "wrong", "reason": "The message already identifies the missing file, so the helper can tell the student to move the file or change the path.", "resolvedBy": "" },
+    { "answer": "D", "argument": "There is no error message, and the code does what it says. The helper cannot tell a fault from a wish.", "assumptions": ["The student wanted a different rounding"], "contradictsScenario": false, "standing": "defensible", "reason": "Neither of the two items that the button sends shows that something is wrong, so the intent must come from the student.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [
+    { "word": "most", "decidedBy": "How much of the fault stays unknown after the helper reads the code and the last error message", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [],
+  "verdict": "keep"
+}

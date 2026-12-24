@@ -1,0 +1,13 @@
+{
+  "questionKey": "9yfYRdVCoVaG",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "Both objectives trace a wrong result of a clean run to a valid command with a wrong value. The question goes from a symptom to its cause, so diagnosis fits.",
+  "flags": [
+    {
+      "kind": "no-knowledge",
+      "explanation": "The symptom is a wrong number, \"water freezes at 60 degrees Celsius\", and only one answer speaks of a \"wrong value for the water\". A player can match value to value and water to water, and the other answers name neither.",
+      "suggestedFix": "Remove \"for the water\" from the marked answer, and replace one wrong answer with a fault that also gives a wrong result but does not fit this symptom."
+    }
+  ]
+}

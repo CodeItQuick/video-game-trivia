@@ -1,0 +1,38 @@
+{
+  "questionKey": "fOsbdzVE1m63",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Students send wrong code back to an AI tool that cannot solve the task. Which thing must they do before each new request, so that they practice debugging themselves?",
+  "inferredObjective": "The player knows that debugging practice means that the person locates the fault, and that a better report to the tool is not the same thing.",
+  "givenInformation": [
+    "The students are beginners.",
+    "The AI tool cannot solve the task.",
+    "The students return wrong code to the tool and ask for a fix.",
+    "The teacher wants the students to practice debugging.",
+    "The rule applies to each new request."
+  ],
+  "explanationOnly": [],
+  "selectedAnswer": "A",
+  "selectedReason": "To trace a value to the line where it becomes wrong is the central act of debugging, and here the student does it. In the other answers the student reports a symptom, picks between versions, or reads the diagnosis of the tool.",
+  "confidence": 0.96,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    { "text": "To debug is to find the cause of a wrong result in the code.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The teacher wants the students, not the tool, to do the debugging.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The wrong result comes from a value that the students can follow through the code.", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "Which rule gives the tool the best chance to repair the code?", "answer": "B", "removedByText": true, "resolvedBy": "The setup says that the teacher wants the students to practice debugging, and that the tool cannot solve the task." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The student must read the code, inspect values and narrow the fault to one place before the tool gets a turn. That is debugging.", "assumptions": ["The student does the search without the tool."], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only rule in which the student locates the cause.", "resolvedBy": "" },
+    { "answer": "B", "argument": "A clear statement of actual and expected behavior is the first step of a bug report, and it makes the student think about what is wrong.", "assumptions": ["To describe the symptom is sufficient practice."], "contradictsScenario": false, "standing": "wrong", "reason": "The student copies a symptom and the tool still searches for the cause. A wrong result also often has no error message.", "resolvedBy": "" },
+    { "answer": "C", "argument": "The student runs each version and compares results, so the student practices to test code.", "assumptions": ["To test versions is the same skill as to debug."], "contradictsScenario": false, "standing": "wrong", "reason": "A test shows that a version fails, but the student does not look for the cause. The tool also cannot solve the task, so three versions probably all fail.", "resolvedBy": "" },
+    { "answer": "D", "argument": "An explanation of the fault shows the student how a diagnosis looks, and the student learns from it.", "assumptions": ["The tool can diagnose the fault correctly."], "contradictsScenario": true, "standing": "wrong", "reason": "The tool does the diagnosis, and the setup says that the tool cannot solve this task.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [],
+  "verdict": "keep"
+}

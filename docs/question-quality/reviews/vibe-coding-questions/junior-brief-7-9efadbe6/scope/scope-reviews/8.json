@@ -1,0 +1,100 @@
+{
+  "questionKey": "Aej1bOkJB0L0",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "A shop owner who cannot program and built a booking app from prompts.",
+      "inEvidence": "Non-technical users who build by vibe coding, from a survey of 85 users, a hackathon and an account by a health educator.",
+      "standing": "match",
+      "explanation": "'Cannot program' and 'from prompts' place the owner inside the group of the claim.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "The app runs on a laptop, and customers must be able to use it for two years.",
+      "inEvidence": "A working prototype, then deployment and long-term maintenance.",
+      "standing": "match",
+      "explanation": "The laptop app is at the prototype stage. Customer access is deployment, and two years of use is long-term maintenance.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "Which work needs the paid developer: the release and the later repairs.",
+      "inEvidence": "'Deployment and long-term maintenance stay dependent on technical expertise'.",
+      "standing": "match",
+      "explanation": "The two halves of the correct plan are the two activities that the claim names.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Spend expert time where prompts are not sufficient, and do the other work with prompts.",
+      "inEvidence": "Users can build prototypes alone, but they depend on experts for the two later stages.",
+      "standing": "match",
+      "explanation": "The split between owner and developer follows the split in the claim.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "No environment is named, and the days are split five and five.",
+      "inEvidence": "Cloud development environments of 2025 to 2026. No amount of expert time is given.",
+      "standing": "match",
+      "explanation": "The equal split is a scenario detail. All options with a release give it five days, so the number does not decide the answer. The environment does not change which work needs an expert.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "Asks which plan 'you recommend'.",
+      "inEvidence": "Moderate grade, with 'stay dependent on technical expertise'.",
+      "standing": "match",
+      "explanation": "A recommendation among four plans does not promise that ten days are sufficient or that the app lasts two years.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "observational",
+    "basis": "'A 2026 survey of 85 users with 39 interviews, a 2025 hackathon, and a 2026 first-person account from a health educator'"
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "Recommends how to spend the days and states no effect.",
+      "inEvidence": "Reported dependence on technical expertise.",
+      "severity": "none",
+      "explanation": "The plan follows from the dependence, and the question does not say that the developer causes success.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "Applies the general need for expertise to one owner.",
+      "inEvidence": "A pattern across surveyed and interviewed users.",
+      "severity": "none",
+      "explanation": "Advice for one owner from a general pattern is a sound use. No result is stated as certain for this owner.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "Does not say that repairs will always be necessary.",
+      "inEvidence": "Maintenance 'stays dependent' on expertise.",
+      "severity": "none",
+      "explanation": "The plan keeps days in reserve, which is how a player treats a probable need.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The app works, and there is no failure to explain.",
+      "inEvidence": "No benchmark or corpus is used.",
+      "severity": "none",
+      "explanation": "The question is a plan and not a diagnosis.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "A small business app from an unnamed tool.",
+      "inEvidence": "Several sources that cover users of cloud development environments.",
+      "severity": "none",
+      "explanation": "The claim is about non-technical users in general, and the case does not move to professionals or to an enterprise product.",
+      "suggestedFix": ""
+    }
+  ]
+}

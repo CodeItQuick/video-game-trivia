@@ -1,0 +1,97 @@
+{
+  "questionKey": "b8j2Ctu0NiB/",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Claude Opus 4.6, and 20 web apps that are similar to the apps of the benchmark.",
+      "inEvidence": "Claude Opus 4.6 built whole working applications from a specification in a 2026 benchmark.",
+      "standing": "match",
+      "explanation": "The setup names the same model and says 'similar apps', so the team's work is a case of what the benchmark measured.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "The model builds each app, and the 46 percent counts the first try only.",
+      "inEvidence": "'built a fully correct app first time in 46 percent of tasks'.",
+      "standing": "match",
+      "explanation": "The setup keeps the condition 'on its first try'. The delivery plan is an added detail that does not change what the figure means.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The figure counts fully correct apps. It does not say how far the other apps are from correct, so the repair work is the missing fact.",
+      "inEvidence": "The measure is a fully correct app at the first attempt. The claim gives no result about repair effort.",
+      "standing": "match",
+      "explanation": "The answer asks for the quantity that the measure leaves out. It does not claim that the research measured repair.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "An app that is not fully correct at first is not proof that the team must write it by hand.",
+      "inEvidence": "The claim reports a rate of first-time success and calls whole-app generation 'unreliable'. It names no effect of a repair.",
+      "standing": "match",
+      "explanation": "The question rejects a conclusion that the rate does not carry, and it asserts no opposite effect.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "One model in one 2026 benchmark, on similar apps.",
+      "inEvidence": "Four independent 2026 benchmarks, with different models and agents.",
+      "standing": "match",
+      "explanation": "The setup gives the year, the model and the first-try limit. No omitted limit changes which fact the team needs.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "The figure is stated as a benchmark result, and the answer is a fact to find out.",
+      "inEvidence": "Grade strong, with the 46 percent figure stated directly.",
+      "standing": "match",
+      "explanation": "The question promises no result for the 20 apps. It asks what is needed 'to judge this plan'.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": { "kind": "benchmark", "basis": "'Four independent 2026 benchmarks: Vibe Code Bench with 16 frontier models, ViBench ..., ProjDevBench with six agents, and RepoZero'" },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The colleague says that the model fails on about half of the apps. The correct answer questions that reason.",
+      "inEvidence": "A benchmark score, with no cause of the failures.",
+      "severity": "none",
+      "explanation": "The only 'because' belongs to the colleague, and the question asks the player to challenge it.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "The rate of 46 percent is the background for a set of 20 apps.",
+      "inEvidence": "A rate across the tasks of a benchmark.",
+      "severity": "none",
+      "explanation": "The question does not say which app fails or how many of the 20 fail. 'About half' is the colleague's plan.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "The model was fully correct on the first try 'in 46 percent of the tasks'.",
+      "inEvidence": "The same rate, 46 percent.",
+      "severity": "none",
+      "explanation": "The setup keeps the result as a rate and does not turn it into an outcome that always occurs.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "No failed app is explained.",
+      "inEvidence": "The benchmark measured success across many tasks.",
+      "severity": "none",
+      "explanation": "The question asks for a planning fact and not for the reason of one failure.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "The result of Claude Opus 4.6 is used for work with 'this model' on similar apps.",
+      "inEvidence": "The 46 percent figure is for Claude Opus 4.6.",
+      "severity": "none",
+      "explanation": "The model stays the same and the apps are declared similar, so the result is not moved to other tools.",
+      "suggestedFix": ""
+    }
+  ]
+}

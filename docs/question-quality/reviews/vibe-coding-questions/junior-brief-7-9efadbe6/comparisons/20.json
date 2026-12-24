@@ -1,0 +1,13 @@
+{
+  "questionKey": "pdZDojLGgzNI",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "Both objectives ask for evidence of what a check covered in place of the confidence of the person. The reviewer also names experience as a poor substitute, which two wrong answers show. The player chooses a question to ask under a limit of one review, so practical-application fits.",
+  "flags": [
+    {
+      "kind": "no-knowledge",
+      "explanation": "The reviewer marked the question as answerable without knowledge. The setup says that confidence followed \"trust in the tool and in oneself, not the kind of check\". That sentence discounts the three answers about time with the tool, scripts without AI and wrong code from the tool. Only \"Which outputs did you compare with a known result?\" asks about the check.",
+      "suggestedFix": "Change one or two wrong answers to questions about the check itself that give weaker evidence, such as whether the script ran without an error."
+    }
+  ]
+}

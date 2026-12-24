@@ -1,0 +1,105 @@
+{
+  "questionKey": "KQ27O8Hwz/R3",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "An assistant rewrote discount code that must give the same results. Which evidence tests the discount amounts and does not depend on what the assistant thinks is correct?",
+  "inferredObjective": "The player can select independent evidence for a rewrite: known correct results from the past, not tests or explanations from the author of the code.",
+  "givenInformation": [
+    "An AI assistant rewrote the discount code for invoices.",
+    "The discounts must not change.",
+    "The teammate did not read the code or look at its output.",
+    "The only check so far is the claim of the assistant."
+  ],
+  "explanationOnly": [],
+  "selectedAnswer": "D",
+  "selectedReason": "The paid totals existed before the rewrite and do not come from the assistant. A comparison of new totals with them shows directly if the discounts stay the same.",
+  "confidence": 0.97,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    {
+      "text": "The rewritten code calculates the \"new totals\".",
+      "kind": "prior-knowledge",
+      "changesAnswer": false,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The paid totals of the old invoices are correct.",
+      "kind": "prior-knowledge",
+      "changesAnswer": false,
+      "resolvedBy": ""
+    },
+    {
+      "text": "A type checker and a linter do not examine if an amount is correct.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The question asks only for a tool that is independent of the assistant.",
+      "answer": "C",
+      "removedByText": true,
+      "resolvedBy": "The question says that the record must check the discounts."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "A test runner gives an objective pass, and twelve cases cover more than three invoices.",
+      "assumptions": [
+        "The expected values in the tests are correct."
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "The assistant selected the expected values, so the tests repeat its judgement.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "An explanation for each line lets a person follow the change and find an error.",
+      "assumptions": [
+        "A person compares the explanation with the code."
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "The explanation is one more statement from the assistant.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "These tools use fixed rules, so the assistant cannot influence their result by opinion.",
+      "assumptions": [
+        "The rules of the tools find wrong discounts."
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "The tools are independent, but they examine types and style. A wrong percentage passes both.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "Real invoices give amounts that customers paid. The same input must give the same total after the rewrite.",
+      "assumptions": [
+        "The new code produced the new totals."
+      ],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It is the only record that examines amounts and has an expected value from outside the assistant.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "question",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "In \"Which extra record checks the discounts\", the words \"record checks\" can look like one noun for a moment. \"Record\" is also an unusual word for test results, an explanation and a report.",
+      "recommendation": "Replace \"extra record\" with \"extra evidence\"."
+    }
+  ],
+  "verdict": "keep"
+}

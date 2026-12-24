@@ -1,0 +1,13 @@
+{
+  "questionKey": "POpELoLoZ00S",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "Both statements are about a third factor, experience, that explains the plans and the success, so that a forced plan has weak support. The question asks which fact weakens the expectation of the teacher, which is the same task.",
+  "flags": [
+    {
+      "kind": "no-knowledge",
+      "explanation": "General reasoning about cause and correlation is sufficient. Only \"Students with more programming experience also planned more\" gives another reason for the success, and nothing about AI coding assistants helps the player to choose.",
+      "suggestedFix": "Give one wrong answer a second trait of the planners that does not explain success, so that the player must know what drives results with an assistant. If general reasoning about evidence is the intended skill, say so in the required knowledge, which now lists only what a prompt is."
+    }
+  ]
+}

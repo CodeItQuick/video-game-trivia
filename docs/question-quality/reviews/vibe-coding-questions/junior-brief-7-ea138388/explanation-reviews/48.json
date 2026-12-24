@@ -1,0 +1,15 @@
+{
+  "explanationKey": "NOvF0tOuLT+n",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "a",
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"A table of tasks can show a gap that a total hides\" supports the table of tasks, and the study gives an example of such a gap.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It discusses tasks, hours, prompts and tools, which are the four displayed tables. The large hackathon is clearly a study and not the company event.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "The first sentence gives the reason: two groups \"can use AI equally often and for different work\", so only the type of work tests a statement about technical building.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "\"Hours and prompts are also totals, and they do not say if the AI wrote code or listed ideas\" shows a player who chose hours what that table leaves out.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The gap by task is attributed to the 2025 study with the same task names as the evidence. The step to the choice of table begins with \"So\" and says only that it \"can\" show a gap.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It says that the data comes from one of the largest hackathons in 2025 and is \"self-reported use of AI, and not the work that people built\". The Norwegian survey is not used, so its limits are not needed.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns to ask what AI was used for before an equal usage total is read as equal technical use.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The equal 90 percent and the statement on technical building are in the setup. The explanation does not claim that a gap exists at this event.", "suggestedFix": "" }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "questionKey": "0klChPSqCJjq",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "Both rank a teamwork problem above low expertise and limited tools as a risk for the team. The reviewer calls it late integration and the author calls it poor communication, but both point at members who work apart until the end.",
+  "flags": [
+    { "kind": "no-knowledge", "explanation": "\"Share their parts only at the end\" describes an obvious mistake in any group project, while \"free AI tools\", \"for the first time\" and \"subjects outside computing\" are neutral facts about a team. General experience with group work gives the answer.", "suggestedFix": "State the communication problem as a neutral fact, such as a plan where each member builds one part alone, so that it does not sound worse than the other three facts." }
+  ]
+}

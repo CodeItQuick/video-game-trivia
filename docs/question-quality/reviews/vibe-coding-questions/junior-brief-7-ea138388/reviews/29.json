@@ -1,0 +1,33 @@
+{
+  "questionKey": "UdWK1vDERMhc",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "The mean share of agent code per session is 60 percent. Which further data tells the lead if many sessions are truly mixed, or if the mean hides sessions that are nearly all agent or nearly all person?",
+  "inferredObjective": "The player knows that an average can hide a split distribution and asks for the distribution before a process is built on a typical case.",
+  "givenInformation": ["The agent wrote 60 percent of the committed code in an average session", "The lead plans one review process for sessions with a shared split of the code", "The need is to learn if such sessions are common"],
+  "explanationOnly": ["That the code is committed code"],
+  "selectedAnswer": "D",
+  "selectedReason": "A mean of 60 percent can come from sessions near 0 and near 100 percent. Only a count of sessions at each share shows how many are near the middle.",
+  "confidence": 0.97,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "An average does not show how the single sessions are spread", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "A shared session is one in which both person and agent wrote a substantial part", "kind": "stated", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "Common means that agent sessions happen often in the team", "answer": "A", "removedByText": true, "resolvedBy": "The question says \"such shared sessions\", and the setup defines them by the split of the code." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "If each developer has many agent sessions, the process applies often.", "assumptions": ["Most agent sessions are shared ones"], "contradictsScenario": false, "standing": "wrong", "reason": "It counts sessions with no view of how the code was split in them.", "resolvedBy": "" },
+    { "answer": "B", "argument": "A stable 60 percent month after month suggests a dependable pattern.", "assumptions": ["A stable mean implies similar sessions"], "contradictsScenario": false, "standing": "wrong", "reason": "It is more averages, and each can hide the same split into extremes.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Raw totals show the true size of each contribution and correct for session length.", "assumptions": ["The overall ratio reflects each session"], "contradictsScenario": false, "standing": "wrong", "reason": "Totals over all sessions lose the session as a unit.", "resolvedBy": "" },
+    { "answer": "D", "argument": "It is a histogram, from which the lead reads directly how many sessions are near 60 percent.", "assumptions": [], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only data that keeps the share of each session.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [
+    { "word": "best", "decidedBy": "Whether the data shows how many sessions have a shared split", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": ["share the code this way"],
+  "answerShownByForm": "",
+  "findings": [],
+  "verdict": "keep"
+}

@@ -1,0 +1,173 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "senior.ts",
+  "withoutClaim": [],
+  "questions": [
+    {
+      "position": 9,
+      "questionKey": "qR1hthy6Lg/J",
+      "setup": "A review gathered 518 first-hand accounts from people who vibe code.",
+      "question": "How did most of them describe what they built?",
+      "correctAnswer": "Fast but flawed",
+      "wrongAnswers": [
+        "Production grade",
+        "Slow but solid",
+        "Barely usable"
+      ],
+      "claims": [
+        {
+          "id": "vibe_coding-08",
+          "claim": "Vibe coders themselves mostly judge the result fast but flawed: motivated by speed, they report reliability and maintainability concerns about what they built",
+          "grade": "moderate",
+          "boundary": "Practitioner accounts from 2025 in a grey literature review, and a multivocal review of 47 sources to October 2025. Self-report, not measurement"
+        }
+      ]
+    },
+    {
+      "position": 14,
+      "questionKey": "GNutzeAK0U9Z",
+      "setup": "A 2025 benchmark gave models 392 backend tasks in frameworks that differ in how widely developers use them.",
+      "question": "Where did the generated backends fail more often?",
+      "correctAnswer": "Niche frameworks",
+      "wrongAnswers": [
+        "Popular frameworks",
+        "Neither, equally",
+        "Minimal frameworks"
+      ],
+      "claims": [
+        {
+          "id": "vibe_coding-42",
+          "claim": "Generated backends fail more in less popular or convention-heavy frameworks than in minimal ones",
+          "grade": "moderate",
+          "boundary": "BaxBench, 392 backend tasks in 2025 with OpenAI o1 best at 62 percent correct, and the 2026 constraint study in eight frameworks. BaxBench's exploit rates belong to `security`"
+        }
+      ]
+    },
+    {
+      "position": 37,
+      "questionKey": "UcXQEFZ/UkJV",
+      "setup": "In 2025, 18 users checked LLM data-wrangling scripts. Some saw tests generated from the prompt's constraints, shown visually.",
+      "question": "What did those visual tests do for issue detection?",
+      "correctAnswer": "Improved it",
+      "wrongAnswers": [
+        "Made it worse",
+        "Changed nothing",
+        "Blocked it"
+      ],
+      "claims": [
+        {
+          "id": "vibe_coding-75",
+          "claim": "Checking behavior on concrete inputs lets people judge programs they cannot read: non-programmers choosing between the outputs of candidate SQL programs on chosen inputs matched expert annotators at 75 percent accuracy",
+          "grade": "moderate",
+          "boundary": "A 2022 text-to-SQL study with Codex candidates, and a 2025 study of 18 users in which tests generated from prompt constraints and shown visually improved detection of issues in LLM data-wrangling scripts"
+        }
+      ]
+    },
+    {
+      "position": 39,
+      "questionKey": "pCKxw7Mn1OpH",
+      "setup": "A 2025 review of 101 practitioner sources looked at who checks the output of vibe coding.",
+      "question": "Who often took over the checking?",
+      "correctAnswer": "The AI itself",
+      "wrongAnswers": [
+        "The paid testers",
+        "The code reviewers",
+        "The security team"
+      ],
+      "claims": [
+        {
+          "id": "vibe_coding-06",
+          "claim": "Vibe coders mostly verify by running the app: quality assurance is often skipped, outputs are kept unmodified, or checks are delegated back to the AI, and builders rarely analyze or edit the code",
+          "grade": "moderate",
+          "boundary": "A 2025 grey literature review of 101 practitioner sources, a 2025 Replit think-aloud study with students, and a 2025 hackathon observing limited engagement with engineering practice. Models not named"
+        }
+      ]
+    },
+    {
+      "position": 41,
+      "questionKey": "SjcNZeUwFt12",
+      "setup": "Developers in thousands of real IDE chat sessions managed what the model could remember as their projects grew.",
+      "question": "Which habit did they use to refresh the context?",
+      "correctAnswer": "New sessions",
+      "wrongAnswers": [
+        "Longer messages",
+        "Bigger models",
+        "Pasted logs"
+      ],
+      "claims": [
+        {
+          "id": "vibe_coding-86",
+          "claim": "As a project grows, builders manage the model's context on purpose: developers in real IDE chat sessions start new sessions to refresh context and keep plans in persistent files, and in one 108,000-line build agents lost coherence across sessions until project knowledge was written down",
+          "grade": "moderate",
+          "boundary": "11,579 Cursor and GitHub Copilot sessions from 899 developers, 2025 to 2026, and a 2026 experience report of 283 sessions over 70 days of part-time work by one developer. How to write the plan file belongs to `agent_specs`, and drift within one conversation belongs to `prompting`"
+        }
+      ]
+    },
+    {
+      "position": 48,
+      "questionKey": "8LKWG+PPta3d",
+      "setup": "In 2024, non-native English speaking students solved programming problems by prompting in their own language.",
+      "question": "What did those students struggle with?",
+      "correctAnswer": "Naming programming terms",
+      "wrongAnswers": [
+        "Solving the problems",
+        "Typing the prompts",
+        "Reading the output"
+      ],
+      "claims": [
+        {
+          "id": "vibe_coding-69",
+          "claim": "Writing the request in a language other than English costs accuracy, and the cost shrinks with current commercial models: Chinese instructions cut pass@1 by at least 13 percent across nine code models, while GPT-5, Gemini 2.5 Pro and DeepSeek V3.2 showed only a slight English advantage",
+          "grade": "moderate",
+          "boundary": "Function-level benchmarks: nine code models in 2024, three reasoning models on HumanEval-XL in 2026, and a 2026 Verilog benchmark where open-source models lost up to 23.9 percent and commercial models stayed near parity. A 2024 study found non-native English speaking students could solve problems by prompting in their own language but struggled to name programming terms"
+        }
+      ]
+    },
+    {
+      "position": 52,
+      "questionKey": "Rozq+z2nZFHU",
+      "setup": "RAL-Bench in 2026 scored 16 frontier models on generating whole applications, zero-shot.",
+      "question": "How many models exceeded a 45 percent functional score?",
+      "correctAnswer": "None of them",
+      "wrongAnswers": [
+        "All of them",
+        "Most of them",
+        "Half of them"
+      ],
+      "claims": [
+        {
+          "id": "vibe_coding-43",
+          "claim": "Near-saturated function-level scores do not carry over to whole applications: no model of 16 exceeded a 45 percent functional score on application-level generation",
+          "grade": "moderate",
+          "boundary": "RAL-Bench with 16 frontier models in 2026, zero-shot, and Web-Bench in 2025 against a HumanEval Pass@1 of 99.4 percent"
+        }
+      ]
+    },
+    {
+      "position": 75,
+      "questionKey": "snqrzI/U5roq",
+      "setup": "An AI model writes the web pages of your team. Blind people must be able to use the pages. An automated accessibility checker, which tests the code against rules, found few faults. You also want to find faults such as the alt text \"a picture on our page\" on a chart of prices.",
+      "question": "Which test of the pages can find faults of this kind?",
+      "correctAnswer": "An accessibility expert reviews the pages with a screen reader",
+      "wrongAnswers": [
+        "A second checker tests the code against a larger set of rules",
+        "A script checks that no two images share one alt text",
+        "A tester goes through the pages with the keyboard and no mouse"
+      ],
+      "claims": [
+        {
+          "id": "vibe_coding-73",
+          "claim": "A generated interface can pass automated accessibility checks and still fail screen reader users: 300 UIs from three commercial models held 541 semantic violations, such as meaningless alt text, that syntactic checkers cannot see",
+          "grade": "moderate",
+          "boundary": "A 2026 analysis of 300 LLM-generated UIs, and a 2025 evaluation of ChatGPT and Claude output in which expert review found semantic structure barriers that persisted. Models of 2025 to 2026"
+        },
+        {
+          "id": "vibe_coding-77",
+          "claim": "Websites built from prompts mostly ship with accessibility failures: 84 percent of ChatGPT-built sites from 88 developers had violations, and AI design tools and website builders produced contrast, target size and screen reader problems",
+          "grade": "moderate",
+          "boundary": "GPT-3.5 in 2024, five AI design tools with 50 UIs in 2025, three generative website builders tested with a screen reader in 2024, and the LLM-built sites of 20 professional developers in 2026 with consistent structural failures. `-19` holds one clinical app's accessibility failures"
+        }
+      ]
+    }
+  ]
+}

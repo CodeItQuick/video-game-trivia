@@ -1,0 +1,100 @@
+{
+  "questionKey": "ZUqEO0m8ta/S",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "A team of three students in a hackathon.",
+      "inEvidence": "Student hackathon teams, and other student teams in experiments and design work.",
+      "standing": "match",
+      "explanation": "The team in the setup is a direct example of the student teams that were studied.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "Each student builds one part with the same AI tool, and the team joins the parts.",
+      "inEvidence": "\"Teams that build with generative AI\", not solo builders.",
+      "standing": "match",
+      "explanation": "The split of the work is an added detail of a team that builds one product with AI.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The cause of one technical fault: the payment part rejects each cart.",
+      "inEvidence": "The result of the team, such as \"hackathon success\".",
+      "standing": "wider",
+      "explanation": "The studies measured how well teams did as a whole. The claim does not report where faults between joined parts come from. That fact is missing, and the answer rests on the clues in the setup to fill it.",
+      "suggestedFix": "Ask about the result of the team, for example: \"Which change most likely improves the result of the team in the next hackathon?\", with the answer \"The students share more about their parts during the work\"."
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Weak communication, and not a weak tool or weak skill, leads to the bad result.",
+      "inEvidence": "Success depended on \"team structure and communication, not computational expertise\", and teamwork beat AI access.",
+      "standing": "match",
+      "explanation": "The correct answer and the options about the tool and the skill are in the same order of importance as in the claim.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "A team with one shared AI tool that is not named.",
+      "inEvidence": "Models mostly not named. The stronger design teams used AI for technical support.",
+      "standing": "match",
+      "explanation": "The setup stays with teams, as the boundary requires, and neither limit changes which answer is the best.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "\"The most likely cause\".",
+      "inEvidence": "Moderate grade from small student studies.",
+      "standing": "match",
+      "explanation": "The question asks for a probability and does not present the cause as proven.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "mixed",
+    "basis": "\"Team experiments of 47 students\" is experimental, while \"a four-week student hackathon\" and \"ten design teams of 40 students\" describe teams that were observed."
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "Too little sharing is the most likely cause of the fault.",
+      "inEvidence": "How the team works \"decides the result\", with team experiments as part of the support.",
+      "severity": "none",
+      "explanation": "The claim uses causal words and rests in part on experiments, and the question asks only for the most likely cause.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "The finding about teams is applied to one team as the \"most likely\" explanation.",
+      "inEvidence": "A pattern across student teams.",
+      "severity": "none",
+      "explanation": "The words \"most likely\" keep the group result a probability for this team.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "\"Most likely\".",
+      "inEvidence": "Communication mattered more than expertise.",
+      "severity": "none",
+      "explanation": "The question does not say that poor sharing always breaks the product, or that it is the only cause.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The player explains one fault in one app.",
+      "inEvidence": "Studies of team results, not a benchmark or a corpus of system failures.",
+      "severity": "none",
+      "explanation": "The question asks for the most likely cause, and among the options the claim favors communication over skill and over the AI tool. The gap in the measure is recorded under `outcome`.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "Students in a hackathon.",
+      "inEvidence": "Students in a hackathon and in team studies.",
+      "severity": "none",
+      "explanation": "The scenario does not move the result to professionals or to companies.",
+      "suggestedFix": ""
+    }
+  ]
+}

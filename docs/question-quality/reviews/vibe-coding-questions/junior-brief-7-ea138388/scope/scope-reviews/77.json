@@ -1,0 +1,20 @@
+{
+  "questionKey": "jxHROMtlqfMa",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    { "aspect": "population", "inQuestion": "Beginners in a programming course", "inEvidence": "\"novices\", with 106 students in the 2024 study", "standing": "match", "explanation": "Course beginners are the group that the claim describes.", "suggestedFix": "" },
+    { "aspect": "conditions", "inQuestion": "An AI explanation beside a compiler error, compared with errors without it", "inEvidence": "GPT-4 explanations compared with compiler messages", "standing": "match", "explanation": "The trial in the setup has the same two arms as the cited comparison.", "suggestedFix": "" },
+    { "aspect": "outcome", "inQuestion": "Time from an error to a working build, as opposed to ratings and estimates", "inEvidence": "Speed of the fix, as opposed to the feeling that the error is clearer", "standing": "match", "explanation": "The answer selects the objective measure, and two wrong answers are the perceived gains that the claim separates from it.", "suggestedFix": "" },
+    { "aspect": "direction", "inQuestion": "Clearer ratings do not show less lost time", "inEvidence": "Explanations feel clearer \"without making them fix it faster\"", "standing": "match", "explanation": "The question does not say that the explanations work. It asks what would show it, which agrees with the gap in the claim.", "suggestedFix": "" },
+    { "aspect": "limits", "inQuestion": "The trial result is hypothetical", "inEvidence": "Explanations beat compiler messages in 1 of 6 tasks, with GPT-4", "standing": "match", "explanation": "The choice of a measure does not depend on the model or on the number of tasks.", "suggestedFix": "" },
+    { "aspect": "certainty", "inQuestion": "\"best shows that the explanations meet this goal\"", "inEvidence": "Moderate grade, two studies with the same gap", "standing": "match", "explanation": "The goal in the setup is less lost time, so a measure of time is the direct test, and the evidence shows why perception is not enough.", "suggestedFix": "" }
+  ],
+  "design": { "kind": "experimental", "basis": "\"A 2024 within-subjects study of 106 students with GPT-4\", which compared explanations with compiler messages in six tasks" },
+  "overstatements": [
+    { "kind": "cause", "inQuestion": "A trial with and without the explanation can show an effect", "inEvidence": "A within-subjects comparison of the two message types", "severity": "none", "explanation": "The question asks for the evidence of an effect and does not state that one exists.", "suggestedFix": "" },
+    { "kind": "individual", "inQuestion": "\"Students\" as a group", "inEvidence": "Group results of 106 and 103 people", "severity": "none", "explanation": "No single student gets a predicted result.", "suggestedFix": "" },
+    { "kind": "likelihood", "inQuestion": "Which result best shows success", "inEvidence": "A gain in 1 of 6 tasks", "severity": "none", "explanation": "The question gives no frequency and no promise that repairs become faster.", "suggestedFix": "" },
+    { "kind": "diagnosis", "inQuestion": "Selects a measure for a trial", "inEvidence": "User studies of explanations", "severity": "none", "explanation": "No system failure is explained.", "suggestedFix": "" },
+    { "kind": "generalization", "inQuestion": "Beginners in a course with \"an AI explanation\"", "inEvidence": "Students with GPT-4, and a crowdsourced group", "severity": "none", "explanation": "The question stays with beginners, and it says nothing about how well other models explain.", "suggestedFix": "" }
+  ]
+}

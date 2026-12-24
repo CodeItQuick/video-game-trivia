@@ -1,0 +1,39 @@
+{
+  "questionKey": "9Cjkd1pvXXUb",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A generated board game survived 500 automatic random matches to the end. The question asks which kind of bug this run is least able to show.",
+  "inferredObjective": "The player knows that a run without a crash proves stability, and does not prove that the game follows its rules.",
+  "givenInformation": [
+    "The game was written by a model from written rules for two players.",
+    "A script played 500 matches with random moves.",
+    "Each match reached its last move."
+  ],
+  "explanationOnly": [
+    "Random play that looks only for crashes is a form of smoke test or fuzz test."
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "A wrong winner does not stop a match, so all 500 matches still reach the end. A crash, a freeze or a lack of memory stops a match and becomes visible.",
+  "confidence": 0.95,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "The script does not compare the announced winner with the rules, because random play has no expected result.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "In 500 random matches, captures and positions without a move occur.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The most hidden fault is the one that needs the rarest position, because random moves do not reach it.", "answer": "C", "removedByText": true, "resolvedBy": "Each match reaches its last move, and 500 matches cover the usual ends of a game." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Random players can avoid captures, so the faulty code can stay unused.", "assumptions": ["Captures almost never occur in random play."], "contradictsScenario": false, "standing": "wrong", "reason": "Random moves in 500 matches capture often in a game with captures, and a crash ends the match before its last move.", "resolvedBy": "" },
+    { "answer": "B", "argument": "The game continues normally and prints a false result. Only a comparison with the rules shows it.", "assumptions": ["The run examines completion only."], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only fault that agrees with 500 completed matches even when it occurs in many of them.", "resolvedBy": "" },
+    { "answer": "C", "argument": "A blocked player is a special position that random play can miss.", "assumptions": ["The game almost never leaves a player without a move."], "contradictsScenario": false, "standing": "edge-case", "reason": "It stays hidden only if that position never occurred. If it occurred once, that match did not reach its end.", "resolvedBy": "" },
+    { "answer": "D", "argument": "A slow memory leak needs a very long match to appear.", "assumptions": ["Real matches are much longer than random ones."], "contradictsScenario": true, "standing": "wrong", "reason": "The setup says that each match reached its last move, so the late phase of a match ran 500 times.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [
+    { "word": "most likely", "decidedBy": "Which fault can exist while all 500 matches still reach the last move.", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [],
+  "verdict": "keep"
+}

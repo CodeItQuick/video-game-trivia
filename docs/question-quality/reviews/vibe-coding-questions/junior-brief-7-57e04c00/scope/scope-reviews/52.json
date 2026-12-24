@@ -1,0 +1,100 @@
+{
+  "questionKey": "rVTPghmt/6yz",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "16 AI models in a benchmark, and then the coding agent of the player.",
+      "inEvidence": "Vibe Code Bench with 16 frontier models of 2026.",
+      "standing": "match",
+      "explanation": "The setup describes the benchmark correctly. The agent of the player is the object of a new test and not a case for which a result is claimed.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "Models build web apps and test their own app during the build.",
+      "inEvidence": "\"Self-testing during generation\" of an application.",
+      "standing": "match",
+      "explanation": "The time of the test and the author of the test are the same in both.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "How many apps work.",
+      "inEvidence": "\"Whether a generated application works\", measured as end-to-end accuracy.",
+      "standing": "match",
+      "explanation": "Apps that work is a plain form of the measure in the claim.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "More self-tests went together with more apps that work, and the effect of a rule is still unknown.",
+      "inEvidence": "A positive correlation of 0.72.",
+      "standing": "match",
+      "explanation": "The setup gives the association in the correct direction, and the question treats the causal step as something to test.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "A comparison across models does not answer if a rule improves one agent.",
+      "inEvidence": "\"Correlational.\"",
+      "standing": "match",
+      "explanation": "This limit is the lesson of the question: the correct answer holds the model and the tasks constant and changes only the rule.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "\"You want to know if\" the rule helps.",
+      "inEvidence": "Moderate grade, one correlation, and a second source that only names the direction.",
+      "standing": "match",
+      "explanation": "The benefit of the rule stays open, which agrees with correlational evidence.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "benchmark",
+    "basis": "\"Vibe Code Bench, 16 frontier models of 2026. Correlational.\" The relation is a correlation across the scored models."
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "\"The models that tested more also built more apps that work.\"",
+      "inEvidence": "A Pearson correlation of 0.72.",
+      "severity": "none",
+      "explanation": "The setup reports an association, and the answer is the controlled comparison that a causal conclusion needs.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "The player tests the own agent and does not assume the pattern of the 16 models.",
+      "inEvidence": "A relation across models.",
+      "severity": "none",
+      "explanation": "No result is promised for the single agent.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "The pattern is told in the past tense for the models in the benchmark.",
+      "inEvidence": "A correlation that is high but not perfect.",
+      "severity": "none",
+      "explanation": "The sentence describes the general trend and does not say that each test makes an app work.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "No failed app is explained by a lack of tests.",
+      "inEvidence": "Data across models.",
+      "severity": "none",
+      "explanation": "The question asks for a study design and not for the reason of one failure.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "The finding of one benchmark is a reason to make a test with another agent.",
+      "inEvidence": "One benchmark with 16 models.",
+      "severity": "none",
+      "explanation": "The setup says \"A benchmark\", and the transfer to the agent is exactly what the player checks.",
+      "suggestedFix": ""
+    }
+  ]
+}

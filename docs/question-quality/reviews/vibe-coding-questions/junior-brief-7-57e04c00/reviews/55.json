@@ -1,0 +1,35 @@
+{
+  "questionKey": "iGKp42nnp3n/",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A Kotlin app compiled and packed without errors, but nobody ran it. Which of four faults does a successful build not rule out?",
+  "inferredObjective": "The player separates faults that a compiler catches from behavior faults that only a run of the app shows.",
+  "givenInformation": [
+    "Kotlin has fixed types",
+    "The build compiled the code and packed the app without errors",
+    "Nobody opened the app"
+  ],
+  "explanationOnly": [],
+  "selectedAnswer": "C",
+  "selectedReason": "A handler that shows a success message and saves nothing is valid code. A missing function, a type mismatch and an unresolved library each stop a Kotlin build.",
+  "confidence": 0.97,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    { "text": "A compiler rejects calls to undefined functions and imports of absent libraries", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The code calls functions in the usual direct way, not by reflection", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "Answer B means that a user types letters into a number field at run time", "answer": "B", "removedByText": true, "resolvedBy": "The setup points to fixed types, and the answer speaks of what a function receives" }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Generated code often calls helpers that do not exist, and nobody opened the screen.", "assumptions": ["The call is resolved only when the screen opens"], "contradictsScenario": true, "standing": "wrong", "reason": "Kotlin resolves function names at compile time, so the build reports an unresolved reference.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Text from a form or a server can reach code that expects a number and crash the app.", "assumptions": ["The text is converted at run time"], "contradictsScenario": false, "standing": "edge-case", "reason": "A function with a number parameter cannot receive text in compiled Kotlin. Only a failed conversion gives a similar fault, and the scenario does not suggest one.", "resolvedBy": "" },
+    { "answer": "C", "argument": "The compiler does not know what Save must do, so an empty save with a success message compiles.", "assumptions": [], "contradictsScenario": false, "standing": "defensible", "reason": "It is a fault of behavior, and no build step examines behavior.", "resolvedBy": "" },
+    { "answer": "D", "argument": "AI models invent packages, and the fault can stay hidden until the code file loads.", "assumptions": ["Imports are resolved at run time, as in Python"], "contradictsScenario": true, "standing": "wrong", "reason": "The Kotlin build needs each library to compile the file that uses it.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [],
+  "verdict": "keep"
+}

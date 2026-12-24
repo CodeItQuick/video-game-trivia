@@ -1,0 +1,109 @@
+{
+  "questionKey": "rm0zdwa4OcvS",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "You watch live counts for beginners who work with ChatGPT on a hard, new task. Which count tells you earliest and most reliably that somebody will soon stop using it?",
+  "inferredObjective": "The player knows that repeated failure of the conversation, and not effort, time or ordinary errors, comes before a person abandons an AI tool.",
+  "givenInformation": [
+    "Beginners build a web page with ChatGPT.",
+    "The task is complex and new for each person.",
+    "Live numbers for each beginner are visible.",
+    "The goal is to help before the person gives up on ChatGPT."
+  ],
+  "explanationOnly": [],
+  "selectedAnswer": "D",
+  "selectedReason": "A person gives up on a tool when it stops helping several times without a break. Time, prompts and errors all rise during normal progress on a complex, new task.",
+  "confidence": 0.95,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    {
+      "text": "Many prompts, many minutes and some errors are normal on a complex, new task.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The screen can tell that a reply was unhelpful, for example from a rating by the beginner.",
+      "kind": "missing",
+      "changesAnswer": false,
+      "resolvedBy": "A statement of how the screen counts an unhelpful reply."
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The person gives up on the web page, so the state of the page is the signal.",
+      "answer": "B",
+      "removedByText": true,
+      "resolvedBy": "The setup says that the person gives up on ChatGPT."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "A person who sends far more prompts than the rest is probably stuck and repeats requests.",
+      "assumptions": [
+        "A high count of prompts means a lack of progress."
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "A complex task needs many prompts, so an engaged person who makes progress has a high count too.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "Visible errors on the page frustrate beginners, who often cannot repair them alone.",
+      "assumptions": [
+        "The errors stay after the person asks ChatGPT about them."
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Errors are ordinary during a build. While the replies repair them, the person has a reason to continue.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "Patience and energy fall with time, so a long session brings a person nearer to the end.",
+      "assumptions": [
+        "All people have about the same patience."
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "The minutes since the start are nearly equal for all people in one workshop, so they do not separate the person who needs help.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "A run of useless replies shows that the tool fails this person now, and it resets when a reply helps.",
+      "assumptions": [
+        "The screen detects unhelpful replies."
+      ],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It measures the direct cause of the loss of trust in ChatGPT, and it is current and personal.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [
+    {
+      "word": "best",
+      "decidedBy": "How well the number predicts that this person soon gives up on ChatGPT, early enough to help.",
+      "isStated": true,
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "secondReadWords": [
+    "unhelpful replies"
+  ],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "answer D",
+      "category": "sufficient-information",
+      "severity": "minor",
+      "explanation": "\"Unhelpful replies\" is a judgment, while prompts, errors and minutes are plain counts. The text does not say how a live screen knows that a reply is unhelpful, so a practical player can doubt that the number exists.",
+      "recommendation": "Add to the setup that beginners mark each reply as helpful or unhelpful."
+    }
+  ],
+  "verdict": "keep"
+}

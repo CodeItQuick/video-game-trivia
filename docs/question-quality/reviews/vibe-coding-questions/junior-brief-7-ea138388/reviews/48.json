@@ -1,0 +1,40 @@
+{
+  "questionKey": "ETkXNWKDLXfR",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "The same share of women and men used AI at a hackathon, and the organizer concludes that they used it equally for technical building. Which extra data shows if that conclusion holds?",
+  "inferredObjective": "The player sees that an equal adoption rate says nothing about the purpose of the use, and picks the data that measures the purpose in the claim.",
+  "givenInformation": [
+    "90 percent of the women and 90 percent of the men used generative AI",
+    "The organizer claims equal use for technical building",
+    "One more table that compares the two groups is available"
+  ],
+  "explanationOnly": [
+    "Groups with equal adoption can still use AI for different work, such as code or slides"
+  ],
+  "selectedAnswer": "D",
+  "selectedReason": "The claim is about technical building, and only the tasks show if the use was technical or, for example, for slides and text. Amount and tool choice leave the purpose open.",
+  "confidence": 0.94,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "The task table shows how the tasks of each group divide between technical and other work", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" },
+    { "text": "The claim is about a purpose of use and not only about use", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "Hackathon teams use AI for work other than code", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "\"Equally\" refers to the amount of AI use in general", "answer": "C", "removedByText": true, "resolvedBy": "The organizer limits the statement with the words \"for technical building\"" }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "A code assistant points to technical work and an image generator does not, so the tool gives a hint about the purpose.", "assumptions": ["Each tool serves one purpose"], "contradictsScenario": false, "standing": "wrong", "reason": "A general chatbot serves code and slides alike, so the choice of tool is only indirect evidence.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Prompt counts replace a yes-or-no measure with a measure of intensity, and \"equally\" is a word about quantity.", "assumptions": ["All prompts were technical"], "contradictsScenario": false, "standing": "wrong", "reason": "Equal counts can hide code prompts in one group and text prompts in the other.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Hours show how much each group relied on AI, which the 90 percent figure cannot show.", "assumptions": ["All hours went into technical building"], "contradictsScenario": false, "standing": "wrong", "reason": "The table does not separate technical hours from other hours, so it cannot support or refute the claim.", "resolvedBy": "" },
+    { "answer": "D", "argument": "The tasks show directly whether both groups gave AI technical work in a similar share.", "assumptions": ["The table lists tasks in enough detail to tell technical work from other work"], "contradictsScenario": false, "standing": "defensible", "reason": "It covers the one part of the statement that the adoption rate leaves unproven.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [
+    { "word": "best", "decidedBy": "How directly the table can confirm or refute equal use for technical building", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [],
+  "verdict": "keep"
+}

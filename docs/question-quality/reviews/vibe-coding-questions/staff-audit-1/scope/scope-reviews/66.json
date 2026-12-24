@@ -1,0 +1,97 @@
+{
+  "questionKey": "OxwjzI7n9n58",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "A founder with no programming background is the example, and the answer comes from a 2025 case study.",
+      "inEvidence": "'A 2025 case study found that debugging demanded a foundation in programming concepts', beside a study of 100 tertiary students.",
+      "standing": "match",
+      "explanation": "The question asks what the case study found and does not say that it studied founders. The claim does not say who the case study was about, but the answer does not depend on that fact.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "Bugs in a vibe-coded app need a fix.",
+      "inEvidence": "Debugging in a case study that the ledger lists under vibe coding.",
+      "standing": "match",
+      "explanation": "The plan to 'fix every bug by prompting' is a case of debugging, which is the activity in the finding.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "What debugging demanded.",
+      "inEvidence": "What debugging demanded: 'a foundation in programming concepts'.",
+      "standing": "match",
+      "explanation": "The question uses the verb and the object of the boundary. It does not borrow the performance result of the student study.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Debugging requires knowledge of programming.",
+      "inEvidence": "Debugging demanded that foundation, and programming knowledge predicted success.",
+      "standing": "match",
+      "explanation": "In both texts the knowledge is the requirement and debugging is the activity that needs it.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The source is named as one case study of 2025.",
+      "inEvidence": "One 2025 case study.",
+      "standing": "match",
+      "explanation": "The words 'a 2025 case study' show the player how narrow the source is.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "'What did a 2025 case study find'.",
+      "inEvidence": "The boundary reports the finding of that study, grade moderate.",
+      "standing": "match",
+      "explanation": "The question attributes the statement to the study and does not present it as a general law.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": { "kind": "observational", "basis": "'predicted performance' in a 'preregistered 2026 study of 100 tertiary students', and 'A 2025 case study'. No assigned conditions are named." },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The case study found that debugging demanded programming concepts.",
+      "inEvidence": "The same finding in the same words.",
+      "severity": "none",
+      "explanation": "The question states what the research found and predicts no effect of a change.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "The founder has a plan that the finding puts in doubt.",
+      "inEvidence": "A finding from a case study.",
+      "severity": "none",
+      "explanation": "The question does not say that this founder will fail. It asks for the finding only.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "Debugging demanded the concepts in the case study.",
+      "inEvidence": "'debugging demanded a foundation in programming concepts'.",
+      "severity": "none",
+      "explanation": "The past tense limits the demand to the case. The question does not say that every bug needs these concepts.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The founder's app does not exist yet, so no failure is explained.",
+      "inEvidence": "No benchmark difference is part of the claim.",
+      "severity": "none",
+      "explanation": "The scenario is a plan and not a failed task.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "A founder is placed beside the result of one case study.",
+      "inEvidence": "One case study, with a student study that points the same way.",
+      "severity": "none",
+      "explanation": "The question names the single source and asks only what it found, so the result is not declared true for all builders or tools.",
+      "suggestedFix": ""
+    }
+  ]
+}

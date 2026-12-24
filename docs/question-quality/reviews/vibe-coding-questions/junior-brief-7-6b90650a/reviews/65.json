@@ -1,0 +1,49 @@
+{
+  "questionKey": "8Jv09RiSUobf",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A loop of human scores, chat model instructions and a coding model makes a page worse over ten rounds. Which change of roles repairs the weak part of the loop?",
+  "inferredObjective": "The player can find the weak role in a human and AI loop, and knows that a person must keep the direction of the work.",
+  "givenInformation": [
+    "The scores are detailed and match the opinion of the users.",
+    "The chat model sees all versions and scores and writes the next instruction.",
+    "The coding model follows each instruction correctly.",
+    "The page after ten rounds is worse than in round two."
+  ],
+  "explanationOnly": [
+    "Experiments with repeated rounds show that work drifts when a model gives the instructions and improves when a person gives them."
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "The scores and the coding are sound, so the instructions are the weak part. Only this answer gives the instructions to a person. The other changes to the instructions keep a chat model in that role.",
+  "confidence": 0.87,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    { "text": "The scoring and the coding are not the cause.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "A person gives better direction over many rounds than a chat model.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The weakness is general for chat models and not a limit of this one model.", "kind": "missing", "changesAnswer": true, "resolvedBy": "A fact that other or larger chat models gave the same decline in this role." }
+  ],
+  "otherReadings": [
+    { "reading": "The chat model is too weak for the long history, so a stronger model or a second check repairs the instructions.", "answer": "D", "removedByText": false, "resolvedBy": "A fact that a stronger chat model showed the same decline." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The instructions are the weak part, and this change corrects each one before it does damage.", "assumptions": ["A second model sees errors that the first one does not see."], "contradictsScenario": false, "standing": "edge-case", "reason": "It works only if the second model has better judgment of the direction, and the setup does not suggest that.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Two scores are more reliable than one score.", "assumptions": ["The scores are the weak part."], "contradictsScenario": true, "standing": "wrong", "reason": "The score already matches the opinion of the users.", "resolvedBy": "" },
+    { "answer": "C", "argument": "The person knows what the users want and turns that into the next step, so the direction stays stable.", "assumptions": ["Weaker scores from a model do less damage than weak instructions."], "contradictsScenario": false, "standing": "defensible", "reason": "It replaces the only role that the facts leave under suspicion.", "resolvedBy": "" },
+    { "answer": "D", "argument": "A larger model uses the same good scores better and keeps the reliable human scoring.", "assumptions": ["The size of the model is the limit."], "contradictsScenario": false, "standing": "edge-case", "reason": "It is correct only if this model is too small, and the setup gives no sign of the size.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [
+    { "word": "most likely", "decidedBy": "Elimination of the roles that the setup describes as correct, which leaves the instructions.", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "setup",
+      "category": "sufficient-information",
+      "severity": "major",
+      "explanation": "The facts show that the instructions are the cause, but answers A, C and D all change the instructions. The setup does not say if \"a chat model\" is weak in this role in general or if this model is too small, so the player must guess to reject D. Answer C also gives up the scoring that the setup calls good.",
+      "recommendation": "Add one fact to the setup: other chat models, also larger ones, gave the same decline in this role."
+    }
+  ],
+  "verdict": "reword"
+}

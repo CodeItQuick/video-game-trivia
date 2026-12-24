@@ -1,0 +1,13 @@
+{
+  "questionKey": "qmSgyx1rhCfy",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "Both objectives say that a success rate that experts reached with reworded requests does not transfer to beginners. The setup shows a result and the player finds the fact that limits it, so evidence-interpretation fits.",
+  "flags": [
+    {
+      "kind": "no-knowledge",
+      "explanation": "The setup contrasts \"Researchers reworded each failed request\" with \"first-year students\", and only one answer is about people: \"The people who reworded the requests knew what a correct solution needs\". The other answers are about the assistant or the exercises, so a careful reader finds the answer from the contrast.",
+      "suggestedFix": "Replace one wrong answer with another fact about the researchers that matters less, for example that they had more time for each exercise, so that the player must know which skill a useful rewording needs."
+    }
+  ]
+}

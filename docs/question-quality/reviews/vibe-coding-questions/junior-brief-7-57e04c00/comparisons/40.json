@@ -1,0 +1,13 @@
+{
+  "questionKey": "wbVt+murHXkO",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "Both objectives ask the player to stop the prompt changes and trace one concrete case through the generated function. The four failed additions to the prompt put exactly that decision in the case.",
+  "flags": [
+    {
+      "kind": "no-knowledge",
+      "explanation": "The blind reviewer marked the question as answerable without knowledge. The question asks what will \"show why the price is wrong\", and only \"Follow the price of one child ticket through the function\" looks at the function. The three others change the prompt or the model and can only give a new result.",
+      "suggestedFix": "Replace one prompt change with a step that also seems to give a reason, such as a request that the model explain why the child price is wrong, so that the player must prefer the observed values."
+    }
+  ]
+}

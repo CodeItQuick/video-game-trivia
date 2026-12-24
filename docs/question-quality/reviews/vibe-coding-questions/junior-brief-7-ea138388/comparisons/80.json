@@ -1,0 +1,13 @@
+{
+  "questionKey": "L7kEYcpYmMhw",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "Both objectives ask which habit during an AI-assisted build leaves the builder able to maintain the tool alone. The reviewer names the mechanism, the explanation in your own words, and the author names the choice. The player chooses an action for a case, so practical application fits.",
+  "flags": [
+    {
+      "kind": "no-knowledge",
+      "explanation": "The setup says that \"no AI assistant is available\" at the repair, and \"Explain each change yourself before you accept it\" is the only answer in which the player practices without the assistant. Two of the others start with \"Ask the assistant\", so general reasoning about practice gives the answer.",
+      "suggestedFix": "Replace one of the \"Ask the assistant\" answers with a habit that the builder also does alone but that does not build an understanding of the changes."
+    }
+  ]
+}

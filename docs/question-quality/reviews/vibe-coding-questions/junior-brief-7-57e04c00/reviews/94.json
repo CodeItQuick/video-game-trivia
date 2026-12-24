@@ -1,0 +1,94 @@
+{
+  "questionKey": "kKetFB+S3VLI",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Beginners found AI explanations much clearer than compiler messages but repaired errors no faster. Which change is worth a trial if the aim is speed?",
+  "inferredObjective": "The player separates a perceived quality (clarity) from the outcome (repair time), and changes the kind of help when more clarity did not help.",
+  "givenInformation": [
+    "The course wants faster repairs.",
+    "100 beginners used both kinds of help.",
+    "Clarity scored 5 of 10 for compiler messages and 9 of 10 for AI explanations.",
+    "A repair took about 12 minutes with either kind."
+  ],
+  "explanationOnly": [
+    "To understand an error and to know how to repair it are different skills.",
+    "A preference score does not measure performance."
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "Clarity almost doubled and time did not move, so the understanding of the error is not what slows beginners. Only the hints change the help from the error to the repair.",
+  "confidence": 0.9,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    {
+      "text": "The course judges the next trial by repair time.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "A clarity score of 9 of 10 means that beginners can read the explanations well enough.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The trial was too small to show a difference in time, so the course must repeat it at a larger size.",
+      "answer": "A",
+      "removedByText": true,
+      "resolvedBy": "100 beginners used both kinds of help, and the times were about equal, so no trend is there to confirm."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "A larger sample can show a small gain that the first trial missed.",
+      "assumptions": ["A real but small effect on time exists"],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "The times were about equal with 100 people, so a larger trial can at best show a gain too small to serve the goal.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "Beginners can like a text and still not know how to act on it, and a lesson closes that gap.",
+      "assumptions": ["The difficulty lies in the reading of the explanations"],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "Beginners rated the explanations 9 of 10 for clarity, so the reading is not the problem.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "Beginners now understand the error and still need 12 minutes, so the time goes into the search for the repair. Help there.",
+      "assumptions": ["The time after the reading goes into the repair"],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It is the only option that changes a factor which the trial did not already show to be without effect.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "Clarity is the quality that improved, so the course continues in that direction.",
+      "assumptions": ["More clarity gives less repair time"],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "A rise from 5 to 9 gave no gain in time, and little room is left above 9.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "question",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "\"What does the course try in the next trial?\" sounds like a request to predict an event. It does not say that the player must choose the change that serves the goal of faster repairs.",
+      "recommendation": "Name the goal in the question, for example with \"to get faster repairs\"."
+    }
+  ],
+  "verdict": "keep"
+}

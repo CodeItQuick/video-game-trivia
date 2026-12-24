@@ -1,0 +1,38 @@
+{
+  "questionKey": "0klChPSqCJjq",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "You know one fact about each of four hackathon teams. Which fact is the strongest warning of a poor product after four weeks?",
+  "inferredObjective": "The player recognizes that late integration of separate work is a larger risk than little experience, free tools or another field of study.",
+  "givenInformation": [
+    "The hackathon takes four weeks, and three days are over.",
+    "Each team builds a product with generative AI.",
+    "One fact is known about each team, and nothing else."
+  ],
+  "explanationOnly": [
+    "Generative AI lets beginners and people from other fields build a working app.",
+    "Parts that are built apart often do not fit together, and a late merge leaves no time to repair them."
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "Parts that meet only at the end show their conflicts when no time is left. The AI tools reduce the lack of experience, and four weeks give time to learn.",
+  "confidence": 0.93,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "Late integration often shows conflicts that take much time to repair.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "Generative AI makes up for much of the missing experience in a small product.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Free tools have usage limits and weaker models, which slow the team.", "assumptions": ["The limits stop the work for long periods."], "contradictsScenario": false, "standing": "wrong", "reason": "Free tools are sufficient for a student product, and the team can change tools at any time.", "resolvedBy": "" },
+    { "answer": "B", "argument": "A first app brings many unknown problems, and the team cannot judge the output of the AI.", "assumptions": ["The team does not learn enough in four weeks."], "contradictsScenario": false, "standing": "wrong", "reason": "Four weeks and an AI tool lower this risk, and early problems stay visible. A late merge hides its problems until the end.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Nobody sees that the parts do not fit until the deadline, and no feedback corrects the direction before it.", "assumptions": ["The parts depend on each other."], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only fact about the way of work, and it removes the time for repair.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Without a computing background, the members do not find faults in the generated code.", "assumptions": ["The result depends mostly on code quality."], "contradictsScenario": false, "standing": "wrong", "reason": "Knowledge of another field often helps the product idea, and the AI writes the code.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [
+    { "word": "most at risk", "decidedBy": "The chance of a weak product at the end of the four weeks.", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [],
+  "verdict": "keep"
+}

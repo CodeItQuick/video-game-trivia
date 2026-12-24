@@ -1,0 +1,58 @@
+{
+  "questionKey": "n0ORtP/+efMH",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A model reached 80 percent on additions to a mature app. Is 80 percent a good forecast for a rebuild of the entire app from nothing, or is it too high or too low?",
+  "inferredObjective": "The player knows that a success rate from feature work in a sound codebase does not transfer to the construction of a whole system, which goes worse.",
+  "givenInformation": [
+    "The model added five features to a stable, tested app.",
+    "The features passed 80 percent of their checks.",
+    "The new task is the whole app from an empty folder, with the same model.",
+    "The plan assumes 80 percent again."
+  ],
+  "explanationOnly": [
+    "The app is a shop."
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "The existing app supplied structure, conventions and tests. A rebuild has none of these, is much larger, and lets early errors spread, so the real rate is lower than the plan.",
+  "confidence": 0.9,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    { "text": "A stable, tested codebase helps a model more than it hinders it.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The rebuild is checked for the behavior of the whole app.", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" },
+    { "text": "The model is the same in both tasks.", "kind": "stated", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "New projects are the easy case for a model, because no legacy code is in the way.", "answer": "B", "removedByText": true, "resolvedBy": "The old app is 'stable, tested', and the new task is the whole app, not a small prototype." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The model must now choose the architecture and keep every part consistent, with no working code to copy from. Whole-app builds score far below single features.", "assumptions": ["The rebuild has the full scope of the app."], "contradictsScenario": false, "standing": "defensible", "reason": "The scope and the loss of the scaffold both push the rate down, and the setup gives both.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Developers often see that models do well on new projects and badly in old, tangled code.", "assumptions": ["The old code is tangled.", "The new project is small."], "contradictsScenario": true, "standing": "wrong", "reason": "The code is stable and tested, and the new project is a complete shop app.", "resolvedBy": "" },
+    { "answer": "C", "argument": "A large codebase uses context, and models lose accuracy with a full context.", "assumptions": ["The five features needed most of the codebase in context."], "contradictsScenario": false, "standing": "wrong", "reason": "A feature needs only some files, and a complete rebuild soon fills the context with its own code.", "resolvedBy": "" },
+    { "answer": "D", "argument": "The model and the product are the same, so the past rate is the best available forecast.", "assumptions": ["The pass rate depends on the model only."], "contradictsScenario": true, "standing": "wrong", "reason": "The rate also depends on the task, and the task changes from five additions to an entire system.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [
+    { "word": "most likely", "decidedBy": "The usual result of whole-app builds against feature additions.", "isStated": false, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": [
+    "How does the planned 80 percent most likely compare with the real pass rate?"
+  ],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "question",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "'The real pass rate' can refer for a moment to the 80 percent that the five features really reached. The player must infer that it is the rate of the future rebuild.",
+      "recommendation": "Write 'the real pass rate of the rebuild'."
+    },
+    {
+      "part": "answer A",
+      "category": "factual-correctness",
+      "severity": "minor",
+      "explanation": "'A start from zero is harder for a model' is too general. A small new project is often easy for a model. The difficulty here comes from the whole app without existing code to build on.",
+      "recommendation": "Limit the reason to a whole app that starts from zero."
+    }
+  ],
+  "verdict": "keep"
+}

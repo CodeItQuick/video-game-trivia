@@ -1,0 +1,15 @@
+{
+  "explanationKey": "7YH1mi38MGnL",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "a",
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"Keep the model and the tasks the same and change only the rule\" describes the marked comparison.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The benchmark with 16 models is the one in the setup, now with its name. Two models, more models, and simple and hard tasks are the displayed wrong answers.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It says that a model that tests often \"can also be a stronger model in other ways\", and that with one model and the same tasks \"the difference comes from the rule\".", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "\"Two different models differ in more than their tests\" tells the player why the pair of models does not isolate the rule.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "It says \"This result is correlational\" and calls the rule only \"a reasonable thing to try\". It claims no proven effect of the rule.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It gives the benchmark, the \"16 frontier models of 2026\" and the correlational nature, which is the limit that decides the answer.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns to run a comparison of the own agent with and without a rule: \"your own comparison tells you if it helps\".", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup gives the 16 models, the link between tests and working apps, and the rule to judge. The possible difference in model strength is knowledge of the subject.", "suggestedFix": "" }
+  ]
+}

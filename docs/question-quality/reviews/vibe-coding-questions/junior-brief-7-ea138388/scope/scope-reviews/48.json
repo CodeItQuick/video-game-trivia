@@ -1,0 +1,100 @@
+{
+  "questionKey": "ETkXNWKDLXfR",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Women and men at a company hackathon.",
+      "inEvidence": "Women and men at one of the largest hackathons, and Norwegian students in a survey.",
+      "standing": "match",
+      "explanation": "The groups and the type of event are the same. The company is a detail of the case, and the question predicts no gap there.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "Equal shares of women and men used generative AI at the event.",
+      "inEvidence": "Use at a hackathon differed by task.",
+      "standing": "match",
+      "explanation": "The equal 90 percent is a story fact that the claim does not report. It does not conflict with a finding in which the gap depends on the task.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The tasks that each group gave to AI.",
+      "inEvidence": "Use for coding, prototyping, API integration, brainstorming and market research.",
+      "standing": "match",
+      "explanation": "The table in the answer holds the same measure as the study: AI use by task and by gender.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Equal overall use can hide a difference in technical use.",
+      "inEvidence": "Women used AI less for technical tasks, with minimal or reversed gaps for other tasks.",
+      "standing": "match",
+      "explanation": "The question does not state which group is lower. It asks for the split where the finding shows the gap.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The statement under test is about use of AI for technical building.",
+      "inEvidence": "Self-reported use, not build outcomes.",
+      "standing": "match",
+      "explanation": "The question stays with use and says nothing about who built better or more, so the limit is respected.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "\"Which table tests the statement of the organizer best?\"",
+      "inEvidence": "Moderate grade.",
+      "standing": "match",
+      "explanation": "The word \"tests\" leaves the result open, and the organizer can still be right.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "observational",
+    "basis": "\"A 2025 quantitative study of one of the largest hackathons, and a 2024 survey of 2,692 Norwegian students\" with \"Self-reported use\"."
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "No reason for a difference is given.",
+      "inEvidence": "Differences in reported use between groups.",
+      "severity": "none",
+      "explanation": "The question asks which data checks a statement and does not say what produces a gap.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "Group tables for one event.",
+      "inEvidence": "Group differences at another event.",
+      "severity": "none",
+      "explanation": "The gap of the study is not declared true for this event. The table finds it out.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "The equal use for technical work is open to a check.",
+      "inEvidence": "Women used AI less for some tasks in the study.",
+      "severity": "none",
+      "explanation": "The question does not say that women always use AI less for technical work.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "A claim about participation, not about a failure.",
+      "inEvidence": "Reported use by task.",
+      "severity": "none",
+      "explanation": "Nothing failed in the story, so no failure is explained.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "A company hackathon.",
+      "inEvidence": "One large hackathon and a student survey.",
+      "severity": "none",
+      "explanation": "The finding only motivates the split by task. The question does not carry its size or direction over to company staff.",
+      "suggestedFix": ""
+    }
+  ]
+}

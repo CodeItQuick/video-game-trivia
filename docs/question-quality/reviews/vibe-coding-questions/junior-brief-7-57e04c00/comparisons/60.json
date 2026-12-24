@@ -1,0 +1,13 @@
+{
+  "questionKey": "rdDivY+AxwXQ",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "Both objectives ask the player to predict the effect of a faster model on the session length from the share of the time that the agent uses. The concept and the task are the same, and prediction fits. The results are opposite: the author expects a small fall, and the reviewer concluded from the same setup that the agent works for most of the time.",
+  "flags": [
+    {
+      "kind": "research-trivia",
+      "explanation": "The result depends on who uses most of the two hours, and the setup gives only \"two hours\" and \"12 messages\". These facts fit both \"the developer uses most of the time\" and \"the agent uses most of the time\". So the player must recall a measured share of session time, and the setup names no decision that depends on it. The missing fact is the main defect, and this kind is the nearest one.",
+      "suggestedFix": "Add facts to the setup that let the player infer the share, for example what the developer does between the messages (reads the changes, tests the feature), without a statement of who uses most of the time."
+    }
+  ]
+}

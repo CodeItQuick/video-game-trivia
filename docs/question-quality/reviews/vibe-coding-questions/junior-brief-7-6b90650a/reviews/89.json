@@ -1,0 +1,38 @@
+{
+  "questionKey": "+fQXfAIWw9xV",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "For a typical person who builds an app from prompts, which of these four activities did that person probably not do?",
+  "inferredObjective": "The player knows the usual practice of vibe coding: people try the app and accept the code, but they do not study it.",
+  "givenInformation": [
+    "The colleague built a booking app from prompts and calls it ready.",
+    "The colleague works like most people who build apps in this way.",
+    "The four questions come before the release."
+  ],
+  "explanationOnly": [
+    "Vibe coding got its name from work in which the person accepts code without a read of it.",
+    "Studies of such builders report quick manual trials and little review of the code."
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "The typical builder judges the app by its behavior and accepts the code unread. The same builder tries the app and leaves the code unchanged, so those questions get a \"yes\".",
+  "confidence": 0.85,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    { "text": "Most people who build apps from prompts do not study the code.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "A request to the AI to check its work is more common than a study of the code.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Many builders see a working screen and stop, so they never ask for a check.", "assumptions": ["A request for a check is rarer than a study of the code."], "contradictsScenario": false, "standing": "edge-case", "reason": "Some builders skip this request, but it costs one prompt and needs no skill. To study the code is against the nature of this way of work.", "resolvedBy": "" },
+    { "answer": "B", "argument": "A careful builder edits the code by hand before a release.", "assumptions": ["The colleague edits code."], "contradictsScenario": true, "standing": "wrong", "reason": "Most people who build from prompts do not change the code by hand, so the answer is \"yes\".", "resolvedBy": "" },
+    { "answer": "C", "argument": "The code is long, the app works, and the builder often cannot read it.", "assumptions": [], "contradictsScenario": false, "standing": "defensible", "reason": "Unread code is the feature that defines this way of work, so a \"no\" is the normal answer.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Some builders trust the message of the AI that the app is complete.", "assumptions": ["The colleague never opened the app."], "contradictsScenario": false, "standing": "wrong", "reason": "To run the app is the main way in which these builders judge the result.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [
+    { "word": "most likely", "decidedBy": "How rare each activity is among most people who build apps from prompts.", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [],
+  "verdict": "keep"
+}

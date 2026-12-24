@@ -1,0 +1,34 @@
+{
+  "questionKey": "brQjABR58vqZ",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "An agent claims that four parts of a browser card game are done. Before you try the game, which claim do you distrust most?",
+  "inferredObjective": "The player knows that generated code fails more often in rules that depend on game state than in display, load or simple input, and so knows what to test first.",
+  "givenInformation": ["A coding agent wrote a browser card game from a written specification", "The report marks four lines as done", "Nobody on your side opened the game yet"],
+  "explanationOnly": ["That the specification was written by you"],
+  "selectedAnswer": "A",
+  "selectedReason": "The end condition needs a correct check of all possible moves of all players in a late state of the game. It shows only after a full play, so an agent easily misses a fault there. The other three are common patterns that show at once.",
+  "confidence": 0.88,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    { "text": "Logic over the state of a game fails more often in generated code than display or a click handler", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The specification contains the end rule", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" },
+    { "text": "The agent possibly did not run the game in a browser", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The line that the agent is least able to check itself, because it has no browser", "answer": "C", "removedByText": true, "resolvedBy": "The question asks which line is wrong. If the game does not open, the other lines fail too, so C cannot be the most likely one to fail." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "It combines the rules, the hands of all players and the turn order, and a quick look at the page never reaches it.", "assumptions": ["State-dependent rules are harder than display"], "contradictsScenario": false, "standing": "defensible", "reason": "It has the most conditions to get right and the least visible failure.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Interaction code can break through overlaid elements or a missing handler, and static code reading does not show that.", "assumptions": ["The agent did not try a click"], "contradictsScenario": false, "standing": "wrong", "reason": "A click handler on a card is a small and very common pattern.", "resolvedBy": "" },
+    { "answer": "C", "argument": "An agent often reports success without a run, and one script error breaks this line.", "assumptions": ["The agent never loaded the page"], "contradictsScenario": false, "standing": "wrong", "reason": "Current agents usually write a small page that loads, and a load failure makes the end rule fail also.", "resolvedBy": "" },
+    { "answer": "D", "argument": "The hand can stay empty if the deal and the display do not connect.", "assumptions": ["The deal has a fault"], "contradictsScenario": false, "standing": "wrong", "reason": "To display a list of cards is the simplest part of the four.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [
+    { "word": "most likely", "decidedBy": "The usual failure rate of each type of function in agent-written code", "isStated": false, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [],
+  "verdict": "keep"
+}

@@ -1,0 +1,15 @@
+{
+  "explanationKey": "yj1kIL+CmV6Q",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "a",
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"More time on the task can raise both the chance of a fix request and the chance of code that runs\" is the marked explanation in other words. The later caution that work time is not proven does not contradict it, because the question asks only what also produces the pattern.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "Work time, prior knowledge, a better first version and an early finish are the four displayed answers. The 2025 study is named as the source of the setup.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It shows how one factor moves both measures, so that \"the two go together, also if the requests do little\".", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "Prior knowledge is the usual suspect, and the text answers it directly: \"the pattern is present at each level of knowledge\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "It reports the link from the study, calls it \"not a proven cause\", and says that the study is no evidence for work time. The last sentence is advice in the voice of the author.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "\"One 2025 study of students who used only code from an LLM\" gives the number of studies, the year, the population and the restriction.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "A player learns to look for a factor behind both measures before a causal claim, and that it is \"still reasonable to give an error back to the LLM\".", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The control for prior knowledge and the direction of the link are both in the setup. Longer work comes from the answer as a possible cause, and the explanation does not present it as an event.", "suggestedFix": "" }
+  ]
+}

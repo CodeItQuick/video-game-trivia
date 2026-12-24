@@ -1,0 +1,101 @@
+{
+  "questionKey": "cTDgtlbxJ/qV",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Fix requests to the LLM go together with working pages. Which comparison tells the teacher if the requests produce the working pages?",
+  "inferredObjective": "The player can tell a correlation from a cause and picks random assignment as the comparison that supports a causal claim.",
+  "givenInformation": [
+    "Students build pages with LLM code only.",
+    "More fix requests go together with pages that run.",
+    "The relation holds regardless of prior knowledge.",
+    "The teacher asks about cause."
+  ],
+  "explanationOnly": [
+    "Persistence or available time can cause both the requests and the working page."
+  ],
+  "selectedAnswer": "D",
+  "selectedReason": "Assignment by lot makes the two groups alike in motivation and time, so a difference in results comes from the instruction to request fixes.",
+  "confidence": 0.97,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    {
+      "text": "Traits other than prior knowledge, such as persistence, can influence both the requests and the result.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "Most students who get the instruction follow it.",
+      "kind": "prior-knowledge",
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "\"More often\" belongs to \"end with a page that runs\" and not to \"ask the LLM to fix errors\".",
+      "answer": "D",
+      "removedByText": false,
+      "resolvedBy": "A sentence order that ties \"more often\" to one verb."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "The teacher changes one thing, the recommendation, and compares the results on both sides of that change.",
+      "assumptions": ["Tasks, students and the LLM stay the same over time."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Practice, new tasks or a new model version also change over time. A comparison at the same time with random groups removes these.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "If working pages have clearly more requests behind them, the requests seem to matter.",
+      "assumptions": ["Nothing else differs between the two sets of pages."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "It repeats the known relation from the other direction and adds no causal evidence.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "More students make the result less dependent on chance.",
+      "assumptions": ["Chance is the main doubt."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "A larger group still lets students choose how much they ask, so diligence stays mixed with the requests.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "The lot, and not the student, decides who requests fixes, so other traits spread evenly over the groups.",
+      "assumptions": ["The groups are large enough for the lot to balance them."],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "Only this comparison separates the requests from the kind of student who makes them.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [
+    {
+      "word": "best",
+      "decidedBy": "How well the comparison shows cause.",
+      "isStated": true,
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "secondReadWords": ["ask the LLM to fix errors more often end with a page that runs"],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "setup",
+      "category": "comprehension",
+      "severity": "major",
+      "explanation": "In \"Students who ask the LLM to fix errors more often end with a page that runs\", the words \"more often\" can belong to \"ask\" or to \"end\". The reader must go back to parse the sentence that carries the observation. The answer does not change.",
+      "recommendation": "Reorder the sentence, for example: \"Students who send more fix requests to the LLM are more likely to end with a page that runs\"."
+    }
+  ],
+  "verdict": "reword"
+}

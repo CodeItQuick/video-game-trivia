@@ -1,0 +1,97 @@
+{
+  "questionKey": "kKetFB+S3VLI",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "100 beginners in a course.",
+      "inEvidence": "106 students in 2024 and 103 crowdsourced participants in 2026, called novices.",
+      "standing": "match",
+      "explanation": "Beginners in a course are the novices of the claim.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "Each beginner repairs some errors with compiler messages and others with AI explanations.",
+      "inEvidence": "A within-subjects study that compared GPT-4 explanations with compiler messages.",
+      "standing": "match",
+      "explanation": "The trial in the setup has the same comparison and the same within-subjects form.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "Hints that point to the repair are the thing to try for faster repairs.",
+      "inEvidence": "Perceived clarity and repair speed for explanations of the error. Hints about the repair were not measured.",
+      "standing": "wider",
+      "explanation": "The claim supports the setup, where clarity rises and speed does not. It gives no result for \"hints that point to the repair\", so the correct answer needs the missing fact that such hints speed the repair. The claim also does not rule out a lesson on how to read the explanations.",
+      "suggestedFix": "Ask what the trial shows about clearer explanations, with the correct answer \"They feel clearer, but they do not make the repair faster\"."
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Explanations raise the clarity score and leave the repair time unchanged.",
+      "inEvidence": "Explanations make the error feel clearer \"without making them fix it faster\".",
+      "standing": "match",
+      "explanation": "The two results of the trial go the same way as the two results of the claim.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "AI explanations, with no model named.",
+      "inEvidence": "GPT-4 beat compiler messages in 1 of 6 tasks, and a 2026 study also found no objective gain.",
+      "standing": "match",
+      "explanation": "The setup gives the result of its own trial, so the model and the one task with a gain do not change what the player concludes.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "\"What does the course try in the next trial?\"",
+      "inEvidence": "Moderate grade from two studies.",
+      "standing": "match",
+      "explanation": "The word \"try\" and the next trial keep the result of the hints open. The gap is in what was measured and not in the tone.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": { "kind": "experimental", "basis": "\"A 2024 within-subjects study of 106 students with GPT-4\" that compared explanations with compiler messages" },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "Clearer explanations did not shorten the repair in the trial.",
+      "inEvidence": "A within-subjects comparison with the same result.",
+      "severity": "none",
+      "explanation": "The design can support a cause, and the question does not promise that the hints will shorten the repair.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "Average scores and an average repair time of 100 beginners.",
+      "inEvidence": "Group results of 106 and 103 people.",
+      "severity": "none",
+      "explanation": "The question stays at the level of the group and predicts nothing for one beginner.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "A choice for a next trial.",
+      "inEvidence": "A gain in 1 of 6 tasks.",
+      "severity": "none",
+      "explanation": "The question does not say that explanations never help or that hints always help.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "No failure of a system is explained.",
+      "inEvidence": "Studies of people and not a benchmark of systems.",
+      "severity": "none",
+      "explanation": "There is no benchmark difference that the question can misuse.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "Beginners in one course with AI explanations.",
+      "inEvidence": "Students and crowdsourced participants, with GPT-4 in the first study.",
+      "severity": "none",
+      "explanation": "The question stays with beginners and does not extend the result to professionals or to all tools.",
+      "suggestedFix": ""
+    }
+  ]
+}

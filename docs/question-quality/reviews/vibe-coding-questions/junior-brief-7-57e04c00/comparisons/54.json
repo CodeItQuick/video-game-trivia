@@ -1,0 +1,7 @@
+{
+  "questionKey": "Vlhn2KIVSP46",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "Both objectives ask the player to test a claim about AI in general with a stronger model. The reviewer adds that the request stays the same, which is a narrower statement of the same choice. The text tests it: the colleague used \"a free AI model\" and says \"AI cannot build this app\". The answers are actions, so practical-application fits, and the player must know that paid and free models differ in strength.",
+  "flags": []
+}

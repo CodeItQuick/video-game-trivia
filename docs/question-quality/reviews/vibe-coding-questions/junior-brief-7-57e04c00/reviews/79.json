@@ -1,0 +1,47 @@
+{
+  "questionKey": "O6l8hY8isPaV",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "My model scored 75 percent with one attempt and the vendor's scored 95 percent with help from engineers. Which missing figure makes the comparison fair?",
+  "inferredObjective": "The player notices that two benchmark scores come from different conditions and asks for a score under equal conditions.",
+  "givenInformation": [
+    "The player's model solves 75 percent at the first attempt",
+    "The vendor reports 95 percent for its model on the same set",
+    "The vendor's engineers gave feedback after each failure",
+    "The exercises are small"
+  ],
+  "explanationOnly": [],
+  "selectedAnswer": "D",
+  "selectedReason": "The set is the same, and the feedback is the difference between the two scores. The score of the player's model with similar feedback makes the conditions equal.",
+  "confidence": 0.95,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "Feedback after a failure raises a score", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "Both models used the same set", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "A repeated test keeps the feedback of the vendor's first test", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The 'repeated test' is one that the player runs on the vendor model at the first attempt, which also makes the conditions equal", "answer": "A", "removedByText": true, "resolvedBy": "To repeat a test is to run it as before, and the setup says that the vendor's test had feedback" }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The 95 percent is a vendor claim, and a repeat shows if it holds.", "assumptions": ["The doubt is about the reliability of the figure"], "contradictsScenario": false, "standing": "wrong", "reason": "A repeat of the vendor's test still includes the feedback, so a confirmed 95 is no more comparable with 75.", "resolvedBy": "" },
+    { "answer": "B", "argument": "A gap of 20 points means little on a very small set.", "assumptions": ["The set is so small that chance explains the gap"], "contradictsScenario": false, "standing": "wrong", "reason": "The size shows how certain each score is, but the scores still measure different things.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Real work uses larger programs, so that score predicts usefulness better.", "assumptions": ["The same score exists for the player's model"], "contradictsScenario": false, "standing": "wrong", "reason": "It adds a third condition for one model only and gives no pair to compare.", "resolvedBy": "" },
+    { "answer": "D", "argument": "It puts the player's model under the vendor's conditions on the same exercises.", "assumptions": ["Similar feedback can be given"], "contradictsScenario": false, "standing": "defensible", "reason": "It removes the one stated difference in method between the two scores.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [
+    { "word": "most", "decidedBy": "Which number makes the comparison of the two models fair", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "answer A",
+      "category": "one-defensible-answer",
+      "severity": "minor",
+      "explanation": "'In a repeated test' does not name the conditions. The normal sense is the same test again, with feedback, but a player can argue for a repeat without feedback, which also makes the comparison fair.",
+      "recommendation": "State that the vendor repeats its own test, for example 'when the vendor repeats its test'."
+    }
+  ],
+  "verdict": "keep"
+}

@@ -1,0 +1,36 @@
+{
+  "questionKey": "qmSgyx1rhCfy",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Researchers rescued failed AI requests by rewording them. A tutor thinks that beginners will get equally good results. Which fact gives the strongest reason to doubt that?",
+  "inferredObjective": "The player sees that success with reworded prompts depends on the knowledge of the person who rewords, so a result from experts does not transfer to beginners.",
+  "givenInformation": [
+    "The assistant failed on some small exercises",
+    "Researchers reworded the failed requests, and most exercises were then solved",
+    "The tutor expects the same for first-year students",
+    "The students use the same assistant and the same exercises"
+  ],
+  "explanationOnly": [],
+  "selectedAnswer": "A",
+  "selectedReason": "The assistant and the exercises stay the same, and only the people change. The researchers knew what a correct solution needs, and first-year students often do not.",
+  "confidence": 0.96,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "First-year students often do not know what a correct solution needs", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The students must reword failed requests on their own", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "A person who knows the solution can put the missing hint in the request. A beginner cannot see what is missing.", "assumptions": ["Beginners lack that knowledge"], "contradictsScenario": false, "standing": "defensible", "reason": "It names the one condition that differs between the researchers and the students.", "resolvedBy": "" },
+    { "answer": "B", "argument": "If the assistant only recalled known solutions, its success says little about real ability.", "assumptions": ["The students will use other exercises"], "contradictsScenario": true, "standing": "wrong", "reason": "The students use these same exercises, so the training data helps them as much as it helped the researchers.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Results on small tasks often do not hold for large programs.", "assumptions": ["The tutor makes a claim about professional work"], "contradictsScenario": true, "standing": "wrong", "reason": "The tutor speaks only of these small exercises.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Variation means that a student can send a good request and still get a bad answer.", "assumptions": ["The variation is large enough to change the overall rate"], "contradictsScenario": false, "standing": "wrong", "reason": "The variation was also there for the researchers, so it gives no reason for a lower rate with students.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [
+    { "word": "most", "decidedBy": "How much the fact separates the student situation from the researcher situation", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [],
+  "verdict": "keep"
+}

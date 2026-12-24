@@ -1,0 +1,33 @@
+{
+  "questionKey": "gP2aNgHHNzdu",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A first-time user spent 12 of 20 prompts on repairs and thinks that the session failed. What is the most reasonable conclusion from that count?",
+  "inferredObjective": "The player knows that repair prompts are a large and normal part of building with an AI tool, and does not blame the user, the tool or the first prompt from a count alone.",
+  "givenInformation": ["The student builds a web app with an AI tool for the first time", "12 of 20 prompts ask for the repair of a fault", "The student assumes that something went wrong"],
+  "explanationOnly": [],
+  "selectedAnswer": "B",
+  "selectedReason": "In sessions where a person builds an app from prompts, much of the conversation is test and repair. A count of 12 in 20 fits that. The count gives no evidence on skill, other tools or the text of the first prompt.",
+  "confidence": 0.88,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    { "text": "Around half or more of the prompts as repair is common when a beginner builds an app from prompts", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The 12 prompts are about faults and not about new or forgotten requirements", "kind": "stated", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "Something did go wrong, so name its most probable root cause", "answer": "D", "removedByText": true, "resolvedBy": "The question asks what the 12 prompts show, and a count of repairs shows nothing about the first prompt." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "It is the student's first time, and a practiced person gets fewer faults.", "assumptions": ["A skilled person has far fewer repairs"], "contradictsScenario": false, "standing": "wrong", "reason": "Skilled people also spend many prompts on repair, so the count does not show a lack of skill.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Build, try and repair is the normal loop of this work, so the student has no cause for alarm.", "assumptions": ["The base rate of repair is high"], "contradictsScenario": false, "standing": "defensible", "reason": "It agrees with the usual pattern and claims nothing beyond the count.", "resolvedBy": "" },
+    { "answer": "C", "argument": "A tool that makes 12 faults in one session looks poor.", "assumptions": ["Other tools make fewer faults on this app"], "contradictsScenario": false, "standing": "wrong", "reason": "The scenario has no comparison with another tool.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Beginners often start with a vague prompt, and the tool then guesses, which leads to corrections.", "assumptions": ["The first prompt was vague", "The repairs come from absent details"], "contradictsScenario": false, "standing": "edge-case", "reason": "The scenario does not show the first prompt, and faults in code appear after detailed prompts also.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [
+    { "word": "most likely", "decidedBy": "The usual share of repair prompts in such sessions", "isStated": false, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [],
+  "verdict": "keep"
+}

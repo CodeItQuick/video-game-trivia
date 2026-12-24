@@ -1,0 +1,46 @@
+{
+  "questionKey": "rdDivY+AxwXQ",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A two-hour agent session has 12 developer messages. If the model becomes twice as fast, how much shorter is such a session?",
+  "inferredObjective": "The player infers from the number of messages who uses most of the session time, and applies the speedup to that share only.",
+  "givenInformation": [
+    "The session lasts two hours",
+    "The developer sends 12 messages",
+    "The new model does the same work in half the time"
+  ],
+  "explanationOnly": [],
+  "selectedAnswer": "D",
+  "selectedReason": "Twelve messages in 120 minutes is about one each ten minutes. A message takes a minute or two to write, so the agent probably works for most of the gaps, and half of that time goes away.",
+  "confidence": 0.75,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    { "text": "The agent, and not the developer, fills most of the ten minutes between messages", "kind": "missing", "changesAnswer": true, "resolvedBy": "How many of the 120 minutes the agent works, or how long the developer reads and tests between messages" },
+    { "text": "The new model gives output of the same quality", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The developer does not use the saved time for more work in the session", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The gaps between messages are mostly the developer who reads, tests and thinks", "answer": "A", "removedByText": false, "resolvedBy": "The split of the two hours between agent and developer" }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Review of generated code is slow. Eight minutes of reading and testing for each message is normal, so a faster model saves little.", "assumptions": ["The developer reviews with care after each message"], "contradictsScenario": false, "standing": "edge-case", "reason": "The text does not exclude it, but few messages in a long session suggest long agent runs more than long reviews.", "resolvedBy": "The minutes that the developer uses for review" },
+    { "answer": "B", "argument": "Faster models are often smaller and make more errors, which costs the time again.", "assumptions": ["Speed lowers quality here"], "contradictsScenario": true, "standing": "wrong", "reason": "The setup says that the model does the same work.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Short waits keep the developer from switching tasks, so the developer time falls too.", "assumptions": ["The developer lost much time to distraction before"], "contradictsScenario": false, "standing": "edge-case", "reason": "Nothing in the setup speaks of lost focus, and the total must fall by more than the agent share alone gives.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Only 12 short inputs in two hours leave the agent as the main user of time, so half its time is about half the session.", "assumptions": ["The agent works during most of each gap"], "contradictsScenario": false, "standing": "defensible", "reason": "It fits the low number of messages and the stated halving best, although the text does not give the split.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [
+    { "word": "most likely", "decidedBy": "The share of the two hours that the agent uses", "isStated": false, "changesAnswer": true, "resolvedBy": "The minutes of agent work and of developer work in the session" }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "setup",
+      "category": "sufficient-information",
+      "severity": "major",
+      "explanation": "\"The session lasts two hours, and the developer sends 12 messages\" does not say who uses the ten minutes between messages. If the developer reads and tests for most of that time, answer A is correct. If the agent works, answer D is correct. The player must guess this split.",
+      "recommendation": "Add one fact that lets the player infer the split, for example that the developer needs about two minutes to review and write each message."
+    }
+  ],
+  "verdict": "reword"
+}

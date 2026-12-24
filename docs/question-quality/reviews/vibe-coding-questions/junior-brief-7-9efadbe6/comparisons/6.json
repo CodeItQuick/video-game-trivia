@@ -1,0 +1,9 @@
+{
+  "questionKey": "R9P+BupqeUTm",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "Both statements ask the player to identify too much trust in AI code from a difference between two groups of functions. The inferred objective also names the rejection of causes that act on both groups, which is the method for the same diagnosis. The answers are causes, so the type fits.",
+  "flags": [
+    { "kind": "no-knowledge", "explanation": "The setup gives a difference between \"a classmate or an AI tool\", and only the answer \"trusts the AI tool\" mentions either author. A player can match that word, or use general logic about what differs, and does not need to know the habit.", "suggestedFix": "Make one wrong answer also depend on the author, such as a difference in the style of AI-written functions, and keep a setup fact that rules it out." }
+  ]
+}

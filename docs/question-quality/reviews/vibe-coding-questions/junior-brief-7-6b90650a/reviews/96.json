@@ -1,0 +1,39 @@
+{
+  "questionKey": "4o0KZOcBhDPu",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Fix requests and running code occur together at both levels of prior knowledge. Which cause other than the requests gives the same observation?",
+  "inferredObjective": "The player can find a confounder that agrees with the direction of a correlation and with a control that was already made.",
+  "givenInformation": [
+    "An LLM writes all the code of a frontend.",
+    "Students who ask for fixes more often end with code that runs.",
+    "The pattern holds for little and for much prior knowledge.",
+    "The teacher claims that the requests cause the success."
+  ],
+  "explanationOnly": [
+    "A third variable that raises both quantities is a confounder.",
+    "An experiment with assigned fix requests can test the claim of the teacher."
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "More time raises both the number of fix requests and the chance of success, so it produces the positive relation at each level of knowledge. The other answers give the opposite direction or a cause that the setup excludes.",
+  "confidence": 0.95,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "The pattern is a positive relation between fix requests and code that runs.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The relation inside each knowledge group means that prior knowledge does not explain it.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "Which other factor usually explains the success of students?", "answer": "C", "removedByText": true, "resolvedBy": "The setup says that the pattern is true for little and for much prior knowledge." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Students with running code do not need a fix, so the need for a fix sets the number of requests.", "assumptions": ["Students who ask less succeed less."], "contradictsScenario": true, "standing": "wrong", "reason": "Here the students who ask less already have running code, which is the reverse of the pattern.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Time on the task gives more chances to ask and more chances to reach code that runs.", "assumptions": ["Time differs inside each knowledge group."], "contradictsScenario": false, "standing": "defensible", "reason": "It gives the correct direction and agrees with the result in both groups.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Students who know more see errors earlier, ask for better fixes and succeed more.", "assumptions": ["The relation disappears inside a group with equal knowledge."], "contradictsScenario": true, "standing": "wrong", "reason": "The relation stays inside both groups, so this cause does not produce it.", "resolvedBy": "" },
+    { "answer": "D", "argument": "The quality of the first version influences both the requests and the success.", "assumptions": ["The direction of the relation does not matter."], "contradictsScenario": true, "standing": "wrong", "reason": "It predicts more success with fewer requests, and the setup reports the opposite.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [],
+  "verdict": "keep"
+}

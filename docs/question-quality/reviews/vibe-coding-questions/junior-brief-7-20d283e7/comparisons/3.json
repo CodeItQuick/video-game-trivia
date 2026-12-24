@@ -1,0 +1,13 @@
+{
+  "questionKey": "z4zK96cq5/oa",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "Both objectives use a run of useless replies as the sign that a person will give up on the tool. The question asks the player to act on that sign when the player picks whom to help.",
+  "flags": [
+    {
+      "kind": "no-knowledge",
+      "explanation": "The answers alone give the key. Each wrong answer ends with good news: \"a useful second one\", \"useful code in each one\" and \"one fixed by each reply\". Only the key ends with bad news, \"four useless replies in a row\". Common sense about frustration is sufficient.",
+      "suggestedFix": "Remove the good news from the wrong answers, so that each person has a real problem, for example many errors or slow replies, and the player must know which problem predicts that a person gives up."
+    }
+  ]
+}

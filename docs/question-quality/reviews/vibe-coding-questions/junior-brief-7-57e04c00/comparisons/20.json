@@ -1,0 +1,9 @@
+{
+  "questionKey": "Hh755uEfbbO4",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "Both objectives ask for evidence of the check and reject confidence as a substitute. The player chooses a question to ask with time for one review, so practical-application fits.",
+  "flags": [
+    { "kind": "no-knowledge", "explanation": "The setup says that people were more confident 'whatever check they did', which already removes confidence as a signal. Only 'Which outputs did you compare with a known result?' asks about the check of these scripts. The other three ask about past experience, so general reasoning gives the answer.", "suggestedFix": "Replace one question about experience with a question about a weak check of the present script, such as 'Did the script run to the end without an error?', so that the player must judge the strength of a check." }
+  ]
+}

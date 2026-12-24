@@ -1,0 +1,33 @@
+{
+  "questionKey": "HFeqJIMFmCMD",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "I must later repair this tool without AI. What do I do at each change so that I notice a gap in my understanding while I can still close it?",
+  "inferredObjective": "The player knows that self-explanation exposes missing understanding, while tests, summaries and comments do not.",
+  "givenInformation": [
+    "The player builds a small tool with an AI assistant",
+    "The player must repair it next month at a customer site",
+    "No AI assistant is available there"
+  ],
+  "explanationOnly": [],
+  "selectedAnswer": "D",
+  "selectedReason": "An attempt to explain a change fails at the point that the player does not understand, and it occurs before the change is accepted. The other habits need no understanding from the player.",
+  "confidence": 0.97,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "'In time' means during the build, before the visit to the customer", "kind": "stated", "changesAnswer": false, "resolvedBy": "" },
+    { "text": "A person who reads a clear text can believe that they understand more than they do", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "A surprising test failure tells the player that the change did something they did not expect.", "assumptions": ["Changes that are not understood break tests"], "contradictsScenario": false, "standing": "wrong", "reason": "Tests examine the code. They pass for a correct change that the player does not understand at all.", "resolvedBy": "" },
+    { "answer": "B", "argument": "A summary that makes no sense to the player is a signal of a gap.", "assumptions": ["The player notices what the summary leaves out"], "contradictsScenario": false, "standing": "wrong", "reason": "A fluent summary is easy to follow and gives a false sense of understanding, with no demand on the player.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Comments stay in the code and help at the customer site, where no assistant is present.", "assumptions": ["The question is about help during the repair"], "contradictsScenario": false, "standing": "wrong", "reason": "Comments can help later, but they do not reveal now what the player fails to understand.", "resolvedBy": "" },
+    { "answer": "D", "argument": "The player must produce the explanation, so a gap becomes visible while the assistant can still help.", "assumptions": ["The player is honest about a weak explanation"], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only habit that tests the player instead of the code or the assistant.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [],
+  "verdict": "keep"
+}

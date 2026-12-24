@@ -1,0 +1,47 @@
+{
+  "questionKey": "epUFMOUrSmKD",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Two models both produce mobile apps that compile. The question asks what to count to learn which model more often produces apps that really work.",
+  "inferredObjective": "The player selects a measure of required behavior in place of a proxy such as a clean build, a successful start or self-written tests.",
+  "givenInformation": [
+    "Two models write mobile apps from a description.",
+    "Almost every app from both models builds without errors.",
+    "The team wants the model that delivers working apps more often."
+  ],
+  "explanationOnly": [
+    "Benchmarks of generated mobile apps report a large gap between the build rate and the rate of correct function."
+  ],
+  "selectedAnswer": "D",
+  "selectedReason": "An app works when it does what the description asks. Only this count measures that, and it measures it on the real target.",
+  "confidence": 0.97,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "A working app is one that does what its description asks.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The team can run the described tasks on a phone for enough apps.", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "'Working' means that the app runs and does not crash.", "answer": "B", "removedByText": true, "resolvedBy": "The apps come from a description, so an app that opens and ignores the description is not the delivered product." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Warnings often point to real defects, and the count is automatic.", "assumptions": ["Fewer warnings mean more function."], "contradictsScenario": true, "standing": "wrong", "reason": "It is one more build measure, and the setup shows that the build does not separate the models.", "resolvedBy": "" },
+    { "answer": "B", "argument": "A start on a real phone goes beyond the build and finds crashes that make an app useless.", "assumptions": ["An app that stays open usually does its job."], "contradictsScenario": false, "standing": "wrong", "reason": "An app with dead buttons passes this count. Completed tasks include a successful start and show more.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Tests look at behavior and run without people.", "assumptions": ["Each model writes strict and correct tests."], "contradictsScenario": false, "standing": "wrong", "reason": "Each model is judged by its own measure, so a model with weak tests gets a better count.", "resolvedBy": "" },
+    { "answer": "D", "argument": "It applies one external standard to both models, and this standard is the purpose of the app.", "assumptions": ["The description states tasks that a tester can try."], "contradictsScenario": false, "standing": "defensible", "reason": "It measures the wish of the team directly.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [
+    { "word": "best", "decidedBy": "How directly the count shows which model delivers working apps more often.", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "answer D",
+      "category": "guess-resistance",
+      "severity": "minor",
+      "explanation": "'complete the described tasks' repeats 'from a description' in the setup and is almost a definition of 'working apps'. A careful reader without software knowledge finds it by this match.",
+      "recommendation": "Remove the echo in answer D, for example with the words 'Apps in which a tester can finish each user task'."
+    }
+  ],
+  "verdict": "keep"
+}

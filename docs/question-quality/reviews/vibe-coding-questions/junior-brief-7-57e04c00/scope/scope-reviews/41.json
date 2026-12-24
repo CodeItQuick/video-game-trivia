@@ -1,0 +1,97 @@
+{
+  "questionKey": "V0fAL3azCs+g",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "A founder without coding experience who built an app with prompts.",
+      "inEvidence": "Builders of vibe-coded apps, with a case of a non-programmer who used Cursor.",
+      "standing": "match",
+      "explanation": "The founder is a builder of a vibe-coded app, and the evidence includes a person who does not program.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "Faults appear after the build, and the founder must repair them.",
+      "inEvidence": "'Fixing a vibe-coded app' and 'debugging'.",
+      "standing": "match",
+      "explanation": "Double bookings and lost changes are examples of faults to debug. The reports from users only say how the faults came to light.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The repairs demand that the founder learns how the app stores and changes a booking.",
+      "inEvidence": "Debugging 'pulls the builder back into programming concepts and manual practice'.",
+      "standing": "match",
+      "explanation": "The storage and change of data is a programming concept, and it is the concrete form of the finding for a booking app.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Repair work leads to a need for programming knowledge.",
+      "inEvidence": "Debugging pulls the builder toward programming concepts.",
+      "standing": "match",
+      "explanation": "The order is the same, and the wrong answers stay with prompts alone, which the claim calls 'a roll of the dice'.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "No tool or model is named.",
+      "inEvidence": "Qualitative studies of 2025, with models not named.",
+      "standing": "match",
+      "explanation": "The boundary gives no limit that turns the answer around for this founder.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "'most likely demand'",
+      "inEvidence": "Moderate grade from qualitative studies and one case.",
+      "standing": "match",
+      "explanation": "The question asks for the most likely extra work and gives no rate or guarantee.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": { "kind": "observational", "basis": "A 2025 grounded-theory study, a 2025 framework analysis of 8 hours of sessions, and a 2025 case of a non-programmer" },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The repairs demand new knowledge.",
+      "inEvidence": "Debugging 'pulls the builder back' into programming concepts.",
+      "severity": "none",
+      "explanation": "The question describes what repair work involves, in the same terms as the claim, and adds no stronger cause.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "What one founder will most likely have to do.",
+      "inEvidence": "A pattern across builders.",
+      "severity": "none",
+      "explanation": "'Most likely' keeps the result a forecast for this founder.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "'most likely'",
+      "inEvidence": "Repair by prompts alone is 'a roll of the dice'.",
+      "severity": "none",
+      "explanation": "The question does not say that prompts never work.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The question names no technical cause for the double bookings.",
+      "inEvidence": "No benchmark is used.",
+      "severity": "none",
+      "explanation": "The answer is about the work that the repair demands and not about why the app failed.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "'an AI tool'",
+      "inEvidence": "Three studies, of which only the case names a tool.",
+      "severity": "none",
+      "explanation": "The finding does not rest on one tool, and the scenario is a small vibe-coded app.",
+      "suggestedFix": ""
+    }
+  ]
+}

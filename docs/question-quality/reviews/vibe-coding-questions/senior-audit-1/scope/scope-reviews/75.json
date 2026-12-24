@@ -1,0 +1,100 @@
+{
+  "questionKey": "snqrzI/U5roq",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Web pages that an AI model writes for a team, with blind people as users.",
+      "inEvidence": "300 LLM-generated UIs, ChatGPT-built sites, the LLM-built sites of 20 professional developers, and screen reader users.",
+      "standing": "match",
+      "explanation": "The pages of one team are a specific case of the generated interfaces and websites that were studied.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "An automated checker that tests code against rules found few faults, but faults of meaning can remain.",
+      "inEvidence": "An interface \"can pass automated accessibility checks and still fail screen reader users\".",
+      "standing": "match",
+      "explanation": "The setup is the situation of the claim: a good result from a checker, with faults that it cannot see.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "A review by an expert with a screen reader can find alt text that has no useful meaning.",
+      "inEvidence": "\"semantic violations, such as meaningless alt text\", \"expert review found semantic structure barriers\", and website builders \"tested with a screen reader\" showed problems.",
+      "standing": "match",
+      "explanation": "The example is a semantic violation, and expert review found semantic barriers. The claims do not say which method found the alt text faults, but the question asks only what \"can\" find this kind.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "The expert review finds what the rule checker misses.",
+      "inEvidence": "Syntactic checkers \"cannot see\" these violations, and expert review found barriers that persisted.",
+      "standing": "match",
+      "explanation": "The evidence also rejects the wrong answer about a second checker, because that checker also tests code against rules.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "No model or year is named.",
+      "inEvidence": "\"Models of 2025 to 2026\", and older tools in the second claim.",
+      "standing": "match",
+      "explanation": "The choice of a test depends on what a rule checker can see. A different model changes the number of faults and not the kind of test that finds them.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "The test \"can find faults of this kind\".",
+      "inEvidence": "Moderate grade, with expert review that did find semantic barriers.",
+      "standing": "match",
+      "explanation": "\"Can find\" is a modest statement. It does not promise that the review finds each fault.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "observational",
+    "basis": "\"A 2026 analysis of 300 LLM-generated UIs\", \"a 2025 evaluation of ChatGPT and Claude output in which expert review found\" barriers, and website builders \"tested with a screen reader\""
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "Asks which test is able to find a kind of fault.",
+      "inEvidence": "Shows what checkers cannot see and what expert review found.",
+      "severity": "none",
+      "explanation": "The question is about the reach of a test method and not about the cause of the faults.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "The pages of one team, with a test that \"can\" find the faults.",
+      "inEvidence": "Results across many generated interfaces.",
+      "severity": "none",
+      "explanation": "The setup does not say that the pages of this team must have such faults. The team only wants to look for them.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "\"can find\"",
+      "inEvidence": "An interface \"can pass\" the checks and still fail users.",
+      "severity": "none",
+      "explanation": "Both texts state a possibility.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "Describes a kind of fault and asks for a test.",
+      "inEvidence": "Counts of violations across 300 UIs.",
+      "severity": "none",
+      "explanation": "The question does not use those counts to explain why the model wrote one bad alt text.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "An unnamed AI model writes web pages for a team.",
+      "inEvidence": "Several commercial models, design tools and website builders, and sites by professional developers.",
+      "severity": "none",
+      "explanation": "The evidence covers more than one tool and includes professionals, so the general setup stays inside it.",
+      "suggestedFix": ""
+    }
+  ]
+}

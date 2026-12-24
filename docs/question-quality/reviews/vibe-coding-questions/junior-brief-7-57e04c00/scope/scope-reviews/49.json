@@ -1,0 +1,100 @@
+{
+  "questionKey": "rDr48ZEBn8Db",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Learners in a training, with \"small studies of students\" as the guide.",
+      "inEvidence": "Three small studies of 45, 36 and 33 students.",
+      "standing": "match",
+      "explanation": "The setup names the group that was studied, so the player knows whose results are used.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "Learners will use tools that rest on a large language model.",
+      "inEvidence": "Students used ChatGPT or another LLM on non-coding tasks and on data analysis.",
+      "standing": "match",
+      "explanation": "The setup speaks of LLM tools in general and does not move the finding to a type of task that contradicts the studies.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "Which learners \"write good prompts\".",
+      "inEvidence": "\"Knowledge of AI technology predicted prompt quality\".",
+      "standing": "match",
+      "explanation": "Good prompts and prompt quality are the same measure.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "A question about how a model behaves is a better sign than questions about uses, products or disclosure.",
+      "inEvidence": "Knowledge of how the models work predicts success, and general AI familiarity or overall AI literacy does not.",
+      "standing": "match",
+      "explanation": "Why one prompt gives two answers is a question about how the model works. The wrong answers test general familiarity, which did not predict prompt quality.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "A quiz of one question is a rough sign, taken from small student studies.",
+      "inEvidence": "Small studies, one of them a pilot and a preprint. No quiz of one question is described.",
+      "standing": "match",
+      "explanation": "The setup states the size and the group of the studies. The player only chooses which topic to ask about and does not learn that one question is a validated test.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "\"Most likely write good prompts\" and \"fits this purpose best\".",
+      "inEvidence": "Moderate grade, with \"predicted\" as the relation.",
+      "standing": "match",
+      "explanation": "The words express a probability and a comparison, which agrees with a prediction from small studies.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "mixed",
+    "basis": "\"A 2026 randomized pilot of 33 master's students\" is experimental, while \"knowledge of AI technology predicted prompt quality\" is a measured association."
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The quiz must \"show\" which learners already write good prompts.",
+      "inEvidence": "Knowledge \"predicted\" prompt quality.",
+      "severity": "none",
+      "explanation": "The question uses knowledge as a predictor. It does not say that lessons about models improve prompts.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "The quiz sorts single learners by who \"most likely\" writes good prompts.",
+      "inEvidence": "A relation across small groups of students.",
+      "severity": "none",
+      "explanation": "The words \"most likely\" keep the result a probability for each learner.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "\"Most likely\" appears in the setup.",
+      "inEvidence": "A prediction, not a fixed rule.",
+      "severity": "none",
+      "explanation": "No sentence says that a correct quiz answer always means good prompts.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "No failed task is explained.",
+      "inEvidence": "Studies of students, not a benchmark of systems.",
+      "severity": "none",
+      "explanation": "The question selects a predictor before the work starts.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "The result of students guides a training for learners, and the setup says so.",
+      "inEvidence": "Students only.",
+      "severity": "none",
+      "explanation": "\"Take small studies of students as your guide\" makes the transfer visible and does not present it as a result about professionals.",
+      "suggestedFix": ""
+    }
+  ]
+}

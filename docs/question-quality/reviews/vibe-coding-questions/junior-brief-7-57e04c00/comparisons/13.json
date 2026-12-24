@@ -1,0 +1,7 @@
+{
+  "questionKey": "rAQqydasNdgx",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "Both objectives treat silent commit messages as a missing record and not as proof that the developers do not use AI at work. The question goes from an observation back to its likely cause, so diagnosis fits. The setup shows the survey result, so no recall is necessary, and the player must know that authors write commit messages and can omit the tool.",
+  "flags": []
+}

@@ -1,0 +1,100 @@
+{
+  "questionKey": "xtJLPz0RPwbL",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "A person who checks a sales total from AI-written analysis code.",
+      "inEvidence": "\"People checking an AI-generated data analysis\": 22 analysts with Code Interpreter output and 8 users of ChatGPT data analysis.",
+      "standing": "match",
+      "explanation": "The sales report is one case of an AI-generated data analysis that a person checks.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "The total differs from a published figure, and the joined table has 7,000 rows in place of 5,000.",
+      "inEvidence": "People \"compare results with values they already know and inspect intermediate tables\".",
+      "standing": "match",
+      "explanation": "The published figure is a known value and the 7,000-row table is an intermediate table, so the setup shows the two studied checks.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The cause of the wrong total is a customer list with repeated customers.",
+      "inEvidence": "The studies describe how people check an analysis. They do not report which faults cause wrong totals.",
+      "standing": "different",
+      "explanation": "The answer needs a fact that the claim does not give: a join to a list with repeated keys copies the matching sales rows. The claim covers the checking behavior and not this fault.",
+      "suggestedFix": "Ask which check finds the fault, with the answer \"Compare the row count of the table before and after the region is added\"."
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Repeated customers in the list lead to extra rows and a higher total.",
+      "inEvidence": "The claim gives no cause and effect between a data fault and a result. It says only that people check the data as much as the code.",
+      "standing": "different",
+      "explanation": "The question runs from a symptom back to a data fault, and the claim has no such relation.",
+      "suggestedFix": "Ask for the check that a person does next, and not for the cause of the total."
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "No limit is stated.",
+      "inEvidence": "\"Small qualitative samples\", with tools of 2023 and 2024.",
+      "standing": "match",
+      "explanation": "The sample size and the tool version do not change which cause fits the row counts in the setup.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "\"What is the most likely cause\" asks for a probable cause.",
+      "inEvidence": "Moderate grade from qualitative studies.",
+      "standing": "match",
+      "explanation": "The words \"most likely\" are careful and do not sound surer than a moderate grade.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "observational",
+    "basis": "\"A 2024 qualitative study of 22 analysts\" and \"a 2024 formative study of 8 users\""
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "Asks for the most likely cause of one total, which the row counts in the setup point to.",
+      "inEvidence": "Qualitative descriptions of checking, with no association between a fault and a result.",
+      "severity": "none",
+      "explanation": "The question does not turn an observed association into a cause. The missing support for the answer is a gap in the outcome.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "One analysis, with a cause that is \"most likely\".",
+      "inEvidence": "Descriptions of small groups of analysts.",
+      "severity": "none",
+      "explanation": "No group result is stated as certain for this case.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "\"most likely cause\"",
+      "inEvidence": "No rate of any fault is reported.",
+      "severity": "none",
+      "explanation": "The question asks for what is likely and does not say that this always happens.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "Diagnoses one wrong total from the row counts of that same analysis.",
+      "inEvidence": "No benchmark or corpus difference is in the claim.",
+      "severity": "none",
+      "explanation": "The diagnosis comes from the 5,000 and 7,000 rows in the setup, and not from a measured difference across tasks.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "\"AI-written code\", with no tool named.",
+      "inEvidence": "Code Interpreter output and ChatGPT data analysis.",
+      "severity": "none",
+      "explanation": "The question makes no statement about all tools. It describes one report.",
+      "suggestedFix": ""
+    }
+  ]
+}

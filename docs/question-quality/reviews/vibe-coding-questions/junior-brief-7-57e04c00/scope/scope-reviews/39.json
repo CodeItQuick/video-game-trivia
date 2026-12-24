@@ -1,0 +1,97 @@
+{
+  "questionKey": "cTDgtlbxJ/qV",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Students who build web pages with LLM code only.",
+      "inEvidence": "'Students building a frontend through an LLM alone'.",
+      "standing": "match",
+      "explanation": "The group is the same, and the question does not extend it to professionals.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "All code comes from the LLM, and students differ in their requests to fix errors.",
+      "inEvidence": "Students 'restricted to LLM-written code on a frontend framework', whose queries did or did not ask for fixes.",
+      "standing": "match",
+      "explanation": "The setup repeats the restriction of the study.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The page runs at the end.",
+      "inEvidence": "'more likely to end with runnable code'.",
+      "standing": "match",
+      "explanation": "The measure is the same. The question does not replace it with learning or code quality.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Fix requests go together with pages that run, and the cause is still open.",
+      "inEvidence": "Students were more likely to have runnable code 'when their queries asked it to fix errors'.",
+      "standing": "match",
+      "explanation": "The question treats the link as an association and asks how to test the cause. The claim does not give the general fact that random assignment isolates a cause, but that fact is a rule of method and not a finding about these students.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The finding does not settle the cause, so another comparison is necessary.",
+      "inEvidence": "'One study only', with models not compared.",
+      "standing": "match",
+      "explanation": "The question makes the weakness of a single study visible and does not hide it.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "Students who ask for fixes 'more often end with a page that runs'.",
+      "inEvidence": "'more likely', moderate grade.",
+      "standing": "match",
+      "explanation": "The setup keeps a frequency, and 'the best answer' compares only the four designs.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": { "kind": "observational", "basis": "Students 'were more likely to end with runnable code when their queries asked it to fix errors'; no words show that the researchers assigned the requests" },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "'The teacher wants to know if the fix requests cause this.'",
+      "inEvidence": "An association in one study.",
+      "severity": "none",
+      "explanation": "The cause is the open question of the scenario, and the correct answer is a test of it.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "The comparison is between groups of students.",
+      "inEvidence": "A result about groups of students.",
+      "severity": "none",
+      "explanation": "No result is stated for one student.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "'more often end with a page that runs'",
+      "inEvidence": "'more likely to end with runnable code'",
+      "severity": "none",
+      "explanation": "The two phrases have the same strength.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "No failed page is explained.",
+      "inEvidence": "No benchmark or corpus result is used.",
+      "severity": "none",
+      "explanation": "The question is about the design of a comparison.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "Students with 'an LLM'.",
+      "inEvidence": "Students in one 2025 study, with models not compared.",
+      "severity": "none",
+      "explanation": "The setup stays with students and gives the result as an observation in this class.",
+      "suggestedFix": ""
+    }
+  ]
+}

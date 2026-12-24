@@ -1,0 +1,15 @@
+{
+  "explanationKey": "LznUvs2NTET9",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "e",
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "It singles out \"the connection to payroll and sign-in\" and cites integration as the main bottleneck, which points to the marked job.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It speaks of the first two days, the prototype and the remaining front-end jobs, all of which the player sees. The 22 interviews are presented as outside evidence.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "The reason is that the job is \"integration with systems that the prototype never used\", so the early speed \"says little about the connection\".", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A player who expects the user comments to take longest learns that this job changes the front end, \"the part that this team already builds quickly with prompts\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The bottleneck result is tied to the 2025 interviews. The explanation then says that the studies \"did not measure days\", so the player sees that the estimate for this plan is the author's conclusion.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It gives 22 team members, 2025 and the 85 surveyed users of 2026. The unnamed models do not change the use of the answer.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "\"Estimate the integration with the owners of the two systems\" tells the player how to repair such a plan.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The sample data and the two-day build are in the setup, and payroll and sign-in are in the answer. That real systems were not used follows from the sample data.", "suggestedFix": "" }
+  ]
+}

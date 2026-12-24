@@ -1,0 +1,53 @@
+{
+  "questionKey": "/tKBOBawkzYv",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A manager generalizes from a small supply counter to a patient record system. Which reported fact shows best that the step is too large?",
+  "inferredObjective": "The player can see that success with a small tool does not carry over to a large, critical system.",
+  "givenInformation": [
+    "A clinician with little coding experience built an app that counts medical supplies.",
+    "An AI tool wrote the code.",
+    "The app met its eight requirements after about 13 hours.",
+    "The manager concludes that a nurse can build a patient record system in a month."
+  ],
+  "explanationOnly": [
+    "The year of the report",
+    "Patient records bring privacy law, access control and links to other systems"
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "The conclusion depends on the two systems being alike. A tool with one small job says little about a patient record system.",
+  "confidence": 0.98,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "A patient record system is much larger and more critical than a supply counter.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "A clinician knows the field, and that knowledge perhaps explains the success.", "assumptions": ["A nurse lacks that knowledge"], "contradictsScenario": true, "standing": "wrong", "reason": "A nurse works in health care too, so the fact supports the comparison.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Effort and risk grow with scope, so the result does not transfer.", "assumptions": ["A record system has many linked jobs"], "contradictsScenario": false, "standing": "defensible", "reason": "It attacks the likeness on which the conclusion rests.", "resolvedBy": "" },
+    { "answer": "C", "argument": "If a mere counter needs 13 hours, a full record system needs far more than a month.", "assumptions": ["The player scales the time by the size of the system"], "contradictsScenario": false, "standing": "wrong", "reason": "The short time alone encourages the manager. It becomes an objection only with the small scope, which is answer B.", "resolvedBy": "" },
+    { "answer": "D", "argument": "A builder with little experience cannot judge the quality of the code, so the success is doubtful.", "assumptions": ["The report hides faults in the app"], "contradictsScenario": false, "standing": "wrong", "reason": "The app met its requirements in spite of the low experience, which favors the idea that a nurse can build software.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [
+    { "word": "most", "decidedBy": "How much the fact breaks the comparison between the reported app and the planned system", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "answers",
+      "category": "distractor-quality",
+      "severity": "major",
+      "explanation": "\"The builder worked in health care\", \"about 13 hours\" and \"little coding experience\" are the facts that led the manager to the conclusion. Each one helps the manager, so a player with some knowledge sees at once that only B is an objection.",
+      "recommendation": "Replace two of A, C and D with facts that do weaken the conclusion, but less than the scope does, for example that the report covers one builder only."
+    },
+    {
+      "part": "setup",
+      "category": "brevity",
+      "severity": "minor",
+      "explanation": "The year in \"In a 2026 report\" has no effect on the answer.",
+      "recommendation": "Write \"In a report\" and move the year to the explanation."
+    }
+  ],
+  "verdict": "reword"
+}

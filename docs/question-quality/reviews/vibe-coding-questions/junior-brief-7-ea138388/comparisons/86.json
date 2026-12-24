@@ -1,0 +1,13 @@
+{
+  "questionKey": "mWh9M3TrvdR/",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "Both objectives place the fault in the original code and not in the later features that show it. The reviewer stresses the time order and the author stresses the shared fault, but the player makes the same diagnosis.",
+  "flags": [
+    {
+      "kind": "no-knowledge",
+      "explanation": "The blind reviewer marked the question as answerable without knowledge. The setup says that the customers got the email \"before the first addition\" and that the emails \"also show the early date\". Only one answer names something older than the additions, so the order of events is sufficient.",
+      "suggestedFix": "Give the date of the emails and the date of each addition in place of \"before the first addition\", so that the player must find the order and connect it to the first version."
+    }
+  ]
+}

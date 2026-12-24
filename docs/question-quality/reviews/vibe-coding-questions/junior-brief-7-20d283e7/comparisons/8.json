@@ -1,0 +1,18 @@
+{
+  "questionKey": "jGjToK9ha1Oq",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "Both objectives give release and upkeep to the developer because an owner who cannot program needs an expert there. The question asks for that choice of work.",
+  "flags": [
+    {
+      "kind": "reading",
+      "explanation": "The setup says that the owner \"changes screens and adds features with prompts, without help\". That sentence removes the answers about screens, features and prompts. \"It runs only on the laptop of the owner\" and \"for two years\" then point to \"Put the app online and plan its upkeep\".",
+      "suggestedFix": "Remove the sentence that says which work the owner does without help, so that the player must know which work an AI tool leaves to a developer."
+    },
+    {
+      "kind": "no-knowledge",
+      "explanation": "Customers cannot use an app that is on one laptop, so general reasoning selects the only answer that puts the app online. The player does not need to know what is hard about a release or about upkeep.",
+      "suggestedFix": "Make each wrong answer a task that the app also needs before customers can use it, so that the choice depends on which task needs a developer."
+    }
+  ]
+}

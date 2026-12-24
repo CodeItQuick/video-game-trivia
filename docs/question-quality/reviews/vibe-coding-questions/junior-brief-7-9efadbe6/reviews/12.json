@@ -1,0 +1,114 @@
+{
+  "questionKey": "HmHYc+39g5J/",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "An AI program that removes duplicate names treats \"Ana\" and \"ana\" as different, and a test rejects that. What was wrong with the one-sentence prompt?",
+  "inferredObjective": "The player can trace a failed test to a rule that the prompt left open, here whether upper and lower case matter.",
+  "givenInformation": [
+    "The program of the student passes every test.",
+    "The full prompt is \"Remove the repeated names from my list.\"",
+    "The AI version runs.",
+    "The AI version keeps both \"Ana\" and \"ana\".",
+    "One test fails."
+  ],
+  "explanationOnly": [],
+  "selectedAnswer": "D",
+  "selectedReason": "The output differs from the wanted output only in the rule for equality. The prompt never states that rule, so the model used an exact comparison.",
+  "confidence": 0.97,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    {
+      "text": "The failed test expects \"Ana\" and \"ana\" to count as one name.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": "The setup joins the two kept names and the failed test in one sentence."
+    },
+    {
+      "text": "The model did not see the tests of the student.",
+      "kind": "stated",
+      "changesAnswer": false,
+      "resolvedBy": "The setup quotes the prompt, and it contains no test."
+    },
+    {
+      "text": "A program compares text with attention to case unless somebody asks for something else.",
+      "kind": "prior-knowledge",
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The missing exact term is \"case-insensitive\", so the lack of technical words is the cause.",
+      "answer": "C",
+      "removedByText": true,
+      "resolvedBy": "The kept pair of names shows a missing rule, and plain words can state that rule."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "A request for small steps often improves the reasoning of a model and shows its choices.",
+      "assumptions": [
+        "The model made an error of logic."
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "The task is tiny and the code follows the literal request. Steps do not supply the rule of the student.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "A model that tests its own code finds faults before the student does.",
+      "assumptions": [
+        "The model knows that the two names must be equal."
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "The model would write tests from its own reading of the prompt, and those tests would accept both names.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "A term such as \"case-insensitive\" removes the doubt in one word.",
+      "assumptions": [
+        "The model cannot understand the rule in plain words."
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Other exact terms, for example \"deduplicate the array\", leave the same gap. The missing content matters, and not the vocabulary.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "The one visible error is a disagreement about whether two spellings are the same name, and the prompt is silent on that.",
+      "assumptions": [
+        "The failed test covers the two spellings."
+      ],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It explains the exact wrong output, and one added sentence in the prompt corrects it.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [
+    {
+      "word": "most likely",
+      "decidedBy": "Which gap in the prompt explains that both spellings stay in the list.",
+      "isStated": true,
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "answers",
+      "category": "guess-resistance",
+      "severity": "minor",
+      "explanation": "Only answer D mentions the \"names\" of the scenario. Answers A, B and C are general prompt advice that fits any program, so a careful reader matches D to \"Ana\" and \"ana\" from the text.",
+      "recommendation": "Tie one wrong answer to the scenario, for example a prompt that did not say in which order the names must stay."
+    }
+  ],
+  "verdict": "keep"
+}

@@ -1,0 +1,13 @@
+{
+  "questionKey": "y0tAour74mEQ",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "Both objectives separate faults that show during use of an app from faults that stay hidden in the code or the data. The question text asks for that difference through the check that the colleague did.",
+  "flags": [
+    {
+      "kind": "no-knowledge",
+      "explanation": "The setup lists the steps \"opened each page, logged in and bought a product\". The three wrong answers name a failure of exactly those steps: the login page, the product page and the payment page. A player removes them by a match of steps to pages, and does not need to know why readable passwords are a fault.",
+      "suggestedFix": "Replace at least one wrong answer with a fault that is not on a page that the colleague used, but that still shows itself to a person who uses the shop in the normal way."
+    }
+  ]
+}

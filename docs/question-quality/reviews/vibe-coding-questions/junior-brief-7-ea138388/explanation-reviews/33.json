@@ -1,0 +1,15 @@
+{
+  "explanationKey": "BZIJprimw8zF",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "a",
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"a popular framework with few conventions avoids both properties\" supports the marked answer directly.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "Popularity and the number of conventions are the two properties in the answers, and \"Each other answer has at least one of them\" is true of the displayed set.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It gives two observed causes of more failures, low popularity and many conventions, and shows that only this answer avoids both. It gives no mechanism, but the measured pattern is a reason and not a repetition.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A player who picks the popular framework with many conventions expects help from them. \"Conventions save typing for a person, but that did not give the models an advantage\" answers this belief.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The pattern is attributed to BaxBench and a 2026 study, as in the claim. \"So\" marks the combination of the two properties as a conclusion, and \"so keep the tests\" is clearly advice.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It gives 392 tasks, the year 2025, the eight frameworks of the 2026 study and the ceiling of 62 percent, so a player does not read the choice as a guarantee.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns which kind of framework to prefer for generated code and to \"keep the tests with each framework\".", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup defines a convention and gives the one prompt and the functional tests. The explanation adds only findings.", "suggestedFix": "" }
+  ]
+}

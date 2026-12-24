@@ -1,0 +1,391 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "junior.ts",
+  "seed": "1798115482849",
+  "questions": [
+    {
+      "position": 2,
+      "questionKey": "K8loKWDBK/Ct",
+      "setup": "A colleague built a web shop from prompts and kept the code as the AI tool returned it. The colleague checked the shop before the release. Each page shows the correct price with tax. The database stores each order without the tax, and this was so from the first order.",
+      "question": "What is the most likely reason that the check missed the tax fault?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The colleague read the code but only one time"
+        },
+        {
+          "label": "B",
+          "text": "The colleague used the shop but only saw its pages"
+        },
+        {
+          "label": "C",
+          "text": "The colleague read the database but only for a few orders"
+        },
+        {
+          "label": "D",
+          "text": "The colleague wrote tests but only for small orders"
+        }
+      ]
+    },
+    {
+      "position": 3,
+      "questionKey": "rm0zdwa4OcvS",
+      "setup": "In your workshop, beginners build a web page with ChatGPT. The task is complex and new for each person. A screen shows you live numbers for each beginner. You want to help a person before that person gives up on ChatGPT.",
+      "question": "Which number is the best warning that a person is about to give up?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The number of prompts since the start"
+        },
+        {
+          "label": "B",
+          "text": "The number of errors on the web page"
+        },
+        {
+          "label": "C",
+          "text": "The number of minutes since the start"
+        },
+        {
+          "label": "D",
+          "text": "The number of unhelpful replies in a row"
+        }
+      ]
+    },
+    {
+      "position": 6,
+      "questionKey": "R9P+BupqeUTm",
+      "setup": "A beginner reads 20 short functions in mixed order. Each one shows its author: a classmate or an AI tool. All use the same basic commands, and each has a name that does not match its result. The beginner finds most wrong names in the functions of classmates, but few in those of the AI tool.",
+      "question": "Which cause explains these results best?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The beginner trusts the AI tool and reads its functions less carefully"
+        },
+        {
+          "label": "B",
+          "text": "The beginner becomes tired and reads later functions less carefully"
+        },
+        {
+          "label": "C",
+          "text": "The beginner knows too few commands to follow the functions"
+        },
+        {
+          "label": "D",
+          "text": "The beginner believes the name of a function before its code"
+        }
+      ]
+    },
+    {
+      "position": 8,
+      "questionKey": "Aej1bOkJB0L0",
+      "setup": "A shop owner who cannot program built a booking app from prompts. It works on the laptop of the owner. Customers must be able to use it for two years. The owner can pay a developer for ten days and does all other work with prompts.",
+      "question": "Which plan for the ten days do you recommend?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Five days to put the app online, and five to add features"
+        },
+        {
+          "label": "B",
+          "text": "Five days to put the app online, and five for later repairs"
+        },
+        {
+          "label": "C",
+          "text": "Five days to clean the code, and five to test the app"
+        },
+        {
+          "label": "D",
+          "text": "Five days to put the app online, and five to teach better prompts"
+        }
+      ]
+    },
+    {
+      "position": 9,
+      "questionKey": "clWR9CeFUWmO",
+      "setup": "A clinician with little coding experience built an app that counts medical supplies. An AI tool wrote the code. The app met its eight requirements after about 13 hours. Your hospital wants a similar success. One nurse with little coding experience gets two days and the same AI tool.",
+      "question": "Which project do you give to the nurse?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "A patient record system for one small ward"
+        },
+        {
+          "label": "B",
+          "text": "A chat page that answers patient questions about medicines"
+        },
+        {
+          "label": "C",
+          "text": "A tracker that shows which wheelchairs need repair"
+        },
+        {
+          "label": "D",
+          "text": "A shift planner that also updates the payroll system"
+        }
+      ]
+    },
+    {
+      "position": 10,
+      "questionKey": "J50JHNRZrpKA",
+      "setup": "An AI tool builds apps from prompts. Each user first installs it and sets up a project. Novice programmers and professional developers use it often, but people who do not program rarely start. In a 2026 survey, the reasons to use such tools differed by experience. The company can pay for one change.",
+      "question": "Which change fits the main motive of people who do not program?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Offer a free course on the basics of programming"
+        },
+        {
+          "label": "B",
+          "text": "Connect the tool to the systems of their company"
+        },
+        {
+          "label": "C",
+          "text": "Let people start in the browser with one prompt"
+        },
+        {
+          "label": "D",
+          "text": "Explain each line of the code in simple words"
+        }
+      ]
+    },
+    {
+      "position": 12,
+      "questionKey": "HmHYc+39g5J/",
+      "setup": "A student writes a program that removes repeated names from a list, and it passes every test. The student then asks an AI model for the same program: \"Remove the repeated names from my list.\" The AI version runs, but it keeps both \"Ana\" and \"ana\", and one test fails.",
+      "question": "What is the most likely reason that the AI version fails the test?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The prompt did not ask for a solution in small steps"
+        },
+        {
+          "label": "B",
+          "text": "The prompt did not ask the model to test its code"
+        },
+        {
+          "label": "C",
+          "text": "The prompt did not use exact programming terms"
+        },
+        {
+          "label": "D",
+          "text": "The prompt did not say which names count as equal"
+        }
+      ]
+    },
+    {
+      "position": 13,
+      "questionKey": "+SKIopmvJ8+L",
+      "setup": "A manager of 40 professional developers says: \"They vibe code only as a hobby, so we need no rules for it.\" To vibe code is to build software from prompts. In a 2026 survey, professional developers used vibe coding most in work contexts. You want to know if the manager is right about these 40 people.",
+      "question": "Which check gives you the most useful answer?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Count the vibe coded projects on their public profiles"
+        },
+        {
+          "label": "B",
+          "text": "Count the AI coding tools that the company pays for"
+        },
+        {
+          "label": "C",
+          "text": "Ask them how they completed their last five tasks"
+        },
+        {
+          "label": "D",
+          "text": "Ask them why they first tried to vibe code"
+        }
+      ]
+    },
+    {
+      "position": 14,
+      "questionKey": "DCI8jF6a7JmH",
+      "setup": "A blind colleague writes code with a screen reader, which reads the screen aloud. An AI assistant adds a code suggestion at each pause in the typing. The colleague likes the speed of the assistant, but often loses track of the code that they planned to write.",
+      "question": "Which change to the assistant do you try first?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Add a short explanation before each suggestion"
+        },
+        {
+          "label": "B",
+          "text": "Use a model that writes more accurate suggestions"
+        },
+        {
+          "label": "C",
+          "text": "Read the suggestions aloud at a higher speed"
+        },
+        {
+          "label": "D",
+          "text": "Give a suggestion only after a key press"
+        }
+      ]
+    },
+    {
+      "position": 15,
+      "questionKey": "Dcpfedo/IgNQ",
+      "setup": "In 2026, an AI agent built a booking website for a restaurant. You book a table, and an animated page confirms it. The restaurant does not see the booking in its list. The browser tools show that your click on \"Book\" sent no request to a server.",
+      "question": "What is the most likely cause of the lost booking?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The database rejects the booking because a field is empty"
+        },
+        {
+          "label": "B",
+          "text": "The server saves the booking under the wrong date"
+        },
+        {
+          "label": "C",
+          "text": "The page shows the confirmation without a step that saves"
+        },
+        {
+          "label": "D",
+          "text": "The list of the restaurant shows an old copy of the data"
+        }
+      ]
+    },
+    {
+      "position": 16,
+      "questionKey": "VKiqwbl2s2Pd",
+      "setup": "An AI model wrote a card game for two players from your written specification. You played it for five minutes. The game started, dealt the cards and accepted each move. You have ten more minutes to look for places where the game differs from the specification.",
+      "question": "Which use of the ten minutes is most likely to find a difference?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Set up the last moves and finish the game"
+        },
+        {
+          "label": "B",
+          "text": "Ask the model if the code follows each rule"
+        },
+        {
+          "label": "C",
+          "text": "Play the first five minutes again with other cards"
+        },
+        {
+          "label": "D",
+          "text": "Open the game in two other browsers and start it"
+        }
+      ]
+    },
+    {
+      "position": 17,
+      "questionKey": "2L2tc41FmRzj",
+      "setup": "A coding agent built a complete app on your laptop, and the app runs well there. Five colleagues want to start the app on their own laptops. You can ask the agent for one addition before you share the app.",
+      "question": "Which addition most improves the chance that the app starts for them?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Automated tests for the main functions of the app"
+        },
+        {
+          "label": "B",
+          "text": "A single archive that contains all the source files"
+        },
+        {
+          "label": "C",
+          "text": "Clear error messages for each step of the start"
+        },
+        {
+          "label": "D",
+          "text": "A list of the packages and settings it needs"
+        }
+      ]
+    },
+    {
+      "position": 18,
+      "questionKey": "C1S6n7jcYkUl",
+      "setup": "A coding agent built a complete ticket shop from your requirements. Before the launch, you plan a ten-minute demo. In the demo, one person searches for an event, buys a ticket and reads the confirmation page.",
+      "question": "Which fault is this demo least likely to show?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The server leaves a connection open after each order"
+        },
+        {
+          "label": "B",
+          "text": "The database query returns events from past years"
+        },
+        {
+          "label": "C",
+          "text": "The server sends a wrong seat number to the page"
+        },
+        {
+          "label": "D",
+          "text": "The price function leaves out the booking fee"
+        }
+      ]
+    },
+    {
+      "position": 19,
+      "questionKey": "kP1UOjcOMVy+",
+      "setup": "You mentor beginners who solve exercises with an AI assistant. In a 2024 study, first-year students often pasted the full exercise into ChatGPT and rarely verified the solution. You want your beginners to notice when a solution is wrong.",
+      "question": "Which rule for each exercise helps them most?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Write a comment beside each line of the solution"
+        },
+        {
+          "label": "B",
+          "text": "Work out two expected results before you run the solution"
+        },
+        {
+          "label": "C",
+          "text": "Ask the assistant to check its solution again"
+        },
+        {
+          "label": "D",
+          "text": "Describe the exercise to the assistant in more detail"
+        }
+      ]
+    },
+    {
+      "position": 20,
+      "questionKey": "pdZDojLGgzNI",
+      "setup": "Ana and Ben each checked a script from the same AI tool. Ana is very sure of her check, and Ben is less sure of his. In a 2025 survey of 527 researchers, such confidence followed trust in the tool and in oneself, not the kind of check. You have time to review one script.",
+      "question": "Which question to both helps you most to choose the script?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Which outputs did you compare with a known result?"
+        },
+        {
+          "label": "B",
+          "text": "How long did you work with this AI tool before?"
+        },
+        {
+          "label": "C",
+          "text": "How many scripts did you write without AI tools?"
+        },
+        {
+          "label": "D",
+          "text": "How often did this AI tool give you wrong code?"
+        }
+      ]
+    },
+    {
+      "position": 21,
+      "questionKey": "CyaveX5f444m",
+      "setup": "In 2026, an AI system generated a web app from your design and your specification. An automatic check compares a screenshot of each page with the design, and every page passes. You have time to add one more automatic check before the launch.",
+      "question": "Which added check covers the most likely remaining faults?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Load each page and look for error messages"
+        },
+        {
+          "label": "B",
+          "text": "Compare the text of each page with the specification"
+        },
+        {
+          "label": "C",
+          "text": "Use each control and compare the effect with the specification"
+        },
+        {
+          "label": "D",
+          "text": "Compare the screenshots at two more screen sizes"
+        }
+      ]
+    }
+  ]
+}

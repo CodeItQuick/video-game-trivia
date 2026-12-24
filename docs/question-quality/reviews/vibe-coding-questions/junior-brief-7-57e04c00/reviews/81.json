@@ -1,0 +1,34 @@
+{
+  "questionKey": "faLREmcK4fmM",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Long file imports stop because they depend on an open page. What do I ask the AI tool to build so that they complete anyway?",
+  "inferredObjective": "The player knows to move long work out of a web request into a background job.",
+  "givenInformation": [
+    "The prompt asked only for a page to import customer files",
+    "The import runs inside the web request",
+    "A large file needs ten minutes",
+    "Many users close the page before the end"
+  ],
+  "explanationOnly": ["The exact words of the original prompt"],
+  "selectedAnswer": "C",
+  "selectedReason": "A job on the server does not depend on the request or on the page, so the import continues after the user leaves.",
+  "confidence": 0.97,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    { "text": "Work inside a web request can stop when the page closes", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "Most of the ten minutes is the import work and not the transfer of the file", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Users leave because they see no progress, so a bar persuades them to stay.", "assumptions": ["Users wait ten minutes when they see progress"], "contradictsScenario": false, "standing": "wrong", "reason": "The import still depends on an open page, so each user who leaves still ends it.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Small requests avoid time limits, and a failed part can be sent again.", "assumptions": ["The page stays open to send all parts"], "contradictsScenario": true, "standing": "wrong", "reason": "The page sends the parts, so the sequence stops when the user closes it, which is the stated problem.", "resolvedBy": "" },
+    { "answer": "C", "argument": "After the upload the server owns the work, and the user can leave.", "assumptions": ["The user stays for the upload"], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only requirement that removes the dependence on the open page.", "resolvedBy": "" },
+    { "answer": "D", "argument": "A request of ten minutes exceeds the usual limits, so a higher limit lets it end.", "assumptions": ["A timeout stops the imports"], "contradictsScenario": true, "standing": "wrong", "reason": "The setup names closed pages as the cause, and a longer limit does not keep a page open.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [],
+  "verdict": "keep"
+}

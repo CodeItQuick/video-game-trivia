@@ -1,0 +1,13 @@
+{
+  "questionKey": "1xOMmOMuSZa1",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "Both objectives replace a general warning with a concrete verification task for the reviewers. The case shows a visible contradiction that a warning did not prevent, so the text tests the written objective.",
+  "flags": [
+    {
+      "kind": "no-knowledge",
+      "explanation": "The blind reviewer marked the question as answerable without knowledge. The setup says that the statement disagreed with \"Its own table\", and the key \"pairs each statement with its numbers\". The key repeats the described fault as a task, so a player can match the two.",
+      "suggestedFix": "Make one wrong answer also aim at the contradiction, such as a second staff member who reads each report before approval, so that the player must know that a specific comparison works better than more general attention."
+    }
+  ]
+}

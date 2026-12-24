@@ -1,0 +1,78 @@
+{
+  "questionKey": "vt6yoQqEpmRL",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A checker first flagged images without descriptions and now flags nothing after an AI added them. What does the clean report prove about those descriptions?",
+  "inferredObjective": "The player knows that an automated accessibility check proves the presence of a text alternative and not its quality.",
+  "givenInformation": [
+    "The first check found 20 images without a text description.",
+    "The AI model added the descriptions.",
+    "The second check reports no faults."
+  ],
+  "explanationOnly": [
+    "The exact number of images.",
+    "The part of accessibility rules that needs a human check."
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "Automated accessibility rules test if an image has a text alternative. They do not judge if the text is right or useful, so only existence is shown.",
+  "confidence": 0.96,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    {
+      "text": "A usual automated checker tests the presence of the description and does not interpret the image.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The same checker with the same rules ran both times.",
+      "kind": "stated",
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "The checker reported absence before and does not report it now, so the only fact that changed for the tool is that the attributes are present.",
+      "assumptions": ["The rule tests presence."],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It claims no more than the tool measures.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "Accessibility rules were written for people with disabilities, so a page that passes them serves those people better.",
+      "assumptions": ["A passed rule equals a useful description."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "A description such as \"image1\" passes the rule and helps nobody. The purpose of a rule is not evidence of the outcome.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "Image recognition is common now, so a checker can compare the picture with its text.",
+      "assumptions": ["The checker includes image recognition."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "The usual automated checkers inspect the markup only, and the scenario mentions no such ability.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "Screen readers read these descriptions aloud, and the checker tests the same data that they use.",
+      "assumptions": ["The checker runs the page as a screen reader does."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Checkers apply rules to the code. They do not simulate a listening session.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [],
+  "verdict": "keep"
+}

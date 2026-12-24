@@ -1,0 +1,7 @@
+{
+  "questionKey": "BrR4peAteByh",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "Both objectives give the direction to the person and the evaluation to the model when model-written instructions make the result worse. The player chooses a change to the process, which fits practical application, and needs to know that AI direction is the weak part and not the size of the model or the detail of the scores.",
+  "flags": []
+}

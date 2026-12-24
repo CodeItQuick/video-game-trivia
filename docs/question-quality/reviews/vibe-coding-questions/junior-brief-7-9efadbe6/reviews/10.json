@@ -1,0 +1,134 @@
+{
+  "questionKey": "J50JHNRZrpKA",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "People who do not program rarely start with an AI app builder that needs an installation. Which single product change matches the reason why such people want a tool like this?",
+  "inferredObjective": "It appears to test that non-programmers want an easy way to a working app, and not to learn code or to connect work systems. It depends in part on a survey result that is not given.",
+  "givenInformation": [
+    "The tool builds apps from prompts.",
+    "Each user first installs it and sets up a project.",
+    "Novice programmers and professional developers use it often.",
+    "People who do not program rarely start.",
+    "Reasons for use differed by experience in a 2026 survey.",
+    "The company can pay for one change."
+  ],
+  "explanationOnly": [
+    "The survey is from 2026."
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "The setup shows a barrier at the start, installation and project setup, and answer C removes it. It also fits the probable motive of an easy way to make something without code.",
+  "confidence": 0.88,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    {
+      "text": "The main motive of people who do not program is an easy and quick way to an app, and not a wish to learn.",
+      "kind": "missing",
+      "changesAnswer": true,
+      "resolvedBy": "The reason that the survey found for people who do not program."
+    },
+    {
+      "text": "The installation and the project setup are what stops people who do not program.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "People who do not program use such tools mainly to learn how software is made.",
+      "answer": "D",
+      "removedByText": false,
+      "resolvedBy": "A statement of the main motive that the survey found for this group."
+    },
+    {
+      "reading": "The group does not start because it lacks the basics, so it must learn them first.",
+      "answer": "A",
+      "removedByText": true,
+      "resolvedBy": "The tool builds apps from prompts, so a user does not need to program."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "People who cannot program can see the tool as a way into programming, and a free course supports that.",
+      "assumptions": [
+        "Their main motive is to learn programming."
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "A course adds work before the first result and keeps the installation. A wish to learn programs fits the novice group better.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "An app is more useful at work when it reads the data of the company.",
+      "assumptions": [
+        "Their main motive is productivity at work."
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Integration helps people who already use the tool for work, mostly professionals, and it makes the setup heavier.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "The group stops before the first use, and a start in the browser with one prompt gives a result at once.",
+      "assumptions": [
+        "Their main motive is easy access to a result."
+      ],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It is the only change that removes the start barrier that the setup describes, and it fits the most common motive.",
+      "resolvedBy": "The survey result for people who do not program."
+    },
+    {
+      "answer": "D",
+      "argument": "Simple explanations make the code less strange and let a curious person learn from each app.",
+      "assumptions": [
+        "Their main motive is to understand the code."
+      ],
+      "contradictsScenario": false,
+      "standing": "edge-case",
+      "reason": "It is correct only if this group mainly wants to learn, which the setup does not say. It also helps only after the start.",
+      "resolvedBy": "The survey result for people who do not program."
+    }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [
+    {
+      "word": "main",
+      "decidedBy": "The rank of the reasons that the 2026 survey found for people who do not program.",
+      "isStated": false,
+      "changesAnswer": true,
+      "resolvedBy": "The motive that this group named most often."
+    }
+  ],
+  "secondReadWords": [
+    "main motive",
+    "their company"
+  ],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "setup",
+      "category": "sufficient-information",
+      "severity": "major",
+      "explanation": "The question asks for the change that fits the \"main motive\", but the setup says only that the reasons \"differed by experience\". It never gives the motive. The player must guess it: an easy result leads to answer C, and a wish to learn leads to answer D.",
+      "recommendation": "State the motive that the survey found for people who do not program, or ask which change most helps this group to start."
+    },
+    {
+      "part": "question",
+      "category": "comprehension",
+      "severity": "major",
+      "explanation": "The setup describes a barrier, the installation and the project setup, but the question asks about a \"motive\". A player reads the question twice to decide if the barrier or an unknown reason for use decides the answer.",
+      "recommendation": "Replace \"fits the main motive of\" with words about the start, such as the change that brings the most people who do not program to a first app."
+    },
+    {
+      "part": "answer B",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "In \"the systems of their company\", the company is the employer of the users, but the setup uses \"The company\" for the maker of the tool.",
+      "recommendation": "Write \"the systems of their employer\"."
+    }
+  ],
+  "verdict": "reword"
+}

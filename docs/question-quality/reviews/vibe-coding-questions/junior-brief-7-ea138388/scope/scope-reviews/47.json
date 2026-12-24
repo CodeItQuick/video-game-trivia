@@ -1,0 +1,100 @@
+{
+  "questionKey": "a2BnjMSVWw0R",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Two colleagues who say that they vibe coded a tool.",
+      "inEvidence": "Builders who vibe code, seen in sessions, videos, interviews and forum posts.",
+      "standing": "match",
+      "explanation": "The colleagues are two builders who use the name of the studied practice.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "Each colleague built an internal tool with prompts to an AI model.",
+      "inEvidence": "Software built with AI, with different amounts of attention to the code.",
+      "standing": "match",
+      "explanation": "An internal tool is a specific case, and the claim does not limit the kind of software.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "How closely each colleague worked with the generated code, shown by changes by hand.",
+      "inEvidence": "Some do not inspect code, while others \"read and adapt what it generates\".",
+      "standing": "match",
+      "explanation": "Changes by hand are a direct sign of \"adapt\". A builder who only reads gives a weaker sign, but no other option asks about the code at all.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "More changes by hand mean closer work with the code.",
+      "inEvidence": "Builders who adapt code are at the end of the spectrum away from full reliance on the AI.",
+      "standing": "match",
+      "explanation": "The question places hand changes at the same end of the spectrum as the claim.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The same words can describe different practices, so you must ask.",
+      "inEvidence": "Qualitative studies, with models not named.",
+      "standing": "match",
+      "explanation": "The question uses only the existence of the spectrum. It gives no share of builders at each end, which the studies do not supply.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "\"Shows this difference best\".",
+      "inEvidence": "Moderate grade from three qualitative studies.",
+      "standing": "match",
+      "explanation": "\"Best\" compares four options and does not promise a perfect measure.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "observational",
+    "basis": "\"Three qualitative studies of 2025 sessions, videos, interviews and forum posts\"."
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "Hand changes are a sign of closeness to the code.",
+      "inEvidence": "A description of practices.",
+      "severity": "none",
+      "explanation": "The question asks for an indicator and names no effect of one practice on a result.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "What each of two colleagues did is unknown.",
+      "inEvidence": "Practice differs between builders.",
+      "severity": "none",
+      "explanation": "The question asks the colleagues and does not infer their practice from the group.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "Vibe coding can mean close or distant work with code.",
+      "inEvidence": "\"some builders\" and \"others\".",
+      "severity": "none",
+      "explanation": "No frequency is stated or suggested.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "No failed task is part of the story.",
+      "inEvidence": "No systems were scored.",
+      "severity": "none",
+      "explanation": "The question separates two ways of work and explains no failure.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "Colleagues at work with an unnamed AI model.",
+      "inEvidence": "Three studies of builders, not limited to students or to one tool.",
+      "severity": "none",
+      "explanation": "The claim describes builders in general, and the question needs only that the practice differs.",
+      "suggestedFix": ""
+    }
+  ]
+}

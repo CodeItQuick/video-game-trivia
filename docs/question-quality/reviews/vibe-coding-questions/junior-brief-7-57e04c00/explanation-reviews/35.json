@@ -1,0 +1,15 @@
+{
+  "explanationKey": "0FV86liCNeJZ",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "b",
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"A comparison of each element finds these three faults\" supports the marked check, and no sentence favors another one.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It discusses the validator (\"Valid HTML\"), the text comparison and the \"list of code errors from the model\", which are the three displayed alternatives. The Design2Code number is a research finding and not a part of the scenario.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It gives the cause: models \"omit, distort and misplace\" visual elements, so a check of each element covers all three faults.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "The text comparison is the strongest wrong answer, because it also uses the screenshot. The explanation says that it \"does not find a distorted image or a wrong position\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "\"Studies of 2024 models, such as GPT-4o, found this pattern\" refers to the pattern of faults, which the evidence supports. The statements about each check are plain reasoning and are not attributed to a study.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It gives the year and the models (\"2024 models, such as GPT-4o\", \"GPT-4V\"), which is the limit that matters as models change. The interaction studies do not apply, because the page has no buttons or forms.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns to compare the visible page with the original element by element, and learns why valid code is not sufficient: it \"can still show an image in the wrong place\".", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup already gives the screenshot, the static page and the limit of one check. The explanation adds only knowledge about models and the study results.", "suggestedFix": "" }
+  ]
+}

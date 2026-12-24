@@ -1,0 +1,116 @@
+{
+  "questionKey": "pdZDojLGgzNI",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Two people each checked an AI-written script, and their confidence is not a reliable signal. What do you ask both of them to decide which script needs your one review?",
+  "inferredObjective": "The player asks for evidence of what a check covered and does not use confidence or experience as a substitute.",
+  "givenInformation": [
+    "Ana and Ben each checked a script from the same AI tool.",
+    "Ana is very sure of her check, and Ben is less sure of his.",
+    "In a survey, confidence was linked to trust in the tool and in oneself, not to the kind of check.",
+    "You have time to review one script."
+  ],
+  "explanationOnly": ["The year 2025 of the survey", "The 527 researchers in the survey"],
+  "selectedAnswer": "A",
+  "selectedReason": "The answer to this question shows what each check really proved. The script with the weaker comparison to known results needs the review.",
+  "confidence": 0.95,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    {
+      "text": "You want to review the script with the weaker check.",
+      "kind": "prior-knowledge",
+      "changesAnswer": false,
+      "resolvedBy": ""
+    },
+    {
+      "text": "An error in either script has a similar cost.",
+      "kind": "missing",
+      "changesAnswer": false,
+      "resolvedBy": "A statement that both scripts have the same importance."
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The purpose is to find how reliable the tool is, so that you can estimate the risk of each script.",
+      "answer": "D",
+      "removedByText": true,
+      "resolvedBy": "Both scripts come from the same tool, so its reliability does not separate them."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "A comparison with a known result is direct evidence, and a gap in the compared outputs points to the script at risk.",
+      "assumptions": ["Ana and Ben report their checks honestly."],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It is the only question about the checks of these two scripts.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "A person with more time in the tool knows its typical errors and looks for them.",
+      "assumptions": ["Experience with the tool produces a better check."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Experience describes the person and can raise trust in the tool. It does not show what was checked in the script.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "A person who wrote many scripts alone reads code better and finds more faults.",
+      "assumptions": ["Skill was applied in this check."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "A skilled person can do a quick check. The question gives an indirect sign where direct evidence is available.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "A person who met many errors from the tool is more careful with its output.",
+      "assumptions": ["Past errors changed how the person checks."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "The history of the tool concerns other scripts and does not tell which of these two is well checked.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [
+    {
+      "word": "most",
+      "decidedBy": "How well the reply separates the script with the weaker check from the other one.",
+      "isStated": false,
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "secondReadWords": [
+    "such confidence followed trust in the tool and in oneself, not the kind of check",
+    "to choose the script"
+  ],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "setup",
+      "category": "comprehension",
+      "severity": "major",
+      "explanation": "\"Such confidence followed trust in the tool and in oneself, not the kind of check\" needs a second read. \"Followed\" can mean order in time or a statistical link, and \"not the kind of check\" has no verb of its own.",
+      "recommendation": "Say it in plain words: people who trusted the tool and themselves were more confident, whatever check they did."
+    },
+    {
+      "part": "question",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "\"To choose the script\" does not say what the choice is for. The reader must go back to the last sentence of the setup to learn that it is the script to review.",
+      "recommendation": "Write \"to choose the script to review\"."
+    },
+    {
+      "part": "setup",
+      "category": "brevity",
+      "severity": "minor",
+      "explanation": "\"In a 2025 survey of 527 researchers\" gives a year and a sample size that the answer does not need.",
+      "recommendation": "Move the year and the number to the explanation."
+    }
+  ],
+  "verdict": "reword"
+}

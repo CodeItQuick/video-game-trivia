@@ -1,0 +1,15 @@
+{
+  "explanationKey": "90zgqxGcLH+l",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "e",
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"One text puts the edit, the reason and the result next to each other\" supports the single list, and each other option is rejected.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It discusses the views, the sound, the longer explanation and the side by side layout, which the player sees. It names them by content and not by letter.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "The cause is stated: a screen reader \"presents one place at a time\", so the person must \"connect the parts from memory\". One text removes that work.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "\"Views side by side help only a person who sees them together\" tells the player why the layout does not help a blind colleague.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "It draws the line in words: \"The studies describe the barrier, and this change is practical advice that follows from it\". The reported gain and barrier match the claim.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It gives the year 2025, the population of blind and low-vision programmers, and the size, tool and length of one study: 16 programmers, GitHub Copilot, two weeks.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns to join edits, reasons and results in one text for a person who uses a screen reader.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The chat panel, the edited files, the terminal and the screen reader are in the setup. That a screen reader presents one place at a time is subject knowledge.", "suggestedFix": "" }
+  ]
+}

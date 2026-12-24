@@ -1,0 +1,7 @@
+{
+  "questionKey": "rwSFx4C3hMWb",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "Both objectives explain the unknown cause by work on the prompt and its output without a look at the code. The blind review adds the trace of a value, which is the concrete form of that look in the answer \"never followed a price through the code\". The player goes from a symptom, \"has no idea why\", back to an omission, so diagnosis fits.",
+  "flags": []
+}

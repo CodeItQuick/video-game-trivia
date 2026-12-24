@@ -1,0 +1,15 @@
+{
+  "explanationKey": "pNxx6ctJw2cL",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "a",
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"pay for the release, and keep days for the repairs\" is the marked plan.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "New features, clean and tested code, better prompts, the laptop and the two years are all in the displayed text.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It gives a principle, \"The developer must do the work that the owner cannot do with prompts\", and then shows that release and upkeep are that work.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "\"New features are work that the owner can try alone\" tells a player who picked the feature plan why paid days are wasted there.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The survey sentence reports prototypes and the dependence of release and upkeep on expertise, as the evidence does. The split of the days comes after \"So\" and is not presented as a result.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "\"A 2026 survey of 85 users with 39 interviews\" gives the year, the size and the method. The cloud environments of those years add nothing that changes this plan.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns to spend scarce developer time on the release and on later repairs when a person who cannot program owns the app.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The laptop, the customers, the two years, the ten days and the work with prompts are all in the setup. The need for repairs over time is subject knowledge.", "suggestedFix": "" }
+  ]
+}

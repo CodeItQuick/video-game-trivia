@@ -1,0 +1,9 @@
+{
+  "questionKey": "4o0KZOcBhDPu",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "The \"second explanation that fits the same pattern\" of the author is the confounder of the reviewer. Both ask the player to test a possible cause against the direction of the link and the control for prior knowledge.",
+  "flags": [
+    { "kind": "no-knowledge", "explanation": "The setup gives the direction (\"more likely to end with code that runs\") and the control (\"students with little and with much prior knowledge\"). Two answers say \"ask for fixes less\", and one names prior knowledge, so logic alone leaves the answer about longer work.", "suggestedFix": "The written objective is the weak part, because it asks for general reasoning about a third factor and for no knowledge of software work. Extend it to the decision that the teacher can make from this link, and ask for that decision." }
+  ]
+}

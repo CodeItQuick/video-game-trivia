@@ -1,0 +1,15 @@
+{
+  "explanationKey": "/0N8mVtOAPeJ",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "e",
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "The two conditions that it demands, \"an existing repository, and a request with no hint about the code\", are met only by past features described as the user sees them.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "New programs, a failing test and the names of the files are the displayed alternatives. FeatBench and its 30 percent appear as a research result and not as a part of the scenario.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It gives the principle that a realistic trial \"has the two conditions of the real work\", which is the reason that the marked trial gives a usable estimate.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "The trial that names the changed files is close to the marked one, because it repeats the same features. The text isolates the difference: the names \"tell the agent where to work, and a manager does not give that information\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "Only the conditions and the success rate are credited to FeatBench, and \"about 30 percent\" agrees with 29.94 percent. The judgement of the other trials follows as an argument of the author.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "\"Two agent frameworks and four leading models of 2025\" and \"the best pairing\" tell the player how far the number goes. The tests against regressions do not change the design of the trial.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns to copy the repository and the kind of request of the real work into a trial, and to expect a low success rate for such requests.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The large repository, the everyday words and the work without a developer are in the setup. That a manager does not name files follows from the everyday words.", "suggestedFix": "" }
+  ]
+}

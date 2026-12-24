@@ -1,0 +1,97 @@
+{
+  "questionKey": "0klChPSqCJjq",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Student teams that build a product with generative AI.",
+      "inEvidence": "Student hackathon teams, team experiments of 47 students and ten design teams of 40 students.",
+      "standing": "match",
+      "explanation": "The question is about student teams, and the boundary says \"Teams, not solo builders\".",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "A four-week hackathon, seen after three days.",
+      "inEvidence": "\"A four-week student hackathon in 2025\".",
+      "standing": "match",
+      "explanation": "The event has the same form and length. The early moment only limits what the mentor knows.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "A weak final result of a team.",
+      "inEvidence": "\"Hackathon success\" and the result of the team.",
+      "standing": "match",
+      "explanation": "Both speak of the final result of the team.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Late sharing of parts is a larger risk than no computing background, free tools or a first app.",
+      "inEvidence": "Success \"depended on team structure and communication, not computational expertise\", and teamwork beat AI access.",
+      "standing": "match",
+      "explanation": "To share parts only at the end is an example of weak communication. The other options are about expertise and AI access, which the claim ranks lower.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "Students, teams and a short project.",
+      "inEvidence": "Students in small samples, models mostly not named, no solo builders.",
+      "standing": "match",
+      "explanation": "The scenario stays inside each of these limits. The use of AI by technically stronger teams does not change the order of the risks.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "\"Most at risk\", with \"no other information\".",
+      "inEvidence": "Moderate grade, teamwork decides \"more than\" the other factors.",
+      "standing": "match",
+      "explanation": "The question ranks a risk from one known fact and does not promise a weak result.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": { "kind": "mixed", "basis": "\"A four-week student hackathon in 2025, a 2026 multi-institution study with team experiments of 47 students, and ten design teams of 40 students\"" },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "Late sharing marks the team with the highest risk.",
+      "inEvidence": "Success depended on communication, and team experiments support the strength of teamwork.",
+      "severity": "none",
+      "explanation": "The question uses the fact as a sign of risk. It does not predict the effect of a change in the team.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "One team out of four is \"most at risk\".",
+      "inEvidence": "A pattern across teams.",
+      "severity": "none",
+      "explanation": "The question asks for a comparison of risk and not for the sure result of one team.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "\"Risk of a weak final result\".",
+      "inEvidence": "Teamwork decides more than expertise or access.",
+      "severity": "none",
+      "explanation": "Risk is a word for likelihood, so the question states no certainty.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The final results do not exist yet.",
+      "inEvidence": "Results of teams and not scores of systems.",
+      "severity": "none",
+      "explanation": "The mentor looks forward, so there is no failure to explain.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "\"Student teams in a four-week hackathon\".",
+      "inEvidence": "Student teams, one of the studies in a four-week hackathon.",
+      "severity": "none",
+      "explanation": "The scenario names students and does not move the result to company teams.",
+      "suggestedFix": ""
+    }
+  ]
+}

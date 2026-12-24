@@ -1,0 +1,62 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "junior.ts",
+  "seed": "1798116355904",
+  "questions": [
+    {
+      "position": 69,
+      "questionKey": "n0ORtP/+efMH",
+      "slots": {
+        "A": "c",
+        "B": "a",
+        "C": "e",
+        "D": "b"
+      },
+      "correct": "A",
+      "tags": [
+        "Whole-App Generation",
+        "Stable Base"
+      ],
+      "intent": {
+        "learningObjective": "Predict that a pass rate from work on a stable app is too optimistic for the same app from zero.",
+        "assessmentType": "prediction",
+        "intendedAudience": "a junior developer who builds software with AI models",
+        "requiredKnowledge": [
+          "what a check of a feature is"
+        ],
+        "essentialContext": [
+          "the first result comes from a stable, tested app",
+          "the model is the same",
+          "the second job builds the same app from an empty folder"
+        ],
+        "misconceptionTested": "a model works better, or equally well, when no old code is in its way",
+        "evidenceClaimIds": [
+          "vibe_coding-16"
+        ],
+        "distractors": [
+          {
+            "optionId": "a",
+            "misconception": "A model does its best work when no existing code limits it.",
+            "whyPlausible": "Developers often find a new project more pleasant than an old one.",
+            "whyIncorrect": "The study found the job with stable existing code easier for a model than the job from zero.",
+            "isInvented": true
+          },
+          {
+            "optionId": "b",
+            "misconception": "A pass rate belongs to the model and does not depend on the start point.",
+            "whyPlausible": "Tables of model scores show one number for each model.",
+            "whyIncorrect": "The same model finds the job from zero harder.",
+            "isInvented": true
+          },
+          {
+            "optionId": "e",
+            "misconception": "Existing code costs a model more than it gives.",
+            "whyPlausible": "A model has a limited amount of text that it can use, and code fills it.",
+            "whyIncorrect": "With a stable codebase, the job was easier in the study and not harder.",
+            "isInvented": true
+          }
+        ]
+      }
+    }
+  ]
+}

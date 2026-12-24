@@ -1,0 +1,55 @@
+{
+  "questionKey": "G2h4KmVI4Pge",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A model fails most tasks on its first try, and every task depends on the one before. How do you organize 20 dependent feature additions with a model like that?",
+  "inferredObjective": "The player turns a low first-try success rate on dependent tasks into a work process: verify and repair in small steps.",
+  "givenInformation": [
+    "Each benchmark project has 20 tasks, and each task builds on the previous one.",
+    "The model solved about one in four tasks on the first try.",
+    "Your model is similar.",
+    "You want 20 features in one app."
+  ],
+  "explanationOnly": [
+    "The year of the benchmark.",
+    "The rank of the model as a leading one."
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "About three of four first tries fail, and a later feature stands on the earlier ones. A check and a repair after each feature stop a fault before other work depends on it.",
+  "confidence": 0.98,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "The 20 features depend on each other as the benchmark tasks do.", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" },
+    { "text": "The new model fails about as often on the first try.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "A failed feature can be repaired with further requests or by hand.", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Results differ between runs, so several complete runs raise the chance of one good app.", "assumptions": ["At least one run gets nearly all features right."], "contradictsScenario": true, "standing": "wrong", "reason": "With one in four correct on the first try and dependent tasks, a run with 20 correct features is extremely unlikely.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Each feature starts from a base that works, so errors do not accumulate.", "assumptions": ["You can test each feature."], "contradictsScenario": false, "standing": "defensible", "reason": "It answers both facts of the result: the frequent first failure and the dependency.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Easy features succeed more often, so the app gets a solid base before the hard ones.", "assumptions": ["The order of the features is free.", "Easy features rarely fail."], "contradictsScenario": false, "standing": "wrong", "reason": "The order alone includes no check, so a failed feature still damages the ones after it.", "resolvedBy": "" },
+    { "answer": "D", "argument": "One test at the end saves time and checks how the features work together.", "assumptions": ["Most features work at the end."], "contradictsScenario": true, "standing": "wrong", "reason": "Most first tries fail, so at the end many faults lie on top of each other.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [
+    { "word": "best", "decidedBy": "Which plan handles frequent first failures in dependent work.", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "answers",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "The pronoun \"it\" has no noun in the answers. In \"then start it\" (C) it can be the list or the model, and in \"before it starts the next\" (B) it can be the feature or the model. The meaning of each plan stays the same.",
+      "recommendation": "Write \"the model\" in place of \"it\" in answers B, C and D."
+    },
+    {
+      "part": "setup",
+      "category": "brevity",
+      "severity": "minor",
+      "explanation": "\"2025\" and \"leading\" do not help the player to choose a plan. The success rate and the dependency are sufficient.",
+      "recommendation": "Move the year and the rank of the model to the explanation."
+    }
+  ],
+  "verdict": "keep"
+}

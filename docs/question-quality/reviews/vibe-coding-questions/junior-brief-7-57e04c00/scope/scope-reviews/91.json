@@ -1,0 +1,97 @@
+{
+  "questionKey": "nQbIbj51TULd",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "A person who cannot read SQL and has two queries from a model.",
+      "inEvidence": "'Non-programmers choosing between the outputs of candidate SQL programs'.",
+      "standing": "match",
+      "explanation": "The person and the artifacts are the same as in the text-to-SQL study.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "Both queries give the same result on the present data, so a new input is necessary to separate them.",
+      "inEvidence": "People chose between outputs 'on chosen inputs'.",
+      "standing": "match",
+      "explanation": "The customer with two orders is a chosen input that can make the outputs differ. In the question the person selects the input, and the claim does not say who selected it.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The two results show which query to keep.",
+      "inEvidence": "The accuracy of the choice between candidate programs, from their outputs.",
+      "standing": "match",
+      "explanation": "Both concern the correct selection of a program from its behavior.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "A concrete input helps a person who cannot read the code to decide.",
+      "inEvidence": "'Checking behavior on concrete inputs lets people judge programs they cannot read'.",
+      "standing": "match",
+      "explanation": "The correct answer applies the finding in the same direction.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "One simple list, where the person can see if a customer appears twice.",
+      "inEvidence": "75 percent accuracy, Codex candidates of 2022, and a second study with 18 users.",
+      "standing": "match",
+      "explanation": "The method is not perfect, but the question asks for a next step and does not promise a correct choice each time. The age of the model does not change how outputs are compared.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "Which step 'best shows' the query to keep.",
+      "inEvidence": "Moderate grade, with accuracy equal to expert annotators.",
+      "standing": "match",
+      "explanation": "The word 'best' compares four offered steps in this case, and only the correct answer uses a chosen input that can separate the queries. It is not a statement of a sure result.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": { "kind": "experimental", "basis": "Non-programmers chose between candidates 'on chosen inputs', and tests 'shown visually improved detection of issues' in a study of 18 users. The words do not describe a random assignment" },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "A comparison on a new input shows which query to keep.",
+      "inEvidence": "Checks on concrete inputs 'lets people judge programs', and shown tests 'improved detection'.",
+      "severity": "none",
+      "explanation": "The claim itself says that this kind of check enables the judgment.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "The step helps one person with two queries.",
+      "inEvidence": "An accuracy of 75 percent for a group.",
+      "severity": "none",
+      "explanation": "The question recommends a step and does not say that this person will certainly choose correctly.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "The step 'best shows' the query to keep.",
+      "inEvidence": "The method gave a correct choice in most cases, not in all.",
+      "severity": "none",
+      "explanation": "The word 'best' is relative to the other steps and does not mean that the method always works.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The player selects a check before a fault is known.",
+      "inEvidence": "Studies of how people judge programs.",
+      "severity": "none",
+      "explanation": "The question does not say why the model wrote a wrong query.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "An unnamed model that writes SQL.",
+      "inEvidence": "Codex candidates, and LLM data-wrangling scripts in a second study.",
+      "severity": "none",
+      "explanation": "The question stays with SQL and a non-programmer, and the check does not depend on which model wrote the queries.",
+      "suggestedFix": ""
+    }
+  ]
+}

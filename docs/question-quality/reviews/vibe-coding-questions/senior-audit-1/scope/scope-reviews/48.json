@@ -1,0 +1,100 @@
+{
+  "questionKey": "8LKWG+PPta3d",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Non-native English speaking students in 2024.",
+      "inEvidence": "\"A 2024 study found non-native English speaking students\".",
+      "standing": "match",
+      "explanation": "The group and the year agree word for word.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "They solved programming problems with prompts in their own language.",
+      "inEvidence": "They \"could solve problems by prompting in their own language\".",
+      "standing": "match",
+      "explanation": "The setup gives the task of the study and its positive result.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "What the students struggled with.",
+      "inEvidence": "They \"struggled to name programming terms\".",
+      "standing": "match",
+      "explanation": "The question is about the reported difficulty and not about the pass@1 figures in the main claim.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "The names of terms were hard, but the problems were solved.",
+      "inEvidence": "The students could solve the problems \"but struggled\" with the terms.",
+      "standing": "match",
+      "explanation": "The question keeps the contrast. The evidence also makes \"Solving the problems\" a wrong answer.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "Students, one year, prompts in their own language.",
+      "inEvidence": "One 2024 student study beside separate function-level benchmarks.",
+      "standing": "match",
+      "explanation": "The setup shows that the subjects are students. It does not hide a limit that changes the answer.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "\"those students\" struggled.",
+      "inEvidence": "The study \"found\" that they struggled, at moderate grade.",
+      "standing": "match",
+      "explanation": "The question reports one finding in the past tense and gives no rate.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "mixed",
+    "basis": "\"Function-level benchmarks: nine code models in 2024\" together with \"A 2024 study found non-native English speaking students could solve problems\". The question rests on the student study, and its design is not stated"
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "Names a difficulty of the students.",
+      "inEvidence": "Names the same difficulty.",
+      "severity": "none",
+      "explanation": "The question does not say that the language of the prompt caused the difficulty.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "\"those students\" as a group.",
+      "inEvidence": "The students of the study as a group.",
+      "severity": "none",
+      "explanation": "The question predicts nothing for one student.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "The students struggled with the terms.",
+      "inEvidence": "They \"struggled to name programming terms\", with no rate.",
+      "severity": "none",
+      "explanation": "The verb is the same, and the question adds no \"always\" or \"all\".",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "Does not explain a failed prompt or a failed model.",
+      "inEvidence": "The benchmark losses are a separate part of the claim.",
+      "severity": "none",
+      "explanation": "The question does not use the benchmark figures.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "Limited to \"those students\".",
+      "inEvidence": "Students in one 2024 study.",
+      "severity": "none",
+      "explanation": "The question does not apply the student result to professional developers.",
+      "suggestedFix": ""
+    }
+  ]
+}

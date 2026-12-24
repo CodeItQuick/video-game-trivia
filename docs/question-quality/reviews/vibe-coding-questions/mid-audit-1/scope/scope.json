@@ -1,0 +1,167 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "mid.ts",
+  "withoutClaim": [],
+  "questions": [
+    {
+      "position": 5,
+      "questionKey": "xoOvzzqpBPXf",
+      "setup": "Marketing and sales staff checked AI-generated data analyses, were told the AI often errs, and were asked to find mistakes.",
+      "question": "How well did they find the mistakes?",
+      "correctAnswer": "Missed critical flaws",
+      "wrongAnswers": [
+        "Found nearly all",
+        "Only subtle ones",
+        "Flagged everything"
+      ],
+      "claims": [
+        {
+          "id": "vibe_coding-21",
+          "claim": "People who cannot program cannot reliably verify AI-generated code: business users warned that the AI errs still missed critical flaws, many needing no technical knowledge, and step-by-step reformatting helped only partly",
+          "grade": "moderate",
+          "boundary": "A 2025 survey study of marketing and sales professionals, with consistent results for beginners judging generated code and editing prompts in 2024 and 2025"
+        }
+      ]
+    },
+    {
+      "position": 10,
+      "questionKey": "924Hnpowz8Dz",
+      "setup": "A review of 47 peer-reviewed and practitioner sources described how vibe coding actually proceeds.",
+      "question": "What shape does the work take?",
+      "correctAnswer": "Iterative loop",
+      "wrongAnswers": [
+        "One-shot prompt",
+        "Fixed pipeline",
+        "Pair programming"
+      ],
+      "claims": [
+        {
+          "id": "vibe_coding-33",
+          "claim": "Vibe coding in practice is an iterative loop of generation, evaluation and revision, not a single prompt",
+          "grade": "moderate",
+          "boundary": "A multivocal review of 47 sources to October 2025 and two 2025 qualitative studies of recorded sessions"
+        }
+      ]
+    },
+    {
+      "position": 18,
+      "questionKey": "lTv1lgDrl6H1",
+      "setup": "A review of practitioner sources looked at what vibe coders do with the code an AI returns.",
+      "question": "What do vibe coders most often do with returned code?",
+      "correctAnswer": "Leave it unchanged",
+      "wrongAnswers": [
+        "Refactor it heavily",
+        "Review each line",
+        "Redo it manually"
+      ],
+      "claims": [
+        {
+          "id": "vibe_coding-06",
+          "claim": "Vibe coders mostly verify by running the app: quality assurance is often skipped, outputs are kept unmodified, or checks are delegated back to the AI, and builders rarely analyze or edit the code",
+          "grade": "moderate",
+          "boundary": "A 2025 grey literature review of 101 practitioner sources, a 2025 Replit think-aloud study with students, and a 2025 hackathon observing limited engagement with engineering practice. Models not named"
+        }
+      ]
+    },
+    {
+      "position": 33,
+      "questionKey": "NFWKE/IjApge",
+      "setup": "In 2025, models scored 99.4 percent on HumanEval, a function-level benchmark. Web-Bench then tested whole web projects.",
+      "question": "How well did the function-level score carry over?",
+      "correctAnswer": "Barely carried",
+      "wrongAnswers": [
+        "Carried fully",
+        "Carried mostly",
+        "Grew stronger"
+      ],
+      "claims": [
+        {
+          "id": "vibe_coding-43",
+          "claim": "Near-saturated function-level scores do not carry over to whole applications: no model of 16 exceeded a 45 percent functional score on application-level generation",
+          "grade": "moderate",
+          "boundary": "RAL-Bench with 16 frontier models in 2026, zero-shot, and Web-Bench in 2025 against a HumanEval Pass@1 of 99.4 percent"
+        }
+      ]
+    },
+    {
+      "position": 46,
+      "questionKey": "83H8BKQ9dlrp",
+      "setup": "Vibe coders say their apps are fast to build but carry reliability and maintainability problems.",
+      "question": "What kind of evidence backs that judgment?",
+      "correctAnswer": "Builders' self-reports",
+      "wrongAnswers": [
+        "Audited defect counts",
+        "Load test results",
+        "Static code metrics"
+      ],
+      "claims": [
+        {
+          "id": "vibe_coding-08",
+          "claim": "Vibe coders themselves mostly judge the result fast but flawed: motivated by speed, they report reliability and maintainability concerns about what they built",
+          "grade": "moderate",
+          "boundary": "Practitioner accounts from 2025 in a grey literature review, and a multivocal review of 47 sources to October 2025. Self-report, not measurement"
+        }
+      ]
+    },
+    {
+      "position": 70,
+      "questionKey": "qu/INyLvhVfQ",
+      "setup": "In 2025, BaxBench gave models 392 backend tasks across several web frameworks.",
+      "question": "How often was the best model correct?",
+      "correctAnswer": "About 60 percent",
+      "wrongAnswers": [
+        "About 95 percent",
+        "About 10 percent",
+        "Under 1 percent"
+      ],
+      "claims": [
+        {
+          "id": "vibe_coding-42",
+          "claim": "Generated backends fail more in less popular or convention-heavy frameworks than in minimal ones",
+          "grade": "moderate",
+          "boundary": "BaxBench, 392 backend tasks in 2025 with OpenAI o1 best at 62 percent correct, and the 2026 constraint study in eight frameworks. BaxBench's exploit rates belong to `security`"
+        }
+      ]
+    },
+    {
+      "position": 81,
+      "questionKey": "MNJAMU1biOLK",
+      "setup": "A builder plans to add a request for accessibility to every prompt and then skip accessibility testing.",
+      "question": "What does the 2025 evidence say about that plan?",
+      "correctAnswer": "Testing still needed",
+      "wrongAnswers": [
+        "Prompt is enough",
+        "Testing harms results",
+        "Tools fix it"
+      ],
+      "claims": [
+        {
+          "id": "vibe_coding-78",
+          "claim": "Asking for accessibility in the prompt does not make a generated site accessible: with ChatGPT and Claude it reduced violations but semantic barriers persisted, and across five AI design tools it did not improve compliance",
+          "grade": "moderate",
+          "boundary": "Two 2025 evaluations against WCAG 2.1, of chat models and of AI design tools of that year"
+        }
+      ]
+    },
+    {
+      "position": 96,
+      "questionKey": "hR5EUEVpvLLa",
+      "setup": "In 2022, Copilot attempted 166 small first-year programming problems before anyone reworded the requests.",
+      "question": "About what share did it solve first time?",
+      "correctAnswer": "About half",
+      "wrongAnswers": [
+        "About 10 percent",
+        "Nearly all",
+        "About 90 percent"
+      ],
+      "claims": [
+        {
+          "id": "vibe_coding-90",
+          "claim": "On small, well-specified exercises, a person who rewords the request or gives feedback recovers most first-attempt failures: Copilot solved about half of 166 CS1 problems first time and 60 percent of the rest after natural-language changes, and ChatGPT went from 75.5 to 97.3 percent of 184 bioinformatics exercises within seven attempts",
+          "grade": "moderate",
+          "boundary": "Codex-based Copilot in 2022 and ChatGPT in 2023, with the researchers, not novices, writing the feedback. Bounds the folklore `-26`: the gain holds for small exercises, not for whole apps or complex web tasks (`-25`)"
+        }
+      ]
+    }
+  ]
+}

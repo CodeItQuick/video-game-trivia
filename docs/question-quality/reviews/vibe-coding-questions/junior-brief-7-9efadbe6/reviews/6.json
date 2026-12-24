@@ -1,0 +1,114 @@
+{
+  "questionKey": "R9P+BupqeUTm",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A beginner sees misleading function names when the label says that a classmate wrote the code, but misses them when the label says AI. What accounts for the difference?",
+  "inferredObjective": "The player can recognize misplaced trust in AI code from evidence, and can reject causes that act on both groups equally.",
+  "givenInformation": [
+    "There are 20 short functions in mixed order.",
+    "Each function shows its author, a classmate or an AI tool.",
+    "All functions use the same basic commands.",
+    "Each function has a name that does not match its result.",
+    "The beginner finds most wrong names of classmates and few of the AI tool."
+  ],
+  "explanationOnly": [],
+  "selectedAnswer": "A",
+  "selectedReason": "The results differ by author. The only cause that depends on the author is more trust in the AI tool. Fatigue, few known commands and belief in names affect both groups alike.",
+  "confidence": 0.96,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    {
+      "text": "The order does not put the AI functions last.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": "The setup says mixed order."
+    },
+    {
+      "text": "The two groups need the same commands.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": "The setup says that all use the same basic commands."
+    },
+    {
+      "text": "The wrong names of the AI tool are not harder to notice than those of the classmates.",
+      "kind": "missing",
+      "changesAnswer": false,
+      "resolvedBy": "A statement that the mismatches are equally clear in both groups."
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The question asks why the beginner misses a wrong name in general.",
+      "answer": "D",
+      "removedByText": true,
+      "resolvedBy": "The setup contrasts most names found for classmates with few found for the AI tool."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "The visible label AI makes the beginner expect correct code, so the beginner skims it and accepts the name.",
+      "assumptions": [
+        "The beginner notices the label of the author."
+      ],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It is the one cause that predicts a gap between the two authors in the observed direction.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "Twenty functions take concentration, and attention falls toward the end.",
+      "assumptions": [
+        "Most AI functions come late in the series."
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The mixed order spreads fatigue over both authors.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "A beginner who cannot trace the code cannot see that the name is wrong.",
+      "assumptions": [
+        "The AI functions use commands that the beginner does not know."
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The commands are the same everywhere, and the beginner succeeds with the functions of classmates.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "A reader who takes the name as true sees what the name promises and not what the code does.",
+      "assumptions": [
+        "The beginner believes names of the AI tool more than names of classmates."
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "As written, it applies to every function and predicts misses for classmates too. It needs the trust of answer A to explain the gap.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [
+    {
+      "word": "best",
+      "decidedBy": "Which cause predicts the difference between the two authors.",
+      "isStated": true,
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "setup",
+      "category": "sufficient-information",
+      "severity": "minor",
+      "explanation": "The setup makes the commands and the order equal, but it does not say that the wrong names are equally easy to see in both groups. A careful player can suspect that the AI names are only slightly wrong, although no answer offers this cause.",
+      "recommendation": "Say that the wrong names are equally clear in both groups."
+    }
+  ],
+  "verdict": "keep"
+}

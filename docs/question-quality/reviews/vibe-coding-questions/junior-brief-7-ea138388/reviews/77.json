@@ -1,0 +1,46 @@
+{
+  "questionKey": "jxHROMtlqfMa",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "AI explanations of compiler errors must save time for beginners. Which measurement from the trial is proof that they do?",
+  "inferredObjective": "The player can match a metric to a goal, and prefers measured time to opinions, use counts and estimates.",
+  "givenInformation": [
+    "Beginners see an AI explanation beside each compiler error.",
+    "The goal is less time lost on errors.",
+    "The trial compares errors with and without the explanation."
+  ],
+  "explanationOnly": [
+    "The setting is a programming course."
+  ],
+  "selectedAnswer": "D",
+  "selectedReason": "The time from an error to a working build is the time that the goal names, and it is an observed result and not an opinion.",
+  "confidence": 0.97,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "The goal is time spent on errors.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "'Sooner' means sooner than for errors without the explanation.", "kind": "stated", "changesAnswer": false, "resolvedBy": "" },
+    { "text": "Estimates of saved time by the users of a tool are unreliable.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Unclear messages are the reason that beginners lose time, so double clarity must save time.", "assumptions": ["Rated clarity turns into faster repairs."], "contradictsScenario": false, "standing": "wrong", "reason": "It measures an opinion about the text and not the time that the goal names.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Students return only to help that works, so near-universal use shows value.", "assumptions": ["Use implies benefit."], "contradictsScenario": false, "standing": "wrong", "reason": "Students can open each explanation and still need the same time, or more.", "resolvedBy": "" },
+    { "answer": "C", "argument": "It speaks of time directly, and it gives a large effect of one half.", "assumptions": ["Students estimate their own time accurately."], "contradictsScenario": false, "standing": "wrong", "reason": "It is a guess by the students, and the trial can measure the actual time.", "resolvedBy": "" },
+    { "answer": "D", "argument": "The clock starts at the error and stops at the working build, which is exactly the lost time.", "assumptions": ["The build time was recorded in both conditions."], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only observed measure of the stated goal.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [
+    { "word": "best", "decidedBy": "How directly the result measures the time lost on errors.", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "answers",
+      "category": "distractor-quality",
+      "severity": "major",
+      "explanation": "The setup says that the goal is to 'lose less time on errors'. Answers A ('twice as clear') and B ('open the explanation') do not speak of time, so a person with some knowledge drops both at once. Only answer C is a real competitor.",
+      "recommendation": "Change answer A or answer B to an observed result that sounds like saved time but is not, for example less time spent on the error message itself."
+    }
+  ],
+  "verdict": "reword"
+}

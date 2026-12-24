@@ -1,0 +1,100 @@
+{
+  "questionKey": "rm0zdwa4OcvS",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Beginners in a workshop who build a web page with ChatGPT.",
+      "inEvidence": "26 participants, called 'builders', who used ChatGPT.",
+      "standing": "match",
+      "explanation": "Workshop beginners are a specific case of builders who use ChatGPT. The claim does not give the experience level of the participants, but nothing in it excludes beginners.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "A web task that is 'complex and new for each person'.",
+      "inEvidence": "'A complex web task' with ChatGPT.",
+      "standing": "match",
+      "explanation": "The tool, the kind of task and its complexity are those of the study.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The person gives up on ChatGPT.",
+      "inEvidence": "Abandonment of ChatGPT by 17 of 26 participants.",
+      "standing": "match",
+      "explanation": "The setup says 'gives up on ChatGPT', which is the measured outcome, and not that the person gives up the task.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "More unhelpful replies in a row signal a higher risk that the person gives up.",
+      "inEvidence": "'Persistent unhelpful responses drive builders to give up' and they 'raised the likelihood of abandonment'.",
+      "standing": "match",
+      "explanation": "The direction is the same, and a count of replies in a row is a plain form of 'persistent'.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "Names ChatGPT but no version or year.",
+      "inEvidence": "'One 2024 study with ChatGPT of that year'.",
+      "standing": "match",
+      "explanation": "A newer version can give fewer unhelpful replies, but the signal to watch stays the same for the player.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "Asks for the 'best warning' among four numbers.",
+      "inEvidence": "Moderate grade, one study, a factor of 11 for unhelpful responses.",
+      "standing": "match",
+      "explanation": "The claim does not say how errors, minutes or prompt counts compare as predictors. It supports only this one of the four options, and with a large effect, so it is the best choice on the evidence. A warning is also not a certainty.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "observational",
+    "basis": "'17 of 26 participants abandoned ChatGPT in a complex web task' and a raised 'likelihood of abandonment'. The words show no assigned conditions."
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The number is a 'warning' that a person is about to give up.",
+      "inEvidence": "A higher likelihood of abandonment after unhelpful responses.",
+      "severity": "none",
+      "explanation": "A warning needs only an association. The question does not say that the replies cause the exit.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "Uses the number to watch each beginner.",
+      "inEvidence": "A likelihood across 26 participants.",
+      "severity": "none",
+      "explanation": "The number flags a risk for a person and does not predict with certainty that this person stops.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "'Best warning'.",
+      "inEvidence": "Likelihood raised 'by a factor of 11'.",
+      "severity": "none",
+      "explanation": "The wording leaves room for a person who continues after many unhelpful replies.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "Looks ahead to a possible exit and explains no failed task.",
+      "inEvidence": "A user study, not a benchmark.",
+      "severity": "none",
+      "explanation": "No score across tasks is used to explain a single failure.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "ChatGPT in a complex web task.",
+      "inEvidence": "ChatGPT in a complex web task.",
+      "severity": "none",
+      "explanation": "The question stays with the tool that was studied.",
+      "suggestedFix": ""
+    }
+  ]
+}

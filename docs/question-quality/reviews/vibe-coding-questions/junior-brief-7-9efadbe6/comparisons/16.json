@@ -1,0 +1,13 @@
+{
+  "questionKey": "VKiqwbl2s2Pd",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "Both objectives send the remaining test time to the end of the game, which the first session did not reach. The reviewer states the wider rule about untested behavior and names the end as the example. The answers are uses of ten minutes, so practical-application fits.",
+  "flags": [
+    {
+      "kind": "no-knowledge",
+      "explanation": "The reviewer marked the question as answerable without knowledge. The setup lists what was seen: the game \"started, dealt the cards and accepted each move\". The missing part is the end, and only \"Set up the last moves and finish the game\" names it. The answers \"Play the first five minutes again\" and \"start it\" openly repeat seen parts.",
+      "suggestedFix": "Replace the two answers that repeat seen parts with tests of other unseen behavior, such as an illegal move, and add the setup fact that makes the end the better target."
+    }
+  ]
+}

@@ -1,0 +1,100 @@
+{
+  "questionKey": "X1LNmWisMT+B",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Novice programmers who use an AI coding tool.",
+      "inEvidence": "The claim separates non-developers, novices and professionals, and gives a result for novices.",
+      "standing": "match",
+      "explanation": "The setup names novices, and it gives them the motive that the claim gives to novices.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "A team adds a novice mode to an AI coding tool, where novices build software from prompts.",
+      "inEvidence": "A 2026 survey asked what draws people to vibe coding.",
+      "standing": "match",
+      "explanation": "The novice mode is an added detail. The activity, software from prompts, is the activity of the survey.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The measure that best shows if novices learn to program is the share who later change code without the mode.",
+      "inEvidence": "The survey measured motives: novices come 'for learning and experimentation'. It did not measure learning, and it did not compare measures of learning.",
+      "standing": "different",
+      "explanation": "A reason to start is not a learning result. The correct answer needs the fact that later work without the tool shows learning better than completion, return visits or self-report. The claim does not give that fact.",
+      "suggestedFix": "Ask for the motive that the survey found for novices, or cite a claim that measures learning by work without the AI tool."
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Learning is a reason that brings novices to the activity.",
+      "inEvidence": "What draws novices is learning and experimentation.",
+      "standing": "match",
+      "explanation": "The setup keeps the motive as a reason to start and does not say that the activity produces learning.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The setup says 'In a survey' and 'named'.",
+      "inEvidence": "One 2026 survey, and a 2025 review of first-hand accounts that names speed and accessibility as the main motives.",
+      "standing": "match",
+      "explanation": "The question presents the motives as survey answers. The other main motives in the review cover people in general and do not change the answer for novices.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "The setup reports what novices named in a survey.",
+      "inEvidence": "Moderate grade, self-reported motives.",
+      "standing": "match",
+      "explanation": "The survey result is stated as a survey result. The missing support for 'shows best' is a gap in the outcome, and the outcome check records it.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "observational",
+    "basis": "'The same 2026 survey' and 'a 2025 grey literature review of 518 first-hand accounts'"
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "Novices named learning as a reason. The team asks if the mode serves it.",
+      "inEvidence": "Survey answers about motives.",
+      "severity": "none",
+      "explanation": "The question leaves open if the mode causes learning, and asks how to find out.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "The setup and the answer speak of novices as a group and of a share.",
+      "inEvidence": "A group result for novices.",
+      "severity": "none",
+      "explanation": "No single novice receives a certain result.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "Novices 'named' these reasons in a survey.",
+      "inEvidence": "Novices come for learning and experimentation.",
+      "severity": "none",
+      "explanation": "The setup does not say that each novice always has this motive.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "No failure of a system is explained.",
+      "inEvidence": "No benchmark or corpus difference is in the claim.",
+      "severity": "none",
+      "explanation": "The question selects a measure and does not diagnose a fault.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "The motive of novices is applied to novices of one AI coding tool.",
+      "inEvidence": "The survey covers vibe coding and names no single tool.",
+      "severity": "none",
+      "explanation": "The group stays the same, and the finding is not moved to professionals.",
+      "suggestedFix": ""
+    }
+  ]
+}

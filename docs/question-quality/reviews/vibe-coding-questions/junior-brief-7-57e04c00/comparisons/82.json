@@ -1,0 +1,7 @@
+{
+  "questionKey": "B2DR64XkmGpD",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "Both objectives concern what a screen reader announces when an element has neither a role nor a name. The reviewer lists the sources of each, which is the mechanism behind the written prediction. The player states a result from given markup, so prediction fits, and the class \"search\" and the click handler mislead a player who does not know the mechanism.",
+  "flags": []
+}

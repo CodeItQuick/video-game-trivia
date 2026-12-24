@@ -1,0 +1,40 @@
+{
+  "questionKey": "ZUqEO0m8ta/S",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Three app parts work alone, but after the join the payment part refuses every cart. What went wrong, most probably?",
+  "inferredObjective": "The player recognizes an integration failure: parts built apart with no agreed data format fail at the boundary although each passes its own tests.",
+  "givenInformation": [
+    "Three students each build one part: catalog, cart or payment.",
+    "All use the same AI tool.",
+    "Each part passes its own tests.",
+    "After the join, the payment part rejects each cart."
+  ],
+  "explanationOnly": [
+    "The hackathon as the place of the work."
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "Each part is correct by its own tests, and every cart fails at the boundary. That pattern points to a cart format that the two builders never agreed.",
+  "confidence": 0.94,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    { "text": "Separate AI sessions choose different data formats when nobody gives them a shared one.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The own tests of a part use the data format that its builder assumed.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The question asks why the team did not find the fault earlier.", "answer": "C", "removedByText": true, "resolvedBy": "The question asks for the cause of the rejected carts, not for the cause of the late discovery." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The payment builder did not know the shape of the cart data, so the AI tool invented one that does not match.", "assumptions": ["The students agreed no format for the cart."], "contradictsScenario": false, "standing": "defensible", "reason": "It explains both facts: the parts pass alone, and all carts fail after the join.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Experienced programmers define an interface before they split the work.", "assumptions": ["The missing skill is the interface design."], "contradictsScenario": false, "standing": "wrong", "reason": "Skilled people meet the same failure when they do not talk, and the working parts give no sign of low skill.", "resolvedBy": "" },
+    { "answer": "C", "argument": "More tests of the payment part can include the real cart and show the mismatch.", "assumptions": ["The added tests use data from the other part."], "contradictsScenario": false, "standing": "wrong", "reason": "More tests \"for each part\" repeat the wrong format of its builder. A test also finds a mismatch and does not cause it.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Payment code is hard, and the payment part is the one that gives the error.", "assumptions": ["The payment logic itself is wrong."], "contradictsScenario": true, "standing": "wrong", "reason": "The payment part passes its own tests, so the evidence points to its input and not to its logic.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [
+    { "word": "most likely", "decidedBy": "The fit with the evidence: the parts pass alone and every cart fails after the join", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [],
+  "verdict": "keep"
+}

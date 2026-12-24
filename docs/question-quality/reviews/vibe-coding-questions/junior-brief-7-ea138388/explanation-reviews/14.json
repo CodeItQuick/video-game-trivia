@@ -1,0 +1,15 @@
+{
+  "explanationKey": "2t5ukgnrlOlQ",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "a",
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"If the programmer requests each one, the programmer decides when to listen\" supports the setting that offers a suggestion on request.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It treats the displayed complaint and the displayed settings: speech that is shorter or faster, and a more accurate model. It names no letter or position.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It names the cause, \"how often suggestions arrive\", and says how a request removes it while \"the assistant stays available\".", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "The shorter form is the strongest wrong answer, because it cuts the amount of speech. \"Shorter or faster speech still starts at almost each pause\" says why it does not solve the complaint.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The studies support only the barrier. \"The setting is practical advice\" marks the setting as the conclusion of the author.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It gives the year and the population: \"In 2025 studies, blind and low-vision programmers\". The sample sizes do not change the use of the answer, because the advice ends with a trial by the colleague.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns to ask about this barrier and to \"let the colleague try\" suggestions on request.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup already says that a suggestion starts \"at almost each pause\" and that the colleague works faster with the assistant. The explanation adds no fact of the scenario.", "suggestedFix": "" }
+  ]
+}

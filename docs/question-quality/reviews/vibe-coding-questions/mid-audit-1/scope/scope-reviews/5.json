@@ -1,0 +1,100 @@
+{
+  "questionKey": "xoOvzzqpBPXf",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Marketing and sales staff who checked \"AI-generated data analyses\".",
+      "inEvidence": "\"Marketing and sales professionals\" in a 2025 survey study. The claim names the artifact as \"AI-generated code\".",
+      "standing": "wider",
+      "explanation": "The people agree. The artifact does not: the claim speaks of \"AI-generated code\", and neither the claim nor the boundary says that the staff checked data analyses. The missing fact is what the study showed to its participants.",
+      "suggestedFix": "Write \"checked AI-generated code\" in the setup, or add to the claim that the code in the study was a data analysis."
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "The staff knew that the AI often errs, and they had the task to find mistakes.",
+      "inEvidence": "\"Business users warned that the AI errs\" tried to verify the output.",
+      "standing": "match",
+      "explanation": "\"Were told the AI often errs\" is the warning in the claim, and \"asked to find mistakes\" is the verification task.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "How well the staff found the mistakes.",
+      "inEvidence": "The users \"still missed critical flaws\".",
+      "standing": "match",
+      "explanation": "Both are about the detection of flaws, and the correct answer repeats the words of the claim.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "The warning did not prevent missed flaws.",
+      "inEvidence": "Users who had the warning \"still missed critical flaws\".",
+      "standing": "match",
+      "explanation": "Both say that detection failed in spite of the warning.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "No limit is given beyond the group and the task.",
+      "inEvidence": "One survey study of marketing and sales professionals, and reformatting \"helped only partly\".",
+      "standing": "match",
+      "explanation": "The setup names the group that was studied. The partial help from reformatting does not change the answer.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "A past result, \"Missed critical flaws\", with no rate and no \"all\".",
+      "inEvidence": "Moderate grade, with \"consistent results\" for beginners in 2024 and 2025.",
+      "standing": "match",
+      "explanation": "The question reports what one group did, and it makes no stronger promise than the claim.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "observational",
+    "basis": "\"A 2025 survey study of marketing and sales professionals\""
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The staff missed flaws. No reason is given.",
+      "inEvidence": "The survey study found that business users missed critical flaws.",
+      "severity": "none",
+      "explanation": "The question asks \"How well\" and does not say why the flaws were missed.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "\"They\" are the staff in the study as a group.",
+      "inEvidence": "The result is about business users as a group.",
+      "severity": "none",
+      "explanation": "No single person is described or predicted.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "The staff \"Missed critical flaws\".",
+      "inEvidence": "The users \"still missed critical flaws\".",
+      "severity": "none",
+      "explanation": "The answer does not say that each person missed each flaw, so it is as strong as the claim.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "No failure of a system is explained.",
+      "inEvidence": "The study is about people who verify output, not about a benchmark difference.",
+      "severity": "none",
+      "explanation": "The question gives no reason for a specific failure.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "The result is stated for marketing and sales staff.",
+      "inEvidence": "The study had marketing and sales professionals.",
+      "severity": "none",
+      "explanation": "The setup keeps the same occupational group and does not extend it to developers or to all users.",
+      "suggestedFix": ""
+    }
+  ]
+}

@@ -1,0 +1,97 @@
+{
+  "questionKey": "qGnkYgzoUKHp",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "The builders of seven studied sessions, and a team that measured its own sessions.",
+      "inEvidence": "7 live-streamed sessions with 254 prompts.",
+      "standing": "match",
+      "explanation": "The study is described as 'seven vibe coding sessions'. The calculation uses the team's own 24 percent and not the study's figure.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "Vibe coding sessions with waiting time, where the new model halves the wait and the other work stays the same.",
+      "inEvidence": "Vibe coding sessions in which the builder waits for the model.",
+      "standing": "match",
+      "explanation": "The faster model is an added scenario detail, and the setup fixes its effect with 'half the time' and 'The rest of the work does not change'.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The share of session time that is spent on the wait for the model.",
+      "inEvidence": "'over 20 percent of session time waiting for the model'.",
+      "standing": "match",
+      "explanation": "Both use the share of session time. The session length follows from that share by arithmetic: half of 24 percent is 12 percent.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "A shorter wait shortens the session by the part of the wait that is removed.",
+      "inEvidence": "The wait is a part of the session time.",
+      "standing": "match",
+      "explanation": "The wait is a component of the total. Its reduction lowers the total when the rest is constant, as the setup states.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The year and the sample of seven sessions are in the setup.",
+      "inEvidence": "'Small sample, and the tools are those streamers chose in 2025'.",
+      "standing": "match",
+      "explanation": "The small sample is visible, and the team's own measurement removes the dependence on the tools of 2025.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "How much shorter 'do you expect' a session to become, with 'about 12 percent'.",
+      "inEvidence": "Grade moderate, one small study.",
+      "standing": "match",
+      "explanation": "The question asks for an expected and approximate value under given assumptions.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": { "kind": "observational", "basis": "'One 2025 grounded-theory study of 7 live-streamed sessions and 254 prompts'" },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "A model that answers in half the time makes the session about 12 percent shorter.",
+      "inEvidence": "An observed share of waiting time. The study did not test a faster model.",
+      "severity": "none",
+      "explanation": "The prediction does not come from a correlation. It is arithmetic on a part of the total, with the effect on the wait and the constant remainder given in the setup.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "The team uses 24 percent, which it measured itself.",
+      "inEvidence": "More than 20 percent across the studied builders.",
+      "severity": "none",
+      "explanation": "The study's average is not imposed on the team.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "The player gives the reduction that is to be expected.",
+      "inEvidence": "A measured share of time.",
+      "severity": "none",
+      "explanation": "'Do you expect' and 'about' keep the answer an estimate.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The question has no failed task.",
+      "inEvidence": "The study is not a benchmark of failures.",
+      "severity": "none",
+      "explanation": "The subject is session time, so no failure is explained.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "The study result is given for its seven sessions, and the team has its own data.",
+      "inEvidence": "Seven sessions of streamers with tools they chose in 2025.",
+      "severity": "none",
+      "explanation": "The setup does not extend the 20 percent to all builders, and the answer does not depend on it.",
+      "suggestedFix": ""
+    }
+  ]
+}

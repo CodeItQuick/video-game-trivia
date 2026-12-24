@@ -1,0 +1,41 @@
+{
+  "questionKey": "i5cFrCsw1id6",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A top model does small coding tasks almost without fail. It now builds a complete web app alone in one run. What will a test of each user workflow show?",
+  "inferredObjective": "The player knows that success on small tasks does not carry over to a whole app, and expects a first version that works in part.",
+  "givenInformation": [
+    "The model is one of the strongest of 2026.",
+    "It solves nearly all small coding tasks that you give it.",
+    "It gets the specification of a whole web app and builds it in one run with no help.",
+    "You test each user workflow, such as sign-up or checkout."
+  ],
+  "explanationOnly": [
+    "Scores of models on benchmarks that build whole web apps."
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "A whole app has many connected steps, and a small error rate adds up across them. Strong models usually produce an app that starts, with some workflows that fail.",
+  "confidence": 0.88,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    { "text": "Strong models of 2026 still fail a clear share of workflows when they build a whole app in one run.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The app has several workflows that are connected, and is not a trivial app.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The question asks for the main weakness of generated code in general.", "answer": "D", "removedByText": true, "resolvedBy": "The setup says that you test each user workflow, so the result is a result of those tests." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Small faults collect across data, login and payment steps, so some workflows break while the app runs.", "assumptions": ["Errors collect with the size of the build."], "contradictsScenario": false, "standing": "defensible", "reason": "It matches the known drop from small tasks to whole apps, and the tests in the setup can show it.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Models give priority to function, and a specification often says little about the look.", "assumptions": ["All workflows pass at the first try."], "contradictsScenario": false, "standing": "wrong", "reason": "Generated pages usually look finished, and the faults hide in the behavior behind them.", "resolvedBy": "" },
+    { "answer": "C", "argument": "One wrong setting or dependency stops the whole app, and nobody helped the model.", "assumptions": ["The model did not start the app during the build."], "contradictsScenario": false, "standing": "edge-case", "reason": "This happens with weak models or a broken environment. The setup describes one of the strongest models.", "resolvedBy": "" },
+    { "answer": "D", "argument": "The model is excellent at code, so the function is correct, and the cost appears later in maintenance.", "assumptions": ["Success on small tasks carries over to the whole app."], "contradictsScenario": false, "standing": "wrong", "reason": "Success on separate small tasks does not include the connections between parts, so a full pass in one run is less likely.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [
+    { "word": "most likely", "decidedBy": "The usual outcome when a strong model builds a whole app in one run", "isStated": true, "changesAnswer": false, "resolvedBy": "" },
+    { "word": "strongest", "decidedBy": "The general coding ability of the model in 2026", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [],
+  "verdict": "keep"
+}

@@ -1,0 +1,47 @@
+{
+  "questionKey": "BkYHJ5pE6iQ8",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "You pick a web framework for a small backend that a model writes in one try. Which mix of popularity and route style gives the best chance that the functional tests pass?",
+  "inferredObjective": "The player knows that models write better code for frameworks that are common in their training data, and that explicit routes in code are easier for a model than routes from a file convention.",
+  "givenInformation": [
+    "The backend is small and comes from one prompt.",
+    "Functional tests judge the result.",
+    "A route connects a web address to a function.",
+    "The frameworks differ in popularity and in how they define routes."
+  ],
+  "explanationOnly": [],
+  "selectedAnswer": "D",
+  "selectedReason": "A popular framework appears more often in the training data. Routes that are listed in code are visible in one place, but routes from file names need the exact file layout, which a model can get wrong without an error message.",
+  "confidence": 0.85,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    { "text": "Models write more correct code for popular frameworks.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "With equal popularity, models make fewer errors with routes that are listed in code than with routes from file names.", "kind": "missing", "changesAnswer": true, "resolvedBy": "A fact in the setup that shows the effect of route style, for example that the generated backends often failed because a file had the wrong name or place." },
+    { "text": "The two popular frameworks are about equally popular.", "kind": "missing", "changesAnswer": true, "resolvedBy": "A statement that the two popular frameworks are equally common in public code." }
+  ],
+  "otherReadings": [
+    { "reading": "Less route code means fewer places for an error, so a framework that makes the routes itself is safer.", "answer": "A", "removedByText": false, "resolvedBy": "A fact in the setup about how models fail with file name conventions." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Some of the most used web frameworks create routes from file names, and models saw a very large number of examples. The framework also writes the route table, so the model cannot forget an entry.", "assumptions": ["The model knows the file convention of the correct version well."], "contradictsScenario": false, "standing": "edge-case", "reason": "It wins when this framework is much more common in the training data than the other popular one. The setup does not suggest that, but it also does not exclude it.", "resolvedBy": "A statement that both popular frameworks are equally common, plus the effect of the route style." },
+    { "answer": "B", "argument": "The convention does the route work, so the model must know little about the framework.", "assumptions": ["The model guesses the convention correctly."], "contradictsScenario": false, "standing": "wrong", "reason": "A little-known framework gives the model few examples, and a hidden convention is what it then guesses wrong.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Explicit routes look similar in most frameworks, so the model can transfer the pattern to a framework that it hardly knows.", "assumptions": ["The rest of the framework is also similar to a known one."], "contradictsScenario": false, "standing": "wrong", "reason": "The model still invents functions of a framework with few examples. The popular framework with the same style removes that risk.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Many examples and explicit routes both lower the risk: the model knows the interface, and each address is in the code that it writes.", "assumptions": ["Explicit routes are easier for a model than a file convention."], "contradictsScenario": false, "standing": "defensible", "reason": "It has the known advantage of popularity and the plausible advantage of visible routes.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [
+    { "word": "most likely", "decidedBy": "The rate at which generated backends pass functional tests for each kind of framework.", "isStated": false, "changesAnswer": true, "resolvedBy": "A measured or described effect of the route style on that rate." }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "setup",
+      "category": "sufficient-information",
+      "severity": "major",
+      "explanation": "The choice between \"a popular one that creates routes from file names\" and \"a popular one that lists each route in code\" depends on how the route style changes the pass rate. The setup only defines a route. A player who knows web work also knows very popular frameworks with routes from file names that models use well, so this player must guess.",
+      "recommendation": "Add one fact to the setup that shows the weakness, for example that the model often puts a file in the wrong place, and say that the popular frameworks are equally common."
+    }
+  ],
+  "verdict": "reword"
+}

@@ -1,0 +1,35 @@
+{
+  "questionKey": "28iJX85zmnfi",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "The number of accessibility faults is six before and six after an AI correction. How do you find out if the correction truly changed nothing?",
+  "inferredObjective": "The player knows that an equal count can hide corrected faults and new faults, and compares the items and not the totals.",
+  "givenInformation": [
+    "The first scan finds six faults",
+    "The model is asked to make the screen accessible",
+    "The same scan finds six faults in the new version",
+    "The colleague concludes that the request changed nothing"
+  ],
+  "explanationOnly": [],
+  "selectedAnswer": "A",
+  "selectedReason": "The colleague infers no change from equal totals. A list of the faults side by side shows if they are the same six, or if the model corrected some and added others.",
+  "confidence": 0.98,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "The scan reports each fault and not only a total", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The colleague means that the request had no useful effect, so a better request is the next step", "answer": "C", "removedByText": true, "resolvedBy": "The question asks for a check of the statement about this request, not for an improvement" }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Six and six can be different faults, and only the items show it.", "assumptions": ["The scan lists the faults"], "contradictsScenario": false, "standing": "defensible", "reason": "It examines directly if something changed between the two versions.", "resolvedBy": "" },
+    { "answer": "B", "argument": "A second scan excludes an error of the tool in the second count.", "assumptions": ["The scan gives unstable results"], "contradictsScenario": false, "standing": "wrong", "reason": "A repeated total of six does not show which faults they are.", "resolvedBy": "" },
+    { "answer": "C", "argument": "If a detailed request lowers the count, the first request was too vague.", "assumptions": ["The aim is a better result"], "contradictsScenario": false, "standing": "wrong", "reason": "It makes a third version and leaves the effect of the first request unknown.", "resolvedBy": "" },
+    { "answer": "D", "argument": "The model made the changes, so it can list them quickly.", "assumptions": ["The model reports its own changes correctly"], "contradictsScenario": false, "standing": "wrong", "reason": "A model can claim corrections that it did not make, so its list is a claim and not a check.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [],
+  "verdict": "keep"
+}

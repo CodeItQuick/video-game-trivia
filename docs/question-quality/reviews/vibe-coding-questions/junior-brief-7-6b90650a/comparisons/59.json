@@ -1,0 +1,9 @@
+{
+  "questionKey": "VKdxY/5su7Qp",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "A fault of the specification needs an edit of the prompt, and a fault of the implementation needs an edit of the code. Both objectives ask the player to separate these two.",
+  "flags": [
+    { "kind": "no-knowledge", "explanation": "The setup names the source of each fault: \"The prompt asks for the highest average first, but the program shows the lowest first\" and \"The prompt does not mention missed tests\". The question asks for the edit that \"fits the source\", so a careful reader matches the words.", "suggestedFix": "Show the text of the prompt and the output of the program, and remove the sentences that say what the prompt asks and does not mention. Then the player must find the source." }
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "questionKey": "kv0fGAjN6SPR",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A survey measured happiness with speed, but the company claims confidence in the apps. Which added survey question shows if that claim is true?",
+  "inferredObjective": "The player separates satisfaction with speed from trust in the software, and picks a question that measures trust.",
+  "givenInformation": [
+    "The survey asked only about happiness with the speed of work.",
+    "Almost all of the 300 people said yes.",
+    "The company claims that vibe coders have confidence in the apps that they make."
+  ],
+  "explanationOnly": [
+    "The number of people in the survey."
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "A person who has confidence in an app does not expect it to break when it changes. The other questions ask about loyalty to the tool, completeness and appearance.",
+  "confidence": 0.93,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    { "text": "Confidence in an app means trust that it works and continues to work.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "A \"no\" to answer B is a sign of confidence.", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" },
+    { "text": "The survey can ask the same people one more question.", "kind": "stated", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "\"Confidence\" means that the person is content with what the tool delivered.", "answer": "C", "removedByText": true, "resolvedBy": "The setup already contrasts being \"happy\" with having \"confidence in the apps\", so contentment is not what the claim is about." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "People return to a tool whose results they trust, so a plan to use it again hints at confidence.", "assumptions": ["Trust in the apps is the reason to return."], "contradictsScenario": false, "standing": "wrong", "reason": "Speed alone can bring people back, and the survey already shows that they like the speed.", "resolvedBy": "" },
+    { "answer": "B", "argument": "It asks for an expectation about the reliability of the app, which is what confidence is.", "assumptions": ["Fear of new faults shows low confidence."], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only question about trust in how the app behaves, and its answer can contradict the claim.", "resolvedBy": "" },
+    { "answer": "C", "argument": "An app with every requested feature did what the person wanted, so the person can rely on it.", "assumptions": ["A feature that is present also works reliably."], "contradictsScenario": false, "standing": "wrong", "reason": "A person can see each feature on the screen and still not trust the code behind it.", "resolvedBy": "" },
+    { "answer": "D", "argument": "A match with what the person imagined shows that the tool understood the request.", "assumptions": ["Appearance stands for quality."], "contradictsScenario": false, "standing": "wrong", "reason": "The look of an app says nothing about trust in its function.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [
+    { "word": "best", "decidedBy": "How directly the question measures confidence in the app.", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "answer B",
+      "category": "one-defensible-answer",
+      "severity": "minor",
+      "explanation": "\"Do you expect new faults when you change the app?\" measures confidence in later changes. The claim is about confidence in the apps as they are, so the fit is close but not exact. No other answer comes nearer, so the choice does not change.",
+      "recommendation": "Let answer B ask about faults in the use of the app, not only after a change."
+    }
+  ],
+  "verdict": "keep"
+}

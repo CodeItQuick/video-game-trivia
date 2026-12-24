@@ -1,0 +1,47 @@
+{
+  "questionKey": "TFW+ha7/Z823",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A salon owner who cannot program asked for a whole app in one sentence five times, and each result broke somewhere else. The question asks what the owner must request next.",
+  "inferredObjective": "The player knows to replace one request for a whole app with a small first piece that the person can check.",
+  "givenInformation": [
+    "The owner has no programming background.",
+    "The same one-sentence request for a whole app was sent five times.",
+    "Each returned app fails, and each fails in a different place."
+  ],
+  "explanationOnly": [
+    "The product name ChatGPT does not change the answer."
+  ],
+  "selectedAnswer": "D",
+  "selectedReason": "Failures that move from place to place show that the request is too large for one attempt. One form with two fields is small enough to work, and the owner can check it without programming knowledge.",
+  "confidence": 0.88,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    { "text": "The size of the request, and not a poor description alone, causes the moving failures.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The owner can continue with more small requests after the first one works.", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The request is too vague, so the model guesses different functions each time.", "answer": "A", "removedByText": true, "resolvedBy": "The setup says that the apps fail, not that they have the wrong functions." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The first request said almost nothing. A complete list removes the guesses of the model about what the salon needs.", "assumptions": ["The apps fail because functions were not described."], "contradictsScenario": false, "standing": "wrong", "reason": "The list makes the single request larger, so more parts can break at once, and the reported problem is breakage.", "resolvedBy": "" },
+    { "answer": "B", "argument": "A role can move the model toward more careful code.", "assumptions": ["A role instruction reduces defects much."], "contradictsScenario": false, "standing": "wrong", "reason": "'Without errors' is a wish. The size of the task and the ability of the owner to check it stay the same.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Tests before delivery can find the failures that the owner now finds.", "assumptions": ["The chat tool can run the full app and test it well."], "contradictsScenario": false, "standing": "edge-case", "reason": "It helps only where the tool really runs the app. The whole app is still built in one attempt, and the owner cannot judge the tests.", "resolvedBy": "" },
+    { "answer": "D", "argument": "It gives one small result that works or does not work, and the owner can add the next part to it.", "assumptions": ["Small steps are more reliable than one request for a whole app."], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only request that makes the task smaller, which fits failures in a different place each time.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [
+    { "word": "most likely", "decidedBy": "The pattern of the failures: a different place in each of five attempts at the whole app.", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "answers",
+      "category": "guess-resistance",
+      "severity": "minor",
+      "explanation": "Answers A, B and C all repeat 'build the booking app', and only answer D asks for something else. The difference is in the content and is the tested idea, but it makes D stand apart a little.",
+      "recommendation": "Give one wrong answer a different object, for example a request for only the design of the pages."
+    }
+  ],
+  "verdict": "keep"
+}

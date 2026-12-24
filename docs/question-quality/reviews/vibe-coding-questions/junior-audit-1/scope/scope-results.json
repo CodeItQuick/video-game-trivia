@@ -1,0 +1,171 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "junior.ts",
+  "promptVersion": "evidence-scope-brief-2",
+  "withoutClaim": [],
+  "results": [
+    {
+      "position": 4,
+      "questionKey": "poL2dNpNPuW8",
+      "claimIds": [
+        "vibe_coding-09"
+      ],
+      "design": {
+        "kind": "observational",
+        "basis": "'A multivocal review of 28 peer-reviewed and 19 grey sources' and 'a 2026 mixed-methods study of 85 surveyed users and 39 interviews'"
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 26,
+      "questionKey": "4rQLZFclI47v",
+      "claimIds": [
+        "vibe_coding-77"
+      ],
+      "design": {
+        "kind": "observational",
+        "basis": "'84 percent of ChatGPT-built sites from 88 developers had violations' and 'three generative website builders tested with a screen reader'. The text describes measured artifacts and names no assigned conditions"
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 30,
+      "questionKey": "6j0tzT0t3m/n",
+      "claimIds": [
+        "vibe_coding-69"
+      ],
+      "design": {
+        "kind": "benchmark",
+        "basis": "'Function-level benchmarks: nine code models in 2024, three reasoning models on HumanEval-XL in 2026, and a 2026 Verilog benchmark'"
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 31,
+      "questionKey": "P9SJoldGZ2JI",
+      "claimIds": [
+        "vibe_coding-95"
+      ],
+      "design": {
+        "kind": "mixed",
+        "basis": "'CS achievement correlated at r = .39' in a 'preregistered 2026 study of 100 tertiary students' is observational, and 'rewrote 164 HumanEval prompts at CEFR levels across several models' is a benchmark"
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 40,
+      "questionKey": "aJBRCAf4+nfX",
+      "claimIds": [
+        "vibe_coding-88"
+      ],
+      "design": {
+        "kind": "observational",
+        "basis": "'beginners kept extending a failing prompt' and '120 beginning coders with a code model of 2023, whose prompting did not improve during the study'. The text reports observed behavior and names no assigned conditions"
+      },
+      "passes": false,
+      "flags": [
+        {
+          "aspect": "limits",
+          "inQuestion": "Gives no date and no model.",
+          "inEvidence": "The result about the fresh prompt comes from a code model of 2023. The 2026 study reports that students clarified their intent, not that a fresh prompt worked better.",
+          "standing": "wider",
+          "explanation": "A player can take the advantage of a fresh prompt as a fact about current assistants, and the boundary supports it only for a 2023 model.",
+          "suggestedFix": "Start the setup with 'In a study with a 2023 code model, beginning coders kept adding to a prompt that produced wrong code.'"
+        },
+        {
+          "aspect": "certainty",
+          "inQuestion": "A fresh prompt 'would often have worked better'.",
+          "inEvidence": "'even when a fresh one would have worked better', with no frequency.",
+          "standing": "wider",
+          "explanation": "'Even when' says that such cases existed. It does not say that they were frequent. A rate of cases in which a fresh prompt won is the missing fact.",
+          "suggestedFix": "Remove 'often': 'They did this even when another approach would have worked better. Which one?'"
+        }
+      ],
+      "overstated": [],
+      "notes": [
+        {
+          "kind": "likelihood",
+          "inQuestion": "The fresh prompt 'often' works better.",
+          "inEvidence": "Cases existed in which a fresh prompt was better, with no count.",
+          "severity": "minor",
+          "explanation": "'Often' adds a frequency that the claim does not give. The lesson for the player stays the same: consider a fresh prompt when additions fail. The answer also stays correct without the word.",
+          "suggestedFix": "Remove 'often' and ask about the cases in which another approach would have worked better."
+        },
+        {
+          "kind": "generalization",
+          "inQuestion": "Names no model or period.",
+          "inEvidence": "One code model of 2023 for the result about the fresh prompt.",
+          "severity": "minor",
+          "explanation": "The setup keeps the group of beginners but drops the single older model. A player would still try the same low-cost step, so the practical effect is small.",
+          "suggestedFix": "Name the 2023 code model in the setup."
+        }
+      ]
+    },
+    {
+      "position": 45,
+      "questionKey": "AQpKQhfrJ4cc",
+      "claimIds": [
+        "vibe_coding-102"
+      ],
+      "design": {
+        "kind": "mixed",
+        "basis": "'a 2024 formative study of 16 developers' is observational, and 'a 2025 controlled study of 20 novice developers' is experimental"
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 57,
+      "questionKey": "LL0F44fY0dWP",
+      "claimIds": [
+        "vibe_coding-46"
+      ],
+      "design": {
+        "kind": "observational",
+        "basis": "'11,579 Cursor and GitHub Copilot sessions from 899 developers committed to public repositories' and 'a 2025 grey literature review'"
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 99,
+      "questionKey": "26SuteomwC7l",
+      "claimIds": [
+        "vibe_coding-51"
+      ],
+      "design": {
+        "kind": "observational",
+        "basis": "'Interviews with 22 product team members in 2025, and a 2026 mixed-methods study of 85 surveyed users'"
+      },
+      "passes": false,
+      "flags": [
+        {
+          "aspect": "conditions",
+          "inQuestion": "The team members build a part of 'a product' by vibe coding. No stage of the work is named.",
+          "inEvidence": "'early front-end prototypes and rarely for production'.",
+          "standing": "wider",
+          "explanation": "The finding holds for early prototypes. 'Which part of a product they build' includes the front end that ships, and the claim says that production use is rare.",
+          "suggestedFix": "Change the setup to 'Product team members in 2025 described which part of an early prototype they build by vibe coding.'"
+        }
+      ],
+      "overstated": [],
+      "notes": []
+    }
+  ]
+}

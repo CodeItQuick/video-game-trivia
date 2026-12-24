@@ -1,0 +1,247 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "junior.ts",
+  "seed": "1798115088682",
+  "questions": [
+    {
+      "position": 1,
+      "questionKey": "16ESCuCubLU+",
+      "setup": "In vibe coding, a person builds software from prompts and does not edit the code. A workshop teaches this to office staff. The manager wants to delete the lessons on programming basics, because the AI writes the code. You look at a study that tested students in vibe coding.",
+      "question": "Which result of the study is the strongest argument against the plan of the manager?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Students with better computer science results built better software"
+        },
+        {
+          "label": "B",
+          "text": "Students with better writing skills built better software"
+        },
+        {
+          "label": "C",
+          "text": "Students with better general reasoning skills built better software"
+        },
+        {
+          "label": "D",
+          "text": "Students with more AI experience built better software"
+        }
+      ]
+    },
+    {
+      "position": 2,
+      "questionKey": "y0tAour74mEQ",
+      "setup": "You take over a web shop that a colleague built from prompts. The colleague checked the shop as most such builders do: by using it. The colleague opened each page, logged in and bought a product. Nobody read the code.",
+      "question": "Which fault did the check of your colleague most likely miss?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The database stores passwords as readable text"
+        },
+        {
+          "label": "B",
+          "text": "The payment page stops with an error"
+        },
+        {
+          "label": "C",
+          "text": "The product page shows no prices"
+        },
+        {
+          "label": "D",
+          "text": "The login page rejects correct passwords"
+        }
+      ]
+    },
+    {
+      "position": 3,
+      "questionKey": "z4zK96cq5/oa",
+      "setup": "Beginners build web pages with an AI chat tool in your workshop. You are the only helper, and several people raise their hands. You want to help first the person who is most likely to give up on the tool.",
+      "question": "Whom do you help first?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Someone with few errors, but four useless replies in a row"
+        },
+        {
+          "label": "B",
+          "text": "Someone with a useless first reply, but a useful second one"
+        },
+        {
+          "label": "C",
+          "text": "Someone with slow replies, but useful code in each one"
+        },
+        {
+          "label": "D",
+          "text": "Someone with many errors, but one fixed by each reply"
+        }
+      ]
+    },
+    {
+      "position": 5,
+      "questionKey": "/uC85iePiZnu",
+      "setup": "An AI agent wrote a script that copies software records from 40 universities into a catalog each night. For three weeks, each run reached all 40 universities and ended without an error. One university now reports that its 25 records never appeared. They are not in the catalog database.",
+      "question": "What is the most likely cause of the missing records?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The script skips records that it cannot read"
+        },
+        {
+          "label": "B",
+          "text": "The script crashes when it reads these records"
+        },
+        {
+          "label": "C",
+          "text": "The website of the university was offline"
+        },
+        {
+          "label": "D",
+          "text": "The catalog page shows an old copy"
+        }
+      ]
+    },
+    {
+      "position": 6,
+      "questionKey": "SrgvG8zp2c2G",
+      "setup": "An AI tool writes a function of three lines with the name \"average\". The function returns the middle value. A beginner reads it and says: \"It returns the average.\" Last week, a classmate wrote the same three lines with the same wrong name. The beginner saw that fault at once.",
+      "question": "What is the most likely cause of the mistake with the AI function?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The beginner does not know what a middle value is"
+        },
+        {
+          "label": "B",
+          "text": "The wrong name hides what the three lines do"
+        },
+        {
+          "label": "C",
+          "text": "The beginner checks code from an AI tool less carefully"
+        },
+        {
+          "label": "D",
+          "text": "The three lines are too difficult for a beginner"
+        }
+      ]
+    },
+    {
+      "position": 7,
+      "questionKey": "1g7RcpRbwJXq",
+      "setup": "You read the log of your last session with an AI coding tool. You look for prompts that ask again for something that you already asked for. An early prompt says: \"Make the menu close after a click.\"",
+      "question": "Which later prompt asks again for the same result?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Make the menu open after a click"
+        },
+        {
+          "label": "B",
+          "text": "Make the menu close after ten seconds"
+        },
+        {
+          "label": "C",
+          "text": "The menu closes too slowly after a click"
+        },
+        {
+          "label": "D",
+          "text": "The menu stays open when I choose an item"
+        }
+      ]
+    },
+    {
+      "position": 8,
+      "questionKey": "jGjToK9ha1Oq",
+      "setup": "A shop owner who cannot program built a booking app with an AI tool. It runs only on the laptop of the owner. The owner changes screens and adds features with prompts, without help. Customers will use the app for two years. The owner can pay a developer for ten days.",
+      "question": "Which work do you give to the developer?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Put the app online and plan its upkeep"
+        },
+        {
+          "label": "B",
+          "text": "Improve the screens before customers see them"
+        },
+        {
+          "label": "C",
+          "text": "Add the features that customers want most"
+        },
+        {
+          "label": "D",
+          "text": "Write better prompts for the next features"
+        }
+      ]
+    },
+    {
+      "position": 9,
+      "questionKey": "/tKBOBawkzYv",
+      "setup": "In a 2026 report, a clinician with little coding experience built an app that counts medical supplies. An AI tool wrote the code. The app met its eight requirements after about 13 hours. Your manager says: \"Then one of our nurses can build our new patient record system in a month.\"",
+      "question": "Which fact from the report weakens the conclusion of the manager most?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The builder worked in health care"
+        },
+        {
+          "label": "B",
+          "text": "The app did one small job"
+        },
+        {
+          "label": "C",
+          "text": "The app took about 13 hours"
+        },
+        {
+          "label": "D",
+          "text": "The builder had little coding experience"
+        }
+      ]
+    },
+    {
+      "position": 10,
+      "questionKey": "zku4Ipi9qw0W",
+      "setup": "A free AI tool builds apps from prompts. Its start page says: \"Learn programming by experiment.\" People who learn to program often sign up. People who do not program visit the page equally often, but few sign up. Those who do sign up soon finish an app.",
+      "question": "What is the most likely reason that so few people who do not program sign up?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "They do not hear about the tool"
+        },
+        {
+          "label": "B",
+          "text": "They want a product and not a lesson"
+        },
+        {
+          "label": "C",
+          "text": "They want a tool that costs less"
+        },
+        {
+          "label": "D",
+          "text": "They find the tool too difficult"
+        }
+      ]
+    },
+    {
+      "position": 11,
+      "questionKey": "w2kJzuYSTmqL",
+      "setup": "A baker who cannot program asks an AI chat tool: \"Make the order list better.\" Each reply gives code that runs, but never the list that the baker drew on paper. A developer sees the drawing and types: \"Group the orders by customer and hide closed orders.\" The first reply is correct.",
+      "question": "What most likely blocked the baker?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The code had errors that the baker did not see"
+        },
+        {
+          "label": "B",
+          "text": "The tool was not able to build the list"
+        },
+        {
+          "label": "C",
+          "text": "The baker lacked the words to describe the list"
+        },
+        {
+          "label": "D",
+          "text": "The baker had no clear idea of the list"
+        }
+      ]
+    }
+  ]
+}

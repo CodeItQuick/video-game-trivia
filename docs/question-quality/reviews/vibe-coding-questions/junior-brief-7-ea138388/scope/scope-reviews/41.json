@@ -1,0 +1,100 @@
+{
+  "questionKey": "grrgzFntooaT",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "A founder without coding experience who built an app with prompts.",
+      "inEvidence": "Builders of vibe-coded apps, with one case of a non-programmer who used Cursor.",
+      "standing": "match",
+      "explanation": "The founder is a non-programmer who builds by prompt, as in the 2025 case.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "Repairs by prompt alternate between two faults.",
+      "inEvidence": "Fixing a vibe-coded app by prompting alone is a roll of the dice.",
+      "standing": "match",
+      "explanation": "Repairs that remove one fault and return the other are an example of unreliable repair by prompt alone.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The founder must learn how the app stores and changes a booking.",
+      "inEvidence": "Debugging pulls the builder back into programming concepts and manual practice.",
+      "standing": "match",
+      "explanation": "How an app stores and changes data is a programming concept, applied to the booking app of the story.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Failed repairs lead to a need for technical understanding.",
+      "inEvidence": "Debugging \"pulls the builder back into programming concepts\".",
+      "standing": "match",
+      "explanation": "Both go from debugging trouble to programming knowledge.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "No limit is stated for models or for a full new generation.",
+      "inEvidence": "Models not named, and the sources are qualitative.",
+      "standing": "match",
+      "explanation": "A player learns to expect some technical learning when prompts keep failing. The missing model names do not change that use, and the evidence supports none of the wrong answers.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "\"What do these repairs most likely demand\".",
+      "inEvidence": "Moderate grade from a grounded-theory study, a framework analysis and a case.",
+      "standing": "match",
+      "explanation": "\"Most likely\" is no stronger than a moderate grade.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "observational",
+    "basis": "\"A 2025 grounded-theory study, a 2025 framework analysis of 8 hours of sessions, and a 2025 case of a non-programmer\"."
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The failed repairs demand new knowledge from the founder.",
+      "inEvidence": "Debugging pulls the builder back into programming concepts, seen in qualitative studies.",
+      "severity": "none",
+      "explanation": "\"Demand\" has the same sense as \"pulls the builder back\" in the claim, and the question does not promise that the knowledge repairs the app.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "One founder, with \"most likely\".",
+      "inEvidence": "A pattern in sessions and one case.",
+      "severity": "none",
+      "explanation": "The question asks for the most likely need of this founder, not a certain one.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "\"Most likely\" need after repeated failures.",
+      "inEvidence": "\"A roll of the dice\" for repair by prompt.",
+      "severity": "none",
+      "explanation": "The question does not say that prompts never repair a fault. In the story each one repaired a fault.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The question asks for the next need of the founder.",
+      "inEvidence": "Qualitative findings with no scores across tasks.",
+      "severity": "none",
+      "explanation": "No measured difference between systems is used to explain the two faults.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "A booking app and an unnamed AI tool.",
+      "inEvidence": "Several studies of vibe-coded apps, and a simulator built with Cursor.",
+      "severity": "none",
+      "explanation": "The claim is about vibe-coded apps in general and does not rest on one tool only.",
+      "suggestedFix": ""
+    }
+  ]
+}

@@ -1,0 +1,100 @@
+{
+  "questionKey": "6Su5UiFOzvEG",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "A web service that an AI model generated",
+      "inEvidence": "Generated service applications from Bolt and other platforms, on backend scenarios",
+      "standing": "match",
+      "explanation": "A generated web service is a member of the group that was put under load.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "The service passed its functional tests and then runs for days in production",
+      "inEvidence": "Applications that pass functional tests, in runs of 48 to 50 hours under sustained load",
+      "standing": "match",
+      "explanation": "Continuous operation after a passed test is common to both, and a slowdown that shows from day to day fits a run of two days.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "Memory that fills with old data, seen as slower replies",
+      "inEvidence": "Degradation under load, with memory that \"grew steadily\"",
+      "standing": "match",
+      "explanation": "The answer names growth of memory, which was measured. The claim gives no reply times, but it presents the growth as the form of the degradation, and the restart in the setup points to state in memory.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Longer operation means more memory in use and a worse service",
+      "inEvidence": "Applications \"degrade under sustained load\" as memory grows",
+      "standing": "match",
+      "explanation": "The course over time is the same: it gets worse while the service stays up.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The setup says that AI generated the service, and makes no comparison with human code",
+      "inEvidence": "Human-written implementations showed the same aging patterns",
+      "standing": "match",
+      "explanation": "A player learns what a passed functional test can miss. Nothing in the text says that generated code ages worse.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "The \"most likely\" cause",
+      "inEvidence": "Moderate grade, with growth in \"most\" combinations",
+      "standing": "match",
+      "explanation": "\"Most likely\" agrees with a result that held in most combinations and not in all.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "experimental",
+    "basis": "\"in 48- to 50-hour runs\" under \"sustained load\", which the researchers applied to application and environment combinations"
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "Old data in memory causes the slowdown",
+      "inEvidence": "Load runs in which the applications degraded and their memory grew",
+      "severity": "none",
+      "explanation": "The claim comes from controlled load runs and ties the degradation to memory growth. The question asks for the probable cause only.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "One service with a probable cause",
+      "inEvidence": "Most application and environment combinations",
+      "severity": "none",
+      "explanation": "The service already shows the pattern, and the answer is the most likely reason and not a sure one.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "The setup describes one service that slows down",
+      "inEvidence": "Growth in most combinations",
+      "severity": "none",
+      "explanation": "The question does not say that each generated service slows down.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The player explains a slowdown that a restart removes for a time",
+      "inEvidence": "Steady memory growth in long runs",
+      "severity": "none",
+      "explanation": "The effect of the restart in the setup carries the diagnosis, and the wording asks for the most likely cause.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "A service from an unnamed AI model, in production",
+      "inEvidence": "Several generation platforms, and human-written code with the same patterns",
+      "severity": "none",
+      "explanation": "The pattern was not limited to one tool, so the step to another generated service is small.",
+      "suggestedFix": ""
+    }
+  ]
+}

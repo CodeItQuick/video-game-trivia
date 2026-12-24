@@ -1,0 +1,7 @@
+{
+  "questionKey": "6Su5UiFOzvEG",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "Both objectives diagnose memory growth from a gradual slowdown that a restart removes. The author adds that functional tests did not show it, which the setup states and which does not change the task. The question asks for a cause, so diagnosis fits. The player must know what a restart clears and what a database keeps.",
+  "flags": []
+}

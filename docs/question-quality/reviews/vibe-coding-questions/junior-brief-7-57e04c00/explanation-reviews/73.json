@@ -1,0 +1,15 @@
+{
+  "explanationKey": "Ar/hWMPjMtR5",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "a",
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "The rule that it asks for \"makes a person observe the behavior of the code\", and that is what a run with a recorded result does.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "\"The diagnosis, the understanding and the validation\" match the three quoted messages in the setup. The second model, the list of risks and \"more input\" match the displayed wrong answers.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It first names the habit, \"no message shows that a person checked something\", and then says why an observation by a person corrects it.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A second model seems to be an independent check. The text admits that it \"can improve an answer\" and then says that it leaves \"the check with an AI\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The rule is argued from the logs and is not reported as tested. The study is credited only with the delegation of the three jobs, as the evidence says.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It names the tools, the period and the 899 developers with public repositories, and it warns that \"other developers can differ\".", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns that a person must run a change and see its behavior before a commit, and that one more AI answer does not replace this.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The three messages and the commit after the last answer are in the setup. The absence of a check by a person is read from those messages and is not a new event.", "suggestedFix": "" }
+  ]
+}

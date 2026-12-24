@@ -1,0 +1,37 @@
+{
+  "questionKey": "srfD/kh5XRmd",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A short prompt asks for student averages in descending order. Of four complaints about the results, which one comes from something that the prompt left open, and not from a programming error?",
+  "inferredObjective": "The player tells an unspecified rule in a prompt from a bug that breaks a rule that the prompt gave.",
+  "givenInformation": [
+    "The full text of the prompt",
+    "The program runs",
+    "A teacher reports four faults in the results"
+  ],
+  "explanationOnly": [],
+  "selectedAnswer": "D",
+  "selectedReason": "The prompt does not say if a missed test counts as zero or is left out. Code that averages only the tests taken obeys the prompt and still surprises the teacher. The other three break a plain average, a descending order or one line for each student.",
+  "confidence": 0.93,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    { "text": "The prompt gives no rule for missed tests", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "A score of 0 is a real score and belongs in an average", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The 0 in answer A stands for a missed test, so the prompt is silent about it as well", "answer": "A", "removedByText": true, "resolvedBy": "Answer A says \"a score of 0\", and answer D names the missed test apart" }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The prompt never says how to treat a zero, so the model had to choose.", "assumptions": ["A zero is possibly not a true score"], "contradictsScenario": false, "standing": "wrong", "reason": "\"Average test score\" includes each score. To drop a zero is a usual code error, such as a truth test on the number.", "resolvedBy": "" },
+    { "answer": "B", "argument": "The prompt does not say that the program must start from a clean list on each run.", "assumptions": ["Each run adds to stored data by design"], "contradictsScenario": false, "standing": "wrong", "reason": "The prompt asks for the average of each student, so duplicate rows break it. The code failed to clear or replace its stored data.", "resolvedBy": "" },
+    { "answer": "C", "argument": "The prompt does not say that the scores are numbers, so a text sort is possible.", "assumptions": ["\"Highest first\" can mean alphabetical order"], "contradictsScenario": true, "standing": "wrong", "reason": "\"Highest first\" for scores means numeric order, so 9 above 85 is a sort error in the code.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Two rules for an absent test are reasonable, and the learner named neither.", "assumptions": ["The program averaged only the tests that the student took"], "contradictsScenario": false, "standing": "defensible", "reason": "The code can follow the prompt fully and still give this result, which is not so for the other three.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [
+    { "word": "most likely", "decidedBy": "If code that obeys each word of the prompt can still give the fault", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [],
+  "verdict": "keep"
+}

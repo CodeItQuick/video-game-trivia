@@ -1,0 +1,15 @@
+{
+  "explanationKey": "WlNwmgpxQGUq",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "b",
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"experience possibly explains both the plans and the good results\" is the argument for the marked fact about programming experience.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The forced plan, the struggling students, the shared assistant, the exceptions and the fewer prompts all appear in the setup or the answers. The groups of 50 and 52 students are presented as research with their own years.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It names the mechanism: \"A forced plan gives no experience, so the struggling students possibly stay where they are.\"", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A player who saw the struggling planners as counterexamples reads \"A few exceptions do not remove a difference between groups.\"", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The role of experience is marked as a possibility with \"possibly\", and the findings carry a year and a group. \"a plan marks the students who succeed, and not that a plan makes them succeed\" stays inside the claim, which reports only a link.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "The small groups, the years and the eighth graders are stated. The omitted novice and log studies do not change how a player uses the answer.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The last sentence gives the action: \"A plan is still cheap to try, but measure the result.\"", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The link between experience and plans is the content of the marked answer, which the question asks the player to accept as true. No other scenario fact is new.", "suggestedFix": "" }
+  ]
+}

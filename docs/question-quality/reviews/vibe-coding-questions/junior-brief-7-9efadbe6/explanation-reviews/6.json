@@ -1,0 +1,15 @@
+{
+  "explanationKey": "oupmc20yeciw",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "b",
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"the cause must change with the author, and too much trust in the tool does\" supports the marked answer directly.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The mixed order, the two authors, the tired reader, the belief in names and the few commands all appear in the setup or the answers.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It gives the diagnostic rule: the result differs by author, so only a cause that differs by author can explain it.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "\"Belief in names and too few commands also harm the reading of both groups\" tells a player who picked belief in names why it cannot produce a difference between the groups.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The study is credited only with the 32.5 percent and with automation bias as \"one of the causes\", as in the evidence. The text does not say that the study compared classmates with an AI tool, and the advice follows as a conclusion with \"So\".", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "\"In a 2025 study, 32 beginners\" and \"160 cases\" give the year, the population and the small size.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "\"ask a beginner to follow the code with real numbers, also when an AI tool wrote it\" is a practice that a mentor can use.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "\"The functions are alike, and only the author differs\" sums up the setup, which gives short functions, the same basic commands and a wrong name in each. The mixed order is also in the setup.", "suggestedFix": "" }
+  ]
+}

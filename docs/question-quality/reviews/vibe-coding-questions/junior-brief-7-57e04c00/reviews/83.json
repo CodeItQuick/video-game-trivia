@@ -1,0 +1,39 @@
+{
+  "questionKey": "ni/HR9pTtyMi",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Two trials differ in who writes the instructions and in who scores. Which pair of trials shows whether the writer alone caused the better pages?",
+  "inferredObjective": "The player can see that two factors changed together, and can pick the comparison that changes only the writer.",
+  "givenInformation": [
+    "Each round has two jobs: write the instruction and score the result",
+    "Trial 1: people write, the AI scores",
+    "Trial 2: the AI writes, people score",
+    "Trial 1 gives better pages",
+    "The teammate credits the writer of the instructions"
+  ],
+  "explanationOnly": [
+    "Trial 1 and trial 2 swap both jobs, so the scorer explains the result as well as the writer does"
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "Trial 1 has people as writers and the AI as scorer. A trial with the AI in both jobs keeps the AI as scorer and changes only the writer, so a difference in the pages belongs to the writer.",
+  "confidence": 0.97,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "A fair test of one factor keeps the other factor the same.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The conclusion is about the writer and not about the scorer.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The player looks for the comparison that isolates the scorer.", "answer": "D", "removedByText": true, "resolvedBy": "The setup says that the teammate credits the writer of the instructions." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "All-people against all-AI gives the largest contrast between human and AI work, so an effect is easy to see.", "assumptions": ["The scorer has no effect on the pages"], "contradictsScenario": false, "standing": "wrong", "reason": "Both the writer and the scorer change, so the comparison has the same flaw as the original one.", "resolvedBy": "" },
+    { "answer": "B", "argument": "The AI scores in both trials. Only the writer changes from people to AI.", "assumptions": ["The other conditions of the trials stay equal"], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only listed pair in which the writer differs and the scorer does not.", "resolvedBy": "" },
+    { "answer": "C", "argument": "More pages reduce the effect of chance, and the first result can be luck.", "assumptions": ["Chance is the main doubt about the conclusion"], "contradictsScenario": false, "standing": "wrong", "reason": "A larger sample confirms the difference between the trials but still does not separate the writer from the scorer.", "resolvedBy": "" },
+    { "answer": "D", "argument": "It changes one factor only, which is what a controlled test does.", "assumptions": ["The factor of interest is the scorer"], "contradictsScenario": true, "standing": "wrong", "reason": "People write in both trials, so the pair tests the scorer and says nothing about the writer.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [],
+  "verdict": "keep"
+}

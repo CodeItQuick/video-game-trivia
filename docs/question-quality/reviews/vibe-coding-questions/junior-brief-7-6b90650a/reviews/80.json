@@ -1,0 +1,40 @@
+{
+  "questionKey": "q/iLMgk+qAk7",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A learner must later change an AI-built tool alone. What habit in the build gives the learner the ability to do that?",
+  "inferredObjective": "The player knows that active explanation of generated code builds the understanding that later work without the assistant needs.",
+  "givenInformation": [
+    "The person learns to program.",
+    "The tool is small, works, and was built with an AI assistant.",
+    "The change comes on the same day, and the assistant is not available."
+  ],
+  "explanationOnly": [
+    "Self-explanation makes a learner find the gaps in their own understanding.",
+    "Studies compare learners who only accept generated code with learners who explain it."
+  ],
+  "selectedAnswer": "D",
+  "selectedReason": "Without the assistant, the learner needs an own understanding of the code. To explain each change is the only habit that makes the learner build and test that understanding.",
+  "confidence": 0.95,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "The learner explains the change in their own words and does not copy an explanation of the assistant.", "kind": "stated", "changesAnswer": false, "resolvedBy": "" },
+    { "text": "To change code without help, a person must understand it.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "Which habit keeps the tool safest when a change is made?", "answer": "B", "removedByText": true, "resolvedBy": "The question asks what prepares \"you\", and not what protects the tool." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The saved prompts record the intent of each part, so the learner finds the correct place faster.", "assumptions": ["The intent is sufficient to change the code."], "contradictsScenario": false, "standing": "wrong", "reason": "A prompt says what was wanted and not how the code works, and the learner has no assistant to send it to.", "resolvedBy": "" },
+    { "answer": "B", "argument": "A tested tool is a stable base, and the tests catch a mistake in the later change.", "assumptions": ["Tests exist and the learner can already write the change."], "contradictsScenario": false, "standing": "wrong", "reason": "Tests show if a change works. They do not teach the learner how to write it.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Small changes are easier to read, so the learner follows the growth of the code.", "assumptions": ["The learner reads each small change with attention."], "contradictsScenario": false, "standing": "wrong", "reason": "A small size only makes understanding easier. A learner can accept twenty lines without a look at them.", "resolvedBy": "" },
+    { "answer": "D", "argument": "An explanation forces the learner to read the code and shows each part that is not clear while the assistant is still available.", "assumptions": [], "contradictsScenario": false, "standing": "defensible", "reason": "It produces the understanding directly, and the later change needs exactly that.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [
+    { "word": "best", "decidedBy": "How well the learner can make the change without the assistant.", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [],
+  "verdict": "keep"
+}

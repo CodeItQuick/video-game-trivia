@@ -1,0 +1,13 @@
+{
+  "questionKey": "9bCl+XUGb1wW",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "Both objectives say that a clean deployment does not prove that the code works, and both ask for a functional test before release. The wrong answer about a deployment without an error tests that directly.",
+  "flags": [
+    {
+      "kind": "no-knowledge",
+      "explanation": "The goal is to keep \"the failed tools away from the staff\", and only \"Try each tool on the task in its request before the release\" examines the tools before the staff get them. Common sense about a trial before release is sufficient.",
+      "suggestedFix": "Replace the weaker wrong answers with other checks before the release that look sufficient, such as a review of the deployment log, so that the player must know which check shows correct behavior."
+    }
+  ]
+}

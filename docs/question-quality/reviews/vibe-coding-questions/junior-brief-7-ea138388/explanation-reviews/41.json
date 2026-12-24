@@ -1,0 +1,15 @@
+{
+  "explanationKey": "YYBQOBlc/9nP",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "e",
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"The founder now has to understand what the app does with a booking\" is the marked answer in other words, and the finding about programming concepts points the same way.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "\"Exact prompts\" matches the exact steps in the setup, and \"another model, smaller prompts and a new version of the app\" matches the three other answers.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It gives a reason from the scenario, that exact prompts did not end the faults, and a second reason: without this knowledge the founder \"cannot judge the repair\".", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A player who wants to generate the app again reads that a new version rolls the dice again, and that a success by chance leaves the founder unable to judge it.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "\"In three 2025 studies\" marks the finding and stays with the words of the evidence. The sentences on the founder and on the other options stand outside it and allow that \"one of them can work by chance\".", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It gives the year, says that the studies were small and did not name the models, and says what follows: \"a newer tool can differ\".", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns to expect that repeated failed repairs by prompt lead back to an understanding of the app itself.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The failed repairs, the exact steps and the lack of coding experience are all in the setup. The 3D simulator belongs to a study, not to the scenario.", "suggestedFix": "" }
+  ]
+}

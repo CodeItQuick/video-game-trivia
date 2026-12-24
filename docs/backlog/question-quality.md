@@ -3380,8 +3380,20 @@ defect, and gave the verdict keep to 31. The reviews are in the `*-audit-1` fold
 The most frequent defects are weak wrong answers (183 questions), facts missing from the setup (162) and a key
 that a person can guess (96). The 400 questions share 95 claims, and most claims have four or five questions.
 
-**Limits of the audit:** each question had one blind reviewer. No evidence review ran, so a kept question can
-still say more than its claim.
+**Limits of the audit:** each question had one blind reviewer. An evidence review then read the 34 questions
+with no large defect, and 7 of them said more than their claim. So 360 questions need new words, and 40 stay.
+
+**Result for `junior.ts`, 2026-12-24:** 89 of the 100 questions are new and passed the blind, evidence, explanation
+and objective reviews. Six questions were good and did not change: 4, 26, 30, 31, 45 and 57. For 13, 20, 38, 59 and 65,
+three drafts failed, so the original questions are back. They still have the defects of the audit.
+
+- **Cost:** 74 agents and 5.7 million tokens, with the evidence review of the 34 good questions included. One
+  accepted question costs about 64,000 tokens.
+- **Most frequent reason for a failed draft:** the key says more than the claim.
+- **Not better:** the blind reviewers judged that a player can answer 52 of the 89 new questions without knowledge of
+  the subject. They judged the same for 42 of the old questions at those positions.
+- **Guesses by form:** `guess-keys.mjs` proves no pattern in the new file. Its strongest strategy gets 31 percent
+  of 58 choices, and chance gives 25 percent.
 
 **Acceptance Criteria:**
 - Each file goes through `docs/question-quality/remediation.md`

@@ -1,0 +1,100 @@
+{
+  "questionKey": "lTv1lgDrl6H1",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Vibe coders in a review of practitioner sources.",
+      "inEvidence": "\"A 2025 grey literature review of 101 practitioner sources\", plus students and a hackathon.",
+      "standing": "match",
+      "explanation": "The setup names the grey literature review, which is the main source in the boundary.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "The moment after the AI returns code.",
+      "inEvidence": "What vibe coders do to verify and handle outputs.",
+      "standing": "match",
+      "explanation": "Both are about the treatment of code that the AI produced during vibe coding.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The single most frequent action on returned code.",
+      "inEvidence": "\"Quality assurance is often skipped, outputs are kept unmodified, or checks are delegated back to the AI\".",
+      "standing": "wider",
+      "explanation": "The claim lists unmodified outputs as one of several behaviors and does not rank them. The only \"mostly\" in the claim belongs to \"verify by running the app\". The missing fact is a frequency that puts unchanged code first.",
+      "suggestedFix": "Ask \"What do vibe coders often do with returned code?\""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Vibe coders leave the code alone and do not refactor, review or redo it.",
+      "inEvidence": "\"Builders rarely analyze or edit the code\".",
+      "standing": "match",
+      "explanation": "Rare analysis and rare edits point the same way as the correct answer and against the three wrong answers.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The setup names practitioner sources as the basis.",
+      "inEvidence": "Practitioner sources from 2025, with \"Models not named\".",
+      "standing": "match",
+      "explanation": "The type of source is visible to the player. The unnamed models do not change the answer.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "\"Most often\" states a measured rank.",
+      "inEvidence": "Moderate grade, with \"often\" and \"rarely\" from practitioner accounts and small observations.",
+      "standing": "wider",
+      "explanation": "A superlative sounds like a count, but the claim gives only loose frequency words.",
+      "suggestedFix": "Replace \"most often\" with \"often\"."
+    }
+  ],
+  "design": {
+    "kind": "observational",
+    "basis": "\"Grey literature review of 101 practitioner sources\", \"think-aloud study with students\" and \"hackathon observing limited engagement\""
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "What vibe coders do, with no reason.",
+      "inEvidence": "A description of behavior.",
+      "severity": "none",
+      "explanation": "The question does not say why the code stays unchanged or what follows from it.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "\"Vibe coders\" as a group.",
+      "inEvidence": "Behavior reported across many sources.",
+      "severity": "none",
+      "explanation": "No named builder or team is judged.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "Unchanged code is the \"most often\" action.",
+      "inEvidence": "Unmodified outputs are one reported behavior, and edits are rare.",
+      "severity": "minor",
+      "explanation": "The rank goes past the claim. A player still learns that vibe coders seldom edit or review the code, which \"rarely analyze or edit the code\" supports.",
+      "suggestedFix": "Replace \"most often\" with \"often\"."
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "No system failure is described.",
+      "inEvidence": "No benchmark difference is reported.",
+      "severity": "none",
+      "explanation": "The question is about habits of builders.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "Vibe coders, as practitioner sources show them.",
+      "inEvidence": "101 practitioner sources, with support from students and a hackathon.",
+      "severity": "none",
+      "explanation": "The finding does not rest on students alone, and the question does not extend it to all developers.",
+      "suggestedFix": ""
+    }
+  ]
+}

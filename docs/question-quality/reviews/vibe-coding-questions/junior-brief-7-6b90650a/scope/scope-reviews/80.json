@@ -1,0 +1,97 @@
+{
+  "questionKey": "q/iLMgk+qAk7",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "A person who learns to program and builds with an AI assistant.",
+      "inEvidence": "\"78 AI-native learners\" with Cursor.",
+      "standing": "match",
+      "explanation": "The words \"you learn to program\" put the player in the group of the experiment.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "A working small tool, a change on the same day and no assistant.",
+      "inEvidence": "Code that works, then \"a maintenance task during an AI blackout\", in short tasks.",
+      "standing": "match",
+      "explanation": "The scenario repeats the blackout, and \"later the same day\" keeps to the short period.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "How well the person can change the tool without the assistant.",
+      "inEvidence": "Failure on the maintenance task: 77 percent against 39 percent.",
+      "standing": "match",
+      "explanation": "The change of the tool is a maintenance task without AI, which is the measure of the experiment.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "An explanation before each acceptance prepares the person better.",
+      "inEvidence": "Fewer failures \"with an explanation gate\" than with free AI writing.",
+      "standing": "match",
+      "explanation": "To explain a change before acceptance is an explanation gate in plain words. The claim does not say who gives the explanation, but a habit of the builder is the direct reading of a gate for the builder.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "A small tool and a change within one day.",
+      "inEvidence": "\"Short tasks, not months of upkeep\".",
+      "standing": "match",
+      "explanation": "The setup does not speak of upkeep over months, so the player learns the result inside its limit.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "The habit that \"best prepares you\" of four habits.",
+      "inEvidence": "Moderate grade. The gate was compared with free AI writing and not with saved prompts, tests or small changes.",
+      "standing": "match",
+      "explanation": "The claim supports only this habit among the options. The question asks for the best preparation and does not promise success, which agrees with the 39 percent who still failed.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": { "kind": "experimental", "basis": "\"A 2026 between-subjects experiment with 78 AI-native learners\". A mixed-methods study adds support, but the comparison of the gate comes from the experiment" },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The habit prepares the person for the change.",
+      "inEvidence": "Groups with and without the gate in a between-subjects experiment.",
+      "severity": "none",
+      "explanation": "This design supports an effect of the gate on the maintenance result.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "\"Best prepares you\".",
+      "inEvidence": "A difference between the failure rates of groups.",
+      "severity": "none",
+      "explanation": "The question gives advice about preparation and does not say that you will complete the change.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "Better preparation.",
+      "inEvidence": "39 percent failed with the gate also.",
+      "severity": "none",
+      "explanation": "\"Prepares\" does not mean certain success, so it leaves room for the failures in the gated group.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The tool works, and nothing failed.",
+      "inEvidence": "An experiment with people.",
+      "severity": "none",
+      "explanation": "The question looks for a habit and not for the reason of a failure.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "A learner with \"an AI assistant\".",
+      "inEvidence": "Learners with Cursor on Claude 3.5 Sonnet.",
+      "severity": "minor",
+      "explanation": "The result comes from one tool with one model, and the question names no tool. A player would take the same habit with the exact finding, and the population stays with learners.",
+      "suggestedFix": "Name the tool type in the setup: \"with an AI code editor such as Cursor\"."
+    }
+  ]
+}

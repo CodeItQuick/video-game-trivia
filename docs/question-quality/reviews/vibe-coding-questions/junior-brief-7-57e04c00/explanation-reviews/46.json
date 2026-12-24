@@ -1,0 +1,15 @@
+{
+  "explanationKey": "joArHR/LjPmy",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "a",
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"Somebody must try it on the task\" is the marked step.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It discusses the automatic deployment, the length of a request, more detail and GPT-4o, which the player sees. The 71.47 percent agrees with \"about 71 percent\" in the setup, and the human rate is a research finding.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It says that automatic deployment \"does not test if the code does what the person asked\", so only a trial on the task finds a wrong result.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A player who repeats requests until the deployment is clean reads that \"a tool can deploy without an error and give a wrong result\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "It ties the two rates to \"one 2025 study\" and then says \"The check is practical advice, and the study did not test it\".", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "\"The rate is for one model on one platform\" and \"one 2025 study\" give the limits that matter. The rate of the other platform does not change the step.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns to try a generated tool on its task before release, and that a clean deployment is not proof.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup gives the staff requests, the generated code, the automatic deployment and the share that worked. The answer needs no other scenario fact.", "suggestedFix": "" }
+  ]
+}

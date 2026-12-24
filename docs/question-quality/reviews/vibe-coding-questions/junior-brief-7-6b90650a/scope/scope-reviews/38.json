@@ -1,0 +1,97 @@
+{
+  "questionKey": "NfbXr2xBM3iu",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Marketing staff who cannot program.",
+      "inEvidence": "Marketing and sales professionals, described as business users who cannot program.",
+      "standing": "match",
+      "explanation": "The staff in the scenario belong to the group that the 2025 study examined.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "Staff know that the AI often errs, see figures with the code, and do their normal check.",
+      "inEvidence": "Business users \"warned that the AI errs\" judged AI-generated code.",
+      "standing": "match",
+      "explanation": "Knowledge of the errors is present in both. Hidden errors in a sales report are a specific case of flaws in generated analysis.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "Errors that the check misses, split by need for code knowledge.",
+      "inEvidence": "Users \"missed critical flaws, many needing no technical knowledge\".",
+      "standing": "match",
+      "explanation": "Missed flaws are the measure in both, and the claim has the same split.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "The staff miss errors of both kinds.",
+      "inEvidence": "The missed flaws include many that need no technical knowledge.",
+      "standing": "match",
+      "explanation": "The word \"many\" supports missed errors in the second group also, and it speaks against the option where staff find most of them.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "A normal check without a special aid. The answer says \"several\" and gives no rate.",
+      "inEvidence": "A survey study. Step-by-step reformatting helped only partly.",
+      "standing": "match",
+      "explanation": "The claim gives no miss rate per kind of error, and the answer does not claim one. The partial aid is not part of the scenario.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "\"Which result ... is most likely?\"",
+      "inEvidence": "Moderate grade, with consistent results from studies of beginners.",
+      "standing": "match",
+      "explanation": "The question asks for a likely result, which a moderate finding can carry.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": { "kind": "observational", "basis": "\"A 2025 survey study of marketing and sales professionals\"" },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "A forecast of what the staff miss.",
+      "inEvidence": "What business users missed.",
+      "severity": "none",
+      "explanation": "The question does not say what makes the staff miss the errors.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "One group of staff and one report.",
+      "inEvidence": "A result across professionals.",
+      "severity": "none",
+      "explanation": "The question asks for the \"most likely\" result of the test, so it does not promise it for this group.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "\"Most likely\" and \"several\".",
+      "inEvidence": "Users \"cannot reliably verify\" the code.",
+      "severity": "none",
+      "explanation": "The answer leaves room for errors that the staff find, as \"not reliably\" does.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "No failed system to explain.",
+      "inEvidence": "A study of people and not of system scores.",
+      "severity": "none",
+      "explanation": "The question predicts human checks and does not explain a failure of an AI.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "Marketing staff at work with an unnamed AI tool.",
+      "inEvidence": "Marketing and sales professionals, with support from studies of beginners.",
+      "severity": "none",
+      "explanation": "The main study is about professionals of this same kind, so the step from students does not occur.",
+      "suggestedFix": ""
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "questionKey": "cSwBvEb+U1/q",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "Both objectives ask for a third factor that gives the same link between fix requests and code that runs. The reviewer also names the rejection of the factor that the data controls for, which is a part of the same task. The player judges what a shown correlation supports, so evidence-interpretation fits.",
+  "flags": [
+    {
+      "kind": "no-knowledge",
+      "explanation": "The setup rules out one answer with \"students with little and with much prior knowledge\". Two others reverse the pattern with \"stop asking and finish early\" and \"ask less often and succeed more often\". Careful logic on the text leaves only the students who work longer.",
+      "suggestedFix": "Change one of the two reversed answers so that it keeps the direction of the pattern but does not explain it, for example a factor that raises the requests and leaves the success unchanged."
+    }
+  ]
+}

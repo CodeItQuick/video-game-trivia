@@ -1,0 +1,15 @@
+{
+  "explanationKey": "HBsyT2r8ubhj",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "b",
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"Only the comparison with and without the sentence, in the same tool, shows what the sentence changes there\" supports the marked audit with and without the sentence. No sentence supports another answer.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "Each point matches a displayed answer: the audit of one group, the comparison with the chat model, and the answer of the design tool about its own rules. No answer is named by a letter or a position. The ChatGPT, Claude and five-tool results are reported as research, not as parts of the scenario.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It gives the reason that the comparison works: it stays \"in the same tool\", so the sentence is the thing that changes. It contrasts this with a comparison that \"mixes the effect of the sentence with the difference between two tools\".", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A player who chose to audit only the screens made with the sentence reads that \"An audit of one group counts the faults, but it does not show how many the sentence removed\". That names the missing baseline.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The reasoning about comparisons comes first and cites no study. The findings start at \"In 2025\" and match the evidence: fewer faults with ChatGPT and Claude, barriers that stayed, and no better compliance across five design tools. \"Does not always carry over\" is a cautious statement that these two results support.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "The explanation gives the year (\"In 2025\"), the chat models by name, the count of design tools (\"five AI design tools\") and the standard (\"WCAG 2.1\"). These are the limits in the boundary that matter to the player.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns to compare output with and without a prompt sentence in the tool itself, and to expect that \"The result of one tool does not always carry over to another\".", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup already gives the sentence, the fewer faults in the chat model pages and the move to a design tool. The explanation adds only test logic and research findings.", "suggestedFix": "" }
+  ]
+}

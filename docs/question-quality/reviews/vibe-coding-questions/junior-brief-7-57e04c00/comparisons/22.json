@@ -1,0 +1,7 @@
+{
+  "questionKey": "CgIBaiRMQX8V",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "Both objectives separate a fault that raises an error from a logic fault that shows only against the intended behavior. The player finds where the error message stops being useful, so conceptual-understanding fits. The choice needs the knowledge that Python accepts the rounding and reports the other operations, which is the expected knowledge.",
+  "flags": []
+}
