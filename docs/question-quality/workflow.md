@@ -84,6 +84,7 @@ Run each command from the repository root. `S` is
 | Stem | `node $S/stem-stats.mjs <bank>` | A question sentence that is too long |
 | Rules | `node domain/scripts/question-rules.mjs [<bank> ...]` | Each rule with an id, such as QQ001 for two answers that are the same |
 | Guesses | `node domain/scripts/guess-keys.mjs [<bank> ...]` | Which banks, tiers, roles and topics let a person guess the key from the answers alone. For one bank, it names the questions. It never exits 1 |
+| Types | `node domain/scripts/question-types.mjs [<bank> ...]` | How many questions of each assessment type a bank has, against the target of `domain/scripts/question-types/targets.json`. It never exits 1. Step 4 reads it before a new round |
 | Rule quality | `node domain/scripts/measure-rules.mjs` | The rules themselves, on the 106 questions of [the regression set](regression-set.md). Run it after a change to a rule |
 | Ledger | `node .claude/skills/evidence-based-practice-questions/scripts/validate-ledger.mjs docs/research/practice/<area>.md` | The ledger and its references |
 | Citations | `npm run check:citations` | Each reference resolves to a question |

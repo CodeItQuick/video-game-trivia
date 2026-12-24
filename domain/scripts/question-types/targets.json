@@ -1,0 +1,13 @@
+{
+    "default": {
+        "practical-application": 30,
+        "diagnosis": 25,
+        "conceptual-understanding": 20,
+        "prediction": 10,
+        "evidence-interpretation": 10,
+        "research-calibration": 5
+    },
+    "roles": {},
+    "branches": {},
+    "quizTypes": {}
+}
