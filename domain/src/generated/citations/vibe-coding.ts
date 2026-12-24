@@ -9492,6 +9492,32 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "Which comparison tests what the colleague says?": [
+        {
+            "area": "vibe_coding",
+            "claimId": "vibe_coding-04",
+            "claim": "Programming knowledge still predicts vibe coding success: both writing skill and computer-science achievement predicted performance, and CS achievement stayed significant after controlling for general cognitive skills",
+            "grade": "moderate",
+            "boundary": "A preregistered 2026 study of 100 tertiary students in a vibe coding environment that mirrors commercial tools. A 2025 case study found that debugging demanded a foundation in programming concepts",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 7,
+                    "title": "Computer Science Achievement and Writing Skills Predict Vibe Coding Proficiency",
+                    "url": "https://consensus.app/papers/details/3c7395bc45cc5874a8d2ce5eceeb2e5a/?utm_source=claude_desktop",
+                    "authors": "S. Thorgeirsson et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 4,
+                    "title": "Vibe Coding in Practice: Building a Driving Simulator Without Expert Programming Skills",
+                    "url": "https://consensus.app/papers/details/df7bdee7ec015e42b4d1f7eda00bcb97/?utm_source=claude_desktop",
+                    "authors": "Margarida Fortes-Ferreira et al.",
+                    "year": 2025
+                }
+            ]
+        }
+    ],
     "Which concerns did they report most?": [
         {
             "area": "vibe_coding",
@@ -11096,32 +11122,6 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/7e00b705a6195437addd64b3fb234082/?utm_source=claude_desktop",
                     "authors": "S. Jamil Uddin",
                     "year": 2026
-                }
-            ]
-        }
-    ],
-    "Which scores does a 2026 study of 100 students support?": [
-        {
-            "area": "vibe_coding",
-            "claimId": "vibe_coding-04",
-            "claim": "Programming knowledge still predicts vibe coding success: both writing skill and computer-science achievement predicted performance, and CS achievement stayed significant after controlling for general cognitive skills",
-            "grade": "moderate",
-            "boundary": "A preregistered 2026 study of 100 tertiary students in a vibe coding environment that mirrors commercial tools. A 2025 case study found that debugging demanded a foundation in programming concepts",
-            "role": "key",
-            "sources": [
-                {
-                    "n": 7,
-                    "title": "Computer Science Achievement and Writing Skills Predict Vibe Coding Proficiency",
-                    "url": "https://consensus.app/papers/details/3c7395bc45cc5874a8d2ce5eceeb2e5a/?utm_source=claude_desktop",
-                    "authors": "S. Thorgeirsson et al.",
-                    "year": 2026
-                },
-                {
-                    "n": 4,
-                    "title": "Vibe Coding in Practice: Building a Driving Simulator Without Expert Programming Skills",
-                    "url": "https://consensus.app/papers/details/df7bdee7ec015e42b4d1f7eda00bcb97/?utm_source=claude_desktop",
-                    "authors": "Margarida Fortes-Ferreira et al.",
-                    "year": 2025
                 }
             ]
         }

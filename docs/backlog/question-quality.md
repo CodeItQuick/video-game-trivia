@@ -3685,7 +3685,12 @@ because its result varies. `docs/question-quality/regression-set.md` has the num
 - The documents record the cost and the quality of both methods
 
 ### QUIZ-1323 · Name the students of the study in question 48 of Vibe Coding
-**Type:** Bug | **Priority:** P2
+**Type:** Bug | **Priority:** P2 | **Status:** ✅ Done
+**Shipped:** 2026-12-24. Question 48 of `mid.ts` is a different question about the same claim. Its setup names 100
+university students and gives the result, and it asks which comparison tests a doubt about that result. Three
+repairs of the old question failed: a player had to remember the study, or a hint showed the answer. The new
+question passed the evidence review two times, its blind review and its explanation review, with 96 points.
+**Known limit:** a person who knows how to compare two factors can answer it with no knowledge of vibe coding.
 **Depends on:** None
 **Discovered by:** the test of QUIZ-1322 on 2026-12-24. Three evidence batches of three failed the question. Two
 single reviews passed it.
@@ -3822,4 +3827,4 @@ had only tertiary students, so a player can apply its result to children.
 | QUIZ-1320 | Fix the software-testing bank | E103 Existing Question Bank Remediation | P2 | No |
 | QUIZ-1321 | Fix the api-design bank | E103 Existing Question Bank Remediation | P2 | No |
 | QUIZ-1322 | Review many questions in one agent | E103 Existing Question Bank Remediation | P1 | Yes |
-| QUIZ-1323 | Name the students of the study in question 48 of Vibe Coding | E103 Existing Question Bank Remediation | P2 | No |
+| QUIZ-1323 | Name the students of the study in question 48 of Vibe Coding | E103 Existing Question Bank Remediation | P2 | Yes |

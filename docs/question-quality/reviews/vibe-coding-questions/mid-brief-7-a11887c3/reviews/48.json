@@ -1,0 +1,117 @@
+{
+  "questionKey": "SYO7CZUF7vEh",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A study links computer science achievement to better vibe coding results. A colleague says that general cognitive skill explains that link. Which groups of students must you compare to find out if the colleague is right?",
+  "inferredObjective": "The player can test a claim about a confounder: hold the suspected confounder equal, vary the factor of interest, and see if the outcome still differs.",
+  "givenInformation": [
+    "Students with better writing skill got better vibe coding results.",
+    "Students with higher computer science achievement got better vibe coding results.",
+    "The colleague says that the computer science link only reflects better general cognitive skills."
+  ],
+  "explanationOnly": [
+    "The study is from 2026.",
+    "The study measured 100 university students."
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "The colleague says that computer science achievement has no link of its own and only stands for cognitive skill. If cognitive skill is equal and achievement differs, the colleague predicts equal vibe coding results. A remaining difference in results counts against the claim.",
+  "confidence": 0.95,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    {
+      "text": "The comparison looks at the vibe coding results of the students in each group.",
+      "kind": "prior-knowledge",
+      "changesAnswer": false,
+      "resolvedBy": ""
+    },
+    {
+      "text": "Cognitive skills can be measured apart from computer science achievement, so that students can be matched on them.",
+      "kind": "prior-knowledge",
+      "changesAnswer": false,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The claim is that cognitive skill fully explains the computer science link.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The colleague says that cognitive skills affect vibe coding results, so the test must vary cognitive skills and hold computer science achievement equal.",
+      "answer": "C",
+      "removedByText": true,
+      "resolvedBy": "The quote is about what the computer science part shows, and the word \"only\" says that achievement adds nothing of its own."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "Writing skill is the other predictor in the study, so a look at students who differ in it can show if a different skill explains the results.",
+      "assumptions": [
+        "The claim is about writing skill"
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The claim is about computer science achievement and cognitive skills, and this comparison has neither. It also holds the outcome equal, so no difference in results can appear.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "It removes the colleague's explanation as a difference between the groups and leaves only achievement to vary. If results still differ, the claim fails. If they do not, the claim holds up.",
+      "assumptions": [
+        "The vibe coding results of the groups are compared",
+        "Cognitive skills can be measured"
+      ],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It is the only comparison in which the colleague's claim predicts a specific result, no difference, that can turn out false.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "If cognitive skill is the real cause, students with the same achievement and more cognitive skill must do better, so this comparison looks at the cause that the colleague names.",
+      "assumptions": [
+        "The claim is that cognitive skills matter, not that achievement adds nothing"
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "It shows if cognitive skills matter beyond achievement. Both can matter at the same time, so a positive result does not show that the achievement link is only cognitive skill.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "Writing skill is a known predictor, so it is held equal, and the effect of cognitive skill on the results then becomes visible.",
+      "assumptions": [
+        "An effect of cognitive skill is enough to prove the claim"
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "Computer science achievement is not in the comparison, and the claim is about what the achievement link means.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "secondReadWords": [
+    "The computer science part"
+  ],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "question",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "The question says \"Which comparison\" and the answers name only the groups of students. The text does not say that the vibe coding results of those students are compared. The player infers it, and answer A, which holds those results equal, makes the inference less direct.",
+      "recommendation": "Name the outcome in the question, for example that the vibe coding results of two groups are compared."
+    },
+    {
+      "part": "setup",
+      "category": "brevity",
+      "severity": "minor",
+      "explanation": "The words \"2026\" and \"100 university\" add no fact that the answer needs.",
+      "recommendation": "Move the year and the sample size to the explanation."
+    }
+  ],
+  "verdict": "keep"
+}

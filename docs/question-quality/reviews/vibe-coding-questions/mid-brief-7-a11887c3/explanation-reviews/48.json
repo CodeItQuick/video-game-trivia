@@ -1,0 +1,55 @@
+{
+  "explanationKey": "ARJ4aUdA5okL",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "b",
+  "checks": [
+    {
+      "check": "agrees-with-key",
+      "passes": true,
+      "reason": "The explanation names the marked comparison, \"between students with equal cognitive skills\", and says that the colleague predicts no difference from computer science achievement there. No sentence supports another answer or reverses the finding.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "agrees-with-text",
+      "passes": true,
+      "reason": "It discusses the colleague, computer science achievement, cognitive skills and writing skill, which the setup and the answers all show. \"The opposite comparison, with equal computer science achievement\" is a displayed answer, and it is named by its content and not by a letter.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "explains-key",
+      "passes": true,
+      "reason": "The first sentence gives the reason: \"If the colleague is right, computer science achievement makes no difference between students with equal cognitive skills.\" This is a prediction that the marked comparison can prove false, not a repetition of the answer.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "answers-distractor",
+      "passes": true,
+      "reason": "The strongest wrong answer holds computer science achievement equal and varies cognitive skills. The explanation says that this comparison \"shows what cognitive skills add\" and \"does not show what computer science adds\", so the player learns why it does not test the claim.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "separates-inference",
+      "passes": true,
+      "reason": "The finding is stated as a result: \"computer science achievement still predicted the results\". The conclusions start with \"So\" and \"so both skills matter for a builder\". \"Do not explain the whole link\" stays within the evidence that achievement was significant after the control for cognitive skills. The last sentences keep the builder conclusion from a claim about professionals.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "states-limits",
+      "passes": true,
+      "reason": "It gives the population and the setting: \"university and college students in one vibe coding environment\", and it adds \"It does not say how professionals perform.\" The setup already gives the year, the single study and the sample of 100.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "states-lesson",
+      "passes": true,
+      "reason": "The player learns to hold the rival cause equal before a judgment on a skill, and learns to expect that \"both skills matter for a builder\". The lesson is short, but it is there.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "adds-no-premise",
+      "passes": true,
+      "reason": "The setup gives the link with achievement and the claim of the colleague, and these are all that the answer needs. The new statement that the study \"made this comparison with statistics\" is a research finding, not a fact of the scenario.",
+      "suggestedFix": ""
+    }
+  ]
+}

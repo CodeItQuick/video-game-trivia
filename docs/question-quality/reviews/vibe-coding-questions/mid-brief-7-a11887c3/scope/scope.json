@@ -1,0 +1,27 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "mid.ts",
+  "withoutClaim": [],
+  "questions": [
+    {
+      "position": 48,
+      "questionKey": "SYO7CZUF7vEh",
+      "setup": "A 2026 study measured 100 university students. Students with better writing skill or higher computer science achievement got better vibe coding results. A colleague says: \"The computer science part only shows that these students have better cognitive skills in general.\"",
+      "question": "Which comparison tests what the colleague says?",
+      "correctAnswer": "Students with equal cognitive skills and different computer science achievement",
+      "wrongAnswers": [
+        "Students with equal writing skill and different cognitive skills",
+        "Students with equal computer science achievement and different cognitive skills",
+        "Students with equal vibe coding results and different writing skill"
+      ],
+      "claims": [
+        {
+          "id": "vibe_coding-04",
+          "claim": "Programming knowledge still predicts vibe coding success: both writing skill and computer-science achievement predicted performance, and CS achievement stayed significant after controlling for general cognitive skills",
+          "grade": "moderate",
+          "boundary": "A preregistered 2026 study of 100 tertiary students in a vibe coding environment that mirrors commercial tools. A 2025 case study found that debugging demanded a foundation in programming concepts"
+        }
+      ]
+    }
+  ]
+}

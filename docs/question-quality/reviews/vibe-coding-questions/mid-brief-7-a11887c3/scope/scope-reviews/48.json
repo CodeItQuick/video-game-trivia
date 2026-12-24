@@ -1,0 +1,100 @@
+{
+  "questionKey": "SYO7CZUF7vEh",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "100 university students, measured in a 2026 study.",
+      "inEvidence": "\"A preregistered 2026 study of 100 tertiary students\".",
+      "standing": "match",
+      "explanation": "The setup names the studied group, its size and the year. \"University students\" is a plain term for \"tertiary students\", and the setup does not extend the result to professionals.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "The students did vibe coding, and a colleague offers general cognitive skills as the explanation of the computer science result.",
+      "inEvidence": "The students worked \"in a vibe coding environment that mirrors commercial tools\", and the analysis included a control for \"general cognitive skills\".",
+      "standing": "match",
+      "explanation": "The setup describes the study itself. The remark of the colleague is the alternative explanation that the control for general cognitive skills addresses.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "Better or worse \"vibe coding results\", related to writing skill and computer science achievement.",
+      "inEvidence": "\"both writing skill and computer-science achievement predicted performance\" in vibe coding.",
+      "standing": "match",
+      "explanation": "\"Vibe coding results\" is the performance that the study measured, and the two predictors are the same.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Better writing skill or higher computer science achievement goes with better results. The test holds cognitive skills equal and lets computer science achievement differ.",
+      "inEvidence": "Both skills \"predicted performance\", and \"CS achievement stayed significant after controlling for general cognitive skills\".",
+      "standing": "match",
+      "explanation": "The direction is the same. The correct answer puts the control into plain words: cognitive skills stay equal while computer science achievement differs. The wrong answers do not hold cognitive skills equal, so the evidence supports none of them.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The setup gives the sample and its size. It does not say that the study made this control or what the control showed.",
+      "inEvidence": "One study of 100 tertiary students, with a control for general cognitive skills. A separate 2025 case study is about debugging.",
+      "standing": "match",
+      "explanation": "The sample limit is visible in the setup. The missing result of the control does not send a player outside the evidence, because the question asks only which comparison tests the remark.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "The setup reports what one study measured, and the question asks which comparison \"tests\" the remark.",
+      "inEvidence": "Grade \"moderate\", from one preregistered study of 100 students and a case study.",
+      "standing": "match",
+      "explanation": "The words \"A 2026 study measured\" tie the result to one study. The word \"tests\" does not promise that the comparison settles the matter.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "observational",
+    "basis": "\"both writing skill and computer-science achievement predicted performance, and CS achievement stayed significant after controlling for general cognitive skills\". The skills were measured and not assigned. The boundary also names \"A 2025 case study\"."
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "Students with better writing skill or higher computer science achievement \"got better vibe coding results\".",
+      "inEvidence": "An observational result: the two skills \"predicted performance\".",
+      "severity": "none",
+      "explanation": "The setup states the association as what the study found. It does not say that computer science knowledge causes the results, and the question examines another explanation of the association.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "A comparison between groups of students.",
+      "inEvidence": "A prediction of performance across 100 students.",
+      "severity": "none",
+      "explanation": "The setup and the correct answer speak of \"students\" as groups. No result is given for one person.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "Students with the higher skills \"got better vibe coding results\".",
+      "inEvidence": "The skills \"predicted performance\" in the sample.",
+      "severity": "none",
+      "explanation": "The sentence is a past-tense report of a group difference in one study. It does not say that each skilled student always does better.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "No system fails a task in the setup.",
+      "inEvidence": "The study measured students, and not systems on a benchmark.",
+      "severity": "none",
+      "explanation": "The question asks for a comparison that tests an explanation. It does not say why one case failed.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "The result is given for \"100 university students\" in one study.",
+      "inEvidence": "100 tertiary students in one environment \"that mirrors commercial tools\".",
+      "severity": "none",
+      "explanation": "The question keeps the finding with the students who were studied, and it makes no statement about professionals or about all tools.",
+      "suggestedFix": ""
+    }
+  ]
+}

@@ -43,7 +43,9 @@ The pilot used one general agent for each review. The batches of QUIZ-1322 cost 
 
 So one full round of a question costs about 19,000 tokens. The estimates in QUIZ-1294 to QUIZ-1321 use the
 cost of the pilot, and they are too high now. The first file after the pilot gives the new estimate, because
-the drafts and the second rounds also cost tokens. [The regression set](regression-set.md) has the quality.
+the drafts and the second rounds also cost tokens. Do not correct one question alone. Question 48 used 14
+agents and about 603,000 tokens in four drafts (QUIZ-1323), as much as a question of the pilot. Collect about
+ten questions first. [The regression set](regression-set.md) has the quality.
 
 ## What the pilot taught
 

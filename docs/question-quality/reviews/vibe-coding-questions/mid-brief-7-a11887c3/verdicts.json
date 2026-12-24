@@ -1,0 +1,21 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "mid.ts",
+  "rubricVersion": "rubric-1",
+  "promptVersion": "reviewer-brief-7",
+  "verdicts": [
+    {
+      "position": 48,
+      "questionKey": "SYO7CZUF7vEh",
+      "score": 96,
+      "verdict": "keep",
+      "why": "The score is 96 of 100, and that gives keep.",
+      "critical": [],
+      "improvements": [
+        "Question clarity: minor: question: The question says \"Which comparison\" and the answers name only the groups of students. The text does not say that the vibe coding results of those students are compared. The player infers it, and answer A, which holds those results equal, makes the inference less direct.",
+        "Question clarity: minor: setup: The words \"2026\" and \"100 university\" add no fact that the answer needs."
+      ],
+      "notReviewed": []
+    }
+  ]
+}

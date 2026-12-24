@@ -1,0 +1,44 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "mid.ts",
+  "seed": "1798113826133",
+  "promptVersion": "reviewer-brief-7",
+  "date": "2026-12-24T12:04:24.473Z",
+  "results": [
+    {
+      "bank": "vibe-coding-questions",
+      "file": "mid.ts",
+      "position": 48,
+      "questionKey": "SYO7CZUF7vEh",
+      "tags": [
+        "Builders & Skills",
+        "Writing Skill"
+      ],
+      "selectedAnswer": "B",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "C",
+      "confidence": 0.95,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [
+        {
+          "reading": "The colleague says that cognitive skills affect vibe coding results, so the test must vary cognitive skills and hold computer science achievement equal.",
+          "answer": "C",
+          "removedByText": true,
+          "resolvedBy": "The quote is about what the computer science part shows, and the word \"only\" says that achievement adds nothing of its own."
+        }
+      ],
+      "inferredObjective": "The player can test a claim about a confounder: hold the suspected confounder equal, vary the factor of interest, and see if the outcome still differs.",
+      "answerableWithoutKnowledge": true,
+      "categories": [
+        "brevity",
+        "comprehension"
+      ],
+      "seriousCategories": []
+    }
+  ]
+}

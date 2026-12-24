@@ -1,0 +1,13 @@
+{
+  "questionKey": "SYO7CZUF7vEh",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "Both objectives ask the player to separate the effect of computer science achievement from a suspected confounder, general cognitive skills, with a comparison that holds the confounder equal. The reviewer states it more generally, as a test of a claim about a confounder, and the written objective names the case. The question text tests this, because the player must pick which factor stays equal and which one varies. The type evidence-interpretation fits: the setup shows a result, and the answers are comparisons that can decide between two readings of it.",
+  "flags": [
+    {
+      "kind": "no-knowledge",
+      "explanation": "The reviewer marked the question as answerable without knowledge. The colleague names the two factors, \"the computer science part\" and \"better cognitive skills in general\". Only two answers contain both factors, so general reasoning about which one to hold equal gives \"Students with equal cognitive skills and different computer science achievement\". No knowledge of vibe coding or of software work is necessary.",
+      "suggestedFix": "Keep the objective, and do not name the rival cause so directly in the words of the colleague. For example, let the colleague describe it as a trait that the player must recognize as general cognitive skill. If the author accepts control of a confounder as the knowledge under test, the written objective is the weak part, and it must state that general skill."
+    }
+  ]
+}
