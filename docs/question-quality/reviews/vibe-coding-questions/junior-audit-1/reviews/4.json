@@ -1,0 +1,100 @@
+{
+  "questionKey": "poL2dNpNPuW8",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A review collected sources about vibe coding. For which kind of work do the sources best support the claim that it works?",
+  "inferredObjective": "The player can say which kind of work suits vibe coding: quick, visible, low-risk work.",
+  "givenInformation": [
+    "The review covers 47 academic and practitioner sources",
+    "It mapped where vibe coding has been shown to work"
+  ],
+  "explanationOnly": [
+    "The number of sources",
+    "The mix of academic and practitioner sources"
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "A person can judge an interface prototype by eye, an error costs little, and models saw much interface code. The other three need correctness that a look at the screen does not show.",
+  "confidence": 0.96,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    {
+      "text": "Vibe coding relies on visible results more than on a check of the code",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "Prototypes tolerate errors that production systems do not",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "Where is the evidence strongest that vibe coding causes harm",
+      "answer": "C",
+      "removedByText": true,
+      "resolvedBy": "The setup says \"has been shown to work\""
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "Pipeline scripts are short and repetitive, and a person can compare the output with known data.",
+      "assumptions": ["The pipelines are small one-time scripts"],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Errors in data are silent, so a success is harder to show than for a visible interface.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "The feedback is immediate and visual, and a prototype is meant to be thrown away.",
+      "assumptions": ["Success means a usable demonstration of an idea"],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It is the only option where fast visual feedback and a low cost of failure occur together.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "This field has strict verification, so any evidence that exists there is of high quality.",
+      "assumptions": ["Teams use vibe coding for safety-critical code and publish the results"],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "This field demands a review and a trace of each line, which vibe coding leaves out.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "Backends follow well-known patterns, and companies report large volumes of generated code in production.",
+      "assumptions": ["Reports about AI-assisted code count as vibe coding"],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Security, load and maintenance are the known weak points of code that nobody reviewed.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [
+    {
+      "word": "strongest",
+      "decidedBy": "How well the reviewed sources support success in each kind of work",
+      "isStated": true,
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "setup",
+      "category": "brevity",
+      "severity": "minor",
+      "explanation": "\"47 academic and practitioner sources\" does not help the player to choose an answer.",
+      "recommendation": "Move the number and the type of the sources to the explanation."
+    }
+  ],
+  "verdict": "keep"
+}

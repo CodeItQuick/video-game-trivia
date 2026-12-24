@@ -1,0 +1,34 @@
+{
+  "questionKey": "6VrkS7AM3dQ0",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A team made two AI-generated systems ready for production. Which activity became the largest part of its work?",
+  "inferredObjective": "The player knows that generation lowers the cost of code and moves the work to the check of requirements, limits and safety.",
+  "givenInformation": ["The team was full-stack.", "There were two vibe-coded systems.", "The systems were on the way to production."],
+  "explanationOnly": ["The number of systems.", "The full-stack profile of the team."],
+  "selectedAnswer": "B",
+  "selectedReason": "When a model writes the code, the scarce work is the check that the result obeys security, data and architecture rules. That check grows as production approaches.",
+  "confidence": 0.9,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    { "text": "The AI continued to write most of the code during the production work.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "\"Constraints\" means the rules that the system must obey, such as security and architecture limits.", "kind": "missing", "changesAnswer": false, "resolvedBy": "One example of a constraint in the setup or the answer." }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Generated pages look alike and need polish before customers see them.", "assumptions": ["Appearance blocked the release."], "contradictsScenario": false, "standing": "wrong", "reason": "Generators do well on page style, and production risk is in other places.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Each generated change can break a rule that the model does not know, so people spend their time on verification.", "assumptions": ["The model does not enforce the rules by itself."], "contradictsScenario": false, "standing": "defensible", "reason": "It matches the known shift from production of code to review when code is cheap.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Prototypes often need a large rewrite by hand before production, so the engineers return to code.", "assumptions": ["The team abandoned the generated code."], "contradictsScenario": false, "standing": "edge-case", "reason": "The word \"move\" implies a departure from the usual activity, and code is the usual activity. The setup does not mention a rewrite.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Different models give different quality, so a team compares them.", "assumptions": ["The model was the limit on quality."], "contradictsScenario": false, "standing": "wrong", "reason": "This is an occasional decision and does not use most of a team's effort.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [
+    { "word": "most", "decidedBy": "The share of the team's effort on each activity.", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": ["Auditing constraints"],
+  "answerShownByForm": "",
+  "findings": [
+    { "part": "answers", "category": "distractor-quality", "severity": "major", "explanation": "\"Styling pages\" and \"Choosing models\" cannot plausibly use most of a team's effort on the way to production. Only \"Writing code\" competes with B.", "recommendation": "Replace A and D with real production work, such as deployment setup or performance tuning." },
+    { "part": "answer B", "category": "comprehension", "severity": "major", "explanation": "\"Auditing constraints\" does not say which constraints or who sets them. The reader stops to decide if it means database constraints, project limits or design rules.", "recommendation": "Write \"Checking design rules\", or name the kind of constraint in the setup." }
+  ],
+  "verdict": "reword"
+}

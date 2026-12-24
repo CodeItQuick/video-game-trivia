@@ -1,0 +1,106 @@
+{
+  "questionKey": "lTv1lgDrl6H1",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "According to reports from practitioners, what is the usual treatment of AI output by people who vibe code?",
+  "inferredObjective": "The player knows that acceptance of code without a check is the typical habit of vibe coding, and therefore its main quality risk.",
+  "givenInformation": [
+    "The evidence is a review of practitioner sources.",
+    "The subject is what vibe coders do with code that an AI returns."
+  ],
+  "explanationOnly": [
+    "The fact that the evidence is a review of practitioner sources."
+  ],
+  "selectedAnswer": "D",
+  "selectedReason": "Vibe coding means that the person works from the result and accepts the code with little or no inspection. The other three answers describe careful engineering work.",
+  "confidence": 0.9,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    {
+      "text": "Vibe coding has its usual meaning: the person relies on the AI output and does not study the code.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "Most often refers to how frequently the sources report the behavior.",
+      "kind": "prior-knowledge",
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "Vibe coders include every professional who uses an AI assistant, and professionals review the output.",
+      "answer": "A",
+      "removedByText": true,
+      "resolvedBy": "The text says vibe coders and not all developers who use AI."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "Responsible developers read what they merge, and many articles advise a review of AI output.",
+      "assumptions": ["The sources describe professionals who follow that advice."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Line-by-line review is the practice that vibe coding leaves out. The advice exists because people skip it.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "AI output is often verbose or duplicated, so a person who keeps the project alive must restructure it.",
+      "assumptions": ["The project lives long enough to need maintenance."],
+      "contradictsScenario": false,
+      "standing": "edge-case",
+      "reason": "It applies to long-lived projects of skilled developers, not to the most common case.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "When the output does not work after several attempts, a developer writes the part by hand.",
+      "assumptions": ["The person is able to write the code and the output failed."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Manual work removes the speed that is the reason to vibe code, and many vibe coders cannot do it.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "The person runs the result, sees that it seems to work and continues with the next prompt.",
+      "assumptions": ["Vibe coding has its usual meaning."],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It is the behavior that defines the practice and the one that practitioners report and criticize.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [
+    {
+      "word": "most often",
+      "decidedBy": "How frequently practitioners report each behavior.",
+      "isStated": false,
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "secondReadWords": ["practitioner sources"],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "setup",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "\"practitioner sources\" is a research term. A player must stop to see that it means blogs, forum posts and similar reports.",
+      "recommendation": "Write \"blog posts and forum threads by developers\" if that is what the review used."
+    },
+    {
+      "part": "question",
+      "category": "practical-relevance",
+      "severity": "minor",
+      "explanation": "The question asks which habit is common and stops before the consequence, so the player makes no decision with the fact.",
+      "recommendation": "Ask which risk or which check follows from the habit."
+    }
+  ],
+  "verdict": "keep"
+}

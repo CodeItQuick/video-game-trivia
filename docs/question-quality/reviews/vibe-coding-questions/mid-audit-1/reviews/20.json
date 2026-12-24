@@ -1,0 +1,115 @@
+{
+  "questionKey": "7cDocMbXEzdG",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "When analysts verified an analysis that an AI had coded for them, what else did they look at apart from the code?",
+  "inferredObjective": "The player knows that verification of an AI-written analysis includes the input, intermediate and output data, not only the code.",
+  "givenInformation": [
+    "The people are data analysts.",
+    "An AI wrote the analyses as code.",
+    "The analysts did not write that code.",
+    "They checked the code and something else."
+  ],
+  "explanationOnly": [],
+  "selectedAnswer": "C",
+  "selectedReason": "An analysis can run without an error and still be wrong, because of a bad join or a wrong filter. The data before and after each step shows that.",
+  "confidence": 0.98,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    {
+      "text": "The purpose of the check was to find out if the analysis is correct.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The data includes intermediate tables and results, not only the source file.",
+      "kind": "prior-knowledge",
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "Runtime means the execution of the code, so the analysts ran it to see if it works.",
+      "answer": "D",
+      "removedByText": false,
+      "resolvedBy": "A wording of answer D that says if it means the duration or the environment of the run."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "A chart in a report must be readable, and the font is part of that.",
+      "assumptions": ["The check was about presentation."],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The font has no effect on whether an analysis is correct.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "AI output can repeat licensed code, and a data set can have terms of use.",
+      "assumptions": ["The analysis is published or sold."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "A license matters for distribution. An analyst who checks an analysis asks first if the result is right.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "Row counts, sample values and intermediate tables show errors that a reader of unfamiliar code misses.",
+      "assumptions": ["The analysts had access to the data."],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "The data is the direct evidence for the correctness of an analysis.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "The library versions and the execution environment can change a numeric result.",
+      "assumptions": ["The analysis depends on a specific version or must run at scale."],
+      "contradictsScenario": false,
+      "standing": "edge-case",
+      "reason": "It matters for reproduction or for slow jobs, and the setup mentions neither.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "secondReadWords": [
+    "analyses that an AI had written as code they had not written themselves",
+    "The runtime"
+  ],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "answers",
+      "category": "distractor-quality",
+      "severity": "major",
+      "explanation": "\"The font\" is a joke answer, and \"The license\" does not help to verify an analysis. At most \"The runtime\" can attract a player with some knowledge.",
+      "recommendation": "Replace answers A and B with checks that analysts consider, such as the prompt or the AI's own explanation, if the source rules them out."
+    },
+    {
+      "part": "setup",
+      "category": "guess-resistance",
+      "severity": "major",
+      "explanation": "The setup starts with \"Data analysts\", and the answer is \"The data\". A reader matches the word and needs no knowledge.",
+      "recommendation": "Write \"Analysts\" in the setup, or name the specific object in the answer, such as intermediate tables."
+    },
+    {
+      "part": "setup",
+      "category": "comprehension",
+      "severity": "major",
+      "explanation": "\"analyses that an AI had written as code they had not written themselves\" says twice who wrote the code, and \"they\" is unclear on the first read.",
+      "recommendation": "Write \"Analysts checked data analyses that an AI had coded.\""
+    },
+    {
+      "part": "answer D",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "\"The runtime\" can mean the duration of the run or the environment that executes the code.",
+      "recommendation": "Write \"The run duration\" or \"The library versions\"."
+    }
+  ],
+  "verdict": "reword"
+}

@@ -1,0 +1,86 @@
+{
+  "questionKey": "zPVsm87K9MUT",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "In a 2022 study, people who do not program picked the right SQL program by looking at outputs. Which code model generated the programs they judged?",
+  "inferredObjective": "Recall of the name of the model that one 2022 study used to generate SQL candidates.",
+  "givenInformation": [
+    "The year is 2022",
+    "Non-programmers judged candidate SQL programs",
+    "They compared program outputs on chosen inputs"
+  ],
+  "explanationOnly": [
+    "The judging method, outputs on chosen inputs, is the useful lesson and the answer does not need it"
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "Codex was the usual model for text-to-SQL generation in 2022 research, and I recall a study on non-programmers as annotators that used it. AlphaCode was not open to outside researchers, CodeBERT is an encoder, and PolyCoder was mainly strong in C.",
+  "confidence": 0.93,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    {
+      "text": "The study used the dominant code generation model that outside researchers could call in 2022.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "PolyCoder was released openly in 2022, so a research group could run it without a paid API.",
+      "assumptions": ["The group preferred an open model over a stronger one"],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "PolyCoder was weaker than Codex on most languages and was not the usual choice for SQL generation from text.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "Codex had an API in 2022, handled SQL from natural language well, and gave many samples per prompt.",
+      "assumptions": ["The researchers used the common text-to-SQL model of the year"],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It is the only option that was both accessible and strong at generating SQL candidates in 2022.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "AlphaCode appeared in 2022 and is known for the generation of many candidates that are then filtered by outputs.",
+      "assumptions": ["The study ran inside DeepMind"],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "AlphaCode targeted contest problems in C++ and Python, and it had no public access.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "CodeBERT was a widely used code model in research before 2022.",
+      "assumptions": ["A decoder was added to generate programs"],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "CodeBERT is an encoder for tasks such as code search. It does not generate programs by itself.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "secondReadWords": ["inputs they chose"],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "question",
+      "category": "practical-relevance",
+      "severity": "major",
+      "explanation": "\"Which model wrote the candidate programs?\" asks for the name of a model in one 2022 study. No decision at work depends on it, and the useful idea, that a person can judge code by its outputs, sits unused in the setup.",
+      "recommendation": "Ask about the judging method instead of the model name."
+    },
+    {
+      "part": "setup",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "In \"inputs they chose\", the word \"they\" can mean the non-programmers or the researchers.",
+      "recommendation": "Name who or what chose the inputs."
+    }
+  ],
+  "verdict": "replace"
+}

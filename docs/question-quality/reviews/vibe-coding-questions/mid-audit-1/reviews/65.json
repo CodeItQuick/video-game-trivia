@@ -1,0 +1,94 @@
+{
+  "questionKey": "zZIIpb3+WQbT",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Research described vibe coding as a range of behaviors, from no code inspection to adaptation of the code. The question asks which research method led to this description.",
+  "inferredObjective": "The player can match a claim about types of behavior to the research method that supports it, and thus knows what the claim does not prove.",
+  "givenInformation": [
+    "The studies are from 2025.",
+    "They found that vibe coding is a spectrum.",
+    "One end never inspects the code.",
+    "The other end adapts the code."
+  ],
+  "explanationOnly": [
+    "The year of the studies"
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "A spectrum of attitudes and practices comes from interviews, observation and the analysis of what people say. It is a description, not a measured effect.",
+  "confidence": 0.95,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    {
+      "text": "Descriptions of behavior types usually come from interviews and observation.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "A tool can log if a user opens a diff or edits the generated code, and those logs show a range of behavior.",
+      "assumptions": ["The researchers had access to the usage data of a vendor."],
+      "contradictsScenario": false,
+      "standing": "edge-case",
+      "reason": "It needs vendor data that the setup does not mention, and logs do not show if a person read the code.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "Researchers interviewed and watched builders, grouped their practices and placed them on a range.",
+      "assumptions": ["The finding describes practices and does not measure a rate."],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "The finding has the form of a qualitative result: categories between two described ends.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "A lab study can give the same task to many builders and record how each one handles the code.",
+      "assumptions": ["The study compared assigned conditions."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "An experiment assigns the behavior or a condition and measures an effect. This finding describes what people choose to do.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "Benchmarks were the most common AI research of the period, so they are a probable source.",
+      "assumptions": ["A leaderboard can describe people."],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "A leaderboard ranks models, and the finding is about builders.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [],
+  "secondReadWords": ["Studies of 2025"],
+  "answerShownByForm": "B",
+  "findings": [
+    {
+      "part": "answers",
+      "category": "guess-resistance",
+      "severity": "major",
+      "explanation": "The question asks 'What kind of studies', and only answer B contains the word 'studies'. 'Telemetry logs' and 'Benchmark leaderboards' are not kinds of study, so the grammar points to B.",
+      "recommendation": "Ask for the method, and change B to 'Interviews and observation'."
+    },
+    {
+      "part": "question",
+      "category": "practical-relevance",
+      "severity": "minor",
+      "explanation": "The question asks for the method of unnamed studies and not for what the method means. No decision about vibe coding depends on the answer as asked.",
+      "recommendation": "Ask what the finding can or cannot tell a team, given its method."
+    },
+    {
+      "part": "setup",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "'Studies of 2025' can be read as studies about the year 2025.",
+      "recommendation": "Write 'Studies from 2025'."
+    }
+  ],
+  "verdict": "reword"
+}

@@ -1,0 +1,32 @@
+{
+  "questionKey": "p8XHBgrnbs9i",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Analysts had to verify data analyses that an AI produced. What did they look at between the start and the final result?",
+  "inferredObjective": "The player knows that a check of the data after each transformation is a practical way to verify an analysis that someone else coded.",
+  "givenInformation": ["Analysts checked AI-generated data analyses", "They did not write the code", "They inspected artifacts along the way"],
+  "explanationOnly": ["The year 2024"],
+  "selectedAnswer": "A",
+  "selectedReason": "The tables between the steps show whether a filter, join or aggregation did what the analyst expects. The other artifacts say nothing about the correctness of an analysis.",
+  "confidence": 0.98,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "A data analysis runs in steps that each leave a table that a person can inspect.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Row counts and sample values after each step reveal a wrong join or a lost group without a full read of the code.", "assumptions": ["The steps keep their outputs"], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only artifact that shows how the data changed on the way to the result.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Generated code can include libraries, and their licenses matter to a company.", "assumptions": ["The check was a legal check"], "contradictsScenario": true, "standing": "wrong", "reason": "The analysts checked analyses, and a license has no effect on a computed result.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Logs show errors and warnings from the run.", "assumptions": ["The analysis ran on a server that logs each step"], "contradictsScenario": false, "standing": "wrong", "reason": "A silent analytical error, such as a wrong filter, leaves no log entry.", "resolvedBy": "" },
+    { "answer": "D", "argument": "A history shows how the code grew and why.", "assumptions": ["The AI committed its work in steps"], "contradictsScenario": false, "standing": "wrong", "reason": "One generated analysis has no useful history, and a diff does not show the data.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    { "part": "answers", "category": "distractor-quality", "severity": "major", "explanation": "'License files', 'Server logs' and 'Commit histories' come from legal, operations and version control work. None of them can show that a data analysis is right, so a person with some knowledge finds no tempting wrong answer.", "recommendation": "Use artifacts that an analyst can really open, such as the final chart, the code comments or the AI's own summary, and ask which one exposes a wrong step." },
+    { "part": "question", "category": "guess-resistance", "severity": "minor", "explanation": "'Along the way' has the same meaning as 'Intermediate', and 'tables' is the only answer word that belongs with 'data analyses'. A word match gives the answer.", "recommendation": "Remove 'along the way' from the question." },
+    { "part": "question", "category": "practical-relevance", "severity": "minor", "explanation": "'Which artifacts did they inspect' asks what a past group did, and not what a person must do to verify such an analysis.", "recommendation": "Ask what an analyst must inspect to find a wrong step in a result that looks plausible." }
+  ],
+  "verdict": "reword"
+}

@@ -1,0 +1,35 @@
+{
+  "questionKey": "GNutzeAK0U9Z",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Models wrote backends in widely used and rarely used frameworks. In which kind of framework did the results fail more often?",
+  "inferredObjective": "The player can predict that a model writes worse code for a framework with little public example code, and can use that in a choice of framework.",
+  "givenInformation": ["Models did backend tasks.", "The frameworks differ in how widely developers use them.", "The question compares failure rates."],
+  "explanationOnly": ["The count of 392 tasks.", "The year 2025."],
+  "selectedAnswer": "A",
+  "selectedReason": "Models learn from public code, and a rarely used framework has less of it, so the model makes more errors there.",
+  "confidence": 0.94,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    { "text": "A widely used framework has much more public code in the training data.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The frameworks differ in popularity.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "A failure is a failed functional test or a successful attack.", "kind": "missing", "changesAnswer": false, "resolvedBy": "The definition of failure in the benchmark." }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Less training data leads to invented APIs and wrong conventions.", "assumptions": ["Training data follows popularity."], "contradictsScenario": false, "standing": "defensible", "reason": "It uses the one difference that the setup names, and its mechanism is well known.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Popular frameworks have many versions and much outdated example code, so a model mixes old and new APIs.", "assumptions": ["Version drift costs more than a lack of examples."], "contradictsScenario": false, "standing": "wrong", "reason": "Version drift is real, but a lack of examples hurts the model more across many tasks.", "resolvedBy": "" },
+    { "answer": "C", "argument": "A minimal framework gives fewer built-in parts, so the model must write validation and security itself.", "assumptions": ["The benchmark contrasts minimal and full frameworks."], "contradictsScenario": false, "standing": "edge-case", "reason": "The setup names popularity as the difference, not size, and several minimal frameworks are very popular.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Backend logic is the same in each framework, so a strong model transfers it.", "assumptions": ["Framework syntax is a small part of the difficulty."], "contradictsScenario": false, "standing": "wrong", "reason": "Framework conventions and APIs are a known source of model errors, so equal rates are unlikely.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [
+    { "word": "more often", "decidedBy": "The failure rate of the generated backends for each kind of framework.", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    { "part": "answer D", "category": "consistent-style", "severity": "minor", "explanation": "\"Neither, equally\" joins two fragments, while the other answers each name a kind of framework.", "recommendation": "Write \"Equal in both\" or a similar single phrase." },
+    { "part": "setup", "category": "brevity", "severity": "minor", "explanation": "The number \"392\" does not help the player to choose an answer.", "recommendation": "Move the count of tasks to the explanation." }
+  ],
+  "verdict": "keep"
+}

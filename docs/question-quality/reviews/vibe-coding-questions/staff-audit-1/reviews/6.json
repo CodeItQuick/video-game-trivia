@@ -1,0 +1,112 @@
+{
+  "questionKey": "AINm+Gfay4wB",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A team will extend an app for a year with one prompt after another to one model. What do benchmarks of such repeated work say will happen to the app?",
+  "inferredObjective": "The player knows that the faults of generated code accumulate when a model builds each change on its own earlier output.",
+  "givenInformation": [
+    "The app is vibe-coded.",
+    "The team will add features for a year.",
+    "The same model gets a prompt for each new feature."
+  ],
+  "explanationOnly": [],
+  "selectedAnswer": "B",
+  "selectedReason": "Each new feature builds on code that the model wrote before, with its faults and duplication. Benchmarks of iterative extension show a decline over the steps.",
+  "confidence": 0.97,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    {
+      "text": "The team does not review or refactor the code between the prompts.",
+      "kind": "missing",
+      "changesAnswer": true,
+      "resolvedBy": "A statement in the setup that nobody reviews or cleans up the code between features."
+    },
+    {
+      "text": "Benchmarks of repeated extension by a model show a decline in quality.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The question asks about the quality of each new piece of code, which stays the same because the model stays the same.",
+      "answer": "A",
+      "removedByText": false,
+      "resolvedBy": "Words that name the object of the prediction, for example the quality of the whole app after many features."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "The model does not change, so each feature has the same quality as the first one.",
+      "assumptions": [
+        "The quality of a change does not depend on the state of the code around it."
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "The model reads the existing code as context, so earlier faults affect later changes.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "Small faults and shortcuts stay in the code, later features depend on them, and the damage grows.",
+      "assumptions": [
+        "Nobody removes the faults between features."
+      ],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It agrees with the evidence on iterative generation and with experience of code that nobody maintains.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "A larger code base gives the model more examples and context, and the team learns to write better prompts.",
+      "assumptions": [
+        "The existing code is good enough to serve as an example."
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "The model is fixed, and more code makes the task harder, not easier.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "A vibe-coded app is so fragile that the first large extension breaks it.",
+      "assumptions": [
+        "The app has no working structure at the start."
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The question concerns a year of growth, and evidence shows a gradual decline.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "setup",
+      "category": "sufficient-information",
+      "severity": "major",
+      "explanation": "The setup does not say if people review or refactor the code 'for each new feature'. With regular review, errors do not have to accumulate.",
+      "recommendation": "Add that the team does not review or clean up the code between features."
+    },
+    {
+      "part": "question",
+      "category": "comprehension",
+      "severity": "major",
+      "explanation": "'What does benchmark evidence predict?' does not name what is predicted. The quality of each new feature and the state of the whole app are two different things.",
+      "recommendation": "Ask what happens to the quality of the whole app over the year."
+    },
+    {
+      "part": "answers",
+      "category": "distractor-quality",
+      "severity": "major",
+      "explanation": "'Instant collapse' is not credible for a year of growth, and 'Steady improvement' has no cause when the model stays the same. Only 'Unchanged quality' can attract a person with some knowledge.",
+      "recommendation": "Replace these two with real beliefs, for example that new features slow down but existing ones stay correct."
+    }
+  ],
+  "verdict": "reword"
+}

@@ -1,0 +1,93 @@
+{
+  "questionKey": "1uAHATRGXWOC",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A team hardened two vibe-coded systems for production. Which type of requirement did the generator omit until the team wrote it down?",
+  "inferredObjective": "The player knows that a code generator does not add architectural and security requirements, such as the separation of customer data, unless the prompt states them.",
+  "givenInformation": [
+    "A full-stack team took two vibe-coded systems toward production",
+    "The team audited what the generator left out",
+    "The team had to state some kind of requirement"
+  ],
+  "explanationOnly": [
+    "The year 2026",
+    "The number of systems"
+  ],
+  "selectedAnswer": "D",
+  "selectedReason": "Tenant isolation is a cross-cutting security property that is not visible in a demo, so a generator omits it silently. The other three are visual details that a generator fills in with defaults.",
+  "confidence": 0.98,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    {
+      "text": "The systems serve more than one customer, so tenant isolation applies.",
+      "kind": "prior-knowledge",
+      "changesAnswer": false,
+      "resolvedBy": ""
+    },
+    {
+      "text": "A generator picks usable colors, titles and font sizes without a request.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "A generator does not know the brand palette, so a team must state the colors.",
+      "assumptions": ["The audit covered brand conformity"],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "A generated page always has some button color, and a wrong one does not block production.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "Generated pages often keep a placeholder title, and somebody must supply the real one.",
+      "assumptions": ["The audit covered page metadata"],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "A title is a quick content edit and not a kind of requirement that a production audit turns on.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "Readable text sizes matter for accessibility, and a prompt rarely mentions them.",
+      "assumptions": ["The audit was an accessibility audit"],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Frameworks supply sensible sizes by default, and the setup does not mention accessibility.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "One customer must not read the data of another. The happy path works without that rule, so the generator gives no sign that it is absent.",
+      "assumptions": ["The systems hold data of several customers"],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It is the only option that decides if a system is safe in production and that a generator does not infer.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "D",
+  "findings": [
+    {
+      "part": "answers",
+      "category": "distractor-quality",
+      "severity": "major",
+      "explanation": "'Button colors', 'Page titles' and 'Font sizes' are all cosmetic. A person with some knowledge rejects all three at once for a production audit, so no wrong answer is plausible.",
+      "recommendation": "Replace the three cosmetic answers with functional needs that a generator usually supplies unasked, such as form validation, basic CRUD endpoints or a login page."
+    },
+    {
+      "part": "answers",
+      "category": "guess-resistance",
+      "severity": "major",
+      "explanation": "Three answers belong to one family, page appearance, and 'Tenant isolation' is the only one outside it. The odd one out shows the answer with the question covered.",
+      "recommendation": "Give all four answers the same technical level, so that 'Tenant isolation' does not stand alone."
+    }
+  ],
+  "verdict": "reword"
+}

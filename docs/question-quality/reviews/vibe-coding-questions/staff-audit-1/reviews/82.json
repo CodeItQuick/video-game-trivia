@@ -1,0 +1,67 @@
+{
+  "questionKey": "4cGS9dcPQn+/",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Two studies reached the same finding about Copilot and accessibility. Who produced them, and do they count as separate confirmation?",
+  "inferredObjective": "The player knows that the two studies share one research group. The better skill behind it is to count independent sources before trust in a finding.",
+  "givenInformation": [
+    "Two studies support the finding.",
+    "The finding is that untrained developers rarely ask GitHub Copilot for accessible code."
+  ],
+  "explanationOnly": [
+    "The product name GitHub Copilot",
+    "The authors and the venues of the studies"
+  ],
+  "selectedAnswer": "D",
+  "selectedReason": "Two studies cannot be many labs or an industry-wide audit, and a study is not a vendor white paper. The published work on this topic also comes from overlapping authors.",
+  "confidence": 0.95,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "The same group wrote both studies.", "kind": "missing", "changesAnswer": true, "resolvedBy": "A statement in the setup about who wrote the two studies" }
+  ],
+  "otherReadings": [
+    { "reading": "The question asks if the evidence is independent of the vendor of Copilot.", "answer": "D", "removedByText": false, "resolvedBy": "A question that says independent of each other" }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Separate teams often study a popular tool, and agreement between them makes a finding known.", "assumptions": ["More than two teams took part"], "contradictsScenario": true, "standing": "wrong", "reason": "Two studies cannot come from many independent labs in the usual sense.", "resolvedBy": "" },
+    { "answer": "B", "argument": "A claim about developers in general suggests a broad sample across companies.", "assumptions": ["The studies covered the whole industry"], "contradictsScenario": true, "standing": "wrong", "reason": "The setup describes two studies of developers, not an audit of an industry.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Tool vendors publish many of the numbers about their assistants.", "assumptions": ["The vendor published an unfavorable result as a white paper"], "contradictsScenario": true, "standing": "wrong", "reason": "The setup names two studies, and one white paper does not fit that.", "resolvedBy": "" },
+    { "answer": "D", "argument": "A follow-up study by the same authors is common in a narrow field, so two papers can be one source.", "assumptions": ["The author lists overlap"], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only answer that agrees with a total of two studies.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [
+    { "word": "How independent", "decidedBy": "The number of separate groups behind the studies", "isStated": false, "changesAnswer": false, "resolvedBy": "A question that says independent of each other" }
+  ],
+  "secondReadWords": ["How independent is the evidence"],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "question",
+      "category": "practical-relevance",
+      "severity": "major",
+      "explanation": "The authorship of two unnamed papers is a fact to recall. The question does not ask what a developer decides when the evidence comes from one group, or what to do about accessibility.",
+      "recommendation": "Replace the question with one that gives the shared authorship as a fact and asks what it means for a decision."
+    },
+    {
+      "part": "setup",
+      "category": "sufficient-information",
+      "severity": "major",
+      "explanation": "The setup says \"Two studies\" and does not name them or their authors. A player who knows the subject can only infer from the options that one group wrote both.",
+      "recommendation": "State in the setup who wrote the two studies."
+    },
+    {
+      "part": "answers",
+      "category": "distractor-quality",
+      "severity": "major",
+      "explanation": "\"Many independent labs\", \"Industry-wide audit\" and \"Vendor white paper\" each conflict with \"Two studies\". No wrong answer survives a careful read of the setup.",
+      "recommendation": "Use wrong answers that agree with two studies, such as two unrelated university groups."
+    },
+    {
+      "part": "question",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "\"How independent\" can mean independent of the vendor or independent of each other.",
+      "recommendation": "Say \"independent of each other\"."
+    }
+  ],
+  "verdict": "replace"
+}

@@ -1,0 +1,57 @@
+{
+  "questionKey": "xE9tJJEePqTn",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "People debugged with AI explanations of errors. Was the help that they felt larger than, equal to or smaller than the help that the tests measured?",
+  "inferredObjective": "The player knows that people tend to overrate how much AI help improves their work, so self-reports are weak evidence.",
+  "givenInformation": [
+    "103 crowdsourced participants took part in 2026.",
+    "They received AI explanations of errors.",
+    "Their debugging was measured."
+  ],
+  "explanationOnly": ["The year, the number of participants and the crowdsourced recruitment."],
+  "selectedAnswer": "B",
+  "selectedReason": "Several studies of AI help for developers found that people report larger gains than the measurements show. A fluent explanation feels useful even when the fix rate does not change much.",
+  "confidence": 0.9,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    { "text": "This study repeated the usual gap between felt and measured gains.", "kind": "missing", "changesAnswer": true, "resolvedBy": "The measured change in debugging and the ratings of the participants." },
+    { "text": "People often overrate the help of an AI tool.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Debugging gives quick feedback, because the error disappears or stays, so participants can judge their gain well.", "assumptions": ["The feedback corrects their impression."], "contradictsScenario": false, "standing": "edge-case", "reason": "Accurate self-assessment is possible, but it is not the usual result with AI help, and nothing in the setup suggests it.", "resolvedBy": "" },
+    { "answer": "B", "argument": "A clear explanation gives a sense of understanding, and that sense grows faster than the number of fixed bugs.", "assumptions": ["The known pattern holds for these participants."], "contradictsScenario": false, "standing": "defensible", "reason": "It is the pattern that a practitioner expects from earlier measurements of AI help.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Wrong explanations can mislead people, so results and confidence both drop.", "assumptions": ["The explanations were poor and the participants noticed it."], "contradictsScenario": false, "standing": "edge-case", "reason": "The setup does not say that the explanations were wrong, and the answer does not compare the two values.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Skeptical participants can undervalue a tool that helped them.", "assumptions": ["The participants distrusted the AI."], "contradictsScenario": false, "standing": "edge-case", "reason": "Underrating is rare in this kind of study, and the setup gives no sign of distrust.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [
+    { "word": "compare", "decidedBy": "The size of the reported gain against the size of the measured gain in debugging.", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": ["Perceived ran ahead"],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "setup",
+      "category": "sufficient-information",
+      "severity": "major",
+      "explanation": "The setup says that the study \"measured their debugging\" and gives no result. A player who knows the subject expects a gap, but must guess that this one study found it.",
+      "recommendation": "Ask what a team must expect from self-reported gains, or give one of the two results in the setup."
+    },
+    {
+      "part": "question",
+      "category": "practical-relevance",
+      "severity": "minor",
+      "explanation": "The question asks for the outcome of one study. It does not link the outcome to a choice, such as whether to trust a satisfaction survey about a tool.",
+      "recommendation": "Add one line in which a team wants to judge the tool by the ratings of its users."
+    },
+    {
+      "part": "answer C",
+      "category": "consistent-style",
+      "severity": "minor",
+      "explanation": "\"Both fell\" gives a direction over time. The other three answers give a relation between the two values, which is what \"compare\" asks for.",
+      "recommendation": "Change it to a relation between the perceived and the measured value."
+    }
+  ],
+  "verdict": "reword"
+}

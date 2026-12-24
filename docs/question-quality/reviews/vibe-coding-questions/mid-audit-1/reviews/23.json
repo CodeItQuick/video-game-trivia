@@ -1,0 +1,116 @@
+{
+  "questionKey": "i+yVlTHdDpu9",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A beginner's prompt gave a wrong program. The question asks for the most common next action of these beginners.",
+  "inferredObjective": "The player knows the habit of beginners to add more words to a failed prompt and not to diagnose the failure.",
+  "givenInformation": [
+    "The people are beginners.",
+    "They prompted a code model.",
+    "The returned program was wrong."
+  ],
+  "explanationOnly": [
+    "How often the added detail helped",
+    "The study that recorded the edits"
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "A beginner has weak skills in code reading and debugging. The prompt is the thing that they control, and more detail feels like the natural repair.",
+  "confidence": 0.8,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    {
+      "text": "The beginners knew that the program was wrong.",
+      "kind": "prior-knowledge",
+      "changesAnswer": false,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The task let them resubmit prompts, and the record covers prompt edits and not what they looked at between two prompts.",
+      "kind": "missing",
+      "changesAnswer": true,
+      "resolvedBy": "A statement that the beginners could edit and resend the prompt, and that the question is about that edit"
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "\"Next\" means the immediate step after the failure, before any new prompt, such as a look at the code or at the failed test.",
+      "answer": "C",
+      "removedByText": false,
+      "resolvedBy": "Words that limit the question to the next prompt"
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "Beginners read a failure as a sign that the model lacked detail, so they add detail and send the prompt again.",
+      "assumptions": [
+        "They can send another prompt."
+      ],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It needs no code skill and keeps the work already done, which fits what is known of beginners.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "A fresh prompt is cheap, and a beginner who sees a confusing failure can prefer a clean attempt.",
+      "assumptions": [
+        "The first prompt was short, so its loss costs little."
+      ],
+      "contradictsScenario": false,
+      "standing": "edge-case",
+      "reason": "Some beginners do this after many failures, but the scenario describes one wrong result.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "Students in a course learn to look at the code, and the code is on the screen right after the failure.",
+      "assumptions": [
+        "The beginners can follow the generated code."
+      ],
+      "contradictsScenario": false,
+      "standing": "edge-case",
+      "reason": "It is possible as a glance, but generated code is hard for a beginner, and it is not the usual repair.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "A failed test shows the expected and the actual output, which is easier to understand than code.",
+      "assumptions": [
+        "The task came with visible tests."
+      ],
+      "contradictsScenario": false,
+      "standing": "edge-case",
+      "reason": "The setup mentions no tests, and beginners rarely look for them.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [
+    {
+      "word": "usually",
+      "decidedBy": "How often each action followed a wrong program in the observed group",
+      "isStated": false,
+      "changesAnswer": false,
+      "resolvedBy": "A statement of what was counted, for example changes between two prompts"
+    }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "question",
+      "category": "sufficient-information",
+      "severity": "major",
+      "explanation": "\"What did the beginners usually do next?\" does not say if \"next\" covers a look at the code or only the next prompt. A player who takes it as the immediate step can choose \"Read the code\".",
+      "recommendation": "Limit the question to the prompt, for example \"How did they usually change the next prompt?\", and adapt the answers to it."
+    },
+    {
+      "part": "answer D",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "\"Inspect the tests\" refers to tests that the setup does not mention, so the player cannot know if they exist.",
+      "recommendation": "Add to the setup that the program failed its tests, or change the answer."
+    }
+  ],
+  "verdict": "reword"
+}

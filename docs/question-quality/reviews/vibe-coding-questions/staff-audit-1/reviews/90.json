@@ -1,0 +1,58 @@
+{
+  "questionKey": "sGCTTPkG2JDj",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Generated interfaces passed automatic accessibility checks but still had many errors of meaning. What do those check tools look at?",
+  "inferredObjective": "The player knows the limit of automated accessibility tools: they find machine-detectable markup errors and do not judge if labels, roles and text make sense.",
+  "givenInformation": [
+    "300 generated user interfaces passed automated accessibility checks.",
+    "The same interfaces held hundreds of semantic violations.",
+    "The result is from 2026."
+  ],
+  "explanationOnly": [
+    "The number of interfaces",
+    "The year"
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "The tools apply rules to the markup, such as the presence of an alt attribute. They do not decide if the alt text describes the image, so errors of meaning pass.",
+  "confidence": 0.97,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "Syntax is a loose word for all rule-based checks of the page, including contrast and ARIA rules.", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" },
+    { "text": "The tools missed the semantic violations.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Some new tools use a model to judge labels and alt text.", "assumptions": ["The checkers in the study used such a model"], "contradictsScenario": true, "standing": "wrong", "reason": "A checker of meaning reports semantic violations, and these did not.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Rules on elements and attributes are what a machine can decide, and that explains why the interfaces passed.", "assumptions": ["Syntax covers all rule-based checks"], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only answer that explains the gap in the setup, although the word \"only\" is too strict.", "resolvedBy": "" },
+    { "answer": "C", "argument": "The tools exist to help screen reader users, and they read the accessibility tree that a screen reader also uses.", "assumptions": ["The tools simulate the spoken output"], "contradictsScenario": false, "standing": "wrong", "reason": "Common checkers apply rules to the page and do not run a screen reader. That test is manual.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Accessibility programs do collect reports from users.", "assumptions": ["The check includes people"], "contradictsScenario": true, "standing": "wrong", "reason": "An automated check has no user in it.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "secondReadWords": ["semantic violations"],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "answers",
+      "category": "distractor-quality",
+      "severity": "major",
+      "explanation": "Only \"Screen reader output\" can attract a person with some knowledge. \"Content meaning\" conflicts with the missed \"semantic violations\", and \"User feedback\" conflicts with \"automated\".",
+      "recommendation": "Replace answers A and D with things that a developer can believe a checker covers, such as keyboard task completion."
+    },
+    {
+      "part": "answer B",
+      "category": "factual-correctness",
+      "severity": "minor",
+      "explanation": "\"Syntax only\" is too strict. Common checkers also test color contrast from computed styles, ARIA role rules and the structure of the rendered page. The answer stays the best one of the four.",
+      "recommendation": "Write \"Rule-based markup checks\" in place of \"Syntax only\"."
+    },
+    {
+      "part": "setup",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "\"semantic violations\" has no example. In web work it can mean wrong HTML elements, which a checker finds in part, or labels with a wrong meaning.",
+      "recommendation": "Add one example, such as an alt text that does not describe its image."
+    }
+  ],
+  "verdict": "reword"
+}

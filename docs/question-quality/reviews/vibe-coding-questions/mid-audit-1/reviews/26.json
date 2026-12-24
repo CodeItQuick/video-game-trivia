@@ -1,0 +1,95 @@
+{
+  "questionKey": "0/SVJT6qTxKH",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Developers who never learned accessibility made web pages with Copilot. The question asks how frequently their prompts mentioned accessibility.",
+  "inferredObjective": "The player knows that developers do not request a quality that they are not aware of, so an assistant is not a safeguard by itself.",
+  "givenInformation": [
+    "The developers had no accessibility training.",
+    "They built pages.",
+    "They used GitHub Copilot, which is an AI coding assistant."
+  ],
+  "explanationOnly": [
+    "The product name of the assistant",
+    "The accessibility faults that the pages contained"
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "A developer who does not know accessibility rules does not think of them during a page task, and nothing in the setup tells the developers to consider them.",
+  "confidence": 0.97,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    {
+      "text": "The task instructions did not tell the developers that accessibility was a goal.",
+      "kind": "missing",
+      "changesAnswer": true,
+      "resolvedBy": "A statement that the task did not mention accessibility"
+    }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "People ask for what they notice, and these developers had no training that makes them notice accessibility.",
+      "assumptions": [
+        "The task did not prompt them."
+      ],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It follows from the lack of training and matches ordinary practice in web work.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "A developer who knows of the gap can add an accessibility line to every prompt as a precaution.",
+      "assumptions": [
+        "The developers were aware of their gap."
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Such discipline is rare even among trained developers.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "Accessibility is widely discussed, so a developer can remember it for forms and images and forget it elsewhere.",
+      "assumptions": [
+        "General awareness is high without training."
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Untrained developers seldom raise it without a reminder, so half of the prompts is far too many.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "The developers can use the assistant to fill the gap in their training.",
+      "assumptions": [
+        "The task made accessibility an explicit goal."
+      ],
+      "contradictsScenario": false,
+      "standing": "edge-case",
+      "reason": "This needs an instruction that the setup does not mention.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "setup",
+      "category": "sufficient-information",
+      "severity": "major",
+      "explanation": "The setup does not say if the task mentioned accessibility. If the instructions named it as a goal, frequent requests are the natural result, and the answer changes.",
+      "recommendation": "Add \"The task did not mention accessibility\", or ask what the pages lacked as a result."
+    },
+    {
+      "part": "answers",
+      "category": "distractor-quality",
+      "severity": "major",
+      "explanation": "After \"without accessibility training\", only \"About half\" stays believable. \"Every prompt\" and \"Almost always\" are two versions of the same unlikely habit.",
+      "recommendation": "Ask about a consequence or a remedy, and offer different beliefs as answers, for example that the assistant adds accessible markup without a request."
+    }
+  ],
+  "verdict": "reword"
+}

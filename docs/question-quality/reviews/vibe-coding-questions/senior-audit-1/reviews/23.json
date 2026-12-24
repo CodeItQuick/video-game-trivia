@@ -1,0 +1,35 @@
+{
+  "questionKey": "bkkU+MfwFoSl",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Copilot failed some small beginner exercises on the first try. After the researchers changed the wording of the request, how many of those exercises did it solve?",
+  "inferredObjective": "The player knows that a change of wording rescues a majority of failed requests on small, well-defined tasks.",
+  "givenInformation": ["The tool was Copilot.", "The tasks were small first-year exercises.", "The failed requests were reworded."],
+  "explanationOnly": [],
+  "selectedAnswer": "A",
+  "selectedReason": "Published work on Copilot with introductory exercises reported that about half were solved at once and that rewording solved around 60 percent of the rest. Small exercises are also well inside the ability of the tool.",
+  "confidence": 0.9,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    { "text": "\"Recovered\" means that the reworded request produced a correct solution.", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" },
+    { "text": "Small first-year exercises are within the ability of the tool, so the wording was the usual obstacle.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The tasks are simple and common in training data, so a clearer statement of the steps is usually enough.", "assumptions": ["The failures came from the wording."], "contradictsScenario": false, "standing": "defensible", "reason": "It agrees with the task size and with the reported rate of more than half.", "resolvedBy": "" },
+    { "answer": "B", "argument": "If the model fails on an easy exercise, it lacks the concept, and new words do not add the concept.", "assumptions": ["The failures came from a limit of the model."], "contradictsScenario": false, "standing": "wrong", "reason": "On first-year exercises, an unclear statement is a more common cause than a missing ability.", "resolvedBy": "" },
+    { "answer": "C", "argument": "With enough attempts at the wording, each small exercise yields at last.", "assumptions": ["The number of attempts had no limit."], "contradictsScenario": false, "standing": "wrong", "reason": "A full recovery is not realistic for a probabilistic tool across a set of exercises.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Wording is only the surface, so the same model gives the same failure.", "assumptions": ["Output does not depend on the wording."], "contradictsScenario": false, "standing": "wrong", "reason": "Users of these tools know that output changes with the prompt.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [
+    { "word": "most", "decidedBy": "The share of failed exercises that were solved after a change of wording.", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": ["What happened to most", "recovered"],
+  "answerShownByForm": "",
+  "findings": [
+    { "part": "answers", "category": "distractor-quality", "severity": "major", "explanation": "\"All recovered\" and \"None recovered\" are absolute results that a person with some knowledge rejects at once. Only \"Few recovered\" competes, so the question is a choice between two.", "recommendation": "Use outcomes that can each occur, such as a recovery only after a code sample was added, or a new failure of a different kind." },
+    { "part": "question", "category": "comprehension", "severity": "major", "explanation": "The question asks what happened to \"most\" failures, and the answers then give a quantity: \"Most recovered\", \"Few recovered\". The question already contains the quantity, so \"few\" and \"none\" do not answer it, and the reader goes back to the question.", "recommendation": "Ask \"How many first-attempt failures did the new wording fix?\"" },
+    { "part": "question", "category": "practical-relevance", "severity": "minor", "explanation": "The question asks for the result of an experiment. The decision behind it, whether to reword or to write the code by hand, does not appear.", "recommendation": "Ask what to try first after a failure on a small, well-defined exercise." }
+  ],
+  "verdict": "reword"
+}

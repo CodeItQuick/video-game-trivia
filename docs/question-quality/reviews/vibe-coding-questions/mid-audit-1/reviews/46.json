@@ -1,0 +1,82 @@
+{
+  "questionKey": "83H8BKQ9dlrp",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "People who vibe code report that their apps are quick to make but unreliable and hard to maintain. On what type of evidence does that claim rest?",
+  "inferredObjective": "The player separates what people say about their software from what somebody measured in it.",
+  "givenInformation": [
+    "Vibe coders are the source of the claim",
+    "They say that their apps are fast to build",
+    "They say that the apps have reliability and maintainability problems"
+  ],
+  "explanationOnly": [],
+  "selectedAnswer": "A",
+  "selectedReason": "The setup gives the claim as something that vibe coders say about their own apps. That is a self-report, and the text mentions no measurement.",
+  "confidence": 0.96,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    {
+      "text": "The statement comes from the vibe coders themselves.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "Vibe coders are the persons who build the apps, so 'Builders' refers to them.",
+      "kind": "stated",
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The question asks which evidence can best prove a reliability and maintainability problem.",
+      "answer": "D",
+      "removedByText": true,
+      "resolvedBy": "The verb 'backs' is in the present tense and points at the evidence that exists, and the setup names 'Vibe coders say' as its source"
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "The only source in the scenario is the testimony of the people who made the apps.",
+      "assumptions": ["No other source stands behind the claim, because none is given"],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "'Vibe coders say their apps' is the definition of a self-report.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "Reliability problems often appear under load, so a builder who reports them can have test output.",
+      "assumptions": ["The vibe coders ran load tests"],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "The setup reports no test, and a load test says nothing about maintainability.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "Maintainability is usually measured with complexity and duplication metrics from an analyzer.",
+      "assumptions": ["Somebody ran an analyzer on the apps"],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "The claim is what people say, and static metrics do not show how fast an app was built or how it runs.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "A claim about reliability problems sounds like the result of a defect count by a reviewer.",
+      "assumptions": ["An independent party inspected the apps"],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "The scenario has no auditor. The speakers are the builders.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [],
+  "verdict": "keep"
+}

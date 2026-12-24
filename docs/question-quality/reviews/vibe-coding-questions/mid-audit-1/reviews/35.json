@@ -1,0 +1,98 @@
+{
+  "questionKey": "qlxp+o6LvW2J",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "First-year students let ChatGPT solve their course tasks. How frequently did they check that the solutions were correct?",
+  "inferredObjective": "The player knows that beginners tend to accept generated solutions without a check.",
+  "givenInformation": [
+    "The people were first-year students.",
+    "They gave course tasks to ChatGPT.",
+    "ChatGPT returned solutions."
+  ],
+  "explanationOnly": [],
+  "selectedAnswer": "D",
+  "selectedReason": "Students who delegate a whole task tend to trust the output, and beginners often lack the skill to test it. Observed interactions show few checks.",
+  "confidence": 0.88,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    {
+      "text": "The number comes from observed behavior or chat logs, and not from what students said about themselves.",
+      "kind": "missing",
+      "changesAnswer": true,
+      "resolvedBy": "How the study measured verification."
+    },
+    {
+      "text": "To verify means to test or question the solution, and not only to read it.",
+      "kind": "missing",
+      "changesAnswer": true,
+      "resolvedBy": "The action that the study counted as verification."
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The students reported in a survey how often they check answers.",
+      "answer": "B",
+      "removedByText": false,
+      "resolvedBy": "A statement that the researchers looked at recorded chats."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "The work gets a grade, so a student has a reason to check it.",
+      "assumptions": ["The grade motivates a full check."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "No group of beginners checks without exception.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "In surveys, many students say that they check generated answers before they hand them in.",
+      "assumptions": ["The data is self-reported."],
+      "contradictsScenario": false,
+      "standing": "edge-case",
+      "reason": "It needs a survey as the source, and the setup describes behavior.",
+      "resolvedBy": "The measurement method."
+    },
+    {
+      "answer": "C",
+      "argument": "Students can check the hard tasks and skip the easy ones.",
+      "assumptions": ["Task difficulty drives the checks."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Full delegation of the task goes with low effort, so a check in half of the cases is improbable.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "A student who hands over the whole task wants to save effort, and a check costs effort and skill.",
+      "assumptions": ["The study looked at what the students did."],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It fits the known overreliance of beginners and the delegation in the setup.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [
+    {
+      "word": "how often",
+      "decidedBy": "The share of solutions that got a check, by a measure that the text does not give.",
+      "isStated": false,
+      "changesAnswer": true,
+      "resolvedBy": "Whether the source is chat logs or a survey, and what counts as a check."
+    }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "setup",
+      "category": "sufficient-information",
+      "severity": "major",
+      "explanation": "\"How often did they verify\" depends on the measure. Self-reports can give \"Most times\", while recorded chats give \"Almost never\". The setup names neither the source of the data nor the action that counts as a check.",
+      "recommendation": "Add that researchers analyzed the recorded chats, and name the action that counted as a check."
+    }
+  ],
+  "verdict": "reword"
+}

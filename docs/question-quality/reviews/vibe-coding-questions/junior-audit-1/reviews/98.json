@@ -1,0 +1,99 @@
+{
+  "questionKey": "XyYc3MxU07xL",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A founder has a good-looking generated app with several user roles, and the demo runs well. What needs verification before real users get it?",
+  "inferredObjective": "The ability to see that a good demo proves the surface only, and that server-side logic such as role permissions needs a check.",
+  "givenInformation": [
+    "An AI app builder made the app",
+    "The app looks polished",
+    "The app has more than one role",
+    "The app works in the demo",
+    "Launch is the next step"
+  ],
+  "explanationOnly": [],
+  "selectedAnswer": "C",
+  "selectedReason": "The demo already shows the visible part. Permissions between roles, data storage and error handling live in the backend, and a demo does not prove them.",
+  "confidence": 0.99,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    {
+      "text": "A demo does not exercise role permissions and data rules fully.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The interface is already in good condition.",
+      "kind": "stated",
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "Brand matters at launch, and a generated logo can conflict with an existing trademark.",
+      "assumptions": ["The logo is generated and unreviewed"],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "A logo fault does not expose data or break the product, so it is not the thing that must be checked first.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "The demo covers the main flows, and an early launch gives real feedback.",
+      "assumptions": ["The demo exercised each role with real data"],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "A demo follows the expected path and does not show what one role can do with the data of another.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "Several roles mean access rules, and generated apps often enforce them only in the interface.",
+      "assumptions": ["The app stores data on a server"],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It is the part with serious risk that neither the polish nor the demo proves.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "The demo ran on one screen, and the layout can break on a phone.",
+      "assumptions": ["Nobody tested other screen sizes"],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The setup calls the app polished, and a layout fault costs less than a fault in access or data.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "secondReadWords": ["Demo is enough"],
+  "answerShownByForm": "C",
+  "findings": [
+    {
+      "part": "answers",
+      "category": "distractor-quality",
+      "severity": "major",
+      "explanation": "\"Logo design\" and \"Page layout\" are cosmetic for an app that the setup calls \"polished\", and \"Demo is enough\" is an obvious trap. A person with a little knowledge drops all three.",
+      "recommendation": "Use other checks that sound serious but leave the risk open, such as a second demo run or a check that the menus differ per role."
+    },
+    {
+      "part": "answers",
+      "category": "guess-resistance",
+      "severity": "major",
+      "explanation": "With the question covered, \"Backend behavior\" is the only technical item beside two visual items and one sentence, so the set points to it.",
+      "recommendation": "Give all four answers the same technical level."
+    },
+    {
+      "part": "answer B",
+      "category": "consistent-style",
+      "severity": "minor",
+      "explanation": "\"Demo is enough\" is a claim, while the question \"What must the founder check\" needs a thing to check.",
+      "recommendation": "Replace it with a noun phrase that names a check."
+    }
+  ],
+  "verdict": "reword"
+}

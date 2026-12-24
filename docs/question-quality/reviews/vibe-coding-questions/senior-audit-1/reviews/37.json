@@ -1,0 +1,44 @@
+{
+  "questionKey": "UcXQEFZ/UkJV",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Users looked for faults in data-cleaning scripts from an LLM. Did visual tests, made from the constraints in the prompt, help them find the faults?",
+  "inferredObjective": "The player knows that tests derived from stated constraints, in a visible form, help a person find faults in generated data code.",
+  "givenInformation": ["Users checked LLM data-wrangling scripts", "Some users saw tests made from the constraints in the prompt", "The tests were shown visually"],
+  "explanationOnly": ["The study had 18 users", "The year 2025"],
+  "selectedAnswer": "C",
+  "selectedReason": "A test for each constraint turns a hidden violation into a visible one, so the user finds more faults than with the script alone.",
+  "confidence": 0.95,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "The comparison is with users, or with sessions, that did not have the visual tests.", "kind": "stated", "changesAnswer": false, "resolvedBy": "" },
+    { "text": "The generated tests represent the constraints correctly often enough to help.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The user watches the test panel and never opens the script, so no detection occurs.", "assumptions": ["The tests replace all inspection"], "contradictsScenario": false, "standing": "wrong", "reason": "A failed test is itself a detected fault, so the tests cannot stop all detection.", "resolvedBy": "" },
+    { "answer": "B", "argument": "With 18 users a small effect does not show, and careful users find the faults anyway.", "assumptions": ["The effect is small"], "contradictsScenario": false, "standing": "wrong", "reason": "Data faults are hard to see in a script, so an explicit constraint check has a clear effect.", "resolvedBy": "" },
+    { "answer": "C", "argument": "The tests show exactly where the data breaks a requirement of the user.", "assumptions": ["The constraints cover the faults"], "contradictsScenario": false, "standing": "defensible", "reason": "It follows from what a test of a constraint does.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Green marks give false confidence, and the user stops the search before the faults without a test appear.", "assumptions": ["Many faults have no test"], "contradictsScenario": false, "standing": "edge-case", "reason": "It holds only when the tests miss most faults, and the setup gives no sign of that.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "answer A",
+      "category": "distractor-quality",
+      "severity": "minor",
+      "explanation": "'Blocked it' is an extreme form of 'Made it worse', and tests do not block detection. Two usable wrong answers remain: 'Changed nothing' and 'Made it worse'.",
+      "recommendation": "Replace it with a separate effect, such as 'Only sped it up'."
+    },
+    {
+      "part": "question",
+      "category": "practical-relevance",
+      "severity": "minor",
+      "explanation": "The question asks only for the direction of an effect. A careful reader expects that tests help, so the answer shows little about why the tests from the constraints work.",
+      "recommendation": "Ask what the visual tests helped the users to find, and keep the direction for the explanation."
+    }
+  ],
+  "verdict": "keep"
+}

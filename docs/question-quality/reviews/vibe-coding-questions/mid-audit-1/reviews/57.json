@@ -1,0 +1,94 @@
+{
+  "questionKey": "5r8jELhcqBjC",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Models that read images and text looked for known, labeled bugs in 102 web applications that AI wrote. The question asks how good their detection was, and whether any model stood out.",
+  "inferredObjective": "The player knows that current vision-language models are not reliable bug finders for generated web applications, so a team cannot hand its testing to them.",
+  "givenInformation": [
+    "The test took place in 2026.",
+    "The testers were vision-language models.",
+    "The task was to find annotated bugs.",
+    "The targets were 102 AI-generated web applications."
+  ],
+  "explanationOnly": [
+    "The number 102",
+    "The year 2026"
+  ],
+  "selectedAnswer": "D",
+  "selectedReason": "Bug discovery in a running web application needs multi-step interaction and knowledge of the intended behavior. Benchmarks of this type usually report low detection scores for every model.",
+  "confidence": 0.86,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    {
+      "text": "The score that separates 'well' from 'poorly' is high enough that the top model is below it.",
+      "kind": "missing",
+      "changesAnswer": true,
+      "resolvedBy": "A measure in the question or the answers, such as the share of the annotated bugs that the models found."
+    },
+    {
+      "text": "Models have difficulty with bugs that appear only after interaction with the application.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "'Did well' is relative to the other models, so the top model of the ranking did well.",
+      "answer": "C",
+      "removedByText": false,
+      "resolvedBy": "An absolute threshold, such as 'found more than half of the bugs'."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "Vision-language models read screenshots well, and many bugs of a web page are visible in the layout.",
+      "assumptions": ["Most annotated bugs are visible in a static view."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Many bugs of web applications are functional and appear only after a sequence of actions, where these models are weak.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "The bugs were annotated and thus known to be findable, and strong models exist in 2026.",
+      "assumptions": ["Every tested model, small ones included, has strong detection."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Models differ widely in capability, and uniform success on an exploratory test task is contrary to general experience.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "One frontier model often leads a benchmark by a clear margin, and that model can count as the one that did well.",
+      "assumptions": ["The leader has a score that a reader calls good."],
+      "contradictsScenario": false,
+      "standing": "edge-case",
+      "reason": "It holds only if one model is far ahead of the rest, and the setup does not suggest such a gap.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "To find a bug, the model must operate the application, infer the intended behavior and notice the difference. Each step loses recall, so all models miss most bugs.",
+      "assumptions": ["'Poorly' means that a model missed most annotated bugs."],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It agrees with the known weakness of models at end-to-end exploratory tests.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "answers",
+      "category": "sufficient-information",
+      "severity": "major",
+      "explanation": "'Did well' and 'did poorly' have no measure. A player who accepts a leading but modest score as good can pick 'One did well', and the text does not correct that player.",
+      "recommendation": "State the threshold in the question, for example 'How many of the models found more than half of the bugs?', and fit the answers to it."
+    }
+  ],
+  "verdict": "reword"
+}

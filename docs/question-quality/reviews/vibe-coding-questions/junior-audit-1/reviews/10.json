@@ -1,0 +1,106 @@
+{
+  "questionKey": "Apo6HNLGJPlZ",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A survey compared three groups of vibe coders by experience. What was the main reason of the people who cannot code?",
+  "inferredObjective": "The player knows that non-coders choose vibe coding because it lets them build software at all.",
+  "givenInformation": [
+    "The survey had 162 vibe coders",
+    "It compared non-coders, novices and professional developers"
+  ],
+  "explanationOnly": [
+    "The number of respondents"
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "A person who cannot code gains access to software creation. A wish to learn fits the novices better, and code quality and deadlines fit the professionals.",
+  "confidence": 0.9,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    {
+      "text": "Accessibility means that a person without coding skill can build software, not support for users with disabilities",
+      "kind": "missing",
+      "changesAnswer": true,
+      "resolvedBy": "A plain wording of answer A"
+    },
+    {
+      "text": "Non-coders want the product more than the skill",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "Accessibility is the design practice that makes software usable for people with disabilities, so it is not a motive for non-coders",
+      "answer": "C",
+      "removedByText": false,
+      "resolvedBy": "A wording such as \"being able to build at all\""
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "The tools remove the barrier that kept these people out. That is the one benefit that only non-coders get in full.",
+      "assumptions": ["The word means a low barrier to entry"],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It follows from the difference between the groups: only the non-coders were not able to build before.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "A non-coder cannot write good code, so the code of a model is a large improvement.",
+      "assumptions": ["Non-coders judge the quality of code"],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "A person who does not code cannot judge code quality and rarely looks at the code.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "A non-coder can use the generated code as a first step into programming.",
+      "assumptions": ["The person wants to become a developer"],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "A person who wants to learn is better described by the novice group, which the setup lists apart.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "A founder or an office worker needs a tool by a date and cannot wait for a developer.",
+      "assumptions": ["The projects have a fixed date"],
+      "contradictsScenario": false,
+      "standing": "edge-case",
+      "reason": "The scenario mentions no time pressure, and speed is mostly a motive of professionals.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [
+    {
+      "word": "most",
+      "decidedBy": "The motive that the non-coders reported most strongly in the survey",
+      "isStated": true,
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "secondReadWords": ["Accessibility"],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "answer A",
+      "category": "comprehension",
+      "severity": "major",
+      "explanation": "For software people, \"Accessibility\" normally means support for users with disabilities. A player with that meaning in mind drops the answer and picks \"Learning\".",
+      "recommendation": "Write \"Being able to build at all\" or \"Low barrier to entry\"."
+    },
+    {
+      "part": "answers",
+      "category": "distractor-quality",
+      "severity": "major",
+      "explanation": "\"Code quality\" is not a credible motive for people who do not code, and \"Deadlines\" has no support in the setup. Only \"Learning\" competes.",
+      "recommendation": "Replace answers B and D with motives that non-coders can have, such as lower cost than a developer or fun."
+    }
+  ],
+  "verdict": "reword"
+}

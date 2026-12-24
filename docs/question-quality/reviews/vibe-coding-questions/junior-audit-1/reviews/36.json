@@ -1,0 +1,83 @@
+{
+  "questionKey": "eGhm0HLjczPN",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "You are not a programmer and must verify what an AI tool did with a spreadsheet. In what form do you want the tool to show its work?",
+  "inferredObjective": "The player can ask an AI tool for output that a person without code skills can verify.",
+  "givenInformation": [
+    "The analysis of the spreadsheet is AI-generated.",
+    "You must check it.",
+    "You cannot read the code behind it."
+  ],
+  "explanationOnly": [],
+  "selectedAnswer": "D",
+  "selectedReason": "A trace shows each intermediate step, so you can compare every step with the data and find the place of an error without the code.",
+  "confidence": 0.98,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    {
+      "text": "The trace is in plain language or in intermediate tables, and not in code.",
+      "kind": "prior-knowledge",
+      "changesAnswer": false,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The person cannot read code.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "One number is easy to compare with a figure that you calculate yourself.",
+      "assumptions": ["You already have an independent result."],
+      "contradictsScenario": false,
+      "standing": "edge-case",
+      "reason": "It helps only with an independent reference value, and the setup mentions none.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "More explanation in prose gives more context, and anyone can read it.",
+      "assumptions": ["The added text describes what the code really did."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Length alone does not expose the intermediate results, and fluent text can hide an error.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "The code is the only exact record of the analysis, and a colleague can review it.",
+      "assumptions": ["Someone else reads the code."],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The setup says that you do the check and that you cannot read the code.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "Each filter, sum and join appears with its result, so a reader compares it with the sheet.",
+      "assumptions": ["The steps are readable without code."],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It is the only form that makes the process visible to a person who does not read code.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "answers",
+      "category": "distractor-quality",
+      "severity": "major",
+      "explanation": "'Raw code dump' contradicts 'you cannot read the code', and 'Single final number' gives nothing to check. A person sees both failures at once, so only 'Longer chat reply' remains as a possible wrong pick.",
+      "recommendation": "Replace answers A and C with forms that look helpful to a person who does not read code, for example a summary chart or a confidence score from the tool."
+    }
+  ],
+  "verdict": "reword"
+}

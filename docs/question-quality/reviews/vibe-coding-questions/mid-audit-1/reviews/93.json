@@ -1,0 +1,35 @@
+{
+  "questionKey": "C6mQQu4GTH7o",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "In a study of seven live-streamed vibe coding sessions, who chose which AI tools were used?",
+  "inferredObjective": "The player sees that the sessions were observed and not controlled, so the tool choice was not a study variable.",
+  "givenInformation": ["The study was in 2025.", "It timed seven live-streamed vibe coding sessions.", "It found much waiting and repetition."],
+  "explanationOnly": ["The year 2025", "The finding of waiting and repetition"],
+  "selectedAnswer": "D",
+  "selectedReason": "A person who streams a coding session runs it with a personal setup. Researchers who time such streams observe them after the fact.",
+  "confidence": 0.92,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "The streams existed independently of the study, and the researchers did not commission them.", "kind": "missing", "changesAnswer": true, "resolvedBy": "A statement that the researchers analyzed public streams that already existed" },
+    { "text": "Streamers normally choose their own tools.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The researchers organized the sessions and streamed them as an experiment.", "answer": "A", "removedByText": false, "resolvedBy": "A statement that the sessions were public streams that the researchers did not arrange" }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "A study that times sessions often fixes the tools so that the times are comparable.", "assumptions": ["The researchers set up the sessions."], "contradictsScenario": false, "standing": "edge-case", "reason": "It needs a lab design, and \"live-streamed\" suggests public sessions that the researchers only watched.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Vendors sponsor streams and ask the streamer to show their product.", "assumptions": ["The streams were sponsored."], "contradictsScenario": false, "standing": "edge-case", "reason": "Sponsorship exists, but the setup gives no sign of it for these sessions.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Developers at work use the tools that the company approved.", "assumptions": ["The streams showed work for an employer."], "contradictsScenario": false, "standing": "wrong", "reason": "Public streams rarely show employer work, and the setup mentions no employer.", "resolvedBy": "" },
+    { "answer": "D", "argument": "The person who hosts the stream decides what is on the screen, the tools included.", "assumptions": ["The streams were ordinary public ones."], "contradictsScenario": false, "standing": "defensible", "reason": "It is the normal case for a live stream and needs no special arrangement.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "D",
+  "findings": [
+    { "part": "setup", "category": "sufficient-information", "severity": "major", "explanation": "\"A 2025 study timed seven live-streamed vibe coding sessions\" does not say if the researchers arranged the sessions or watched existing streams. With arranged sessions, answer A is correct.", "recommendation": "Say that the study analyzed public streams that already existed." },
+    { "part": "question", "category": "practical-relevance", "severity": "major", "explanation": "Who chose the tools is a detail of the study method. The setup offers waiting and repetition, which matter at work, and the question does not use them.", "recommendation": "Ask what the uncontrolled tool choice means for a conclusion about waiting time, or ask what a developer changes to reduce the waiting." },
+    { "part": "answers", "category": "guess-resistance", "severity": "major", "explanation": "\"The streamers\" repeats the word \"live-streamed\" of the setup and names the only people who are in the sessions, so a reader matches the words without any knowledge.", "recommendation": "Ask for the consequence of the study design in place of the person who chose." }
+  ],
+  "verdict": "replace"
+}

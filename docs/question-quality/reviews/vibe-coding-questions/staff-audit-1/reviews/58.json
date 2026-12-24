@@ -1,0 +1,34 @@
+{
+  "questionKey": "kaRXJ14yfoqM",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Beginners in a course could prompt an AI or change the code themselves. For what purpose did they mostly use the changes by hand?",
+  "inferredObjective": "The player knows how prompting and hand edits divide the work: the AI makes the bulk, and the person closes the small remaining gap.",
+  "givenInformation": ["The people were introductory students", "They switched between prompts and manual edits", "The question concerns the majority of the manual edits"],
+  "explanationOnly": ["The year 2025", "The number of 355 students"],
+  "selectedAnswer": "C",
+  "selectedReason": "A small fix in code that almost works is cheaper by hand than by a new prompt. Larger work is easier for a beginner to give to the AI.",
+  "confidence": 0.92,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    { "text": "The AI output was close to correct in most cases, so only a small fix remained.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "Introductory students get credit for code that works, so they give little time to style.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Names and format are easy to change by hand, and even a beginner can do it safely.", "assumptions": ["The course graded style"], "contradictsScenario": false, "standing": "edge-case", "reason": "It needs a style requirement that the scenario does not mention. Working code comes first for these students.", "resolvedBy": "" },
+    { "answer": "B", "argument": "A student who does not understand the generated code can start again alone.", "assumptions": ["Most students preferred their own solution"], "contradictsScenario": false, "standing": "wrong", "reason": "A full rewrite is the most expensive choice for a beginner who can simply prompt again.", "resolvedBy": "" },
+    { "answer": "C", "argument": "When one condition or one output format is wrong, a direct edit is faster and more certain than another prompt.", "assumptions": ["The remaining faults were small"], "contradictsScenario": false, "standing": "defensible", "reason": "It uses each of the two modes of work where it costs least, which explains the switches in the setup.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Students can add a part by hand to practice, after the AI made the base.", "assumptions": ["The tasks grew over time"], "contradictsScenario": false, "standing": "wrong", "reason": "New functionality is the work that the AI does most cheaply for a beginner.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [
+    { "word": "most", "decidedBy": "The count of manual edits by purpose", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    { "part": "answer C", "category": "comprehension", "severity": "minor", "explanation": "'Last-mile repairs' is a metaphor, while 'Style cleanup', 'Full rewrites' and 'New features' are literal. A player who reads English as a second language can miss its meaning.", "recommendation": "Write 'Small final fixes'." },
+    { "part": "question", "category": "practical-relevance", "severity": "minor", "explanation": "The question asks what one group of students did, and it does not link this to a choice between a prompt and an edit.", "recommendation": "Ask for which kind of change a direct edit is the better choice." }
+  ],
+  "verdict": "keep"
+}

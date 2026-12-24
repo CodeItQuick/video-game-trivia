@@ -1,0 +1,60 @@
+{
+  "questionKey": "gj/rFIG860aP",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Fifteen students in a first programming course worked with ChatGPT at hand. The question asks how frequently they gave it the complete task text.",
+  "inferredObjective": "The player recalls one rate from one small study of student behavior.",
+  "givenInformation": ["There were 15 CS1 students.", "ChatGPT was available during their course tasks.", "The year was 2024."],
+  "explanationOnly": ["The year 2024", "The sample size of 15"],
+  "selectedAnswer": "A",
+  "selectedReason": "I recall a small CS1 case study in which about one third of the work went to ChatGPT as a full task. The two high answers also overlap, so neither of them can be the single marked answer.",
+  "confidence": 0.72,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    { "text": "The rate counts students who pasted a full task, and not tasks or prompts.", "kind": "missing", "changesAnswer": true, "resolvedBy": "The unit that the study counted: students, tasks or prompts" },
+    { "text": "The students were free to use ChatGPT as they liked.", "kind": "missing", "changesAnswer": true, "resolvedBy": "The instructions that the students received about ChatGPT" }
+  ],
+  "otherReadings": [
+    { "reading": "The share of prompts that held the full task text, where follow-up prompts lower the rate.", "answer": "D", "removedByText": false, "resolvedBy": "A statement that the rate counts students, tasks or prompts" }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Some students delegate the whole task, and others ask about concepts or errors, so a minority rate fits.", "assumptions": ["The students had mixed strategies"], "contradictsScenario": false, "standing": "defensible", "reason": "It fits mixed help-seeking in a small observed group and the result that I recall.", "resolvedBy": "" },
+    { "answer": "B", "argument": "A copy of the prompt is the least effort, and beginners often take it.", "assumptions": ["Most students wanted only the solution"], "contradictsScenario": false, "standing": "wrong", "reason": "Observed students in a study also use the tool for partial help, so a rate this high is unlikely.", "resolvedBy": "" },
+    { "answer": "C", "argument": "With a free tool that solves CS1 tasks at once, almost everyone uses it for the full task.", "assumptions": ["No student tried the task alone first"], "contradictsScenario": false, "standing": "wrong", "reason": "It needs uniform behavior from the group, and it says almost the same as 'About 90 percent'.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Students who know that they are observed avoid open delegation.", "assumptions": ["Observation changed the behavior strongly"], "contradictsScenario": false, "standing": "edge-case", "reason": "It holds only when observation or course rules suppressed the use, which the setup does not say.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [],
+  "secondReadWords": ["CS1", "How often"],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "question",
+      "category": "sufficient-information",
+      "severity": "blocker",
+      "explanation": "'How often' does not say if the rate counts students, tasks or prompts. The setup gives no fact that leads to any rate, so a person who knows how students use ChatGPT must still guess.",
+      "recommendation": "Name the counted unit and give a fact about the students' behavior from which the rate follows."
+    },
+    {
+      "part": "question",
+      "category": "practical-relevance",
+      "severity": "major",
+      "explanation": "The question asks for one number from a study of 15 students. No decision in software work or in a course depends on the exact rate.",
+      "recommendation": "Ask about the consequence of full-task delegation and move the rate to the explanation."
+    },
+    {
+      "part": "answers",
+      "category": "guess-resistance",
+      "severity": "major",
+      "explanation": "'About 90 percent' and 'Nearly all' overlap. A player who sees that removes both and has two answers left.",
+      "recommendation": "Replace 'Nearly all' with a separate value such as 'About 60 percent'."
+    },
+    {
+      "part": "setup",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "'CS1' is not defined, and a player from outside a university can miss that it means a first programming course.",
+      "recommendation": "Write 'first-course programming students'."
+    }
+  ],
+  "verdict": "replace"
+}

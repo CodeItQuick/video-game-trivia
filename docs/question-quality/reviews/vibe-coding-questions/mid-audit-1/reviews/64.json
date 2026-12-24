@@ -1,0 +1,108 @@
+{
+  "questionKey": "vZZEVO2OpZw7",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Twenty experienced developers made websites with the help of LLMs, and someone tested the accessibility. The question asks how accessible the sites were.",
+  "inferredObjective": "The player knows that professional experience does not make LLM-built sites accessible, so accessibility needs its own explicit requirement and test.",
+  "givenInformation": [
+    "The study is from 2026.",
+    "The participants were 20 professional developers.",
+    "They built websites with LLMs.",
+    "The sites were tested for accessibility."
+  ],
+  "explanationOnly": [
+    "The exact number of developers",
+    "The year"
+  ],
+  "selectedAnswer": "D",
+  "selectedReason": "LLM output often has poor semantic structure, missing labels and wrong heading order, and developers seldom correct these without a request to do so.",
+  "confidence": 0.93,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    {
+      "text": "Generated markup repeats the accessibility defects of the public web.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The developers got no explicit accessibility requirement, or it did not help.",
+      "kind": "missing",
+      "changesAnswer": false,
+      "resolvedBy": "A statement of what the developers were told about accessibility."
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The question asks for the share of checks that passed, so a site can be mostly compliant and still repeat a few structural failures.",
+      "answer": "B",
+      "removedByText": false,
+      "resolvedBy": "Answers that exclude each other, or a question that asks for the result of the test in one measure."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "Work with an LLM under time limits can leave pages incomplete.",
+      "assumptions": ["The time for the task was very short."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "The setup is about accessibility tests of built sites, and it does not mention completion.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "Professionals know the basics, and LLMs add alt texts and labels frequently, so most checks pass.",
+      "assumptions": ["Compliance is the share of passed checks."],
+      "contradictsScenario": false,
+      "standing": "edge-case",
+      "reason": "It holds only when a high pass rate counts as compliance in spite of repeated failures.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "Experienced developers with a strong assistant can apply the full guidelines.",
+      "assumptions": ["Accessibility was an explicit goal with full verification."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Full compliance is rare on any site, also without LLMs.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "The same model habits, such as generic containers in place of semantic elements, appear in every participant's site, so the failures repeat.",
+      "assumptions": ["The developers accepted most of the generated markup."],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It matches the known weakness of generated markup and explains why expertise alone did not help.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [],
+  "secondReadWords": ["structural failures"],
+  "answerShownByForm": "D",
+  "findings": [
+    {
+      "part": "answers",
+      "category": "guess-resistance",
+      "severity": "major",
+      "explanation": "Answers A, B and C are each a short adjective plus 'sites'. Only 'Consistent structural failures' breaks the pattern and reads like the result of a study.",
+      "recommendation": "Give D the same form, for example 'Sites with repeated failures'."
+    },
+    {
+      "part": "answers",
+      "category": "sufficient-information",
+      "severity": "major",
+      "explanation": "'Mostly compliant sites' and 'Consistent structural failures' can both be true, because a site can pass most checks and repeat the same defects. The text gives no measure of compliance.",
+      "recommendation": "Put all answers on one scale, such as how many of the sites had serious accessibility failures."
+    },
+    {
+      "part": "question",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "'What did the professionals produce?' does not mention accessibility, so 'Unfinished sites' looks like a possible type of answer.",
+      "recommendation": "Ask how the sites did in the accessibility tests."
+    }
+  ],
+  "verdict": "reword"
+}

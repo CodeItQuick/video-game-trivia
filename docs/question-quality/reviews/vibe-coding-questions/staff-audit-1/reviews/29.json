@@ -1,0 +1,55 @@
+{
+  "questionKey": "4pSvRZc6r9zs",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "In a Norwegian student survey, did men use AI chatbots more than, as much as or less than women?",
+  "inferredObjective": "The player remembers the direction of a gender difference in one student survey.",
+  "givenInformation": [
+    "The survey is from 2024 and had 2,692 Norwegian students.",
+    "It compared how often men and women used AI chatbots."
+  ],
+  "explanationOnly": ["The sample size, the country and the year."],
+  "selectedAnswer": "A",
+  "selectedReason": "Most surveys of early generative AI use found more frequent use by men.",
+  "confidence": 0.95,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "The Norwegian result follows the direction of most other early surveys.", "kind": "missing", "changesAnswer": true, "resolvedBy": "The reported frequency for men and for women." }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Men adopted chatbots earlier in many countries, and frequency follows adoption.", "assumptions": ["Norway follows the general pattern."], "contradictsScenario": false, "standing": "defensible", "reason": "It agrees with the common result of surveys from that period.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Norway has high equality and wide digital access, so the difference can disappear.", "assumptions": ["Equal access gives equal use."], "contradictsScenario": false, "standing": "wrong", "reason": "Exact equality between two groups in a sample of this size is very improbable.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Women are a majority of students in many study programs with much writing, where chatbots help.", "assumptions": ["Writing tasks drive the frequency of use."], "contradictsScenario": false, "standing": "edge-case", "reason": "Some later surveys show a small or closed gap, but the setup gives no sign of a reversed one in 2024.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Essays are a common student use of a chatbot.", "assumptions": ["The survey asked about purposes."], "contradictsScenario": true, "standing": "wrong", "reason": "The survey compared how often the groups used chatbots, and this answer names a purpose.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [
+    { "word": "compare", "decidedBy": "The frequency of chatbot use by men against that by women.", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "question",
+      "category": "sufficient-information",
+      "severity": "major",
+      "explanation": "Nothing in the setup shows the direction of the difference. The player must guess that these students follow other surveys, and a different result changes the answer.",
+      "recommendation": "Give the survey result in the setup, and ask what it means for a decision."
+    },
+    {
+      "part": "question",
+      "category": "practical-relevance",
+      "severity": "major",
+      "explanation": "\"How did the men's chatbot use compare?\" asks for a demographic fact about students in one country. No choice in software work depends on it, and it can be answered from a stereotype.",
+      "recommendation": "Remove the survey recall, and test a decision such as how a team gives equal access and training for AI tools."
+    },
+    {
+      "part": "answers",
+      "category": "distractor-quality",
+      "severity": "major",
+      "explanation": "\"Only for essays\" does not answer a question about frequency, and \"Exactly equal\" is not credible for survey data. Only \"Less often\" is a real alternative.",
+      "recommendation": "Replace both with answers about frequency that a person can believe."
+    }
+  ],
+  "verdict": "replace"
+}

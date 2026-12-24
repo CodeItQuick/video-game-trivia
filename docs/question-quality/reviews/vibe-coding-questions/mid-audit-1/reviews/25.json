@@ -1,0 +1,119 @@
+{
+  "questionKey": "MXd1kikz9CvV",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Twelve beginners used a tool that generates a whole site. The question asks if they completed more or fewer tasks after the introductory part of the work.",
+  "inferredObjective": "The player knows that a site generator gives an easy start and that novices get stuck in the later work.",
+  "givenInformation": [
+    "There were twelve novices.",
+    "The tool generates full sites with AI.",
+    "A friend claims that such tools take anyone to a finished product.",
+    "Task completion changed, or was compared, after onboarding."
+  ],
+  "explanationOnly": [
+    "The number of novices",
+    "The exact completion rates per stage"
+  ],
+  "selectedAnswer": "D",
+  "selectedReason": "The first generated version is almost automatic. Later tasks need precise changes, debugging and deployment, and novices lack the skills for these.",
+  "confidence": 0.95,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    {
+      "text": "Onboarding is the first stage of the study tasks, and later stages are harder.",
+      "kind": "missing",
+      "changesAnswer": true,
+      "resolvedBy": "A short list in the setup of the stages, for example sign-up and first page, then changes and publication"
+    },
+    {
+      "text": "Completion is the share of novices who finished each task.",
+      "kind": "prior-knowledge",
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "Onboarding is a training session, and the question asks if novices performed better after it.",
+      "answer": "B",
+      "removedByText": false,
+      "resolvedBy": "A definition of onboarding as the first tasks in the tool"
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "After training, novices know the interface and can finish far more tasks than before.",
+      "assumptions": [
+        "Onboarding was training, and the tasks before and after it were equal."
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Nothing supports such a large gain, and later work on a site is harder than its start.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "People learn a tool with use, so completion improves after the first contact.",
+      "assumptions": [
+        "The later tasks were as easy as the first ones."
+      ],
+      "contradictsScenario": false,
+      "standing": "edge-case",
+      "reason": "This holds if onboarding means training. For stages of a build, the difficulty grows faster than the skill.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "The generator does the work at every stage, so the skill of the user has little effect.",
+      "assumptions": [
+        "The tool handles changes as well as the first generation."
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Generators handle a fresh start much better than specific changes and faults.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "The start is guided, and the rest demands choices and repairs that a novice cannot make alone.",
+      "assumptions": [
+        "Onboarding is the easy first stage."
+      ],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It fits the known pattern of a fast start and a hard finish.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [],
+  "secondReadWords": [
+    "past onboarding",
+    "full-site generator"
+  ],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "question",
+      "category": "sufficient-information",
+      "severity": "major",
+      "explanation": "\"Past onboarding\" has no definition. If onboarding is a training session, a rise is the sensible answer. If it is the first stage of the build, a fall is.",
+      "recommendation": "Name the stages in the setup, for example \"First they signed up and generated a page, then they had to change and publish it\"."
+    },
+    {
+      "part": "answers",
+      "category": "guess-resistance",
+      "severity": "minor",
+      "explanation": "\"It doubled\" is a case of \"It rose\". If A is true, B is true too, so a player can drop A without knowledge.",
+      "recommendation": "Replace \"It doubled\" with an outcome that does not overlap, such as a fall followed by a recovery."
+    },
+    {
+      "part": "setup",
+      "category": "guess-resistance",
+      "severity": "minor",
+      "explanation": "The friend's claim that such tools take \"anyone from idea to finished product\" is there to be refuted, and it points to \"It fell\". The question does not ask the player to answer the friend.",
+      "recommendation": "Delete the sentence about the friend, or make the question ask what the result says about the claim."
+    }
+  ],
+  "verdict": "reword"
+}

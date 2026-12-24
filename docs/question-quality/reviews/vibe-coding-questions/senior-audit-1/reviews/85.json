@@ -1,0 +1,86 @@
+{
+  "questionKey": "zPzivJ34spgg",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Studies found that collaboration mattered more than expertise for results with generative AI. Which population did those studies observe?",
+  "inferredObjective": "The player notices which population a finding comes from, so that the player does not apply it too widely.",
+  "givenInformation": [
+    "The studies are from 2025 and 2026.",
+    "The way that people worked together decided results more than expertise did.",
+    "The work used generative AI."
+  ],
+  "explanationOnly": [
+    "The years of the studies."
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "The finding is about people who worked together. Student teams is the only answer that names a group of people.",
+  "confidence": 0.98,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    {
+      "text": "The people in the studies worked in groups.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "Several agents can cooperate, and their coordination can matter more than the skill of each model.",
+      "assumptions": ["'People' in the setup includes agents."],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The setup says 'how people worked together', and agents alone are not people.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "Hobbyists are a large group of users of generative AI and often lack expertise.",
+      "assumptions": ["A lone person can work together with others."],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "A lone person has no collaboration to measure.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "Researchers can easily observe course teams, and those teams have mixed expertise and visible collaboration.",
+      "assumptions": ["The studies took place in education."],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It is the only group of people who work together among the four answers.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "Founders use generative AI in place of expertise that they lack.",
+      "assumptions": ["A solo founder counts as people who work together."],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "'Solo' contradicts work in a group.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [],
+  "secondReadWords": ["decided results with generative AI more than expertise did"],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "answers",
+      "category": "distractor-quality",
+      "severity": "major",
+      "explanation": "'AI agents alone', 'Lone hobbyists' and 'Solo founders' each contradict 'how people worked together'. No wrong answer survives the setup, so the player needs only the word 'teams'.",
+      "recommendation": "Use wrong answers that are also groups, such as professional product teams or open source maintainers, and add a clue to the setup that points to a course."
+    },
+    {
+      "part": "setup",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "'How people worked together decided results with generative AI more than expertise did' has a clause as its subject and needs a second read.",
+      "recommendation": "Write 'collaboration affected results with generative AI more than expertise did'."
+    }
+  ],
+  "verdict": "reword"
+}

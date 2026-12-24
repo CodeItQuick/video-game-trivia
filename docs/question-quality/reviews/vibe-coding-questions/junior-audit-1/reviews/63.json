@@ -1,0 +1,120 @@
+{
+  "questionKey": "mWlCaxyeP0ix",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "What share of the container and cluster deployment tasks in one 2026 benchmark did the tested models complete?",
+  "inferredObjective": "The player recalls the approximate success rate of models on one named deployment benchmark.",
+  "givenInformation": [
+    "The benchmark is FDE-Bench, from 2026.",
+    "It scored how often models resolved deployment tasks.",
+    "The tasks were real and concerned containers and clusters."
+  ],
+  "explanationOnly": [
+    "The name of the benchmark",
+    "The year"
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "I do not know the result. Deployment tasks are hard for models, and the one specific figure in the list looks like a reported result.",
+  "confidence": 0.45,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    {
+      "text": "The benchmark reported a low rate near 5 percent, not a rate above half.",
+      "kind": "missing",
+      "changesAnswer": true,
+      "resolvedBy": "The reported resolution rate of FDE-Bench."
+    },
+    {
+      "text": "The rate is one figure for all models, and not the figure of the best model.",
+      "kind": "missing",
+      "changesAnswer": true,
+      "resolvedBy": "A statement that the figure is the average or the best score."
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The question asks for the score of the best model.",
+      "answer": "B",
+      "removedByText": false,
+      "resolvedBy": "A statement of which models the figure covers."
+    },
+    {
+      "reading": "The question asks for a verbal description of a very low rate.",
+      "answer": "D",
+      "removedByText": false,
+      "resolvedBy": "Numeric ranges that do not overlap in the answers."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "Container files and cluster manifests are common in training data, so a strong model can write them.",
+      "assumptions": ["The tasks are routine."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "A benchmark that all models complete does not separate them, and real deployments have many hidden conditions.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "Models in 2026 do well on many engineering benchmarks, and container setup is well documented, so a rate above half is realistic.",
+      "assumptions": ["The figure is for strong recent models."],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "Nothing in the text or in general work knowledge excludes this rate for 2026 models.",
+      "resolvedBy": "The reported rate, or a fact in the setup that excludes a rate above half."
+    },
+    {
+      "answer": "C",
+      "argument": "Real deployments fail for many reasons at the same time, and end-to-end success on such tasks is often very low.",
+      "assumptions": ["The benchmark is strict and end to end."],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It agrees with the difficulty of end-to-end deployment, and the text does not contradict it.",
+      "resolvedBy": "The reported rate of the benchmark."
+    },
+    {
+      "answer": "D",
+      "argument": "A rate of 5 percent or less is almost none, so this is true whenever C is true.",
+      "assumptions": ["The rate is very low."],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It describes the same result as C in words, so a player who recalls a very low rate can choose either one.",
+      "resolvedBy": "A numeric range in place of the words \"Almost none\"."
+    }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "secondReadWords": ["FDE-Bench"],
+  "answerShownByForm": "C",
+  "findings": [
+    {
+      "part": "answers",
+      "category": "one-defensible-answer",
+      "severity": "blocker",
+      "explanation": "\"About 5 percent\" and \"Almost none\" describe the same outcome. A player who knows that the rate was about 5 percent can correctly choose either answer.",
+      "recommendation": "Use four numeric rates that are clearly apart, and delete \"Almost none\"."
+    },
+    {
+      "part": "setup",
+      "category": "sufficient-information",
+      "severity": "blocker",
+      "explanation": "The text does not say how strict the scoring was, nor if the figure is an average or the best model. A person who does deployment work cannot derive the rate, and \"Over half\" is also realistic.",
+      "recommendation": "State whose score the figure is, and add a fact that limits the rate, such as what a resolved task had to pass."
+    },
+    {
+      "part": "question",
+      "category": "practical-relevance",
+      "severity": "major",
+      "explanation": "\"How many deployment tasks did the models resolve?\" asks for one statistic of one benchmark. A player must guess it, and no decision at work is in the question.",
+      "recommendation": "Give the rate in the setup, and ask what a team must do with a generated deployment before release."
+    },
+    {
+      "part": "answers",
+      "category": "guess-resistance",
+      "severity": "major",
+      "explanation": "Only answer C has a number. The other three are vague phrases, so C looks like the reported result.",
+      "recommendation": "Give each answer the same numeric form."
+    }
+  ],
+  "verdict": "replace"
+}

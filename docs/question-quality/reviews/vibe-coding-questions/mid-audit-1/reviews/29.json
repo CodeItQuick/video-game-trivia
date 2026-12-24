@@ -1,0 +1,114 @@
+{
+  "questionKey": "/9ho1uP01Dij",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Ten customers of a low-code product changed an app in a chat with GPT-4 Turbo. The question asks what was missing in the exchange between the people and the model.",
+  "inferredObjective": "The player knows that a chat about an app fails when the user and the model use different names for its parts.",
+  "givenInformation": [
+    "The year is 2024.",
+    "There were ten low-code customers.",
+    "They edited an app through chat.",
+    "The model was GPT-4 Turbo."
+  ],
+  "explanationOnly": [
+    "The year",
+    "The number of customers",
+    "The model version"
+  ],
+  "selectedAnswer": "D",
+  "selectedReason": "Users describe what they see on the screen, and the model works with component and property names. Without common terms, an edit request hits the wrong element.",
+  "confidence": 0.98,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    {
+      "text": "The customers did not know the technical names of the parts of the app.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The question asks for any weakness of the tool, and large models of that year answered slowly.",
+      "answer": "C",
+      "removedByText": true,
+      "resolvedBy": "\"Between them\" asks for something that the two sides did not have in common, and speed belongs to the model alone."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "Customers on a limited plan can run out of allowed features or credits during the edits.",
+      "assumptions": [
+        "The plan of the customers had a limit."
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "A budget is not something that a person and a model lack between them, and the setup has no costs.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "A chat panel next to an app preview leaves little room for either.",
+      "assumptions": [
+        "The two shared one small window."
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "It is a layout matter, not a gap between the customer and the model.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "GPT-4 Turbo took many seconds for a long answer, which breaks the flow of small edits.",
+      "assumptions": [
+        "The edits needed long answers."
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Delay is a property of one side only, so it does not fit \"between them\".",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "A customer says \"the box at the top\", and the model needs to know which component that is.",
+      "assumptions": [
+        "The interface did not let the customer point at an element."
+      ],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It is the only answer about communication, which is what an edit by chat depends on.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "secondReadWords": [
+    "lack between them",
+    "Feature budget"
+  ],
+  "answerShownByForm": "D",
+  "findings": [
+    {
+      "part": "question",
+      "category": "guess-resistance",
+      "severity": "major",
+      "explanation": "\"Lack between them\" asks for a thing that two parties share, and \"Shared vocabulary\" is the only answer with the word \"Shared\". The grammar gives the answer without any knowledge.",
+      "recommendation": "Ask why the edit requests often hit the wrong part of the app, and remove \"between them\"."
+    },
+    {
+      "part": "answers",
+      "category": "distractor-quality",
+      "severity": "major",
+      "explanation": "\"Feature budget\" is not a known term, and \"Screen space\" has no link to the conversation. Only \"Response speed\" can attract a person with some knowledge.",
+      "recommendation": "Use other causes of a failed chat edit, such as a context limit, no undo, or no access to the current state of the app."
+    },
+    {
+      "part": "setup",
+      "category": "brevity",
+      "severity": "minor",
+      "explanation": "The year, the count of ten and the model version do not help the player, and the setup does not say that anything went wrong in the edits.",
+      "recommendation": "Move these details to the explanation and state the symptom, for example that the model changed the wrong element."
+    }
+  ],
+  "verdict": "reword"
+}

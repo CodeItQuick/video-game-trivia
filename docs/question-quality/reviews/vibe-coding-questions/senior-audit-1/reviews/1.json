@@ -1,0 +1,93 @@
+{
+  "questionKey": "TYTf3WmqibjL",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Agents wrote backends for one fixed API. The researchers added more and more structural requirements. Did the quality of the result go up, go down, stay flat or move without a pattern?",
+  "inferredObjective": "The player knows that coding agents lose correctness when structural constraints pile up, even when the required behavior does not change.",
+  "givenInformation": [
+    "Agents built backends.",
+    "The API was fixed.",
+    "Structural rules, such as the use of an ORM, were added over time."
+  ],
+  "explanationOnly": [
+    "The name of the study and the size of the drop.",
+    "Which rules, for example the data layer, caused the most failures."
+  ],
+  "selectedAnswer": "D",
+  "selectedReason": "Each added structural rule is one more thing that the agent must satisfy together with the same API behavior. Agents that pass a loosely specified task fail more often when the framework, layers and ORM are also prescribed.",
+  "confidence": 0.88,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    {
+      "text": "Quality means functional correctness, such as the share of API tests that pass, and not the structure of the code.",
+      "kind": "missing",
+      "changesAnswer": true,
+      "resolvedBy": "A statement of what was measured, for example the share of behavior tests that passed."
+    },
+    {
+      "text": "The rules are requirements on the agent's output, not help such as a ready scaffold.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "Quality means maintainability or architecture, which rules about layers and an ORM exist to raise.",
+      "answer": "C",
+      "removedByText": false,
+      "resolvedBy": "Name the measure of quality, such as passed API tests."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "Agent output is not deterministic, so runs with different rule sets can scatter with no trend.",
+      "assumptions": ["The noise between runs is larger than the effect of the rules."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Accumulated constraints have a known direction of effect on agents. Noise between runs does not hide it in a controlled comparison.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "The API does not change, and an ORM is a common tool that models saw often in training, so the behavior can stay the same.",
+      "assumptions": ["The agent satisfies structural rules at no cost to behavior."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Structural rules interact, and data-layer code through an ORM is a frequent source of agent defects.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "Clear architecture rules remove guesswork. Teams write rule files because they expect better code from them.",
+      "assumptions": ["Quality is judged by structure and maintainability."],
+      "contradictsScenario": false,
+      "standing": "edge-case",
+      "reason": "It holds when quality means structure. The fixed API points to behavior as the thing compared, but the text does not say so.",
+      "resolvedBy": "The measure of quality."
+    },
+    {
+      "answer": "D",
+      "argument": "More simultaneous constraints with the same required behavior leave more ways to fail, so fewer endpoints work.",
+      "assumptions": ["Quality is measured by correct behavior."],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "The API is held constant, so the rules are the variable, and agents handle many joint constraints worse than few.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "secondReadWords": ["quality", "structural rules"],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "question",
+      "category": "sufficient-information",
+      "severity": "major",
+      "explanation": "The question asks what happened to 'quality' and does not say how it was measured. Structural rules exist to improve structure, so a player who reads quality as maintainability picks 'It improved'. A player who reads it as correct behavior picks 'It declined'.",
+      "recommendation": "Replace 'quality' with the measure, for example 'the share of API tests that passed'."
+    }
+  ],
+  "verdict": "reword"
+}

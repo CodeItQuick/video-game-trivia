@@ -1,0 +1,44 @@
+{
+  "questionKey": "q1ZTzDnjCph6",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "How big, in lines of code, was the project that one person made with agents in 283 sessions?",
+  "inferredObjective": "The player estimates how much code one developer can produce with agents, or recalls the size from the report.",
+  "givenInformation": ["The report is from 2026.", "One developer did the work.", "The project was large.", "The developer used coding agents.", "The work took 283 sessions."],
+  "explanationOnly": ["The year of the report"],
+  "selectedAnswer": "D",
+  "selectedReason": "At 100,000 lines, each session adds about 350 lines, which is a normal output for an agent session. The two smaller sizes are not large projects, and 10 million needs about 35,000 lines in each session.",
+  "confidence": 0.96,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    { "text": "An agent session adds some hundreds of lines that remain in the project.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "A large project has far more than 1,000 lines.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Agents write code very quickly, and generated files increase the total.", "assumptions": ["Each session adds tens of thousands of lines."], "contradictsScenario": false, "standing": "wrong", "reason": "One developer cannot direct about 35,000 kept lines in each of 283 sessions.", "resolvedBy": "" },
+    { "answer": "B", "argument": "The developer removed almost everything and kept a tiny core.", "assumptions": ["Size is counted after heavy deletion."], "contradictsScenario": true, "standing": "wrong", "reason": "One hundred lines is a short script, and the setup says \"large project\".", "resolvedBy": "" },
+    { "answer": "C", "argument": "Most sessions went to review and correction, so little code stayed.", "assumptions": ["A session adds about four lines."], "contradictsScenario": true, "standing": "wrong", "reason": "A program of 1,000 lines is small and does not fit the word \"large\".", "resolvedBy": "" },
+    { "answer": "D", "argument": "Several hundred kept lines in each session is a realistic rate and gives a total of this size.", "assumptions": ["The sessions were normal working sessions."], "contradictsScenario": false, "standing": "defensible", "reason": "It fits both the word \"large\" and the number of sessions, and I recall a report with a system of this size.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "question",
+      "category": "practical-relevance",
+      "severity": "major",
+      "explanation": "\"About how many lines of code did it reach?\" asks for the size of one project. The developer's method, which others can use, is not in the question.",
+      "recommendation": "Put the size in the setup and ask what keeps agents consistent across so many sessions."
+    },
+    {
+      "part": "answers",
+      "category": "distractor-quality",
+      "severity": "major",
+      "explanation": "\"About 100\" and \"About 1,000\" contradict the words \"large project\". Only \"About 10 million\" remains as a wrong pick.",
+      "recommendation": "Use sizes that all fit a large project, or remove the question of size."
+    }
+  ],
+  "verdict": "replace"
+}

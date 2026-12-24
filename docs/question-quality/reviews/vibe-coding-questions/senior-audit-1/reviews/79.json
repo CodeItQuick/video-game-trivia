@@ -1,0 +1,55 @@
+{
+  "questionKey": "LZnu2a6FVXJ9",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Researchers studied many chat sessions with coding assistants. The question asks what developers mainly used the first messages for.",
+  "inferredObjective": "The player knows that the start of an assistant session sets out the work, and that later messages refine it.",
+  "givenInformation": ["The data holds 11,579 chat sessions", "The tools were Cursor and GitHub Copilot", "The researchers read them turn by turn", "The sessions are from 2025 to 2026"],
+  "explanationOnly": ["The number of sessions", "The tool names", "The period"],
+  "selectedAnswer": "C",
+  "selectedReason": "The first message of a conversation must tell the assistant what the work is.",
+  "confidence": 0.95,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "\"Opening turns\" are the first messages of a session.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "An assistant has no task before the developer describes one.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The question asks for the type of work that sessions start with, such as repair or test work.", "answer": "A", "removedByText": false, "resolvedBy": "A question that asks for the role of the first messages in the session" }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Many developers open a chat because something is broken, and they paste an error first.", "assumptions": ["The turns are classed by the type of work"], "contradictsScenario": false, "standing": "edge-case", "reason": "A pasted error requests a repair, but the repair itself comes in later turns.", "resolvedBy": "" },
+    { "answer": "B", "argument": "A developer who works test-first asks for tests at the start.", "assumptions": ["Test-first work is common in these sessions"], "contradictsScenario": false, "standing": "wrong", "reason": "Test-first work is not the usual habit, and tests normally follow the code.", "resolvedBy": "" },
+    { "answer": "C", "argument": "The developer gives the goal, the files and the limits before the assistant can act.", "assumptions": ["The turns are classed by their role in the session"], "contradictsScenario": false, "standing": "defensible", "reason": "Each session needs this step, whatever the type of work is.", "resolvedBy": "" },
+    { "answer": "D", "argument": "A small request can be complete after one exchange.", "assumptions": ["Most sessions had one small request"], "contradictsScenario": true, "standing": "wrong", "reason": "The question contrasts the opening turns with the rest of a session, so the work continued.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [
+    { "word": "mostly", "decidedBy": "The most frequent class of the first turns", "isStated": false, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": ["opening turns"],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "question",
+      "category": "practical-relevance",
+      "severity": "major",
+      "explanation": "\"What did the opening turns of a session mostly do?\" has an answer that follows from the word \"opening\". It tests no skill, and no decision about a session depends on it.",
+      "recommendation": "Ask what a developer must put in a first message, or what to do when later turns drift from it."
+    },
+    {
+      "part": "answers",
+      "category": "distractor-quality",
+      "severity": "major",
+      "explanation": "\"Finished the job\" contradicts an opening, and \"Wrote tests\" is an unlikely start. Only \"Fixed bugs\" attracts a person with some knowledge.",
+      "recommendation": "Use other plausible roles of a first message as the wrong answers."
+    },
+    {
+      "part": "question",
+      "category": "one-defensible-answer",
+      "severity": "minor",
+      "explanation": "The answers mix the type of work (\"Fixed bugs\") with the role of a message (\"Framed the task\"). A first message can report a bug and also frame the task.",
+      "recommendation": "Ask for the role of the first messages, and give four roles."
+    }
+  ],
+  "verdict": "replace"
+}

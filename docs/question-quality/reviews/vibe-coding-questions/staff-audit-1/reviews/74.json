@@ -1,0 +1,39 @@
+{
+  "questionKey": "8uS6zkuvDC8L",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "In a survey of 527 people who write code for research, which way to check AI-written code did the most people report?",
+  "inferredObjective": "The player knows that people who code for research usually check AI code informally, by a run of the code, and not with tests or reviews.",
+  "givenInformation": ["The survey is from 2025 and had 527 respondents.", "The respondents write code for research.", "The survey asked how they check code that AI writes for them."],
+  "explanationOnly": ["The number of respondents.", "The year of the survey."],
+  "selectedAnswer": "A",
+  "selectedReason": "To run the code and look at the output costs the least effort, and research coders often have no test suite and no reviewer.",
+  "confidence": 0.93,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    { "text": "Research coders seldom have formal test or review habits.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "\"Most common\" means the check that the largest share of respondents reported.", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Every person who uses the code runs it, and for many the output is the only check.", "assumptions": ["The survey counted a run of the code as a check."], "contradictsScenario": false, "standing": "defensible", "reason": "It is the cheapest check and a precondition for most others, so its share is the largest among these four.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Unit tests are the standard professional check, and an assistant can write them quickly.", "assumptions": ["Research coders follow the practice of product teams."], "contradictsScenario": false, "standing": "wrong", "reason": "Tests are known to be rare in research code, and a person who writes tests also runs the code.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Scientists value rigor, and a proof gives the strongest assurance.", "assumptions": ["Research coders know proof tools."], "contradictsScenario": false, "standing": "wrong", "reason": "Formal proofs are rare even among specialists in critical software.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Science depends on peer review, so a colleague can read the code too.", "assumptions": ["Research groups review code as they review papers."], "contradictsScenario": false, "standing": "wrong", "reason": "Many research coders work alone, and code review needs a second person each time.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [
+    { "word": "most common", "decidedBy": "The share of respondents who reported each check.", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "answer C",
+      "category": "distractor-quality",
+      "severity": "minor",
+      "explanation": "\"Formal proofs\" is not a check that a person with some knowledge expects from research coders. Two other wrong answers, \"Writing tests\" and \"Peer review\", stay plausible.",
+      "recommendation": "Replace it with a check that people do use, such as a line-by-line read of the code."
+    }
+  ],
+  "verdict": "keep"
+}

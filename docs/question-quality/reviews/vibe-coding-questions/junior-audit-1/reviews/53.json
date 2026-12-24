@@ -1,0 +1,32 @@
+{
+  "questionKey": "YvgzqwK7fcUG",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Nine models added features to apps that they wrote themselves. Did the share of total failures go up, go down or stay the same?",
+  "inferredObjective": "The player knows that defects and weak structure accumulate when a model builds on its own earlier output.",
+  "givenInformation": ["The benchmark was ViBench in 2026.", "Nine models took part.", "Each model extended apps that it generated earlier.", "The measure is the rate of complete failure."],
+  "explanationOnly": ["The name ViBench", "The year 2026", "The count of nine models"],
+  "selectedAnswer": "D",
+  "selectedReason": "Each extension inherits the defects and the weak structure of the earlier code, so failures compound.",
+  "confidence": 0.88,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    { "text": "Defects in generated code accumulate when the same model extends it.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The rate is compared with the first build or with work on a sound codebase, and not with an older model.", "kind": "missing", "changesAnswer": false, "resolvedBy": "The baseline of the comparison, for example the failure rate on the first build." }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "An extension is a smaller task than a complete build, so fewer attempts fail totally.", "assumptions": ["The earlier app is sound."], "contradictsScenario": false, "standing": "edge-case", "reason": "It holds when the base app works well, and generated apps often carry hidden defects.", "resolvedBy": "" },
+    { "answer": "B", "argument": "The same model with the same skill can fail at the same rate on each task.", "assumptions": ["The state of the code does not influence the next task."], "contradictsScenario": false, "standing": "wrong", "reason": "The state of a codebase influences how hard the next change is.", "resolvedBy": "" },
+    { "answer": "C", "argument": "The model works in its own style, so it understands the code and fails far less.", "assumptions": ["A model has an advantage with its own output."], "contradictsScenario": false, "standing": "wrong", "reason": "A model does not remember why it wrote earlier code, and the defects stay in the base.", "resolvedBy": "" },
+    { "answer": "D", "argument": "A broken base makes each later feature fail, so repeated extension multiplies the failures.", "assumptions": ["The earlier apps contain defects that the model does not repair."], "contradictsScenario": false, "standing": "defensible", "reason": "It agrees with the usual experience that unreviewed generated code becomes harder to change.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [],
+  "secondReadWords": ["complete failure rates"],
+  "answerShownByForm": "",
+  "findings": [
+    { "part": "question", "category": "sufficient-information", "severity": "minor", "explanation": "'How did complete failure rates move' gives no starting point. The player does not know if the comparison is with the first build or with work on a human reference app.", "recommendation": "Name the baseline, for example 'compared with the first build'." },
+    { "part": "question", "category": "comprehension", "severity": "major", "explanation": "'complete failure rates' reads first as the full set of failure rates, or as failure to complete. The intended sense is the share of attempts where nothing worked.", "recommendation": "Write 'the share of attempts that failed completely'." }
+  ],
+  "verdict": "reword"
+}

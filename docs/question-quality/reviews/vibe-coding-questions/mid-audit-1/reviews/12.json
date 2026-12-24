@@ -1,0 +1,107 @@
+{
+  "questionKey": "dkuPerd1dtIX",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Which habit was more common among students who succeeded with an AI coding assistant than among students who struggled with it?",
+  "inferredObjective": "The player knows that a plan before the prompt separates effective use of an AI assistant from ineffective use.",
+  "givenInformation": [
+    "Researchers compared two groups of students.",
+    "Both groups used an AI coding assistant.",
+    "One group did well and the other group struggled."
+  ],
+  "explanationOnly": [
+    "The fact that the evidence comes from a research comparison of students."
+  ],
+  "selectedAnswer": "D",
+  "selectedReason": "A plan gives the student a goal to state in the prompt and a standard to judge the output against. The other three habits are either neutral or harmful.",
+  "confidence": 0.96,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    {
+      "text": "To do well means to finish the programming task correctly, not only quickly.",
+      "kind": "prior-knowledge",
+      "changesAnswer": false,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The researchers observed the plan habit in the successful group.",
+      "kind": "prior-knowledge",
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "Success means the shortest time to a finished task, so the fast students are the successful ones.",
+      "answer": "A",
+      "removedByText": true,
+      "resolvedBy": "The setup contrasts students who did well with students who struggled, which is about the result and not about speed."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "Fast prompts give more iterations in the same time, and more iterations give more chances to reach working code.",
+      "assumptions": ["The number of iterations matters more than the quality of each prompt."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Speed without a clear goal repeats vague requests. Thought before the prompt explains success better.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "A student who takes the assistant's output directly finishes simple exercises with little effort.",
+      "assumptions": ["The exercises are so simple that the first output is correct."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Copied output that the student does not understand is a typical behavior of students who struggle.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "A student who skips tests has more time for features.",
+      "assumptions": ["Errors in the output do not count against the student."],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "Without tests the student does not see the errors of the assistant, which leads to a worse result.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "A student who breaks down the problem first writes precise prompts and notices when the output does not fit.",
+      "assumptions": ["The tasks need some decomposition."],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It is the only listed habit that improves both the prompt and the judgment of the output.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [
+    {
+      "word": "more",
+      "decidedBy": "How often the successful group showed the habit, compared with the group that struggled.",
+      "isStated": true,
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "D",
+  "findings": [
+    {
+      "part": "answers",
+      "category": "distractor-quality",
+      "severity": "major",
+      "explanation": "\"Copy answers\" and \"Avoid testing\" are plainly bad habits, so nobody links them to successful students. Only \"Prompt faster\" can attract a player with some knowledge.",
+      "recommendation": "Replace answers B and C with habits that sound productive, for example a longer single prompt or more regenerated outputs."
+    },
+    {
+      "part": "answers",
+      "category": "guess-resistance",
+      "severity": "major",
+      "explanation": "With the question covered, \"Plan first\" is the only answer that names a good practice. The tone of the set shows the marked answer.",
+      "recommendation": "Give each wrong answer the same positive tone as \"Plan first\"."
+    }
+  ],
+  "verdict": "reword"
+}

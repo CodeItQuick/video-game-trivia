@@ -1,0 +1,84 @@
+{
+  "questionKey": "JcTDwgvLYn/x",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "People who vibe code say that their apps are quick to make but unreliable and hard to maintain. What reason do they give for the practice?",
+  "inferredObjective": "The player knows that speed is the main stated motive for vibe coding. In effect the question tests if the player read the setup.",
+  "givenInformation": [
+    "The builders call their apps fast to build.",
+    "The builders call their apps flawed in reliability.",
+    "The builders call their apps flawed in maintainability."
+  ],
+  "explanationOnly": [],
+  "selectedAnswer": "A",
+  "selectedReason": "Speed is the only benefit that the builders name, and they call the maintainability and the reliability flawed.",
+  "confidence": 0.98,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    {
+      "text": "The benefit that the builders name is also their motive.",
+      "kind": "prior-knowledge",
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "The builders accept known flaws because they get an app quickly.",
+      "assumptions": ["People choose a method for the benefit that they report."],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "The setup names speed as the one advantage.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "A builder can hope that a model knows secure patterns that the builder does not know.",
+      "assumptions": ["The builders think that generated code is more secure."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "The setup does not mention security, and people who report unreliable apps do not usually claim security as the draw.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "A novice can get cleaner code from a model than from their own hand.",
+      "assumptions": ["The builders value the quality of the generated code."],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The builders call the result flawed in reliability and maintainability.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "A model can also do later changes, so a builder can expect cheap upkeep.",
+      "assumptions": ["The builders expect the model to maintain the app."],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The builders themselves call maintainability a flaw.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "answers",
+      "category": "distractor-quality",
+      "severity": "major",
+      "explanation": "The setup says 'flawed in reliability and maintainability', which removes 'Code quality' and 'Long-term upkeep'. 'Security gains' has no support. No wrong answer survives a read of the setup.",
+      "recommendation": "Use motives that compete with speed and that the setup does not exclude, such as enjoyment or lower cost, and state the evidence that decides between them."
+    },
+    {
+      "part": "question",
+      "category": "practical-relevance",
+      "severity": "minor",
+      "explanation": "The setup says 'fast to build' and the answer is 'Build speed'. The player repeats the setup and makes no decision about work.",
+      "recommendation": "Ask what a builder must do about the known flaws before other people depend on the app."
+    }
+  ],
+  "verdict": "replace"
+}

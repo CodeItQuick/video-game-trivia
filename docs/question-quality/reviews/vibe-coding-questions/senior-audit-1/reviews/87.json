@@ -1,0 +1,94 @@
+{
+  "questionKey": "kYqh5wV7Ht/v",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Some benchmarks ask if the best general coding models are also best in special fields. How many fields does DomainCodeBench contain?",
+  "inferredObjective": "The player recalls the number of application domains in one named benchmark.",
+  "givenInformation": [
+    "The benchmarks are from 2024 to 2026.",
+    "They compared general coding rank with results in specialized application domains.",
+    "DomainCodeBench is one of them."
+  ],
+  "explanationOnly": [
+    "The date range of the benchmarks.",
+    "The number of domains, which supports a lesson about model choice."
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "I recall that DomainCodeBench covers 12 application domains. The number is also a practical size, because 120 domains cost too much to build and one or two do not support the claim.",
+  "confidence": 0.96,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    {
+      "text": "DomainCodeBench reports 12 application domains.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "A benchmark with a general claim about domains needs wide coverage, and 120 gives it.",
+      "assumptions": ["The authors split domains into very small fields."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "The published benchmark uses 12, and the cost to curate tasks for 120 fields is not realistic.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "Twelve fields, such as web, mobile and robotics, give enough variety and allow many tasks in each one.",
+      "assumptions": ["The domains are broad application fields."],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It agrees with the published description of the benchmark.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "A deep study of two fields can already show that a general leader does not lead everywhere.",
+      "assumptions": ["The authors chose depth over breadth."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "The published benchmark covers more, and two fields are a thin base for a claim about domains.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "Many domain benchmarks look at one field, such as hardware design or data science.",
+      "assumptions": ["DomainCodeBench is a benchmark for a single field."],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "'Across how many domains' and 'domains' in the setup need more than one.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "secondReadWords": ["them"],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "question",
+      "category": "practical-relevance",
+      "severity": "major",
+      "explanation": "'Across how many domains did DomainCodeBench test them?' asks for a number to recall. The decision in the setup, if a top general model is a safe choice for a special field, is not asked.",
+      "recommendation": "Ask what a team must do before it picks a top general model for its own domain."
+    },
+    {
+      "part": "answers",
+      "category": "distractor-quality",
+      "severity": "major",
+      "explanation": "'1 domain' contradicts the words 'Across how many domains', and '120 domains' and '2 domains' are far from a normal benchmark size. A player removes them on scale alone and does not need the subject.",
+      "recommendation": "If the count stays, use near values. A question about the finding is a better change."
+    },
+    {
+      "part": "question",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "'Them' can refer to the benchmarks, the models or the domains of the setup.",
+      "recommendation": "Write 'the models' in place of 'them'."
+    }
+  ],
+  "verdict": "replace"
+}

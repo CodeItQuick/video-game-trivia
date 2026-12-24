@@ -1,0 +1,93 @@
+{
+  "questionKey": "26SuteomwC7l",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "People in product teams said in 2025 where they apply vibe coding. Which layer of the product was the main one?",
+  "inferredObjective": "Knowledge of where product teams find vibe coding most suitable: the visible, low-risk layer.",
+  "givenInformation": [
+    "The speakers are members of product teams",
+    "The year is 2025",
+    "They described the part that they vibe code"
+  ],
+  "explanationOnly": [
+    "The year"
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "A front end gives instant visual feedback, tolerates mistakes and is what designers and product managers want to show. The other parts carry high risk and need engineers.",
+  "confidence": 0.97,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    {
+      "text": "Product team members include designers and product managers who mostly make interfaces and prototypes.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "Vibe coding is easier to judge when the result is visible.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "Billing is repetitive integration work with well documented services, which a model knows well.",
+      "assumptions": ["The team accepts financial risk in unreviewed code"],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Errors in billing cost money and trust, so teams keep it under strict review.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "Pipeline files are short configuration that a model writes quickly and that few people like to write.",
+      "assumptions": ["The speakers own the pipeline"],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Platform engineers usually own the pipeline, and it is a small part of the work of a product team.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "The result shows at once in a browser, so a person can steer by eye without a read of the code.",
+      "assumptions": ["The speakers judge results by sight"],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It fits both the role of the speakers and the way in which vibe coding gives feedback.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "Schemas and queries follow standard patterns that models generate reliably.",
+      "assumptions": ["The team has engineers who verify the data model"],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "A data fault is hard to see and hard to reverse, so this layer suits vibe coding less than an interface does.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [
+    {
+      "word": "mostly",
+      "decidedBy": "The part that the team members named as their main use of vibe coding",
+      "isStated": true,
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "question",
+      "category": "practical-relevance",
+      "severity": "minor",
+      "explanation": "\"Which part do they mostly vibe code?\" asks what a group reported. It does not ask why that part suits the method, which is the point that helps a decision at work.",
+      "recommendation": "Ask which part suits vibe coding best when the team judges the result by eye."
+    }
+  ],
+  "verdict": "keep"
+}

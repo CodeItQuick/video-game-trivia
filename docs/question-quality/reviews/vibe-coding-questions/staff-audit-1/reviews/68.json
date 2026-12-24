@@ -1,0 +1,98 @@
+{
+  "questionKey": "jZlAMFeJ6tw5",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "An instructor uses a study of beginners with poor prompts to make a claim about everyone who does not program. Who was in the study?",
+  "inferredObjective": "The player sees that a sample of students who already took programming does not represent people with no programming experience.",
+  "givenInformation": [
+    "The participants were beginners.",
+    "The participants struggled to write prompts that worked.",
+    "The instructor applies the result to all non-programmers."
+  ],
+  "explanationOnly": [],
+  "selectedAnswer": "B",
+  "selectedReason": "'Beginners' in studies of prompts for code are usually students from a first programming course, and the setup hints that the instructor applies the result to a different group.",
+  "confidence": 0.88,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    {
+      "text": "The beginners were enrolled in, or completed, a programming course.",
+      "kind": "missing",
+      "changesAnswer": true,
+      "resolvedBy": "The programming experience of the participants."
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The beginners had never programmed, and the instructor's error is only that a small sample stands for all non-programmers.",
+      "answer": "C",
+      "removedByText": false,
+      "resolvedBy": "State that the participants completed one programming course."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "Hiring managers can be beginners with prompts.",
+      "assumptions": ["The study was about managers who tried a tool."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Nothing in the setup is about hiring or management.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "A beginner is a person who started to learn, so a beginner in this field is a student of programming.",
+      "assumptions": ["'Beginners' means beginning programmers."],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It gives the word its usual meaning in this research and explains why the instructor's claim goes too far.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "The instructor cites the group as evidence about non-programmers, so the simplest reading is that they were non-programmers.",
+      "assumptions": ["'Beginners' means people with no programming experience."],
+      "contradictsScenario": false,
+      "standing": "edge-case",
+      "reason": "The contrast between 'beginners' and 'all non-programmers' suggests two groups, but the text does not state it.",
+      "resolvedBy": "The programming experience of the participants."
+    },
+    {
+      "answer": "D",
+      "argument": "Engineers can be new to prompts and struggle at first.",
+      "assumptions": ["'Beginners' refers to prompts only."],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "Nobody uses professional engineers as evidence about people who do not program.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "secondReadWords": ["beginners", "as evidence about all non-programmers"],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "setup",
+      "category": "sufficient-information",
+      "severity": "major",
+      "explanation": "'beginners' can mean students of programming or people who never programmed. The first reading gives 'Programming students' and the second gives 'Non-programmers'. The study has no name.",
+      "recommendation": "State the experience of the participants, for example one completed programming course, and ask why the instructor's claim does not follow."
+    },
+    {
+      "part": "answers",
+      "category": "distractor-quality",
+      "severity": "major",
+      "explanation": "'Hiring managers' and 'Professional engineers' do not fit 'beginners who struggled'. Only 'Non-programmers' can attract a player.",
+      "recommendation": "If the question asks for the flaw in the claim, use other flaws of evidence as wrong answers, such as a small sample or an old model."
+    },
+    {
+      "part": "question",
+      "category": "practical-relevance",
+      "severity": "minor",
+      "explanation": "'Who were the participants in that evidence?' asks for a detail of a study. The useful skill is to see the limit of the instructor's claim.",
+      "recommendation": "Ask what is wrong with the instructor's use of the evidence."
+    }
+  ],
+  "verdict": "reword"
+}

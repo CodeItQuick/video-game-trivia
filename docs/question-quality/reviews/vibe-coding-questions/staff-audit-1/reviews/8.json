@@ -1,0 +1,124 @@
+{
+  "questionKey": "etARF9qBhjcZ",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A review sorted the evidence on vibe coding by the kind of use. For which use is there the least support?",
+  "inferredObjective": "The player can match vibe coding to uses with low risk, and knows that published evidence does not support it for systems where a fault can harm people.",
+  "givenInformation": [
+    "The review covered 47 sources to October 2025.",
+    "It grouped the evidence by type of use."
+  ],
+  "explanationOnly": [
+    "The number of sources.",
+    "The end date of the review."
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "Vibe coding is used and reported mostly for prototypes, demos and small tools. Systems where a fault causes harm need review and assurance, and almost nobody reports success with vibe coding there.",
+  "confidence": 0.97,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    {
+      "text": "'Weakest' evidence means the least support for the use of vibe coding, not the fewest sources or the poorest study methods.",
+      "kind": "missing",
+      "changesAnswer": true,
+      "resolvedBy": "A definition of 'weakest' in the question."
+    },
+    {
+      "text": "Teams seldom use vibe coding for safety-critical systems, so few positive results exist.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "'Weakest' means the poorest quality of evidence, such as anecdotes in place of measurements.",
+      "answer": "D",
+      "removedByText": false,
+      "resolvedBy": "A statement that the question asks how well the evidence supports vibe coding for each use."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "No sound study shows that unreviewed generated code is safe where a fault can injure people, so support is almost absent.",
+      "assumptions": [
+        "'Weakest' refers to support for the use."
+      ],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It has the least reported use and the highest burden of proof of the four.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "Evidence from hackathons is mostly stories from short events, without a baseline or a follow-up.",
+      "assumptions": [
+        "'Weakest' refers to the rigor of the studies."
+      ],
+      "contradictsScenario": false,
+      "standing": "edge-case",
+      "reason": "The method can be weak, but many reports show that demos work, and a demo needs little proof.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "Claims about prototypes often rest on opinion about looks, not on a measured outcome.",
+      "assumptions": [
+        "The review graded rigor and found few measurements for prototypes."
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Prototypes are the use with the most reports of success.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "Nobody measures tools that people build for themselves, so the evidence is personal anecdotes.",
+      "assumptions": [
+        "'Weakest' refers to the rigor of the evidence."
+      ],
+      "contradictsScenario": false,
+      "standing": "edge-case",
+      "reason": "It holds on the reading about rigor, but the word 'type of use' suggests a question about fit.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [
+    {
+      "word": "weakest",
+      "decidedBy": "The support for the use, the number of sources, or the rigor of the sources.",
+      "isStated": false,
+      "changesAnswer": true,
+      "resolvedBy": "The criterion that the review used to grade the evidence for each use."
+    }
+  ],
+  "secondReadWords": [
+    "evidence weakest"
+  ],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "question",
+      "category": "sufficient-information",
+      "severity": "major",
+      "explanation": "'Where is the evidence weakest?' does not say what weak means. On the reading about rigor, 'Personal tools' is a sound answer, because nobody measures them.",
+      "recommendation": "Ask for which use the evidence gives the least support for vibe coding."
+    },
+    {
+      "part": "answers",
+      "category": "distractor-quality",
+      "severity": "major",
+      "explanation": "Demos, prototypes and personal tools all have low stakes. 'Safety-critical production' is the only serious use, so on the intended reading no wrong answer attracts a person with some knowledge.",
+      "recommendation": "Replace two of the low-stakes uses with uses of medium risk, for example internal business tools or customer-facing sites."
+    },
+    {
+      "part": "setup",
+      "category": "brevity",
+      "severity": "minor",
+      "explanation": "'47 sources to October 2025' gives a count and a date that the answer does not need.",
+      "recommendation": "Move the count to the explanation."
+    }
+  ],
+  "verdict": "reword"
+}

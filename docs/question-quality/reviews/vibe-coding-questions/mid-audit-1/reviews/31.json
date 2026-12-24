@@ -1,0 +1,96 @@
+{
+  "questionKey": "4E4hmyQidpeM",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "When beginner programming students wrote prompts for a code-generating model, which kind of mistake in the prompt appeared most often?",
+  "inferredObjective": "The player knows that beginner prompts usually fail because they leave out requirements, not because of surface errors.",
+  "givenInformation": [
+    "The writers were more than 900 CS1 students.",
+    "GPT-4o mini turned the prompts into code.",
+    "The course ran in 2026."
+  ],
+  "explanationOnly": [
+    "The year 2026",
+    "The count of more than 900 students",
+    "The model name GPT-4o mini"
+  ],
+  "selectedAnswer": "D",
+  "selectedReason": "A model fills each gap in a specification with a guess, and beginners often do not see which behavior they left unstated. Models tolerate spelling errors and extra detail well.",
+  "confidence": 0.95,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    {
+      "text": "A prompt failure is a defect in the prompt that leads to incorrect code.",
+      "kind": "prior-knowledge",
+      "changesAnswer": false,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The model tolerates typing errors in a prompt.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "A long prompt can hold conflicting instructions, and a small model can lose track of some of them.",
+      "assumptions": ["Beginners write long, overloaded prompts."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "CS1 tasks are small, and beginners tend to write too little. Extra detail seldom breaks code for a small task."
+    ,
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "A student can forget to name the programming language, or can write in a natural language that the model handles less well.",
+      "assumptions": ["The course tool does not fix the language."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "A CS1 course uses one language, so this error is rare.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "Students type fast, so spelling errors are frequent in their prompts.",
+      "assumptions": ["A spelling error changes the generated code."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "A language model reads through ordinary spelling errors, so they seldom cause a failure.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "The model cannot know an edge case, an output format or an input rule that the student did not write.",
+      "assumptions": ["The failures come from the content of the prompt."],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "An incomplete specification is the known main cause of wrong code from beginner prompts.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [
+    {
+      "word": "most common",
+      "decidedBy": "The number of failed prompts in each failure type.",
+      "isStated": true,
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "answers",
+      "category": "distractor-quality",
+      "severity": "major",
+      "explanation": "Only \"Too much detail\" can attract a person with some knowledge. That person knows that a model reads through \"Spelling mistakes\", and that a CS1 course fixes the language, so \"Wrong language\" falls away too.",
+      "recommendation": "Replace \"Spelling mistakes\" and \"Wrong language\" with prompt defects that beginners do show, such as conflicting requirements or a wrong understanding of the task."
+    }
+  ],
+  "verdict": "reword"
+}

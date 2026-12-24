@@ -1,0 +1,46 @@
+{
+  "questionKey": "8IRTQ8uTtgdU",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "In the mixed groups of humans and AI that got the best results, which job did the AI do?",
+  "inferredObjective": "The player knows how to split work with an AI: the human gives direction and the AI judges the results.",
+  "givenInformation": ["Groups mixed human and AI roles", "The groups did vibe coding", "Some hybrid groups did better than others"],
+  "explanationOnly": ["20 experiments", "737 participants", "The year 2026"],
+  "selectedAnswer": "C",
+  "selectedReason": "Human direction keeps the work on the intended goal over many rounds. The AI can take the evaluation without a loss of that direction. The other three answers all give the direction to the AI.",
+  "confidence": 0.88,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "'Best' means the best quality of the final result.", "kind": "missing", "changesAnswer": false, "resolvedBy": "The outcome that the experiments measured" },
+    { "text": "Humans give better high-level direction than an AI does across repeated rounds.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "A model writes detailed prompts faster than a person, so it can instruct the code generator while the person judges by eye.", "assumptions": ["Detail in the instructions matters more than intent"], "contradictsScenario": false, "standing": "wrong", "reason": "Instructions from an AI drift from the intent when no person steers them.", "resolvedBy": "" },
+    { "answer": "B", "argument": "An AI leader coordinates without fatigue and keeps the whole state in view.", "assumptions": ["Coordination is the bottleneck"], "contradictsScenario": false, "standing": "wrong", "reason": "The leader needs the intent of the user, and the person holds that intent.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Evaluation is repetitive and easy to delegate, while the person keeps the direction.", "assumptions": ["The AI evaluates well enough to choose between results"], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only split in the list that leaves the direction with the human.", "resolvedBy": "" },
+    { "answer": "D", "argument": "An AI can propose wider goals than one person thinks of.", "assumptions": ["The goals are open"], "contradictsScenario": false, "standing": "wrong", "reason": "In vibe coding the goal comes from the person who wants the software.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [
+    { "word": "best", "decidedBy": "The measured outcome of each group, which the text does not name", "isStated": false, "changesAnswer": false, "resolvedBy": "The name of the outcome measure" }
+  ],
+  "secondReadWords": ["hybrids"],
+  "answerShownByForm": "C",
+  "findings": [
+    {
+      "part": "answers",
+      "category": "guess-resistance",
+      "severity": "major",
+      "explanation": "'Giving instructions', 'Leading the team' and 'Setting the goals' are three names for one role, the direction of the work. 'Evaluating the work' is the only different one, so a player finds it as the odd one out.",
+      "recommendation": "Keep one direction answer, and replace the other two with separate roles, such as an equal share of every role."
+    },
+    {
+      "part": "question",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "'Best hybrids' does not say what a hybrid is or what made one best. The player must connect it to the mixed groups of the setup.",
+      "recommendation": "Write 'In the mixed groups with the best results'."
+    }
+  ],
+  "verdict": "reword"
+}

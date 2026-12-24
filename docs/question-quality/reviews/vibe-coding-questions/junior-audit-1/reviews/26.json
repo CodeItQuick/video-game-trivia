@@ -1,0 +1,38 @@
+{
+  "questionKey": "4rQLZFclI47v",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Developers used ChatGPT to make 88 websites. After an accessibility check, how large was the part that failed on at least one point?",
+  "inferredObjective": "The player expects AI-built sites to have accessibility faults by default and knows that a check is necessary.",
+  "givenInformation": ["The year was 2024", "88 developers each built one website", "They built it with ChatGPT prompts", "The sites were checked for accessibility afterward"],
+  "explanationOnly": ["The year 2024", "The number of developers"],
+  "selectedAnswer": "B",
+  "selectedReason": "Large scans of public home pages find detectable faults on nearly all of them. A model that learned from such pages, with no request for accessibility, repeats missing labels and low contrast.",
+  "confidence": 0.93,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    { "text": "One violation is enough for a site to count.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The violations are failures of the usual web accessibility rules, such as WCAG.", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" },
+    { "text": "The developers did not generally ask ChatGPT for accessible output.", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Simple generated pages use standard HTML elements, which are accessible in many cases, so only the complex sites fail.", "assumptions": ["Most sites were simple and used semantic elements correctly"], "contradictsScenario": false, "standing": "wrong", "reason": "Even simple pages usually fail on contrast, alternative text or labels, and one fault counts.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Accessibility faults are the norm on the web, and nothing in the described process prevents them.", "assumptions": ["Any violation counts"], "contradictsScenario": false, "standing": "defensible", "reason": "It agrees with the known rate of faults on ordinary sites and with the tendency of models to copy common patterns.", "resolvedBy": "" },
+    { "answer": "C", "argument": "ChatGPT knows the accessibility guidelines and can apply them to small sites.", "assumptions": ["The model applies the guidelines with no request"], "contradictsScenario": false, "standing": "wrong", "reason": "Knowledge of a rule does not mean that the model applies it by default.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Professional developers notice and correct some faults, so the result can be mixed.", "assumptions": ["Many developers reviewed accessibility before the check"], "contradictsScenario": false, "standing": "edge-case", "reason": "It needs a group that attends to accessibility, and the setup describes only prompts.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "question",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "'Had violations' does not say of what. A junior player can wonder if legal violations or guideline failures are meant.",
+      "recommendation": "Write 'had at least one accessibility violation'."
+    }
+  ],
+  "verdict": "keep"
+}

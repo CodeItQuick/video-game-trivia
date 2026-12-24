@@ -1,0 +1,87 @@
+{
+  "questionKey": "VyCcwvSzYfMC",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Somebody who cannot code made a 3D driving game through prompts in Cursor. What was necessary to fix its bugs?",
+  "inferredObjective": "The player knows that prompts can produce a first version, but that debugging still calls for an understanding of how programs work.",
+  "givenInformation": [
+    "The person had no coding experience.",
+    "The product was a 3D driving simulator.",
+    "The person built it with prompts in Cursor, an AI code editor."
+  ],
+  "explanationOnly": [
+    "The author's account of which concepts were learned.",
+    "The time that the project took."
+  ],
+  "selectedAnswer": "D",
+  "selectedReason": "To describe a fault in a 3D simulator well enough for a fix, a person must reason about state, coordinates and the update loop. That is programming knowledge, even if the person types no code.",
+  "confidence": 0.95,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    {
+      "text": "The AI could not find and fix the bugs from a plain description of the symptoms.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "A quicker model gives more attempts per hour, which helps in a trial-and-error loop.",
+      "assumptions": ["Reply speed was the limit on progress."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Speed repeats the same failed fix sooner. It does not locate the cause of a physics or rendering fault.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "The whole simulator came from prompts, so a sharper description of each fault can also repair it.",
+      "assumptions": ["A person can write a precise fault description with no idea of how the program works."],
+      "contradictsScenario": false,
+      "standing": "edge-case",
+      "reason": "It works for simple visible faults. For the rest, the better prompt itself depends on programming concepts.",
+      "resolvedBy": "What kind of faults occurred."
+    },
+    {
+      "answer": "C",
+      "argument": "The person finished a simulator with no experience, so the tool perhaps handled the bugs as well.",
+      "assumptions": ["Every fault disappeared with the same casual prompts."],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The question says that debugging turned out to need something.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "The person had to learn what variables, loops and coordinate systems do before the prompts reached the cause.",
+      "assumptions": ["Some faults were not visible from symptoms alone."],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "Interacting parts of a 3D program produce faults that need a mental model of the code.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "answers",
+      "category": "distractor-quality",
+      "severity": "major",
+      "explanation": "'What did debugging the simulator turn out to need?' excludes 'Nothing extra' by its own words. 'Faster model' plainly does not find a bug. Only 'Only better prompts' can attract a player with some knowledge, and its 'Only' weakens it.",
+      "recommendation": "Replace 'Nothing extra' and 'Faster model' with aids that a non-coder can reasonably believe in, such as a larger context window or more detailed error logs, and drop 'Only' from answer B."
+    },
+    {
+      "part": "question",
+      "category": "guess-resistance",
+      "severity": "minor",
+      "explanation": "The setup stresses 'no coding experience' and the question says 'turn out to need', which together point to the missing coding knowledge, 'Programming concepts'.",
+      "recommendation": "Describe one concrete bug in the setup and ask what the person needed to fix it."
+    }
+  ],
+  "verdict": "reword"
+}

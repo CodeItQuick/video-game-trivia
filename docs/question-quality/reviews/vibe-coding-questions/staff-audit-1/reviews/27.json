@@ -1,0 +1,58 @@
+{
+  "questionKey": "7+/Zu8GIj+Q7",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "LLMs made Android screens with more than one UI technology. Which technology led to fewer accessibility issues?",
+  "inferredObjective": "The player knows which Android UI toolkit gives generated screens with fewer accessibility issues.",
+  "givenInformation": [
+    "LLMs generated native Android screens in 2026.",
+    "The screens used different layout methods.",
+    "Researchers counted the accessibility issues."
+  ],
+  "explanationOnly": ["The year of the study."],
+  "selectedAnswer": "A",
+  "selectedReason": "Material components in Jetpack Compose set roles, semantics and minimum touch sizes by default, so generated code gets some accessibility without extra instructions.",
+  "confidence": 0.65,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    { "text": "The study found that the defaults of Compose gave fewer issues than XML.", "kind": "missing", "changesAnswer": true, "resolvedBy": "The issue counts for each method." },
+    { "text": "The checker of the study inspects both kinds of screen equally well.", "kind": "missing", "changesAnswer": true, "resolvedBy": "The name of the checker and its support for each toolkit." },
+    { "text": "Compose components supply semantics by default.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Compose with Material sets touch target sizes and semantics in the component, so the model has fewer attributes to forget.", "assumptions": ["The generated code uses Material components."], "contradictsScenario": false, "standing": "defensible", "reason": "The defaults of the toolkit give a direct reason for fewer issues.", "resolvedBy": "" },
+    { "answer": "B", "argument": "HTML has rich semantics, and models saw much more HTML than Android code.", "assumptions": ["A web page in a wrapper counts as a native screen."], "contradictsScenario": true, "standing": "wrong", "reason": "The setup says that the screens are native, and a WebView wrapper shows web content.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Models forget descriptions and contrast with each toolkit, so the method does not matter.", "assumptions": ["Most issues come from content and color, not from components."], "contradictsScenario": false, "standing": "edge-case", "reason": "It is possible, but \"which layout method gave the more accessible screens\" says that one method was ahead.", "resolvedBy": "" },
+    { "answer": "D", "argument": "XML views are older, so models saw many more examples, and Android lint and scanners cover them well.", "assumptions": ["Training volume matters more than component defaults."], "contradictsScenario": false, "standing": "defensible", "reason": "An Android expert can support this order as well as the reverse one, because the setup gives no count.", "resolvedBy": "The measured issue counts for XML and for Compose." }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [
+    { "word": "more accessible", "decidedBy": "The number of accessibility issues that the researchers counted. The text does not say if the count is per screen, per element or weighted by severity.", "isStated": false, "changesAnswer": true, "resolvedBy": "The unit of the count, such as issues per screen." }
+  ],
+  "secondReadWords": ["layout methods"],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "question",
+      "category": "one-defensible-answer",
+      "severity": "blocker",
+      "explanation": "An Android developer has a good argument for \"Jetpack Compose\" (accessible defaults) and for \"XML layouts\" (more training examples and mature lint rules). Only the unpublished-in-the-text counts decide between them.",
+      "recommendation": "Test the mechanism, such as what a toolkit default supplies to generated code, in place of the winner of the study."
+    },
+    {
+      "part": "setup",
+      "category": "sufficient-information",
+      "severity": "major",
+      "explanation": "\"Counted the accessibility issues\" gives no unit. A total, a count per screen and a count per element can order the methods differently.",
+      "recommendation": "State that the count is issues per screen, and name the methods that were compared."
+    },
+    {
+      "part": "answers",
+      "category": "distractor-quality",
+      "severity": "major",
+      "explanation": "\"WebView wrappers\" conflicts with \"native Android screens\", and \"Equal results\" conflicts with a question that asks which method was ahead. Only \"XML layouts\" competes.",
+      "recommendation": "Use answers that agree with native screens and that do not contradict the question."
+    }
+  ],
+  "verdict": "replace"
+}

@@ -1,0 +1,112 @@
+{
+  "questionKey": "gBC35BGtlC+l",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Beginners read functions that a model wrote and explained their purpose. What share of the explanations was right?",
+  "inferredObjective": "The player recalls the measured success rate of beginners who read generated code. The lesson behind it is that beginners often do not understand such code.",
+  "givenInformation": [
+    "The readers were in their first programming course",
+    "The functions came from an LLM",
+    "The students said what each function does"
+  ],
+  "explanationOnly": [
+    "The course label CS1"
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "Beginners find it hard to read code that they did not write, and models use idioms that a first course does not cover. I also recall a study of this kind with a rate near one third.",
+  "confidence": 0.85,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    {
+      "text": "The functions used constructs that go beyond the first course",
+      "kind": "missing",
+      "changesAnswer": true,
+      "resolvedBy": "The difficulty of the functions, or one example"
+    },
+    {
+      "text": "A correct answer needed a full description of the purpose, not a rough idea",
+      "kind": "missing",
+      "changesAnswer": true,
+      "resolvedBy": "The rule that decided if an explanation was correct"
+    },
+    {
+      "text": "Beginners read unknown code poorly",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The functions are typical short exercises of the course, and a rough description counts",
+      "answer": "B",
+      "removedByText": false,
+      "resolvedBy": "The difficulty of the functions and the rule for a correct explanation"
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "Models write clean code with clear names, so the name of a function often tells what it does.",
+      "assumptions": ["Names and comments were visible"],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Teachers of first courses see many wrong explanations even of short code, so a rate near 100 percent is not credible.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "The students take the course now, the functions solve course tasks, and to read is easier than to write.",
+      "assumptions": ["The functions match the level of the course"],
+      "contradictsScenario": false,
+      "standing": "edge-case",
+      "reason": "The setup permits simple functions, but it does not say that they were simple. The rate depends on that fact.",
+      "resolvedBy": "The difficulty of the functions"
+    },
+    {
+      "answer": "C",
+      "argument": "Generated code uses library calls and compact expressions that beginners do not know, so most explanations fail.",
+      "assumptions": ["The code was above the level of the students", "The scoring was strict"],
+      "contradictsScenario": false,
+      "standing": "edge-case",
+      "reason": "It is the likely result, but the text states neither the difficulty nor the scoring that puts the rate at one third.",
+      "resolvedBy": "The difficulty of the functions and the scoring rule"
+    },
+    {
+      "answer": "D",
+      "argument": "Some beginners cannot follow a loop, and unknown idioms make each function opaque.",
+      "assumptions": ["The functions were far too hard"],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Students who follow a course understand at least some short functions, so a rate near zero is not credible.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "question",
+      "category": "one-defensible-answer",
+      "severity": "blocker",
+      "explanation": "\"How often did they understand the code correctly?\" asks for a measured rate. A teacher who knows beginners can argue for \"One in three\" or \"Three in four\", because the rate depends on the functions and the scoring.",
+      "recommendation": "Replace the question with one about the consequence, such as what a beginner must do before the use of generated code, or why such code is hard to read."
+    },
+    {
+      "part": "setup",
+      "category": "sufficient-information",
+      "severity": "major",
+      "explanation": "The setup does not say how hard the \"LLM-generated functions\" were or what counted as a correct description.",
+      "recommendation": "Add the difficulty of the functions and the scoring rule."
+    },
+    {
+      "part": "question",
+      "category": "practical-relevance",
+      "severity": "minor",
+      "explanation": "The exact rate is a fact to recall. The useful point is that beginners often misread generated code, and the question does not ask for a decision from it.",
+      "recommendation": "Put the rate in the explanation."
+    }
+  ],
+  "verdict": "replace"
+}

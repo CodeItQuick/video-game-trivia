@@ -1,0 +1,37 @@
+{
+  "questionKey": "DUc+RBFSrBJx",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "When blind and low-vision software professionals use AI code assistants, do hallucinations affect them more than, less than, or the same as sighted colleagues?",
+  "inferredObjective": "The player knows that AI code assistants carry a larger hallucination risk for developers who work through a screen reader.",
+  "givenInformation": ["The groups are blind or low-vision software professionals and sighted colleagues.", "Both groups used AI code assistants.", "The comparison is from 2025."],
+  "explanationOnly": ["The year 2025."],
+  "selectedAnswer": "A",
+  "selectedReason": "A screen reader gives code and suggestions in sequence, so it costs more to compare a suggestion with the surrounding code. A wrong suggestion is then harder to catch.",
+  "confidence": 0.88,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    { "text": "\"Exposed\" means vulnerable to the harm of a hallucination, not the number of hallucinations that the assistant produces.", "kind": "missing", "changesAnswer": true, "resolvedBy": "The measure that the study used, such as undetected hallucinations or reported vulnerability." },
+    { "text": "Review of AI output through a screen reader costs more than visual review.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "\"They\" refers to the blind and low-vision professionals.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "Exposure is the rate at which the assistant shows hallucinated output. The same tool hallucinates at the same rate for each user.", "answer": "C", "removedByText": false, "resolvedBy": "Words that say the question is about hallucinations that the developer does not catch." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Sequential access to code makes verification slow, so more wrong output passes unseen.", "assumptions": ["Exposure means vulnerability to the harm."], "contradictsScenario": false, "standing": "defensible", "reason": "The setup compares two groups of people, and the known difference between them is the cost of verification.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Screen reader users listen to each token, so they can notice a wrong name that a sighted person skims past.", "assumptions": ["Careful listening outweighs the extra cost of context."], "contradictsScenario": false, "standing": "edge-case", "reason": "It holds for short suggestions only. Long generated output overloads sequential review.", "resolvedBy": "" },
+    { "answer": "C", "argument": "The model does not know who uses it, so both groups receive hallucinations at one rate.", "assumptions": ["Exposure means the rate of hallucinated output."], "contradictsScenario": false, "standing": "defensible", "reason": "The literal sense of \"exposed\" is contact with the thing, and the text does not exclude it.", "resolvedBy": "A definition of exposure as failure to catch a hallucination." },
+    { "answer": "D", "argument": "A strict user who accepts no unverified suggestion takes no harm from hallucinations.", "assumptions": ["Each suggestion is verified in full."], "contradictsScenario": false, "standing": "wrong", "reason": "Each user of a code assistant meets some hallucinated output.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [
+    { "word": "How exposed", "decidedBy": "The measure of exposure: the rate of hallucinated output, or the hallucinations that pass uncaught.", "isStated": false, "changesAnswer": true, "resolvedBy": "The measure, stated in the question." }
+  ],
+  "secondReadWords": ["exposed", "they"],
+  "answerShownByForm": "",
+  "findings": [
+    { "part": "question", "category": "one-defensible-answer", "severity": "major", "explanation": "\"How exposed were they to hallucinations?\" has two senses. In the sense of contact, one tool hallucinates equally for each user, so \"Equally exposed\" is defensible. In the sense of harm, \"More exposed\" is correct.", "recommendation": "Ask how vulnerable they were to hallucinations that they do not catch, compared with sighted colleagues." },
+    { "part": "question", "category": "comprehension", "severity": "minor", "explanation": "\"They\" follows a setup with two groups, and the question does not name the group.", "recommendation": "Replace \"they\" with \"the blind and low-vision professionals\"." }
+  ],
+  "verdict": "reword"
+}

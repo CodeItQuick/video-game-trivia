@@ -1,0 +1,60 @@
+{
+  "questionKey": "m+OlYlBksURg",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "In 41 percent of recorded agent sessions the agent wrote nearly all the committed code. The question asks in what share a human wrote all of it.",
+  "inferredObjective": "The player recalls one figure of a dataset: many agent sessions still end with code that only a human wrote.",
+  "givenInformation": ["The dataset is from 2026 and holds open-source agent sessions.", "The agent wrote virtually all committed code in 41 percent."],
+  "explanationOnly": ["The year and the open-source origin of the dataset."],
+  "selectedAnswer": "B",
+  "selectedReason": "The 41 percent leaves at most 59 percent, which removes C and D. Developers often use an agent to explain or debug and then write the code, so a quarter is more believable than 1 percent.",
+  "confidence": 0.88,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    { "text": "The share is a share of sessions, as the 41 percent is.", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" },
+    { "text": "The dataset includes sessions in which the agent only answered questions or reviewed code.", "kind": "missing", "changesAnswer": true, "resolvedBy": "How the dataset selected sessions, and whether a session without agent code counts." }
+  ],
+  "otherReadings": [
+    { "reading": "The share is of all committed lines, not of sessions. Then the 41 percent does not limit it.", "answer": "C", "removedByText": false, "resolvedBy": "Add \"of the sessions\" to the question." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "People start an agent to get code, so a session with no agent code must be rare.", "assumptions": ["The dataset holds only sessions in which the agent edits code."], "contradictsScenario": false, "standing": "edge-case", "reason": "People also use agents for questions, review and debugging. The setup does not limit the sessions to code edits.", "resolvedBy": "" },
+    { "answer": "B", "argument": "In many sessions the agent explains or investigates, and the developer writes the change.", "assumptions": ["Sessions without agent code are in the dataset."], "contradictsScenario": false, "standing": "defensible", "reason": "It fits the 41 percent and leaves space for sessions of mixed authorship.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Humans still write most of the code in open source.", "assumptions": ["The share is of lines and not of sessions."], "contradictsScenario": true, "standing": "wrong", "reason": "Together with 41 percent it is more than 100 percent of the sessions.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Maintainers distrust agent code and rewrite it.", "assumptions": ["The share is not of the same sessions."], "contradictsScenario": true, "standing": "wrong", "reason": "Together with 41 percent it is far above 100 percent.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [],
+  "secondReadWords": ["in 41 percent", "what share"],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "answers",
+      "category": "distractor-quality",
+      "severity": "major",
+      "explanation": "The setup gives 41 percent to the agent, so \"About 70 percent\" and \"About 90 percent\" are impossible by arithmetic. Only \"About 1 percent\" can attract a player.",
+      "recommendation": "Use shares below 59 percent for all the wrong answers, with clear gaps between them."
+    },
+    {
+      "part": "question",
+      "category": "comprehension",
+      "severity": "major",
+      "explanation": "\"In 41 percent\" and \"what share\" do not name their unit. The player must read again to decide between sessions and lines of code.",
+      "recommendation": "Write \"in 41 percent of sessions\" and \"In about what share of sessions did a human write all the code?\""
+    },
+    {
+      "part": "setup",
+      "category": "sufficient-information",
+      "severity": "major",
+      "explanation": "The text does not say if the dataset includes sessions in which the agent wrote no code. If it holds only sessions with agent edits, \"About 1 percent\" becomes the better answer.",
+      "recommendation": "Say that the dataset includes sessions used for questions, review or debugging."
+    },
+    {
+      "part": "question",
+      "category": "practical-relevance",
+      "severity": "minor",
+      "explanation": "The question asks for one percentage from one dataset, and no work decision depends on the number.",
+      "recommendation": "Ask what the split means for a team that wants to estimate how much agent code it must review."
+    }
+  ],
+  "verdict": "reword"
+}

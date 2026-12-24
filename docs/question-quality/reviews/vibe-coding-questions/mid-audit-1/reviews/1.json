@@ -1,0 +1,126 @@
+{
+  "questionKey": "drxkcu2CJlts",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "In one 2026 benchmark, models built web apps from written specifications and a browser tested the apps. The question asks which percentage of the hidden test workflows the top model passed.",
+  "inferredObjective": "The player recalls one benchmark score, or has a calibrated sense of how reliable the best models are at whole-app generation.",
+  "givenInformation": [
+    "The benchmark is from 2026.",
+    "It tested 16 frontier models.",
+    "The models built web apps from specifications.",
+    "Each app was tested in a browser.",
+    "The score is a share of held-out workflows."
+  ],
+  "explanationOnly": [
+    "The count of 16 models."
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "Published results for whole-app generation from a specification put the best models near 60 percent of workflows. Whole-app work is harder than single-function work, so 95 percent is too high, and 10 percent is too low for the top model of 2026.",
+  "confidence": 0.8,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    {
+      "text": "The benchmark is the one whose top score was near 60 percent, and not another web app benchmark of the same year.",
+      "kind": "missing",
+      "changesAnswer": true,
+      "resolvedBy": "The name of the benchmark, and the date of the result."
+    },
+    {
+      "text": "End-to-end app generation is much harder for a model than an isolated coding task.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The question asks for the share of complete apps that worked, and not for the share of workflows in the apps.",
+      "answer": "B",
+      "removedByText": true,
+      "resolvedBy": "The question says \"share of held-out workflows\"."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "Frontier models of 2026 score near 80 percent on well-known coding benchmarks, so the best one can reach that level on web apps, a common type of software.",
+      "assumptions": [
+        "Whole-app scores follow the scores of issue-fix benchmarks."
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "A workflow in a browser needs the interface, the server and the data to work together. Scores for that work are lower than scores for one isolated change.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "Hidden end-to-end tests are strict, and one broken login fails every workflow after it.",
+      "assumptions": [
+        "The best model fails at a basic step in almost every app."
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Ten percent fits a weak model of the set. The best frontier model builds many working flows.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "The best model builds most flows and still fails a large part of them, which agrees with the published result for this type of benchmark.",
+      "assumptions": [
+        "The benchmark is the one with a top score near 60 percent."
+      ],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It agrees with the known result and with the experience that generated apps work in part.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "Web apps from a clear specification are the most common training material, so the top model passes nearly all flows.",
+      "assumptions": [
+        "The specifications are simple and complete."
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "A benchmark at 95 percent does not separate the models, and practice shows many defects in complete generated apps.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [
+    {
+      "word": "best",
+      "decidedBy": "The share of held-out workflows that a model passed.",
+      "isStated": true,
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "secondReadWords": [
+    "held-out workflows"
+  ],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "setup",
+      "category": "sufficient-information",
+      "severity": "major",
+      "explanation": "\"A 2026 benchmark\" does not identify the benchmark. Web app benchmarks differ in difficulty, and top scores rise within one year, so an informed player can defend 80 percent as well as 60 percent.",
+      "recommendation": "Add the fact that fixes the level, such as the name of the benchmark and the month of the result."
+    },
+    {
+      "part": "question",
+      "category": "comprehension",
+      "severity": "major",
+      "explanation": "\"Held-out workflows\" is research language. A player who does not know it reads the sentence twice and does not know what was counted.",
+      "recommendation": "Replace it with \"hidden user workflows, such as sign up and check out\"."
+    },
+    {
+      "part": "question",
+      "category": "practical-relevance",
+      "severity": "minor",
+      "explanation": "The question asks for a score to recall. No decision at work depends on the number itself.",
+      "recommendation": "Ask what a team must do with a generated app, given that the best model fails a large part of the workflows."
+    }
+  ],
+  "verdict": "reword"
+}

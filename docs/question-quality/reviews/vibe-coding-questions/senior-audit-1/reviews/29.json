@@ -1,0 +1,37 @@
+{
+  "questionKey": "lvCMzaEK1fI3",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Researchers measured three traits of students who analyzed data with an LLM. Which trait was linked to a good result?",
+  "inferredObjective": "The player recalls which personal trait one small study linked to success with an LLM.",
+  "givenInformation": ["The study was in 2025.", "It had 36 non-major students.", "The students analyzed data with an LLM.", "Three traits were measured: AI familiarity, communication skill and technical expertise."],
+  "explanationOnly": ["The year of the study.", "The number of students."],
+  "selectedAnswer": "A",
+  "selectedReason": "The students direct the model in natural language, so a clear description of the goal is a likely driver of the result. This is a guess about the finding, because the text gives no result.",
+  "confidence": 0.45,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    { "text": "Exactly one of the three traits predicted success in this study.", "kind": "missing", "changesAnswer": true, "resolvedBy": "The reported result for each trait in the study." },
+    { "text": "Success was measured by a result that depends on the instructions to the model and not on a check of its statistics.", "kind": "missing", "changesAnswer": true, "resolvedBy": "The definition of success in the study." }
+  ],
+  "otherReadings": [
+    { "reading": "Success means a correct analysis, so the person who can detect a wrong method does best.", "answer": "C", "removedByText": false, "resolvedBy": "The definition of success in the setup." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The interface is language. A student who states the goal and the context well gets a better analysis.", "assumptions": ["The model supplies the technical part."], "contradictsScenario": false, "standing": "defensible", "reason": "It fits work through prompts by people without a technical background, and no given fact opposes it.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Each trait helps a little, so a sum of the three can predict better than one alone.", "assumptions": ["The researchers built a combined score."], "contradictsScenario": true, "standing": "wrong", "reason": "The question asks for one of the three, and a combined score is not one of them.", "resolvedBy": "" },
+    { "answer": "C", "argument": "A student who knows data work can split the task, detect a wrong result and correct the model.", "assumptions": ["Expertise varied enough among the students."], "contradictsScenario": false, "standing": "defensible", "reason": "Domain knowledge is a common predictor of good results with AI tools, and the text does not exclude it.", "resolvedBy": "The measured effect of technical expertise in the study." },
+    { "answer": "D", "argument": "Students who used such tools before know their limits and how to iterate.", "assumptions": ["Earlier use teaches effective use."], "contradictsScenario": false, "standing": "defensible", "reason": "Experience with a tool plausibly improves results with it, and the text gives no evidence against it.", "resolvedBy": "The measured effect of AI familiarity in the study." }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "secondReadWords": ["non-major students", "Combined score"],
+  "answerShownByForm": "",
+  "findings": [
+    { "part": "question", "category": "one-defensible-answer", "severity": "blocker", "explanation": "\"Which of the three predicted success?\" has three defensible answers. Communication skill, technical expertise and AI familiarity each have a sound argument, and general knowledge of the work does not select one. Only a memory of the result of this study does.", "recommendation": "Replace the question with one whose answer follows from a described situation, such as what a non-expert must supply to get a usable analysis." },
+    { "part": "setup", "category": "sufficient-information", "severity": "blocker", "explanation": "The setup does not define success. A correct analysis favors technical expertise, and a completed task favors communication skill.", "recommendation": "State how the researchers measured success." },
+    { "part": "question", "category": "practical-relevance", "severity": "major", "explanation": "The question asks for a correlation in a study of 36 students. No decision at work depends on the recall of it.", "recommendation": "Test the practice that the result supports, not the result." },
+    { "part": "answer B", "category": "distractor-quality", "severity": "major", "explanation": "\"Combined score\" is not one of \"the three\", so the question itself excludes it.", "recommendation": "Remove the answer, or ask \"What predicted success?\"" },
+    { "part": "setup", "category": "comprehension", "severity": "minor", "explanation": "\"Non-major students\" does not say which major the students lack.", "recommendation": "Write \"students from outside computer science\", if that is the fact." }
+  ],
+  "verdict": "replace"
+}

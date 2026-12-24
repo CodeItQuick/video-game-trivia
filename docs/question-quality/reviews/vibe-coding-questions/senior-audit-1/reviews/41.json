@@ -1,0 +1,30 @@
+{
+  "questionKey": "SjcNZeUwFt12",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "In real IDE chat sessions on projects that grew, what did developers do to give the model a fresh context?",
+  "inferredObjective": "The player knows that a new chat session clears a crowded context window.",
+  "givenInformation": ["The sessions are real IDE chat sessions.", "The developers managed what the model could remember.", "The projects grew over time."],
+  "explanationOnly": ["The sessions numbered in the thousands."],
+  "selectedAnswer": "C",
+  "selectedReason": "A chat model remembers what is in its session. A new session drops the old turns, so it is the direct way to refresh the context.",
+  "confidence": 0.93,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    { "text": "The context of a chat model belongs to one session, and a new session starts empty.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "To refresh the context means to add current facts to the same session.", "answer": "B", "removedByText": true, "resolvedBy": "The setup speaks of managing what the model could remember as projects grew, which is a limit on memory and not a lack of run output." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "A longer message restates the project facts that the model lost.", "assumptions": ["The window has room for the added text."], "contradictsScenario": false, "standing": "wrong", "reason": "Longer messages fill the window faster and leave the old turns in place.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Pasted logs give the model the current state of the program.", "assumptions": ["Refresh means to add new facts."], "contradictsScenario": false, "standing": "wrong", "reason": "Logs support a debug step. They add tokens and do not manage what the model remembers of a project.", "resolvedBy": "" },
+    { "answer": "C", "argument": "A new session starts with an empty window, so old and irrelevant turns no longer affect the replies.", "assumptions": ["Context is held for each session."], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only listed action that resets the context.", "resolvedBy": "" },
+    { "answer": "D", "argument": "A bigger model often has a larger window, so it holds more of a project.", "assumptions": ["The bigger model has a larger window."], "contradictsScenario": false, "standing": "wrong", "reason": "A larger window postpones the limit. It does not refresh the content of the window.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [],
+  "verdict": "keep"
+}

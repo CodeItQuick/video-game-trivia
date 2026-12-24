@@ -1,0 +1,51 @@
+{
+  "questionKey": "0rQ2SmEQk6UQ",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A study of students who had to use only model-written code found a link between error-fix queries and frontend code that runs. The question asks what the study did not examine.",
+  "inferredObjective": "The player can see the limit of a single study: the result can depend on the model that the students used.",
+  "givenInformation": ["The study linked error-fix queries to runnable frontend code.", "The students could use only LLM-written code.", "It is one study from 2025."],
+  "explanationOnly": ["The year 2025"],
+  "selectedAnswer": "B",
+  "selectedReason": "The setup shows that the study covered the queries, the prompts of the students and runnable code. A comparison of models is the only listed item that the setup does not mention.",
+  "confidence": 0.98,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "The study used one model or did not compare models.", "kind": "missing", "changesAnswer": true, "resolvedBy": "The number of models that the students used" },
+    { "text": "Error-fix queries are a type of student prompt.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "A link is a correlation, so the causal effect of these queries stays untested.", "assumptions": ["'Untested' means that no experiment controlled the queries"], "contradictsScenario": true, "standing": "wrong", "reason": "The setup names these queries as one of the two things that the study measured.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Another model can make other errors, so the link can change, and the study does not show that.", "assumptions": ["The study did not vary the model"], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only item that the described design does not include.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Code that runs is not proof of correct behavior, so quality stays open.", "assumptions": ["'Runnable code' stands for correct code"], "contradictsScenario": true, "standing": "wrong", "reason": "Runnable code is the measured outcome in the setup.", "resolvedBy": "" },
+    { "answer": "D", "argument": "The study looked at one type of query and perhaps not at the wording of all prompts.", "assumptions": ["Prompts are separate from the error-fix queries"], "contradictsScenario": true, "standing": "wrong", "reason": "The error-fix queries are prompts from the students, so the study examined them.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "secondReadWords": ["linked error-fix queries to runnable frontend code", "students restricted to LLM-written code"],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "answers",
+      "category": "distractor-quality",
+      "severity": "major",
+      "explanation": "'Error-fix queries' and 'Runnable code' repeat the words of the setup, and 'Student prompts' restates the queries. A player removes all three with a word match, so no wrong answer is credible.",
+      "recommendation": "Use conditions that the study did cover but that a player can doubt, and state each of them in the setup in other words."
+    },
+    {
+      "part": "setup",
+      "category": "sufficient-information",
+      "severity": "minor",
+      "explanation": "The setup does not say that the students used one model. The answer is reached only by elimination.",
+      "recommendation": "Add that all the students used the same model."
+    },
+    {
+      "part": "setup",
+      "category": "comprehension",
+      "severity": "major",
+      "explanation": "'Linked error-fix queries to runnable frontend code for students restricted to LLM-written code' puts the relation, the outcome and the restriction in one phrase. A player must read it twice.",
+      "recommendation": "Split it into two sentences: the restriction on the students first, then the link that the study found."
+    }
+  ],
+  "verdict": "reword"
+}

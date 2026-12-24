@@ -1,0 +1,35 @@
+{
+  "questionKey": "hR5EUEVpvLLa",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "What fraction of 166 beginner programming exercises did the 2022 Copilot solve from the original problem text, with no change to the prompt?",
+  "inferredObjective": "The player knows the first-attempt success rate of early Copilot on introductory exercises.",
+  "givenInformation": ["The year is 2022.", "Copilot attempted 166 small first-year problems.", "Nobody had reworded the requests yet."],
+  "explanationOnly": ["The number 166"],
+  "selectedAnswer": "B",
+  "selectedReason": "Published work on early Copilot and CS1 problems reported success on about half of them at the first attempt, and more after changes to the prompt.",
+  "confidence": 0.92,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    { "text": "Copilot in 2022 was much weaker than later models.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "A solved problem is one whose code passed the tests of the exercise.", "kind": "missing", "changesAnswer": false, "resolvedBy": "The success criterion of the study" }
+  ],
+  "otherReadings": [
+    { "reading": "The share that was solved in the end, after changes to the prompts.", "answer": "D", "removedByText": true, "resolvedBy": "The words \"before anyone reworded the requests\" and \"first time\"" }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Early code models failed often, and a bare exercise text can be vague.", "assumptions": ["Early Copilot could not do simple exercises."], "contradictsScenario": false, "standing": "wrong", "reason": "First-year problems are common in training data, and Copilot in 2022 already did many of them.", "resolvedBy": "" },
+    { "answer": "B", "argument": "The 2022 model handled common exercises but failed on unclear or multi-step ones, so the result is near the middle.", "assumptions": ["The result matches the published evaluations of that period."], "contradictsScenario": false, "standing": "defensible", "reason": "It agrees with the known first-attempt results for that model generation, and it leaves room for better prompts to help.", "resolvedBy": "" },
+    { "answer": "C", "argument": "The problems are small and very common, so the model saw most of them in training.", "assumptions": ["The 2022 model performed as later models do."], "contradictsScenario": false, "standing": "wrong", "reason": "This describes models of later years and not Copilot of 2022.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Easy exercises are the best case for a code model, so nine of ten is believable.", "assumptions": ["Prompt changes added almost nothing."], "contradictsScenario": false, "standing": "wrong", "reason": "The first-attempt rate of that period was much lower, and the figure was reached only with new prompts or later models.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    { "part": "answers", "category": "distractor-quality", "severity": "minor", "explanation": "\"Nearly all\" and \"About 90 percent\" cover almost the same result, so a player who believes in a high rate has two answers that differ very little.", "recommendation": "Change \"Nearly all\" to a value such as \"About 25 percent\"." },
+    { "part": "question", "category": "practical-relevance", "severity": "minor", "explanation": "The share for a 2022 tool is a fact to recall. The lesson that a reworded request solves many of the failures is only hinted at in \"before anyone reworded the requests\".", "recommendation": "Ask what a developer does next with a problem that failed at the first attempt." },
+    { "part": "answers", "category": "consistent-style", "severity": "minor", "explanation": "Two answers are percentages and two are words, \"About half\" and \"Nearly all\".", "recommendation": "Write all four as percentages." }
+  ],
+  "verdict": "keep"
+}

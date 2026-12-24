@@ -1,0 +1,58 @@
+{
+  "questionKey": "z7RY/Qqc+p2R",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Researchers put students in a vibe coding environment. What real-world thing did that environment resemble?",
+  "inferredObjective": "The player recalls one design detail of one study. At most, the player knows that vibe coding happens in commercial AI tools.",
+  "givenInformation": [
+    "The study is preregistered and from 2026.",
+    "It tested 100 tertiary students.",
+    "The students worked in a vibe coding environment."
+  ],
+  "explanationOnly": [
+    "The preregistration",
+    "The number of students",
+    "The year"
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "Vibe coding means that a person prompts an AI tool to build software. Only commercial tools of that kind match such an environment.",
+  "confidence": 0.98,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "The researchers built an environment close to the products that people use.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "A study that copies the prompt and preview workflow of real products gives results that apply to those products.", "assumptions": ["The environment had a prompt interface"], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only option in which people build software through prompts.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Macros are a familiar way for non-programmers to automate work.", "assumptions": ["The tasks were spreadsheet tasks"], "contradictsScenario": true, "standing": "wrong", "reason": "A macro recorder is not a vibe coding environment.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Robot kits are common in programming education.", "assumptions": ["The study used hardware"], "contradictsScenario": true, "standing": "wrong", "reason": "Nothing in the setup refers to hardware, and tertiary vibe coding is work with software.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Paper tasks give a controlled test without tool effects.", "assumptions": ["The students wrote no code on a computer"], "contradictsScenario": true, "standing": "wrong", "reason": "Paper cannot supply a vibe coding environment.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [],
+  "secondReadWords": ["mirror"],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "question",
+      "category": "practical-relevance",
+      "severity": "major",
+      "explanation": "\"What did that study environment mirror?\" asks for a method detail of one paper. No choice at work depends on it.",
+      "recommendation": "Replace the question with one about a result of the study that changes how a team trains or hires people."
+    },
+    {
+      "part": "answers",
+      "category": "distractor-quality",
+      "severity": "major",
+      "explanation": "\"Spreadsheet macros\", \"Robot kits\" and \"Paper worksheets\" come from other subjects. No person who knows the term vibe coding picks one of them.",
+      "recommendation": "Use wrong answers that are real forms of coding environment, such as a plain editor with autocomplete."
+    },
+    {
+      "part": "setup",
+      "category": "brevity",
+      "severity": "minor",
+      "explanation": "\"preregistered\", \"2026\" and \"100 tertiary students\" do not help the player to find the answer.",
+      "recommendation": "Move these details to the explanation."
+    }
+  ],
+  "verdict": "replace"
+}

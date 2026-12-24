@@ -1,0 +1,101 @@
+{
+  "questionKey": "++PM3TbrVVyE",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Researchers inspected four generated web apps in 2026. In how many did they find a failure that gives no visible sign?",
+  "inferredObjective": "Knowledge that apps from vibe coding tools commonly contain failures that show no error.",
+  "givenInformation": [
+    "The study is from 2026",
+    "Four web apps were examined",
+    "The apps came from three vibe coding systems",
+    "The researchers looked for failures"
+  ],
+  "explanationOnly": [
+    "The number of vibe coding systems",
+    "The year"
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "Generated apps often hide errors behind fallback data or swallowed exceptions, and a result worth a question is the striking one: all four apps had the problem.",
+  "confidence": 0.85,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    {
+      "text": "The researchers found at least one silent failure in each of the four apps.",
+      "kind": "missing",
+      "changesAnswer": true,
+      "resolvedBy": "The per-app result of the study, or its name"
+    },
+    {
+      "text": "A silent failure is one that shows no error to the user or developer.",
+      "kind": "prior-knowledge",
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "Code generators tend to add catch blocks and placeholder data that hide faults, so a close inspection of any such app finds one.",
+      "assumptions": ["The inspection was thorough enough to find a hidden failure in each app"],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "The known habit of generated code to hide errors makes this the most probable result, although the text does not prove it.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "Silent failures can be a rare class, and most failures in small apps show up as visible errors.",
+      "assumptions": ["Most failures in the sample were visible"],
+      "contradictsScenario": false,
+      "standing": "edge-case",
+      "reason": "It holds only if three apps handled every error openly, which is unusual for generated apps.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "Four small apps can be simple enough that nothing fails without a sign.",
+      "assumptions": ["The apps had little logic"],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Hidden faults are a well known weakness of generated apps, so a complete absence is implausible.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "Three systems differ in quality, so a split result across the four apps is natural.",
+      "assumptions": ["Some of the systems surface errors reliably"],
+      "contradictsScenario": false,
+      "standing": "edge-case",
+      "reason": "It needs a quality gap between the systems that the setup does not mention.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "secondReadWords": ["silent failure"],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "setup",
+      "category": "sufficient-information",
+      "severity": "major",
+      "explanation": "\"Researchers examined four web apps\" does not say which study or what they found. A player who knows the subject can only guess between \"Every app\" and \"Two apps\".",
+      "recommendation": "Test what follows from a silent failure rather than the count in one unnamed study."
+    },
+    {
+      "part": "question",
+      "category": "practical-relevance",
+      "severity": "major",
+      "explanation": "\"How many of the apps\" asks for a count from a sample of four. A developer does not decide anything differently for two apps than for four.",
+      "recommendation": "Ask how to find or prevent a silent failure in a generated app."
+    },
+    {
+      "part": "question",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "\"Silent failure\" has no definition, and a junior player can miss that it means a fault with no visible error.",
+      "recommendation": "Add a short definition, such as a failure that shows no error."
+    }
+  ],
+  "verdict": "replace"
+}

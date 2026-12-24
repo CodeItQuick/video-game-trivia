@@ -1,0 +1,46 @@
+{
+  "questionKey": "5iHIm1q5YXoV",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A group of students built software with prompts on Replit while researchers listened. Which purpose did the majority of the prompts have?",
+  "inferredObjective": "The player knows that vibe coding time goes mainly to repair of what the tool produced, not to new requests.",
+  "givenInformation": ["The platform was Replit, an online coding platform", "19 students took part", "They thought aloud", "They vibe coded"],
+  "explanationOnly": ["The think-aloud method", "The number of students", "The name of the platform"],
+  "selectedAnswer": "A",
+  "selectedReason": "The first prompt produces most of an app at once, and the later prompts mostly report what does not work.",
+  "confidence": 0.8,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    { "text": "Repair of generated output takes more prompts than the requests that create it.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The session went far enough past the first version for repair to dominate.", "kind": "missing", "changesAnswer": true, "resolvedBy": "What the students were asked to build and how long the sessions were" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "One feature prompt often leads to several follow-ups about errors, so repair prompts outnumber the rest.", "assumptions": ["The sessions lasted beyond the first version"], "contradictsScenario": false, "standing": "defensible", "reason": "It matches the usual pattern of work with an agent that writes whole apps, where faults appear on use.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Students see the page first, and visual changes are easy to ask for.", "assumptions": ["The task was mainly a visual page"], "contradictsScenario": false, "standing": "edge-case", "reason": "It needs a task about looks, which the setup does not state.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Vibe coding starts from a wish list, and in a short session a student keeps asking for the next feature.", "assumptions": ["The sessions were short or the generated code mostly worked"], "contradictsScenario": false, "standing": "edge-case", "reason": "It holds only if faults were rare or the session ended early. Generated apps normally need repeated repair.", "resolvedBy": "" },
+    { "answer": "D", "argument": "A class can ask for documentation, and a model writes it quickly.", "assumptions": ["The assignment graded documentation"], "contradictsScenario": false, "standing": "wrong", "reason": "Documents need few prompts, and vibe coding centers on a running app.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [
+    { "word": "most", "decidedBy": "The count of prompts by purpose", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "setup",
+      "category": "sufficient-information",
+      "severity": "major",
+      "explanation": "The setup says only that the students 'vibe coded'. It does not say what they built or for how long. In a short session that starts from nothing, 'New features' is a reasonable answer, and in a longer session 'Fixing bugs' is.",
+      "recommendation": "Add one fact about the task, for example that the students built a working app over a full session and tested it as they went."
+    },
+    {
+      "part": "setup",
+      "category": "brevity",
+      "severity": "minor",
+      "explanation": "'Thought aloud' and '19 students' describe the research method and do not help the player choose.",
+      "recommendation": "Use that space for the task of the students, and move the method to the explanation."
+    }
+  ],
+  "verdict": "reword"
+}

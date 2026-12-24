@@ -1,0 +1,32 @@
+{
+  "questionKey": "snqrzI/U5roq",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A rule-based checker passes most of the generated pages, but an image can have alt text that says nothing useful. The question asks which test finds text that is present and has no value to a blind user.",
+  "inferredObjective": "The player knows that automated rules find missing alt text, and that a person must judge if the text conveys the content.",
+  "givenInformation": ["An AI model writes the pages", "Blind people must be able to use them", "A rule-based checker found few faults", "The target fault is alt text such as \"a picture on our page\" on a chart of prices"],
+  "explanationOnly": ["An AI model wrote the pages"],
+  "selectedAnswer": "A",
+  "selectedReason": "The alt text exists, so a rule passes. A person who hears it through a screen reader and sees the chart notices that it does not give the prices.",
+  "confidence": 0.98,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    { "text": "The fault is the meaning of the text, not its absence.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "A screen reader speaks the alt text of an image.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "Keyboard navigation does not present the alt text of an ordinary image.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The fault is a generic text that repeats on many images.", "answer": "B", "removedByText": true, "resolvedBy": "The setup shows one text on one chart, and the fault is that it does not describe the prices" }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The expert receives the page as a blind user does and can compare the spoken text with the purpose of the chart.", "assumptions": ["The expert judges the content of the text"], "contradictsScenario": false, "standing": "defensible", "reason": "Only this test includes a judgment of what the alt text means for the user.", "resolvedBy": "" },
+    { "answer": "B", "argument": "A generated placeholder often repeats, so duplicates point to generic text.", "assumptions": ["The same poor text is on two or more images"], "contradictsScenario": false, "standing": "edge-case", "reason": "A poor text that occurs one time passes the script, and so does each poor text with a small difference.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Many blind people use the keyboard, so a keyboard pass is a real accessibility test.", "assumptions": ["The tester meets the alt text during the pass"], "contradictsScenario": false, "standing": "wrong", "reason": "This test finds focus and operation faults. The tester still sees the chart and does not hear its alt text.", "resolvedBy": "" },
+    { "answer": "D", "argument": "More rules can flag suspicious words such as \"picture\" in alt text.", "assumptions": ["A rule matches the exact wording"], "contradictsScenario": false, "standing": "edge-case", "reason": "A rule can catch some fixed phrases, but it cannot tell if a text describes the prices in the chart.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [],
+  "verdict": "keep"
+}

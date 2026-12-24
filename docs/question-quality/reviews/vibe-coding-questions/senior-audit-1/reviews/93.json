@@ -1,0 +1,128 @@
+{
+  "questionKey": "hJQiY9R9PimV",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Builders in 2025 live streams spent over a fifth of their time on waits for the model. What happened to the long waits by 2026?",
+  "inferredObjective": "The player knows the trend in the duration of model runs as coding agents took on longer tasks.",
+  "givenInformation": [
+    "The sessions were streamed in 2025.",
+    "Builders waited for the model for over 20 percent of their time.",
+    "The question compares 2025 with 2026."
+  ],
+  "explanationOnly": [
+    "The 20 percent figure",
+    "The fact that the sessions were streamed"
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "Coding agents took on longer autonomous tasks between 2025 and 2026, so the longest runs grew.",
+  "confidence": 0.8,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    {
+      "text": "\"Long waits\" means the duration of the longest agent runs, not the share of session time.",
+      "kind": "missing",
+      "changesAnswer": true,
+      "resolvedBy": "The measure of the 2026 source"
+    },
+    {
+      "text": "The 2026 data covers autonomous agents and not only chat tools.",
+      "kind": "missing",
+      "changesAnswer": true,
+      "resolvedBy": "The tool and the population of the 2026 data"
+    },
+    {
+      "text": "Agents received longer tasks as the models improved.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The question asks if the share of time that a builder spends on waits changed.",
+      "answer": "B",
+      "removedByText": false,
+      "resolvedBy": "A statement that the question is about the duration of one run"
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "Agents now work for many minutes or hours on one request, so the longest waits are much longer than in 2025.",
+      "assumptions": ["The measure is the duration of a long run."],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "The move to autonomous agents is well known, and it makes single runs longer.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "Models became faster while tasks became larger, so the two effects cancel and the share of time stays near 20 percent.",
+      "assumptions": ["The measure is the share of session time."],
+      "contradictsScenario": false,
+      "standing": "edge-case",
+      "reason": "It needs an exact balance between speed and task size, and the text suggests none.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "Faster inference and background agents mean that nobody sits and waits.",
+      "assumptions": ["All builders moved to background work."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Model runs still take time in 2026, so the waits did not disappear.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "When agents run alone, the agent waits for a person to approve or answer, so the wait is now on the user side.",
+      "assumptions": ["\"Moved to users\" means that the model waits for the person."],
+      "contradictsScenario": false,
+      "standing": "edge-case",
+      "reason": "Agents do stop for approval, but that is a different wait from the wait for the model in the setup.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [
+    {
+      "word": "changed",
+      "decidedBy": "The duration of a single long run or the share of session time in the two years",
+      "isStated": false,
+      "changesAnswer": true,
+      "resolvedBy": "The measure that both years share"
+    }
+  ],
+  "secondReadWords": ["the long waits", "streamed sessions", "Moved to users"],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "question",
+      "category": "sufficient-information",
+      "severity": "major",
+      "explanation": "The setup gives a share of time (\"over 20 percent\"), and the question asks about \"the long waits\". A share and a duration can move in different directions, and the text does not pick one.",
+      "recommendation": "Name the measure, for example the duration of the longest agent runs."
+    },
+    {
+      "part": "setup",
+      "category": "comprehension",
+      "severity": "major",
+      "explanation": "\"Streamed sessions\" can mean live video of builders or token output that streams from the model. The second meaning is natural beside \"waiting for the model\".",
+      "recommendation": "Write \"live-streamed coding sessions\"."
+    },
+    {
+      "part": "answer D",
+      "category": "comprehension",
+      "severity": "major",
+      "explanation": "\"Moved to users\" does not say who waits for whom. A player must read it twice to give it a meaning.",
+      "recommendation": "Write who waits, for example that the agent now waits for the person."
+    },
+    {
+      "part": "question",
+      "category": "practical-relevance",
+      "severity": "minor",
+      "explanation": "The question asks for a trend to recall and not for what a builder does during a long run.",
+      "recommendation": "Ask how a builder must plan the work when agent runs become longer."
+    }
+  ],
+  "verdict": "reword"
+}

@@ -1,0 +1,37 @@
+{
+  "questionKey": "IQExipanti9X",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "What percentage did apps from six AI builders score when testers checked that they handle many simultaneous users?",
+  "inferredObjective": "The player recalls one benchmark score. The idea behind it is that generated apps handle parallel users badly.",
+  "givenInformation": ["Six AI app builders built apps.", "The apps covered three domains.", "Testers scored concurrency.", "Concurrency means many users at once.", "The score was low."],
+  "explanationOnly": ["The year is 2026.", "The number of builders and domains."],
+  "selectedAnswer": "B",
+  "selectedReason": "The words 'How low' announce a striking value, and generated apps seldom include locks, transactions or load handling. About 6 percent fits best.",
+  "confidence": 0.85,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "The score was close to zero and not only below half.", "kind": "missing", "changesAnswer": true, "resolvedBy": "The published score of the test." },
+    { "text": "The percentage is a pass rate or a share of the available points.", "kind": "missing", "changesAnswer": false, "resolvedBy": "A definition of the score in the setup." }
+  ],
+  "otherReadings": [
+    { "reading": "The question asks for the average over all six builders.", "answer": "C", "removedByText": false, "resolvedBy": "A statement that the score is the average or the lowest result of the builders." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Managed back ends scale without work by the app author.", "assumptions": ["The platform solves every concurrency problem."], "contradictsScenario": true, "standing": "wrong", "reason": "The question calls the score low, and 95 percent is high.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Builders aim at a working demonstration for one user, so races and load limits remain in nearly every app.", "assumptions": ["The tests were strict."], "contradictsScenario": false, "standing": "defensible", "reason": "It fits the word 'low' best and agrees with how seldom generated code protects shared state.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Hosted databases and stateless functions cover part of the problem, so less than half of the checks pass.", "assumptions": ["The tests included easy load levels."], "contradictsScenario": false, "standing": "edge-case", "reason": "It is a low score too, but it needs a mild test that the setup does not describe.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Most checks pass on a modern stack, but the hard ones fail.", "assumptions": ["A score above half counts as low."], "contradictsScenario": true, "standing": "wrong", "reason": "'How low' does not fit a score where most checks pass.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [
+    { "word": "How low", "decidedBy": "The size of the concurrency score in percent.", "isStated": false, "changesAnswer": true, "resolvedBy": "What the percentage counts, and if it is an average or the worst builder." }
+  ],
+  "secondReadWords": ["How low did concurrency handling score"],
+  "answerShownByForm": "",
+  "findings": [
+    { "part": "question", "category": "sufficient-information", "severity": "major", "explanation": "'How low did concurrency handling score?' asks for a measured value. The setup does not say what the percentage counts, or if it is an average or the lowest builder. A person who knows concurrency cannot choose between 6 and 40 percent by reason.", "recommendation": "Ask about the weakness that the score shows, and give the number in the explanation." },
+    { "part": "question", "category": "practical-relevance", "severity": "minor", "explanation": "The player recalls a score. The useful decision, to test a generated app under parallel load before release, is not asked.", "recommendation": "Test that decision or the type of defect that appears under load." },
+    { "part": "question", "category": "guess-resistance", "severity": "major", "explanation": "'How low' tells the player that the value is small. It removes 95 and 60 percent and favors the smallest number.", "recommendation": "Remove the word 'low' from any question about the result." }
+  ],
+  "verdict": "replace"
+}

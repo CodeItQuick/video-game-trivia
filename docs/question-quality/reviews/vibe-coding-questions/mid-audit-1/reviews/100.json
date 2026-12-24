@@ -1,0 +1,38 @@
+{
+  "questionKey": "hnBhBuUVV51P",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "AI-generated services that passed functional tests were loaded for about two days. For what part of the pairs of app and environment did memory use go up?",
+  "inferredObjective": "The player knows that functional tests do not show slow memory leaks, and that generated services often have them.",
+  "givenInformation": ["The service apps were generated.", "They passed their functional tests.", "They ran under sustained load.", "The run took about two days.", "Each app ran in one or more environments."],
+  "explanationOnly": [],
+  "selectedAnswer": "A",
+  "selectedReason": "Functional tests are short and do not see slow resource growth. A long load test is made to reveal it, and generated services often keep connections, caches or listeners open.",
+  "confidence": 0.8,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    { "text": "The study found growth in the majority of the pairs.", "kind": "missing", "changesAnswer": true, "resolvedBy": "The number of pairs and the number with growth" },
+    { "text": "Memory growth means a lasting upward trend and not the normal rise after a start.", "kind": "missing", "changesAnswer": false, "resolvedBy": "The criterion for growth, such as a significant trend over the full run" },
+    { "text": "Functional tests do not measure memory over time.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "Growth means a serious leak that ends in a crash, which is rarer than a slow upward trend.", "answer": "B", "removedByText": false, "resolvedBy": "A definition of growth as a steady upward trend over the run" }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Generated code is written to pass the tests, and nothing in those tests punishes a slow leak, so the fault is common.", "assumptions": ["Growth includes slow trends."], "contradictsScenario": false, "standing": "defensible", "reason": "It fits the contrast in the setup between short functional tests and a two-day load, and slow trends are common in long runs.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Managed runtimes collect garbage, so a real leak is an exception.", "assumptions": ["Growth means a serious leak only."], "contradictsScenario": false, "standing": "edge-case", "reason": "It needs a narrow definition of growth that the text does not suggest.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Small generated services keep little state, so memory can stay flat.", "assumptions": ["Each app was free of retained objects."], "contradictsScenario": false, "standing": "wrong", "reason": "Several services under two days of load rarely all stay flat, and the setup then has no point.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Some apps or environments leak and others do not, so an even split is believable.", "assumptions": ["The fault depends on the app or on the environment."], "contradictsScenario": false, "standing": "defensible", "reason": "Nothing in the text separates half of the pairs from most of them, and general knowledge gives no exact rate.", "resolvedBy": "The count of pairs with growth, or a question about why the tests missed it" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [
+    { "word": "Most", "decidedBy": "The count of pairs with memory growth in the study", "isStated": false, "changesAnswer": true, "resolvedBy": "The criterion for growth and the count of pairs" }
+  ],
+  "secondReadWords": ["app and environment combinations"],
+  "answerShownByForm": "",
+  "findings": [
+    { "part": "answers", "category": "one-defensible-answer", "severity": "major", "explanation": "\"Most of them\" and \"Half of them\" both fit the setup. A player who knows that functional tests miss leaks still cannot tell how frequent the leaks were.", "recommendation": "Ask why the functional tests did not show the growth, or which test shows it, and give the result in the setup." },
+    { "part": "question", "category": "sufficient-information", "severity": "major", "explanation": "\"Did memory grow\" has no criterion. A rise after the start, a slow trend and a leak that crashes the app give different counts.", "recommendation": "Write \"showed a steady upward trend in memory over the run\"." },
+    { "part": "question", "category": "comprehension", "severity": "major", "explanation": "\"App and environment combinations\" needs a second read, because the setup mentions apps and never mentions environments.", "recommendation": "Say in the setup that each app ran in several environments, or ask about the apps only." }
+  ],
+  "verdict": "reword"
+}

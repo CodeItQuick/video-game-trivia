@@ -1,0 +1,114 @@
+{
+  "questionKey": "kp4htwg31V8X",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Beginners were often wrong about what AI-written code does. Which reason did the researchers give for that?",
+  "inferredObjective": "The player knows that too much trust in automated output makes a reader accept code without a real check of its behavior.",
+  "givenInformation": [
+    "The study is from 2025 and had 32 beginning programmers.",
+    "They often misjudged what LLM-generated code does.",
+    "The researchers named at least one cause."
+  ],
+  "explanationOnly": [
+    "The year 2025.",
+    "The number of participants, 32."
+  ],
+  "selectedAnswer": "D",
+  "selectedReason": "Automation bias is the tendency to trust machine output too much. It explains why a beginner believes that the code does what was asked.",
+  "confidence": 0.97,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    {
+      "text": "The study names more than one cause, and only one of them is in the list.",
+      "kind": "prior-knowledge",
+      "changesAnswer": false,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The comments in the generated code were not named as a cause.",
+      "kind": "missing",
+      "changesAnswer": true,
+      "resolvedBy": "A statement of whether the code had comments and whether they matched the behavior."
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The beginners read the comments in the generated code and believed them although the code did something else.",
+      "answer": "B",
+      "removedByText": false,
+      "resolvedBy": "A statement that the code had no comments, or that its comments were accurate."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "A slow machine discourages a beginner from a run of the code, so the beginner guesses.",
+      "assumptions": ["The participants had slow machines."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "The problem is comprehension of code on the page, which does not depend on the hardware.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "Models write confident comments, and a novice reads the prose in place of the logic.",
+      "assumptions": ["The code had comments that did not match its behavior."],
+      "contradictsScenario": false,
+      "standing": "edge-case",
+      "reason": "It needs misleading comments, which the setup does not mention. Comments usually help a beginner.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "On a small screen a reader sees only a part of the code and loses the context.",
+      "assumptions": ["The code was long and the screens were small."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Nothing in the setup is about displays, and beginner exercises are short.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "Beginners assume that the model is right, so they read the code as the thing they asked for.",
+      "assumptions": ["The beginners knew that a model wrote the code."],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It explains a wrong judgment of generated code directly and without extra circumstances.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [],
+  "secondReadWords": ["the misreading", "Automation bias"],
+  "answerShownByForm": "D",
+  "findings": [
+    {
+      "part": "answers",
+      "category": "distractor-quality",
+      "severity": "major",
+      "explanation": "\"Slow hardware\" and \"Small screens\" have no relation to an understanding of code. Only \"Code comments\" can attract a player with some knowledge.",
+      "recommendation": "Replace answers A and C with real obstacles that this study did not name, after a check of its full list of causes."
+    },
+    {
+      "part": "answer D",
+      "category": "guess-resistance",
+      "severity": "major",
+      "explanation": "\"Automation bias\" is the only research term and the only cause inside the reader's mind. The other three are ordinary objects, so the form shows the answer.",
+      "recommendation": "Describe the cause in plain words, such as \"Too much trust in the AI\", and give the other answers the same form."
+    },
+    {
+      "part": "setup",
+      "category": "sufficient-information",
+      "severity": "major",
+      "explanation": "The setup does not say if the generated code had comments. A player who has seen wrong comments from a model can defend \"Code comments\".",
+      "recommendation": "Say that the code had no comments, or replace answer B."
+    },
+    {
+      "part": "question",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "The setup says that the beginners \"misjudged\" the code and the question speaks of \"the misreading\". The player must connect the two words.",
+      "recommendation": "Use the same word in both sentences."
+    }
+  ],
+  "verdict": "reword"
+}

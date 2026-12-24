@@ -1,0 +1,49 @@
+{
+  "questionKey": "6eYUvpat0QOA",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "In usage data of GitHub Copilot, what was the typical length of the pause between one agent turn and the next?",
+  "inferredObjective": "The player knows the rhythm of agent sessions: how long the agent waits before the next turn starts.",
+  "givenInformation": ["The data comes from production use of GitHub Copilot", "Each agent turn and each gap has a measured time"],
+  "explanationOnly": ["3.2 million users", "The month June 2026"],
+  "selectedAnswer": "D",
+  "selectedReason": "I read a turn as the full response to one user message. The gap is then the time in which the person reads the result, tests it and writes the next message, which takes minutes.",
+  "confidence": 0.5,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    { "text": "A turn is all the agent work after one user message, and not one model call.", "kind": "missing", "changesAnswer": true, "resolvedBy": "A definition of 'turn' in the setup" },
+    { "text": "'Usually' refers to the median and not to the mean, which long breaks increase.", "kind": "missing", "changesAnswer": false, "resolvedBy": "The statistic that the traces report" },
+    { "text": "A person needs more than some seconds to read and test a result.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "A turn is one model call in the agent loop, and the gap is the tool run before the next call.", "answer": "A", "removedByText": false, "resolvedBy": "A definition of 'turn' in the setup" }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "In an agent loop, a turn is one model call. A file read or a short command fills the gap, and that takes seconds.", "assumptions": ["A turn is one model call"], "contradictsScenario": false, "standing": "defensible", "reason": "Agent traces often use 'turn' in this sense, and the setup speaks of an 'agent turn'.", "resolvedBy": "A definition of 'turn' in the setup" },
+    { "answer": "B", "argument": "An automatic loop starts the next call almost at once.", "assumptions": ["No tool run and no person is between the turns"], "contradictsScenario": false, "standing": "wrong", "reason": "Both a tool run and a human reply usually take longer than milliseconds.", "resolvedBy": "" },
+    { "answer": "C", "argument": "People leave a session open and come back to it later in the week.", "assumptions": ["Most sessions are resumed after a long break"], "contradictsScenario": false, "standing": "wrong", "reason": "Such breaks exist, but they are the tail and not the usual gap inside a session.", "resolvedBy": "" },
+    { "answer": "D", "argument": "The person reads the change, runs the application and writes a new prompt, which takes minutes.", "assumptions": ["A turn ends when the agent gives control back to the person"], "contradictsScenario": false, "standing": "defensible", "reason": "It is correct under the sense of 'turn' that a chat user has.", "resolvedBy": "A definition of 'turn' in the setup" }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [
+    { "word": "usually", "decidedBy": "The typical value, such as the median gap", "isStated": false, "changesAnswer": false, "resolvedBy": "The statistic that the traces report" }
+  ],
+  "secondReadWords": ["turn", "gap"],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "setup",
+      "category": "one-defensible-answer",
+      "severity": "blocker",
+      "explanation": "'Each agent turn and each gap' does not define a turn. If a turn is one model call, the gap is a tool run and 'Seconds' is correct. If a turn is the full response to a user message, the gap is human time and 'Minutes' is correct.",
+      "recommendation": "Define the gap in the setup, for example 'the wait from the end of a response to the next user message', if that is what the traces measured."
+    },
+    {
+      "part": "question",
+      "category": "practical-relevance",
+      "severity": "minor",
+      "explanation": "The question asks for a measured duration, and it names no decision that depends on it.",
+      "recommendation": "Connect the gap to a decision, such as how long to keep a prompt cache or a sandbox alive."
+    }
+  ],
+  "verdict": "reword"
+}

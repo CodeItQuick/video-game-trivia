@@ -1,0 +1,92 @@
+{
+  "questionKey": "SvELZo4zIbAb",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A 2025 review described vibe coding as a cycle of generate, evaluate and revise. The question asks what types of source material the review used.",
+  "inferredObjective": "The player remembers the method section of one literature review. The question does not test the loop that the setup describes.",
+  "givenInformation": [
+    "The source is a review from 2025.",
+    "It found that vibe coding runs as a loop of generation, evaluation and revision."
+  ],
+  "explanationOnly": [
+    "The types of source that the review used are a fact about the review and not about the practice."
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "A review of a new practice combines papers with the writing of practitioners. The other three answers are not a credible base for a review of how people work.",
+  "confidence": 0.98,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    {
+      "text": "Reviews of a new software practice often add practitioner sources, because few papers exist.",
+      "kind": "prior-knowledge",
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "Patents describe the design of generation tools and their feedback loops.",
+      "assumptions": ["The review studied tool inventions."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Patents do not record how people do vibe coding, which is the finding of the review.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "A benchmark with several turns can show a cycle of output, test and repair.",
+      "assumptions": ["The word 'review' means an evaluation."],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "A review draws on many sources. The question also asks for 'kinds of sources', in the plural.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "Papers give the definitions, and practitioner reports give the daily workflow, so the two together show the loop.",
+      "assumptions": ["The review included sources outside academic journals."],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It is the only answer that fits a literature review and a plural set of sources.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "Vendors published much of the early material about vibe coding.",
+      "assumptions": ["The authors accepted marketing as evidence."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "A review that used only advertisements is not a credible review.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "C",
+  "findings": [
+    {
+      "part": "answers",
+      "category": "distractor-quality",
+      "severity": "major",
+      "explanation": "A person with some knowledge picks none of 'Patent filings', 'Single benchmark' and 'Vendor ads only'. None of them can support a review of how people work.",
+      "recommendation": "Use other real review designs as wrong answers, such as peer-reviewed papers only or developer interviews only."
+    },
+    {
+      "part": "answers",
+      "category": "guess-resistance",
+      "severity": "major",
+      "explanation": "'Which kinds of sources' is plural, and only 'Academic and practitioner' names two kinds. 'Single' and 'only' mark two of the other answers as too narrow.",
+      "recommendation": "Give each answer the same number of source types and remove 'single' and 'only'."
+    },
+    {
+      "part": "question",
+      "category": "practical-relevance",
+      "severity": "major",
+      "explanation": "The question asks which sources a review used. It ignores the loop in the setup, and no decision at work depends on the answer.",
+      "recommendation": "Replace the question with one that uses the loop of generation, evaluation and revision."
+    }
+  ],
+  "verdict": "replace"
+}

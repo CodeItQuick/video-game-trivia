@@ -1,0 +1,35 @@
+{
+  "questionKey": "rxS4abM694zV",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Some learners had to explain every AI change before they could accept it. Later they maintained the code with no AI help. How did the rule affect the number who failed at that?",
+  "inferredObjective": "The player knows that a forced explanation keeps enough understanding for later unaided maintenance, but does not remove all failures.",
+  "givenInformation": ["Learners built with Cursor", "Some of them had to explain each AI change before they accepted it", "Maintenance failures were measured without AI"],
+  "explanationOnly": ["The year 2026", "The product name Cursor"],
+  "selectedAnswer": "A",
+  "selectedReason": "An explanation forces the learner to understand the change, so more of them can repair the code alone. A complete end of failures is not realistic, so a large reduction is the best fit.",
+  "confidence": 0.93,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    { "text": "The comparison is with learners who used the AI without the gate.", "kind": "missing", "changesAnswer": true, "resolvedBy": "The name of the comparison group" },
+    { "text": "A person who explains a change understands and remembers it better.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The comparison is with learners who wrote all the code by hand. The gate then only brings AI users back to that level", "answer": "B", "removedByText": false, "resolvedBy": "A statement that the others used the same AI tool without the gate" },
+    { "reading": "'Maintenance failures without AI' means the failures of people who never used AI, on whom the gate has no effect", "answer": "B", "removedByText": false, "resolvedBy": "A statement that the same learners later did the maintenance with the AI switched off" }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Learners who had to put each change into words kept a model of the code, so far fewer were lost when the AI was gone.", "assumptions": ["The baseline is AI use without the gate"], "contradictsScenario": false, "standing": "defensible", "reason": "It gives a real but incomplete benefit, which is what better understanding normally brings.", "resolvedBy": "The comparison group" },
+    { "answer": "B", "argument": "Learners can paste a shallow or generated explanation to pass the gate, and then they learn nothing.", "assumptions": ["The gate accepted weak explanations"], "contradictsScenario": false, "standing": "edge-case", "reason": "It needs a gate that nobody checks, or a comparison with hand coders, and the text suggests neither.", "resolvedBy": "" },
+    { "answer": "C", "argument": "A person who truly explained every line can maintain every line.", "assumptions": ["Each explanation was complete and remembered"], "contradictsScenario": false, "standing": "wrong", "reason": "Learners still lack debugging skill, so some failures remain.", "resolvedBy": "" },
+    { "answer": "D", "argument": "The interruptions cost time and attention, so learners finished with a weaker grasp of the whole.", "assumptions": ["The extra load was larger than the learning benefit"], "contradictsScenario": false, "standing": "wrong", "reason": "To explain code normally improves the grasp of it, and a doubled failure count needs a strong opposite effect.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [],
+  "secondReadWords": ["maintenance failures without AI", "that gate"],
+  "answerShownByForm": "",
+  "findings": [
+    { "part": "setup", "category": "sufficient-information", "severity": "major", "explanation": "'Some learners' implies a comparison group but does not describe it. Against learners with ungated AI, failures fall. Against learners who coded by hand, 'Changed nothing' is reasonable.", "recommendation": "Say that the other learners used Cursor with no such rule." },
+    { "part": "question", "category": "comprehension", "severity": "major", "explanation": "'Maintenance failures without AI' needs a second read. It can mean a later task with the AI switched off, or the failures of people who did not use AI.", "recommendation": "Say in the setup that all learners later maintained their code with the AI switched off, and ask what the rule did to the failures in that task." }
+  ],
+  "verdict": "reword"
+}

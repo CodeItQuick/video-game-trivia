@@ -1,0 +1,61 @@
+{
+  "questionKey": "MNEgK30NZYMU",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "GPT-4o and human developers each handled the same software requests from people who are not technical. Which side did better, and by how much?",
+  "inferredObjective": "The player recalls the result of one comparison between a model and human developers.",
+  "givenInformation": [
+    "The requests were real and came from non-technical users.",
+    "GPT-4o built and deployed the code on a platform.",
+    "Human developers handled the same requests."
+  ],
+  "explanationOnly": [],
+  "selectedAnswer": "B",
+  "selectedReason": "Requests from non-technical users are vague, and GPT-4o is an older model that must build and deploy without help. Human developers can ask questions and test the result. This is an estimate, because the text names no measure.",
+  "confidence": 0.5,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    { "text": "The comparison measures how many requests were completed correctly.", "kind": "missing", "changesAnswer": true, "resolvedBy": "The measure: correct completion, user rating, time or cost." },
+    { "text": "The requests were complex enough to cause GPT-4o to fail often.", "kind": "missing", "changesAnswer": true, "resolvedBy": "The type and size of the requests." },
+    { "text": "The platform gave GPT-4o little support, such as templates or automatic retries.", "kind": "missing", "changesAnswer": true, "resolvedBy": "A description of the platform." }
+  ],
+  "otherReadings": [
+    { "reading": "The comparison is about speed or cost.", "answer": "A", "removedByText": false, "resolvedBy": "The name of the measure in the question." },
+    { "reading": "The comparison is about user satisfaction or success on small, simple requests.", "answer": "D", "removedByText": false, "resolvedBy": "The name of the measure and the size of the requests." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The model delivers in minutes and at low cost, and a human needs hours or days.", "assumptions": ["The measure is speed or cost."], "contradictsScenario": false, "standing": "edge-case", "reason": "It is correct for speed, and the text does not say that speed is the measure.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Vague requests and a real deployment are hard for a model of that generation, and humans can clarify and test.", "assumptions": ["The measure is correct completion.", "The requests are not trivial."], "contradictsScenario": false, "standing": "edge-case", "reason": "It is credible for quality on hard requests, but the text gives neither the measure nor the difficulty.", "resolvedBy": "The measure and the difficulty of the requests." },
+    { "answer": "C", "argument": "On small and ordinary requests, both sides can finish nearly all of the work.", "assumptions": ["The requests are simple and the measure is completion."], "contradictsScenario": false, "standing": "edge-case", "reason": "An exact tie is an unusual result, and nothing in the text suggests it.", "resolvedBy": "" },
+    { "answer": "D", "argument": "The platform limits the task to what the model does well, so the model succeeds a little more often than hired developers.", "assumptions": ["The platform is built around the model.", "The requests are small."], "contradictsScenario": false, "standing": "edge-case", "reason": "A platform made for non-technical users makes this credible, but the text does not confirm it.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [
+    { "word": "compare with", "decidedBy": "A measure such as success rate, quality, time, cost or user rating.", "isStated": false, "changesAnswer": true, "resolvedBy": "The measure of the comparison." }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "question",
+      "category": "one-defensible-answer",
+      "severity": "blocker",
+      "explanation": "\"How did GPT-4o compare with the humans?\" names no measure. \"Far ahead\" fits speed, \"Clearly behind\" fits quality on hard work, and \"Slightly ahead\" fits success on small requests. No answer is best under the given facts.",
+      "recommendation": "Name the measure, such as the share of requests that were completed correctly."
+    },
+    {
+      "part": "setup",
+      "category": "sufficient-information",
+      "severity": "blocker",
+      "explanation": "The setup does not say how large the requests were or what help the platform gave the model. With the measure named, an expert still cannot choose between \"Clearly behind\" and \"Slightly ahead\".",
+      "recommendation": "Give the result in the setup and ask what a team can conclude from it."
+    },
+    {
+      "part": "question",
+      "category": "practical-relevance",
+      "severity": "minor",
+      "explanation": "The player must recall the result of one trial with one model. No choice at work is tested.",
+      "recommendation": "Ask for which kind of request the platform is a sound choice."
+    }
+  ],
+  "verdict": "replace"
+}

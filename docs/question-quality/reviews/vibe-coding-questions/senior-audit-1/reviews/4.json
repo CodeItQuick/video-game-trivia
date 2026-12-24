@@ -1,0 +1,108 @@
+{
+  "questionKey": "T3SG2C8JG3sk",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "People used ChatGPT for a hard web development task and some stopped using it. Which factor raised the odds of that the most?",
+  "inferredObjective": "The player knows that the usefulness of the replies, more than speed or duration, decides if a person stays with an AI assistant.",
+  "givenInformation": [
+    "The participants used ChatGPT.",
+    "The task was a complex web development task.",
+    "The researchers modeled the causes of abandonment."
+  ],
+  "explanationOnly": [
+    "The type of statistical model and its coefficients.",
+    "The number and the experience of the participants."
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "A person drops a tool when it does not move the task forward. Replies that do not help remove the only reason to continue.",
+  "confidence": 0.8,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    {
+      "text": "The model included the helpfulness of the replies as a factor, together with the other options.",
+      "kind": "missing",
+      "changesAnswer": true,
+      "resolvedBy": "The list of factors that the researchers modeled."
+    },
+    {
+      "text": "To give up means to stop the use of ChatGPT, not to stop the task.",
+      "kind": "stated",
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "Giving up means that the participant leaves the whole task because of fatigue.",
+      "answer": "B",
+      "removedByText": true,
+      "resolvedBy": "The setup says that participants abandoned ChatGPT."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "On a complex task, a few replies that miss the point cost time and trust, and the participant returns to search or to their own code.",
+      "assumptions": ["Helpfulness was one of the modeled factors."],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It is the direct cause of lost value, and the other factors act mostly through it.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "Long conversations fill the context, replies drift, and each extra prompt adds fatigue.",
+      "assumptions": ["Duration has its own effect beyond the quality of the replies."],
+      "contradictsScenario": false,
+      "standing": "edge-case",
+      "reason": "A long session can also show that the person finds the tool useful, so duration alone does not point to abandonment.",
+      "resolvedBy": "The modeled factors and their effects."
+    },
+    {
+      "answer": "C",
+      "argument": "A crowded product can distract a person from the work.",
+      "assumptions": ["Participants used many product features."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "ChatGPT is a plain chat window for this task, so the number of features is not a likely burden.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "Waiting breaks concentration, and developers often leave slow tools.",
+      "assumptions": ["Reply times were long enough to interrupt the work."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "A reply takes seconds, which is short beside the time that a wrong reply costs on a complex task.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [
+    {
+      "word": "most",
+      "decidedBy": "The size of the effect of each factor in the researchers' model of abandonment.",
+      "isStated": true,
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "setup",
+      "category": "sufficient-information",
+      "severity": "major",
+      "explanation": "The setup says that researchers 'modeled what made participants abandon ChatGPT' but does not say which factors were in the model. A player cannot tell if session length, speed and helpfulness were all compared, and must assume it.",
+      "recommendation": "Add the compared factors to the setup, for example reply quality, reply time and session length."
+    },
+    {
+      "part": "answers",
+      "category": "guess-resistance",
+      "severity": "minor",
+      "explanation": "'Unhelpful responses' is nearly a restatement of a reason to abandon a tool, so a reader with no software knowledge selects it.",
+      "recommendation": "Make the option describe the observed behavior, for example replies that needed repeated correction."
+    }
+  ],
+  "verdict": "reword"
+}

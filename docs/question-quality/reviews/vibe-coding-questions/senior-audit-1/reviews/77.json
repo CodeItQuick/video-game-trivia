@@ -1,0 +1,58 @@
+{
+  "questionKey": "q4NIYlDNOaV8",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Two studies compared two types of help with error messages for beginners. The question asks which research design the two studies shared.",
+  "inferredObjective": "The player can name the design in which each participant gets both conditions.",
+  "givenInformation": ["There were two studies, in 2024 and 2025", "The participants were CS1 students", "The studies compared expert-style error help with stock LLM explanations"],
+  "explanationOnly": ["The years 2024 and 2025"],
+  "selectedAnswer": "C",
+  "selectedReason": "The studies compared two conditions, and this is the only answer that names a design for such a comparison.",
+  "confidence": 0.96,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "The studies compared two types of help.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "Each student saw both types of help.", "kind": "missing", "changesAnswer": false, "resolvedBy": "A sentence that says how the students were assigned to the types of help" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Researchers can ask students which explanation they prefer.", "assumptions": ["Opinion was the only measure"], "contradictsScenario": false, "standing": "edge-case", "reason": "A survey can hold a comparison, but nothing in the setup says that opinion was the only data.", "resolvedBy": "" },
+    { "answer": "B", "argument": "A case study can describe one class in depth.", "assumptions": ["Each study followed one case"], "contradictsScenario": true, "standing": "wrong", "reason": "The setup speaks of students and of a comparison of two conditions.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Each student works with both types of help, so differences between students do not hide the effect.", "assumptions": ["The students received both types"], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only listed design that is made for a comparison of conditions.", "resolvedBy": "" },
+    { "answer": "D", "argument": "A tool in a course can log how students react to error messages.", "assumptions": ["The studies used only logs of normal use"], "contradictsScenario": false, "standing": "edge-case", "reason": "Telemetry is a source of data, and it does not by itself set up a comparison.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "secondReadWords": ["expert-style error help", "stock LLM explanations", "CS1", "Within-subjects design"],
+  "answerShownByForm": "C",
+  "findings": [
+    {
+      "part": "question",
+      "category": "practical-relevance",
+      "severity": "major",
+      "explanation": "\"What design did both studies use?\" tests a term of research method. It does not test software work, and the useful result about error help is absent.",
+      "recommendation": "Ask what kind of explanation helps a person who must repair an error."
+    },
+    {
+      "part": "answer C",
+      "category": "guess-resistance",
+      "severity": "major",
+      "explanation": "The question asks \"What design\", and only answer C contains the word \"design\". It is also the only answer with a technical term.",
+      "recommendation": "Delete \"design\" from the answer, and use other designs as the wrong answers."
+    },
+    {
+      "part": "answers",
+      "category": "distractor-quality",
+      "severity": "major",
+      "explanation": "\"Survey only\", \"Single case\" and \"Field telemetry\" do not fit a comparison of two conditions. The real competitor, a design with separate groups, is absent.",
+      "recommendation": "Add a design with separate groups, and say in the setup how students were assigned."
+    },
+    {
+      "part": "setup",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "\"expert-style error help\" and \"stock LLM explanations\" are not explained, and \"CS1\" is a term of teaching.",
+      "recommendation": "Describe each type of help in a few plain words."
+    }
+  ],
+  "verdict": "replace"
+}

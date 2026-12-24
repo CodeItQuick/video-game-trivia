@@ -1,0 +1,99 @@
+{
+  "questionKey": "96tcU1ANDRu/",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A 2026 benchmark showed that a model builds an app more easily on top of some code that already exists. Which type of code had that effect?",
+  "inferredObjective": "The player knows that a sound code base helps a model, while weak or self-generated code does not give the same help.",
+  "givenInformation": [
+    "The benchmark is ViBench, from 2026.",
+    "Some existing code made the work easier, so not all existing code did."
+  ],
+  "explanationOnly": [
+    "The name of the benchmark",
+    "The year"
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "A correct and consistent code base gives a model patterns to follow. Code that the model wrote before can carry its errors into the next step.",
+  "confidence": 0.95,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    {
+      "text": "Only some of the existing code helped.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "Errors in code that a model wrote earlier make its later work harder.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "Each existing file shows names, structure and dependencies, so any base is better than an empty folder.",
+      "assumptions": ["The quality of the code has no effect."],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The setup says that \"some\" existing code helped, which excludes all code.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "The model continues in its own style and structure, so it has less to interpret.",
+      "assumptions": ["The earlier output had few errors."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Defects and weak structure in earlier output accumulate, so a verified base helps more.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "Working code that a person checked gives the model a reliable structure to extend.",
+      "assumptions": ["Reference code means a verified implementation."],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It agrees with the word \"some\" and with normal experience of agents in a sound repository.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "Small examples in the context can show a model how to use an API.",
+      "assumptions": ["The snippets are related to the app."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Snippets that are random have no relation to the app and only add noise.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [],
+  "secondReadWords": ["Stable reference code"],
+  "answerShownByForm": "C",
+  "findings": [
+    {
+      "part": "answers",
+      "category": "distractor-quality",
+      "severity": "major",
+      "explanation": "\"Any old code\" conflicts with \"some existing code\" in the setup, and \"Random snippets\" names something useless. Only \"Its own output\" is a serious alternative.",
+      "recommendation": "Replace A and D with real types of code base, for example a large legacy project and an empty framework template."
+    },
+    {
+      "part": "answers",
+      "category": "guess-resistance",
+      "severity": "major",
+      "explanation": "\"Stable\" is the only word of praise in the answers, while \"any old\" and \"random\" are negative. The tone shows C before the question is read.",
+      "recommendation": "Describe each type of code with neutral words, for example who wrote it."
+    },
+    {
+      "part": "answer C",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "\"Stable reference code\" is not clear on the first read. It can mean a verified solution, library documentation or code that does not change.",
+      "recommendation": "Write a plain description, for example \"Verified human code\", if that is what the benchmark used."
+    }
+  ],
+  "verdict": "reword"
+}

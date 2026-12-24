@@ -1,0 +1,100 @@
+{
+  "questionKey": "KkaoqHrOhm96",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "When a model writes page code from screenshots, is it weaker at the fixed look of the page or at what happens when a user interacts with it?",
+  "inferredObjective": "The player knows that generated front-end code can look right and still behave wrongly, so interactions need the closer check.",
+  "givenInformation": [
+    "The input was screenshots of web pages.",
+    "The output was code.",
+    "Researchers compared the static page with the interactive behavior."
+  ],
+  "explanationOnly": [
+    "The fact that researchers made the comparison."
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "A screenshot shows layout and color directly. It shows the result of a click only in part, so the model must infer the behavior.",
+  "confidence": 0.96,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    {
+      "text": "Worse means less faithful to the original page.",
+      "kind": "prior-knowledge",
+      "changesAnswer": false,
+      "resolvedBy": ""
+    },
+    {
+      "text": "Screenshots carry less information about behavior than about appearance.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "Strong multimodal models can reproduce common pages and standard widgets, so neither part stands out as weak.",
+      "assumptions": ["The pages use only standard interactions."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "The input shows one part directly and the other only indirectly, so equal quality is not expected.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "Errors in structure damage both the look and the event handlers, so both parts degrade together.",
+      "assumptions": ["Structure errors are the main source of failure."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "A page can match visually while a button does nothing, so the two do not degrade together.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "Behavior needs state changes and event logic that a still image does not show.",
+      "assumptions": ["The compared pages have real interactions."],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "The limits of a screenshot as input lead directly to this result.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "Exact spacing, fonts and images are hard to copy, while a menu toggle is a few familiar lines.",
+      "assumptions": ["The measure is pixel accuracy, and the interactions are trivial."],
+      "contradictsScenario": false,
+      "standing": "edge-case",
+      "reason": "It needs a very strict visual measure together with trivial interactions, and the setup suggests neither.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [
+    {
+      "word": "worse",
+      "decidedBy": "How closely the generated part matches the original page.",
+      "isStated": false,
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "secondReadWords": ["Which half"],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "answers",
+      "category": "distractor-quality",
+      "severity": "major",
+      "explanation": "\"Neither half\" and \"Both equally\" both say that there is no difference. A player drops the pair, because two equivalent answers cannot both be marked. Only \"Static page\" is left as a real wrong answer.",
+      "recommendation": "Ask which specific part failed most, and replace answers A and B with concrete page parts such as text content or color."
+    },
+    {
+      "part": "question",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "\"Which half\" has no referent in the setup, which does not divide the page into halves.",
+      "recommendation": "Write \"Which part\" in place of \"Which half\"."
+    }
+  ],
+  "verdict": "reword"
+}

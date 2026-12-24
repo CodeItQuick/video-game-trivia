@@ -1,0 +1,99 @@
+{
+  "questionKey": "ZN+VJgFEdcrm",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Some faults in generated interfaces escape automated checks of the markup. Which of these four faults is of that kind and appeared as an example in the analysis?",
+  "inferredObjective": "The player can separate faults of meaning, which need a person, from faults of form, which a tool detects.",
+  "givenInformation": [
+    "The analysis covered 300 generated user interfaces.",
+    "It found violations that automated syntax checkers do not detect."
+  ],
+  "explanationOnly": [
+    "The year 2026.",
+    "The count of 300 interfaces."
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "A checker can see that alt text exists, but it cannot judge if the text describes the image. The other three faults follow fixed rules that a tool tests.",
+  "confidence": 0.96,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    {
+      "text": "Validators and linters detect repeated IDs, unclosed tags and invalid color values.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The violations are violations of accessibility rules.",
+      "kind": "missing",
+      "changesAnswer": false,
+      "resolvedBy": "The name of the rules that the interfaces violated."
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "A syntax checker is only a parser, and a parser accepts a repeated ID because each tag is well formed.",
+      "answer": "A",
+      "removedByText": true,
+      "resolvedBy": "The setup speaks of faults that automated checkers 'cannot see', and a repeated ID is easy for a tool to find."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "Repeated IDs are grammatically valid markup, and they can appear only when components render together.",
+      "assumptions": ["The checker looks at grammar only, or at one component at a time."],
+      "contradictsScenario": false,
+      "standing": "edge-case",
+      "reason": "It holds for a bare parser or for separate components. Common HTML validators report repeated IDs.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "Text such as 'image' in the alt attribute passes the check for presence and still tells a screen reader user nothing.",
+      "assumptions": ["The checker tests form and not meaning."],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It is the only fault in the list that needs a judgment of meaning.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "Browsers repair unclosed tags silently, so the fault stays invisible on the page.",
+      "assumptions": ["Invisible to a user means invisible to a checker."],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "An unclosed tag is the basic case that a syntax checker finds.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "A browser ignores an invalid color without an error message.",
+      "assumptions": ["No tool checks the styles."],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "An invalid color value breaks the CSS grammar, and a style checker reports it.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [],
+  "secondReadWords": ["violations"],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "setup",
+      "category": "comprehension",
+      "severity": "major",
+      "explanation": "'Found violations' does not say what the interfaces violated. I read the sentence twice, and only the answer about alt text showed that accessibility is the subject.",
+      "recommendation": "Write 'accessibility violations'."
+    },
+    {
+      "part": "question",
+      "category": "practical-relevance",
+      "severity": "minor",
+      "explanation": "'Which example of such a violation did it give?' asks what a paper contains, although the player can reason out which fault a tool misses.",
+      "recommendation": "Ask which of these faults such a checker misses."
+    }
+  ],
+  "verdict": "reword"
+}

@@ -1,0 +1,39 @@
+{
+  "questionKey": "AftVc8BQwc7o",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "When advanced students vibe coded on Replit, what set their prompts apart from the prompts of introductory students?",
+  "inferredObjective": "The player knows that people with more programming experience give an AI tool more context in their prompts.",
+  "givenInformation": ["Advanced and introductory students both vibe coded", "The students spoke their thoughts aloud", "The question says that the prompts of the advanced students differed"],
+  "explanationOnly": ["The platform was Replit", "The year was 2025", "The think-aloud method"],
+  "selectedAnswer": "B",
+  "selectedReason": "Experienced programmers know which files, features and constraints matter, so they put them in the prompt. Beginners tend to describe only the visible result.",
+  "confidence": 0.94,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "The advanced students are compared with the introductory students.", "kind": "stated", "changesAnswer": false, "resolvedBy": "" },
+    { "text": "More programming knowledge leads to more codebase and feature detail in a prompt.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "A chat tool flattens skill, so both groups type the same plain requests.", "assumptions": ["Skill does not affect the prompt"], "contradictsScenario": true, "standing": "wrong", "reason": "The question asks how the prompts differed, so it already says that they were not the same.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Advanced students know the parts of an application and can name the relevant features, files and constraints.", "assumptions": ["Students use their knowledge in the prompt"], "contradictsScenario": false, "standing": "defensible", "reason": "It agrees with what experience gives a programmer and with common prompt practice.", "resolvedBy": "" },
+    { "answer": "C", "argument": "An expert trusts the agent to fill the gaps and types terse commands.", "assumptions": ["Experts delegate the details to the agent"], "contradictsScenario": false, "standing": "wrong", "reason": "A terse prompt from an expert is still precise. Vague prompts are typical of people who lack the vocabulary.", "resolvedBy": "" },
+    { "answer": "D", "argument": "The agent can find files alone, so an expert does not name them.", "assumptions": ["Experts rely on the search of the agent"], "contradictsScenario": false, "standing": "wrong", "reason": "Introductory students know the file structure less well, so they are the group that names fewer files.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [
+    { "word": "differ", "decidedBy": "The contrast with the prompts of the introductory students", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "answers",
+      "category": "distractor-quality",
+      "severity": "major",
+      "explanation": "Only 'Shorter, vaguer' is a real temptation. 'Same as novices' contradicts 'How did the advanced students' prompts differ?', and 'Fewer files named' gives the skilled group the habit of a beginner. A reader without software knowledge picks 'Far more context' because it is the only answer that suits advanced students.",
+      "recommendation": "Replace answers A and D with habits that suit an advanced student, such as a request for a plan first or a request for tests."
+    }
+  ],
+  "verdict": "reword"
+}

@@ -1,0 +1,44 @@
+{
+  "questionKey": "/GIAsMiHcft4",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Agents built whole projects that passed basic functionality checks. The question asks which quality area still failed in the same benchmark.",
+  "inferredObjective": "The player knows that agent-built projects can work at a basic level and still handle resources such as memory badly.",
+  "givenInformation": ["Agent-built projects passed their basic functionality checks.", "The judges still found one area that failed."],
+  "explanationOnly": ["The benchmark name ProjDevBench", "The year 2026"],
+  "selectedAnswer": "B",
+  "selectedReason": "Resource management is a deeper engineering property that a basic functionality check does not exercise. The setup rules out basic features, and labels and colors are not what a benchmark of project code judges.",
+  "confidence": 0.98,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "Basic features and basic functionality checks are the same area, so that area passed.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "A project can pass functional checks and still leak or waste resources.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Generated interfaces can have unclear labels that functional checks ignore.", "assumptions": ["The benchmark projects have a user interface", "The judges reviewed its text"], "contradictsScenario": false, "standing": "wrong", "reason": "A label is a cosmetic detail, and a benchmark of project construction reports engineering weaknesses.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Memory, handles and connections fail under load or over time, so basic checks pass while the defect stays.", "assumptions": ["The judges looked past basic function"], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only engineering area in the list that basic checks do not cover.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Generated applications often share a generic look that a judge can dislike.", "assumptions": ["The judges scored visual design"], "contradictsScenario": false, "standing": "wrong", "reason": "A color theme is a matter of taste and not an area that a project benchmark fails.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Agents sometimes miss simple requirements.", "assumptions": ["The basic checks did not cover the basic features"], "contradictsScenario": true, "standing": "wrong", "reason": "The setup says that the projects passed the basic functionality checks.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "secondReadWords": ["judges"],
+  "answerShownByForm": "B",
+  "findings": [
+    {
+      "part": "answers",
+      "category": "distractor-quality",
+      "severity": "major",
+      "explanation": "No wrong answer is credible. 'Basic features' contradicts 'passed their basic functionality checks', and 'Button labels' and 'Color themes' are cosmetic. 'Resource management' is the only engineering topic, so a player picks it with no knowledge.",
+      "recommendation": "Replace the three wrong answers with engineering areas in which agents did acceptably in the benchmark, such as data structure use."
+    },
+    {
+      "part": "setup",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "'Judges' can mean human reviewers, model reviewers or an automated test judge.",
+      "recommendation": "Say what judged the projects, or write 'the benchmark found'."
+    }
+  ],
+  "verdict": "reword"
+}

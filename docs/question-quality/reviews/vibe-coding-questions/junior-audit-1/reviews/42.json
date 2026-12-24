@@ -1,0 +1,59 @@
+{
+  "questionKey": "uVpYOchBHbN1",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Beginner students used AI prompts and also changed the code themselves. How much code did one of their own changes usually touch?",
+  "inferredObjective": "The player knows that beginners who work with an AI make very small corrections by hand and leave the larger changes to prompts.",
+  "givenInformation": [
+    "The students were in an introductory course.",
+    "They used AI prompts and also edited code by hand."
+  ],
+  "explanationOnly": [
+    "The year 2025.",
+    "The number of students, 355."
+  ],
+  "selectedAnswer": "D",
+  "selectedReason": "Beginners who can prompt an AI for large changes use a manual edit for a small correction, such as a value or a condition. The other three answers are all large pieces of work.",
+  "confidence": 0.96,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "The AI produces most of the code, so a manual edit is a correction.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The programs of the course are small.", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "A student can write one part alone and let the AI write the rest.", "assumptions": ["The course work has several modules."], "contradictsScenario": false, "standing": "wrong", "reason": "Introductory work seldom has modules, and a new module is an addition and not a typical edit.", "resolvedBy": "" },
+    { "answer": "B", "argument": "An introductory program is often one short file, so an edit can touch all of it.", "assumptions": ["The file has a few lines only."], "contradictsScenario": false, "standing": "edge-case", "reason": "It is true only for tiny programs or for a student who starts again.", "resolvedBy": "" },
+    { "answer": "C", "argument": "A student who does not understand the AI output can discard it and write a new version.", "assumptions": ["The student can write the program without the AI."], "contradictsScenario": false, "standing": "edge-case", "reason": "A beginner with an AI has little cause to do this as the typical edit.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Small faults in generated code are quicker to correct by hand than by a prompt, and such a correction touches one line.", "assumptions": ["Manual edits are corrections of AI output."], "contradictsScenario": false, "standing": "defensible", "reason": "It agrees with how people edit generated code, and no other small size is offered.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [
+    { "word": "typical", "decidedBy": "The most frequent or the median size of the manual edits.", "isStated": false, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "D",
+  "findings": [
+    {
+      "part": "answers",
+      "category": "distractor-quality",
+      "severity": "major",
+      "explanation": "\"A new module\", \"A whole file\" and \"A full rewrite\" are all too large for a \"typical manual edit\" of an introductory student. No middle size is present, so a player with some knowledge has no real competitor.",
+      "recommendation": "Replace two of the large sizes with middle sizes, such as one function and a block of about ten lines."
+    },
+    {
+      "part": "answers",
+      "category": "guess-resistance",
+      "severity": "major",
+      "explanation": "With the question covered, three answers are large and \"A single line\" is the only small one. It is the one that stands apart.",
+      "recommendation": "Space the four sizes evenly from small to large. The change for the wrong answers also removes this defect."
+    },
+    {
+      "part": "question",
+      "category": "practical-relevance",
+      "severity": "minor",
+      "explanation": "\"How large was a typical manual edit?\" asks for a measurement of one student group, and no decision at work follows from it.",
+      "recommendation": "Ask which kind of change the students made by hand and which kind they left to a prompt."
+    }
+  ],
+  "verdict": "reword"
+}

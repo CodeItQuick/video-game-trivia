@@ -1,0 +1,34 @@
+{
+  "questionKey": "l2W3jXTYfV79",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "How much time did a clinician, who was almost new to code, need to build a complete inventory app with AI?",
+  "inferredObjective": "The player can estimate the effort of a small AI-built internal tool by a beginner.",
+  "givenInformation": ["The builder was a clinician with little coding experience.", "The product was an inventory app.", "It met all eight requirements.", "The builder vibe coded it."],
+  "explanationOnly": [],
+  "selectedAnswer": "A",
+  "selectedReason": "An app with eight requirements needs many rounds of prompts, tests and fixes, which takes more than minutes. AI help brings a small app down to some days of work, not months.",
+  "confidence": 0.88,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    { "text": "The time is hands-on work time and not calendar time.", "kind": "missing", "changesAnswer": true, "resolvedBy": "The words \"hands-on time\" or \"calendar time\" in the question" },
+    { "text": "A small app with AI help takes hours and not months.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The calendar time from the first prompt to the finished app, for a clinician who works on it between shifts.", "answer": "B", "removedByText": false, "resolvedBy": "A statement that the question means hands-on hours" }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Eight requirements at one or two hours each, with fixes, give a total of this size.", "assumptions": ["The figure counts active work."], "contradictsScenario": false, "standing": "defensible", "reason": "It fits the scope of the app, the lack of experience and the speed of AI generation.", "resolvedBy": "" },
+    { "answer": "B", "argument": "A clinician has a full-time job, so a side project can run for a quarter of a year.", "assumptions": ["The figure counts calendar time."], "contradictsScenario": false, "standing": "edge-case", "reason": "It holds only for elapsed time, and \"how long did the build take\" more naturally means the work on the build.", "resolvedBy": "" },
+    { "answer": "C", "argument": "One good prompt can produce a working app in some minutes.", "assumptions": ["The first output met each requirement."], "contradictsScenario": false, "standing": "wrong", "reason": "A beginner who must confirm eight requirements needs more than one short exchange.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Without coding experience, a person must learn a lot before an app is complete.", "assumptions": ["The clinician learned to program first."], "contradictsScenario": true, "standing": "wrong", "reason": "Vibe coding removes the need to learn to program first, and the scope is one small app.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    { "part": "question", "category": "sufficient-information", "severity": "major", "explanation": "\"How long did the build take\" does not separate hands-on time from calendar time. A clinician who builds between shifts can need 13 weeks of calendar time for few hours of work.", "recommendation": "Ask \"About how much hands-on time did the build take?\"" },
+    { "part": "question", "category": "practical-relevance", "severity": "minor", "explanation": "The figure is the result of one case. The text does not connect it to a decision, such as whether to let a clinician build an internal tool.", "recommendation": "Ask what the eight met requirements do not prove, such as security or upkeep." }
+  ],
+  "verdict": "reword"
+}

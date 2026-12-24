@@ -1,0 +1,39 @@
+{
+  "questionKey": "Rozq+z2nZFHU",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Sixteen leading models each generated whole applications with no examples. The question asks how many of them scored above 45 percent on function.",
+  "inferredObjective": "The player has a realistic expectation of one-shot generation of a whole application: even the best models stay under half.",
+  "givenInformation": ["RAL-Bench scored 16 frontier models.", "The task was the generation of whole applications, zero-shot.", "The threshold is a 45 percent functional score."],
+  "explanationOnly": ["The benchmark name RAL-Bench", "The year 2026"],
+  "selectedAnswer": "C",
+  "selectedReason": "Whole-application generation in one attempt is much harder than function-level tasks. A threshold as specific as 45 percent reads as the ceiling that no model passed.",
+  "confidence": 0.93,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    { "text": "Zero-shot means that the model got no worked examples and no guided repair.", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" },
+    { "text": "The functional score is the share of functional tests that the application passes.", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Frontier models score high on public coding benchmarks, so 45 percent looks like a low bar.", "assumptions": ["Function-level results carry over to whole applications"], "contradictsScenario": false, "standing": "wrong", "reason": "Results fall sharply when a model must produce a complete repository in one attempt.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Sixteen models differ in strength, so a middle threshold can split them.", "assumptions": ["The threshold sits near the median score"], "contradictsScenario": false, "standing": "wrong", "reason": "The difficulty of the task puts the whole field under the threshold, not only the weaker half.", "resolvedBy": "" },
+    { "answer": "C", "argument": "One wrong interface or dependency breaks many functional tests, so even the strongest model stays low without iteration.", "assumptions": ["The score reflects functional tests on the finished application"], "contradictsScenario": false, "standing": "defensible", "reason": "It agrees with the known gap between snippet generation and whole-application generation.", "resolvedBy": "" },
+    { "answer": "D", "argument": "All the models are frontier models, so each one can clear a score under half.", "assumptions": ["The benchmark is easy for current models"], "contradictsScenario": false, "standing": "wrong", "reason": "A zero-shot whole-application task is not easy for any current model.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [
+    { "word": "exceeded", "decidedBy": "The functional score against the 45 percent threshold", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": ["zero-shot"],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "question",
+      "category": "practical-relevance",
+      "severity": "minor",
+      "explanation": "'How many models exceeded a 45 percent functional score?' asks for a benchmark count. The useful lesson, that one-shot applications need functional testing, stays implied.",
+      "recommendation": "Frame the count as an expectation for a team that plans to ship a one-shot application."
+    }
+  ],
+  "verdict": "keep"
+}

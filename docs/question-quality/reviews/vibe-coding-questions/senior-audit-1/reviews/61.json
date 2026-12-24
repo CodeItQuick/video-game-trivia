@@ -1,0 +1,37 @@
+{
+  "questionKey": "jRlWNijzMdwC",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A manager allows one prompt for each feature. The question asks what the plan must allow for in place of that.",
+  "inferredObjective": "The player knows that AI-generated features usually need several rounds of correction, and plans effort for them.",
+  "givenInformation": ["The project uses vibe coding.", "The plan budgets one prompt for each feature.", "The question implies that this budget is wrong."],
+  "explanationOnly": [],
+  "selectedAnswer": "C",
+  "selectedReason": "The first output of a prompt rarely meets the need, so each feature takes follow-up prompts. Revision passes are the only answer that replaces a budget of one prompt with a budget of several.",
+  "confidence": 0.97,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "Features of normal size need more than one prompt.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The word \"instead\" means that the budget of one prompt is wrong.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Prototype code from vibe coding is often thrown away, so a plan can reserve time for a rewrite at the end.", "assumptions": ["The output is a throwaway prototype that later goes to production."], "contradictsScenario": false, "standing": "edge-case", "reason": "The setup is about the prompts for each feature. It does not mention a prototype or a move to production.", "resolvedBy": "" },
+    { "answer": "B", "argument": "A standard prompt template makes the output more predictable and reduces retries.", "assumptions": ["A template removes the need for correction."], "contradictsScenario": false, "standing": "wrong", "reason": "A template changes how a prompt is written. It does not correct the count of prompts in the budget.", "resolvedBy": "" },
+    { "answer": "C", "argument": "People test the output, find a gap and prompt again, so the budget must hold several rounds.", "assumptions": ["The first output usually has gaps."], "contradictsScenario": false, "standing": "defensible", "reason": "It corrects the exact error of the plan, and it agrees with how prompt-driven work goes.", "resolvedBy": "" },
+    { "answer": "D", "argument": "A small feature can come out right from one prompt.", "assumptions": ["Each feature is trivial."], "contradictsScenario": true, "standing": "wrong", "reason": "It repeats the plan that the question asks to replace.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "answers",
+      "category": "distractor-quality",
+      "severity": "major",
+      "explanation": "Only \"Final rewrites\" can attract a person with some knowledge. \"Single prompts\" repeats the plan that \"instead\" already rejects, and \"Fixed templates\" is not an amount of work that a budget assumes.",
+      "recommendation": "Replace \"Single prompts\" and \"Fixed templates\" with other budget assumptions that a manager can believe, such as one longer prompt for each feature."
+    }
+  ],
+  "verdict": "reword"
+}

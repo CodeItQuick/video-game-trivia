@@ -1,0 +1,114 @@
+{
+  "questionKey": "3zdizwFTecAu",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Models first generated web apps and then added features to their own apps. The question asks how the performance of most models changed in that second part.",
+  "inferredObjective": "The player knows that a model works less well when it extends a codebase that it generated itself.",
+  "givenInformation": [
+    "The models extended web apps repeatedly.",
+    "Each app came from the same model at an earlier time."
+  ],
+  "explanationOnly": [],
+  "selectedAnswer": "C",
+  "selectedReason": "Defects and weak structure from the first generation stay in the code. Each extension adds to them, so the results fall for most models.",
+  "confidence": 0.9,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    {
+      "text": "Errors in generated code accumulate when a model builds on them.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The change is measured as the pass rate of the extended apps against the pass rate of apps built from zero.",
+      "kind": "missing",
+      "changesAnswer": false,
+      "resolvedBy": "The measure and its baseline, for example the share of feature tests that pass."
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The models themselves changed, as in training on their own output.",
+      "answer": "C",
+      "removedByText": false,
+      "resolvedBy": "A question that names the thing measured, such as the pass rate on new features."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "The weights of a model do not change between tasks, so its skill on an extension equals its skill on a first build.",
+      "assumptions": [
+        "The state of the existing code has no effect on the result."
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "The code that a model must extend is part of its input, and poor input code makes the next change harder.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "The model finds its own conventions in the code and has a working example to copy, so an extension is easier than an empty project.",
+      "assumptions": [
+        "The first version is correct and well organized."
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Generated first versions usually contain defects, and familiarity with the style does not remove them.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "Hidden defects and inconsistent structure build up with each round, so later features fail more often.",
+      "assumptions": [
+        "The first version has defects that affect later work."
+      ],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It agrees with the known effect of accumulated defects, and it allows for some models that did not fall.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "Long repeated work on generated code breaks at some point for every model.",
+      "assumptions": [
+        "One failure at any time counts as a failure of the model."
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Frontier models complete some extensions, so a total failure is too strong. The answer also does not fit a question about \"most models\".",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [
+    {
+      "word": "most",
+      "decidedBy": "The count of models that share one outcome.",
+      "isStated": true,
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "secondReadWords": [
+    "What happened to most models"
+  ],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "question",
+      "category": "comprehension",
+      "severity": "major",
+      "explanation": "\"What happened to most models?\" does not name what was measured. \"Degraded\" can refer to the model, to the app or to a test score, and the player reads the question again to find out.",
+      "recommendation": "Ask how the pass rate of most models changed against the pass rate for a new app."
+    },
+    {
+      "part": "answers",
+      "category": "consistent-style",
+      "severity": "minor",
+      "explanation": "The question already says \"most models\". \"Most improved\" and \"Most degraded\" repeat the word, and \"All failed\" contradicts it.",
+      "recommendation": "Use one form for each answer, such as \"It improved\", \"It fell\" and \"It did not change\"."
+    }
+  ],
+  "verdict": "reword"
+}

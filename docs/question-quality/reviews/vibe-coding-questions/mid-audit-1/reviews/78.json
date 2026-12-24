@@ -1,0 +1,93 @@
+{
+  "questionKey": "197i4Ivvqoty",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Students asked an AI assistant for help with bugs. Which piece of information was often absent from those requests?",
+  "inferredObjective": "The player knows that a useful debugging request must say what the code is supposed to do.",
+  "givenInformation": [
+    "An AI teaching assistant logged more than 2,500 student questions in 2023.",
+    "Many of the questions were about debugging."
+  ],
+  "explanationOnly": [
+    "The count of 2,500 questions",
+    "The year 2023"
+  ],
+  "selectedAnswer": "D",
+  "selectedReason": "A helper needs the expected result to see what is wrong. Beginners often paste code or an error and do not say what they wanted.",
+  "confidence": 0.99,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    {
+      "text": "The question looks for missing information that matters for debugging, not for any absent text.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "Any item that was literally absent counts, and a greeting or an ID was surely absent from most requests.",
+      "answer": "C",
+      "removedByText": false,
+      "resolvedBy": "A question that asks for the missing information that the assistant needed"
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "Students of one course have no reason to type its code, so it was probably absent.",
+      "assumptions": ["Any absent item counts"],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "The course code has no part in debugging, so an analysis does not report its absence.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "The tool knows the login, so students did not type an ID.",
+      "assumptions": ["Any absent item counts"],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "An ID does not help to find a bug, and its absence is not a finding.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "People write to a tool in short commands and skip a greeting.",
+      "assumptions": ["Any absent item counts"],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "It is probably true as a literal fact, but it says nothing about the quality of a debugging request.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "Without the expected result, neither a person nor a model can tell a bug from a wanted effect.",
+      "assumptions": ["The analysis judged the content of the requests"],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It is the only item that a debugging request needs, and beginners often omit it.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "D",
+  "findings": [
+    {
+      "part": "answers",
+      "category": "distractor-quality",
+      "severity": "major",
+      "explanation": "'Course codes', 'Student IDs' and 'Polite greetings' have no relation to debugging. No person with some knowledge picks one of them.",
+      "recommendation": "Use other parts of a good bug report, such as the error message, the code or the steps already tried, and make sure that the source shows that students usually gave them."
+    },
+    {
+      "part": "question",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "'Leave out' is literally true for greetings and IDs also. The text does not say that the missing item was necessary for an answer.",
+      "recommendation": "Ask which necessary information was missing."
+    }
+  ],
+  "verdict": "reword"
+}

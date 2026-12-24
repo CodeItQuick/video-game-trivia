@@ -1,0 +1,35 @@
+{
+  "questionKey": "LL0F44fY0dWP",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Developers used AI chat in the editor, and their chat records are public. Where did they turn when they needed to understand code?",
+  "inferredObjective": "The player knows that developers delegate comprehension of code, and not only its production, to the assistant.",
+  "givenInformation": ["Developers used the chat of Cursor and GitHub Copilot in the editor.", "They committed the chat sessions to public repositories."],
+  "explanationOnly": ["That the sessions were committed to public repositories", "The product names"],
+  "selectedAnswer": "A",
+  "selectedReason": "The only evidence is the chat with the assistant, so the sessions can show that developers asked the assistant to explain code.",
+  "confidence": 0.94,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "The finding comes from the committed chat sessions.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The developers asked for explanations in the chat, and not only for edits.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The question asks for a surprise: the developers used AI to write code but relied on people to understand it.", "answer": "D", "removedByText": false, "resolvedBy": "A statement that the chat sessions are the evidence, for example 'In those sessions, ...' at the start of the question." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The assistant is open in the editor and has the code as context, so a question about the code goes there first.", "assumptions": ["Explanation requests appear in the sessions."], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only source of help that the scenario contains and that a chat record can show.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Comments stay beside the code and state the intent of its author.", "assumptions": ["The code has good comments."], "contradictsScenario": false, "standing": "wrong", "reason": "A chat record does not show that a person read a comment, and 'Who' does not fit a comment.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Careful developers check the documentation of a library when generated code uses it.", "assumptions": ["The difficult part is an external library."], "contradictsScenario": false, "standing": "wrong", "reason": "Official documentation does not explain the code of the project itself, and the setup does not mention it.", "resolvedBy": "" },
+    { "answer": "D", "argument": "A teammate knows the history of the code, and a repository often has more than one contributor.", "assumptions": ["The developers worked in teams and the study observed their conversations."], "contradictsScenario": false, "standing": "edge-case", "reason": "It needs evidence from outside the chat sessions, and the scenario suggests none.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    { "part": "question", "category": "comprehension", "severity": "minor", "explanation": "'Who did they rely on' does not say that the sessions are the evidence. A player can read it as a question about habits outside the chat, where 'Teammates' is possible.", "recommendation": "Start the question with 'In those sessions'." },
+    { "part": "answers", "category": "guess-resistance", "severity": "minor", "explanation": "The setup is only about chat with an AI assistant, and the answer 'AI assistant' repeats that subject. A reader with no software knowledge finds it.", "recommendation": "Ask what the developers handed to the assistant in the sessions besides code edits." },
+    { "part": "answers", "category": "consistent-style", "severity": "minor", "explanation": "'Who' fits 'Teammates' and loosely fits 'AI assistant', but it does not fit 'Code comments' or 'Official docs'.", "recommendation": "Change 'Who' to 'What'." }
+  ],
+  "verdict": "reword"
+}

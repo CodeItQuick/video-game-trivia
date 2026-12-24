@@ -1,0 +1,98 @@
+{
+  "questionKey": "YZMzogOmrI0e",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Product teams make front-end prototypes with AI. After the first usable version, what holds them back the most?",
+  "inferredObjective": "The player knows that a generated front end is quick to make, and that the connection to real services and data is the hard part of the step to a product.",
+  "givenInformation": [
+    "The teams are product teams.",
+    "They vibe code front-end prototypes.",
+    "They described what blocks them after the minimum viable product."
+  ],
+  "explanationOnly": [],
+  "selectedAnswer": "B",
+  "selectedReason": "A front-end prototype usually runs on mock data. To go further it needs real data, authentication and services, and that work depends on systems that the prompt does not show.",
+  "confidence": 0.96,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    {
+      "text": "The prototypes contain only the front end.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "A product needs real data and services behind its screens.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "As the prototype grows, the context no longer fits in a prompt and the output gets worse.",
+      "assumptions": ["The teams paste the full project into each prompt."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Tools for this work read the project files themselves, so the length of a prompt is not the thing that stops a team.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "The screens exist, but nothing real is behind them, and each connection needs access, contracts and security work.",
+      "assumptions": ["The product uses existing services or needs new ones."],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It is the part that a front-end prototype lacks by definition.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "Generated screens look alike, and a design team spends a long time on the last details.",
+      "assumptions": ["The brand demands a high level of finish before release."],
+      "contradictsScenario": false,
+      "standing": "edge-case",
+      "reason": "It slows some teams, but a prototype with rough styling can still operate, and one without services cannot.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "When a build is cheap, the scarce thing is a good idea of what to build next.",
+      "assumptions": ["The team has no feedback from the first version."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "A team that has a first version already has an idea and usually a list of requests.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [
+    {
+      "word": "main",
+      "decidedBy": "How often or how strongly the teams named a blocker. The text does not say which.",
+      "isStated": false,
+      "changesAnswer": false,
+      "resolvedBy": "A phrase such as 'the blocker that most teams named'."
+    }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "answers",
+      "category": "distractor-quality",
+      "severity": "major",
+      "explanation": "The setup says 'front-end prototypes', so 'Backend integration' is the obvious missing half. 'Prompt length' and 'Idea generation' do not stop a team that already has a working first version. Only 'Visual polish' can tempt a person with some knowledge.",
+      "recommendation": "Use blockers that occur at this stage, for example design system consistency or handover of the code to engineers, and make sure that the setup gives a fact that ranks them below integration."
+    },
+    {
+      "part": "question",
+      "category": "sufficient-information",
+      "severity": "minor",
+      "explanation": "'main bottleneck' does not say if it is the blocker that most teams named or the one that cost the most time. The answer stays the same with the present options.",
+      "recommendation": "Write 'the blocker that they named most often' if that is what the source counted."
+    }
+  ],
+  "verdict": "reword"
+}

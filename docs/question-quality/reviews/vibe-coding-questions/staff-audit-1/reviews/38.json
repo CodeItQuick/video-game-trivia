@@ -1,0 +1,37 @@
+{
+  "questionKey": "2Iie4fowx9QG",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Three small models wrote 450 scripts and most of them ran. What share of those gave a wrong result with no error?",
+  "inferredObjective": "The player knows that a script that runs is not proof of a correct result, and has a sense of how often that happens.",
+  "givenInformation": ["Three named models wrote 450 scripts.", "About 85 percent of the scripts ran.", "The question covers only the scripts that ran."],
+  "explanationOnly": ["The names of the three models.", "The year 2026.", "The count of 450 scripts."],
+  "selectedAnswer": "B",
+  "selectedReason": "Small models often write code that runs but misses the logic of the task. A large minority is more credible than nearly all or nearly none.",
+  "confidence": 0.82,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    { "text": "The scripts did a task that is hard enough for frequent logic errors.", "kind": "missing", "changesAnswer": true, "resolvedBy": "The kind of task that the scripts did." },
+    { "text": "\"Failed silently\" means a wrong result with no error message.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The scripts were short, routine utilities, where a script that runs is nearly always correct.", "answer": "C", "removedByText": false, "resolvedBy": "The kind of task that the scripts did." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "In a specialist domain, small models can miss the method in most scripts.", "assumptions": ["The task is far beyond the models."], "contradictsScenario": false, "standing": "edge-case", "reason": "It needs an extreme task, and the setup does not describe one.", "resolvedBy": "" },
+    { "answer": "B", "argument": "A run rate and a correctness rate are different measures, and for small models the gap between them is large.", "assumptions": ["The scripts have real domain logic."], "contradictsScenario": false, "standing": "defensible", "reason": "It agrees with the common gap between code that executes and code that is correct.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Simple scripts either crash or work, so the 15 percent that crashed holds most of the failures.", "assumptions": ["The scripts are simple."], "contradictsScenario": false, "standing": "edge-case", "reason": "It holds for trivial scripts only, and the text does not say that these are trivial.", "resolvedBy": "" },
+    { "answer": "D", "argument": "A run without error filters out bad code.", "assumptions": ["Errors always raise an exception."], "contradictsScenario": false, "standing": "wrong", "reason": "Logic errors do not raise an exception.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [
+    { "word": "how many", "decidedBy": "The share of the scripts that ran and gave a wrong result.", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    { "part": "setup", "category": "sufficient-information", "severity": "major", "explanation": "The setup says \"wrote 450 scripts\" and does not say what the scripts did. The rate of silent failure depends on the task, and for routine utilities \"About 5 percent\" is credible.", "recommendation": "Name the task of the scripts in the setup." },
+    { "part": "answers", "category": "guess-resistance", "severity": "minor", "explanation": "\"About 5 percent\" and \"Almost none\" describe nearly the same amount, so a player can discount both.", "recommendation": "Replace \"Almost none\" with a separate value, such as \"About 20 percent\", and give all the answers as percentages." },
+    { "part": "setup", "category": "brevity", "severity": "minor", "explanation": "The three model names take most of the setup, and the answer needs only the fact that they are small models.", "recommendation": "Write \"three small LLMs\" and move the names to the explanation." }
+  ],
+  "verdict": "reword"
+}

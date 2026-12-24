@@ -1,0 +1,39 @@
+{
+  "questionKey": "mdJuvEhjN2PA",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A benchmark has an automatic judge for generated web apps. How often did that judge reach the same verdict as human experts?",
+  "inferredObjective": "The player recalls the agreement rate of one evaluator. At most, the player knows that an automatic judge can match experts.",
+  "givenInformation": ["The benchmark is from 2026.", "It built its own evaluator.", "The evaluator judges whether generated web apps work.", "The authors compared it with human experts."],
+  "explanationOnly": ["The year 2026."],
+  "selectedAnswer": "D",
+  "selectedReason": "Authors who publish a benchmark on top of their own evaluator normally do so after it shows high agreement with experts.",
+  "confidence": 0.83,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    { "text": "Authors publish an evaluator only when it agrees well with experts.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The evaluator runs the app and tests its functions, and does not judge from the code or a screenshot.", "kind": "missing", "changesAnswer": true, "resolvedBy": "How the evaluator judges an app." },
+    { "text": "Agreement is the share of equal verdicts, not a coefficient corrected for chance.", "kind": "missing", "changesAnswer": true, "resolvedBy": "The measure of agreement." }
+  ],
+  "otherReadings": [
+    { "reading": "The setup hints at a warning that automatic judges are unreliable, so the agreement is mediocre.", "answer": "C", "removedByText": false, "resolvedBy": "How the evaluator judges an app and the measure of agreement." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Interactive behavior is hard to judge automatically, so the evaluator misses most of what the experts see.", "assumptions": ["The evaluator does not operate the app."], "contradictsScenario": false, "standing": "wrong", "reason": "For a works or does not work verdict, this is worse than chance, and no author builds a benchmark on it.", "resolvedBy": "" },
+    { "answer": "B", "argument": "The evaluator accepts apps that render, and experts reject them after use.", "assumptions": ["Nearly all apps render and fail in use."], "contradictsScenario": false, "standing": "wrong", "reason": "Near-total disagreement makes the evaluator useless, and the benchmark depends on it.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Model judges are known to be inconsistent, and a chance-corrected coefficient near 0.5 is common.", "assumptions": ["The evaluator is a simple model judge, or the measure is a coefficient."], "contradictsScenario": false, "standing": "edge-case", "reason": "It needs a weak evaluator that the authors still published as the base of their benchmark.", "resolvedBy": "The measure of agreement and the design of the evaluator." },
+    { "answer": "D", "argument": "Whether an app works is a concrete verdict, and a purpose-built evaluator that is checked against experts can reach high agreement.", "assumptions": ["The evaluator tests the app in use."], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only level that justifies use of the evaluator in the benchmark.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [
+    { "word": "closely", "decidedBy": "The rate or coefficient of agreement with the experts, which the text does not name.", "isStated": false, "changesAnswer": true, "resolvedBy": "The measure of agreement." }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    { "part": "question", "category": "sufficient-information", "severity": "major", "explanation": "The text does not say how the evaluator judges an app or what \"how closely\" measures. A weak model judge or a chance-corrected coefficient makes \"About half\" reasonable, so the player must guess.", "recommendation": "State that the evaluator operates the app and that agreement is the share of equal verdicts." },
+    { "part": "question", "category": "practical-relevance", "severity": "major", "explanation": "The question asks for the agreement rate of one unnamed evaluator. The player reaches it by recall, or by a guess about what authors publish, and no decision at work follows from it.", "recommendation": "Replace the question with one about a decision, such as what to check before a team trusts an automatic judge." },
+    { "part": "answers", "category": "distractor-quality", "severity": "major", "explanation": "\"Under a third\" and \"Almost never\" are both worse than chance for a verdict on whether an app works, so a player with some knowledge drops them. Only \"About half\" competes.", "recommendation": "Use levels that an evaluator can plausibly reach." },
+    { "part": "answers", "category": "guess-resistance", "severity": "minor", "explanation": "The ranges overlap: \"Almost never\" is also \"Under a third\".", "recommendation": "Make the ranges exclude each other." }
+  ],
+  "verdict": "replace"
+}

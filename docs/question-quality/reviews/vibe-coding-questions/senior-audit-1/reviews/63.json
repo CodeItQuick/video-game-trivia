@@ -1,0 +1,47 @@
+{
+  "questionKey": "oUIFB1rsmzjz",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A non-programmer has a generated site and wants to customize it. The question asks what an unnamed 2025 study of novices says will happen.",
+  "inferredObjective": "The player knows that full-site generators help a novice at the start and become a problem when the novice needs custom changes.",
+  "givenInformation": ["The owner has no coding background.", "An AI full-site generator made the site.", "The owner now wants custom changes.", "A 2025 study of novices makes a prediction."],
+  "explanationOnly": ["The year of the study."],
+  "selectedAnswer": "B",
+  "selectedReason": "A person who cannot read the generated code cannot direct or repair custom changes, so the changes break more often than the first generation did.",
+  "confidence": 0.9,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "The owner cannot read or repair the generated code.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The comparison is between custom changes and the first generation of the site.", "kind": "missing", "changesAnswer": true, "resolvedBy": "The baseline of the study: the first build, another type of tool, or novices without AI." },
+    { "text": "A failure is a change request that the tool does not complete correctly.", "kind": "missing", "changesAnswer": false, "resolvedBy": "What the study counted as a failure." }
+  ],
+  "otherReadings": [
+    { "reading": "The study compares novices who use a full-site generator with novices who use another tool or no AI.", "answer": "D", "removedByText": false, "resolvedBy": "State what the failures are compared with." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The generator hosts the site and accepts plain-language edits, so the owner has little to maintain.", "assumptions": ["The custom changes stay inside what the generator supports."], "contradictsScenario": false, "standing": "edge-case", "reason": "Small text edits can go this way, but \"custom changes\" suggests work outside the defaults.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Custom requests leave the common patterns, and the owner cannot diagnose what breaks.", "assumptions": ["The baseline is the first generation."], "contradictsScenario": false, "standing": "defensible", "reason": "No coding background together with custom changes makes breakage the expected result.", "resolvedBy": "" },
+    { "answer": "C", "argument": "The same tool and the same person continue, so the success rate can stay the same.", "assumptions": ["Custom changes are as easy as the first generation."], "contradictsScenario": false, "standing": "wrong", "reason": "An edit of existing code to a specific wish is harder than a free first version.", "resolvedBy": "" },
+    { "answer": "D", "argument": "A complete generator handles structure and hosting, so a novice breaks less than with a code assistant.", "assumptions": ["The study compares types of tool."], "contradictsScenario": false, "standing": "edge-case", "reason": "It needs a comparison of tools that the setup does not mention. The scenario points to a change of phase.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "secondReadWords": ["the 2025 novice study", "failures"],
+  "answerShownByForm": "B",
+  "findings": [
+    {
+      "part": "question",
+      "category": "sufficient-information",
+      "severity": "major",
+      "explanation": "\"The 2025 novice study\" is not identified, and \"More failures\" and \"Fewer failures\" have no baseline. If the study compared tools and not phases, \"Fewer failures\" is a reasonable answer.",
+      "recommendation": "Say in the setup what the study compared, for example custom changes against the first generated version, and what it counted as a failure."
+    },
+    {
+      "part": "answers",
+      "category": "guess-resistance",
+      "severity": "major",
+      "explanation": "\"Easy upkeep\", \"Steady results\" and \"Fewer failures\" all promise a good or unchanged result. \"More failures\" is the only bad one, so it stands out.",
+      "recommendation": "Replace two of the good results with other specific problems that a novice can meet."
+    }
+  ],
+  "verdict": "reword"
+}

@@ -1,0 +1,37 @@
+{
+  "questionKey": "mrjzCBaEpfst",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Three coding agents built 300 apps in three languages. When each app was started in a clean environment, which language had the lowest share of apps that worked without a repair?",
+  "inferredObjective": "The player knows which language ecosystem makes agent-generated projects hardest to reproduce from their declared dependencies and build files.",
+  "givenInformation": ["Three coding agents generated the apps", "There were 300 apps", "The languages were Python, JavaScript and Java", "The apps ran in clean environments"],
+  "explanationOnly": ["The year 2026", "The number of agents", "The number of apps"],
+  "selectedAnswer": "A",
+  "selectedReason": "A Java app needs a correct build file, matching plugin and JDK versions, and a compile step before it starts. An agent has more places to make an error there than with a pip or npm install.",
+  "confidence": 0.86,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    { "text": "Java projects depend on a build file and a compile step that fail as a whole when one version is wrong.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The clean environment had only the dependencies that the agent declared, so an undeclared dependency or a wrong build file counted as a failure.", "kind": "missing", "changesAnswer": true, "resolvedBy": "A statement of what the clean environment contained and what counted as a successful run" }
+  ],
+  "otherReadings": [
+    { "reading": "The language with the fewest apps that ran, as a count and not as a share of its apps", "answer": "A", "removedByText": false, "resolvedBy": "The number of apps for each language, or the word 'share'" }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Maven and Gradle files need exact coordinates, plugin versions and a JDK level. One wrong entry stops the build, so nothing starts.", "assumptions": ["The run includes the build", "The agent's own build file is used"], "contradictsScenario": false, "standing": "defensible", "reason": "The extra build and compile steps give Java the most ways to fail before the first run.", "resolvedBy": "" },
+    { "answer": "B", "argument": "npm projects have many transitive packages, peer dependency conflicts and Node version limits, so a clean install often breaks.", "assumptions": ["npm conflicts stop more apps than Java build errors"], "contradictsScenario": false, "standing": "wrong", "reason": "npm records a package in package.json on install and tolerates many version mismatches, so it fails less than a strict Java build.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Python agents often import a package and forget it in requirements.txt, and a clean environment shows each such omission.", "assumptions": ["Undeclared imports are more common than broken Java builds"], "contradictsScenario": false, "standing": "wrong", "reason": "Python has no compile step, a large standard library and the strongest model training coverage, so its apps start more often.", "resolvedBy": "" },
+    { "answer": "D", "argument": "The same agents wrote all the apps, so their dependency errors can be spread evenly.", "assumptions": ["The ecosystem has no effect on the result"], "contradictsScenario": true, "standing": "wrong", "reason": "The question asks which language ran least often, so it presumes a difference, and the ecosystems differ in build complexity.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [
+    { "word": "least often", "decidedBy": "The share of the apps in each language that ran without a repair", "isStated": false, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    { "part": "setup", "category": "sufficient-information", "severity": "major", "explanation": "'Clean environments' does not say what the environment held. If a JDK, a build tool and common packages were present, the Java disadvantage shrinks, and undeclared Python or npm packages can decide the result. The player must guess this.", "recommendation": "Say that each environment had only the language toolchain and the dependencies that the agent declared." },
+    { "part": "question", "category": "practical-relevance", "severity": "minor", "explanation": "The question asks for the ranking in one experiment. Nobody in the setup must decide anything with it.", "recommendation": "Give the setup a decision, for example which generated projects need a clean-build check first." },
+    { "part": "answer D", "category": "consistent-style", "severity": "minor", "explanation": "'Equal everywhere' does not name a language, but the question asks 'Which language'. The grammar removes it at once.", "recommendation": "Make the question ask how the languages compared, or replace this answer with a language of the setup's list." }
+  ],
+  "verdict": "reword"
+}

@@ -1,0 +1,109 @@
+{
+  "questionKey": "u/z4Nfc7ye24",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Beginner computing students repaired bugs with different error explanations. One source of explanations led to quicker repairs than GPT-4. Whose explanations were they?",
+  "inferredObjective": "Knowledge that explanations written by experienced people can still help novices more than those of GPT-4.",
+  "givenInformation": [
+    "The study is from 2024",
+    "The participants were CS1 students",
+    "They fixed bugs with error explanations",
+    "One set of explanations gave faster repairs than GPT-4"
+  ],
+  "explanationOnly": [
+    "The year"
+  ],
+  "selectedAnswer": "D",
+  "selectedReason": "Explanations written by experts for a known bug are the most precise and short, and I recall that handwritten explanations won in such a study.",
+  "confidence": 0.95,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    {
+      "text": "The study compared GPT-4 with explanations that experts wrote by hand.",
+      "kind": "missing",
+      "changesAnswer": true,
+      "resolvedBy": "A list of the sources of explanations that the study compared"
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The sets include plain compiler output, and the surprise is that the ordinary message beat GPT-4.",
+      "answer": "C",
+      "removedByText": false,
+      "resolvedBy": "A statement that the winning set was written for the study, or that compiler messages were a separate condition"
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "A second pass by the model over its own text can produce a shorter and better explanation.",
+      "assumptions": ["The study had a self-revision condition"],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The set beat GPT-4, so GPT-4 itself cannot be the author of it.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "Peers recently made the same errors and explain them in words that a beginner understands.",
+      "assumptions": ["Peers wrote correct explanations for each bug"],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Explanations by beginners vary in accuracy, so expert text is a stronger candidate for the fastest repair.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "A compiler message is short and gives the line number, so a student acts on it without a long read.",
+      "assumptions": ["The bugs had clear messages", "Compiler output counts as an explanation"],
+      "contradictsScenario": false,
+      "standing": "edge-case",
+      "reason": "Compiler messages are known to be hard for beginners, and the word \"wrote\" fits people better than a tool.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "An expert knows the exact cause and the audience, and writes only what the student needs.",
+      "assumptions": ["The study included expert text"],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "Expert text is the usual benchmark for generated explanations and the most credible source to beat a strong model.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [
+    {
+      "word": "beat",
+      "decidedBy": "Repair speed",
+      "isStated": true,
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "secondReadWords": ["CS1", "one set beat GPT-4"],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "setup",
+      "category": "sufficient-information",
+      "severity": "major",
+      "explanation": "\"One set beat GPT-4\" does not say which sources were compared. A player who thinks that short compiler messages won has no fact that removes that view.",
+      "recommendation": "Name the conditions of the study, or say that the winning set was written by hand."
+    },
+    {
+      "part": "answer A",
+      "category": "distractor-quality",
+      "severity": "minor",
+      "explanation": "\"The model itself\" cannot beat GPT-4 if the model is GPT-4, so the setup removes this answer at once.",
+      "recommendation": "Use a different source, such as a smaller model."
+    },
+    {
+      "part": "setup",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "\"CS1\" is a term of computing education that many software people do not know.",
+      "recommendation": "Write \"first-course programming students\"."
+    }
+  ],
+  "verdict": "reword"
+}

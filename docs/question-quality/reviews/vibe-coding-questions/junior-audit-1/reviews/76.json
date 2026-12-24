@@ -1,0 +1,52 @@
+{
+  "questionKey": "brIb/8G48z93",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "What is the name of the class of models that can look at screenshots of web apps and report bugs?",
+  "inferredObjective": "The player can name the type of model that takes images and text as input.",
+  "givenInformation": ["The year is 2026.", "The models are mainstream.", "The models read screenshots.", "They looked for bugs in 102 web apps.", "An AI generated the web apps."],
+  "explanationOnly": ["The number of apps", "The year"],
+  "selectedAnswer": "C",
+  "selectedReason": "A model that reads a screenshot must process images, and the word \"vision\" in this answer says exactly that.",
+  "confidence": 0.99,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "The models take images as input.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "\"What kind\" asks if the models were commercial or open.", "answer": "C", "removedByText": true, "resolvedBy": "The four answers name input types and purposes only." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "A weather model finds patterns in image-like grids.", "assumptions": ["Pattern skill moves from maps to web pages."], "contradictsScenario": true, "standing": "wrong", "reason": "A weather model does not take a screenshot of an app and report faults in it.", "resolvedBy": "" },
+    { "answer": "B", "argument": "A chess engine searches many states, as a tester does.", "assumptions": ["A web app can be given as a game state."], "contradictsScenario": true, "standing": "wrong", "reason": "A chess engine takes board positions and has no image input.", "resolvedBy": "" },
+    { "answer": "C", "argument": "These models take a picture and a text instruction, and they answer in text.", "assumptions": [], "contradictsScenario": false, "standing": "defensible", "reason": "It is the standard name for models with the ability that the setup describes.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Some multimodal assistants handle speech and also images.", "assumptions": ["The speech model has image input too."], "contradictsScenario": true, "standing": "wrong", "reason": "A speech model processes audio, and the setup names screenshots.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "question",
+      "category": "practical-relevance",
+      "severity": "major",
+      "explanation": "The setup says that the models \"read screenshots\", and the question asks for the name of that ability. No decision about bug detection depends on the name.",
+      "recommendation": "Ask how far a developer can trust these models to find bugs, and give the result of the test in the setup."
+    },
+    {
+      "part": "answers",
+      "category": "distractor-quality",
+      "severity": "major",
+      "explanation": "\"Weather models\" and \"Chess engines\" are from other subjects, and \"Speech models\" do not fit \"screenshots\". Nobody picks them after the setup.",
+      "recommendation": "Use classes from the same field, such as text-only code models or image generators."
+    },
+    {
+      "part": "setup",
+      "category": "guess-resistance",
+      "severity": "minor",
+      "explanation": "\"Read screenshots\" has the same meaning as \"Vision\", so the text gives the answer to a person with no software knowledge.",
+      "recommendation": "Do not ask for the type of the model when the setup describes its input."
+    }
+  ],
+  "verdict": "replace"
+}

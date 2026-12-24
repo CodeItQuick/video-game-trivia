@@ -1,0 +1,100 @@
+{
+  "questionKey": "DCuPcsoHeuMO",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "AI tools built websites that needed working data handling. Which shortcoming was easy to miss because the sites looked impressive?",
+  "inferredObjective": "The player knows that a polished generated site can lack a working back end, and that a check of the data flow matters more than the look.",
+  "givenInformation": [
+    "The builders were agents and six app builder platforms.",
+    "The websites had to store and process data.",
+    "The sites had fancy visual effects that hid something."
+  ],
+  "explanationOnly": [
+    "The year 2026.",
+    "The number of platforms."
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "The sites had to store data, and a site can look complete while its forms save nothing. It is also the only answer that names a shortcoming.",
+  "confidence": 0.98,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    {
+      "text": "Data storage was a requirement of the websites.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "Generated sites can show data on the screen without a real store behind it.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "Animations and polished pages give the impression of a finished product, while the entered data disappears after a reload.",
+      "assumptions": ["The evaluators looked behind the interface."],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It is a failure of the stated requirement, and the look of the site does not reveal it.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "Builders often add functions that nobody asked for, and a busy page makes these hard to notice.",
+      "assumptions": ["The extra functions were a problem in the evaluation."],
+      "contradictsScenario": false,
+      "standing": "edge-case",
+      "reason": "Unrequested functions do occur, but the setup points to storage and processing, and extra functions are normally visible.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "A viewer sees the effects and never learns that the code has good tests.",
+      "assumptions": ["The tools wrote complete tests."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Tests are never visible in a page, so effects do not hide them, and complete tests are not usual in generated sites.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "Heavy effects cover the fact that the page below them is quick.",
+      "assumptions": ["The base page was fast."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Effects make a page slower, and a hidden advantage is not a thing that an evaluation warns about.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "A",
+  "findings": [
+    {
+      "part": "answers",
+      "category": "distractor-quality",
+      "severity": "major",
+      "explanation": "'Full test coverage' and 'Faster loading' are advantages, and visual effects do not hide an advantage. The setup also says that the sites 'had to store and process data', which points to 'Absent data storage'. At most 'Extra features' can tempt a player.",
+      "recommendation": "Use other hidden shortcomings, for example a missing access check or a slow query, and add a fact to the setup that removes them, such as data that is gone after a reload."
+    },
+    {
+      "part": "answers",
+      "category": "guess-resistance",
+      "severity": "major",
+      "explanation": "Answer A is the only one with a negative word, 'Absent'. The other three name something present or good. A player who knows that something was hidden picks the only defect.",
+      "recommendation": "Write all four answers as defects."
+    },
+    {
+      "part": "question",
+      "category": "practical-relevance",
+      "severity": "minor",
+      "explanation": "'What did fancy visual effects tend to hide?' asks for the remark of an evaluation. The useful skill is the check that reveals the defect.",
+      "recommendation": "Ask what to test first in a polished generated site that must keep data."
+    }
+  ],
+  "verdict": "reword"
+}

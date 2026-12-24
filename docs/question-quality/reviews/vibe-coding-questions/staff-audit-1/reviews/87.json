@@ -1,0 +1,59 @@
+{
+  "questionKey": "eyEc7tUB7uXs",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "An agent built a financial spreadsheet in which each calculation feeds the next. How does the analyst treat it before use?",
+  "inferredObjective": "The player knows that an error early in a calculation chain spreads to later results, so each step needs a check.",
+  "givenInformation": [
+    "An agent built the finance spreadsheet model.",
+    "The model has many chained calculations.",
+    "An analyst receives it."
+  ],
+  "explanationOnly": [
+    "The rate at which agents fail on long calculation chains"
+  ],
+  "selectedAnswer": "D",
+  "selectedReason": "In a chain, one wrong formula corrupts each result after it, and the final figure can still look normal. A check of each step finds the source.",
+  "confidence": 0.99,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "Link means a step in the calculation chain and not a hyperlink or a link to another workbook.", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" },
+    { "text": "The agent can make errors.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "Each link means the external references between workbooks.", "answer": "D", "removedByText": false, "resolvedBy": "The words calculation step in place of link" }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "A review of a large model costs much time, and the agent can be as accurate as a colleague.", "assumptions": ["The agent makes almost no errors"], "contradictsScenario": false, "standing": "wrong", "reason": "Financial figures drive decisions, and an unreviewed chain hides its errors.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Extra calculations can act as cross-checks on totals.", "assumptions": ["The new chains are independent controls"], "contradictsScenario": false, "standing": "wrong", "reason": "The answer says more chains and not controls. More steps add more places for errors.", "resolvedBy": "" },
+    { "answer": "C", "argument": "A run with known inputs shows quickly if the output is reasonable.", "assumptions": ["Someone compares the output with known values"], "contradictsScenario": true, "standing": "wrong", "reason": "\"Unchecked\" excludes that comparison.", "resolvedBy": "" },
+    { "answer": "D", "argument": "A step-by-step check finds the first wrong formula before its error spreads.", "assumptions": ["The analyst has time for the check"], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only answer that verifies the model at all.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "secondReadWords": ["Check each link"],
+  "answerShownByForm": "D",
+  "findings": [
+    {
+      "part": "answers",
+      "category": "distractor-quality",
+      "severity": "major",
+      "explanation": "\"Skip the review\" and \"Run it unchecked\" say the same careless thing, and \"Add more chains\" makes the problem worse. No person with some knowledge picks one of them.",
+      "recommendation": "Use partial checks that analysts really do, such as a check of the final total only, or a request that the agent confirm its own work."
+    },
+    {
+      "part": "answers",
+      "category": "guess-resistance",
+      "severity": "major",
+      "explanation": "With the question covered, D is the only responsible action in the set. The other answers announce their own fault with \"Skip\" and \"unchecked\".",
+      "recommendation": "Write each wrong answer as a kind of check, so that the player must decide which check is sufficient."
+    },
+    {
+      "part": "answer D",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "\"link\" in a spreadsheet often means a reference to another file or a hyperlink. Here it means a step of the chain.",
+      "recommendation": "Write \"Check each calculation step\"."
+    }
+  ],
+  "verdict": "reword"
+}

@@ -1,0 +1,99 @@
+{
+  "questionKey": "xoOvzzqpBPXf",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Business staff looked for errors in data analyses that an AI made, after a warning that such errors are common. The question asks how successful the search was.",
+  "inferredObjective": "The player knows that a warning alone does not make a non-specialist able to find errors in AI output.",
+  "givenInformation": [
+    "The reviewers worked in marketing and sales.",
+    "They checked data analyses from an AI.",
+    "They knew that the AI often errs.",
+    "Their task was to find mistakes."
+  ],
+  "explanationOnly": [],
+  "selectedAnswer": "D",
+  "selectedReason": "To find an error in an analysis, a person needs skill in data analysis. A warning adds attention but not skill, so important errors stay hidden.",
+  "confidence": 0.95,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    {
+      "text": "Most marketing and sales staff have no deep training in data analysis.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The analyses contained serious mistakes.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "Staff know the business numbers, so they notice a small value that looks strange, and they accept the overall method without a check.",
+      "assumptions": [
+        "The large errors were in the method, and the small ones were in familiar numbers."
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Subtle errors are by definition harder to see. A group that finds only those and no obvious ones is not a normal result.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "People who hear that the AI often errs lose trust in it and mark every doubtful item.",
+      "assumptions": [
+        "The warning has a stronger effect than the convincing look of the output."
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Fluent and well-presented output usually gets too much trust, also after a warning.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "The staff had a warning, a clear task and knowledge of their own business area, which are good conditions for a review.",
+      "assumptions": [
+        "Attention is the only thing that a reviewer needs."
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Errors in joins, filters and statistics need analysis skill that this group does not usually have.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "The errors that matter most sit in the logic of the analysis, and a reader without that skill sees a plausible chart and accepts it.",
+      "assumptions": [
+        "The reviewers did not have strong analysis skill."
+      ],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It is the result that the roles of the reviewers predict, and it agrees with known over-trust in fluent output.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "setup",
+      "category": "guess-resistance",
+      "severity": "minor",
+      "explanation": "The setup lists each reason for success (\"were told the AI often errs, and were asked to find mistakes\"). A careful reader then expects the surprising failure and picks D without knowledge of review work.",
+      "recommendation": "Ask which addition helps such reviewers most, so that the player must use the idea."
+    },
+    {
+      "part": "answer A",
+      "category": "distractor-quality",
+      "severity": "minor",
+      "explanation": "\"Only subtle ones\" is not credible, because a person who finds subtle mistakes also finds obvious ones. Answers B and C stay as possible wrong choices.",
+      "recommendation": "Change it to \"Only obvious ones\" only if the critical flaws in D are then clearly separate. If not, use \"Found most of them\"."
+    }
+  ],
+  "verdict": "keep"
+}

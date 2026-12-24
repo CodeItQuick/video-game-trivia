@@ -1,0 +1,98 @@
+{
+  "questionKey": "PWHNu/ywuz7c",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Beginner students got incorrect generated code, and the cause was their own unclear prompt. What did they normally do next?",
+  "inferredObjective": "The player knows how beginners act on a bug that starts in the prompt: whether they repair the prompt or the code.",
+  "givenInformation": [
+    "The students were in an introductory course.",
+    "The generated programs were wrong.",
+    "The misleading prompt of the student caused the error."
+  ],
+  "explanationOnly": [],
+  "selectedAnswer": "D",
+  "selectedReason": "The fault is in the prompt, and a new prompt costs a beginner less than a repair of code that the beginner does not fully understand.",
+  "confidence": 0.74,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    {
+      "text": "The students noticed that the prompt was the cause.",
+      "kind": "missing",
+      "changesAnswer": true,
+      "resolvedBy": "Whether the students knew the cause of the bug."
+    },
+    {
+      "text": "The course tool let the students change the prompt and also the code.",
+      "kind": "missing",
+      "changesAnswer": true,
+      "resolvedBy": "The actions that the tool permitted."
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The students did not see that their prompt was at fault, so they treated the bug as an ordinary code bug.",
+      "answer": "B",
+      "removedByText": false,
+      "resolvedBy": "A statement that the students knew, or did not know, the cause."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "Beginners lose confidence when code that they did not write fails.",
+      "assumptions": ["The task was optional or very hard."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Course work gives a reason to continue, and one more prompt is cheap.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "An introductory course teaches code, so a student who sees a wrong output goes to the code and patches it.",
+      "assumptions": ["The students did not trace the bug to the prompt."],
+      "contradictsScenario": false,
+      "standing": "edge-case",
+      "reason": "It holds if the cause was hidden from the students. The setup states the cause but not that they missed it.",
+      "resolvedBy": "What the students knew about the cause."
+    },
+    {
+      "answer": "C",
+      "argument": "A fresh chat removes the misleading context.",
+      "assumptions": ["The students knew that old context affects the model."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Beginners seldom know this technique, and a change to the present prompt is the smaller step.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "The prompt is the text that the student wrote and understands, and it is where the fault is.",
+      "assumptions": ["The tool permits a new prompt."],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It is the cheapest action for a beginner and it repairs the stated cause.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [
+    {
+      "word": "usually",
+      "decidedBy": "The most frequent response among the students.",
+      "isStated": true,
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "setup",
+      "category": "sufficient-information",
+      "severity": "major",
+      "explanation": "The setup says that the programs were wrong \"because their own prompt was misleading\", but not if the students knew this, or if they could change both the prompt and the code. Students who missed the cause would edit the code, and students who saw it would refine the prompt.",
+      "recommendation": "Add one fact: the students could change the prompt or the code, and they did or did not know which one was at fault."
+    }
+  ],
+  "verdict": "reword"
+}

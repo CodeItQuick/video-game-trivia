@@ -1,0 +1,101 @@
+{
+  "questionKey": "HJnKONRLiX1K",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Models did two jobs in a benchmark: add to an existing stable codebase, or create the same app from nothing. In which job did they score better?",
+  "inferredObjective": "The player knows whether a solid existing codebase helps a model or gets in its way, compared with a greenfield build.",
+  "givenInformation": [
+    "One job extends a stable reference codebase.",
+    "The other job builds the same app from zero.",
+    "One benchmark compared the two jobs."
+  ],
+  "explanationOnly": [
+    "The name of the benchmark and the scores.",
+    "How early mistakes compound when a model builds on its own code."
+  ],
+  "selectedAnswer": "D",
+  "selectedReason": "A stable reference gives the model working patterns and correct foundations. In a build from zero, the model depends on its own earlier code, so its errors compound.",
+  "confidence": 0.7,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    {
+      "text": "Both jobs were scored on the same features, so the score reflects the starting point and not the size of the job.",
+      "kind": "missing",
+      "changesAnswer": true,
+      "resolvedBy": "A statement of what was scored in each job, for example the same feature tests."
+    },
+    {
+      "text": "The reference codebase is clean and fits in the context that the model can use.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The comparison is greenfield work against work in existing code, where models are known to struggle with context and conventions.",
+      "answer": "A",
+      "removedByText": false,
+      "resolvedBy": "Say that both jobs add the same features and are scored by the same tests, and that the build from zero continues on the model's own code."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "Models shine at new prototypes. Existing repositories bring hidden conventions, dependencies and regressions, and benchmark scores on real repositories are often low.",
+      "assumptions": ["The existing codebase is hard to understand, or the greenfield result is judged loosely."],
+      "contradictsScenario": false,
+      "standing": "edge-case",
+      "reason": "It fits messy legacy code. The setup says the codebase is a stable reference, and the greenfield job must produce the same app.",
+      "resolvedBy": "What was scored in each job."
+    },
+    {
+      "answer": "B",
+      "argument": "The target app is the same, so the model needs the same skills and can reach the same score.",
+      "assumptions": ["The starting point has no effect."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Existing code changes both the context and the amount of work, so equal difficulty is unlikely.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "Models write some languages better than others, so the stack can decide which job goes well.",
+      "assumptions": ["The benchmark varied the language."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "The setup names no language variable. Language shifts the level of both scores rather than their order.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "The hard architectural choices are already made and correct, and the model can imitate the patterns around the change.",
+      "assumptions": ["The same features are scored in both jobs."],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "A stable base removes compounding errors, which are the main weakness of long builds from nothing.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [
+    {
+      "word": "better",
+      "decidedBy": "The benchmark score of each job. The text does not name the score.",
+      "isStated": false,
+      "changesAnswer": true,
+      "resolvedBy": "The measure, for example the share of feature tests that passed in each job."
+    }
+  ],
+  "secondReadWords": ["stable reference codebase"],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "setup",
+      "category": "sufficient-information",
+      "severity": "major",
+      "explanation": "'Handle better' has no measure, and the setup does not say if both jobs were scored on the same features. An experienced player knows that models do well on greenfield prototypes and badly in existing repositories, and can defend 'Building from zero'.",
+      "recommendation": "Add the measure to the setup, for example that both jobs added the same features and were scored by the same tests."
+    }
+  ],
+  "verdict": "reword"
+}

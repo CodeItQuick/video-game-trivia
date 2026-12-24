@@ -1,0 +1,63 @@
+{
+  "questionKey": "qiSnWP9yMbFm",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Nine code models got the same tasks with Chinese instructions. How much did the pass@1 score fall for the model that lost the least?",
+  "inferredObjective": "The player recalls a number from one paper. The useful idea behind it is that the prompt language changes the quality of generated code.",
+  "givenInformation": [
+    "The benchmark is from 2024.",
+    "Its coding instructions were translated into Chinese.",
+    "Nine models ran it again.",
+    "Each model had some loss in pass@1."
+  ],
+  "explanationOnly": [
+    "The number of models",
+    "The year of the benchmark"
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "I recall a paper on multilingual bias in code generation that reports a pass@1 drop of at least 13 percent for Chinese instructions. The value is also large enough to matter and small enough to be a minimum.",
+  "confidence": 0.87,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    { "text": "The benchmark is the one from the paper on multilingual bias in code generation.", "kind": "missing", "changesAnswer": true, "resolvedBy": "The name of the benchmark or paper" },
+    { "text": "The loss is relative to the English score and not a count of percentage points.", "kind": "missing", "changesAnswer": false, "resolvedBy": "The words relative loss or percentage points" }
+  ],
+  "otherReadings": [
+    { "reading": "The loss is an absolute fall in percentage points.", "answer": "A", "removedByText": false, "resolvedBy": "The unit of the loss" }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Models learn from mostly English data, so even the strongest one loses a noticeable share of its solutions.", "assumptions": ["The paper is the one that I recall"], "contradictsScenario": false, "standing": "defensible", "reason": "It agrees with the published lower bound of the drop.", "resolvedBy": "" },
+    { "answer": "B", "argument": "A minimum across nine models can be tiny, because a strong multilingual model can handle Chinese almost as well as English.", "assumptions": ["At least one tested model is strongly multilingual"], "contradictsScenario": false, "standing": "wrong", "reason": "The reported minimum is higher. Only knowledge of the paper shows this, because the argument itself is sound.", "resolvedBy": "" },
+    { "answer": "C", "argument": "A model with no Chinese training data can fail nearly all tasks.", "assumptions": ["All nine models lack Chinese data"], "contradictsScenario": false, "standing": "wrong", "reason": "A smallest loss of 90 percent means that every model collapses, and code models know some Chinese.", "resolvedBy": "" },
+    { "answer": "D", "argument": "A misread instruction makes the whole solution fail, so losses add up quickly.", "assumptions": ["Most translated tasks are misread"], "contradictsScenario": false, "standing": "wrong", "reason": "That is too large for the least affected of nine models.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [
+    { "word": "minimum", "decidedBy": "The smallest pass@1 loss across the nine models", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": ["minimum loss", "pass@1"],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "question",
+      "category": "practical-relevance",
+      "severity": "major",
+      "explanation": "\"What was the minimum loss in pass@1?\" asks for one number from one paper. A developer decides which language to prompt in, and that decision does not need the number.",
+      "recommendation": "Replace the question with one about the choice of prompt language when the generated code gets worse."
+    },
+    {
+      "part": "setup",
+      "category": "sufficient-information",
+      "severity": "blocker",
+      "explanation": "\"A 2024 benchmark\" does not say which one. A player who knows the subject can expect about 1 percent for the best multilingual model, and nothing in the text shows that this is wrong.",
+      "recommendation": "Name the benchmark in the setup."
+    },
+    {
+      "part": "question",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "\"pass@1\" has no definition, and \"loss\" does not say if it is relative or in percentage points.",
+      "recommendation": "Say \"the share of tasks solved on the first try\" and give the unit of the loss."
+    }
+  ],
+  "verdict": "replace"
+}

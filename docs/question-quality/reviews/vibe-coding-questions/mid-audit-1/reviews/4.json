@@ -1,0 +1,139 @@
+{
+  "questionKey": "2XPfSnEoSeLB",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Students could prompt an AI or change the code themselves. The question asks what their hand edits looked like on harder tasks, compared with easier tasks.",
+  "inferredObjective": "The player recalls one observation from a study of students. The skill behind it is not clear from the text.",
+  "givenInformation": [
+    "There were 355 students.",
+    "They solved programming tasks.",
+    "They mixed AI prompts with manual edits.",
+    "The tasks differed in difficulty."
+  ],
+  "explanationOnly": [
+    "The count of 355 students."
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "On a harder task the generated code is more often almost correct. Students then make many small corrections between prompts, because a full rewrite is beyond them.",
+  "confidence": 0.55,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    {
+      "text": "The students were able to read the generated code and correct parts of it on hard tasks.",
+      "kind": "missing",
+      "changesAnswer": true,
+      "resolvedBy": "The experience level of the students, such as first course or final year."
+    },
+    {
+      "text": "The study measured both the number and the size of the manual edits.",
+      "kind": "missing",
+      "changesAnswer": true,
+      "resolvedBy": "The measure of manual editing, such as edits per task and lines per edit."
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The question asks how much of the work was manual, against the part that was done with prompts.",
+      "answer": "D",
+      "removedByText": false,
+      "resolvedBy": "A statement of what changed: the share of manual work, or the count and size of the edits."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "When the AI fails at a hard task, the output is not usable, and the student writes the solution again by hand.",
+      "assumptions": [
+        "The students can solve the hard task without the AI."
+      ],
+      "contradictsScenario": false,
+      "standing": "edge-case",
+      "reason": "It fits skilled programmers. The setup describes students, and a hard task is where they need the AI most.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "Hard tasks need more repair cycles. Each cycle fixes one local error in code that is mostly correct, so the edits are many and small.",
+      "assumptions": [
+        "The students understand the code well enough to repair it."
+      ],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It follows from a longer repair cycle, and it agrees with the setup, where students mix the two methods.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "Each student has a personal habit for prompts and edits, and the habit does not depend on the task.",
+      "assumptions": [
+        "Habit is stronger than the need of the task."
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The question asks how the editing changed, so it already says that a change occurred.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "A hard task goes past what a student can fix by hand, so the student sends more prompts and touches the code less.",
+      "assumptions": [
+        "The students are beginners who depend on the AI when they do not understand the code."
+      ],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "Dependence on the AI at higher difficulty is a known pattern for beginners, and no fact in the setup excludes it.",
+      "resolvedBy": "The level of the students and the measured count of manual edits on hard tasks."
+    }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [
+    {
+      "word": "harder",
+      "decidedBy": "The difficulty of the tasks in the study.",
+      "isStated": false,
+      "changesAnswer": false,
+      "resolvedBy": "How the study ranked the tasks by difficulty."
+    }
+  ],
+  "secondReadWords": [
+    "Frequent, small"
+  ],
+  "answerShownByForm": "B",
+  "findings": [
+    {
+      "part": "question",
+      "category": "one-defensible-answer",
+      "severity": "blocker",
+      "explanation": "\"Frequent, small\" and \"Became rarer\" are both sound predictions for students. One follows from more repair cycles, and the other follows from more dependence on the AI. Only the result of the study separates them.",
+      "recommendation": "Give the observed result in the setup, and ask what it means for the work with an AI."
+    },
+    {
+      "part": "setup",
+      "category": "sufficient-information",
+      "severity": "major",
+      "explanation": "The setup does not give the experience of the \"355 students\" or the measure of \"manual editing\". Each of these facts can change the answer.",
+      "recommendation": "Add the level of the students and what the study counted."
+    },
+    {
+      "part": "question",
+      "category": "practical-relevance",
+      "severity": "minor",
+      "explanation": "The question asks what a group of students did in one study. It does not ask what a developer must do when a task is hard.",
+      "recommendation": "Ask for the choice between a prompt and a manual edit in a concrete situation."
+    },
+    {
+      "part": "answers",
+      "category": "guess-resistance",
+      "severity": "major",
+      "explanation": "\"Frequent, small\" is the only answer with two precise attributes, which looks like a reported result. The others are general directions or an extreme.",
+      "recommendation": "Give each answer both a count and a size, such as \"Fewer, larger edits\"."
+    },
+    {
+      "part": "answers",
+      "category": "consistent-style",
+      "severity": "minor",
+      "explanation": "The set mixes a noun (\"Full rewrites\"), two adjectives (\"Frequent, small\") and two verbs (\"Stayed the same\", \"Became rarer\"). Only the verbs fit the question \"How did it change\".",
+      "recommendation": "Write all four answers as a change, such as \"Became frequent and small\"."
+    }
+  ],
+  "verdict": "replace"
+}

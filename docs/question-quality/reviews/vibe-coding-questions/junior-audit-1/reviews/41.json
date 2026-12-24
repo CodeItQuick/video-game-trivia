@@ -1,0 +1,41 @@
+{
+  "questionKey": "uiKS8/kzRo5i",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "People who built apps by prompting an AI found that more prompts did not repair the broken apps. What kind of work did they have to return to?",
+  "inferredObjective": "The player knows that repair of AI-generated code often needs a person to work on the code by hand.",
+  "givenInformation": [
+    "The apps were vibe-coded and broken.",
+    "The builders tried to fix them.",
+    "Prompts alone were not sufficient."
+  ],
+  "explanationOnly": [],
+  "selectedAnswer": "C",
+  "selectedReason": "The app is broken and prompts alone do not repair it. The remaining way to repair software is to change the code by hand.",
+  "confidence": 0.98,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "The faults of the apps are in the code.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "Prompts alone did not repair the apps.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "A generated app can look wrong, and a builder then returns to the layout.", "assumptions": ["The app is broken in its appearance only."], "contradictsScenario": false, "standing": "edge-case", "reason": "The setup speaks of broken apps in general, and nothing points to a visual fault.", "resolvedBy": "" },
+    { "answer": "B", "argument": "An app that fails can be the wrong product, so the builder asks users again.", "assumptions": ["Broken means that nobody wants the app."], "contradictsScenario": true, "standing": "wrong", "reason": "Research into a market does not repair a broken app.", "resolvedBy": "" },
+    { "answer": "C", "argument": "When the AI cannot repair its own output, a person must read, debug and edit the code.", "assumptions": ["The faults are in the code."], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only answer that repairs code without a prompt, and it is the direct opposite of prompting alone.", "resolvedBy": "" },
+    { "answer": "D", "argument": "A hard fault can need a discussion with colleagues.", "assumptions": ["The builders work in teams."], "contradictsScenario": false, "standing": "wrong", "reason": "The setup names no team, and a meeting does not change the code.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "answers",
+      "category": "distractor-quality",
+      "severity": "major",
+      "explanation": "\"Market research\", \"Team meetings\" and \"Visual design\" do not repair a broken app. A person with some knowledge drops all three at once, so no wrong answer competes with \"Manual programming\".",
+      "recommendation": "Replace at least two wrong answers with repair actions that a builder can try, such as a switch to a different model or a new generation of the app."
+    }
+  ],
+  "verdict": "reword"
+}

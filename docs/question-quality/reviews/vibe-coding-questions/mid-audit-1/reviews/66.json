@@ -1,0 +1,121 @@
+{
+  "questionKey": "RoBZZF2Ge+yp",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A benchmark asked models for Verilog designs in English and in other languages. The question asks which group of models had the larger drop in correct results when the request was not in English.",
+  "inferredObjective": "The player knows that open-source models lose more than commercial models when prompts are not in English, and can use this in the choice of a model.",
+  "givenInformation": [
+    "The benchmark is from 2026.",
+    "The tasks are hardware design requests for Verilog.",
+    "The requests were in English and in other languages."
+  ],
+  "explanationOnly": [
+    "Verilog as the target language",
+    "The year of the benchmark"
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "Commercial models generally have more multilingual training data and capacity. Open-source models, and specialized Verilog models in particular, have mostly English training data.",
+  "confidence": 0.84,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    {
+      "text": "The loss is the difference between the English result and the result in the other languages.",
+      "kind": "prior-knowledge",
+      "changesAnswer": false,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The benchmark compared open-source models as one group with commercial models as the other.",
+      "kind": "missing",
+      "changesAnswer": false,
+      "resolvedBy": "A statement in the setup that the benchmark tested open-source and commercial models."
+    },
+    {
+      "text": "Open-source models have weaker multilingual ability on average.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "'Lost the most accuracy' counts percentage points, and commercial models with higher English scores have more points to lose.",
+      "answer": "D",
+      "removedByText": false,
+      "resolvedBy": "The measure of the drop, in points or relative to the English score."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "Verilog training data has English comments and documentation for every model, so all models lose the same amount.",
+      "assumptions": ["The scarcity of Verilog data dominates the language skill."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "The models first have to understand the request, and that skill differs between the two groups.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "Current models translate well, so the language of the request has no effect on the design.",
+      "assumptions": ["The requests use common languages only."],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The question presupposes that some models lost accuracy.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "Smaller open models and Verilog fine-tunes see little text in other languages, so they misread the specification more often.",
+      "assumptions": ["The open models in the test were smaller or less multilingual."],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It agrees with the usual result of multilingual evaluations.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "Commercial models start from a higher English score, so the same relative loss costs them more points.",
+      "assumptions": ["The drop is in points, and the relative loss is equal in both groups."],
+      "contradictsScenario": false,
+      "standing": "edge-case",
+      "reason": "It needs a specific measure and equal multilingual skill, and the scenario suggests neither.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [
+    {
+      "word": "most",
+      "decidedBy": "The size of the drop from English to the other languages, in points or relative to the English score. The text does not say which one.",
+      "isStated": false,
+      "changesAnswer": true,
+      "resolvedBy": "The measure of the drop, or a statement that the result is the same with both measures."
+    }
+  ],
+  "secondReadWords": ["Both equally", "Neither group"],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "question",
+      "category": "sufficient-information",
+      "severity": "major",
+      "explanation": "'Lost the most accuracy' does not say if the drop is in points or relative to the English score. A strong model can lose more points and a smaller share, which moves the answer to 'Commercial models'.",
+      "recommendation": "State the measure, for example 'lost the largest share of their English accuracy'."
+    },
+    {
+      "part": "setup",
+      "category": "comprehension",
+      "severity": "major",
+      "explanation": "The text never mentions two groups of models. A player who reads 'Both equally' and 'Neither group' first does not know which groups they mean and must read the set again.",
+      "recommendation": "Say in the setup that the benchmark tested open-source and commercial models."
+    },
+    {
+      "part": "answer B",
+      "category": "distractor-quality",
+      "severity": "minor",
+      "explanation": "The question says that models lost accuracy, so 'Neither group' contradicts it.",
+      "recommendation": "Ask how the change of language affected the two groups, so that 'Neither group' becomes a possible result."
+    }
+  ],
+  "verdict": "reword"
+}

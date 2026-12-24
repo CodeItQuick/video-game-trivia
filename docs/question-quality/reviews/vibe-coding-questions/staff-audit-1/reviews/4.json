@@ -1,0 +1,122 @@
+{
+  "questionKey": "UYQ4j8LaFXMt",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "For 16 models, how closely did the habit to test their own app during generation go with the accuracy of the finished app, as a correlation coefficient?",
+  "inferredObjective": "The player recalls one coefficient from one benchmark. The idea behind it is that models that test their own work deliver better apps.",
+  "givenInformation": [
+    "The sample is 16 frontier models of 2026.",
+    "The two variables are self-testing during generation and end-to-end app accuracy."
+  ],
+  "explanationOnly": [
+    "The exact number of models."
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "Self-testing lets a model find and repair its faults, so a strong positive link is plausible. A benchmark also tends to report a correlation that is large. I recall a figure near 0.72 for such a result.",
+  "confidence": 0.94,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    {
+      "text": "The benchmark found a strong link and not a weak one.",
+      "kind": "missing",
+      "changesAnswer": true,
+      "resolvedBy": "The name of the benchmark, or its data for each model."
+    },
+    {
+      "text": "Self-testing was measured as the amount of browser or test use during generation.",
+      "kind": "missing",
+      "changesAnswer": true,
+      "resolvedBy": "The definition of self-testing that the benchmark logged."
+    },
+    {
+      "text": "A value of r near 1 is a strong positive link and a value near 0 is no link.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "Models can write shallow tests that pass on broken apps, so the amount of testing tells nothing about accuracy.",
+      "assumptions": [
+        "The self-tests were mostly shallow."
+      ],
+      "contradictsScenario": false,
+      "standing": "edge-case",
+      "reason": "It is possible, but feedback from a running app usually helps a model to correct faults.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "Models that run and check their app catch faults before delivery. Stronger models also test more, which raises the link further.",
+      "assumptions": [
+        "Self-testing varied enough across the models to show the link."
+      ],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "Two effects push the coefficient up, and it matches the result that I know.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "Many factors affect accuracy, so one habit explains only a small part of the difference between models.",
+      "assumptions": [
+        "Base ability of the model dominates and does not go with the testing habit."
+      ],
+      "contradictsScenario": false,
+      "standing": "edge-case",
+      "reason": "A modest link is a sound expectation without the data, but it assumes that ability and testing are separate.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "Weak models get stuck and test again and again, so more testing goes with worse apps.",
+      "assumptions": [
+        "The measure counts repeated tests after failure."
+      ],
+      "contradictsScenario": false,
+      "standing": "edge-case",
+      "reason": "It needs a particular measure of testing that the setup does not suggest.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [
+    {
+      "word": "How strong",
+      "decidedBy": "The value of the correlation coefficient r.",
+      "isStated": true,
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "secondReadWords": [
+    "correlated self-testing during generation with end-to-end app accuracy"
+  ],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "setup",
+      "category": "sufficient-information",
+      "severity": "blocker",
+      "explanation": "The setup gives no data and no definition of 'self-testing'. An expert who has not read this benchmark cannot separate 'r = 0.72' from 'r = 0.30'.",
+      "recommendation": "Give the coefficient in the setup, and ask what a team can conclude from it."
+    },
+    {
+      "part": "setup",
+      "category": "comprehension",
+      "severity": "major",
+      "explanation": "'correlated self-testing during generation with end-to-end app accuracy' packs two undefined measures into one phrase, and it needs a second read.",
+      "recommendation": "Say in plain words that the benchmark compared how much each model tested its own app with how well the finished app worked."
+    },
+    {
+      "part": "question",
+      "category": "practical-relevance",
+      "severity": "minor",
+      "explanation": "'How strong was the correlation?' asks for a number to recall. No work decision depends on the exact coefficient.",
+      "recommendation": "Ask about a decision that the link supports, such as whether to let an agent run its app before delivery."
+    }
+  ],
+  "verdict": "replace"
+}

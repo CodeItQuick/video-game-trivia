@@ -1,0 +1,45 @@
+{
+  "questionKey": "4VpaIS2Jvq3t",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Vibe coding is iterative. Which three activities repeat in every iteration?",
+  "inferredObjective": "The player can describe the basic cycle of vibe coding: get output, judge it, then ask for a change.",
+  "givenInformation": ["The evidence is recorded sessions", "Vibe coding runs as a loop", "It is not a single prompt"],
+  "explanationOnly": ["That the evidence came from recorded sessions"],
+  "selectedAnswer": "D",
+  "selectedReason": "It is the only sequence whose last step feeds the first one. The others end in a release, which does not happen on every pass.",
+  "confidence": 0.98,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "A pass is one round of prompt and response, not one whole release.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The loop is a release cycle, where each pass ends with a new version online.", "answer": "A", "removedByText": true, "resolvedBy": "The setup contrasts the loop with one prompt, so a pass is at the level of prompts." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Hosted tools deploy with one click, so a person can go from idea to code to a live page many times a day.", "assumptions": ["Every pass ends in a deployment"], "contradictsScenario": false, "standing": "wrong", "reason": "Most passes end with a look at the result and a new prompt. The sequence also omits any check.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Careful users write a plan and keep notes for the agent before they release.", "assumptions": ["Documentation is part of every pass"], "contradictsScenario": false, "standing": "wrong", "reason": "It has no step that produces or checks code, so it cannot describe a coding loop.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Some tools do give a usable page from a single request.", "assumptions": ["The first output is good enough"], "contradictsScenario": true, "standing": "wrong", "reason": "The setup says that the work is a loop 'rather than one prompt'.", "resolvedBy": "" },
+    { "answer": "D", "argument": "The tool writes code, the person runs it and looks, and the next prompt corrects it. Then the cycle starts again.", "assumptions": ["The person looks at each result"], "contradictsScenario": false, "standing": "defensible", "reason": "It is a true cycle at the level of prompts and matches normal use.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "answers",
+      "category": "distractor-quality",
+      "severity": "major",
+      "explanation": "At most one wrong answer survives the setup. 'Prompt once, publish' repeats what the setup denies with 'rather than one prompt'. 'Plan, document, ship' contains no code step. 'Design, code, deploy' is the only one that a player with some knowledge can pick.",
+      "recommendation": "Replace answers B and C with cycles that can repeat but miss the evaluation, such as one that generates, accepts and extends."
+    },
+    {
+      "part": "setup",
+      "category": "guess-resistance",
+      "severity": "minor",
+      "explanation": "'Runs as a loop' tells a reader with no software knowledge to look for steps that repeat, and only an answer that ends with 'revise' does so.",
+      "recommendation": "With wrong answers that are also loops, the setup can stay as it is."
+    }
+  ],
+  "verdict": "reword"
+}

@@ -1,0 +1,121 @@
+{
+  "questionKey": "M8kPLbOI3L6G",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "At a big hackathon, for which activity did the use of generative AI differ most between women and men?",
+  "inferredObjective": "The player remembers one result of one study about gender and AI use. No software skill is visible.",
+  "givenInformation": [
+    "A 2025 study measured generative AI use by women and men.",
+    "The place was one of the largest hackathons.",
+    "The question says that a gap exists."
+  ],
+  "explanationOnly": [
+    "The year of the study.",
+    "The size of the hackathon."
+  ],
+  "selectedAnswer": "D",
+  "selectedReason": "Technical roles at hackathons are often split unevenly between men and women, so AI use for technical work is the likely place for the largest difference.",
+  "confidence": 0.65,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    {
+      "text": "The study split AI use by activity and found the largest difference in technical work.",
+      "kind": "missing",
+      "changesAnswer": true,
+      "resolvedBy": "The usage figures of the study for each activity, by gender."
+    },
+    {
+      "text": "The study found a gap at all.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The question is a trick, and the study found equal use everywhere.",
+      "answer": "B",
+      "removedByText": true,
+      "resolvedBy": "The words \"the gap between them\" say that a gap exists."
+    },
+    {
+      "reading": "The gap can favor women, who used AI more for the non-technical activities.",
+      "answer": "C",
+      "removedByText": false,
+      "resolvedBy": "The direction of the gap, or the roles that each group took at the event."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "Brainstorming is open to every participant, so personal attitudes to AI show there most clearly.",
+      "assumptions": ["Attitude and not role drives the difference."],
+      "contradictsScenario": false,
+      "standing": "edge-case",
+      "reason": "An activity that everyone does tends to even out use, so a widest gap there needs an unusual cause.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "Hackathon participants choose to attend and are all keen on technology, so their use can be equal.",
+      "assumptions": ["The question's gap is only a premise to reject."],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The question asks where the gap is widest, which presumes that there is one.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "Teams often give research and pitch work to particular members, and that split can follow gender.",
+      "assumptions": ["Research work was split by gender more strongly than code work."],
+      "contradictsScenario": false,
+      "standing": "edge-case",
+      "reason": "Nothing in the setup suggests that research was split more strongly than technical work.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "Men are a larger share of the coders in most hackathon teams, and coders use AI for the build.",
+      "assumptions": ["The teams had the usual split of roles."],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It agrees with the known split of technical roles, which is the only general evidence that a player has.",
+      "resolvedBy": "The study's figures for each activity."
+    }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [
+    {
+      "word": "widest",
+      "decidedBy": "The difference in AI use between women and men for each activity.",
+      "isStated": true,
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "secondReadWords": ["Technical building"],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "setup",
+      "category": "sufficient-information",
+      "severity": "blocker",
+      "explanation": "The setup does not give roles, activities or the direction of the gap. A person who knows software work cannot derive the result and can only guess from a stereotype.",
+      "recommendation": "Give the measured use for each activity and ask what an organizer or a team lead does with it."
+    },
+    {
+      "part": "question",
+      "category": "practical-relevance",
+      "severity": "major",
+      "explanation": "\"Where was the gap between them widest?\" asks for one statistic of one event. The answer guides no decision about software.",
+      "recommendation": "Test a decision about AI use in a team instead of the statistic."
+    },
+    {
+      "part": "answer B",
+      "category": "distractor-quality",
+      "severity": "minor",
+      "explanation": "\"Nowhere at all\" contradicts the question, which already says that a gap exists.",
+      "recommendation": "Replace it with another hackathon activity, such as the pitch."
+    }
+  ],
+  "verdict": "replace"
+}

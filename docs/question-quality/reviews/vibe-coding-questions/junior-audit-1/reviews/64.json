@@ -1,0 +1,107 @@
+{
+  "questionKey": "k+LbBCbtiLes",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "When researchers told three AI tools directly to make Android screens accessible, what was a frequent effect on the screens?",
+  "inferredObjective": "The player knows that a direct request for accessibility does not guarantee it and can introduce new defects, so the result needs a check.",
+  "givenInformation": [
+    "The tools were ChatGPT, Sabiá and GitHub Copilot.",
+    "The researchers asked for accessible screens.",
+    "The screens were generated Android screens."
+  ],
+  "explanationOnly": [
+    "The year of the study",
+    "The names of the three tools"
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "Models often add labels, roles or sizes incorrectly when they receive a general accessibility request, and a surprising negative effect is a result that a study reports.",
+  "confidence": 0.86,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    {
+      "text": "The study compared the screens with a version made without the accessibility request, and counted more problems.",
+      "kind": "missing",
+      "changesAnswer": true,
+      "resolvedBy": "The baseline and the measured count of accessibility problems."
+    },
+    {
+      "text": "Models apply accessibility attributes incorrectly when a request is general.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The question asks for the net effect on the number of accessibility problems, which can be about zero.",
+      "answer": "D",
+      "removedByText": false,
+      "resolvedBy": "A statement of what was counted before and after the request."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "A model that rewrites an app can drop parts of it by accident.",
+      "assumptions": ["The tool regenerated the complete app."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "The loss of a full screen is not a usual result of an accessibility request.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "The tools add wrong descriptions, duplicate labels or poor contrast while they try to follow the request.",
+      "assumptions": ["The study counted new problems."],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It agrees with known errors of generated accessibility code, and \"often\" fits a partial effect.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "The accessibility rules for Android are public, and a direct request makes the model apply them.",
+      "assumptions": ["A model can satisfy all rules without a check on a device."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Complete accessibility needs human and device checks, so \"everything\" is not realistic.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "A general request can give almost the same screen, because the model already used its default components.",
+      "assumptions": ["The defaults already contained the same attributes."],
+      "contradictsScenario": false,
+      "standing": "edge-case",
+      "reason": "Models usually edit the code when they receive a direct request, so no change at all is unusual.",
+      "resolvedBy": "A statement of what changed between the versions."
+    }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "secondReadWords": ["Added problems", "Sabiá"],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "setup",
+      "category": "sufficient-information",
+      "severity": "major",
+      "explanation": "The text gives no baseline and does not say what was counted. The player must guess that the request made the count of problems go up and did not leave it the same, which decides between B and D.",
+      "recommendation": "Add that the researchers compared the accessibility problems of each screen before and after the request."
+    },
+    {
+      "part": "answers",
+      "category": "distractor-quality",
+      "severity": "major",
+      "explanation": "\"Removed screens\" has no link to an accessibility request, and \"Fixed everything\" is an absolute claim that a person with some knowledge rejects. Only \"Changed nothing\" is a serious alternative.",
+      "recommendation": "Replace A and C with realistic partial effects, for example \"Fixed most problems\" and \"Slowed the screens\"."
+    },
+    {
+      "part": "answer B",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "\"Added problems\" does not say which problems. It can mean accessibility defects, build errors or visual defects.",
+      "recommendation": "Write \"Added accessibility problems\" and keep the other answers at the same level of detail."
+    }
+  ],
+  "verdict": "reword"
+}

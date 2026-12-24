@@ -1,0 +1,46 @@
+{
+  "questionKey": "5rslhZU3qFKz",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A course wants to show GPT-4 explanations in place of compiler errors so that beginners fix code faster. The question asks what effect on speed the research supports.",
+  "inferredObjective": "The player knows that better-worded error explanations from a model do not by themselves make beginners much faster.",
+  "givenInformation": ["The course replaces compiler errors with GPT-4 explanations.", "The aim is faster repair by novices.", "Evidence from 2024 exists."],
+  "explanationOnly": [],
+  "selectedAnswer": "D",
+  "selectedReason": "I recall a 2024 controlled study in which GPT-4 error messages beat the standard compiler messages in only a small part of the tasks on time to fix.",
+  "confidence": 0.88,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    { "text": "'The 2024 evidence' is the study that measured time to fix with GPT-4 messages.", "kind": "missing", "changesAnswer": true, "resolvedBy": "The study, or its design and measure" },
+    { "text": "Novices are limited by more than the wording of the message.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The evidence is a large 2024 course trial in which model-written error messages reduced repeated errors and attempts.", "answer": "C", "removedByText": false, "resolvedBy": "A statement of which study or which measure the question means" }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Explanations are longer than compiler errors and can be wrong, so novices lose time.", "assumptions": ["The reading cost is larger than the gain in clarity"], "contradictsScenario": false, "standing": "edge-case", "reason": "It holds when the explanations are long or wrong, which the scenario does not say.", "resolvedBy": "" },
+    { "answer": "B", "argument": "GPT-4 can state the exact repair, which the student then copies.", "assumptions": ["Each explanation holds a correct patch"], "contradictsScenario": false, "standing": "wrong", "reason": "The student must still read, understand and apply the explanation.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Compiler errors are cryptic for beginners, and a 2024 course trial reported fewer attempts with model-written messages.", "assumptions": ["The evidence is that trial", "Fewer attempts mean a faster repair"], "contradictsScenario": false, "standing": "edge-case", "reason": "Fewer attempts is not a direct measure of time, and the study that timed GPT-4 repairs found small gains.", "resolvedBy": "" },
+    { "answer": "D", "argument": "The controlled comparison on time to fix showed an advantage in few tasks.", "assumptions": ["The question means the study on time to fix"], "contradictsScenario": false, "standing": "defensible", "reason": "It matches the model, the population and the speed measure of the question.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "secondReadWords": ["the 2024 evidence"],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "question",
+      "category": "sufficient-information",
+      "severity": "major",
+      "explanation": "'The 2024 evidence' names no study, and more than one 2024 study tested model-written error messages for beginners. At least one reported a clear benefit on attempts, so an informed player can pick 'Large speedup'.",
+      "recommendation": "Describe the evidence in the setup, for example a controlled study that timed novices with GPT-4 messages and with standard compiler messages."
+    },
+    {
+      "part": "answer B",
+      "category": "distractor-quality",
+      "severity": "minor",
+      "explanation": "'Instant fixes' is an exaggeration that no careful player picks. Two credible wrong answers stay.",
+      "recommendation": "Replace it with a mixed outcome, such as a speedup for rare errors only, if the evidence rules that out."
+    }
+  ],
+  "verdict": "reword"
+}

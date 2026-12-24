@@ -1,0 +1,31 @@
+{
+  "questionKey": "I9bifQ+ldIrs",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "When 18 AI agents built complete finance spreadsheets, did their work reach the level that professional modelers require?",
+  "inferredObjective": "The player knows that an agent's complete deliverable still needs expert review before professional use.",
+  "givenInformation": ["18 agents took part.", "They built whole finance spreadsheet models from requests.", "The judges used professional modeling standards."],
+  "explanationOnly": ["The year 2026.", "The number of agents."],
+  "selectedAnswer": "D",
+  "selectedReason": "Professional models need traceable formulas, separate assumptions and no hardcoded values. Agents often give a plausible sheet that breaks these rules.",
+  "confidence": 0.95,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    { "text": "The result describes the agents as a group, not the best agent.", "kind": "stated", "changesAnswer": false, "resolvedBy": "" },
+    { "text": "Agents are weak at long deliverables with strict conventions.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Agents apply formatting and checks without fatigue, so they can beat a hurried analyst.", "assumptions": ["The standards reward mechanical consistency only."], "contradictsScenario": false, "standing": "wrong", "reason": "The standards also cover structure and financial logic, where agents make errors.", "resolvedBy": "" },
+    { "answer": "B", "argument": "New tools can bring new practice to a field.", "assumptions": ["The judges changed the standard after the work."], "contradictsScenario": true, "standing": "wrong", "reason": "The setup uses the standards as a fixed measure, so the agents do not set them.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Spreadsheets are structured, and strong agents handle formulas well, so the output can pass review.", "assumptions": ["The requests are simple and complete."], "contradictsScenario": false, "standing": "edge-case", "reason": "It fits a small template task, not a whole model from a request.", "resolvedBy": "" },
+    { "answer": "D", "argument": "A whole model joins many linked decisions, and one bad link or hardcoded value fails a professional review.", "assumptions": ["The judges apply the standards in full."], "contradictsScenario": false, "standing": "defensible", "reason": "The scope of the task and the strict measure agree with the known limits of agents.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    { "part": "answers", "category": "distractor-quality", "severity": "major", "explanation": "Only \"Met standards\" competes. \"Set new standards\" does not fit a fixed measure, and \"Exceeded standards\" is not credible for 18 agents as a group.", "recommendation": "Offer credible kinds of result, such as correct numbers with poor structure, or good format with wrong logic, and ask which weakness the judges found." }
+  ],
+  "verdict": "reword"
+}

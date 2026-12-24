@@ -1,0 +1,93 @@
+{
+  "questionKey": "rTux3IoOc3Jd",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Which model did the 88 developers use when they built websites with ChatGPT in 2024?",
+  "inferredObjective": "The player knows which OpenAI model was available in ChatGPT in 2024.",
+  "givenInformation": [
+    "The work happened in 2024.",
+    "88 developers built websites with prompts to ChatGPT.",
+    "Most of the sites had accessibility violations."
+  ],
+  "explanationOnly": [
+    "The number of developers",
+    "The accessibility result"
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "GPT-3.5 was in ChatGPT in 2024. GPT-5 and Llama-4 arrived in 2025, o3 reached users in 2025, and Llama is not a ChatGPT model.",
+  "confidence": 0.98,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    {
+      "text": "The year 2024 is the date of the work or of its publication, not a later date.",
+      "kind": "stated",
+      "changesAnswer": false,
+      "resolvedBy": ""
+    },
+    {
+      "text": "GPT-5, o3 and Llama-4 were not available to ChatGPT users in 2024.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "It was the free model of ChatGPT in early 2024, so most participants had it.",
+      "assumptions": ["The developers used the common free version."],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It is the only listed model that ChatGPT offered in 2024.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "Many developers use open models for web work.",
+      "assumptions": ["ChatGPT can run a Llama model."],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "Llama is a Meta model and is not in ChatGPT.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "OpenAI announced o3 at the end of 2024, so a player can place it in that year.",
+      "assumptions": ["The developers had access at the announcement."],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "ChatGPT users received o3 in 2025, after the work in the setup.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "GPT-5 is a well-known ChatGPT model that builds complete websites.",
+      "assumptions": ["GPT-5 existed in 2024."],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "OpenAI released GPT-5 in August 2025.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "secondReadWords": ["model generation"],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "question",
+      "category": "practical-relevance",
+      "severity": "major",
+      "explanation": "The question tests release dates of models. The useful fact, that most prompted sites had accessibility violations, is in the setup and the player does nothing with it.",
+      "recommendation": "Replace the question with one about what a developer must do when a prompted site does not mention accessibility."
+    },
+    {
+      "part": "answers",
+      "category": "distractor-quality",
+      "severity": "major",
+      "explanation": "\"Llama-4\" is not a ChatGPT model, and \"GPT-5\" came after 2024. Only \"o3\" attracts a player with some knowledge, because its announcement was in late 2024.",
+      "recommendation": "If the question stays, use models that ChatGPT offered in 2024, such as GPT-4 and GPT-4o, and add the fact that separates them."
+    }
+  ],
+  "verdict": "replace"
+}

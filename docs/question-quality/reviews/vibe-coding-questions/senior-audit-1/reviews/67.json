@@ -1,0 +1,44 @@
+{
+  "questionKey": "wtCA2HCTfNC9",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A hackathon study reports that women used generative AI less for some tasks. The question asks what kind of data supports that claim.",
+  "inferredObjective": "The player separates a measure of reported use from a measure of skill or result, and does not claim too much from a study.",
+  "givenInformation": ["The study is from 2025 and took place at a hackathon.", "It found that women used generative AI less than men.", "The difference concerns coding and prototyping."],
+  "explanationOnly": ["The year of the study."],
+  "selectedAnswer": "C",
+  "selectedReason": "The finding is about how much people used the tools. Only C is a measure of use, and a survey is the usual way to collect it at a hackathon.",
+  "confidence": 0.97,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "The finding concerns use and not results.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The study collected use through a survey and not through tool logs.", "kind": "missing", "changesAnswer": false, "resolvedBy": "The data collection method of the study." }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "A hackathon ends with a build, so a study there can record what each team finished.", "assumptions": ["The study also scored the builds."], "contradictsScenario": false, "standing": "wrong", "reason": "The reported finding is about use. A build outcome cannot show who used a tool less.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Prizes are public and easy to collect at a hackathon.", "assumptions": ["The study linked prizes to gender."], "contradictsScenario": false, "standing": "wrong", "reason": "Prizes show who won, not who used generative AI.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Participants answered questions about the tasks for which they used AI, and the study compared the answers.", "assumptions": ["The data came from a survey."], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only answer that can produce a finding about use.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Researchers can inspect the repositories of the teams and rate the code.", "assumptions": ["The study rated repositories."], "contradictsScenario": false, "standing": "wrong", "reason": "A quality rating does not tell how much each person used AI.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "C",
+  "findings": [
+    {
+      "part": "answers",
+      "category": "guess-resistance",
+      "severity": "major",
+      "explanation": "The setup says \"used generative AI less\", and only \"Self-reported use\" repeats that word. It is also the only answer with a method qualifier, and \"actually\" in the question hints at such a caveat.",
+      "recommendation": "Make the wrong answers other measures of use, such as logged tool use or observed use, and state in the setup that participants filled in a survey."
+    },
+    {
+      "part": "question",
+      "category": "practical-relevance",
+      "severity": "minor",
+      "explanation": "\"What did that study actually measure?\" asks for a detail of one study. The useful skill is to judge which claim the data supports.",
+      "recommendation": "State the measure in the setup, and ask which conclusion a team can draw from it."
+    }
+  ],
+  "verdict": "reword"
+}

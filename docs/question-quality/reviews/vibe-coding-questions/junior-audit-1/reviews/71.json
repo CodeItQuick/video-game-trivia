@@ -1,0 +1,44 @@
+{
+  "questionKey": "cAXOKHUliP8S",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Of the board games that Claude 3.7 Sonnet coded for the Boardwalk benchmark, what fraction was completely free of errors?",
+  "inferredObjective": "The player recalls one result figure of one benchmark paper.",
+  "givenInformation": ["The year is 2025.", "The model is Claude 3.7 Sonnet.", "The model generated board games for the Boardwalk benchmark."],
+  "explanationOnly": ["The name of the benchmark", "The exact version of the model"],
+  "selectedAnswer": "A",
+  "selectedReason": "I recall that the best model in the Boardwalk paper, Claude 3.7 Sonnet, produced a little more than half of its games with no errors. The figure also agrees with the usual result that a strong model of that time got complete small programs right about half of the time.",
+  "confidence": 0.85,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    { "text": "An error is any fault in the rules or the run of the game, and one fault removes the game from the share.", "kind": "missing", "changesAnswer": false, "resolvedBy": "The definition of an error-free game in the benchmark" },
+    { "text": "Claude 3.7 Sonnet was a strong code model in 2025, but it did not produce complete programs reliably.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "A board game has many interacting rules, so a strong model gets a good part of the games fully right and fails on the rest.", "assumptions": ["The benchmark counts a game as correct only when no rule is broken."], "contradictsScenario": false, "standing": "defensible", "reason": "It agrees with the published result as I recall it.", "resolvedBy": "" },
+    { "answer": "B", "argument": "One wrong rule spoils a game, so nearly every generated game contains some fault.", "assumptions": ["The games are too complex for the model."], "contradictsScenario": false, "standing": "wrong", "reason": "The published share is much higher, because many of the games are small and well known.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Popular board games appear often in training data, so the model reproduces them almost perfectly.", "assumptions": ["Familiar rules are enough for correct code."], "contradictsScenario": false, "standing": "wrong", "reason": "The published result shows errors in a large part of the games.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Models often miss edge rules such as draws and illegal moves, so only one game in four is clean.", "assumptions": ["Most games have at least one rule that the model misses."], "contradictsScenario": false, "standing": "wrong", "reason": "The argument is plausible, but the measured share is about two times as high.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "secondReadWords": ["Boardwalk benchmark"],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "question",
+      "category": "practical-relevance",
+      "severity": "blocker",
+      "explanation": "\"About what share of the games had no errors?\" asks for one number from one paper. A developer who knows how to check generated code cannot derive 55 percent instead of 25 percent, and no decision at work depends on the difference.",
+      "recommendation": "Give the share in the setup and ask what a developer does with a generated game because of it."
+    },
+    {
+      "part": "setup",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "\"Boardwalk benchmark\" has no explanation, so a player does not know that the model had to code the rules of known board games.",
+      "recommendation": "Replace the name with a few words that say what the model had to do."
+    }
+  ],
+  "verdict": "replace"
+}

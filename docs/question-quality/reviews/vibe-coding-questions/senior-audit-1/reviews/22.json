@@ -1,0 +1,35 @@
+{
+  "questionKey": "HaYcZHqlmAih",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Of four ways to word help for an error, which one let novice programmers fix the error faster?",
+  "inferredObjective": "The player knows that default model explanations of errors do not help novices much, and that explanations modeled on an expert's do.",
+  "givenInformation": ["A teammate believes that a plain LLM explanation is enough for a novice.", "An alternative copies the style of an expert."],
+  "explanationOnly": [],
+  "selectedAnswer": "A",
+  "selectedReason": "Research on error messages found that stock model explanations gave little gain over compiler messages, while expert-written explanations helped novices. The setup also presents the expert style as the challenge to the teammate's claim.",
+  "confidence": 0.93,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "The teammate's claim is there to be corrected.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "Speed of repair was measured against the other styles.", "kind": "stated", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "An expert states the cause briefly and points to the next step, which a novice needs to act.", "assumptions": ["The model can copy the expert's style with accuracy."], "contradictsScenario": false, "standing": "defensible", "reason": "It fits the known weakness of default explanations, which are long and not aimed at a novice.", "resolvedBy": "" },
+    { "answer": "B", "argument": "A friendly tone lowers the anxiety of a beginner and keeps that person on the task.", "assumptions": ["Tone, not content, limits the speed of repair."], "contradictsScenario": false, "standing": "wrong", "reason": "Tone does not locate the fault, and the setup offers no such option.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Short text is faster to read than a paragraph, and the message names the line.", "assumptions": ["The novice can decode compiler terms."], "contradictsScenario": false, "standing": "wrong", "reason": "Novices are known to have trouble with compiler wording, which is why such help exists.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Default model output already explains the error in plain language and often gives a fix, so the teammate is right.", "assumptions": ["The novice reads and applies the whole explanation."], "contradictsScenario": false, "standing": "wrong", "reason": "Measured gains from default explanations were small in practice, and expert-style wording does better.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [
+    { "word": "sped up", "decidedBy": "The time that a novice needs to repair the error.", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": ["Stock model style"],
+  "answerShownByForm": "",
+  "findings": [
+    { "part": "answers", "category": "distractor-quality", "severity": "major", "explanation": "The setup names two options only, the plain LLM explanation and the expert's style. \"Casual chat style\" and \"Terse compiler style\" are outside that contest, and compiler text is the problem that the novice already has. Only answer D attracts a person with some knowledge.", "recommendation": "Replace B and C with styles that a team can seriously consider, such as a longer step-by-step explanation or a full corrected program." },
+    { "part": "setup", "category": "guess-resistance", "severity": "minor", "explanation": "The setup quotes a teammate who defends the plain explanation, then says \"Another option copies an expert's style\". A reader with no software knowledge infers that the second option wins.", "recommendation": "Remove the sentence about the expert's style from the setup." },
+    { "part": "answer D", "category": "comprehension", "severity": "minor", "explanation": "\"Stock model style\" does not repeat the words \"plain LLM explanation\", so the reader must work out that they are the same thing.", "recommendation": "Use the words \"plain LLM\" in the answer." }
+  ],
+  "verdict": "reword"
+}

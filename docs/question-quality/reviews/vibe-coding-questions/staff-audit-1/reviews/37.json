@@ -1,0 +1,33 @@
+{
+  "questionKey": "1x/B7EPQ/11d",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Charts from LLM code often ran cleanly but were still wrong. At which stage does a person see that?",
+  "inferredObjective": "The player knows that chart code needs a check of the drawn picture, because a clean run does not prove a correct chart.",
+  "givenInformation": ["LLMs generated chart code.", "Much of the code ran without error.", "Many outputs still failed."],
+  "explanationOnly": ["The year 2026."],
+  "selectedAnswer": "A",
+  "selectedReason": "Code that ran without error already passed install, parse and compile. The failures can appear only in the drawn chart.",
+  "confidence": 0.98,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "The failures in the question belong to the code that ran without error.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "Install, parse and compile happen before a program runs.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The question is about the part of the code that did not run, which failed on a syntax or package error.", "answer": "C", "removedByText": true, "resolvedBy": "The setup puts the weight on code that ran without error." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Overlapping labels, wrong scales and empty plots raise no exception, so only the picture shows them.", "assumptions": ["The failures are in the output."], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only stage in the list that comes after a clean run.", "resolvedBy": "" },
+    { "answer": "B", "argument": "A typed chart library can reject a wrong option before the run.", "assumptions": ["The language compiles with strict types."], "contradictsScenario": true, "standing": "wrong", "reason": "Code that fails to compile does not run without error.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Generated code sometimes has broken syntax or a truncated end.", "assumptions": ["The model gives malformed code."], "contradictsScenario": true, "standing": "wrong", "reason": "A parse failure stops the run that the setup says succeeded.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Models invent package names, and the install then fails.", "assumptions": ["The code uses a package that does not exist."], "contradictsScenario": true, "standing": "wrong", "reason": "A missing package gives an error, and the setup says that the code ran without one.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    { "part": "answers", "category": "distractor-quality", "severity": "major", "explanation": "The setup says that the code \"ran without error\". That excludes \"At compile time\", \"At parse time\" and \"During install\", so no wrong answer survives the setup.", "recommendation": "Use wrong answers that agree with a clean run, such as in the exit code, in the linter report or in the runtime logs." }
+  ],
+  "verdict": "reword"
+}

@@ -1,0 +1,106 @@
+{
+  "questionKey": "Yz98ezJh2gj4",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Agents made 97 games for a benchmark. In which part of the work was their result the weakest?",
+  "inferredObjective": "The player knows that agents produce a start of a game easily and fail to check how it behaves when it runs.",
+  "givenInformation": [
+    "The benchmark is GameXpert-Bench, from 2026.",
+    "Coding agents built 97 games in 11 genres."
+  ],
+  "explanationOnly": [
+    "The name of the benchmark, the number of games and the number of genres."
+  ],
+  "selectedAnswer": "D",
+  "selectedReason": "Agents create files, menus and a basic loop well. They seldom play the game and observe its behavior, so verification at runtime is the weak part.",
+  "confidence": 0.87,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    {
+      "text": "'Runtime verification' means the check of the running game by the agent.",
+      "kind": "missing",
+      "changesAnswer": false,
+      "resolvedBy": "A short definition of the term, such as 'checks of the running game'."
+    },
+    {
+      "text": "Agents handle the setup and the first screens of a project well.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "A game needs physics, input and rules that work together, and agents often deliver a game that nobody can play.",
+      "assumptions": ["Most of the games failed at the basic loop."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Current agents produce a basic playable loop for common genres. The defects appear later, in behavior that nobody checked.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "Game engines have complex project files that an agent can damage.",
+      "assumptions": ["The benchmark used a heavy engine."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Project setup is standard text that agents reproduce well.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "A start screen needs visual quality, and agents do not see their output.",
+      "assumptions": ["The benchmark judged the visual design of the menus."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "A start screen is a simple static view and is among the easiest parts.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "An agent must play the game over time to find defects in state, timing and progress, and it usually stops when the code compiles.",
+      "assumptions": ["The term means the check of the running game."],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It agrees with the known weakness of agents in feedback from interactive programs.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [
+    {
+      "word": "shortest",
+      "decidedBy": "The lowest benchmark score among the parts of the work.",
+      "isStated": false,
+      "changesAnswer": false,
+      "resolvedBy": "A statement that the benchmark scored each part."
+    }
+  ],
+  "secondReadWords": ["fall shortest", "Playable foundations", "Runtime verification"],
+  "answerShownByForm": "D",
+  "findings": [
+    {
+      "part": "answers",
+      "category": "distractor-quality",
+      "severity": "major",
+      "explanation": "'Project setup' and 'Starting screens' are plainly the easiest parts of a game, so only 'Playable foundations' competes with the best answer.",
+      "recommendation": "Replace both with difficult parts of game work, such as content depth and consistent visual assets, if the benchmark scored them higher."
+    },
+    {
+      "part": "answers",
+      "category": "guess-resistance",
+      "severity": "major",
+      "explanation": "Three options name the start of the work: 'foundations', 'setup' and 'starting'. 'Runtime verification' is the only late step, so the set shows it.",
+      "recommendation": "Include at least one other late step among the wrong answers."
+    },
+    {
+      "part": "question",
+      "category": "comprehension",
+      "severity": "major",
+      "explanation": "'Fall shortest' is an unusual phrase, and 'Playable foundations' and 'Runtime verification' are terms of the benchmark without a definition.",
+      "recommendation": "Write 'Which part of the work was weakest?', and use plain words such as 'a basic playable loop' and 'checks of the running game'."
+    }
+  ],
+  "verdict": "reword"
+}

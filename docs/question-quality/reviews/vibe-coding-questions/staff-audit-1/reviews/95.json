@@ -1,0 +1,106 @@
+{
+  "questionKey": "oNnY2i9mycbt",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "In a study, new programmers added more text to prompts that failed and did not begin again. The question asks for the approximate number of participants.",
+  "inferredObjective": "The player remembers the number of participants in one education study. The useful lesson about failing prompts is not tested.",
+  "givenInformation": [
+    "The participants were beginning coders.",
+    "They used a code model from 2023.",
+    "They extended failing prompts and did not start fresh."
+  ],
+  "explanationOnly": [
+    "The number of participants supports the strength of the finding, and it belongs in the explanation."
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "I recall a study of about 120 students who wrote prompts for a code model after one programming course. That size is also normal for a study across several universities.",
+  "confidence": 0.85,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    {
+      "text": "'That study' is the one with students from several institutions that I recall.",
+      "kind": "missing",
+      "changesAnswer": true,
+      "resolvedBy": "The title or the authors of the study."
+    },
+    {
+      "text": "Studies with supervised student sessions seldom have more than a few hundred participants.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The study is a small observation in which researchers watched each beginner in person.",
+      "answer": "C",
+      "removedByText": false,
+      "resolvedBy": "The title of the study or its design, such as a lab study across several universities."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "An online course platform can log the prompts of thousands of learners.",
+      "assumptions": ["The data comes from platform logs."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "A 2023 code model in an academic study was not normally in use by 12,000 beginners, and I recall a much smaller sample.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "Several introductory courses can supply about 120 volunteers, which is enough to show a pattern in prompt edits.",
+      "assumptions": ["The study recruited students from courses."],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It agrees with the study that I recall and with the usual scale of such research.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "A close observation of how people revise prompts often uses about a dozen participants.",
+      "assumptions": ["The study was a small qualitative one."],
+      "contradictsScenario": false,
+      "standing": "edge-case",
+      "reason": "The setup does not exclude it, but it does not suggest individual observation either.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "A few large university courses together have more than a thousand students.",
+      "assumptions": ["The task was part of the course work for everyone."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Volunteer studies of beginners do not usually reach this size, and I recall a tenth of it.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "secondReadWords": ["that study"],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "question",
+      "category": "sufficient-information",
+      "severity": "blocker",
+      "explanation": "The text does not identify the study or its design. An expert who knows how beginners prompt can still choose 'About 12', because nothing separates a small observation from a larger course study.",
+      "recommendation": "Do not ask for the number of participants. A study name helps only a player who memorized the paper."
+    },
+    {
+      "part": "question",
+      "category": "practical-relevance",
+      "severity": "major",
+      "explanation": "'About how many beginners took part' asks for a sample size. The setup holds a useful practice, to start fresh when a prompt fails, and the question ignores it.",
+      "recommendation": "Replace the question with one that asks what to do after several extensions of a prompt fail."
+    },
+    {
+      "part": "question",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "The question says 'that study', but the setup mentions no study. The reader goes back to look for one.",
+      "recommendation": "Name the study in the setup, for example 'In a study, beginning coders kept extending failing prompts'."
+    }
+  ],
+  "verdict": "replace"
+}

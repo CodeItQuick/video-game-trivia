@@ -1,0 +1,101 @@
+{
+  "questionKey": "RkxvwaCfIUSB",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Students with high resilience planned more before they prompted an AI assistant. Which name fits their repeated way of work?",
+  "inferredObjective": "The player matches \"planned more\" with the label \"reflective\". The question tests almost no software skill.",
+  "givenInformation": [
+    "The study had 50 senior students and dates from 2025.",
+    "The high-resilience students planned more before they prompted.",
+    "The tool was an AI coding assistant."
+  ],
+  "explanationOnly": [
+    "The number of students",
+    "The year"
+  ],
+  "selectedAnswer": "D",
+  "selectedReason": "More planning agrees with reflection. The other three answers describe work without thought, which conflicts with the setup.",
+  "confidence": 0.99,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    {
+      "text": "The students planned more before they prompted.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "Senior students have deadlines, and a short sprint is a common form of project work.",
+      "assumptions": ["Time pressure controlled the work."],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "Work that is rushed does not agree with more planning.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "A resilient student continues to try new ideas after a failure.",
+      "assumptions": ["The attempts had no plan."],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The setup says that these students planned, so the attempts were not random.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "Students who use an assistant often copy code and errors between two windows.",
+      "assumptions": ["The students did not examine the output."],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "This is the usual pattern of users who do not plan, which is the opposite group.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "The students planned, prompted, examined the result and changed the plan.",
+      "assumptions": [],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It is the only label that agrees with the planning in the setup.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "secondReadWords": ["high-resilience ones", "kind of loop"],
+  "answerShownByForm": "D",
+  "findings": [
+    {
+      "part": "question",
+      "category": "practical-relevance",
+      "severity": "major",
+      "explanation": "\"In what kind of loop did they work?\" asks for a label for behavior that the setup already describes. A player shows no skill with an AI assistant and makes no decision.",
+      "recommendation": "Ask what a developer must do before or after a prompt when a first attempt fails."
+    },
+    {
+      "part": "answers",
+      "category": "distractor-quality",
+      "severity": "major",
+      "explanation": "\"Rushed sprint\", \"Random guessing\" and \"Copy-paste loop\" all conflict with \"planned more before prompting\". No wrong answer stays possible after the setup.",
+      "recommendation": "Use wrong answers that also include planning, for example a full plan up front with no later change."
+    },
+    {
+      "part": "answers",
+      "category": "guess-resistance",
+      "severity": "major",
+      "explanation": "Three answers have a negative tone and only \"Reflective cycle\" is positive. A reader finds it with the question covered.",
+      "recommendation": "Give all four answers a neutral tone."
+    },
+    {
+      "part": "setup",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "\"High-resilience ones\" is not explained. The reader does not know if it means persistence after errors or a test score.",
+      "recommendation": "Write what the students did, for example that they recovered well from failed attempts."
+    }
+  ],
+  "verdict": "replace"
+}

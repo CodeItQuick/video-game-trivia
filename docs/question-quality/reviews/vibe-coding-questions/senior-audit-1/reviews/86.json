@@ -1,0 +1,100 @@
+{
+  "questionKey": "5ItPaa0+fI2S",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Agents in the SWE-AGI benchmark wrote systems of thousands of lines and succeeded on most tasks. What kind of source material told them what to build?",
+  "inferredObjective": "The player links success of agents on large builds to a precise specification as input.",
+  "givenInformation": [
+    "Frontier agents took part in SWE-AGI in 2026.",
+    "The systems had 1,000 to 10,000 lines.",
+    "The agents solved most tasks."
+  ],
+  "explanationOnly": [
+    "The name SWE-AGI.",
+    "The year."
+  ],
+  "selectedAnswer": "D",
+  "selectedReason": "Large systems with a checkable result need a precise definition of correct behavior. Published standards, such as RFCs, give one, and the other inputs do not.",
+  "confidence": 0.96,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    {
+      "text": "A benchmark needs a precise specification so that hidden tests can grade the system.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "SWE-AGI is a benchmark that gives a specification to the agent.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "Agents often start from a conversation, and a transcript holds the decisions of the user.",
+      "assumptions": ["The benchmark replays real sessions."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "A transcript is incomplete and ambiguous, so it does not define a system of 10,000 lines that a test suite can grade.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "User stories are the normal input for a development team, so a realistic benchmark can use them.",
+      "assumptions": ["The benchmark tests how agents handle unclear requirements."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Vague input has many valid results, so 'solved' has no clear meaning.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "Benchmarks exist that ask a model to rebuild an interface from an image.",
+      "assumptions": ["The systems are user interfaces."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Screenshots show appearance and not the behavior of a full system.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "Standards such as protocol and file format specifications define behavior completely and allow objective tests.",
+      "assumptions": ["The tasks are systems that have a published standard."],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It is the only input that defines a large system well enough to build and grade it.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [],
+  "secondReadWords": ["SWE-AGI", "Authoritative standards"],
+  "answerShownByForm": "D",
+  "findings": [
+    {
+      "part": "answers",
+      "category": "distractor-quality",
+      "severity": "major",
+      "explanation": "The setup says that agents 'solved most tasks' on large systems. 'Vague user stories' and 'Screenshots only' are visibly too weak for that, so only 'Chat transcripts' can attract a player with some knowledge.",
+      "recommendation": "Use inputs that can also support a full build, such as an existing code base to port or a detailed issue list."
+    },
+    {
+      "part": "answers",
+      "category": "guess-resistance",
+      "severity": "major",
+      "explanation": "'Vague' and 'only' mark two answers as poor, and 'Authoritative' marks one as good. The adjectives show the answer without the question.",
+      "recommendation": "Remove the value words from all four answers, for example 'User stories', 'Screenshots' and 'Published specifications'."
+    },
+    {
+      "part": "setup",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "'SWE-AGI' is not defined, and a player can read it as a product, a model or a claim about general intelligence.",
+      "recommendation": "Write 'the SWE-AGI benchmark'."
+    }
+  ],
+  "verdict": "reword"
+}

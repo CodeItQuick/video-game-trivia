@@ -1,0 +1,33 @@
+{
+  "questionKey": "8yKk1diHyMHy",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "What did the weaker eighth-grade students use the AI coding assistant for?",
+  "inferredObjective": "The player recognizes the pattern of weak learners who ask an assistant for solutions and not for plans or understanding.",
+  "givenInformation": ["The users were eighth graders.", "Some had high computational thinking scores.", "Others struggled."],
+  "explanationOnly": ["The year 2026."],
+  "selectedAnswer": "A",
+  "selectedReason": "Students with weak problem-solving skill tend to wait until they are stuck and then ask for the solution. A plan or a question about the code needs the skill that they lack.",
+  "confidence": 0.96,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "The struggling students are the ones with low computational thinking scores.", "kind": "stated", "changesAnswer": false, "resolvedBy": "" },
+    { "text": "The two groups used the assistant in different ways.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "A student who is stuck wants the obstacle removed, and the assistant gives an answer at once.", "assumptions": ["The assistant gave direct solutions."], "contradictsScenario": false, "standing": "defensible", "reason": "It is the known pattern of help requests among weak learners, and it contrasts with the planned use of strong learners.", "resolvedBy": "" },
+    { "answer": "B", "argument": "A test shows if the program works, which helps a student who cannot judge the code.", "assumptions": ["The class taught tests."], "contradictsScenario": false, "standing": "wrong", "reason": "Students at this age who struggle with basic programs rarely think of tests.", "resolvedBy": "" },
+    { "answer": "C", "argument": "A student who cannot divide a problem can ask the assistant for the steps.", "assumptions": ["The student knows that a plan is missing."], "contradictsScenario": false, "standing": "wrong", "reason": "A plan before the work is a habit of the students with high scores.", "resolvedBy": "" },
+    { "answer": "D", "argument": "The students who understand least have the most reason to ask what the code does.", "assumptions": ["The student wants to learn more than to finish."], "contradictsScenario": false, "standing": "edge-case", "reason": "Some motivated students do this, but the setup gives no sign that it was the pattern of the group.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "secondReadWords": ["Reactively for answers"],
+  "answerShownByForm": "A",
+  "findings": [
+    { "part": "answers", "category": "guess-resistance", "severity": "major", "explanation": "\"Reactively for answers\" is the only answer with an adverb, the only one that does not start with \"To\", and the only one that describes a poor habit. With \"struggling\" in the question, it is visible without any knowledge.", "recommendation": "Write it as \"To get answers\", so that it has the same form as the other three." },
+    { "part": "answers", "category": "distractor-quality", "severity": "major", "explanation": "\"To write tests\" and \"To plan ahead\" are advanced habits that no reader expects from struggling eighth graders. Only \"To understand code\" competes.", "recommendation": "Replace B and C with uses that fit a weak student, such as a request to fix an error message or to restate the task." },
+    { "part": "question", "category": "practical-relevance", "severity": "minor", "explanation": "The question asks for an observation about eighth graders, and the quiz is for software people. No decision at work follows from it.", "recommendation": "Ask for the sign that a learner depends on the assistant, so that a mentor can act on it." }
+  ],
+  "verdict": "reword"
+}

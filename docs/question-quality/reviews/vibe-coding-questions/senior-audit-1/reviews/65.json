@@ -1,0 +1,55 @@
+{
+  "questionKey": "u7tAYDY3lsZK",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A review collected 518 personal accounts of vibe coding. The question asks which pair of reasons came up most often.",
+  "inferredObjective": "The player knows the main reasons that people give for vibe coding.",
+  "givenInformation": ["The review is from 2025 and uses grey literature.", "It read 518 first-hand accounts.", "The accounts say why people vibe code."],
+  "explanationOnly": ["The count of accounts.", "The type of the review.", "The year."],
+  "selectedAnswer": "D",
+  "selectedReason": "People praise vibe coding because it is fast and because it lets a person without coding skill build software. These two reasons dominate the public discussion.",
+  "confidence": 0.95,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    { "text": "\"Most\" means the count of accounts that name the motive.", "kind": "stated", "changesAnswer": false, "resolvedBy": "" },
+    { "text": "\"Accessibility\" means that people without coding skill can build software.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "\"Accessibility\" means support for users with disabilities, which few people name as a motive.", "answer": "B", "removedByText": false, "resolvedBy": "Name the motive as access for people who do not code." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "A founder avoids the cost of a developer, so cost is a real motive.", "assumptions": ["Security is also a motive."], "contradictsScenario": false, "standing": "wrong", "reason": "Security is a common complaint about vibe coding, not a reason to do it, so the pair fails.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Many accounts describe flow and enjoyment, and people show their projects online.", "assumptions": ["Hobby accounts dominate the sample."], "contradictsScenario": false, "standing": "wrong", "reason": "Enjoyment appears in such accounts, but status is rarely stated, and speed is named more widely.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Students and job seekers use AI to finish assignments and portfolios.", "assumptions": ["Students dominate the sample."], "contradictsScenario": false, "standing": "edge-case", "reason": "The setup does not limit the accounts to students or job seekers.", "resolvedBy": "" },
+    { "answer": "D", "argument": "The tools give a working result in little time and need little skill, and both points recur in what users write.", "assumptions": ["Accessibility means a low entry barrier."], "contradictsScenario": false, "standing": "defensible", "reason": "Both parts of the pair are well-known attractions for beginners and for professionals.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [
+    { "word": "most", "decidedBy": "The count of the accounts that name each motive.", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": ["grey literature review", "accessibility"],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "answer D",
+      "category": "comprehension",
+      "severity": "major",
+      "explanation": "To software people, \"accessibility\" usually means support for users with disabilities. In that sense the answer looks wrong, and the player must read it again to find the sense of a low entry barrier.",
+      "recommendation": "Write \"Speed and easy entry\"."
+    },
+    {
+      "part": "question",
+      "category": "practical-relevance",
+      "severity": "minor",
+      "explanation": "The question asks what a review counted. A player makes no decision with the result.",
+      "recommendation": "Ask what a team must expect or offer, given why people choose vibe coding."
+    },
+    {
+      "part": "setup",
+      "category": "brevity",
+      "severity": "minor",
+      "explanation": "\"Grey literature\" is a research term that some players do not know, and the answer does not need it.",
+      "recommendation": "Write \"a review\" and move the term to the explanation."
+    }
+  ],
+  "verdict": "reword"
+}

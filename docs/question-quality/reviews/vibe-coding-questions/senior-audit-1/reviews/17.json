@@ -1,0 +1,31 @@
+{
+  "questionKey": "lnfvSY2+SFRK",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "In public logs of AI coding chats, which kinds of work did the developers pass to the assistant?",
+  "inferredObjective": "The player knows that developers delegate thinking work, such as finding a cause and checking a result, and not only code entry.",
+  "givenInformation": ["The data is thousands of Cursor and GitHub Copilot chat sessions.", "The developers committed the sessions to public repositories."],
+  "explanationOnly": ["The names of the two tools.", "The sessions number in the thousands."],
+  "selectedAnswer": "A",
+  "selectedReason": "Developers ask an assistant to find the cause of an error and to check a change, and the three other answers claim far too little.",
+  "confidence": 0.99,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "The sessions show more than one narrow kind of request.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Developers paste errors and ask why they occur, then ask the assistant to run or check the correction.", "assumptions": ["Chat use covers debugging and checks."], "contradictsScenario": false, "standing": "defensible", "reason": "It matches everyday chat use and makes no exclusive claim.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Naming is a classic small task for an assistant.", "assumptions": ["No session has another request."], "contradictsScenario": false, "standing": "wrong", "reason": "Thousands of sessions cannot all be about names.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Developers keep the decisions and let the assistant enter the code.", "assumptions": ["Developers never ask for analysis."], "contradictsScenario": false, "standing": "wrong", "reason": "Debugging and explanation requests are common in chat tools, so \"only\" is false.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Some people use chat for discussion and do all the work themselves.", "assumptions": ["No session passes on any work."], "contradictsScenario": true, "standing": "wrong", "reason": "The question itself says that developers handed something to the AI.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "A",
+  "findings": [
+    { "part": "answers", "category": "distractor-quality", "severity": "major", "explanation": "\"Only naming\" and \"Nothing at all\" are not credible for thousands of chat sessions, and \"Nothing at all\" contradicts the words \"hand to the AI\". At most \"Only typing\" tempts a player.", "recommendation": "Replace the wrong answers with believable kinds of delegated work, such as boilerplate code or documentation, and ask which kind went beyond code entry or was notable." },
+    { "part": "answers", "category": "guess-resistance", "severity": "major", "explanation": "Three answers have an absolute form, \"Only\", \"Only\" and \"Nothing at all\". Answer A has none and is the only one that names two activities.", "recommendation": "Remove the absolute words and give all four answers the same form." }
+  ],
+  "verdict": "reword"
+}

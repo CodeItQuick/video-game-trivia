@@ -1,0 +1,32 @@
+{
+  "questionKey": "hL8bBkSW9XCW",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Among the streamers who repeated their requests, what percentage of their prompts restated a request that they made before?",
+  "inferredObjective": "The player recalls one percentage from a study of live-streamed vibe coding.",
+  "givenInformation": ["The sessions were live-streamed vibe coding in 2025.", "Some participants kept asking for things that they had asked for before.", "The share is for those participants only."],
+  "explanationOnly": ["The sessions were live-streamed.", "The year is 2025."],
+  "selectedAnswer": "D",
+  "selectedReason": "The phrase 'kept asking' implies a large share, and more than 90 percent leaves almost no room for new work. Nearly 40 percent is the value that remains.",
+  "confidence": 0.9,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "The measured share for this group was large but below half.", "kind": "missing", "changesAnswer": true, "resolvedBy": "The result of the study, or a fact in the setup from which the size of the share follows." }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Most prompts in a session move the work forward, so a repeat is an occasional event.", "assumptions": ["A small share is enough to be called 'kept asking'."], "contradictsScenario": true, "standing": "wrong", "reason": "One prompt in twenty does not fit participants who are singled out because they kept repeating requests.", "resolvedBy": "" },
+    { "answer": "B", "argument": "A capable model does a request the first time, so repeats almost never occur.", "assumptions": ["The model rarely fails."], "contradictsScenario": true, "standing": "wrong", "reason": "The setup says that these participants did repeat requests again and again.", "resolvedBy": "" },
+    { "answer": "C", "argument": "A participant who is stuck in a loop sends the same request until the stream ends.", "assumptions": ["The whole session was one failed request."], "contradictsScenario": false, "standing": "edge-case", "reason": "It needs sessions with almost no other request, and the setup does not suggest that.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Repair prompts after a failed attempt are common in vibe coding, so a large minority of prompts restates an old request.", "assumptions": ["The group is the one with many repeats."], "contradictsScenario": false, "standing": "defensible", "reason": "It fits both the repeated requests and a session that still makes progress.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [],
+  "secondReadWords": ["For them", "repeated an earlier intent"],
+  "answerShownByForm": "",
+  "findings": [
+    { "part": "question", "category": "sufficient-information", "severity": "major", "explanation": "'What share of prompts' asks for the result of one study. No fact in the setup gives the size, so an expert in vibe coding can only estimate it.", "recommendation": "Ask for a cause or a response to repeated requests, and move the percentage to the explanation." },
+    { "part": "question", "category": "practical-relevance", "severity": "minor", "explanation": "The question asks for a percentage to recall. No decision at work depends on 40 percent against another number.", "recommendation": "Test what a developer does when the same request fails again." },
+    { "part": "answers", "category": "distractor-quality", "severity": "major", "explanation": "The setup says that participants 'kept asking', which removes 'Under 1 percent' and 'About 5 percent'. 'Over 90 percent' is extreme. A player finds the remaining value without knowledge.", "recommendation": "Do not use a scale of numbers that the setup already limits to one value." }
+  ],
+  "verdict": "replace"
+}

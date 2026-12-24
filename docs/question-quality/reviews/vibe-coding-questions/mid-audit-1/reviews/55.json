@@ -1,0 +1,114 @@
+{
+  "questionKey": "CHRvMHn5boqb",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Four small studies showed that visible intermediate steps help people find errors in AI data analysis. Were the tools in those studies experimental, commercial or in production?",
+  "inferredObjective": "The player recalls the maturity of the tools in four studies, perhaps to judge how far the result applies to real products.",
+  "givenInformation": [
+    "Step-wise traces and helper columns made errors easier to find",
+    "The errors were in AI-generated data analysis",
+    "There were four small studies"
+  ],
+  "explanationOnly": [
+    "The effect of the traces and the helper columns",
+    "The number of studies"
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "Small studies of a new interface feature usually test a tool that the researchers built for the study. The setup does not confirm it.",
+  "confidence": 0.95,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    {
+      "text": "Researchers who test a new interface idea usually build their own prototype.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The tools in these four studies were not products that people can already buy or use.",
+      "kind": "missing",
+      "changesAnswer": true,
+      "resolvedBy": "The origin of the tools in the studies"
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The question asks for the function of the tools, such as data analysis assistants, and not for their maturity.",
+      "answer": "A",
+      "removedByText": false,
+      "resolvedBy": "A question that names the dimension, such as the stage of development of the tools"
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "Traces and helper columns are features that a researcher adds in order to compare them with a plain version. A small sample is typical for such a test.",
+      "assumptions": ["The researchers built the tools"],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It agrees best with 'four small studies' and with the usual method of interface research.",
+      "resolvedBy": "The origin of the tools"
+    },
+    {
+      "answer": "B",
+      "argument": "Data analysis apps are distributed through stores, so a study can take them from there.",
+      "assumptions": ["The word 'stores' stands for the apps in them"],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "A mobile store is not a data analysis tool and has no helper columns.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "Spreadsheet assistants in daily use already show steps and add columns, so a study can observe them in place.",
+      "assumptions": ["The studies used tools that were already deployed"],
+      "contradictsScenario": false,
+      "standing": "edge-case",
+      "reason": "It is correct if the studies took an existing assistant, and the setup neither says nor excludes that.",
+      "resolvedBy": "The origin of the tools"
+    },
+    {
+      "answer": "D",
+      "argument": "Commercial AI products are easy to obtain, and a small study can compare them without development work.",
+      "assumptions": ["The compared features exist in commercial products"],
+      "contradictsScenario": false,
+      "standing": "edge-case",
+      "reason": "It needs a product comparison, while the setup describes the effect of single features.",
+      "resolvedBy": "The origin of the tools"
+    }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "secondReadWords": ["Mobile stores", "Commercial builders"],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "setup",
+      "category": "sufficient-information",
+      "severity": "major",
+      "explanation": "The setup does not say who built the tools or if they were on the market. A player who knows data analysis tools must guess from 'four small studies' that they were prototypes.",
+      "recommendation": "Give the origin of the tools as a fact, and ask what a team can conclude from it."
+    },
+    {
+      "part": "question",
+      "category": "practical-relevance",
+      "severity": "minor",
+      "explanation": "'What kind of tools did those studies test?' asks for a detail of the method. The useful lesson, that visible steps help a person find errors, is given away in the setup and not tested.",
+      "recommendation": "Ask which output format a person must request to find errors in an AI-generated analysis."
+    },
+    {
+      "part": "question",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "'What kind of tools' does not name the dimension. A player first expects a function, such as a spreadsheet assistant, and finds stages of maturity in the answers.",
+      "recommendation": "Ask for the stage of development of the tools."
+    },
+    {
+      "part": "answer B",
+      "category": "distractor-quality",
+      "severity": "minor",
+      "explanation": "'Mobile stores' comes from another subject. It is not a tool for data analysis, so no player picks it.",
+      "recommendation": "Replace it with a real type of tool, such as 'Open-source libraries'."
+    }
+  ],
+  "verdict": "replace"
+}

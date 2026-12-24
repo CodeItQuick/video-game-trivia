@@ -1,0 +1,132 @@
+{
+  "questionKey": "DrOg5nBAKS54",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "People without SQL expertise looked for errors in generated SQL and had an interactive explanation of each step. Did they find errors better or worse than before?",
+  "inferredObjective": "The player knows that an interactive explanation of each step lets a non-expert judge generated SQL much better.",
+  "givenInformation": [
+    "The study is from 2024.",
+    "The participants were non-experts.",
+    "They checked SQL that was generated from plain requests.",
+    "They had interactive step-by-step explanations."
+  ],
+  "explanationOnly": [
+    "The year 2024"
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "A non-expert cannot read the SQL, but can compare each explained step with the request. The help gives access to something that was closed before, so a large gain is probable.",
+  "confidence": 0.85,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    {
+      "text": "The comparison is with the same check without the interactive explanations.",
+      "kind": "missing",
+      "changesAnswer": true,
+      "resolvedBy": "The baseline condition of the study."
+    },
+    {
+      "text": "The gain was large and not marginal.",
+      "kind": "missing",
+      "changesAnswer": true,
+      "resolvedBy": "The accuracy with and without the explanations."
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The baseline is another form of help, such as a static explanation of the same query.",
+      "answer": "D",
+      "removedByText": false,
+      "resolvedBy": "A statement of what the participants had in the comparison condition."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "To see that a join or a filter is wrong, a person needs SQL knowledge, so only experts profit from the steps.",
+      "assumptions": [
+        "The study also had a group of experts."
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The setup names non-experts only, and the question asks about their accuracy.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "A fluent explanation can create false trust, so people accept wrong queries more often.",
+      "assumptions": [
+        "The participants read the explanation and do not test it against the request."
+      ],
+      "contradictsScenario": false,
+      "standing": "edge-case",
+      "reason": "Overtrust is known for passive explanations. Interactive steps make the person examine each part.",
+      "resolvedBy": "The accuracy with and without the explanations."
+    },
+    {
+      "answer": "C",
+      "argument": "The steps change a query that the person cannot read into small statements that the person can check with data.",
+      "assumptions": [
+        "The comparison condition gave little or no help."
+      ],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It follows from the mechanism, and the start level of non-experts leaves much room for a gain.",
+      "resolvedBy": "The accuracy with and without the explanations."
+    },
+    {
+      "answer": "D",
+      "argument": "Many studies of explanations find that users feel more confident but do not decide better.",
+      "assumptions": [
+        "Interactive explanations act like static ones."
+      ],
+      "contradictsScenario": false,
+      "standing": "edge-case",
+      "reason": "The pattern comes mainly from static explanations, and the setup says 'interactive'.",
+      "resolvedBy": "The baseline condition and the two accuracy values."
+    }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [
+    {
+      "word": "change",
+      "decidedBy": "The accuracy against a baseline condition",
+      "isStated": false,
+      "changesAnswer": true,
+      "resolvedBy": "The baseline, such as the same check with the SQL text only."
+    }
+  ],
+  "secondReadWords": [
+    "text-to-SQL queries, database queries written from plain requests, with interactive step-by-step explanations"
+  ],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "question",
+      "category": "sufficient-information",
+      "severity": "major",
+      "explanation": "'How did their error-catching accuracy change?' gives no baseline. Against no help a sharp rise is probable, and against a static explanation 'Barely moved' is reasonable.",
+      "recommendation": "Add the comparison, for example 'compared with the SQL text only'."
+    },
+    {
+      "part": "setup",
+      "category": "comprehension",
+      "severity": "major",
+      "explanation": "The definition 'database queries written from plain requests' stands in the middle of the sentence. The player must read again to see that 'with interactive step-by-step explanations' belongs to 'checked' and not to 'written'.",
+      "recommendation": "Split the sentence: one for the generated queries and one for the explanations."
+    },
+    {
+      "part": "answer A",
+      "category": "distractor-quality",
+      "severity": "minor",
+      "explanation": "'Only experts improved' does not answer a question about non-experts, and the setup mentions no experts. The other two wrong answers are usable.",
+      "recommendation": "Replace it with an outcome for the non-experts, such as a gain in confidence only."
+    },
+    {
+      "part": "answers",
+      "category": "consistent-style",
+      "severity": "minor",
+      "explanation": "'It dropped' has a subject, and 'Rose sharply' and 'Barely moved' have none.",
+      "recommendation": "Use one form, for example 'Dropped'."
+    }
+  ],
+  "verdict": "reword"
+}

@@ -1,0 +1,35 @@
+{
+  "questionKey": "CUl5YqZX6Qor",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Eight models wrote simulation input scripts, and most of the scripts were valid for the parser. For the most difficult request, what share was correct in all respects?",
+  "inferredObjective": "The player knows that a script that parses can still be wrong, above all for a difficult scientific task.",
+  "givenInformation": ["Eight LLMs wrote the scripts.", "The scripts are input for molecular dynamics simulations.", "Most scripts passed the parser.", "The question is about the hardest prompt only."],
+  "explanationOnly": ["The number of models."],
+  "selectedAnswer": "C",
+  "selectedReason": "The setup contrasts valid syntax with full correctness, and a specialist task with many physical settings leaves many places for a silent error.",
+  "confidence": 0.86,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    { "text": "A parser checks syntax and not the physics of the simulation.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The hardest prompt was hard enough to defeat almost all models, not only most of them.", "kind": "missing", "changesAnswer": true, "resolvedBy": "What the hardest prompt demanded, such as the number of settings that all had to be correct." },
+    { "text": "\"Fully correct\" means that each physical setting matches the request.", "kind": "missing", "changesAnswer": false, "resolvedBy": "The criterion for a fully correct script." }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Most scripts parsed, so the models know the input language well.", "assumptions": ["A script that parses is correct."], "contradictsScenario": false, "standing": "wrong", "reason": "A parser does not check that the settings describe the requested simulation.", "resolvedBy": "" },
+    { "answer": "B", "argument": "The strongest two or three of eight models can solve a hard prompt, and the weaker ones fail.", "assumptions": ["The strongest models reach the difficulty of the prompt."], "contradictsScenario": false, "standing": "edge-case", "reason": "It fits a moderately hard prompt, and \"hardest\" together with \"fully correct\" points to a lower share.", "resolvedBy": "What the hardest prompt demanded." },
+    { "answer": "C", "argument": "Full correctness needs every setting to be right at once, and little public code exists for this field.", "assumptions": ["The hardest prompt has many dependent settings."], "contradictsScenario": false, "standing": "defensible", "reason": "It follows best from a strict criterion, a hard prompt and a specialist domain.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Most scripts parse, and about half of those then have the right settings.", "assumptions": ["Semantic errors are only moderately common."], "contradictsScenario": false, "standing": "wrong", "reason": "Half is a credible average, but not for the hardest prompt with a strict criterion.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [
+    { "word": "hardest", "decidedBy": "The difficulty order of the prompts in the study, which the text does not describe.", "isStated": false, "changesAnswer": true, "resolvedBy": "What the hardest prompt asked for." }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    { "part": "setup", "category": "sufficient-information", "severity": "major", "explanation": "The text says nothing about \"the hardest prompt\". A player who knows that valid syntax is not correctness still must guess if the share was \"About a third\" or \"Almost none\".", "recommendation": "Add what the hardest prompt demanded, for example a simulation with several stages whose settings must all agree." },
+    { "part": "question", "category": "practical-relevance", "severity": "minor", "explanation": "\"How many scripts\" asks for a share to recall. The useful point, that a passed parser check does not prove a correct script, appears only by implication.", "recommendation": "Ask what the passed parser check shows about the correctness of the scripts." }
+  ],
+  "verdict": "reword"
+}

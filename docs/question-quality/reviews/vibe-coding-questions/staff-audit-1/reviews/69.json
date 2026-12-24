@@ -1,0 +1,109 @@
+{
+  "questionKey": "gSugiNyRtw1r",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "In a study of 100 students, computer science grades and writing skill each predicted success at vibe coding. How large was the part that only computer science explained, compared with the part that only writing explained?",
+  "inferredObjective": "The player recalls one ratio from one study. A possible deeper aim is to know that computer science knowledge matters more than writing skill.",
+  "givenInformation": [
+    "The study is from 2026 and has 100 students.",
+    "CS achievement predicted vibe coding performance.",
+    "Writing skill predicted vibe coding performance."
+  ],
+  "explanationOnly": [
+    "The year of the study",
+    "The sample size"
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "Technical knowledge probably adds more than writing skill, and a factor of ten does not agree with a writing effect that matters. This is an estimate and not knowledge of the figure.",
+  "confidence": 0.7,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    {
+      "text": "The unique variance of CS achievement was about two times that of writing skill in this study.",
+      "kind": "missing",
+      "changesAnswer": true,
+      "resolvedBy": "The unique variance of each predictor in the study."
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "'Roughly half' means that CS explained half of all the variance, and not half as much as writing.",
+      "answer": "B",
+      "removedByText": true,
+      "resolvedBy": "The question says 'relative to writing'."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "Vibe coding still produces software, so knowledge of software can dominate.",
+      "assumptions": ["Writing adds almost nothing after CS is included."],
+      "contradictsScenario": false,
+      "standing": "edge-case",
+      "reason": "The setup calls both skills predictors, which makes a ratio of ten unlikely but possible.",
+      "resolvedBy": "The unique variance of each predictor."
+    },
+    {
+      "answer": "B",
+      "argument": "The input is natural language, so a clear writer can have the larger advantage.",
+      "assumptions": ["Prompt clarity mattered more than technical knowledge."],
+      "contradictsScenario": false,
+      "standing": "edge-case",
+      "reason": "Nothing in the text says which predictor was stronger.",
+      "resolvedBy": "The unique variance of each predictor."
+    },
+    {
+      "answer": "C",
+      "argument": "A person with CS knowledge writes a better specification and also judges the result, so CS adds more, while writing still counts.",
+      "assumptions": ["The measured ratio was near two."],
+      "contradictsScenario": false,
+      "standing": "edge-case",
+      "reason": "It is the most plausible estimate, but the given facts do not support one ratio over another.",
+      "resolvedBy": "The unique variance of each predictor."
+    },
+    {
+      "answer": "D",
+      "argument": "The setup names the two predictors side by side and gives no difference.",
+      "assumptions": ["The two effects had a similar size."],
+      "contradictsScenario": false,
+      "standing": "edge-case",
+      "reason": "The statement that both predicted performance agrees with equal contributions as well.",
+      "resolvedBy": "The unique variance of each predictor."
+    }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [
+    {
+      "word": "How much, relative to writing",
+      "decidedBy": "The ratio of the unique variance of the two predictors in the study.",
+      "isStated": false,
+      "changesAnswer": true,
+      "resolvedBy": "The measured unique variance of each predictor."
+    }
+  ],
+  "secondReadWords": ["unique variance", "How much unique variance did CS add, relative to writing", "Roughly half"],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "question",
+      "category": "one-defensible-answer",
+      "severity": "blocker",
+      "explanation": "The setup says only that both skills 'predicted vibe coding performance'. Half, equal, twice and tenfold all agree with that, so a person who knows software work cannot determine the ratio.",
+      "recommendation": "Do not ask for the ratio. Put the measured figures in the setup or the explanation, and ask what they mean for a decision."
+    },
+    {
+      "part": "question",
+      "category": "comprehension",
+      "severity": "major",
+      "explanation": "'unique variance' is a term from regression statistics, and many software people do not know it. 'Roughly half' then reads first as half of the variance.",
+      "recommendation": "Write 'how much more of the difference in scores did CS achievement alone explain than writing skill alone'."
+    },
+    {
+      "part": "question",
+      "category": "practical-relevance",
+      "severity": "minor",
+      "explanation": "The question asks for one statistic from a study of 100 students. No decision at work depends on that ratio.",
+      "recommendation": "Ask which skill a person must build to improve at vibe coding, and use the statistic as support."
+    }
+  ],
+  "verdict": "replace"
+}

@@ -1,0 +1,44 @@
+{
+  "questionKey": "y11nkOlOSxgW",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Researchers observed twelve beginners who made websites with an AI site generator. Which technique did the researchers use for the observation?",
+  "inferredObjective": "The player remembers the research method of one small usability study.",
+  "givenInformation": ["The study is from 2025.", "Twelve novices took part.", "They built sites with Wix ADI, which generates full sites.", "The researchers watched them."],
+  "explanationOnly": ["The year.", "The name of the tool."],
+  "selectedAnswer": "C",
+  "selectedReason": "Eye tracking is a normal technique for a usability study with about twelve people, and it follows a person during the work. The other three do not follow novices who use a site builder.",
+  "confidence": 0.97,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "The researchers watched the participants while they worked.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "Eye tracking is usual in small studies of user interfaces.", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "An audit of the generated sites shows what each novice achieved.", "assumptions": ["The study judged the product and not the process."], "contradictsScenario": true, "standing": "wrong", "reason": "The question asks how the study followed people, and an audit examines a finished artifact. A site builder also hides the code.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Purchases of plans show which novices continued with the tool.", "assumptions": ["The vendor shared its records."], "contradictsScenario": true, "standing": "wrong", "reason": "Sales data does not show how twelve people build a site.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Gaze data shows where a novice looks and gets lost in the interface, and twelve people are enough for it.", "assumptions": ["The researchers had the participants in a session."], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only listed technique that follows a user of an interface in a practical way.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Brain activity shows mental load, and some studies of programmers measured it.", "assumptions": ["The participants could build a site in or with a scanner."], "contradictsScenario": false, "standing": "edge-case", "reason": "Such studies exist for short code tasks, but a full site build does not suit the equipment.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "secondReadWords": ["follow them"],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "answers",
+      "category": "distractor-quality",
+      "severity": "major",
+      "explanation": "\"Sales data\" and \"Brain scans\" are not credible for twelve novices who build sites, and \"Code audits\" do not follow a person. \"watched\" in the setup also points to \"Eye tracking\".",
+      "recommendation": "Use other methods that observe a user, such as screen recordings, diaries or think-aloud sessions."
+    },
+    {
+      "part": "question",
+      "category": "practical-relevance",
+      "severity": "minor",
+      "explanation": "\"Which method did the study use to follow them?\" asks for a detail of a paper. No choice about AI site generators depends on the method.",
+      "recommendation": "Ask about what the study found that novices do with a generated site."
+    }
+  ],
+  "verdict": "replace"
+}

@@ -1,0 +1,100 @@
+{
+  "questionKey": "DB6QMaP4LG7P",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "In a benchmark for new features in real repositories, what type of input told the agent which feature to make?",
+  "inferredObjective": "The player recalls that this benchmark gave agents only a natural-language description, as a vibe coding user does.",
+  "givenInformation": [
+    "The benchmark is FeatBench, from 2025.",
+    "It measured how well coding agents added features.",
+    "The repositories were real."
+  ],
+  "explanationOnly": [
+    "The name of the benchmark",
+    "The year"
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "A benchmark for agents on features usually imitates a user who describes the feature in words. The word \"request\" also fits this answer directly.",
+  "confidence": 0.96,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    {
+      "text": "The benchmark imitated a user who describes a feature and gives no code.",
+      "kind": "missing",
+      "changesAnswer": true,
+      "resolvedBy": "A statement in the setup that the benchmark imitates vibe coding users."
+    },
+    {
+      "text": "Tests in such benchmarks are normally kept hidden for the evaluation.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "Several code generation benchmarks give a function signature or a skeleton that the model completes.",
+      "assumptions": ["The benchmark used a completion format."],
+      "contradictsScenario": false,
+      "standing": "edge-case",
+      "reason": "That format is usual for small functions, not for a feature in a full repository.",
+      "resolvedBy": "A statement of the input format."
+    },
+    {
+      "answer": "B",
+      "argument": "People ask agents for features in words, so a realistic benchmark does the same.",
+      "assumptions": ["The benchmark imitated real users."],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It is the normal input of a coding agent, and it is the only answer that is a request by itself.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "Many features change a screen, and a design image shows the target.",
+      "assumptions": ["The features were visual."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Features of general repositories often have no user interface, so a mockup cannot describe them.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "A failing test states the necessary behavior exactly, and an agent can work until it passes.",
+      "assumptions": ["The tests were visible to the agent."],
+      "contradictsScenario": false,
+      "standing": "edge-case",
+      "reason": "Benchmarks normally use such tests to score the result and do not show them to the agent.",
+      "resolvedBy": "A statement that the agent did or did not see the tests."
+    }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "B",
+  "findings": [
+    {
+      "part": "answer B",
+      "category": "guess-resistance",
+      "severity": "major",
+      "explanation": "The question asks what the agent received \"as its request\", and only answer B contains the word \"request\". The repeated word shows the answer.",
+      "recommendation": "Ask \"What did each agent receive as input?\" and change B to \"Plain-language description\"."
+    },
+    {
+      "part": "setup",
+      "category": "sufficient-information",
+      "severity": "major",
+      "explanation": "The setup does not say which type of user the benchmark imitated. When the repeated word is removed, a player must guess that the agent did not get a skeleton or a test file.",
+      "recommendation": "Add that the benchmark imitates vibe coding users, who do not write code or tests."
+    },
+    {
+      "part": "question",
+      "category": "practical-relevance",
+      "severity": "minor",
+      "explanation": "The question asks for a detail of how one benchmark was made. No decision of the player depends on it.",
+      "recommendation": "Ask what the input format means for a reader who applies the scores to their own work."
+    }
+  ],
+  "verdict": "reword"
+}

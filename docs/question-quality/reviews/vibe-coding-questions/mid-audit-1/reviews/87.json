@@ -1,0 +1,125 @@
+{
+  "questionKey": "qXMTWRdEzYZ6",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "People without technical skill asked paid chatbots in 2025 for an app with 16 functions. How many of the 16 did the chatbots deliver?",
+  "inferredObjective": "Recall of one result, as a sign of how much of a large request a chatbot satisfies.",
+  "givenInformation": [
+    "The users were non-technical.",
+    "They used subscription chatbots, for example Gemini Pro.",
+    "The request was from 2025 and had 16 functions."
+  ],
+  "explanationOnly": [
+    "The type of the app, the other chatbots and the difference between them."
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "A chatbot that gets a long list in one request usually delivers a part of it and leaves stubs for the rest. This is an estimate.",
+  "confidence": 0.35,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    {
+      "text": "The users sent one request and did not continue with corrections.",
+      "kind": "missing",
+      "changesAnswer": true,
+      "resolvedBy": "The number of prompts that each user sent."
+    },
+    {
+      "text": "A function counts as built only when it works.",
+      "kind": "missing",
+      "changesAnswer": true,
+      "resolvedBy": "The rule that the study used for a built function."
+    },
+    {
+      "text": "The number is an average for all the chatbots, and not the result of one product.",
+      "kind": "missing",
+      "changesAnswer": true,
+      "resolvedBy": "The chatbot or the average that the number describes."
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "A function counts when it appears in the generated interface, so most of the list is present.",
+      "answer": "B",
+      "removedByText": false,
+      "resolvedBy": "The rule for a built function."
+    },
+    {
+      "reading": "A function counts only when the non-technical user can run it, so almost nothing counts.",
+      "answer": "D",
+      "removedByText": false,
+      "resolvedBy": "The rule for a built function and who ran the app."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "A person without technical skill receives code in a chat and cannot run it, so no function exists for that person.",
+      "assumptions": ["The user had to install and run the code alone."],
+      "contradictsScenario": false,
+      "standing": "edge-case",
+      "reason": "Chatbots of 2025 also show running previews, so zero needs an unusual condition.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "Models of 2025 produce simple create, read and update functions easily, so most of a list of 16 appears.",
+      "assumptions": ["The functions were simple.", "Presence in the app was enough."],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "The text gives neither the difficulty of the functions nor the rule, and this number fits what such chatbots deliver for simple apps.",
+      "resolvedBy": "The rule for a built function and the difficulty of the functions."
+    },
+    {
+      "answer": "C",
+      "argument": "One long request exceeds what a chat reply covers well, so the model does the first functions and shortens the rest.",
+      "assumptions": ["There was one request.", "Only functions that work count."],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "Partial delivery is the common experience with a long list in one prompt.",
+      "resolvedBy": "The number of prompts and the rule for a built function."
+    },
+    {
+      "answer": "D",
+      "argument": "Without storage, login and hosting, only a function or two really works.",
+      "assumptions": ["Most functions needed a server."],
+      "contradictsScenario": false,
+      "standing": "edge-case",
+      "reason": "The setup does not say that the functions needed a server.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [],
+  "secondReadWords": ["sent subscription chatbots such as Gemini Pro a 2025 request"],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "question",
+      "category": "one-defensible-answer",
+      "severity": "blocker",
+      "explanation": "About 6 and about 12 are both reasonable estimates, and no fact in the text separates them.",
+      "recommendation": "State the result in the setup, and ask how to divide or check such a request."
+    },
+    {
+      "part": "setup",
+      "category": "sufficient-information",
+      "severity": "blocker",
+      "explanation": "The text does not say how many prompts each person sent, or if 'built' means present or working. It also does not say which chatbot the number describes.",
+      "recommendation": "Add the number of prompts, the rule for 'built' and the chatbot that the number belongs to."
+    },
+    {
+      "part": "setup",
+      "category": "comprehension",
+      "severity": "major",
+      "explanation": "In 'sent subscription chatbots such as Gemini Pro a 2025 request', the object is far from the verb, and '2025 request' is not natural.",
+      "recommendation": "Write 'In 2025, non-technical people asked paid chatbots, such as Gemini Pro, for an app with 16 functions'."
+    },
+    {
+      "part": "question",
+      "category": "practical-relevance",
+      "severity": "major",
+      "explanation": "The answer is a count from one trial of old products. A builder decides nothing with it.",
+      "recommendation": "Test the practice that follows from an incomplete result."
+    }
+  ],
+  "verdict": "replace"
+}

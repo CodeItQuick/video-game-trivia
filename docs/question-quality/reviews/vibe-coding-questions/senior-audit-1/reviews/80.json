@@ -1,0 +1,51 @@
+{
+  "questionKey": "eBGQAJgZrMaz",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A literature review separated well-supported claims about vibe coding from poorly supported ones. The question asks which topic, relevant to production, has little evidence.",
+  "inferredObjective": "The player knows that research supports fast prototypes but says little about the upkeep of vibe-coded software.",
+  "givenInformation": ["The review is from 2026", "It mapped strong and thin evidence on vibe coding"],
+  "explanationOnly": ["The year 2026"],
+  "selectedAnswer": "B",
+  "selectedReason": "Vibe coding is new, so few studies followed such code for years. Upkeep is also the only listed topic that concerns production.",
+  "confidence": 0.97,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "The limited topic matters for production use.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "Evidence about upkeep needs a long period of observation, and the practice is recent.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Speed claims often come from self-reports, so strong measurements are few.", "assumptions": ["The review rejected the speed studies"], "contradictsScenario": false, "standing": "wrong", "reason": "Speed of a prototype is the most studied benefit, and it does not concern production use.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Nobody observed enough vibe-coded systems over several years of change.", "assumptions": ["The practice is too recent for long studies"], "contradictsScenario": false, "standing": "defensible", "reason": "It fits both the production condition and the age of the practice.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Demo quality is a matter of opinion and is seldom measured.", "assumptions": ["The review looked at demos as a separate topic"], "contradictsScenario": true, "standing": "wrong", "reason": "A demo is not production use.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Few studies rate the visual finish of generated interfaces.", "assumptions": ["Visual finish decides if software is ready for production"], "contradictsScenario": false, "standing": "edge-case", "reason": "It holds only for products where appearance is the main risk, which the setup does not suggest.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "secondReadWords": ["What evidence stays limited for production use"],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "question",
+      "category": "practical-relevance",
+      "severity": "major",
+      "explanation": "The question asks for one entry of a map of evidence. It does not ask what a team does when that evidence is absent.",
+      "recommendation": "Describe a team that wants to keep a vibe-coded prototype for years, and ask which claim the evidence does not support."
+    },
+    {
+      "part": "answers",
+      "category": "distractor-quality",
+      "severity": "major",
+      "explanation": "\"Prototype speed\" and \"Demo quality\" name things that are not production, so the words \"production use\" remove them. Only \"Interface polish\" remains, and it is weak.",
+      "recommendation": "Use wrong answers that also concern software in production."
+    },
+    {
+      "part": "question",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "\"What evidence stays limited\" asks for a kind of evidence, but the answers are topics.",
+      "recommendation": "Ask on which topic the evidence is limited."
+    }
+  ],
+  "verdict": "replace"
+}

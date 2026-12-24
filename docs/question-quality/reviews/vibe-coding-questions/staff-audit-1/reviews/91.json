@@ -1,0 +1,100 @@
+{
+  "questionKey": "Ohg9DD4+HY/e",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "An LLM wrote a simulation input script and the parser accepted it. The question asks what the lab still needs before it relies on the results of the simulation.",
+  "inferredObjective": "The player knows that a script with valid syntax can still describe the wrong physics, so a domain expert must check it.",
+  "givenInformation": [
+    "An LLM wrote a LAMMPS input script.",
+    "The script is for a lab simulation.",
+    "The script passes the parser on the first run.",
+    "The lab wants to know when it can trust the results."
+  ],
+  "explanationOnly": [
+    "The name LAMMPS is not necessary for the answer. Any simulation tool with a parser gives the same question."
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "A parser checks syntax only. The force field, units, time step and boundary conditions can be wrong in a script that parses, and only a review of the science finds that.",
+  "confidence": 0.99,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    {
+      "text": "A parser pass proves valid syntax and does not prove correct physics.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "No scientist examined the script before the run.",
+      "kind": "prior-knowledge",
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "A second parser run confirms that the first pass was not an accident of the environment.",
+      "assumptions": ["The parser gives different results on the same file."],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The script already passed, and a parser is deterministic. A rerun adds no information about the physics.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "The tool accepted the script at once, so the script is ready to use.",
+      "assumptions": ["Accepted syntax means a correct simulation."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "A valid script can hold wrong units or a wrong potential. The question also says that something must happen.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "A person who knows the physics must confirm that the script models the intended system before anyone uses the output.",
+      "assumptions": ["Syntax checks do not cover scientific validity."],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It is the only answer that examines whether the simulation is correct.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "More compute permits larger systems and longer runs, which reduces statistical error.",
+      "assumptions": ["The results are weak because the run is too small."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Nothing in the setup reports a compute limit, and speed does not correct a wrong model.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [],
+  "secondReadWords": ["LAMMPS"],
+  "answerShownByForm": "C",
+  "findings": [
+    {
+      "part": "answers",
+      "category": "distractor-quality",
+      "severity": "major",
+      "explanation": "No wrong answer attracts a person with some knowledge. 'Parser rerun' repeats a check that passed, 'Nothing further' conflicts with 'What must happen', and 'Faster hardware' has no link to trust.",
+      "recommendation": "Replace the wrong answers with checks that look sufficient and are not, such as a run that completes without errors or a second LLM that approves the syntax."
+    },
+    {
+      "part": "answers",
+      "category": "guess-resistance",
+      "severity": "major",
+      "explanation": "With the question covered, 'Scientific review' is the only answer that sounds like a responsible action, and it echoes the word 'lab' of the setup.",
+      "recommendation": "Make each answer a verification step of the same type, so that the player must know what each step proves."
+    },
+    {
+      "part": "setup",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "'LAMMPS' is a molecular dynamics tool that most software people do not know, and the text does not explain it.",
+      "recommendation": "Write 'molecular dynamics input script' in place of 'LAMMPS input script', or add those words."
+    }
+  ],
+  "verdict": "reword"
+}

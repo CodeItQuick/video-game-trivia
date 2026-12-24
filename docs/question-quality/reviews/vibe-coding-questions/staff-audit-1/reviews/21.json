@@ -1,0 +1,49 @@
+{
+  "questionKey": "d6EDBxll4jlI",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Generated interfaces pass automated accessibility checks. Which kind of problem do screen reader users still find in them?",
+  "inferredObjective": "The player knows that a clean automated accessibility report does not prove that a page has correct semantics for assistive technology.",
+  "givenInformation": [
+    "The interfaces were generated.",
+    "They passed automated accessibility checkers.",
+    "A colleague believes that a pass means that the interfaces work for every user.",
+    "Screen reader users still met something."
+  ],
+  "explanationOnly": [],
+  "selectedAnswer": "C",
+  "selectedReason": "A screen reader depends on roles, names, structure and state. Automated checkers find only part of the errors in these, so wrong semantics can stay after a pass.",
+  "confidence": 0.95,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "Automated checkers miss a part of the semantic errors.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "A screen reader user is affected by semantics and not by color.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The checkers found no problem, so no barrier is left.", "assumptions": ["Checkers cover each accessibility need."], "contradictsScenario": true, "standing": "wrong", "reason": "The word \"still\" says that the users met something, and checkers cover only a part of the guidelines.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Heavy generated markup can make a screen reader respond slowly.", "assumptions": ["The markup is large.", "No other barrier exists."], "contradictsScenario": false, "standing": "wrong", "reason": "Nothing in the setup is about speed, and \"only\" excludes the semantic errors that checkers are known to miss.", "resolvedBy": "" },
+    { "answer": "C", "argument": "A checker sees that a label or role exists, but not that it is the right one. The screen reader speaks the wrong one.", "assumptions": ["The checkers test presence more than meaning."], "contradictsScenario": false, "standing": "defensible", "reason": "It is the one barrier in the list that affects a screen reader and that an automated pass can hide.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Generated styles often have poor contrast, and some contrast errors escape a checker.", "assumptions": ["The affected users see the screen."], "contradictsScenario": true, "standing": "wrong", "reason": "A screen reader speaks the content, so a color defect is not what its users meet.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "secondReadWords": ["Semantic violations"],
+  "answerShownByForm": "C",
+  "findings": [
+    {
+      "part": "answers",
+      "category": "distractor-quality",
+      "severity": "major",
+      "explanation": "No wrong answer is tempting after the setup. \"Zero barriers\" contradicts \"still meet\", \"Only slowness\" has no link to the checkers, and \"Color glitches\" does not concern a person who uses a screen reader.",
+      "recommendation": "Replace at least two wrong answers with barriers that a screen reader user can meet but that a checker normally reports, such as a missing image description."
+    },
+    {
+      "part": "answers",
+      "category": "guess-resistance",
+      "severity": "major",
+      "explanation": "\"Zero\" and \"Only\" are absolute words in two wrong answers, and \"Semantic violations\" is the only technical term in the set. The form points to C.",
+      "recommendation": "Remove the absolute words and give each answer the same level of technical detail."
+    }
+  ],
+  "verdict": "reword"
+}

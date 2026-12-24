@@ -1,0 +1,101 @@
+{
+  "questionKey": "tOOHTjnN3RwG",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A researcher wants to treat vibe coders as one uniform group who never look at the code. What finding from interviews and observation shows that this is a mistake?",
+  "inferredObjective": "The player knows that vibe coders differ in how much generated code they read and check, so one label does not describe them.",
+  "givenInformation": [
+    "The researcher plans to treat all vibe coders as one group.",
+    "The plan assumes that the group never reads the generated code.",
+    "Qualitative evidence warns against the plan."
+  ],
+  "explanationOnly": [],
+  "selectedAnswer": "C",
+  "selectedReason": "The plan assumes uniform behavior. Evidence of different behavior is the direct objection to it.",
+  "confidence": 0.97,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    {
+      "text": "Some vibe coders read or test the generated code and others do not.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "A very large sample can make a trivial difference look significant.",
+      "assumptions": [
+        "The objection is about the size of the sample."
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Qualitative studies have small samples, and the size of a sample does not argue against one uniform group.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "If the tools were stable, the habits of the users would be easy to describe once.",
+      "assumptions": [
+        "Vibe coding tools stay the same."
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "These tools change quickly, and stable tools would support the plan and not warn against it.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "Interviews show people who accept everything, people who skim and people who review with care. One group with one habit hides these differences.",
+      "assumptions": [
+        "The interviews cover people with different habits."
+      ],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It attacks both parts of the plan: the single group and the single habit.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "The plan says that the group never reads the code, and evidence of readers contradicts that.",
+      "assumptions": [
+        "Each vibe coder reads the code."
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Many vibe coders say that they do not read the code, so 'everyone' is false.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "secondReadWords": [
+    "the qualitative evidence"
+  ],
+  "answerShownByForm": "C",
+  "findings": [
+    {
+      "part": "answers",
+      "category": "distractor-quality",
+      "severity": "major",
+      "explanation": "Only 'Everyone reads code' answers the plan of the researcher. 'Samples too large' does not fit qualitative work, and 'Tools never change' is false at first sight and gives no warning.",
+      "recommendation": "Replace answers A and B with objections that a researcher can raise, such as a group that is too new to define."
+    },
+    {
+      "part": "answers",
+      "category": "guess-resistance",
+      "severity": "major",
+      "explanation": "'Never' and 'Everyone' are absolute words in two wrong answers, and 'Practice varies widely' is the moderate one. It is also the plain opposite of 'as one group' in the setup, so a reader with no knowledge finds it.",
+      "recommendation": "Remove the absolute words from answers B and D."
+    },
+    {
+      "part": "question",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "'the qualitative evidence' refers to evidence that the setup does not introduce.",
+      "recommendation": "Say 'interviews with vibe coders'."
+    }
+  ],
+  "verdict": "reword"
+}

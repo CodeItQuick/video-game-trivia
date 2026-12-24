@@ -1,0 +1,33 @@
+{
+  "questionKey": "/jga2C9doKdU",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "People who vibe code told how they handled quality checks. What was the common outcome for those checks?",
+  "inferredObjective": "The player knows that vibe coders tend to accept generated code without tests or review.",
+  "givenInformation": ["The source is practitioner accounts from vibe coders.", "The accounts describe the quality assurance step."],
+  "explanationOnly": ["The year 2025"],
+  "selectedAnswer": "D",
+  "selectedReason": "Vibe coding favors speed and trust in the output, so people often run the app and move on without tests or review.",
+  "confidence": 0.98,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    { "text": "Vibe coders put speed before verification.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Vibe coders give most work to the AI, so they also ask it to write and run the tests.", "assumptions": ["The AI covers the whole step without a person"], "contradictsScenario": false, "standing": "wrong", "reason": "Some people delegate checks to the AI, but \"fully\" claims complete coverage that this casual style does not have.", "resolvedBy": "" },
+    { "answer": "B", "argument": "People who distrust generated code check it a second time.", "assumptions": ["Distrust leads to extra checks"], "contradictsScenario": false, "standing": "wrong", "reason": "Double checks remove the speed that draws people to this style.", "resolvedBy": "" },
+    { "answer": "C", "argument": "A person without coding skill can hire a professional to review the result.", "assumptions": ["The project has a budget for review"], "contradictsScenario": false, "standing": "edge-case", "reason": "It happens for a serious launch, and it is not the usual case.", "resolvedBy": "" },
+    { "answer": "D", "argument": "The app appears to work, so its maker sees no reason to test it.", "assumptions": ["The accounts are candid"], "contradictsScenario": false, "standing": "defensible", "reason": "It matches the known habit of accepting generated output on sight.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [
+    { "word": "usually", "decidedBy": "How often each outcome appears in the accounts", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "D",
+  "findings": [
+    { "part": "answer D", "category": "guess-resistance", "severity": "major", "explanation": "\"Often skipped\" is the only answer with a frequency word, and it echoes \"usually\" in the question. \"Fully automated\" next to it reads as an absolute claim.", "recommendation": "Remove \"Often\" from the answer, and remove \"Fully\" from answer A." },
+    { "part": "answers", "category": "distractor-quality", "severity": "major", "explanation": "\"Done twice over\" and \"Done by experts\" oppose what \"vibe coders\" are known for, so only \"Fully automated\" attracts a person with some knowledge.", "recommendation": "Replace \"Done twice over\" with a plausible habit, such as a check that waits until after launch, if the accounts do not report it as common." }
+  ],
+  "verdict": "reword"
+}

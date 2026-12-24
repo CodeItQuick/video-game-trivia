@@ -1,0 +1,39 @@
+{
+  "questionKey": "f9t3zKeMRzR4",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A benchmark gave AI coding systems one score for the look of the web apps and one for how the apps worked. Which of the two was usually the weaker score?",
+  "inferredObjective": "The player knows that AI-generated web apps tend to look right before they work right, so behavior needs the closer check.",
+  "givenInformation": ["The benchmark is from 2026", "It scored 14 coding systems", "It scored the look of generated web apps", "It scored the behavior of generated web apps", "One score was lower for almost every system"],
+  "explanationOnly": ["The year 2026", "The number of systems, 14"],
+  "selectedAnswer": "A",
+  "selectedReason": "Models copy layout and styling well, but state, events and data flow across a whole app fail more often. A look can be right while the buttons do nothing.",
+  "confidence": 0.87,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    { "text": "Generated apps reproduce appearance more easily than working interaction.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The two scores use a comparable scale.", "kind": "stated", "changesAnswer": true, "resolvedBy": "The question compares the two scores directly." }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Behavior needs correct logic, state and wiring between parts, and a polished screen hides these faults from the model and the user.", "assumptions": ["Behavior was tested by use of the app"], "contradictsScenario": false, "standing": "defensible", "reason": "It is one of the two scores, and it is the known weak side of generated apps.", "resolvedBy": "" },
+    { "answer": "B", "argument": "A strong system can be good at both, so the two scores can move together.", "assumptions": ["The scores tie for almost every system"], "contradictsScenario": true, "standing": "wrong", "reason": "The question says that one score was lower for almost every system.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Generated apps often ship heavy bundles and load slowly.", "assumptions": ["The benchmark scored load time"], "contradictsScenario": true, "standing": "wrong", "reason": "The setup names two scores, and load time is neither of them.", "resolvedBy": "" },
+    { "answer": "D", "argument": "A strict comparison with a reference design punishes small differences in spacing and color, so a working app can still score low on looks.", "assumptions": ["The visual score was a strict match with a reference"], "contradictsScenario": false, "standing": "edge-case", "reason": "It needs an unusually strict visual measure that the setup does not suggest.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [
+    { "word": "lower", "decidedBy": "The value of the look score against the behavior score for each system", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "answers",
+      "category": "distractor-quality",
+      "severity": "major",
+      "explanation": "Only 'Visual match' is a wrong answer that a player can pick after the setup. 'Load time' is not one of the two scores that the setup names, and 'Neither, equal' contradicts 'lower for almost every system'. The question becomes a choice between two answers.",
+      "recommendation": "Ask what a team must check most closely in such an app, or name more scored dimensions in the setup, so that each answer is a real candidate."
+    }
+  ],
+  "verdict": "reword"
+}

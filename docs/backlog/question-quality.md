@@ -3357,7 +3357,7 @@ that is about 304 agents and 28 million tokens. One run takes one file.
 - The topic coverage and the tier coverage of the bank do not change
 - The ticket records the counts and the agents, and compares the bank with its baseline
 
-### QUIZ-1304 · Fix the other three files of the vibe-coding bank
+### QUIZ-1304 · Fix the other questions of the vibe-coding bank
 **Type:** Feature | **Priority:** P2
 **Depends on:** QUIZ-1250
 **Discovered by:** the pilot of QUIZ-1250 on 2026-12-24. The tickets of QUIZ-1294 to QUIZ-1321 are in the
@@ -3365,8 +3365,23 @@ order of the ranking of QUIZ-1249.
 
 **Value alone:** a player of this bank gets questions that are clear, true to their evidence and hard to guess.
 
-**Size:** 47 questions with a defect: `junior.ts` 9, `senior.ts` 19, `staff.ts` 19. At the cost of the pilot,
-that is about 230 agents and 21 million tokens. One run takes one file.
+**Audit:** on 2026-12-24 a blind review read the 387 questions that the pilot did not change. The scripts had
+flagged 53. The review found a blocker in 84 questions and a major defect in 269 more. It found 34 with no such
+defect, and gave the verdict keep to 31. The reviews are in the `*-audit-1` folders of
+`docs/question-quality/reviews/vibe-coding-questions/`.
+
+| File | Reviewed | Blocker | Major | Smaller or none |
+|---|---|---|---|---|
+| `junior.ts` | 100 | 27 | 65 | 8 |
+| `mid.ts` | 87 | 19 | 60 | 8 |
+| `senior.ts` | 100 | 18 | 74 | 8 |
+| `staff.ts` | 100 | 20 | 70 | 10 |
+
+The most frequent defects are weak wrong answers (183 questions), facts missing from the setup (162) and a key
+that a person can guess (96). The 400 questions share 95 claims, and most claims have four or five questions.
+
+**Limits of the audit:** each question had one blind reviewer. No evidence review ran, so a kept question can
+still say more than its claim.
 
 **Acceptance Criteria:**
 - Each file goes through `docs/question-quality/remediation.md`
@@ -3808,7 +3823,7 @@ had only tertiary students, so a player can apply its result to children.
 | QUIZ-1301 | Fix the ai-workflow bank | E103 Existing Question Bank Remediation | P2 | No |
 | QUIZ-1302 | Fix the agentic-coding bank | E103 Existing Question Bank Remediation | P2 | No |
 | QUIZ-1303 | Fix the ai-security bank | E103 Existing Question Bank Remediation | P2 | No |
-| QUIZ-1304 | Fix the other three files of the vibe-coding bank | E103 Existing Question Bank Remediation | P2 | No |
+| QUIZ-1304 | Fix the other questions of the vibe-coding bank | E103 Existing Question Bank Remediation | P2 | No |
 | QUIZ-1305 | Fix the agent-specs bank | E103 Existing Question Bank Remediation | P2 | No |
 | QUIZ-1306 | Fix the dev bank | E103 Existing Question Bank Remediation | P2 | No |
 | QUIZ-1307 | Fix the databases bank | E103 Existing Question Bank Remediation | P2 | No |

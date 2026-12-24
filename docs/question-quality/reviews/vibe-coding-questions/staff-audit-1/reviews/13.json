@@ -1,0 +1,115 @@
+{
+  "questionKey": "XXvDoSidQDa9",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Two abilities predict how well a person does at vibe coding: writing, and achievement in computer science. Which one is the stronger predictor?",
+  "inferredObjective": "The player knows that computer science knowledge still predicts vibe coding results more strongly than writing skill.",
+  "givenInformation": [
+    "Writing skill predicts vibe coding performance.",
+    "CS achievement predicts vibe coding performance.",
+    "A colleague says that programming knowledge no longer matters."
+  ],
+  "explanationOnly": [],
+  "selectedAnswer": "C",
+  "selectedReason": "A person with CS knowledge can specify, test and correct generated software, which writing skill alone does not give. The claim of the colleague is also there to be refuted, and this answer refutes it most strongly.",
+  "confidence": 0.86,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    {
+      "text": "The study that compared the two found a larger effect for CS achievement.",
+      "kind": "missing",
+      "changesAnswer": true,
+      "resolvedBy": "The effect of each predictor in the study."
+    },
+    {
+      "text": "'More weight' is the unique contribution of each predictor when both are in one model.",
+      "kind": "missing",
+      "changesAnswer": false,
+      "resolvedBy": "The name of the statistic, such as the unique share of explained variance."
+    }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "The input of vibe coding is prose. A person who writes clear requests gets better output, and the model supplies the syntax.",
+      "assumptions": [
+        "The quality of the request decides the result more than the ability to judge it."
+      ],
+      "contradictsScenario": false,
+      "standing": "edge-case",
+      "reason": "It can hold for small tasks where the first output is good enough. The setup does not name such tasks.",
+      "resolvedBy": "The task type and the measured effect of each predictor."
+    },
+    {
+      "answer": "B",
+      "argument": "The setup says that both predict performance and gives no difference between them.",
+      "assumptions": [
+        "The absence of a stated difference means that there is none."
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Two predictors seldom have the same effect, and the question asks for the one with more.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "To decompose a problem, find a fault and describe the correction, a person uses CS knowledge. That work decides if the software functions.",
+      "assumptions": [
+        "The performance measure includes working software."
+      ],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It agrees with what practitioners see: people with a technical base recover from bad output better.",
+      "resolvedBy": "The measured effect of each predictor."
+    },
+    {
+      "answer": "D",
+      "argument": "The model does the work, so the skill of the person has little effect.",
+      "assumptions": [
+        "Human skill does not affect the result."
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The first sentence says that both skills predict performance.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [
+    {
+      "word": "more weight",
+      "decidedBy": "The strength of each predictor in a statistical model",
+      "isStated": false,
+      "changesAnswer": false,
+      "resolvedBy": "The name of the statistic in the setup."
+    }
+  ],
+  "secondReadWords": [
+    "CS achievement"
+  ],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "setup",
+      "category": "sufficient-information",
+      "severity": "major",
+      "explanation": "'Which of the two skills carried more weight?' asks for the result of a study that the setup does not mention or describe. A practitioner can argue for 'Writing skill' and must guess what was measured.",
+      "recommendation": "Put the two measured effects in the setup, and ask what they say about the claim of the colleague."
+    },
+    {
+      "part": "setup",
+      "category": "guess-resistance",
+      "severity": "major",
+      "explanation": "'A colleague says programming knowledge no longer matters' reads as a claim to refute, so it points to 'CS achievement' without any knowledge. The question does not use the colleague in another way.",
+      "recommendation": "Make the question about the claim of the colleague, or delete the sentence."
+    },
+    {
+      "part": "answer D",
+      "category": "distractor-quality",
+      "severity": "minor",
+      "explanation": "'Neither skill' contradicts 'both predict vibe coding performance' in the first sentence. Two usable wrong answers remain.",
+      "recommendation": "Replace it with an answer that agrees with the first sentence."
+    }
+  ],
+  "verdict": "reword"
+}

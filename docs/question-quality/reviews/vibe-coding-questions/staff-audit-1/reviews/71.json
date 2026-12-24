@@ -1,0 +1,37 @@
+{
+  "questionKey": "dqFs9i7WNn7A",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A benchmark ran pass-to-pass tests on features that agents added to real repositories. Which kind of damage do such tests detect?",
+  "inferredObjective": "The player knows that a pass-to-pass test passes before a change and must still pass after it, so it detects broken existing behavior.",
+  "givenInformation": ["Agents built features in real repositories.", "The benchmark checked the features with pass-to-pass tests."],
+  "explanationOnly": ["The name FeatBench.", "The year 2025."],
+  "selectedAnswer": "D",
+  "selectedReason": "A pass-to-pass test passes before the change and must pass after it. A failure means that the new feature broke behavior that worked, which is a regression.",
+  "confidence": 0.98,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    { "text": "A pass-to-pass test is a test that passes before the change and must pass after it.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The tests ran against repositories that already had working behavior.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "A benchmark on public repositories must worry about leaked solutions, and a check can exist for that.", "assumptions": ["Pass-to-pass tests detect contamination."], "contradictsScenario": true, "standing": "wrong", "reason": "A test that runs repository code says nothing about what the prompt or the training data revealed.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Agent code often ignores the conventions of a repository, and reviewers want a guard for that.", "assumptions": ["The tests examine code style."], "contradictsScenario": true, "standing": "wrong", "reason": "Linters and reviews check style. A behavior test passes with any style.", "resolvedBy": "" },
+    { "answer": "C", "argument": "An added feature can slow the pipeline, and a repeated run exposes that.", "assumptions": ["The tests measure build time."], "contradictsScenario": true, "standing": "wrong", "reason": "A pass or fail result on behavior does not measure build time.", "resolvedBy": "" },
+    { "answer": "D", "argument": "The tests passed before the feature, so a later failure shows that the feature broke something.", "assumptions": ["Pass-to-pass has its usual meaning in agent benchmarks."], "contradictsScenario": false, "standing": "defensible", "reason": "This is the definition of a pass-to-pass test, and the scenario adds features to existing code.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [],
+  "secondReadWords": ["pass-to-pass tests"],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "answers",
+      "category": "distractor-quality",
+      "severity": "major",
+      "explanation": "\"Prompt leaks\", \"Style drift\" and \"Slow builds\" are not things that a pass or fail test of behavior detects. A person with some knowledge sees \"tests\" in the setup and drops all three, without knowledge of the term pass-to-pass.",
+      "recommendation": "Replace at least two wrong answers with things that other tests in such a benchmark detect, such as a feature that is incomplete or a test that is flaky."
+    }
+  ],
+  "verdict": "reword"
+}

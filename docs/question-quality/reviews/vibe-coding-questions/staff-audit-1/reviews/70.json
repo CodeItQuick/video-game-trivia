@@ -1,0 +1,80 @@
+{
+  "questionKey": "LcnrOjA0LDs/",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A colleague treats it as proven that work on top of a stable reference codebase gives better results than a build from nothing. What kind or amount of evidence exists for that claim?",
+  "inferredObjective": "The player recalls that the claim rests on thin evidence, and so does not treat one result as settled.",
+  "givenInformation": [
+    "A colleague says that the advantage of a stable reference codebase over a build from zero is settled."
+  ],
+  "explanationOnly": [],
+  "selectedAnswer": "B",
+  "selectedReason": "The setup quotes a colleague who overclaims, so the expected correction is that the evidence is thin. \"Single benchmark\" is the only answer that describes thin evidence.",
+  "confidence": 0.88,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "The finding comes from one specific benchmark, and no other study reproduced it.", "kind": "missing", "changesAnswer": true, "resolvedBy": "The name of the source of the finding, and a statement of which other studies tested it." },
+    { "text": "The question asks about the evidence at a fixed date, because later studies can add replications.", "kind": "missing", "changesAnswer": true, "resolvedBy": "A date for the state of the evidence." },
+    { "text": "The claim is about code that AI agents or vibe coding tools generate, not about software reuse in general.", "kind": "missing", "changesAnswer": true, "resolvedBy": "A setup that says who or what extends the codebase." }
+  ],
+  "otherReadings": [
+    { "reading": "The claim is about software reuse in general, a subject with decades of studies.", "answer": "D", "removedByText": false, "resolvedBy": "A setup that limits the claim to AI-generated code and names the source." },
+    { "reading": "\"Independent\" excludes the original source, so the question asks only for confirmations by other groups. One original benchmark then counts as no independent evidence, and no answer says that.", "answer": "B", "removedByText": false, "resolvedBy": "A question that asks what the finding rests on, without the word \"independent\"." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Tool vendors log how their agents perform in existing repositories and in empty ones, so usage data can show the difference.", "assumptions": ["A vendor published such a comparison."], "contradictsScenario": false, "standing": "edge-case", "reason": "The text names no telemetry, and vendor data about its own tool is not independent evidence. It is correct only if such a published data set is the source.", "resolvedBy": "" },
+    { "answer": "B", "argument": "A specific comparison of a reference codebase against a build from zero is the type of result that one benchmark reports. The word \"settled\" signals that the colleague overstates it.", "assumptions": ["Exactly one benchmark produced the finding.", "Nobody replicated it."], "contradictsScenario": false, "standing": "edge-case", "reason": "It is the likeliest answer, but the text gives no source, date or count of studies. A person who knows the subject cannot establish from the text that exactly one benchmark exists.", "resolvedBy": "The source of the finding and the state of its replication at a stated date." },
+    { "answer": "C", "argument": "Developer surveys often ask where AI tools help, and many respondents compare existing code with new projects.", "assumptions": ["A survey asked this exact comparison."], "contradictsScenario": false, "standing": "edge-case", "reason": "Surveys record opinions about tools, not a measured advantage of one start point. It is correct only if the unnamed source is a survey.", "resolvedBy": "" },
+    { "answer": "D", "argument": "The colleague calls the matter settled, and studies of software reuse repeatedly report gains from a proven base.", "assumptions": ["The claim covers software reuse in general."], "contradictsScenario": false, "standing": "edge-case", "reason": "It holds for the general reading of the claim, which the setup does not exclude, but not for a recent result about AI-generated code.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [
+    { "word": "how much", "decidedBy": "The number of separate studies that support the finding. The answers mix that count with the type of the source.", "isStated": false, "changesAnswer": false, "resolvedBy": "A question that asks either for the number of studies or for the type of source." }
+  ],
+  "secondReadWords": ["that finding", "independent evidence", "stable reference codebase"],
+  "answerShownByForm": "B",
+  "findings": [
+    {
+      "part": "question",
+      "category": "one-defensible-answer",
+      "severity": "blocker",
+      "explanation": "No answer is defensible from the text. \"That finding\" points to a colleague's opinion, and the setup names no study, date or count of results. A player who reads the claim as software reuse in general can defend \"Many replications\".",
+      "recommendation": "Replace the question. If the setup states the source and that nobody repeated it, the present question only asks the player to read that fact back. Give the evidence in the setup, and ask what decision it supports."
+    },
+    {
+      "part": "setup",
+      "category": "sufficient-information",
+      "severity": "blocker",
+      "explanation": "The answer depends on which benchmark or study produced the result, whether others repeated it, and at what date. The setup gives only \"it is settled\". New studies can also make the marked answer false.",
+      "recommendation": "State the source of the finding, its date, and that it concerns AI-generated code."
+    },
+    {
+      "part": "question",
+      "category": "comprehension",
+      "severity": "major",
+      "explanation": "\"How much independent evidence\" asks for an amount, but \"Field telemetry\" and \"Large surveys\" are types of source. \"Independent\" is also unclear: one original benchmark is arguably no independent confirmation at all.",
+      "recommendation": "Ask \"What does that finding rest on?\" and delete \"independent\"."
+    },
+    {
+      "part": "setup",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "\"Stable reference codebase\" has no definition, and \"beats\" does not say on what measure: correctness, speed or cost.",
+      "recommendation": "Say what the reference codebase is and which measure improved."
+    },
+    {
+      "part": "question",
+      "category": "practical-relevance",
+      "severity": "major",
+      "explanation": "The player must recall how many studies exist for one claim. The setup contains no decision that depends on the strength of the evidence.",
+      "recommendation": "Give the colleague a decision that rests on the claim, and ask how far the evidence supports it."
+    },
+    {
+      "part": "answers",
+      "category": "guess-resistance",
+      "severity": "major",
+      "explanation": "\"Single benchmark\" is the only answer that signals weak evidence. \"Many\" and \"Large\" signal strong evidence. With \"a colleague says it is settled\" in the setup, a reader without knowledge picks B.",
+      "recommendation": "Use answers with similar strength of evidence, so that the skeptical tone does not select one."
+    }
+  ],
+  "verdict": "replace"
+}

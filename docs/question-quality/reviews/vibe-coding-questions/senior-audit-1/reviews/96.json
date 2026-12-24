@@ -1,0 +1,105 @@
+{
+  "questionKey": "MSc5ThRtR6qH",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Beginners kept sending wrong generated code back to the AI for a fix. What sort of task started this pattern?",
+  "inferredObjective": "The player recognizes that the paste-and-fix loop starts when the task is too hard for the AI to solve.",
+  "givenInformation": [
+    "The people were novices.",
+    "The generated code was wrong.",
+    "The novices pasted it back and asked the AI for a fix.",
+    "The pattern repeated."
+  ],
+  "explanationOnly": [],
+  "selectedAnswer": "C",
+  "selectedReason": "The loop needs code that stays wrong after each fix. That happens when the AI cannot solve the task and the novice cannot find the error.",
+  "confidence": 0.95,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    {
+      "text": "\"Tasks beyond AI\" means tasks that the AI tool cannot solve correctly.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The loop continues because each new fix is also wrong.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "\"Tasks beyond AI\" means tasks with no AI in them, such as work on paper.",
+      "answer": "B",
+      "removedByText": true,
+      "resolvedBy": "The setup says that the novices used the AI during the task."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "A student can paste code from a reading quiz into the AI to get an explanation.",
+      "assumptions": ["The quiz needs generated code."],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "A reading quiz does not ask for generated code, so there is nothing to repair.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "Projects have several connected parts, so generated pieces fail together and the group asks for fix after fix.",
+      "assumptions": ["The project is too complex for the AI."],
+      "contradictsScenario": false,
+      "standing": "edge-case",
+      "reason": "The size of the group does not cause the loop. It appears only when the project is also too hard for the tool.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "When the tool lacks the ability, every answer is wrong, and a novice has no other method than to ask again.",
+      "assumptions": ["The task exceeds the ability of the tool."],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It is the only answer that explains why the code stays wrong.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "On easy exercises, novices trust the AI fully and do not read the code before they ask for a fix.",
+      "assumptions": ["The AI fails on easy exercises."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "The AI usually solves short exercises at the first attempt, so no loop starts.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [],
+  "secondReadWords": ["Tasks beyond AI"],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "answers",
+      "category": "distractor-quality",
+      "severity": "major",
+      "explanation": "\"Pure reading quizzes\" has no generated code, and \"Short trivial exercises\" cannot explain code that stays wrong. Only \"Small group projects\" attracts a player with some knowledge.",
+      "recommendation": "Use wrong answers that name other possible triggers, such as tasks with unclear requirements or tasks in an unfamiliar language."
+    },
+    {
+      "part": "answer C",
+      "category": "comprehension",
+      "severity": "major",
+      "explanation": "\"Tasks beyond AI\" can mean tasks without AI or tasks that the AI cannot solve. The player reads it twice.",
+      "recommendation": "Write \"Tasks the AI could not solve\"."
+    },
+    {
+      "part": "question",
+      "category": "guess-resistance",
+      "severity": "minor",
+      "explanation": "The setup says that the generated code is \"wrong\". A reader with no software knowledge concludes that the task was too hard for the AI.",
+      "recommendation": "Ask what the novice must do to leave the loop."
+    }
+  ],
+  "verdict": "reword"
+}

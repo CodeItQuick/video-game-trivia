@@ -1,0 +1,53 @@
+{
+  "questionKey": "IfMA8JkB1QSA",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "From what source did the researchers collect the saved chats between developers and their editor assistants?",
+  "inferredObjective": "The player recalls the data source of one study, or knows that some developers commit their assistant chat logs.",
+  "givenInformation": ["The study ran in 2025 and 2026.", "It covers 11,579 chat sessions.", "The sessions come from 899 users of Cursor and GitHub Copilot.", "The chats took place in an IDE."],
+  "explanationOnly": ["The number of sessions", "The number of users", "The years"],
+  "selectedAnswer": "A",
+  "selectedReason": "Some developers export their assistant chats to files and commit them. Researchers can mine those files from open repositories without access to a private system.",
+  "confidence": 0.96,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    { "text": "Tools can save IDE chats as files, and some users commit those files.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The researchers did not work with vendor telemetry.", "kind": "missing", "changesAnswer": false, "resolvedBy": "The collection method of the study" }
+  ],
+  "otherReadings": [
+    { "reading": "The question asks in which program the chats took place.", "answer": "A", "removedByText": true, "resolvedBy": "The setup already says that they are IDE chat sessions." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Software researchers mine open repositories as a standard method, and committed chat logs are part of them.", "assumptions": ["Enough users commit their chat history."], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only listed source that holds IDE chat logs of many unrelated users and that researchers can read.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Users can send their chat exports to the researchers by mail.", "assumptions": ["Hundreds of users agreed to share mail."], "contradictsScenario": false, "standing": "wrong", "reason": "Private mail is not open to researchers, and developers do not normally keep IDE chats there.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Users attach a chat to a support ticket when the assistant fails.", "assumptions": ["Vendors gave the tickets to the researchers."], "contradictsScenario": false, "standing": "wrong", "reason": "A ticket holds a complaint and not a series of complete working sessions.", "resolvedBy": "" },
+    { "answer": "D", "argument": "A university can record students while they use the assistants in class.", "assumptions": ["All of the users were students."], "contradictsScenario": false, "standing": "wrong", "reason": "The setup speaks of users of two products across two years, and a class recording is not a chat log.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "question",
+      "category": "practical-relevance",
+      "severity": "major",
+      "explanation": "\"Where did those chat sessions come from?\" asks for the collection method of a study. A developer who knows it does not work differently.",
+      "recommendation": "Say in the setup that users committed the chats, and ask what risk a committed chat log brings."
+    },
+    {
+      "part": "answers",
+      "category": "distractor-quality",
+      "severity": "major",
+      "explanation": "\"Private emails\" and \"Help-desk tickets\" are not places where IDE chats are kept, and \"Classroom recordings\" are not chat logs. A person with some knowledge drops all three at once.",
+      "recommendation": "Use real sources of chat data, such as vendor telemetry or logs that volunteers sent."
+    },
+    {
+      "part": "setup",
+      "category": "brevity",
+      "severity": "minor",
+      "explanation": "The counts \"11,579\" and \"899\" and the two years do not help a player to find the source.",
+      "recommendation": "Remove the counts and the years."
+    }
+  ],
+  "verdict": "replace"
+}

@@ -1,0 +1,106 @@
+{
+  "questionKey": "ZxZQa0ps3O1X",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "One research group ran two studies about developers without accessibility training who use GitHub Copilot. How many developers were in each study?",
+  "inferredObjective": "The player knows that the evidence about Copilot and accessible code comes from small studies.",
+  "givenInformation": [
+    "There were two studies by one group.",
+    "The developers had no training.",
+    "They rarely asked GitHub Copilot for accessible code."
+  ],
+  "explanationOnly": [
+    "The fact that one group did both studies"
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "To see what developers ask Copilot for, researchers observe coding sessions. Such studies usually have about 20 participants.",
+  "confidence": 0.9,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    {
+      "text": "The researchers observed developers during coding tasks and did not use a survey or product logs.",
+      "kind": "missing",
+      "changesAnswer": true,
+      "resolvedBy": "The method of the two studies"
+    },
+    {
+      "text": "Observed coding studies usually have a few dozen participants or fewer.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The studies were surveys that asked developers how they prompt Copilot.",
+      "answer": "D",
+      "removedByText": false,
+      "resolvedBy": "A statement that the group watched developers code"
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "Copilot has a large user base, so a wide survey can reach 2,000 developers.",
+      "assumptions": ["The group ran a very large survey two times."],
+      "contradictsScenario": false,
+      "standing": "edge-case",
+      "reason": "One academic group seldom recruits 2,000 developers two times for a narrow subject.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "The finding is about what developers type during work, and that needs sessions with a small number of people.",
+      "assumptions": ["The studies were observed sessions."],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "The finding concerns behavior, and observed studies of developers normally have this size.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "The vendor has logs from many thousands of accounts.",
+      "assumptions": ["The group had access to private prompt logs with training data for each user."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Logs do not show if a developer had accessibility training, so they cannot support the finding.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "A survey of developers often has about 200 responses, and a survey can ask about prompt habits.",
+      "assumptions": ["The studies were surveys."],
+      "contradictsScenario": false,
+      "standing": "edge-case",
+      "reason": "It is a normal survey size, but a finding about actual requests points to observation.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "secondReadWords": ["untrained developers"],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "setup",
+      "category": "sufficient-information",
+      "severity": "major",
+      "explanation": "\"Two studies by one group found\" gives no method. If the studies were surveys, \"About 200\" is the better answer.",
+      "recommendation": "State that the group observed the developers while they coded."
+    },
+    {
+      "part": "setup",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "\"Untrained developers\" can mean developers with no education in programming or developers with no accessibility training.",
+      "recommendation": "Write \"developers without accessibility training\"."
+    },
+    {
+      "part": "question",
+      "category": "practical-relevance",
+      "severity": "minor",
+      "explanation": "The number of participants is a fact to recall. The finding that matters at work is already in the setup, and the player does not use it.",
+      "recommendation": "Replace the question with one about how a team makes Copilot output accessible when developers do not ask for it."
+    }
+  ],
+  "verdict": "replace"
+}

@@ -1,0 +1,41 @@
+{
+  "questionKey": "clkJUVZSFv1H",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A solo developer used agents for a large project over many sessions, and the agents lost the thread between sessions. What fixed this?",
+  "inferredObjective": "The player knows that agents keep no memory between sessions, and that written project context which each session loads is the remedy.",
+  "givenInformation": [
+    "One developer worked with agents.",
+    "The project had 108,000 lines and took 70 days.",
+    "Coherence broke down across sessions, many times."
+  ],
+  "explanationOnly": ["The exact line count and the exact number of days."],
+  "selectedAnswer": "A",
+  "selectedReason": "The failure is between sessions. A new session starts without the earlier context, so conventions and decisions must be in files that the next session reads.",
+  "confidence": 0.95,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    { "text": "An agent session starts without the memory of the earlier sessions.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The agents read the notes at the start of a session.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Notes in the repository carry decisions and conventions over the session boundary, which is where the breakdown occurs.", "assumptions": ["The notes stay current and the agents load them."], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only answer that moves knowledge from one session to the next.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Each session boundary loses context, so fewer boundaries lose less.", "assumptions": ["A session can hold much more work without loss of quality."], "contradictsScenario": false, "standing": "wrong", "reason": "A 70-day project cannot avoid many sessions, and very long sessions fill the context window and degrade.", "resolvedBy": "" },
+    { "answer": "C", "argument": "A longer prompt can repeat the architecture and the rules each time.", "assumptions": ["The developer writes the full context again for each session."], "contradictsScenario": false, "standing": "wrong", "reason": "Length alone keeps nothing. If the same text is saved and reused, it is a persistent note.", "resolvedBy": "" },
+    { "answer": "D", "argument": "A stronger model infers more of the design from the code and holds a larger context.", "assumptions": ["The breakdown is a limit of model ability."], "contradictsScenario": false, "standing": "wrong", "reason": "A larger model also starts a new session without the earlier decisions.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "question",
+      "category": "factual-correctness",
+      "severity": "minor",
+      "explanation": "\"What restored the agents' coherence?\" states a proven cause. One project of one developer, with no comparison, supports only that the developer used a remedy and reported that it helped.",
+      "recommendation": "Ask what addresses the breakdown, or what the developer added against it, in place of \"restored\"."
+    }
+  ],
+  "verdict": "keep"
+}

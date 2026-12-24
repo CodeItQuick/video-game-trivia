@@ -1,0 +1,110 @@
+{
+  "questionKey": "4BGaTnjcVbeS",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A clinician reports a successful self-built app. The question asks which matter this type of report does not tell the reader.",
+  "inferredObjective": "The player can see the limit of a success story: it shows that an app was built, not that it survives use and change over time.",
+  "givenInformation": [
+    "The builder is a clinician with little coding experience.",
+    "The app is an inventory app, built by vibe coding.",
+    "The app met all eight requirements."
+  ],
+  "explanationOnly": [
+    "The number of requirements",
+    "The type of app"
+  ],
+  "selectedAnswer": "D",
+  "selectedReason": "The report covers the build and its acceptance. Changes, faults, security updates and ownership come after that point, so a report at completion cannot show them.",
+  "confidence": 0.97,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    {
+      "text": "The report was written soon after the build and has no follow-up.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "Reports of this type usually state how long the build took.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The question asks what this setup text does not mention, and the setup gives no build time.",
+      "answer": "C",
+      "removedByText": true,
+      "resolvedBy": "The question asks about \"builder case reports like this\" as a type, not about the two sentences of the setup."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "\"Little coding experience\" is vague, so the real skill of the builder stays unclear.",
+      "assumptions": [
+        "The reader needs a finer measure of skill."
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The setup states the profession and the level of experience.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "The builder set and judged the requirements, so the coverage is not independent evidence.",
+      "assumptions": [
+        "No other person checked the eight requirements."
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The setup says directly that all eight were met.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "The setup gives no duration, so the reader does not know if the build was fast.",
+      "assumptions": [
+        "The report omits the time too."
+      ],
+      "contradictsScenario": false,
+      "standing": "edge-case",
+      "reason": "Time spent is a common headline of such reports, and it is known on the day the build ends. Upkeep is not.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "Nobody can report on years of maintenance at the moment the app is finished.",
+      "assumptions": [
+        "There is no later follow-up."
+      ],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It is the one matter that lies after the end of the report by its nature.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "secondReadWords": [
+    "builder case reports"
+  ],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "answers",
+      "category": "distractor-quality",
+      "severity": "major",
+      "explanation": "The setup itself answers \"Builder background\" (\"little coding experience\") and \"Requirement coverage\" (\"met all eight requirements\"). Only \"Build speed\" stays open as a wrong choice.",
+      "recommendation": "Replace A and B with matters that the setup does not answer but that such reports normally cover, such as the tools used or the number of prompts."
+    },
+    {
+      "part": "question",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "\"Builder case reports\" is an undefined noun chain. The setup describes an app and does not say that the clinician published a report.",
+      "recommendation": "Say in the setup that the clinician published a report of the build, then ask what that report leaves unanswered."
+    }
+  ],
+  "verdict": "reword"
+}

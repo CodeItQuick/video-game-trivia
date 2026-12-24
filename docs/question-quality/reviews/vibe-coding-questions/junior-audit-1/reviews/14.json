@@ -1,0 +1,87 @@
+{
+  "questionKey": "cemKoyZ+DMWo",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "What overall effect did AI code assistants have on programmers who are blind or have low vision, in studies from 2025?",
+  "inferredObjective": "The player knows that an AI assistant helps blind and low-vision programmers and also adds accessibility problems.",
+  "givenInformation": [
+    "The programmers were blind or had low vision.",
+    "They used AI code assistants.",
+    "Several studies from 2025 observed this."
+  ],
+  "explanationOnly": [
+    "The names of the studies",
+    "Examples of the gains and of the barriers, such as screen reader interruptions"
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "An assistant reduces navigation and typing, but inline suggestions and frequent interface changes are hard to follow with a screen reader. A mixed result is also the only answer without an extreme claim.",
+  "confidence": 0.97,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    {
+      "text": "Assistants have interface elements that a screen reader handles poorly.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "Suggestions that appear without notice and long chat output interrupt a screen reader user.",
+      "assumptions": ["The assistants gave no help at all."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "\"Only\" excludes known help, such as generated code and spoken summaries of code.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "Plain-language requests remove much of the visual navigation of an editor.",
+      "assumptions": ["Each part of the assistant works with a screen reader."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "\"Complete\" is false, because editors and assistants still have accessibility gaps.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "The programmers generate and query code faster, but they must also track suggestions and changes that the interface shows visually.",
+      "assumptions": ["The studies looked at benefits and at problems."],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It includes both known effects, and each other answer denies one of them.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "The editor stays the main obstacle, so an added assistant does not change much.",
+      "assumptions": ["The programmers rarely used the assistant."],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The setup says that they used the assistants, and a tool that writes code changes the work of a screen reader user.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "C",
+  "findings": [
+    {
+      "part": "answers",
+      "category": "distractor-quality",
+      "severity": "major",
+      "explanation": "\"Only new barriers\" and \"Complete equal access\" are extreme claims that a person with some knowledge rejects at once. Only \"Little real change\" stays as a possible choice.",
+      "recommendation": "Ask for the specific gain or the specific barrier, and offer real accessibility effects as the wrong answers."
+    },
+    {
+      "part": "answers",
+      "category": "guess-resistance",
+      "severity": "major",
+      "explanation": "\"Gains and barriers\" is the balanced answer beside \"Only\" and \"Complete\". A player selects it without the question.",
+      "recommendation": "Remove the absolute words, and do not let one answer combine the content of the others."
+    }
+  ],
+  "verdict": "reword"
+}

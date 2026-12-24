@@ -1,0 +1,59 @@
+{
+  "questionKey": "ug5fA2lipGwj",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Twelve beginners first set up a website with an AI generator and then tried to customize it. What share of them finished the customization?",
+  "inferredObjective": "The player recalls a completion rate from one small study. The idea behind it is that a generator makes the start easy and leaves customization hard.",
+  "givenInformation": [
+    "Twelve novices took part.",
+    "The tool was Wix ADI, which generates full sites.",
+    "Onboarding tasks came first and customization tasks came second."
+  ],
+  "explanationOnly": [
+    "The name of the tool."
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "The split into onboarding and customization suggests that the second part was hard. A low rate that is not zero is the most credible result, but this is a guess.",
+  "confidence": 0.55,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    { "text": "Customization was much harder than onboarding for these novices.", "kind": "missing", "changesAnswer": true, "resolvedBy": "The completion rate of the onboarding tasks, and a statement of where the novices had difficulty." },
+    { "text": "The customization task was hard enough to stop most people, but not all of them.", "kind": "missing", "changesAnswer": true, "resolvedBy": "A description of the customization task and its time limit." }
+  ],
+  "otherReadings": [
+    { "reading": "The question asks about one last customization task, and not about the group of customization tasks in the setup.", "answer": "B", "removedByText": false, "resolvedBy": "The same number, singular or plural, in the setup and the question, and the name of the task." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Site builders have visual editors for novices, so a majority finishes and some people fail.", "assumptions": ["The task used ordinary editor features."], "contradictsScenario": false, "standing": "edge-case", "reason": "It holds for an easy task. The text does not say how hard the task was.", "resolvedBy": "" },
+    { "answer": "B", "argument": "A generator hides the structure of the site, so no novice can change it as asked.", "assumptions": ["The task needed control that the generator hides."], "contradictsScenario": false, "standing": "edge-case", "reason": "A group of twelve can fail completely, but only a very hard task does this.", "resolvedBy": "" },
+    { "answer": "C", "argument": "The generator helps with the first version and then leaves the novice with an unknown editor, so most people fail.", "assumptions": ["The customization was hard but possible."], "contradictsScenario": false, "standing": "edge-case", "reason": "It fits the contrast that the setup suggests, but no given fact makes it better than another low or middle rate.", "resolvedBy": "The difficulty of the customization task and the onboarding result." },
+    { "answer": "D", "argument": "Wix is made for people without skills, so almost everyone can change a site with it.", "assumptions": ["The task was a simple change of text or color."], "contradictsScenario": false, "standing": "edge-case", "reason": "It is possible for a simple task, and the text does not exclude one.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [],
+  "secondReadWords": ["the later customization task"],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "setup",
+      "category": "one-defensible-answer",
+      "severity": "blocker",
+      "explanation": "The setup gives no fact about the difficulty or the result of the tasks. A person who knows site builders can argue for each rate, so no answer is better than the others under the given facts.",
+      "recommendation": "Stop asking for the rate. State the rate in the setup and ask what it shows about AI site generators."
+    },
+    {
+      "part": "question",
+      "category": "practical-relevance",
+      "severity": "minor",
+      "explanation": "\"How many completed\" asks for a number from a study of twelve people. No decision at work depends on whether it was a third or none.",
+      "recommendation": "Ask which phase of the work the generator leaves to the novice."
+    },
+    {
+      "part": "question",
+      "category": "comprehension",
+      "severity": "major",
+      "explanation": "The setup says \"customization tasks\", and the question says \"the later customization task\". The player reads both again to find which task is counted.",
+      "recommendation": "Use the plural in both places, or name the one task that is counted."
+    }
+  ],
+  "verdict": "replace"
+}

@@ -1,0 +1,37 @@
+{
+  "questionKey": "20V2B0lmubqA",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Beginners had generated code that ran but was wrong. When they changed the code by hand, was their next try more or less successful?",
+  "inferredObjective": "The player knows whether a manual edit is a good repair strategy for a beginner with faulty generated code.",
+  "givenInformation": ["The people were introductory students.", "The generated code had bugs but it ran.", "Many of the students edited the code directly."],
+  "explanationOnly": [],
+  "selectedAnswer": "C",
+  "selectedReason": "A bug that gives no error message is hard for a beginner to locate, so a manual edit often misses the cause or adds a new defect.",
+  "confidence": 0.5,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    { "text": "Beginners have difficulty with bugs that give no error message.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The comparison is with students who changed the prompt and generated the code again.", "kind": "missing", "changesAnswer": true, "resolvedBy": "The other strategy that the study compared with direct edits." },
+    { "text": "The students edited without a clear understanding of the cause of the bug.", "kind": "missing", "changesAnswer": true, "resolvedBy": "A fact about what the students knew of the bug before they edited." }
+  ],
+  "otherReadings": [
+    { "reading": "The comparison is with students who only sent the same prompt again, so a targeted manual edit is the better strategy.", "answer": "D", "removedByText": false, "resolvedBy": "The name of the strategy that the direct edits are compared with." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Skill decides success, so the choice of strategy does not change the result.", "assumptions": ["Strategy and success have no relation."], "contradictsScenario": false, "standing": "edge-case", "reason": "A null result is possible, but the question asks how the edit affected the attempt, which suggests an effect.", "resolvedBy": "" },
+    { "answer": "B", "argument": "A beginner can turn code that runs into code that does not start.", "assumptions": ["Most edits break the syntax."], "contradictsScenario": false, "standing": "wrong", "reason": "It describes one possible event and not a general effect on the next attempt.", "resolvedBy": "" },
+    { "answer": "C", "argument": "The student does not understand the generated code, so a hand edit treats the symptom and the next attempt fails.", "assumptions": ["The students did not find the cause first."], "contradictsScenario": false, "standing": "defensible", "reason": "It fits the low skill of the group and the lack of an error message.", "resolvedBy": "" },
+    { "answer": "D", "argument": "A direct edit makes the student read the code and repair one place, while a new generation can change everything.", "assumptions": ["The code is short and the bug is small, as in an introductory course."], "contradictsScenario": false, "standing": "defensible", "reason": "Course exercises are short, and the text does not say that the students misunderstood the bug.", "resolvedBy": "The strategy used as the comparison, and whether the students understood the bug." }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "secondReadWords": ["runnable bugs", "editing directly"],
+  "answerShownByForm": "",
+  "findings": [
+    { "part": "setup", "category": "one-defensible-answer", "severity": "blocker", "explanation": "'Failed more often' and 'Succeeded more often' both have a sound argument. The setup does not say whether the students understood the bug, which is the fact that separates them.", "recommendation": "Add the condition of the edit, for example whether the students had found the cause of the bug before they changed the code." },
+    { "part": "question", "category": "sufficient-information", "severity": "major", "explanation": "'affect their next attempt' has no baseline. 'More often' than a new prompt and 'more often' than no change can give opposite answers.", "recommendation": "Name the other strategy, for example 'compared with a changed prompt'." },
+    { "part": "setup", "category": "comprehension", "severity": "major", "explanation": "'runnable bugs' is not a usual term. The player must work out that the code runs but gives a wrong result.", "recommendation": "Write 'generated code that ran but gave wrong results'." },
+    { "part": "answer B", "category": "consistent-style", "severity": "minor", "explanation": "'Crashed the app' is a single event, while the other three answers describe a rate of success. The setup also mentions no app.", "recommendation": "Replace it with an effect on the attempt, for example that it took longer but succeeded equally often." }
+  ],
+  "verdict": "reword"
+}

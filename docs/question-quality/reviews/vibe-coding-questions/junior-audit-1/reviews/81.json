@@ -1,0 +1,31 @@
+{
+  "questionKey": "8IwcVR+y9yGG",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A team moved two AI-generated systems toward production. Which part of the work did the AI tool not do, so that the team had to do it?",
+  "inferredObjective": "The player knows that generated apps often lack backend infrastructure, such as background jobs, that production needs.",
+  "givenInformation": ["The team is full-stack.", "The team took two vibe-coded systems toward production.", "The generator left one job for the team."],
+  "explanationOnly": ["The year 2026", "The number of systems"],
+  "selectedAnswer": "C",
+  "selectedReason": "Background processing needs queues, workers and retries that a prompt-built app often lacks. The other three answers are cosmetic details that a generator produces by default.",
+  "confidence": 0.97,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "The generator produced the visible interface, with its colors, sizes and titles.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The two systems needed work that runs outside a user request.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "A team can replace generated colors with its brand palette before launch.", "assumptions": ["The generator ignored the brand"], "contradictsScenario": false, "standing": "wrong", "reason": "Generators set colors by default, and a color change is not what stands between a prototype and production.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Generated type scales can be inconsistent, so a team can adjust them.", "assumptions": ["The type scale was poor"], "contradictsScenario": false, "standing": "wrong", "reason": "The generator already emits font sizes in its styles, so the job is not left undone.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Production systems run emails, imports and scheduled work outside the request, and generated prototypes often do that work inline or not at all.", "assumptions": ["The systems had such work"], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only answer that is an engineering job on the path to production.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Generated apps sometimes keep a default page title that a person must change.", "assumptions": ["The template title stayed in place"], "contradictsScenario": false, "standing": "wrong", "reason": "It is a one-line edit and not a job that production readiness depends on.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "C",
+  "findings": [
+    { "part": "answers", "category": "distractor-quality", "severity": "major", "explanation": "\"Button colors\", \"Font sizes\" and \"Page titles\" are all cosmetic details. No person with some knowledge picks one as the job left on the way to production, so \"Background processing\" stands alone.", "recommendation": "Replace at least two cosmetic answers with substantial jobs that a generator does usually complete, such as form layouts or basic create and read screens." }
+  ],
+  "verdict": "reword"
+}

@@ -1,0 +1,31 @@
+{
+  "questionKey": "NF/i6krhFqH6",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Coding agents that had to build whole websites often made only the visible part. Which other kind of tool did the same?",
+  "inferredObjective": "The player can name another kind of tool that generates websites. The useful idea, that the backend is often absent, is already in the setup.",
+  "givenInformation": ["Coding agents had to build full websites.", "They tended to generate the frontend only."],
+  "explanationOnly": ["The year 2026"],
+  "selectedAnswer": "B",
+  "selectedReason": "App builders are the only listed tools that generate websites, so only they can produce a frontend without a backend.",
+  "confidence": 0.99,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "\"App builders\" means AI tools that generate an app from a prompt.", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "A compiler suite also emits output from a source that a person writes.", "assumptions": ["Translation counts as generation of a website"], "contradictsScenario": true, "standing": "wrong", "reason": "A compiler translates existing code and does not decide which parts of a website to make.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Prompt-based builders optimize for a visible preview, so they show screens before any server logic exists.", "assumptions": ["The builders received the same kind of request"], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only listed tool that does the same job as the agents.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Some spreadsheet products can publish a simple page from a table.", "assumptions": ["The product has a site feature"], "contradictsScenario": false, "standing": "wrong", "reason": "Spreadsheets do not take requests for full websites, so the pattern does not apply.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Many linters are used mostly on frontend code.", "assumptions": ["Checked code counts as generated code"], "contradictsScenario": true, "standing": "wrong", "reason": "A linter reports problems in code and generates no website.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    { "part": "answers", "category": "distractor-quality", "severity": "major", "explanation": "\"Compiler suites\", \"Spreadsheet tools\" and \"Code linters\" do not build websites. The words \"build full websites\" in the setup lead straight to \"App builders\".", "recommendation": "Offer only answers that relate to the generation of a website." },
+    { "part": "question", "category": "practical-relevance", "severity": "minor", "explanation": "The setup already gives the useful fact, \"generate the frontend only\". The question then asks only for the name of a tool category, and no decision depends on that name.", "recommendation": "Ask what a developer must check or add when an agent delivers such a website." }
+  ],
+  "verdict": "replace"
+}

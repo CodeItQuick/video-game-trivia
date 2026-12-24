@@ -1,0 +1,97 @@
+{
+  "questionKey": "mEdPiecLlKCS",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A model will write your backend. What kind of web framework makes it most likely that the result is good?",
+  "inferredObjective": "The player can choose a framework that suits code generation: one with much training data and little hidden behavior.",
+  "givenInformation": [
+    "A model will generate the backend.",
+    "The web framework is still open."
+  ],
+  "explanationOnly": [],
+  "selectedAnswer": "B",
+  "selectedReason": "A popular framework appears often in training data, and a minimal one keeps its behavior explicit, so the model has fewer hidden rules to break.",
+  "confidence": 0.88,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    {
+      "text": "Models write better code for frameworks that are common in their training data.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "'Best odds' means the odds that the backend works correctly, and not the odds that it is secure or easy to maintain.",
+      "kind": "missing",
+      "changesAnswer": true,
+      "resolvedBy": "The outcome that the odds refer to, for example 'of passing its functional tests'."
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The best odds are the odds of a secure and complete backend, where built-in authentication, validation and structure help.",
+      "answer": "D",
+      "removedByText": false,
+      "resolvedBy": "The outcome of the comparison in the question."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "A new framework has a modern design and no outdated examples that mislead the model.",
+      "assumptions": ["The model knows the framework or gets its full documentation."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "The model saw little or no code for a brand-new framework, so it invents interfaces.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "The model saw many examples, and there are few implicit rules about files, names and configuration.",
+      "assumptions": ["The goal is a backend that works."],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It is the only answer that states popularity, and it also limits hidden behavior.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "A niche framework can fit the problem exactly and need less code.",
+      "assumptions": ["Fit is worth more than the knowledge of the model."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Rare use means few training examples, which lowers the quality of generated code.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "Conventions answer the structural questions in advance, so the model has one known way to do each thing. Built-in features replace risky custom code.",
+      "assumptions": ["The framework is also widely used.", "The odds include security and structure."],
+      "contradictsScenario": false,
+      "standing": "edge-case",
+      "reason": "It wins when the outcome is security or consistent structure. The text does not suggest that outcome, but it does not exclude it.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [
+    {
+      "word": "best odds",
+      "decidedBy": "The probability of a good backend, with no statement of what counts as good.",
+      "isStated": false,
+      "changesAnswer": true,
+      "resolvedBy": "A named outcome, such as working endpoints or passed functional tests."
+    }
+  ],
+  "secondReadWords": ["best odds"],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "question",
+      "category": "sufficient-information",
+      "severity": "major",
+      "explanation": "'Gives the generated backend the best odds' does not say the odds of what. For functional correctness the minimal framework wins. For secure defaults or uniform structure, a 'Convention-heavy one' has a real case.",
+      "recommendation": "Name the outcome, for example 'the best odds of working correctly'."
+    }
+  ],
+  "verdict": "reword"
+}

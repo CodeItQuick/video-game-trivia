@@ -1,0 +1,38 @@
+{
+  "questionKey": "6j0tzT0t3m/n",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Nine models got identical coding tasks in two languages. Compared with English, did Chinese prompts make correct code on the first attempt more or less frequent?",
+  "inferredObjective": "The player knows that the language of a prompt affects the quality of generated code, and that English usually works better.",
+  "givenInformation": ["The year was 2024", "Nine code models took part", "The programming requests were the same", "The languages were English and Chinese"],
+  "explanationOnly": ["The number of models", "The year 2024"],
+  "selectedAnswer": "B",
+  "selectedReason": "Code models learned mostly from English documentation, comments and instructions, so they misread the same request more often in another language.",
+  "confidence": 0.94,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    { "text": "The training and tuning data of code models in 2024 was mostly English.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The comparison is with the English requests.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The effect is the general result over the nine models.", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Several strong code models of 2024 came from Chinese companies and had much Chinese data.", "assumptions": ["Most of the nine models were tuned more for Chinese than for English"], "contradictsScenario": false, "standing": "edge-case", "reason": "Even those models had mainly English code data, so a general gain is not expected.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Details of a specification get lost when the model has seen fewer examples of that language beside code.", "assumptions": ["English dominates the training data"], "contradictsScenario": false, "standing": "defensible", "reason": "The language imbalance in the data is well known, and it lowers accuracy outside English.", "resolvedBy": "" },
+    { "answer": "C", "argument": "The output is code in both cases, and large models translate between major languages with ease.", "assumptions": ["The models understand both languages equally well"], "contradictsScenario": false, "standing": "wrong", "reason": "Models of that time showed measurable gaps between languages, also for well-supported ones.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Chinese text is compact, and a shorter request can be clearer to a model.", "assumptions": ["A denser text gives a very large gain"], "contradictsScenario": false, "standing": "wrong", "reason": "No known mechanism doubles success when only the language of the request changes.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "answer D",
+      "category": "distractor-quality",
+      "severity": "minor",
+      "explanation": "'Doubled it' is a case of 'Raised it'. If D is true, A is also true, so a careful player drops D from the logic of the set alone. 'Raised it' and 'Left it alone' remain as real candidates.",
+      "recommendation": "Replace answer D with a separate outcome, for example that the effect helped short tasks only."
+    }
+  ],
+  "verdict": "keep"
+}

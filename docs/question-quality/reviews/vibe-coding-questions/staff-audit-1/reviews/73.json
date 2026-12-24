@@ -1,0 +1,53 @@
+{
+  "questionKey": "+Xykol3EB6jA",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Two studies support the claim that beginners give the entire task to an AI assistant. One is a CS1 study from 2024. What research method did the other one use?",
+  "inferredObjective": "The player remembers the method of an unnamed study. At most, the player knows which method shows how a novice works.",
+  "givenInformation": ["Two studies support the claim.", "The first is a 2024 study of a CS1 course.", "The claim is that novices hand over the whole task."],
+  "explanationOnly": ["The year and the course of the first study."],
+  "selectedAnswer": "D",
+  "selectedReason": "A think-aloud study observes how a novice works and why, and it is a common method in research on novice programmers. This is an inference, because the text does not identify the study.",
+  "confidence": 0.72,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    { "text": "The second study is a think-aloud study and not an analysis of logs.", "kind": "missing", "changesAnswer": true, "resolvedBy": "The name or a description of the second study." },
+    { "text": "A think-aloud study is a usual method for research on how novices solve a task.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The question asks which method can record that a novice pastes the whole task as a prompt.", "answer": "B", "removedByText": false, "resolvedBy": "A description of the second study, or of the data that it collected." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "A survey can ask many beginners how much of a task they give to the assistant.", "assumptions": ["The second study asked working beginners."], "contradictsScenario": false, "standing": "edge-case", "reason": "Novices in this research are usually students, and a survey records claims and not the behavior itself. The text does not exclude it.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Logged prompts show directly whether a novice submitted the whole task description. Published work on novices and code generators did analyze logs.", "assumptions": ["The second study recorded the prompts of a tool."], "contradictsScenario": false, "standing": "defensible", "reason": "Nothing in the text makes a log less probable than observed sessions, and a log measures this behavior well.", "resolvedBy": "The identity or the data source of the second study." },
+    { "answer": "C", "argument": "A benchmark can give whole tasks to a model and score the result.", "assumptions": ["The evidence is about the model."], "contradictsScenario": true, "standing": "wrong", "reason": "The claim is about what novices do, and a benchmark run has no novice in it.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Novices who speak while they work show both the handover and the reason for it, on a small and detailed scale.", "assumptions": ["The second study observed novices in sessions."], "contradictsScenario": false, "standing": "defensible", "reason": "The method fits the claim and the usual practice of this research field, but the text does not confirm it.", "resolvedBy": "The identity or the data source of the second study." }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [],
+  "secondReadWords": ["CS1", "and one more"],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "setup",
+      "category": "one-defensible-answer",
+      "severity": "blocker",
+      "explanation": "The setup calls the second study only \"one more\". Both \"Telemetry log\" and \"Think-aloud study\" are suitable methods for the claim, so a player who knows the subject cannot decide between them.",
+      "recommendation": "Describe what the second study collected, or do not ask for its method."
+    },
+    {
+      "part": "question",
+      "category": "practical-relevance",
+      "severity": "minor",
+      "explanation": "\"What kind of study was the second?\" asks for a detail of a bibliography. No decision about AI assistants or novices depends on it.",
+      "recommendation": "Ask what a mentor must do about novices who hand over the whole task."
+    },
+    {
+      "part": "setup",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "\"CS1\" is a term from university teaching, and many software people do not know it.",
+      "recommendation": "Write \"a first programming course\"."
+    }
+  ],
+  "verdict": "replace"
+}

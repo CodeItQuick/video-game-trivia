@@ -1,0 +1,37 @@
+{
+  "questionKey": "FyS9EzD9p57t",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "For beginners, was it easier or harder to describe a program to a model than to write that program by hand?",
+  "inferredObjective": "The player knows that a precise description of a program is a skill of its own, and that beginners do not get it for free.",
+  "givenInformation": ["The coders were beginners.", "They had to prompt a code model.", "The problems matched their own skill level."],
+  "explanationOnly": ["The year is 2024."],
+  "selectedAnswer": "D",
+  "selectedReason": "Beginners leave out details and edge cases, and they cannot see why the model misread them. The setup stresses that the problems were at their level, which points to a surprising difficulty.",
+  "confidence": 0.8,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    { "text": "The study measured the difficulty of handwritten code for the same problems.", "kind": "missing", "changesAnswer": true, "resolvedBy": "A statement of the baseline: how the same coders did when they wrote the programs." },
+    { "text": "Harder means a lower rate of success, and not more time or a feeling of effort.", "kind": "missing", "changesAnswer": true, "resolvedBy": "The measure of difficulty in the setup or the question." }
+  ],
+  "otherReadings": [
+    { "reading": "The comparison is about the effort that the coders felt or the time that they used.", "answer": "A", "removedByText": false, "resolvedBy": "A statement that success at a correct program decides the comparison." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "A description needs no syntax, and a model can finish a beginner exercise from a short request in seconds.", "assumptions": ["Difficulty means time or effort, or the model fills each gap correctly."], "contradictsScenario": false, "standing": "edge-case", "reason": "It holds if effort decides the comparison. The setup gives no measure, but it presents the prompt as a demand on the coders.", "resolvedBy": "" },
+    { "answer": "B", "argument": "The problems matched the skill of the coders, so neither task was a challenge.", "assumptions": ["A problem at the skill level is trivial."], "contradictsScenario": true, "standing": "wrong", "reason": "A problem at a beginner's own level still takes work, so it is not trivial.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Beginners fail often at both code and specification.", "assumptions": ["No coder completed a problem."], "contradictsScenario": true, "standing": "wrong", "reason": "The problems were at their own level, so the coders could write at least some of the programs.", "resolvedBy": "" },
+    { "answer": "D", "argument": "The coders can write the program step by step, but a full description demands exact words for each input, output and case.", "assumptions": ["Success at a correct program decides the comparison."], "contradictsScenario": false, "standing": "defensible", "reason": "It agrees with the known trouble of novices with prompts and with the emphasis on problems at their own level.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [
+    { "word": "compare", "decidedBy": "The difficulty of a description against the difficulty of handwritten code.", "isStated": false, "changesAnswer": true, "resolvedBy": "The measure, such as the rate of correct programs, and the result for handwritten code." }
+  ],
+  "secondReadWords": ["these programs"],
+  "answerShownByForm": "",
+  "findings": [
+    { "part": "setup", "category": "sufficient-information", "severity": "major", "explanation": "The question asks how description 'compare[s] with writing them', but the setup speaks of prompts only. It gives no measure and no baseline for handwritten code. With effort or time as the measure, 'Describing was easier' is a reasonable choice.", "recommendation": "Add that the coders could already write such programs, and state that the rate of correct programs decides the comparison." },
+    { "part": "answers", "category": "distractor-quality", "severity": "major", "explanation": "'Both were trivial' and 'Neither was possible' are extremes that conflict with problems 'at their own skill level'. The question becomes a choice between easier and harder.", "recommendation": "Replace answers B and C with believable results, such as a difference that vanished after one retry." },
+    { "part": "question", "category": "comprehension", "severity": "minor", "explanation": "'these programs' has no referent, because the setup mentions only 'problems'.", "recommendation": "Write 'describing a program' and 'writing it by hand'." }
+  ],
+  "verdict": "reword"
+}

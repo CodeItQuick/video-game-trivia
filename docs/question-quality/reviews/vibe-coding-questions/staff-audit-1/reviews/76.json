@@ -1,0 +1,39 @@
+{
+  "questionKey": "YFlYKs6tmhAF",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Research reports that repair of a vibe-coded app through prompts only has an unpredictable result. What type of research produced that finding?",
+  "inferredObjective": "The player can judge how strong the evidence on vibe coding is, and knows that it comes from small qualitative studies.",
+  "givenInformation": ["The finding is that repair by prompts alone is a matter of chance.", "Some evidence supports it."],
+  "explanationOnly": [],
+  "selectedAnswer": "B",
+  "selectedReason": "Research on vibe coding is young and consists mainly of observed sessions, interviews and practitioner accounts. The words \"a roll of the dice\" also read as a theme from such a study.",
+  "confidence": 0.94,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    { "text": "Published studies of vibe-coding practice are mostly qualitative.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The finding describes the experience of people and not a measured success rate.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The question asks which kind of evidence can best prove the finding, and not which kind exists.", "answer": "A", "removedByText": true, "resolvedBy": "The setup says that evidence already exists, and the question says \"supports\"." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "A claim about chance needs many participants and a comparison group, so a trial is the proper source.", "assumptions": ["Large trials of prompt-only repair were published."], "contradictsScenario": false, "standing": "wrong", "reason": "Known controlled trials of AI assistants measure speed or output of developers, and not repair of vibe-coded apps by prompts alone.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Researchers who watch sessions see repeated prompts that sometimes fix and sometimes break the app.", "assumptions": ["The finding came from observed or recorded sessions."], "contradictsScenario": false, "standing": "defensible", "reason": "It fits the state of the research and the descriptive form of the finding.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Platforms that host such apps have logs of each repair prompt and its result.", "assumptions": ["A vendor published those logs."], "contradictsScenario": false, "standing": "edge-case", "reason": "Vendors hold such data, but a publication of it on this point is not generally known.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Repair benchmarks show that the same model solves a task in one run and fails in the next.", "assumptions": ["A leaderboard covers conversational repair of whole apps."], "contradictsScenario": false, "standing": "wrong", "reason": "A leaderboard ranks models on fixed tasks and does not examine a person who repairs an app with prompts.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "question",
+      "category": "practical-relevance",
+      "severity": "minor",
+      "explanation": "\"Which kind of evidence supports that finding?\" asks for the method of a source. The strength of evidence matters at work, but the scenario contains no decision that uses it.",
+      "recommendation": "Add a person who wants to act on the finding, and ask how far this evidence supports the action."
+    }
+  ],
+  "verdict": "keep"
+}

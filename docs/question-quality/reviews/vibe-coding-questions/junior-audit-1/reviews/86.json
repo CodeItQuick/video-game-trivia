@@ -1,0 +1,38 @@
+{
+  "questionKey": "wdAkB2fE1Zbk",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "In a benchmark, nine models added features to web apps that they had built themselves. For how many of them did the results drop?",
+  "inferredObjective": "The player remembers one count from a benchmark. The idea behind it is that most models do worse when they build on their own code.",
+  "givenInformation": ["ViBench tested nine models.", "Each model extended apps that it had generated earlier."],
+  "explanationOnly": ["The year 2026", "The name ViBench"],
+  "selectedAnswer": "C",
+  "selectedReason": "Defects and weak structure pile up in generated code, so I expect most models to do worse on their own output. Seven is the only answer that is a majority.",
+  "confidence": 0.8,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    { "text": "\"Got worse\" compares extension of the model's own app with extension of a clean reference app, or with the first build.", "kind": "missing", "changesAnswer": true, "resolvedBy": "The baseline that the benchmark compared against, and the score it used." },
+    { "text": "Errors accumulate when a model builds on its own generated code.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The models themselves lose ability over time, which a fixed model does not do.", "answer": "B", "removedByText": false, "resolvedBy": "Words that say what got worse, such as the scores on the extension tasks." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Current models handle small apps well, so only the weakest one drops.", "assumptions": ["The apps stayed small and clean"], "contradictsScenario": false, "standing": "edge-case", "reason": "It needs unusually clean generated code across eight models.", "resolvedBy": "" },
+    { "answer": "B", "argument": "A model knows its own style, so its own code is the easiest code to extend.", "assumptions": ["Familiar style outweighs accumulated defects"], "contradictsScenario": false, "standing": "edge-case", "reason": "No drop in any of nine models does not fit the usual build-up of defects.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Each extension inherits the defects of the earlier code, so most models lose ground and only the strongest hold.", "assumptions": ["The benchmark compared with a clean baseline"], "contradictsScenario": false, "standing": "defensible", "reason": "A clear majority fits what practitioners see when generated code grows.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Most of the nine are strong models, and only two weak ones cannot manage their own code.", "assumptions": ["The set held mostly strong models"], "contradictsScenario": false, "standing": "edge-case", "reason": "The text does not suggest that the set was mostly immune to accumulated defects.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [
+    { "word": "worse", "decidedBy": "The baseline and the score of the comparison", "isStated": false, "changesAnswer": true, "resolvedBy": "A statement of what the scores are compared with, such as extension of a reference app." }
+  ],
+  "secondReadWords": ["got worse", "had nine models keep extending"],
+  "answerShownByForm": "C",
+  "findings": [
+    { "part": "question", "category": "sufficient-information", "severity": "blocker", "explanation": "\"How many of the nine models got worse?\" asks for a count that no fact in the setup supports. An expert can expect a drop and still not know the number.", "recommendation": "Ask what happens to results when a model extends its own code, and give the count in the explanation." },
+    { "part": "question", "category": "sufficient-information", "severity": "major", "explanation": "\"Got worse\" names no baseline. It can mean worse than the first build, or worse than work on a clean app.", "recommendation": "Name the baseline and the score in the question." },
+    { "part": "question", "category": "practical-relevance", "severity": "minor", "explanation": "The exact count is a fact to recall. The decision at work depends on the direction of the effect.", "recommendation": "Test the direction of the effect or the action that follows from it." },
+    { "part": "answers", "category": "guess-resistance", "severity": "major", "explanation": "\"One of nine\", \"None of them\" and \"Two of nine\" are all low, and \"Seven of nine\" is the only high value. It stands out as the surprising result.", "recommendation": "If a count stays, spread the values over the full range." }
+  ],
+  "verdict": "replace"
+}

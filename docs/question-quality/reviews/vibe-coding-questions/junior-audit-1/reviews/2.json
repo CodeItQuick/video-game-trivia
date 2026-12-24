@@ -1,0 +1,84 @@
+{
+  "questionKey": "jVodOr18FqCr",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "People who build with AI by vibe coding say how they find out if the result works. What is the usual method?",
+  "inferredObjective": "The player knows that vibe coders usually judge the result by its visible behavior and not by tests or by the code.",
+  "givenInformation": [
+    "The people practice vibe coding",
+    "They describe their own checks of what the AI built"
+  ],
+  "explanationOnly": [],
+  "selectedAnswer": "B",
+  "selectedReason": "Vibe coding moves attention from the code to the result. The natural check is to start the app and look at what it does.",
+  "confidence": 0.95,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    {
+      "text": "Vibe coding means that the person mostly does not read the generated code",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "Practitioners can be professionals, and the AI can write unit tests at almost no cost.",
+      "assumptions": ["Most of the practitioners keep professional test habits"],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Some professionals do this, but a person who works by feel looks at the behavior first. Tests are an extra step that most skip.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "A run of the app is immediate, needs no knowledge of the code and gives the next prompt.",
+      "assumptions": ["The result has behavior that a person can see"],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It is the one check that fits a workflow where the person does not look at the code.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "In a company, a change goes through a pull request, so generated code gets a review too.",
+      "assumptions": ["The work happens in a team with a review process"],
+      "contradictsScenario": true,
+      "standing": "edge-case",
+      "reason": "The scenario mentions no team, and a formal review is the opposite of the vibe coding habit.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "A careful engineer does not trust generated code and reads all of it.",
+      "assumptions": ["The practitioners distrust the output"],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "A person who reads every line does not vibe code in the usual sense.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [
+    {
+      "word": "most",
+      "decidedBy": "The number of practitioners who report each method",
+      "isStated": true,
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "answers",
+      "category": "distractor-quality",
+      "severity": "major",
+      "explanation": "\"Formal code review\" and \"Reading every line\" contradict the meaning of vibe coding, so a person who knows the term drops both at once. Only \"Writing unit tests\" stays as a real choice.",
+      "recommendation": "Replace answers C and D with light checks that a vibe coder can do, such as a question to the AI about its own code or a check that the build passes."
+    }
+  ],
+  "verdict": "reword"
+}

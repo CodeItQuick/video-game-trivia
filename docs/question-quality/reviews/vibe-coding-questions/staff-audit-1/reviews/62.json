@@ -1,0 +1,108 @@
+{
+  "questionKey": "Q+28qjmRIuLo",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "People prompted two chat models for accessible websites and the count of accessibility violations went down. Which type of accessibility problem was still there?",
+  "inferredObjective": "The player knows that an accessibility prompt lowers the count of detectable violations but leaves problems of meaning and structure for assistive technology.",
+  "givenInformation": [
+    "The builders used ChatGPT and Claude in 2025.",
+    "The prompts asked for accessible sites.",
+    "The violation counts fell.",
+    "Some kind of barrier persisted."
+  ],
+  "explanationOnly": [
+    "The year 2025",
+    "The names of the two models"
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "Wrong roles, poor labels and bad heading structure are accessibility barriers that generated markup often keeps. The other answers are not accessibility barriers or contradict the question.",
+  "confidence": 0.96,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    {
+      "text": "Violations are accessibility rule failures, as an automated checker counts them.",
+      "kind": "prior-knowledge",
+      "changesAnswer": false,
+      "resolvedBy": ""
+    },
+    {
+      "text": "Semantic barriers are problems with the meaning and structure of the markup.",
+      "kind": "prior-knowledge",
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "Misspelled words can confuse a screen reader, and an accessibility checker does not flag them.",
+      "assumptions": ["The generated text has many spelling errors."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Chat models rarely misspell words, and spelling is not a usual class of accessibility barrier.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "The violation counts fell, so the prompt worked.",
+      "assumptions": ["The counts fell to zero and the counts cover every barrier."],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The question says that a kind of barrier persisted.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "A model can add alt text and contrast on request, and still use elements and labels that carry the wrong meaning.",
+      "assumptions": ["The sites were checked for more than the simple rules."],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It is the only answer that names a recognized class of accessibility barrier.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "A heavy page is hard to use on a slow connection or an old device.",
+      "assumptions": ["Performance counts as an accessibility barrier."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Load time is a performance matter, and accessibility audits do not normally cover it.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "secondReadWords": ["Semantic barriers", "violation counts"],
+  "answerShownByForm": "C",
+  "findings": [
+    {
+      "part": "answers",
+      "category": "distractor-quality",
+      "severity": "major",
+      "explanation": "'Spelling errors' and 'Slow loading' are not accessibility barriers, and 'Nothing remained' contradicts 'Which kind of barrier persisted'. No wrong answer attracts a person with some knowledge.",
+      "recommendation": "Use other real accessibility problems as wrong answers, such as missing alt text or low contrast, which a prompt more easily corrects."
+    },
+    {
+      "part": "answer C",
+      "category": "guess-resistance",
+      "severity": "major",
+      "explanation": "Only 'Semantic barriers' repeats the word 'barrier' from the question.",
+      "recommendation": "Name the concrete problem, for example wrong roles and labels, and do not use the word 'barriers'."
+    },
+    {
+      "part": "setup",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "'violation counts fell' does not say which violations were counted or how.",
+      "recommendation": "Write 'the count of accessibility violations from an automated checker fell'."
+    },
+    {
+      "part": "question",
+      "category": "practical-relevance",
+      "severity": "minor",
+      "explanation": "The question asks what a past study found. It does not ask what the builder must still check before release.",
+      "recommendation": "Ask which problem the builder must still review by hand after the count falls."
+    }
+  ],
+  "verdict": "reword"
+}

@@ -1,0 +1,134 @@
+{
+  "questionKey": "vqU00RlKdwJ3",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Agents had to implement systems of some thousand lines from formal standards. What share of those tasks did the strongest agent complete?",
+  "inferredObjective": "The player recalls the top score in one benchmark. The wider lesson is probably that a precise specification does not make a large build succeed.",
+  "givenInformation": [
+    "The work is from 2026 and used frontier agents.",
+    "The systems had 1,000 to 10,000 lines.",
+    "The input was precise, authoritative standards documents."
+  ],
+  "explanationOnly": [
+    "The year 2026"
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "Agents often miss details in long specifications, and a strict check of a whole system fails on one missed detail. A low score that is not zero is the most probable result for the best agent.",
+  "confidence": 0.6,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    {
+      "text": "The best agent completed a small number of the tasks, and not zero, half or most of them.",
+      "kind": "missing",
+      "changesAnswer": true,
+      "resolvedBy": "The score of the best agent."
+    },
+    {
+      "text": "A task counts as solved only when the full system passes its conformance tests.",
+      "kind": "missing",
+      "changesAnswer": true,
+      "resolvedBy": "The definition of 'solved' in the benchmark."
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "'Solved' counts the share of the passed tests and not the finished systems.",
+      "answer": "D",
+      "removedByText": false,
+      "resolvedBy": "A sentence that says when a task counts as solved."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "A standard has hundreds of rules. If one failed test fails the task, no agent finishes a system of thousands of lines.",
+      "assumptions": [
+        "The check demands full conformance."
+      ],
+      "contradictsScenario": false,
+      "standing": "edge-case",
+      "reason": "It holds with the strictest check, and the setup does not describe the check. 'Built systems' also suggests some success.",
+      "resolvedBy": "The score of the best agent and the definition of 'solved'."
+    },
+    {
+      "answer": "B",
+      "argument": "Systems at the small end of the range are within reach of frontier agents, and those at the large end are not.",
+      "assumptions": [
+        "The tasks spread evenly over the size range."
+      ],
+      "contradictsScenario": false,
+      "standing": "edge-case",
+      "reason": "It depends on the mix of sizes, which the text does not give.",
+      "resolvedBy": "The score of the best agent."
+    },
+    {
+      "answer": "C",
+      "argument": "Long documents and strict conformance defeat agents in most cases, but the best one completes some of the smaller systems.",
+      "assumptions": [
+        "The check covers the full system.",
+        "Some tasks are small enough."
+      ],
+      "contradictsScenario": false,
+      "standing": "edge-case",
+      "reason": "It is my best estimate, but no given fact and no common knowledge makes it better than the others.",
+      "resolvedBy": "The score of the best agent."
+    },
+    {
+      "answer": "D",
+      "argument": "Precise standards remove ambiguity, which is the usual cause of failure. Known standards also have public implementations in the training data.",
+      "assumptions": [
+        "Ambiguity is the main obstacle.",
+        "The standards are well known."
+      ],
+      "contradictsScenario": false,
+      "standing": "edge-case",
+      "reason": "The words 'built' and 'precise, authoritative' support it. Only the unknown result can remove it.",
+      "resolvedBy": "The score of the best agent."
+    }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [
+    {
+      "word": "best",
+      "decidedBy": "The highest number of solved tasks",
+      "isStated": false,
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "secondReadWords": [
+    "those standards tasks",
+    "authoritative standards documents"
+  ],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "answers",
+      "category": "one-defensible-answer",
+      "severity": "blocker",
+      "explanation": "Each answer is a possible score, and nothing in the text separates them. 'Solved a few' and 'Solved most' both have a sound argument from experience with agents, so an expert can only guess.",
+      "recommendation": "Give the score in the setup and ask what a team must conclude from it."
+    },
+    {
+      "part": "question",
+      "category": "sufficient-information",
+      "severity": "blocker",
+      "explanation": "The text does not say when a task counts as solved. Full conformance makes a low score probable, and a share of passed tests makes a high score probable.",
+      "recommendation": "Add the pass condition of a task."
+    },
+    {
+      "part": "setup",
+      "category": "comprehension",
+      "severity": "major",
+      "explanation": "'frontier agents built systems' says that the agents succeeded. The question then asks how many tasks they solved, so the player reads the setup again.",
+      "recommendation": "Write 'were asked to build'."
+    },
+    {
+      "part": "question",
+      "category": "practical-relevance",
+      "severity": "minor",
+      "explanation": "The question asks for a score to recall. The decision about how far to trust a build from a precise specification is not in it.",
+      "recommendation": "Ask what a team must do before it accepts such a build."
+    }
+  ],
+  "verdict": "replace"
+}

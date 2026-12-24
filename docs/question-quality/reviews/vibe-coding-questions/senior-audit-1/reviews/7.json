@@ -1,0 +1,101 @@
+{
+  "questionKey": "e7HADYqmIfcr",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Researchers watched recordings of vibe coders and videos of opinions about it. Did the coders look at the code that the AI wrote, and how consistently?",
+  "inferredObjective": "The player knows that vibe coders range from no inspection to careful review, and do not share one habit.",
+  "givenInformation": [
+    "The method is grounded theory.",
+    "The data are recorded vibe coding sessions and opinion videos.",
+    "The question is about the treatment of generated code."
+  ],
+  "explanationOnly": [
+    "The number of videos and hours.",
+    "The factors that decide how much a person inspects, such as experience."
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "People who vibe code differ in skill and stakes. Some accept all output, some skim it, and some examine and edit it, so no single rule describes the group.",
+  "confidence": 0.96,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    {
+      "text": "The study did not define vibe coding as work without any look at the code.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "Vibe coding in its original strict sense means that a person forgets that the code exists.",
+      "answer": "C",
+      "removedByText": true,
+      "resolvedBy": "The question asks how the observed coders behaved, so the definition does not settle it."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "People who record themselves for an audience can be careful developers who check each diff.",
+      "assumptions": ["Every recorded coder is disciplined."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Blind acceptance of output is a well-known part of the practice, so 'always' fails.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "A varied set of sessions shows varied habits, from acceptance without a look to detailed inspection.",
+      "assumptions": ["The sample includes people with different experience."],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It is the one statement that a single counterexample cannot break, and it fits known practice.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "The term was coined for a style in which the author accepts all changes and does not read the diffs.",
+      "assumptions": ["All participants follow the original definition."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "In observed use, many vibe coders open the code at least when something breaks.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "Some developers treat AI output as a draft and write the final version themselves.",
+      "assumptions": ["Every participant discards the output."],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "A person who always rewrites the code is not vibe coding.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "secondReadWords": ["grounded-theory study"],
+  "answerShownByForm": "B",
+  "findings": [
+    {
+      "part": "answers",
+      "category": "guess-resistance",
+      "severity": "major",
+      "explanation": "Three answers use an absolute word: 'Always reviewed', 'Never inspected', 'Always rewritten'. Only 'Mixed practice' has none, so a player finds it without the question.",
+      "recommendation": "Remove the absolutes and give each answer a comparable claim, for example 'Most reviewed each change', 'Most skipped inspection' and 'Habits ranged from none to careful'."
+    },
+    {
+      "part": "answers",
+      "category": "distractor-quality",
+      "severity": "major",
+      "explanation": "'Always rewritten' contradicts the idea of vibe coding, and 'Always reviewed' is false at once for a person who knows the term. Only 'Never inspected' can attract such a player.",
+      "recommendation": "Replace answers A and D with moderate patterns that a player can believe, such as review only after an error."
+    },
+    {
+      "part": "setup",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "'Grounded-theory study' is a research term that most software people do not know, and the answer does not need it.",
+      "recommendation": "Write 'A study' in its place."
+    }
+  ],
+  "verdict": "reword"
+}

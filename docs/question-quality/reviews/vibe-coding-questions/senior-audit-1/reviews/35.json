@@ -1,0 +1,46 @@
+{
+  "questionKey": "FL+G+4Caldhz",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "AI-generated games start but break their spec. Which part of the spec do they break most?",
+  "inferredObjective": "The player knows that game logic, such as rules and end conditions, is where generated games fail, so that is the part to test.",
+  "givenInformation": ["The generated games often ran", "The games often did not match their specifications"],
+  "explanationOnly": ["The year 2026", "The source is a set of benchmarks"],
+  "selectedAnswer": "C",
+  "selectedReason": "Rules and end conditions depend on state and on many interactions. A game can run without an error and still have them wrong. The other parts are single surface items.",
+  "confidence": 0.95,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "'Hardest' means the parts that failed most often in the benchmarks.", "kind": "missing", "changesAnswer": false, "resolvedBy": "The measure that the benchmarks used for each part of the spec" },
+    { "text": "Logic that depends on state is harder to generate than static elements.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "A model does not see the rendered screen, so the colors can differ from the spec.", "assumptions": ["The spec gives only a description of the colors"], "contradictsScenario": false, "standing": "wrong", "reason": "A color is a constant in the code and is easy to copy from a spec.", "resolvedBy": "" },
+    { "answer": "B", "argument": "A code model cannot hear, and it often has no audio assets to use.", "assumptions": ["The specs demand particular sounds"], "contradictsScenario": false, "standing": "edge-case", "reason": "It holds only for specs that put weight on audio, which the setup does not suggest.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Win, loss and scoring logic needs correct state across the whole game, and a successful start does not test it.", "assumptions": ["The specs describe rules and end conditions"], "contradictsScenario": false, "standing": "defensible", "reason": "It explains directly how a game can run and still not match its spec.", "resolvedBy": "" },
+    { "answer": "D", "argument": "A model that concentrates on the gameplay can omit the title screen.", "assumptions": ["The spec asks for a title screen"], "contradictsScenario": false, "standing": "wrong", "reason": "A title screen is static and is one of the easiest parts to generate.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [
+    { "word": "hardest", "decidedBy": "The failure rate of each part of the spec", "isStated": false, "changesAnswer": false, "resolvedBy": "The measure of the benchmarks" }
+  ],
+  "secondReadWords": ["Rules, endings"],
+  "answerShownByForm": "C",
+  "findings": [
+    {
+      "part": "answers",
+      "category": "distractor-quality",
+      "severity": "major",
+      "explanation": "'Color palettes' and 'Title screens' are static items that nobody with some knowledge calls the hardest part of a game. Only 'Sound effects' tempts such a person.",
+      "recommendation": "Replace answers A and D with parts that involve behavior, such as player controls or collision detection, after a check that the benchmarks found them easier."
+    },
+    {
+      "part": "answer C",
+      "category": "guess-resistance",
+      "severity": "major",
+      "explanation": "'Rules, endings' is the only answer with two items and a comma. The other three are one two-word noun each, so the form marks C.",
+      "recommendation": "Use one term in the same form, such as 'Winning conditions'."
+    }
+  ],
+  "verdict": "reword"
+}

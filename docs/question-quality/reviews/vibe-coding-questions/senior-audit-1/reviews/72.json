@@ -1,0 +1,60 @@
+{
+  "questionKey": "C3iQCYxXVoCb",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A benchmark of whole-repository generation called one approach critical. The question asks which approach that was.",
+  "inferredObjective": "The player recalls that a named benchmark recommends that agents test their own output.",
+  "givenInformation": ["RepoZero is a whole-repository benchmark from 2026", "It named one direction as critical for generated apps"],
+  "explanationOnly": ["The name RepoZero", "The year 2026"],
+  "selectedAnswer": "B",
+  "selectedReason": "An agent that builds a full repository needs executable feedback to find its own errors, and research on coding agents commonly points to this.",
+  "confidence": 0.94,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    { "text": "The authors of RepoZero named verification and not context size.", "kind": "missing", "changesAnswer": true, "resolvedBy": "The conclusion of the RepoZero paper, or a described failure that only one approach addresses" },
+    { "text": "Tests give an agent feedback that it can act on.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The direction is the model capability that limits work on a whole repository.", "answer": "C", "removedByText": false, "resolvedBy": "A statement of what went wrong in the generated repositories" }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "A whole repository needs a detailed specification, so a longer prompt removes gaps.", "assumptions": ["Vague requirements caused the failures"], "contradictsScenario": false, "standing": "wrong", "reason": "Length by itself does not show if the repository works, and it is not a usual research direction.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Tests show the agent which parts of the repository fail, so it can repair them before delivery.", "assumptions": ["The agent can run the code"], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only option that finds and corrects errors in the output.", "resolvedBy": "" },
+    { "answer": "C", "argument": "A repository does not fit in a small window, so the model loses track of its own files.", "assumptions": ["Lost context was the main cause of failure"], "contradictsScenario": false, "standing": "edge-case", "reason": "It is plausible for large code, but the text gives no sign that the repositories exceeded the window.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Faster output permits more attempts in the same time.", "assumptions": ["Time limited the result"], "contradictsScenario": false, "standing": "wrong", "reason": "Speed does not make the generated code more correct.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "secondReadWords": ["direction"],
+  "answerShownByForm": "B",
+  "findings": [
+    {
+      "part": "question",
+      "category": "sufficient-information",
+      "severity": "major",
+      "explanation": "\"Which direction did RepoZero name?\" depends on the text of one paper. The setup gives no failure and no result from which a player can derive verification instead of a larger context window.",
+      "recommendation": "State what failed in the generated repositories, and ask which change addresses it."
+    },
+    {
+      "part": "question",
+      "category": "practical-relevance",
+      "severity": "major",
+      "explanation": "The question asks what a benchmark said, not what a developer does with a generated repository.",
+      "recommendation": "Ask for the decision that follows from the finding, and move the benchmark to the explanation."
+    },
+    {
+      "part": "answer B",
+      "category": "guess-resistance",
+      "severity": "major",
+      "explanation": "\"Self-verification through tests\" names a method with its means. The other three are a comparative adjective plus a noun (\"Longer\", \"Larger\", \"Faster\").",
+      "recommendation": "Give all four answers the same grammar."
+    },
+    {
+      "part": "setup",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "\"named one direction as critical\" does not say if the direction is for research, for models or for developers.",
+      "recommendation": "Replace \"direction\" with the thing that is meant, such as a practice for coding agents."
+    }
+  ],
+  "verdict": "replace"
+}

@@ -1,0 +1,64 @@
+{
+  "questionKey": "0P1PHbUdnhCL",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A benchmark scored 14 systems on web apps and mobile apps. The question asks on which of the two the top combined score was lower.",
+  "inferredObjective": "The player recalls which platform had the lower top score in one benchmark.",
+  "givenInformation": ["VISTA is from 2026", "It scored 14 coding systems", "It covered generated web apps and generated mobile apps"],
+  "explanationOnly": ["The name VISTA", "The year 2026", "The number 14"],
+  "selectedAnswer": "B",
+  "selectedReason": "Models have more public web code to learn from, and mobile projects are harder to build and run, so a lower mobile score is more probable.",
+  "confidence": 0.65,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    { "text": "The best mobile score in VISTA was below the best web score.", "kind": "missing", "changesAnswer": true, "resolvedBy": "The two top scores from the VISTA results" },
+    { "text": "The tasks on the two platforms had similar difficulty.", "kind": "missing", "changesAnswer": true, "resolvedBy": "A description of the web tasks and the mobile tasks" },
+    { "text": "Public code for the web is more common than for mobile.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The web tasks were larger or had stricter checks, so the web score was lower.", "answer": "D", "removedByText": false, "resolvedBy": "The scores or the task descriptions" }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The same models did both sets, so their best results can match.", "assumptions": ["The two top scores were identical"], "contradictsScenario": false, "standing": "wrong", "reason": "Two independent task sets rarely give the same top score, and the question implies a difference.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Mobile apps need platform tools, emulators and less common frameworks, so agents do worse there.", "assumptions": ["The benchmark followed the usual pattern"], "contradictsScenario": false, "standing": "defensible", "reason": "It fits what is generally known about the training data and the tools for both platforms, although the text does not prove it.", "resolvedBy": "The two top scores from the VISTA results" },
+    { "answer": "C", "argument": "If the scores tie, neither platform has the lower one.", "assumptions": ["The two top scores were identical"], "contradictsScenario": false, "standing": "wrong", "reason": "It needs the same improbable tie as A.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Web apps can have more states, more pages and stricter visual checks.", "assumptions": ["The web tasks were harder"], "contradictsScenario": false, "standing": "edge-case", "reason": "It depends on the choice of tasks, which the setup does not describe.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [
+    { "word": "best", "decidedBy": "The highest score among the 14 systems on each platform", "isStated": true, "changesAnswer": false, "resolvedBy": "" },
+    { "word": "lower", "decidedBy": "The value of the joint score on each platform", "isStated": false, "changesAnswer": true, "resolvedBy": "The two scores and the parts that the joint score combines" }
+  ],
+  "secondReadWords": ["best joint score"],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "setup",
+      "category": "sufficient-information",
+      "severity": "major",
+      "explanation": "The setup gives no score and no property of the tasks. A player who knows both platforms still guesses between \"Mobile apps\" and \"Web apps\".",
+      "recommendation": "Give the result, and ask what a team does with it."
+    },
+    {
+      "part": "question",
+      "category": "comprehension",
+      "severity": "major",
+      "explanation": "\"best joint score\" is undefined. It can join the two platforms, or join two measures such as function and appearance.",
+      "recommendation": "Say which measures the score combines."
+    },
+    {
+      "part": "question",
+      "category": "practical-relevance",
+      "severity": "major",
+      "explanation": "The question asks which of two numbers in a results table is smaller. No decision at work depends on the recall of it.",
+      "recommendation": "Ask about a choice or a check for generated mobile apps."
+    },
+    {
+      "part": "answers",
+      "category": "distractor-quality",
+      "severity": "major",
+      "explanation": "\"Both equal\" and \"Neither platform\" mean the same thing, so a player removes both. One real competitor remains.",
+      "recommendation": "Replace both answers with distinct outcomes."
+    }
+  ],
+  "verdict": "replace"
+}

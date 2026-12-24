@@ -1,0 +1,53 @@
+{
+  "questionKey": "35YUBr44r7yF",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A startup wants to publish a site that an agent built from nothing, without tests. The question asks how such sites scored on the benchmarks of 2025.",
+  "inferredObjective": "The player knows that agents of 2025 were weak at complete websites, and that such a site needs tests before launch.",
+  "givenInformation": ["The year is 2025.", "The leading agent built the site from scratch.", "Nobody tested the site.", "Benchmarks of 2025 measured such sites."],
+  "explanationOnly": ["The names and the exact scores of the benchmarks."],
+  "selectedAnswer": "C",
+  "selectedReason": "Benchmarks of 2025 for whole websites reported that the best agents passed only about a quarter of the functional tests. The plan to launch without tests also points to a warning.",
+  "confidence": 0.93,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    { "text": "The benchmarks measured complete, multi-file websites with functional tests.", "kind": "missing", "changesAnswer": true, "resolvedBy": "The name or the task type of the benchmarks. Benchmarks with small single-feature web tasks reported high pass rates." },
+    { "text": "The site was built from nothing, not from an existing codebase.", "kind": "stated", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The benchmarks are those with small web coding tasks, in which leading models of 2025 scored high.", "answer": "B", "removedByText": false, "resolvedBy": "Say that the benchmarks ran functional tests on complete generated websites." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Generated projects sometimes fail to build because of missing packages.", "assumptions": ["Every generated site has a build error."], "contradictsScenario": false, "standing": "wrong", "reason": "Many generated sites start and show pages. \"Never\" is false.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Leading models scored high on popular coding benchmarks in 2025, so a site from the best agent can pass most checks.", "assumptions": ["Scores on small tasks carry over to a full site."], "contradictsScenario": false, "standing": "edge-case", "reason": "It holds for small web tasks, while the setup describes a whole site from scratch.", "resolvedBy": "" },
+    { "answer": "C", "argument": "A full site joins many files, states and interactions, and an error in one breaks many functional tests.", "assumptions": ["The benchmarks test complete sites."], "contradictsScenario": false, "standing": "defensible", "reason": "It agrees with the low scores of 2025 for whole-site generation.", "resolvedBy": "" },
+    { "answer": "D", "argument": "An agent can run and repair its own work until the checks pass.", "assumptions": ["The agent sees the benchmark tests."], "contradictsScenario": true, "standing": "wrong", "reason": "The site is untested, and no benchmark of full sites reported perfect scores.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [],
+  "secondReadWords": ["untested"],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "question",
+      "category": "sufficient-information",
+      "severity": "major",
+      "explanation": "\"2025 benchmarks\" does not say which ones. Web coding benchmarks of that time gave very different pass rates for small tasks and for whole sites, so \"Pass most tests\" is right for some of them.",
+      "recommendation": "Add that the benchmarks ran functional tests on complete websites."
+    },
+    {
+      "part": "answers",
+      "category": "distractor-quality",
+      "severity": "major",
+      "explanation": "\"Never compile\" and \"Pass every test\" are absolute claims that a player removes at once. Only \"Pass most tests\" competes.",
+      "recommendation": "Replace the two absolute answers with believable results, such as a failure in one area only."
+    },
+    {
+      "part": "setup",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "\"Untested\" at the end of the sentence can describe the agent or the website.",
+      "recommendation": "Write \"plans to launch, without tests, a website that the leading agent built from scratch\"."
+    }
+  ],
+  "verdict": "reword"
+}

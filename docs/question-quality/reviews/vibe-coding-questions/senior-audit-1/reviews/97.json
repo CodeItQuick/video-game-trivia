@@ -1,0 +1,114 @@
+{
+  "questionKey": "Klek2QjpmCkU",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A 2026 review rated the evidence for vibe coding by type of work. Apart from safety-critical work, which type has the least support?",
+  "inferredObjective": "The player knows which types of software lack evidence that vibe coding works for them.",
+  "givenInformation": [
+    "The review is from 2026.",
+    "It mapped strong and weak evidence for vibe coding.",
+    "Safety-critical work is one of the weakest areas."
+  ],
+  "explanationOnly": [
+    "The year of the review"
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "Personal tools, landing pages and mockups are the usual successful uses of vibe coding. Data-intensive systems need correctness, scale and design that short prompt sessions do not show.",
+  "confidence": 0.96,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    {
+      "text": "Vibe coding is mostly used and studied for small, low-risk software.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "Weak evidence means little support that vibe coding works, not a small number of papers.",
+      "kind": "missing",
+      "changesAnswer": false,
+      "resolvedBy": "The definition of evidence strength in the review"
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "Weakest means the area with the fewest formal studies, and researchers seldom study private tools.",
+      "answer": "A",
+      "removedByText": false,
+      "resolvedBy": "A statement that weak means little support for good results"
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "People build personal tools in private, so few studies measure them.",
+      "assumptions": ["Evidence strength is the number of formal studies."],
+      "contradictsScenario": false,
+      "standing": "edge-case",
+      "reason": "Personal tools are the standard success case of vibe coding, and reports about them are common.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "Systems with large data need sound schemas, performance and integrity, and vibe coding has few proven results there.",
+      "assumptions": ["The review covers production systems."],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It is the only answer with high complexity and a high cost of failure, as in safety-critical work.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "Landing pages are so simple that nobody runs a careful study of them.",
+      "assumptions": ["Simple work receives no study."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Page generation is a common demonstration and a frequent subject of study.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "The quality of a mockup is a matter of taste, so firm evidence is hard to collect.",
+      "assumptions": ["Only objective measures count as evidence."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Prototype work is one of the best supported uses of vibe coding.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [
+    {
+      "word": "weakest",
+      "decidedBy": "The support that the review found for good results in each type of work",
+      "isStated": false,
+      "changesAnswer": false,
+      "resolvedBy": "The definition of evidence strength in the review"
+    }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "B",
+  "findings": [
+    {
+      "part": "answers",
+      "category": "distractor-quality",
+      "severity": "major",
+      "explanation": "\"Personal tools\", \"Landing pages\" and \"UI mockups\" are all small and low-risk. A player with some knowledge rejects all three at once.",
+      "recommendation": "Replace two of them with serious work that the review rates higher, such as internal business tools or API integrations."
+    },
+    {
+      "part": "answers",
+      "category": "guess-resistance",
+      "severity": "major",
+      "explanation": "Only \"Data-intensive systems\" has the technical compound form of \"safety-critical work\" in the question. The other three are short names of small items.",
+      "recommendation": "Give all four answers the same scale and the same type of name."
+    },
+    {
+      "part": "question",
+      "category": "sufficient-information",
+      "severity": "minor",
+      "explanation": "\"Evidence weakest\" can mean few studies or poor results. The second meaning is more natural, but the text does not say it.",
+      "recommendation": "Write that the evidence for good results is weakest."
+    }
+  ],
+  "verdict": "reword"
+}

@@ -1,0 +1,32 @@
+{
+  "questionKey": "4iBtR+FMp8HP",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "An app that a clinician built passed its full automated suite. Someone independent then looked at the tests themselves. Which part of the tests did that person have to fix?",
+  "inferredObjective": "The player knows that a green suite proves only agreement with its expected values, and that those values can be wrong.",
+  "givenInformation": ["A clinician built the app", "All 78 automated cases passed", "An independent review examined the suite", "The review corrected something in the suite"],
+  "explanationOnly": ["The exact count of 78 cases"],
+  "selectedAnswer": "B",
+  "selectedReason": "A suite can pass completely while the values that it asserts are wrong. That is the fault that a person with domain knowledge finds and that a green run hides.",
+  "confidence": 0.95,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    { "text": "A test passes when the output equals the expected value, even if both are clinically wrong.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The correction was one that matters for the trust in the green result, not a cosmetic one.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "All cases passed, so the reviewer can confirm the suite as it is.", "assumptions": ["A green run means correct tests"], "contradictsScenario": true, "standing": "wrong", "reason": "The question says that the review corrected something, and a green run says nothing about the asserted values.", "resolvedBy": "" },
+    { "answer": "B", "argument": "The same misunderstanding can sit in the code and in the assertion. Then both agree and the case passes until an outsider compares it with the clinical rule.", "assumptions": ["The reviewer compared the assertions with an independent source"], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only listed part whose fault makes a pass misleading.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Generated tests often have vague names, and a reviewer can rename them for clarity.", "assumptions": ["The review was about readability"], "contradictsScenario": false, "standing": "edge-case", "reason": "A rename is possible in any review, but nothing in the scenario points to readability.", "resolvedBy": "" },
+    { "answer": "D", "argument": "A runner that skips files or swallows errors can report a false pass.", "assumptions": ["The configuration hid failures"], "contradictsScenario": true, "standing": "wrong", "reason": "The setup says that the 78 cases passed, so they ran. A settings fault does not fit that report.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    { "part": "answers", "category": "distractor-quality", "severity": "major", "explanation": "'Nothing at all' contradicts the question, which says that the review did correct something. 'Test names' is cosmetic and cannot explain why a passed suite needed a review. Only 'Runner settings' can attract a person with some knowledge.", "recommendation": "Replace answers A and C with parts whose faults also hide behind a pass, such as mocked dependencies or duplicated cases, and make the setup rule them out." },
+    { "part": "question", "category": "practical-relevance", "severity": "minor", "explanation": "The text asks what one review did. The useful skill is to know which part of a green suite an outsider must check.", "recommendation": "Ask what the reviewer must check first in a suite that already passes." }
+  ],
+  "verdict": "reword"
+}

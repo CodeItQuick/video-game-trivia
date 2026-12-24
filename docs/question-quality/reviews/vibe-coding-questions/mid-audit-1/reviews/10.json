@@ -1,0 +1,101 @@
+{
+  "questionKey": "924Hnpowz8Dz",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A literature review looked at how people do vibe coding in practice. The question asks which general pattern the process follows.",
+  "inferredObjective": "The player knows that vibe coding is a repeated cycle of prompt, run and correction, and not one single request.",
+  "givenInformation": [
+    "The review used 47 sources, from research and from practice.",
+    "It described the actual process of vibe coding."
+  ],
+  "explanationOnly": [
+    "The count of 47 sources.",
+    "The types of the sources."
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "A developer prompts, runs the result, looks at it and prompts again until the result is acceptable. That is a loop.",
+  "confidence": 0.97,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    {
+      "text": "The first output of a model rarely satisfies the full request, so more prompts follow.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The question asks which known development practice vibe coding looks like.",
+      "answer": "C",
+      "removedByText": true,
+      "resolvedBy": "The question asks for the shape of the work, and pair programming is a division of roles."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "The popular picture of vibe coding is one sentence that produces a complete app, and small demos do work that way.",
+      "assumptions": [
+        "The task is small enough for one prompt."
+      ],
+      "contradictsScenario": false,
+      "standing": "edge-case",
+      "reason": "It holds for a small demo. The setup asks how the work \"actually proceeds\" across many sources.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "Each run shows a new fault or a new wish, and the next prompt answers it, so the work goes around until the person accepts the result.",
+      "assumptions": [
+        "The person runs the output and reacts to it."
+      ],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It describes the order of the steps, and it agrees with the common practice of prompt, run and refine.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "The person guides and the AI types, which is like the two roles of a pair.",
+      "assumptions": [
+        "The AI counts as a partner who also reviews."
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "It is a comparison for the relation between person and AI. It does not say how the steps follow each other, and in vibe coding the person often does not read the code.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "Teams use a set order of specification, generation, test and release, and an AI fits into that order.",
+      "assumptions": [
+        "The team uses a formal process with fixed stages."
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Vibe coding is known for its informal and changing direction, which is the opposite of fixed stages.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "setup",
+      "category": "brevity",
+      "severity": "minor",
+      "explanation": "\"47 peer-reviewed and practitioner sources\" does not help the player to choose an answer.",
+      "recommendation": "Shorten it to \"A review of many sources\", and move the count to the explanation."
+    },
+    {
+      "part": "question",
+      "category": "practical-relevance",
+      "severity": "minor",
+      "explanation": "The question asks for a label for the process. A person who used an AI tool one time knows it, and no decision follows from the label.",
+      "recommendation": "Ask what a developer does next after the first output is partly wrong."
+    }
+  ],
+  "verdict": "keep"
+}

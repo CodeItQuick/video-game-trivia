@@ -1,0 +1,35 @@
+{
+  "questionKey": "QxM9RNidACZt",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "People who cannot program picked the right SQL query from several candidates by a look at the outputs. In what share of cases was their pick the same as that of expert annotators?",
+  "inferredObjective": "The player recalls one figure from a 2022 study about output-based selection of SQL by non-programmers.",
+  "givenInformation": ["The people were non-programmers", "They chose between candidate SQL programs", "They compared outputs on chosen inputs", "The work dates from 2022"],
+  "explanationOnly": ["The year 2022"],
+  "selectedAnswer": "D",
+  "selectedReason": "I recall a study of this method that reports an accuracy of about 75 percent. The method is useful but not perfect, which also fits this figure.",
+  "confidence": 0.9,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    { "text": "The measured rate in this study was near 75 percent and not near 50 percent.", "kind": "missing", "changesAnswer": true, "resolvedBy": "The result of the study, or data in the setup from which the player can derive the rate" },
+    { "text": "The rate measures agreement with the experts, and not accuracy against a corrected reference that the experts also reached.", "kind": "missing", "changesAnswer": false, "resolvedBy": "The definition of the measure in the study" }
+  ],
+  "otherReadings": [
+    { "reading": "How often the non-programmers were as accurate as the experts, which is a comparison of two accuracy rates and not an agreement rate", "answer": "D", "removedByText": false, "resolvedBy": "A statement of what the picks were scored against" }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "With well-chosen inputs, only the right query gives the right output, so the pick is mechanical.", "assumptions": ["Each person reads each question and output without error"], "contradictsScenario": false, "standing": "wrong", "reason": "Natural-language questions are ambiguous and people make errors, so a perfect match is not realistic.", "resolvedBy": "" },
+    { "answer": "B", "argument": "People without SQL knowledge can misread result tables.", "assumptions": ["Output comparison gives them almost no signal"], "contradictsScenario": false, "standing": "wrong", "reason": "With a few candidates, even a random pick does better than this.", "resolvedBy": "" },
+    { "answer": "C", "argument": "The task is hard and some candidates differ only on rare inputs, so half is a sensible estimate.", "assumptions": ["The chosen inputs separate the candidates poorly"], "contradictsScenario": false, "standing": "edge-case", "reason": "It needs poor inputs, while the setup says that the inputs were chosen.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Chosen inputs make the candidates visibly different, so most picks are right, while ambiguity keeps some wrong.", "assumptions": ["The reported figure was about 75 percent"], "contradictsScenario": false, "standing": "defensible", "reason": "It fits a method that works well but not perfectly, and it agrees with the figure that I recall.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "secondReadWords": ["chosen inputs", "match expert annotators"],
+  "answerShownByForm": "",
+  "findings": [
+    { "part": "question", "category": "factual-correctness", "severity": "blocker", "explanation": "'How often did their picks match expert annotators' describes an agreement rate. As I recall the study, about 75 percent was the annotation accuracy, and it was equal to the accuracy of the original experts. The method also exposed errors in the expert labels. The question then states a different result from the one measured.", "recommendation": "Check the source. If 75 percent is an accuracy, ask how accurate the picks were, or how their accuracy compared with that of the experts." },
+    { "part": "question", "category": "sufficient-information", "severity": "blocker", "explanation": "Nothing in the setup separates 'Half the time' from 'Three in four'. A person who knows SQL and annotation work cannot derive the figure without the paper.", "recommendation": "Do not ask for the figure. Give it in the setup and ask what follows from it." },
+    { "part": "question", "category": "practical-relevance", "severity": "minor", "explanation": "The player recalls a rate from one 2022 experiment, and no decision at work depends on it.", "recommendation": "Ask when a comparison of outputs lets a person without SQL knowledge choose the right query." }
+  ],
+  "verdict": "replace"
+}

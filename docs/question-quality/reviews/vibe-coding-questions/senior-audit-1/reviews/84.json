@@ -1,0 +1,93 @@
+{
+  "questionKey": "iBT8iVGOVqfa",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Researchers interviewed professional developers and ordered them on a scale by their way of work with coding agents. What are the two extremes of the scale?",
+  "inferredObjective": "The player knows that work with agents ranges from a handover of the task to close joint work.",
+  "givenInformation": [
+    "The study is an interview study from 2025.",
+    "The participants were professional developers.",
+    "The continuum describes how they work with coding agents."
+  ],
+  "explanationOnly": [
+    "The year and the method of the study."
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "The scale is about how developers work with agents. Delegation and co-creation are the only pair that names two ways to work with something.",
+  "confidence": 0.96,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    {
+      "text": "The ends of the continuum are modes of work.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The continuum orders developers by their attitude to agents.",
+      "answer": "C",
+      "removedByText": true,
+      "resolvedBy": "The setup says 'how they work with coding agents', which is behavior and not attitude."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "Developers trade speed against cost when they choose how much work to give an agent.",
+      "assumptions": ["The scale orders priorities."],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "Speed and cost are goals and not ways of work, and they are not opposites.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "Some developers hand a whole task to the agent and check the result. Others build the solution step by step with it.",
+      "assumptions": ["The scale orders the way of work."],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It is the only pair that describes how a person works with an agent, as the setup requires.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "Trust decides how much a developer lets an agent do, so a trust scale is close to a work scale.",
+      "assumptions": ["The study measured attitude."],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "Fear and trust are feelings that can cause a way of work. They are not the way of work.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "Experience changes how developers use agents, so seniority can order them.",
+      "assumptions": ["The scale orders people by experience."],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "Seniority describes the person and not how the person works with the agent.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "B",
+  "findings": [
+    {
+      "part": "answers",
+      "category": "distractor-quality",
+      "severity": "major",
+      "explanation": "The setup asks for ends of 'how they work with coding agents'. 'Speed and cost', 'Fear and trust' and 'Junior and senior' are not ways of work, so a reader removes them at once. At most 'Fear and trust' attracts a person with some knowledge.",
+      "recommendation": "Replace at least two wrong answers with other pairs of work modes, such as pairs about planning, review or prompting."
+    },
+    {
+      "part": "answer B",
+      "category": "guess-resistance",
+      "severity": "major",
+      "explanation": "'Delegation, co-creation' is the only answer with a comma. The other three have the form 'X and Y', so B stands out before the question is read.",
+      "recommendation": "Write 'Delegation and co-creation'."
+    }
+  ],
+  "verdict": "reword"
+}

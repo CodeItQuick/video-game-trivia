@@ -1,0 +1,34 @@
+{
+  "questionKey": "fCdgJOrCoqnI",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Agents made complete financial spreadsheets. Which property of the work went with the largest drop in quality?",
+  "inferredObjective": "The player knows that agent output gets worse when calculations depend on each other, because errors carry forward.",
+  "givenInformation": ["Agents built whole finance models from requests.", "The results were judged against professional standards.", "The question asks for the condition with the largest drop in quality."],
+  "explanationOnly": ["The judgment used professional standards."],
+  "selectedAnswer": "C",
+  "selectedReason": "In a chain, one wrong cell corrupts each later cell. It is also the only answer that names a difficult condition.",
+  "confidence": 0.98,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "An error in an early step carries into the later steps.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Short formulas can hide hard-coded values and skip necessary checks.", "assumptions": ["Short formulas signal missing logic."], "contradictsScenario": false, "standing": "wrong", "reason": "A short formula is the easiest one to generate and to check.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Professional standards include presentation, so a plain sheet loses points.", "assumptions": ["The judges weigh format above correct numbers."], "contradictsScenario": false, "standing": "edge-case", "reason": "Format can cost points, but wrong linked numbers make a finance model useless.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Finance models link assumptions, schedules and statements, so each dependency adds a chance for an error that spreads.", "assumptions": ["Errors carry forward through links."], "contradictsScenario": false, "standing": "defensible", "reason": "Long dependency chains are a known weak point of generated work and the core of a finance model.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Little data gives the agent less context to infer the structure.", "assumptions": ["The agent needs data to infer the model."], "contradictsScenario": false, "standing": "wrong", "reason": "The agent works from the request, and less data makes the task easier.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [
+    { "word": "most", "decidedBy": "The size of the drop in judged quality for each condition.", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "C",
+  "findings": [
+    { "part": "answers", "category": "distractor-quality", "severity": "major", "explanation": "\"Short formulas\", \"Plain formatting\" and \"Small datasets\" all name easy conditions. No player expects the largest drop in quality from the easiest work.", "recommendation": "Replace at least two of them with conditions that sound difficult, such as large input tables, vague requests or complex charts." },
+    { "part": "answers", "category": "guess-resistance", "severity": "major", "explanation": "\"Short\", \"Plain\" and \"Small\" each signal little difficulty. \"Chained calculations\" is the only answer without such a word, so it stands out with the question covered.", "recommendation": "Remove the words that signal ease from the wrong answers." },
+    { "part": "question", "category": "consistent-style", "severity": "minor", "explanation": "The question asks \"When\", and each answer is a thing, not a time or a condition.", "recommendation": "Ask \"Which feature of the task degraded the spreadsheets most?\"" }
+  ],
+  "verdict": "reword"
+}

@@ -1,0 +1,126 @@
+{
+  "questionKey": "JsRcqmC8f9hv",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Two 2026 benchmarks checked complete projects that agents built. What was the highest pass rate that any agent reached?",
+  "inferredObjective": "Recall of the top score in two benchmarks, as a sign of how reliable agents are on whole projects.",
+  "givenInformation": [
+    "The benchmarks are ProjDevBench and RepoZero, from 2026.",
+    "They measured project-level acceptance of agent-built projects."
+  ],
+  "explanationOnly": [
+    "The names of the benchmarks and of the best agent."
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "Whole-project acceptance is far harder than single tasks, so the top is well below 95 percent, but a strong 2026 agent passes more than a few percent. About half is the best estimate.",
+  "confidence": 0.55,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    {
+      "text": "'The best acceptance rate' is the highest result across both benchmarks, and not an average of all agents.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "Acceptance means that a project passes all its tests, and not a weighted partial score.",
+      "kind": "missing",
+      "changesAnswer": true,
+      "resolvedBy": "The acceptance rule of each benchmark."
+    },
+    {
+      "text": "The two benchmarks have tops that are close enough for one number.",
+      "kind": "missing",
+      "changesAnswer": true,
+      "resolvedBy": "The top rate of each benchmark, or the use of one benchmark only."
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The rate counts passed test cases or a combined score, which gives a higher number.",
+      "answer": "D",
+      "removedByText": false,
+      "resolvedBy": "A definition of project-level acceptance."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "Top agents almost saturate older coding benchmarks.",
+      "assumptions": ["Whole projects are as easy as short tasks."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "One defect anywhere fails a project, so results at project level are much lower.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "The best agents finish many projects, but multi-file design and edge cases defeat them in about half.",
+      "assumptions": ["Acceptance requires all tests to pass."],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It fits a strict rule together with the strength of the best 2026 agents.",
+      "resolvedBy": "The acceptance rule of each benchmark."
+    },
+    {
+      "answer": "C",
+      "argument": "New benchmarks for complete repositories often start with almost no success.",
+      "assumptions": ["The projects were very large.", "One failed test rejected the project."],
+      "contradictsScenario": false,
+      "standing": "edge-case",
+      "reason": "It is possible for the hardest benchmarks, but the text does not say that the projects were so large.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "The question asks for the best rate, and the best agent with tests to run can pass three quarters.",
+      "assumptions": ["The rate gives credit for partial success, or the projects were small."],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "The text gives neither the rule nor the size, so nothing excludes this number.",
+      "resolvedBy": "The acceptance rule and the size of the projects."
+    }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [
+    {
+      "word": "best",
+      "decidedBy": "The highest acceptance rate of any agent across the two benchmarks.",
+      "isStated": false,
+      "changesAnswer": true,
+      "resolvedBy": "A statement of the benchmark and the agent that the rate belongs to."
+    }
+  ],
+  "secondReadWords": ["project-level acceptance", "how high did the best acceptance rate reach"],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "question",
+      "category": "one-defensible-answer",
+      "severity": "blocker",
+      "explanation": "A developer can support about 55 percent and about 75 percent equally, because only the memory of the papers separates them.",
+      "recommendation": "Give the rate in the setup, and ask what a team must do because of it."
+    },
+    {
+      "part": "setup",
+      "category": "sufficient-information",
+      "severity": "major",
+      "explanation": "The setup combines two benchmarks and does not define 'project-level acceptance'. A strict rule and a partial score give different numbers.",
+      "recommendation": "Use one benchmark and state its acceptance rule."
+    },
+    {
+      "part": "question",
+      "category": "sufficient-information",
+      "severity": "major",
+      "explanation": "'The best acceptance rate' does not say if it covers both benchmarks or the top agent of each one.",
+      "recommendation": "Write 'the highest rate of any agent in either benchmark'."
+    },
+    {
+      "part": "question",
+      "category": "practical-relevance",
+      "severity": "major",
+      "explanation": "The exact percentage is a fact to recall, and it changes with each new model.",
+      "recommendation": "Test the consequence of the result, not the number."
+    }
+  ],
+  "verdict": "replace"
+}

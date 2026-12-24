@@ -1,0 +1,119 @@
+{
+  "questionKey": "JpAlWNC7jvHZ",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "In a set of about 18,000 recorded coding agent sessions, how was the share of committed code that the agent wrote distributed across the sessions?",
+  "inferredObjective": "The player recalls that sessions fall near two extremes, where the agent writes almost all of the committed code or almost none of it.",
+  "givenInformation": [
+    "The dataset is from 2026.",
+    "It holds almost 18,000 sessions with coding agents in open-source work.",
+    "It measured who wrote the committed code."
+  ],
+  "explanationOnly": [
+    "The year of the dataset",
+    "The number of sessions"
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "People tend to delegate a whole change to the agent or to use it as a helper and write the code themselves. That habit gives two clusters. The word 'shape' also points to a distribution and not to an average.",
+  "confidence": 0.85,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    {
+      "text": "The split is a distribution over sessions, and not one total share over all the code.",
+      "kind": "missing",
+      "changesAnswer": true,
+      "resolvedBy": "A statement that the agent share was calculated for each session."
+    },
+    {
+      "text": "The sessions of the dataset cluster at the two ends.",
+      "kind": "missing",
+      "changesAnswer": true,
+      "resolvedBy": "The measured distribution of the agent share in the dataset."
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The question asks for the total share of agent code and human code in the whole dataset.",
+      "answer": "C",
+      "removedByText": false,
+      "resolvedBy": "The words 'across sessions' in the question."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "A developer usually picks a mode for a session: let the agent write everything, or keep the keyboard. The per-session share then sits near 0 or near 100 percent.",
+      "assumptions": [
+        "The share is calculated per session.",
+        "Few sessions mix the two modes."
+      ],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It agrees with how people work with coding agents, and it is the answer that fits best with 'shape'.",
+      "resolvedBy": "The per-session distribution of the dataset."
+    },
+    {
+      "answer": "B",
+      "argument": "Developers edit the agent output to different degrees, so a large sample can hold every ratio from none to all.",
+      "assumptions": [
+        "Mixed authorship inside one session is common."
+      ],
+      "contradictsScenario": false,
+      "standing": "edge-case",
+      "reason": "It needs a population that edits agent code heavily and evenly, and the setup does not suggest one.",
+      "resolvedBy": "The per-session distribution of the dataset."
+    },
+    {
+      "answer": "C",
+      "argument": "If the measure is one total, agent and human code can come out near one half each.",
+      "assumptions": [
+        "The split is one total over all commits."
+      ],
+      "contradictsScenario": false,
+      "standing": "edge-case",
+      "reason": "It is correct only for the total reading and only if the total is near one half.",
+      "resolvedBy": "A statement of the unit of the measure."
+    },
+    {
+      "answer": "D",
+      "argument": "Open-source maintainers are strict about commits, so they rewrite much of the agent output.",
+      "assumptions": [
+        "Most agent code is thrown away or rewritten before the commit."
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Sessions with a 2026 coding agent exist to let the agent write code, so a human majority is not the likely result.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [],
+  "secondReadWords": [
+    "What shape did the split take",
+    "Steady gradient"
+  ],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "setup",
+      "category": "sufficient-information",
+      "severity": "blocker",
+      "explanation": "The answer is the measured result of one dataset, and the setup gives nothing about that result. A person who works with coding agents every day can defend 'Steady gradient' and has no fact that rules it out.",
+      "recommendation": "Give the measured distribution in the setup and ask for a consequence of it."
+    },
+    {
+      "part": "question",
+      "category": "comprehension",
+      "severity": "major",
+      "explanation": "'What shape did the split between agent and human take?' does not say if the split is per session or one total. 'Even split' and 'Mostly human' describe a total, and 'Steady gradient' describes a distribution.",
+      "recommendation": "Say 'the agent share of the committed code in each session'."
+    },
+    {
+      "part": "question",
+      "category": "practical-relevance",
+      "severity": "minor",
+      "explanation": "The question asks for the form of a statistic. No choice about review, delegation or tools depends on the answer.",
+      "recommendation": "Connect the distribution to a decision, such as how a team reports the average agent share."
+    }
+  ],
+  "verdict": "replace"
+}

@@ -1,0 +1,107 @@
+{
+  "questionKey": "jjskzEPvOXK0",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "First-year students had access to ChatGPT during course exercises. What was their frequent way to handle the full text of an exercise?",
+  "inferredObjective": "The player knows that novices often give the complete exercise to the model and do not divide it into parts first.",
+  "givenInformation": [
+    "The study is from 2024 and had 15 students.",
+    "The students were in their first year of programming.",
+    "ChatGPT was available while they solved course tasks."
+  ],
+  "explanationOnly": [
+    "The number of students",
+    "The effect of the habit on what the students learned"
+  ],
+  "selectedAnswer": "D",
+  "selectedReason": "The setup makes ChatGPT the topic, and a paste of the complete exercise is the common low-effort use by novices.",
+  "confidence": 0.96,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    {
+      "text": "\"In\" means into ChatGPT.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The students were allowed to use ChatGPT for the complete task.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "\"The whole task\" means the complete work of the exercise, so the question asks who did that work.",
+      "answer": "B",
+      "removedByText": false,
+      "resolvedBy": "Words that show that the question is about the task description and the prompt"
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "Students in one course often help each other with an exercise.",
+      "assumptions": ["The students worked in a group."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "The setup describes ChatGPT as the available help and mentions no work in groups.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "The students \"solved course tasks\", and some of them used ChatGPT only for small questions.",
+      "assumptions": ["Most students avoided the tool for the main work."],
+      "contradictsScenario": false,
+      "standing": "edge-case",
+      "reason": "Careful students do this, but the setup does not suggest that the group avoided the tool.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "A novice can leave a hard task and go to the next one.",
+      "assumptions": ["The tasks were optional."],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The setup says that the students solved the tasks.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "A copy of the exercise text into the chat is the fastest path to a solution, and a novice does not yet divide a problem into parts.",
+      "assumptions": ["The students had the task as text."],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It uses the tool in the setup and agrees with the known behavior of novices.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [],
+  "secondReadWords": ["do with the whole task", "Pasted it in"],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "question",
+      "category": "comprehension",
+      "severity": "major",
+      "explanation": "\"Do with the whole task\" can mean the text of the exercise or the work of the exercise. The second meaning leads to \"Wrote it themselves\".",
+      "recommendation": "Ask how the students often gave a task to ChatGPT."
+    },
+    {
+      "part": "answer D",
+      "category": "comprehension",
+      "severity": "major",
+      "explanation": "\"Pasted it in\" does not say where. The player must go back to the setup to see that the place is ChatGPT, because a paste of a solution into the editor is also possible.",
+      "recommendation": "Name the place: \"Pasted it into ChatGPT\", or name ChatGPT in the question."
+    },
+    {
+      "part": "answers",
+      "category": "distractor-quality",
+      "severity": "major",
+      "explanation": "\"Asked a classmate\" ignores ChatGPT, and \"Skipped it\" conflicts with \"while they solved course tasks\". Only \"Wrote it themselves\" is a possible wrong choice.",
+      "recommendation": "Use other ways to work with ChatGPT as wrong answers, such as a division into steps or a request for hints."
+    }
+  ],
+  "verdict": "reword"
+}

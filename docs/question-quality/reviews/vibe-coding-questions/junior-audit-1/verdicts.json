@@ -1,0 +1,1234 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "junior.ts",
+  "rubricVersion": "rubric-1",
+  "promptVersion": "reviewer-brief-7",
+  "verdicts": [
+    {
+      "position": 1,
+      "questionKey": "oXunzy9fij3R",
+      "score": 67,
+      "verdict": "replace",
+      "why": "The score is 67 of 100, and that gives replace. The blind reviewer said reword.",
+      "critical": [],
+      "improvements": [
+        "Question clarity: major: question: The question asks \"Which skill\", but \"AI familiarity\", \"Game experience\" and \"CS achievement\" are not skills. \"CS achievement\" is a research term that the setup does not explain, so a player reads it twice.",
+        "Question clarity: minor: setup: The word \"preregistered\" does not help the player to answer.",
+        "Distractor quality: major: answers: Only \"AI familiarity\" attracts a person with some knowledge. \"Keyboard speed\" has no believable link to work where the model writes the code, and \"Game experience\" has no link to the setup.",
+        "Evidence alignment: No evidence scope review of these words exists, so nothing shows that the key agrees with its evidence."
+      ],
+      "notReviewed": [
+        "evidence",
+        "objective",
+        "explanation"
+      ]
+    },
+    {
+      "position": 2,
+      "questionKey": "jVodOr18FqCr",
+      "score": 79,
+      "verdict": "reword",
+      "why": "The score is 79 of 100, and that gives reword.",
+      "critical": [],
+      "improvements": [
+        "Distractor quality: major: answers: \"Formal code review\" and \"Reading every line\" contradict the meaning of vibe coding, so a person who knows the term drops both at once. Only \"Writing unit tests\" stays as a real choice.",
+        "Evidence alignment: No evidence scope review of these words exists, so nothing shows that the key agrees with its evidence."
+      ],
+      "notReviewed": [
+        "evidence",
+        "objective",
+        "explanation"
+      ]
+    },
+    {
+      "position": 3,
+      "questionKey": "SRBr3UAFFXek",
+      "missing": "a second blind review, because the question fails"
+    },
+    {
+      "position": 4,
+      "questionKey": "poL2dNpNPuW8",
+      "score": 81,
+      "verdict": "keep",
+      "why": "The score is 81 of 100, and that gives keep with small improvements.",
+      "critical": [],
+      "improvements": [
+        "Question clarity: minor: setup: \"47 academic and practitioner sources\" does not help the player to choose an answer.",
+        "Evidence alignment: No evidence scope review of these words exists, so nothing shows that the key agrees with its evidence."
+      ],
+      "notReviewed": [
+        "evidence",
+        "objective",
+        "explanation"
+      ]
+    },
+    {
+      "position": 5,
+      "questionKey": "om6JXW7A7nwc",
+      "missing": "a second blind review, because the question fails"
+    },
+    {
+      "position": 6,
+      "questionKey": "gBC35BGtlC+l",
+      "missing": "a second blind review, because the question fails"
+    },
+    {
+      "position": 7,
+      "questionKey": "f+/7zgVi5oul",
+      "missing": "a second blind review, because the question fails"
+    },
+    {
+      "position": 8,
+      "questionKey": "/O8HSTi5p5z/",
+      "score": 67,
+      "verdict": "replace",
+      "why": "The score is 67 of 100, and that gives replace. The blind reviewer said reword.",
+      "critical": [],
+      "improvements": [
+        "Question clarity: major: answer B: \"Live operation\" is not a usual term for a junior player. It can mean a live demonstration or the work to run the product for real users.",
+        "Distractor quality: major: answers: The setup says that the users \"built products with vibe coding tools\". This removes \"First prototype\" and \"Tool choice\" at once, so only \"Prompt writing\" competes.",
+        "Evidence alignment: No evidence scope review of these words exists, so nothing shows that the key agrees with its evidence."
+      ],
+      "notReviewed": [
+        "evidence",
+        "objective",
+        "explanation"
+      ]
+    },
+    {
+      "position": 9,
+      "questionKey": "k0c5kLl+zcCc",
+      "missing": "a second blind review, because the question fails"
+    },
+    {
+      "position": 10,
+      "questionKey": "Apo6HNLGJPlZ",
+      "missing": "a second blind review, because the question fails"
+    },
+    {
+      "position": 11,
+      "questionKey": "YxmdKsloYKR6",
+      "score": 79,
+      "verdict": "reword",
+      "why": "The score is 79 of 100, and that gives reword.",
+      "critical": [],
+      "improvements": [
+        "Distractor quality: major: answers: \"Typing speed\" and \"Slow responses\" do not relate to a lack of programming experience, and \"Feature overload\" conflicts with \"plain chat prompts\". A person with some knowledge has no second answer to consider.",
+        "Evidence alignment: No evidence scope review of these words exists, so nothing shows that the key agrees with its evidence."
+      ],
+      "notReviewed": [
+        "evidence",
+        "objective",
+        "explanation"
+      ]
+    },
+    {
+      "position": 12,
+      "questionKey": "yh6mju335y6i",
+      "missing": "a second blind review, because the question fails"
+    },
+    {
+      "position": 13,
+      "questionKey": "2QJ1oS3q3aqr",
+      "missing": "a second blind review, because the question fails"
+    },
+    {
+      "position": 14,
+      "questionKey": "cemKoyZ+DMWo",
+      "score": 76,
+      "verdict": "reword",
+      "why": "The score is 76 of 100, and that gives reword.",
+      "critical": [],
+      "improvements": [
+        "Distractor quality: major: answers: \"Only new barriers\" and \"Complete equal access\" are extreme claims that a person with some knowledge rejects at once. Only \"Little real change\" stays as a possible choice.",
+        "Evidence alignment: No evidence scope review of these words exists, so nothing shows that the key agrees with its evidence.",
+        "Resistance to guesses: major: answers: \"Gains and barriers\" is the balanced answer beside \"Only\" and \"Complete\". A player selects it without the question."
+      ],
+      "notReviewed": [
+        "evidence",
+        "objective",
+        "explanation"
+      ]
+    },
+    {
+      "position": 15,
+      "questionKey": "QX/DW9Q0wwv7",
+      "missing": "a second blind review, because the question fails"
+    },
+    {
+      "position": 16,
+      "questionKey": "eHk1BrYZp0oS",
+      "missing": "a second blind review, because the question fails"
+    },
+    {
+      "position": 17,
+      "questionKey": "R3Fp3WT4dQd/",
+      "missing": "a second blind review, because the question fails"
+    },
+    {
+      "position": 18,
+      "questionKey": "cP7CuqoaBZUr",
+      "score": 82,
+      "verdict": "keep",
+      "why": "The score is 82 of 100, and that gives keep with small improvements. The blind reviewer said reword.",
+      "critical": [],
+      "improvements": [
+        "Evidence alignment: No evidence scope review of these words exists, so nothing shows that the key agrees with its evidence.",
+        "Resistance to guesses: major: answer A: The word \"Basic\" is in one answer only and says that this part is the easiest. The question asks for the part that agents most often get right, so the word gives the answer."
+      ],
+      "notReviewed": [
+        "evidence",
+        "objective",
+        "explanation"
+      ]
+    },
+    {
+      "position": 19,
+      "questionKey": "jjskzEPvOXK0",
+      "score": 67,
+      "verdict": "replace",
+      "why": "The score is 67 of 100, and that gives replace. The blind reviewer said reword.",
+      "critical": [],
+      "improvements": [
+        "Question clarity: major: question: \"Do with the whole task\" can mean the text of the exercise or the work of the exercise. The second meaning leads to \"Wrote it themselves\".",
+        "Question clarity: major: answer D: \"Pasted it in\" does not say where. The player must go back to the setup to see that the place is ChatGPT, because a paste of a solution into the editor is also possible.",
+        "Distractor quality: major: answers: \"Asked a classmate\" ignores ChatGPT, and \"Skipped it\" conflicts with \"while they solved course tasks\". Only \"Wrote it themselves\" is a possible wrong choice.",
+        "Evidence alignment: No evidence scope review of these words exists, so nothing shows that the key agrees with its evidence."
+      ],
+      "notReviewed": [
+        "evidence",
+        "objective",
+        "explanation"
+      ]
+    },
+    {
+      "position": 20,
+      "questionKey": "ICNF4O++pTPz",
+      "missing": "a second blind review, because the question fails"
+    },
+    {
+      "position": 21,
+      "questionKey": "f9t3zKeMRzR4",
+      "score": 79,
+      "verdict": "reword",
+      "why": "The score is 79 of 100, and that gives reword.",
+      "critical": [],
+      "improvements": [
+        "Distractor quality: major: answers: Only 'Visual match' is a wrong answer that a player can pick after the setup. 'Load time' is not one of the two scores that the setup names, and 'Neither, equal' contradicts 'lower for almost every system'. The question becomes a choice between two answers.",
+        "Evidence alignment: No evidence scope review of these words exists, so nothing shows that the key agrees with its evidence."
+      ],
+      "notReviewed": [
+        "evidence",
+        "objective",
+        "explanation"
+      ]
+    },
+    {
+      "position": 22,
+      "questionKey": "My7YKhrb+OO9",
+      "score": 76,
+      "verdict": "reword",
+      "why": "The score is 76 of 100, and that gives reword.",
+      "critical": [],
+      "improvements": [
+        "Distractor quality: major: answers: 'Detailed design notes', 'Complete test cases' and 'Full reproduction steps' all describe an ideal request. A person who knows students drops all three at once.",
+        "Evidence alignment: No evidence scope review of these words exists, so nothing shows that the key agrees with its evidence.",
+        "Resistance to guesses: major: answers: 'How much context' asks for an amount, and only 'Very little' is an amount. The other three name kinds of material with a strong qualifier: 'Detailed', 'Complete', 'Full'. The one modest answer stands out with the question covered."
+      ],
+      "notReviewed": [
+        "evidence",
+        "objective",
+        "explanation"
+      ]
+    },
+    {
+      "position": 23,
+      "questionKey": "D1D88NnJLTAp",
+      "score": 74,
+      "verdict": "reword",
+      "why": "The score is 74 of 100, and that gives reword.",
+      "critical": [],
+      "improvements": [
+        "Question clarity: minor: answer D: 'Endless loops' is also the name of a common code bug. In a question about wrong code, a player can take it as a loop that never ends in the program.",
+        "Distractor quality: major: answers: Only 'Working solution' is a wrong answer that a player with some knowledge can pick. 'Model upgrade' is not a place that a habit of pasting code leads to, and 'Cleaner design' has no link with a request to fix wrong code.",
+        "Evidence alignment: No evidence scope review of these words exists, so nothing shows that the key agrees with its evidence.",
+        "Resistance to guesses: minor: setup: 'Kept pasting its wrong code back' already describes a loop, so a careful reader with no software knowledge picks 'Endless loops' from the setup."
+      ],
+      "notReviewed": [
+        "evidence",
+        "objective",
+        "explanation"
+      ]
+    },
+    {
+      "position": 24,
+      "questionKey": "5iHIm1q5YXoV",
+      "missing": "a second blind review, because the question fails"
+    },
+    {
+      "position": 25,
+      "questionKey": "4VpaIS2Jvq3t",
+      "score": 78,
+      "verdict": "reword",
+      "why": "The score is 78 of 100, and that gives reword.",
+      "critical": [],
+      "improvements": [
+        "Distractor quality: major: answers: At most one wrong answer survives the setup. 'Prompt once, publish' repeats what the setup denies with 'rather than one prompt'. 'Plan, document, ship' contains no code step. 'Design, code, deploy' is the only one that a player with some knowledge can pick.",
+        "Evidence alignment: No evidence scope review of these words exists, so nothing shows that the key agrees with its evidence.",
+        "Resistance to guesses: minor: setup: 'Runs as a loop' tells a reader with no software knowledge to look for steps that repeat, and only an answer that ends with 'revise' does so."
+      ],
+      "notReviewed": [
+        "evidence",
+        "objective",
+        "explanation"
+      ]
+    },
+    {
+      "position": 26,
+      "questionKey": "4rQLZFclI47v",
+      "score": 81,
+      "verdict": "keep",
+      "why": "The score is 81 of 100, and that gives keep with small improvements.",
+      "critical": [],
+      "improvements": [
+        "Question clarity: minor: question: 'Had violations' does not say of what. A junior player can wonder if legal violations or guideline failures are meant.",
+        "Evidence alignment: No evidence scope review of these words exists, so nothing shows that the key agrees with its evidence."
+      ],
+      "notReviewed": [
+        "evidence",
+        "objective",
+        "explanation"
+      ]
+    },
+    {
+      "position": 27,
+      "questionKey": "qkJQibmfppMU",
+      "score": 75,
+      "verdict": "reword",
+      "why": "The score is 75 of 100, and that gives reword.",
+      "critical": [],
+      "improvements": [
+        "Question clarity: minor: setup: The setup says 'where they use vibe coding in their work', and the question repeats it. The setup adds no fact for the answer.",
+        "Distractor quality: major: answers: 'Data migrations' and 'Deployment pipelines' are infrastructure jobs that product managers and designers do not do. Only 'Production backends' can attract a player with some knowledge, so 'Early prototypes' wins with no thought.",
+        "Evidence alignment: No evidence scope review of these words exists, so nothing shows that the key agrees with its evidence."
+      ],
+      "notReviewed": [
+        "evidence",
+        "objective",
+        "explanation"
+      ]
+    },
+    {
+      "position": 28,
+      "questionKey": "yPJDyvIbDXOD",
+      "score": 76,
+      "verdict": "reword",
+      "why": "The score is 76 of 100, and that gives reword.",
+      "critical": [],
+      "improvements": [
+        "Distractor quality: major: answers: 'Feature count' is not a natural worry, and 'Build speed' is the advantage that the setup gives these people. Only 'Visual design' remains as a wrong answer that a player can consider.",
+        "Evidence alignment: No evidence scope review of these words exists, so nothing shows that the key agrees with its evidence.",
+        "Resistance to guesses: major: answers: The question asks 'Which concerns', in the plural, and only 'Reliability, maintainability' lists two. The other three name one thing each, so the grammar points to answer A."
+      ],
+      "notReviewed": [
+        "evidence",
+        "objective",
+        "explanation"
+      ]
+    },
+    {
+      "position": 29,
+      "questionKey": "6AQTOtPOdQPQ",
+      "missing": "a second blind review, because the question fails"
+    },
+    {
+      "position": 30,
+      "questionKey": "6j0tzT0t3m/n",
+      "score": 83,
+      "verdict": "keep",
+      "why": "The score is 83 of 100, and that gives keep with small improvements.",
+      "critical": [],
+      "improvements": [
+        "Distractor quality: minor: answer D: 'Doubled it' is a case of 'Raised it'. If D is true, A is also true, so a careful player drops D from the logic of the set alone. 'Raised it' and 'Left it alone' remain as real candidates.",
+        "Evidence alignment: No evidence scope review of these words exists, so nothing shows that the key agrees with its evidence."
+      ],
+      "notReviewed": [
+        "evidence",
+        "objective",
+        "explanation"
+      ]
+    },
+    {
+      "position": 31,
+      "questionKey": "P9SJoldGZ2JI",
+      "score": 82,
+      "verdict": "keep",
+      "why": "The score is 82 of 100, and that gives keep with small improvements.",
+      "critical": [],
+      "improvements": [
+        "Practical relevance: minor: question: 'Which level of English gave the most correct code?' asks for the result of one study. The decision at work, how to word a prompt, stays implicit.",
+        "Evidence alignment: No evidence scope review of these words exists, so nothing shows that the key agrees with its evidence.",
+        "Natural language: minor: answer D: 'Any level' does not name a level as the other three answers do, and it does not say that the levels tied."
+      ],
+      "notReviewed": [
+        "evidence",
+        "objective",
+        "explanation"
+      ]
+    },
+    {
+      "position": 32,
+      "questionKey": "R4LePStP5oKQ",
+      "missing": "a second blind review, because the question fails"
+    },
+    {
+      "position": 33,
+      "questionKey": "mEdPiecLlKCS",
+      "missing": "a second blind review, because the question fails"
+    },
+    {
+      "position": 34,
+      "questionKey": "beSzcRX4tZcH",
+      "missing": "a second blind review, because the question fails"
+    },
+    {
+      "position": 35,
+      "questionKey": "mRPFo8S80Yfb",
+      "score": 79,
+      "verdict": "reword",
+      "why": "The score is 79 of 100, and that gives reword.",
+      "critical": [],
+      "improvements": [
+        "Distractor quality: major: answers: The task is 'screenshots of web pages into code', so 'Server errors' and 'Slow loading' are not defects of the result that a comparison finds. Only 'Broken links' has some appeal, which leaves one credible wrong answer.",
+        "Evidence alignment: No evidence scope review of these words exists, so nothing shows that the key agrees with its evidence."
+      ],
+      "notReviewed": [
+        "evidence",
+        "objective",
+        "explanation"
+      ]
+    },
+    {
+      "position": 36,
+      "questionKey": "eGhm0HLjczPN",
+      "score": 79,
+      "verdict": "reword",
+      "why": "The score is 79 of 100, and that gives reword.",
+      "critical": [],
+      "improvements": [
+        "Distractor quality: major: answers: 'Raw code dump' contradicts 'you cannot read the code', and 'Single final number' gives nothing to check. A person sees both failures at once, so only 'Longer chat reply' remains as a possible wrong pick.",
+        "Evidence alignment: No evidence scope review of these words exists, so nothing shows that the key agrees with its evidence."
+      ],
+      "notReviewed": [
+        "evidence",
+        "objective",
+        "explanation"
+      ]
+    },
+    {
+      "position": 37,
+      "questionKey": "ZN+VJgFEdcrm",
+      "score": 71,
+      "verdict": "reword",
+      "why": "The score is 71 of 100, and that gives reword.",
+      "critical": [],
+      "improvements": [
+        "Question clarity: major: setup: 'Found violations' does not say what the interfaces violated. I read the sentence twice, and only the answer about alt text showed that accessibility is the subject.",
+        "Practical relevance: minor: question: 'Which example of such a violation did it give?' asks what a paper contains, although the player can reason out which fault a tool misses.",
+        "Evidence alignment: No evidence scope review of these words exists, so nothing shows that the key agrees with its evidence."
+      ],
+      "notReviewed": [
+        "evidence",
+        "objective",
+        "explanation"
+      ]
+    },
+    {
+      "position": 38,
+      "questionKey": "X1kK16E+Vchf",
+      "missing": "a second blind review, because the question fails"
+    },
+    {
+      "position": 39,
+      "questionKey": "NwYzCOj1AfZn",
+      "missing": "a second blind review, because the question fails"
+    },
+    {
+      "position": 40,
+      "questionKey": "aJBRCAf4+nfX",
+      "score": 84,
+      "verdict": "keep",
+      "why": "The score is 84 of 100, and that gives keep with small improvements.",
+      "critical": [],
+      "improvements": [
+        "Evidence alignment: No evidence scope review of these words exists, so nothing shows that the key agrees with its evidence.",
+        "Resistance to guesses: minor: setup: 'Writing a fresh prompt was another option' names the answer 'Fresh prompt' in the same words, and no other answer appears as an option. A reader without knowledge of models picks it from the text."
+      ],
+      "notReviewed": [
+        "evidence",
+        "objective",
+        "explanation"
+      ]
+    },
+    {
+      "position": 41,
+      "questionKey": "uiKS8/kzRo5i",
+      "score": 79,
+      "verdict": "reword",
+      "why": "The score is 79 of 100, and that gives reword.",
+      "critical": [],
+      "improvements": [
+        "Distractor quality: major: answers: \"Market research\", \"Team meetings\" and \"Visual design\" do not repair a broken app. A person with some knowledge drops all three at once, so no wrong answer competes with \"Manual programming\".",
+        "Evidence alignment: No evidence scope review of these words exists, so nothing shows that the key agrees with its evidence."
+      ],
+      "notReviewed": [
+        "evidence",
+        "objective",
+        "explanation"
+      ]
+    },
+    {
+      "position": 42,
+      "questionKey": "uVpYOchBHbN1",
+      "score": 74,
+      "verdict": "reword",
+      "why": "The score is 74 of 100, and that gives reword.",
+      "critical": [],
+      "improvements": [
+        "Distractor quality: major: answers: \"A new module\", \"A whole file\" and \"A full rewrite\" are all too large for a \"typical manual edit\" of an introductory student. No middle size is present, so a player with some knowledge has no real competitor.",
+        "Practical relevance: minor: question: \"How large was a typical manual edit?\" asks for a measurement of one student group, and no decision at work follows from it.",
+        "Evidence alignment: No evidence scope review of these words exists, so nothing shows that the key agrees with its evidence.",
+        "Resistance to guesses: major: answers: With the question covered, three answers are large and \"A single line\" is the only small one. It is the one that stands apart."
+      ],
+      "notReviewed": [
+        "evidence",
+        "objective",
+        "explanation"
+      ]
+    },
+    {
+      "position": 43,
+      "questionKey": "ug5fA2lipGwj",
+      "missing": "a second blind review, because the question fails"
+    },
+    {
+      "position": 44,
+      "questionKey": "lHRQMDymvPpb",
+      "missing": "a second blind review, because the question fails"
+    },
+    {
+      "position": 45,
+      "questionKey": "AQpKQhfrJ4cc",
+      "score": 83,
+      "verdict": "keep",
+      "why": "The score is 83 of 100, and that gives keep with small improvements.",
+      "critical": [],
+      "improvements": [
+        "Distractor quality: minor: answer A: \"Asked for more\" is not a clear action on the steps: more steps, more help or more detail. It attracts few players, although two other wrong answers still compete.",
+        "Evidence alignment: No evidence scope review of these words exists, so nothing shows that the key agrees with its evidence."
+      ],
+      "notReviewed": [
+        "evidence",
+        "objective",
+        "explanation"
+      ]
+    },
+    {
+      "position": 46,
+      "questionKey": "MNEgK30NZYMU",
+      "missing": "a second blind review, because the question fails"
+    },
+    {
+      "position": 47,
+      "questionKey": "zCFlspW2rRaE",
+      "score": 79,
+      "verdict": "reword",
+      "why": "The score is 79 of 100, and that gives reword.",
+      "critical": [],
+      "improvements": [
+        "Distractor quality: major: answers: \"Never opened it\" repeats the first group of the setup, so the words \"other builders\" exclude it. \"Deleted it unused\" makes the work pointless. Only \"Rewrote it entirely\" can attract a person with some knowledge.",
+        "Evidence alignment: No evidence scope review of these words exists, so nothing shows that the key agrees with its evidence."
+      ],
+      "notReviewed": [
+        "evidence",
+        "objective",
+        "explanation"
+      ]
+    },
+    {
+      "position": 48,
+      "questionKey": "vcxTvinE4XSH",
+      "score": 67,
+      "verdict": "replace",
+      "why": "The score is 67 of 100, and that gives replace. The blind reviewer said reword.",
+      "critical": [],
+      "improvements": [
+        "Question clarity: major: question: \"Smallest or reversed\" joins two different results. The player reads it again to learn if women used AI less, equally or more.",
+        "Distractor quality: major: answers: The setup names \"coding, prototyping and API integration\" as the uses with a gap, and the three wrong answers are the same three uses. A player removes all of them by a match of words.",
+        "Evidence alignment: No evidence scope review of these words exists, so nothing shows that the key agrees with its evidence."
+      ],
+      "notReviewed": [
+        "evidence",
+        "objective",
+        "explanation"
+      ]
+    },
+    {
+      "position": 49,
+      "questionKey": "TSnicLwhhR21",
+      "score": 64,
+      "verdict": "replace",
+      "why": "The score is 64 of 100, and that gives replace. The blind reviewer said reword.",
+      "critical": [],
+      "improvements": [
+        "Question clarity: major: question: \"Use them\" has \"students\" as the nearest noun in the question. The player goes back to the setup to find that \"them\" is the language models.",
+        "Distractor quality: major: answers: \"Most randomly\", \"Most hastily\" and \"Most casually\" all mean careless use. Nobody expects careless use from the students with the best understanding, so there is no real wrong choice.",
+        "Evidence alignment: No evidence scope review of these words exists, so nothing shows that the key agrees with its evidence.",
+        "Resistance to guesses: major: answers: Without the question, three answers are negative near-synonyms and \"Most deliberately\" is the only positive one. The set shows the answer."
+      ],
+      "notReviewed": [
+        "evidence",
+        "objective",
+        "explanation"
+      ]
+    },
+    {
+      "position": 50,
+      "questionKey": "L/YaKqfem0+f",
+      "score": 79,
+      "verdict": "reword",
+      "why": "The score is 79 of 100, and that gives reword.",
+      "critical": [],
+      "improvements": [
+        "Distractor quality: major: answers: The question asks for a \"team factor\", but \"Prize money\" and \"Laptop speed\" are not properties of a team and read as fillers. Only \"AI access\" can attract a person with some knowledge.",
+        "Evidence alignment: No evidence scope review of these words exists, so nothing shows that the key agrees with its evidence."
+      ],
+      "notReviewed": [
+        "evidence",
+        "objective",
+        "explanation"
+      ]
+    },
+    {
+      "position": 51,
+      "questionKey": "Yn6dekC2OVS4",
+      "score": 76,
+      "verdict": "reword",
+      "why": "The score is 76 of 100, and that gives reword.",
+      "critical": [],
+      "improvements": [
+        "Distractor quality: major: answers: 'Near perfect' and 'Already solved' make the same claim, and 'Always fails' is an extreme that anyone with some knowledge rejects. At most one wrong answer is a real choice.",
+        "Evidence alignment: No evidence scope review of these words exists, so nothing shows that the key agrees with its evidence.",
+        "Resistance to guesses: major: answers: Three answers are extremes ('perfect', 'solved', 'Always'). 'Still unreliable' is the only moderate one, so the form shows it without the question."
+      ],
+      "notReviewed": [
+        "evidence",
+        "objective",
+        "explanation"
+      ]
+    },
+    {
+      "position": 52,
+      "questionKey": "miBeOI38qN0Q",
+      "missing": "a second blind review, because the question fails"
+    },
+    {
+      "position": 53,
+      "questionKey": "YvgzqwK7fcUG",
+      "score": 70,
+      "verdict": "reword",
+      "why": "The score is 70 of 100, and that gives reword.",
+      "critical": [],
+      "improvements": [
+        "Question clarity: major: question: 'complete failure rates' reads first as the full set of failure rates, or as failure to complete. The intended sense is the share of attempts where nothing worked.",
+        "Sufficient context: minor: question: 'How did complete failure rates move' gives no starting point. The player does not know if the comparison is with the first build or with work on a human reference app.",
+        "Evidence alignment: No evidence scope review of these words exists, so nothing shows that the key agrees with its evidence."
+      ],
+      "notReviewed": [
+        "evidence",
+        "objective",
+        "explanation"
+      ]
+    },
+    {
+      "position": 54,
+      "questionKey": "51wjYF03bqX8",
+      "missing": "a second blind review, because the question fails"
+    },
+    {
+      "position": 55,
+      "questionKey": "ufLj6jjDAOvu",
+      "missing": "a second blind review, because the question fails"
+    },
+    {
+      "position": 56,
+      "questionKey": "W5IxiesswvoV",
+      "score": 66,
+      "verdict": "replace",
+      "why": "The score is 66 of 100, and that gives replace. The blind reviewer said reword.",
+      "critical": [],
+      "improvements": [
+        "Question clarity: major: question: 'the verdict of working' is not natural English and needs a second read.",
+        "Distractor quality: major: answers: 'File size' and 'Color theme' have no relation to whether an app works, and 'Page count' is weak. A person with some knowledge rejects all three at once.",
+        "Evidence alignment: No evidence scope review of these words exists, so nothing shows that the key agrees with its evidence.",
+        "Resistance to guesses: minor: setup: 'using several different evaluators on the same apps' gives the answer 'Evaluator choice' almost word for word."
+      ],
+      "notReviewed": [
+        "evidence",
+        "objective",
+        "explanation"
+      ]
+    },
+    {
+      "position": 57,
+      "questionKey": "LL0F44fY0dWP",
+      "score": 79,
+      "verdict": "reword",
+      "why": "The score is 79 of 100, and that gives reword.",
+      "critical": [],
+      "improvements": [
+        "Question clarity: minor: question: 'Who did they rely on' does not say that the sessions are the evidence. A player can read it as a question about habits outside the chat, where 'Teammates' is possible.",
+        "Evidence alignment: No evidence scope review of these words exists, so nothing shows that the key agrees with its evidence.",
+        "Natural language: minor: answers: 'Who' fits 'Teammates' and loosely fits 'AI assistant', but it does not fit 'Code comments' or 'Official docs'.",
+        "Resistance to guesses: minor: answers: The setup is only about chat with an AI assistant, and the answer 'AI assistant' repeats that subject. A reader with no software knowledge finds it."
+      ],
+      "notReviewed": [
+        "evidence",
+        "objective",
+        "explanation"
+      ]
+    },
+    {
+      "position": 58,
+      "questionKey": "O0aP6ciEgBI3",
+      "missing": "a second blind review, because the question fails"
+    },
+    {
+      "position": 59,
+      "questionKey": "20V2B0lmubqA",
+      "missing": "a second blind review, because the answer is not the key, the question fails"
+    },
+    {
+      "position": 60,
+      "questionKey": "3DEVxeCCYUBf",
+      "score": 70,
+      "verdict": "reword",
+      "why": "The score is 70 of 100, and that gives reword. The blind reviewer said replace.",
+      "critical": [],
+      "improvements": [
+        "Distractor quality: major: answers: 'After a week', 'After several days' and 'After many hours' are absurd for one turn in an interactive session. No person with some knowledge picks them.",
+        "Practical relevance: major: question: 'Fairly quickly' is too vague to guide work. The question does not ask about a decision, such as whether to wait for a turn or to start other work.",
+        "Evidence alignment: No evidence scope review of these words exists, so nothing shows that the key agrees with its evidence.",
+        "Resistance to guesses: major: answer D: 'Fairly quickly' is the only answer with no unit and the only one that does not start with 'After'. It also fits 'How fast' best, so the form shows it."
+      ],
+      "notReviewed": [
+        "evidence",
+        "objective",
+        "explanation"
+      ]
+    },
+    {
+      "position": 61,
+      "questionKey": "+hosHvzir8Q2",
+      "missing": "a second blind review, because the question fails"
+    },
+    {
+      "position": 62,
+      "questionKey": "wSDxFVGJXhC+",
+      "score": 79,
+      "verdict": "reword",
+      "why": "The score is 79 of 100, and that gives reword.",
+      "critical": [],
+      "improvements": [
+        "Distractor quality: major: answers: \"Syntax errors\" and \"Broken builds\" are impossible for apps that passed all tests and ran for two days. Only \"Missing pages\" remains as a weak alternative, so a person with some knowledge has fewer than two wrong answers to consider.",
+        "Evidence alignment: No evidence scope review of these words exists, so nothing shows that the key agrees with its evidence."
+      ],
+      "notReviewed": [
+        "evidence",
+        "objective",
+        "explanation"
+      ]
+    },
+    {
+      "position": 63,
+      "questionKey": "mWlCaxyeP0ix",
+      "missing": "a second blind review, because the answer is not the key, the question fails"
+    },
+    {
+      "position": 64,
+      "questionKey": "k+LbBCbtiLes",
+      "missing": "a second blind review, because the question fails"
+    },
+    {
+      "position": 65,
+      "questionKey": "LD0iKIginSRM",
+      "missing": "a second blind review, because the question fails"
+    },
+    {
+      "position": 66,
+      "questionKey": "JnlfwICRfx9r",
+      "score": 79,
+      "verdict": "reword",
+      "why": "The score is 79 of 100, and that gives reword.",
+      "critical": [],
+      "improvements": [
+        "Distractor quality: major: answers: \"Project managers\" and \"Outside consultants\" are not in the observed sessions, so a reader drops them at once. The question becomes a choice between \"The agents\" and \"The developers\".",
+        "Evidence alignment: No evidence scope review of these words exists, so nothing shows that the key agrees with its evidence."
+      ],
+      "notReviewed": [
+        "evidence",
+        "objective",
+        "explanation"
+      ]
+    },
+    {
+      "position": 67,
+      "questionKey": "nluwQ7vG4KXt",
+      "score": 79,
+      "verdict": "reword",
+      "why": "The score is 79 of 100, and that gives reword.",
+      "critical": [],
+      "improvements": [
+        "Distractor quality: major: answers: \"Typing faster\" and \"Memorizing shortcuts\" clearly do not help a person without a programming background to build software. Only \"Longer prompts\" attracts a player with some knowledge.",
+        "Evidence alignment: No evidence scope review of these words exists, so nothing shows that the key agrees with its evidence."
+      ],
+      "notReviewed": [
+        "evidence",
+        "objective",
+        "explanation"
+      ]
+    },
+    {
+      "position": 68,
+      "questionKey": "RkxvwaCfIUSB",
+      "score": 66,
+      "verdict": "replace",
+      "why": "The score is 66 of 100, and that gives replace.",
+      "critical": [],
+      "improvements": [
+        "Question clarity: minor: setup: \"High-resilience ones\" is not explained. The reader does not know if it means persistence after errors or a test score.",
+        "Distractor quality: major: answers: \"Rushed sprint\", \"Random guessing\" and \"Copy-paste loop\" all conflict with \"planned more before prompting\". No wrong answer stays possible after the setup.",
+        "Practical relevance: major: question: \"In what kind of loop did they work?\" asks for a label for behavior that the setup already describes. A player shows no skill with an AI assistant and makes no decision.",
+        "Evidence alignment: No evidence scope review of these words exists, so nothing shows that the key agrees with its evidence.",
+        "Resistance to guesses: major: answers: Three answers have a negative tone and only \"Reflective cycle\" is positive. A reader finds it with the question covered."
+      ],
+      "notReviewed": [
+        "evidence",
+        "objective",
+        "explanation"
+      ]
+    },
+    {
+      "position": 69,
+      "questionKey": "96tcU1ANDRu/",
+      "score": 72,
+      "verdict": "reword",
+      "why": "The score is 72 of 100, and that gives reword.",
+      "critical": [],
+      "improvements": [
+        "Question clarity: minor: answer C: \"Stable reference code\" is not clear on the first read. It can mean a verified solution, library documentation or code that does not change.",
+        "Distractor quality: major: answers: \"Any old code\" conflicts with \"some existing code\" in the setup, and \"Random snippets\" names something useless. Only \"Its own output\" is a serious alternative.",
+        "Evidence alignment: No evidence scope review of these words exists, so nothing shows that the key agrees with its evidence.",
+        "Resistance to guesses: major: answers: \"Stable\" is the only word of praise in the answers, while \"any old\" and \"random\" are negative. The tone shows C before the question is read."
+      ],
+      "notReviewed": [
+        "evidence",
+        "objective",
+        "explanation"
+      ]
+    },
+    {
+      "position": 70,
+      "questionKey": "DB6QMaP4LG7P",
+      "missing": "a second blind review, because the question fails"
+    },
+    {
+      "position": 71,
+      "questionKey": "cAXOKHUliP8S",
+      "score": 71,
+      "verdict": "reword",
+      "why": "The score is 71 of 100, and that gives reword. The blind reviewer said replace.",
+      "critical": [],
+      "improvements": [
+        "Question clarity: minor: setup: \"Boardwalk benchmark\" has no explanation, so a player does not know that the model had to code the rules of known board games.",
+        "Practical relevance: blocker: question: \"About what share of the games had no errors?\" asks for one number from one paper. A developer who knows how to check generated code cannot derive 55 percent instead of 25 percent, and no decision at work depends on the difference.",
+        "Evidence alignment: No evidence scope review of these words exists, so nothing shows that the key agrees with its evidence."
+      ],
+      "notReviewed": [
+        "evidence",
+        "objective",
+        "explanation"
+      ]
+    },
+    {
+      "position": 72,
+      "questionKey": "EeOSg0gUIfQ0",
+      "missing": "a second blind review, because the question fails"
+    },
+    {
+      "position": 73,
+      "questionKey": "IfMA8JkB1QSA",
+      "score": 69,
+      "verdict": "replace",
+      "why": "The score is 69 of 100, and that gives replace.",
+      "critical": [],
+      "improvements": [
+        "Question clarity: minor: setup: The counts \"11,579\" and \"899\" and the two years do not help a player to find the source.",
+        "Distractor quality: major: answers: \"Private emails\" and \"Help-desk tickets\" are not places where IDE chats are kept, and \"Classroom recordings\" are not chat logs. A person with some knowledge drops all three at once.",
+        "Practical relevance: major: question: \"Where did those chat sessions come from?\" asks for the collection method of a study. A developer who knows it does not work differently.",
+        "Evidence alignment: No evidence scope review of these words exists, so nothing shows that the key agrees with its evidence."
+      ],
+      "notReviewed": [
+        "evidence",
+        "objective",
+        "explanation"
+      ]
+    },
+    {
+      "position": 74,
+      "questionKey": "GJFhyFB+PrI9",
+      "score": 77,
+      "verdict": "reword",
+      "why": "The score is 77 of 100, and that gives reword.",
+      "critical": [],
+      "improvements": [
+        "Distractor quality: major: answers: \"Font sizes\" is a joke, and \"Random guesses\" is not a check of correctness. Only \"Server logs\" can attract a person with some knowledge.",
+        "Practical relevance: minor: question: \"What did they compare the results with?\" asks what some analysts did. The decision that a player faces is what to compare with.",
+        "Evidence alignment: No evidence scope review of these words exists, so nothing shows that the key agrees with its evidence."
+      ],
+      "notReviewed": [
+        "evidence",
+        "objective",
+        "explanation"
+      ]
+    },
+    {
+      "position": 75,
+      "questionKey": "AAQbNw48Uidq",
+      "score": 72,
+      "verdict": "reword",
+      "why": "The score is 72 of 100, and that gives reword.",
+      "critical": [],
+      "improvements": [
+        "Question clarity: minor: setup: \"You cannot read\" can mean that the code is not understandable to you or that you have no access to it.",
+        "Sufficient context: minor: answer B: \"Its example outputs\" does not say if the examples come from a run or from the model's text. Only a run is evidence.",
+        "Distractor quality: major: answers: \"Its file name\" and \"Its line count\" say nothing about quality, and \"Its variable names\" needs the code that the player cannot read. No wrong answer attracts a person with some knowledge.",
+        "Evidence alignment: No evidence scope review of these words exists, so nothing shows that the key agrees with its evidence."
+      ],
+      "notReviewed": [
+        "evidence",
+        "objective",
+        "explanation"
+      ]
+    },
+    {
+      "position": 76,
+      "questionKey": "brIb/8G48z93",
+      "score": 72,
+      "verdict": "reword",
+      "why": "The score is 72 of 100, and that gives reword. The blind reviewer said replace.",
+      "critical": [],
+      "improvements": [
+        "Distractor quality: major: answers: \"Weather models\" and \"Chess engines\" are from other subjects, and \"Speech models\" do not fit \"screenshots\". Nobody picks them after the setup.",
+        "Practical relevance: major: question: The setup says that the models \"read screenshots\", and the question asks for the name of that ability. No decision about bug detection depends on the name.",
+        "Evidence alignment: No evidence scope review of these words exists, so nothing shows that the key agrees with its evidence.",
+        "Resistance to guesses: minor: setup: \"Read screenshots\" has the same meaning as \"Vision\", so the text gives the answer to a person with no software knowledge."
+      ],
+      "notReviewed": [
+        "evidence",
+        "objective",
+        "explanation"
+      ]
+    },
+    {
+      "position": 77,
+      "questionKey": "2VZW08X7jA6J",
+      "missing": "a second blind review, because the question fails"
+    },
+    {
+      "position": 78,
+      "questionKey": "q1ZTzDnjCph6",
+      "score": 73,
+      "verdict": "reword",
+      "why": "The score is 73 of 100, and that gives reword. The blind reviewer said replace.",
+      "critical": [],
+      "improvements": [
+        "Distractor quality: major: answers: \"About 100\" and \"About 1,000\" contradict the words \"large project\". Only \"About 10 million\" remains as a wrong pick.",
+        "Practical relevance: major: question: \"About how many lines of code did it reach?\" asks for the size of one project. The developer's method, which others can use, is not in the question.",
+        "Evidence alignment: No evidence scope review of these words exists, so nothing shows that the key agrees with its evidence."
+      ],
+      "notReviewed": [
+        "evidence",
+        "objective",
+        "explanation"
+      ]
+    },
+    {
+      "position": 79,
+      "questionKey": "qotJf+3O5+cW",
+      "missing": "a second blind review, because the question fails"
+    },
+    {
+      "position": 80,
+      "questionKey": "PHuG5j2ri1KK",
+      "score": 65,
+      "verdict": "replace",
+      "why": "The score is 65 of 100, and that gives replace.",
+      "critical": [],
+      "improvements": [
+        "Question clarity: minor: setup: \"AI blackout\" is not a common term, and the player must infer that the researchers switched the assistant off.",
+        "Distractor quality: major: answers: The setup says \"a maintenance task\", so a person with some knowledge drops years, semesters and months at once. No wrong answer remains.",
+        "Practical relevance: major: question: \"How long was the maintenance work in that study?\" asks for a detail of the method. The useful result, that these learners failed without the AI, is only background.",
+        "Evidence alignment: No evidence scope review of these words exists, so nothing shows that the key agrees with its evidence.",
+        "Natural language: minor: answers: \"Short tasks\" names a type of work, but the question asks for a length and the other answers give periods.",
+        "Resistance to guesses: major: answers: \"Short tasks\" is the only short period and repeats the word \"task\" of the setup. \"Whole years\", \"Full semesters\" and \"Months of upkeep\" form one group of long periods."
+      ],
+      "notReviewed": [
+        "evidence",
+        "objective",
+        "explanation"
+      ]
+    },
+    {
+      "position": 81,
+      "questionKey": "8IwcVR+y9yGG",
+      "score": 79,
+      "verdict": "reword",
+      "why": "The score is 79 of 100, and that gives reword.",
+      "critical": [],
+      "improvements": [
+        "Distractor quality: major: answers: \"Button colors\", \"Font sizes\" and \"Page titles\" are all cosmetic details. No person with some knowledge picks one as the job left on the way to production, so \"Background processing\" stands alone.",
+        "Evidence alignment: No evidence scope review of these words exists, so nothing shows that the key agrees with its evidence."
+      ],
+      "notReviewed": [
+        "evidence",
+        "objective",
+        "explanation"
+      ]
+    },
+    {
+      "position": 82,
+      "questionKey": "7nSGHEdygLfz",
+      "score": 76,
+      "verdict": "reword",
+      "why": "The score is 76 of 100, and that gives reword.",
+      "critical": [],
+      "improvements": [
+        "Distractor quality: major: answers: The setup says \"tested for accessibility\", and \"Spelling mistakes\", \"Slow page loads\" and \"Broken payments\" are not accessibility problems. A player drops all three at once.",
+        "Evidence alignment: No evidence scope review of these words exists, so nothing shows that the key agrees with its evidence.",
+        "Resistance to guesses: major: answer A: \"Contrast, target size\" is the only answer that lists two items. The question asks for \"problems\", so the list stands out as the marked answer."
+      ],
+      "notReviewed": [
+        "evidence",
+        "objective",
+        "explanation"
+      ]
+    },
+    {
+      "position": 83,
+      "questionKey": "VoLtkyrADSCL",
+      "missing": "a second blind review, because the question fails"
+    },
+    {
+      "position": 84,
+      "questionKey": "aG8alTKbd+qx",
+      "score": 79,
+      "verdict": "reword",
+      "why": "The score is 79 of 100, and that gives reword.",
+      "critical": [],
+      "improvements": [
+        "Distractor quality: major: answers: \"Lower prices\", \"Larger fonts\" and \"Louder audio\" are not things that a code assistant gives. Two of them play on the disability of the participants, and nobody with some knowledge picks them.",
+        "Evidence alignment: No evidence scope review of these words exists, so nothing shows that the key agrees with its evidence."
+      ],
+      "notReviewed": [
+        "evidence",
+        "objective",
+        "explanation"
+      ]
+    },
+    {
+      "position": 85,
+      "questionKey": "KRLHK+addKoO",
+      "score": 76,
+      "verdict": "reword",
+      "why": "The score is 76 of 100, and that gives reword.",
+      "critical": [],
+      "improvements": [
+        "Distractor quality: major: answers: At most \"Copying answers\" is a use that a player can expect of a student. \"Avoiding plans\" and \"Skipping tests\" are not purposes that \"strong thinkers\" give a helper.",
+        "Evidence alignment: No evidence scope review of these words exists, so nothing shows that the key agrees with its evidence.",
+        "Resistance to guesses: major: answers: \"Avoiding plans\", \"Copying answers\" and \"Skipping tests\" are bad habits, and \"Understanding code\" is the only good one. The tone alone shows the marked answer."
+      ],
+      "notReviewed": [
+        "evidence",
+        "objective",
+        "explanation"
+      ]
+    },
+    {
+      "position": 86,
+      "questionKey": "wdAkB2fE1Zbk",
+      "missing": "a second blind review, because the question fails"
+    },
+    {
+      "position": 87,
+      "questionKey": "NF/i6krhFqH6",
+      "score": 77,
+      "verdict": "reword",
+      "why": "The score is 77 of 100, and that gives reword. The blind reviewer said replace.",
+      "critical": [],
+      "improvements": [
+        "Distractor quality: major: answers: \"Compiler suites\", \"Spreadsheet tools\" and \"Code linters\" do not build websites. The words \"build full websites\" in the setup lead straight to \"App builders\".",
+        "Practical relevance: minor: question: The setup already gives the useful fact, \"generate the frontend only\". The question then asks only for the name of a tool category, and no decision depends on that name.",
+        "Evidence alignment: No evidence scope review of these words exists, so nothing shows that the key agrees with its evidence."
+      ],
+      "notReviewed": [
+        "evidence",
+        "objective",
+        "explanation"
+      ]
+    },
+    {
+      "position": 88,
+      "questionKey": "H8dOpATFnu0Y",
+      "score": 67,
+      "verdict": "replace",
+      "why": "The score is 67 of 100, and that gives replace. The blind reviewer said reword.",
+      "critical": [],
+      "improvements": [
+        "Question clarity: major: answer A: \"Task completion\" does not say whose task it is. It can mean that the model finished its run, or that a user can finish a task in the app.",
+        "Distractor quality: major: answers: \"App icon\" and \"File size\" leave the open risk untouched in a plain way. Only \"Build logs\" attracts a person with some knowledge, and \"builds without a single error\" weakens it.",
+        "Evidence alignment: No evidence scope review of these words exists, so nothing shows that the key agrees with its evidence."
+      ],
+      "notReviewed": [
+        "evidence",
+        "objective",
+        "explanation"
+      ]
+    },
+    {
+      "position": 89,
+      "questionKey": "/jga2C9doKdU",
+      "score": 76,
+      "verdict": "reword",
+      "why": "The score is 76 of 100, and that gives reword.",
+      "critical": [],
+      "improvements": [
+        "Distractor quality: major: answers: \"Done twice over\" and \"Done by experts\" oppose what \"vibe coders\" are known for, so only \"Fully automated\" attracts a person with some knowledge.",
+        "Evidence alignment: No evidence scope review of these words exists, so nothing shows that the key agrees with its evidence.",
+        "Resistance to guesses: major: answer D: \"Often skipped\" is the only answer with a frequency word, and it echoes \"usually\" in the question. \"Fully automated\" next to it reads as an absolute claim."
+      ],
+      "notReviewed": [
+        "evidence",
+        "objective",
+        "explanation"
+      ]
+    },
+    {
+      "position": 90,
+      "questionKey": "Rta8Tw7owNEw",
+      "missing": "a second blind review, because the question fails"
+    },
+    {
+      "position": 91,
+      "questionKey": "zPVsm87K9MUT",
+      "score": 75,
+      "verdict": "reword",
+      "why": "The score is 75 of 100, and that gives reword. The blind reviewer said replace.",
+      "critical": [],
+      "improvements": [
+        "Question clarity: minor: setup: In \"inputs they chose\", the word \"they\" can mean the non-programmers or the researchers.",
+        "Practical relevance: major: question: \"Which model wrote the candidate programs?\" asks for the name of a model in one 2022 study. No decision at work depends on it, and the useful idea, that a person can judge code by its outputs, sits unused in the setup.",
+        "Evidence alignment: No evidence scope review of these words exists, so nothing shows that the key agrees with its evidence."
+      ],
+      "notReviewed": [
+        "evidence",
+        "objective",
+        "explanation"
+      ]
+    },
+    {
+      "position": 92,
+      "questionKey": "++PM3TbrVVyE",
+      "missing": "a second blind review, because the question fails"
+    },
+    {
+      "position": 93,
+      "questionKey": "F9pz7HmILvMc",
+      "missing": "a second blind review, because the question fails"
+    },
+    {
+      "position": 94,
+      "questionKey": "8zmYS4GwVjah",
+      "missing": "a second blind review, because the question fails"
+    },
+    {
+      "position": 95,
+      "questionKey": "u/z4Nfc7ye24",
+      "missing": "a second blind review, because the question fails"
+    },
+    {
+      "position": 96,
+      "questionKey": "Zm/CsYZrq3G2",
+      "missing": "a second blind review, because the question fails"
+    },
+    {
+      "position": 97,
+      "questionKey": "yCHYWn325E7p",
+      "score": 78,
+      "verdict": "reword",
+      "why": "The score is 78 of 100, and that gives reword.",
+      "critical": [],
+      "improvements": [
+        "Distractor quality: major: answers: \"Paper sketches\" cannot come from vibe coding, and \"Text only\" is no level of polish that a person who saw an app builder picks. Only \"Barely working\" can attract a player.",
+        "Evidence alignment: No evidence scope review of these words exists, so nothing shows that the key agrees with its evidence.",
+        "Natural language: minor: answers: The answers mix a level of finish (\"High fidelity\"), a medium (\"Paper sketches\") and a level of function (\"Barely working\")."
+      ],
+      "notReviewed": [
+        "evidence",
+        "objective",
+        "explanation"
+      ]
+    },
+    {
+      "position": 98,
+      "questionKey": "XyYc3MxU07xL",
+      "score": 75,
+      "verdict": "reword",
+      "why": "The score is 75 of 100, and that gives reword.",
+      "critical": [],
+      "improvements": [
+        "Distractor quality: major: answers: \"Logo design\" and \"Page layout\" are cosmetic for an app that the setup calls \"polished\", and \"Demo is enough\" is an obvious trap. A person with a little knowledge drops all three.",
+        "Evidence alignment: No evidence scope review of these words exists, so nothing shows that the key agrees with its evidence.",
+        "Natural language: minor: answer B: \"Demo is enough\" is a claim, while the question \"What must the founder check\" needs a thing to check.",
+        "Resistance to guesses: major: answers: With the question covered, \"Backend behavior\" is the only technical item beside two visual items and one sentence, so the set points to it."
+      ],
+      "notReviewed": [
+        "evidence",
+        "objective",
+        "explanation"
+      ]
+    },
+    {
+      "position": 99,
+      "questionKey": "26SuteomwC7l",
+      "score": 83,
+      "verdict": "keep",
+      "why": "The score is 83 of 100, and that gives keep with small improvements.",
+      "critical": [],
+      "improvements": [
+        "Practical relevance: minor: question: \"Which part do they mostly vibe code?\" asks what a group reported. It does not ask why that part suits the method, which is the point that helps a decision at work.",
+        "Evidence alignment: No evidence scope review of these words exists, so nothing shows that the key agrees with its evidence."
+      ],
+      "notReviewed": [
+        "evidence",
+        "objective",
+        "explanation"
+      ]
+    },
+    {
+      "position": 100,
+      "questionKey": "njkqrpGFT4cL",
+      "missing": "a second blind review, because the question fails"
+    }
+  ]
+}

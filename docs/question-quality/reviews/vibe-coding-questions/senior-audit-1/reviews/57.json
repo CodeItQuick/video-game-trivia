@@ -1,0 +1,55 @@
+{
+  "questionKey": "0/TLfDyn8Skz",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A tool explains a generated SQL query step by step. The question asks how it did against two older ways to correct query errors.",
+  "inferredObjective": "The player knows that step-by-step explanations help people to find and repair errors in generated queries.",
+  "givenInformation": ["SQLucid gives step-by-step explanations of a query.", "It was tested against two earlier error-correction methods."],
+  "explanationOnly": ["The year 2024", "The name SQLucid"],
+  "selectedAnswer": "C",
+  "selectedReason": "An explanation of each step lets a user locate the wrong step and repair it. A paper that introduces a tool also usually reports a gain over its baselines.",
+  "confidence": 0.93,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    { "text": "The comparison is about how accurately users complete or repair queries.", "kind": "missing", "changesAnswer": true, "resolvedBy": "The measure of the test, such as task accuracy or time" },
+    { "text": "Step-by-step explanations make it easier to locate an error in a query.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The comparison is about the time to finish, where the reading of explanations costs time.", "answer": "B", "removedByText": false, "resolvedBy": "The measure that the test used" }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Long explanations can overload a user and hide the error.", "assumptions": ["The users could not follow the steps"], "contradictsScenario": false, "standing": "wrong", "reason": "Small steps in plain language lower the load in comparison with a full SQL query.", "resolvedBy": "" },
+    { "answer": "B", "argument": "All three methods help a user to correct the query, so the end result can be equal.", "assumptions": ["The tasks were easy enough for each method"], "contradictsScenario": false, "standing": "edge-case", "reason": "It holds for easy tasks or for a time measure, and the setup suggests neither.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Users see which step is wrong and edit that step, so more queries end correct.", "assumptions": ["The test measured correct results"], "contradictsScenario": false, "standing": "defensible", "reason": "It follows from the mechanism that the setup describes.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Extra text costs time, which can cause a small loss.", "assumptions": ["Speed was the measure"], "contradictsScenario": false, "standing": "edge-case", "reason": "It needs a speed measure that the setup does not name.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [
+    { "word": "compare with", "decidedBy": "The outcome that the test measured, such as accuracy, time or confidence", "isStated": false, "changesAnswer": true, "resolvedBy": "The name of the measured outcome" }
+  ],
+  "secondReadWords": ["SQLucid step-by-step query explanations", "error-correction methods"],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "question",
+      "category": "sufficient-information",
+      "severity": "major",
+      "explanation": "'How did SQLucid compare' names no measure. A method can win on accuracy and tie or lose on time, so 'clearly better' and 'equally good' depend on a fact that is absent.",
+      "recommendation": "Name the measure, for example 'on correct query results'."
+    },
+    {
+      "part": "question",
+      "category": "practical-relevance",
+      "severity": "minor",
+      "explanation": "The question asks for the result of one research tool. It does not ask what a person who gets a wrong generated query can do.",
+      "recommendation": "Ask what step-by-step explanations help a user to do, and leave the tool name for the explanation."
+    },
+    {
+      "part": "setup",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "'SQLucid step-by-step query explanations' does not say that SQLucid is a tool, so a player reads the noun chain twice.",
+      "recommendation": "Write 'SQLucid, a tool that explains a generated SQL query step by step, was tested...'."
+    }
+  ],
+  "verdict": "reword"
+}

@@ -1,0 +1,107 @@
+{
+  "questionKey": "H+iVeR9oSu8u",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "On a 2025 test of AI agents that create whole websites, what percentage of the functional tests did the top combination of agent and model pass?",
+  "inferredObjective": "The player knows roughly how unreliable AI agents were in 2025 when they built a complete website.",
+  "givenInformation": [
+    "The year is 2025.",
+    "The best combination of agent and model built websites from scratch.",
+    "Functional tests checked each website."
+  ],
+  "explanationOnly": [
+    "The fact that the score belongs to a pairing of an agent and a model."
+  ],
+  "selectedAnswer": "D",
+  "selectedReason": "The description matches WebGen-Bench, where I remember that the best combination passed a little under 28 percent of the test cases.",
+  "confidence": 0.9,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    {
+      "text": "The benchmark is WebGen-Bench, with its original 2025 results.",
+      "kind": "missing",
+      "changesAnswer": true,
+      "resolvedBy": "The name of the benchmark and the date of the result."
+    },
+    {
+      "text": "The share counts single test cases and not complete websites.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The question means a later 2025 result, after stronger models or fine-tuned models were tested.",
+      "answer": "A",
+      "removedByText": false,
+      "resolvedBy": "The benchmark name with the month or the model of the result."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "Agents in 2025 solved more than half of some repository benchmarks, so 60 percent of website tests is a reasonable estimate for the leader.",
+      "assumptions": ["Websites from scratch are as easy as the popular repair benchmarks.", "The result is from late in 2025."],
+      "contradictsScenario": false,
+      "standing": "edge-case",
+      "reason": "It fits only an easier benchmark or a later model than the original published result.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "A complete website has many parts that depend on each other, so one early error can fail almost every test.",
+      "assumptions": ["Most sites do not start or do not render."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Leading agents in 2025 produced sites that ran, and simple display tests passed.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "Demos of site builders look nearly complete, and web pages are common in the training data.",
+      "assumptions": ["The tests check little more than appearance."],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The tests are functional, and function is where generated sites fail.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "Sites from scratch need several files, state and data flow. The leader handled the basic parts and missed most of the functions.",
+      "assumptions": ["The benchmark is the well-known one for websites from scratch."],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It agrees with the published top result of WebGen-Bench.",
+      "resolvedBy": "The benchmark name."
+    }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [
+    {
+      "word": "best",
+      "decidedBy": "The highest share of passed functional test cases.",
+      "isStated": true,
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "secondReadWords": ["agent and model pairing"],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "setup",
+      "category": "sufficient-information",
+      "severity": "blocker",
+      "explanation": "The setup says \"In 2025, the leading agent and model pairing\" and does not name the benchmark. Scores differ widely between benchmarks and rose during that year, so an informed player can defend \"About 60 percent\".",
+      "recommendation": "Name the benchmark and the date of the result."
+    },
+    {
+      "part": "question",
+      "category": "practical-relevance",
+      "severity": "major",
+      "explanation": "\"What share of test cases did the best pairing pass?\" asks for a number that is out of date with each new model. A named benchmark does not change that.",
+      "recommendation": "Give the pass rate in the setup and ask what a team must do before it ships a generated site."
+    }
+  ],
+  "verdict": "replace"
+}

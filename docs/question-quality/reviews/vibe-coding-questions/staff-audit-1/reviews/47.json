@@ -1,0 +1,109 @@
+{
+  "questionKey": "SyOxJHrqem3X",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Researchers interviewed professional developers about the split of work between them and coding agents. What kind of scheme did the researchers use to arrange the developers?",
+  "inferredObjective": "The player knows that developers differ by degree in how much they delegate to agents, and do not fall into separate groups.",
+  "givenInformation": [
+    "The study is from 2025 and used interviews.",
+    "The participants were professional developers.",
+    "The topic was the division of work with coding agents."
+  ],
+  "explanationOnly": [
+    "The year of the study.",
+    "The interview method."
+  ],
+  "selectedAnswer": "D",
+  "selectedReason": "The share of work that a developer gives to an agent varies by degree, so a continuum describes it well. The words 'fixed' and 'uniform' make two of the others too strong.",
+  "confidence": 0.93,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    {
+      "text": "The researchers described a range and not a set of types.",
+      "kind": "missing",
+      "changesAnswer": true,
+      "resolvedBy": "The scheme that the study used to describe its participants."
+    },
+    {
+      "text": "Developers differ in how much they hand over to an agent.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "'Place' means the role that the study gave to developers in the work, for example supervisor of the agent.",
+      "answer": "D",
+      "removedByText": false,
+      "resolvedBy": "A question that names what is arranged, for example how much work developers delegate."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "Professionals share the same tools and review habits, so one common way of work appears.",
+      "assumptions": ["The participants came from one team with one process."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Developers visibly differ in how much they delegate, and a study of how they divide work has little to say if all are alike.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "Interview studies often end in a set of types, such as those who delegate and those who keep control.",
+      "assumptions": ["The researchers built a typology with strict borders."],
+      "contradictsScenario": false,
+      "standing": "edge-case",
+      "reason": "Types are a frequent result of interviews, but 'fixed' does not fit people who change their approach from task to task.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "A senior engineer delegates in a different way from a junior one, so the title is a natural axis.",
+      "assumptions": ["The title predicts the way of work."],
+      "contradictsScenario": false,
+      "standing": "edge-case",
+      "reason": "It holds only if the study compared titles, and the setup names only the division of work as its topic.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "Delegation runs from small suggestions to full tasks, and each developer sits somewhere between.",
+      "assumptions": ["The study looked at the degree of delegation."],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It is the most natural description of a quantity that varies by degree.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [],
+  "secondReadWords": [
+    "How did it place the developers?"
+  ],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "question",
+      "category": "sufficient-information",
+      "severity": "major",
+      "explanation": "The answer depends on the scheme that one unnamed study chose. Interview studies produce types as often as ranges, so a player who knows agents well still guesses between 'Separate fixed camps' and 'Along a continuum'.",
+      "recommendation": "Give the observed behavior in the setup, and ask what follows from it for a team."
+    },
+    {
+      "part": "question",
+      "category": "comprehension",
+      "severity": "major",
+      "explanation": "'How did it place the developers?' does not say on what scale or for what property. 'Place' can also mean the role of the developer beside the agent. The sentence becomes clear only after the answers.",
+      "recommendation": "Name the property, for example 'how much work they hand to agents'."
+    },
+    {
+      "part": "question",
+      "category": "practical-relevance",
+      "severity": "minor",
+      "explanation": "The question asks for the way in which researchers sorted their participants. No decision about agents, review or delegation changes with the answer.",
+      "recommendation": "Replace the objective with a decision, for example how a lead sets rules for a team whose members delegate to different degrees."
+    }
+  ],
+  "verdict": "replace"
+}

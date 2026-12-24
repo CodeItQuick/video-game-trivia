@@ -1,0 +1,101 @@
+{
+  "questionKey": "yzJVszL3WN1K",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A 2026 dataset of agent sessions in open-source work was used to measure who wrote the commits. Which agent product made up the majority of that dataset?",
+  "inferredObjective": "Recall of the composition of one research dataset.",
+  "givenInformation": [
+    "The research is from 2026.",
+    "It used open-source agent sessions.",
+    "It counted the authorship of committed code."
+  ],
+  "explanationOnly": [
+    "The name of the dataset and the shares of human and agent code."
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "Session logs that developers publish come mostly from terminal agents, and Claude Code is the most common of these in the options.",
+  "confidence": 0.82,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    {
+      "text": "The sessions came from logs of a terminal agent, and not from pull requests that a hosted agent opened.",
+      "kind": "missing",
+      "changesAnswer": true,
+      "resolvedBy": "The source of the sessions: the logging tool or the platform that the researchers used."
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The sessions are agent pull requests on GitHub, where a hosted agent leads.",
+      "answer": "C",
+      "removedByText": false,
+      "resolvedBy": "The collection method of the dataset."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "Claude Code stores full session transcripts locally, and developers of open-source projects use it widely, so it leads a set of shared sessions.",
+      "assumptions": ["The dataset holds transcripts from terminal agents."],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "The word 'sessions' fits transcripts, and this tool is the common source of them.",
+      "resolvedBy": "The collection method of the dataset."
+    },
+    {
+      "answer": "B",
+      "argument": "Devin works in separate sessions and opens many pull requests in public repositories.",
+      "assumptions": ["The sample contains mainly autonomous hosted agents."],
+      "contradictsScenario": false,
+      "standing": "edge-case",
+      "reason": "Its open-source use is smaller than that of the other tools, except in a special sample.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "Copilot has the largest installed base and is part of GitHub, where open-source work happens.",
+      "assumptions": ["The sample comes from GitHub activity."],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "If the researchers sampled GitHub pull requests, this is as well supported as the other answer, and the text does not exclude it.",
+      "resolvedBy": "The collection method of the dataset."
+    },
+    {
+      "answer": "D",
+      "argument": "Cursor is a popular editor with an agent mode, and its users also contribute to open source.",
+      "assumptions": ["The sample includes editor sessions."],
+      "contradictsScenario": false,
+      "standing": "edge-case",
+      "reason": "Editor sessions are seldom published, so a majority needs an unusual sample.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [
+    {
+      "word": "most",
+      "decidedBy": "The share of sessions in the dataset for each tool.",
+      "isStated": true,
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "secondReadWords": ["those sessions"],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "setup",
+      "category": "one-defensible-answer",
+      "severity": "blocker",
+      "explanation": "The leader depends on the sample. Terminal transcripts favor Claude Code, and GitHub pull requests favor GitHub Copilot. 'Open-source agent sessions' permits both.",
+      "recommendation": "Say how the researchers collected the sessions."
+    },
+    {
+      "part": "question",
+      "category": "practical-relevance",
+      "severity": "major",
+      "explanation": "The question asks which product filled a dataset. The setup is about the authorship of code, and the question does not use that subject.",
+      "recommendation": "Ask what the authorship count means for review or ownership of committed code."
+    }
+  ],
+  "verdict": "replace"
+}

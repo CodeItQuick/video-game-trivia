@@ -1,0 +1,99 @@
+{
+  "questionKey": "QX/DW9Q0wwv7",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Coding agents received a request for a complete website, and tests covered three layers. Which layer or layers did the agents usually deliver?",
+  "inferredObjective": "The player knows that an agent can deliver a page that looks complete while the backend and the database are absent or fake.",
+  "givenInformation": [
+    "The request was for a full website.",
+    "Tests covered the frontend, the backend and the database."
+  ],
+  "explanationOnly": [
+    "The name of the benchmark",
+    "The pass rate for each layer"
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "Agents often produce a visible interface with mock data and do not connect a real backend or database. The interface is the part that looks finished.",
+  "confidence": 0.87,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    {
+      "text": "Agents favor visible output and use mock data in place of a real data flow.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The agents are of a generation that did not reliably connect all three layers.",
+      "kind": "missing",
+      "changesAnswer": true,
+      "resolvedBy": "The year of the benchmark or the agents that it tested"
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "\"Build\" means to produce some code for a layer, whether or not that code works. Agents then usually write files for all layers.",
+      "answer": "D",
+      "removedByText": false,
+      "resolvedBy": "A statement that a layer counts as built only when it works"
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "Backend code has clear contracts that are easy to test, so an agent can complete it first.",
+      "assumptions": ["The agent gives priority to API code."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "The request is for a website, and an agent rarely delivers one without pages.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "The agent creates pages that look complete and fills them with fixed data, so the server and the storage stay absent.",
+      "assumptions": ["A layer counts as built only when it works."],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It agrees with a well-known failure of generated web apps, and it explains why the setup mentions a test for each layer.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "An agent can start with the schema, because the other layers depend on it.",
+      "assumptions": ["The agent stops after the schema."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "A schema alone is not a website, and agents do not usually stop there.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "The request names a full website, and a recent agent creates pages, routes and a schema in one session.",
+      "assumptions": ["The agents are recent, or incomplete layers also count as built."],
+      "contradictsScenario": false,
+      "standing": "edge-case",
+      "reason": "It needs strong recent agents or a loose meaning of \"build\", and the text suggests neither.",
+      "resolvedBy": "The year of the benchmark and the condition for a built layer"
+    }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "setup",
+      "category": "sufficient-information",
+      "severity": "major",
+      "explanation": "\"Agents were asked\" gives no date and no generation of agent. A strong recent agent can deliver all layers, which makes \"Full stack\" correct.",
+      "recommendation": "Add the year of the benchmark to the setup."
+    },
+    {
+      "part": "question",
+      "category": "comprehension",
+      "severity": "major",
+      "explanation": "\"Tend to build\" does not say if a layer with code that fails its tests counts. An agent that writes weak code for each layer leads to \"Full stack\".",
+      "recommendation": "Ask which part the agents tended to deliver in a state that works."
+    }
+  ],
+  "verdict": "reword"
+}

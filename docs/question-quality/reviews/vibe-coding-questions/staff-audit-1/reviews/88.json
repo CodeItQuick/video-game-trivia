@@ -1,0 +1,61 @@
+{
+  "questionKey": "UCbCmbH6nhdY",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A coding agent builds a full web app and never tests its own output. How does recent evidence say this affects the quality of the app?",
+  "inferredObjective": "The player knows that an agent that tests its own work during generation delivers more correct applications than one that does not.",
+  "givenInformation": [
+    "The agent generates a whole web app.",
+    "The agent never runs tests on its own work.",
+    "The evidence is from 2026."
+  ],
+  "explanationOnly": [
+    "The benchmark name and the size of the correlation between self-testing and accuracy"
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "Without a test run the agent gets no feedback, so its errors stay in the app. Agents that test their work can correct those errors.",
+  "confidence": 0.97,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "The comparison is with an agent that does test its own work.", "kind": "missing", "changesAnswer": false, "resolvedBy": "The baseline of the comparison in the question" },
+    { "text": "Feedback from tests lets an agent repair its errors.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "Accuracy is compared with the same agent on smaller tasks.", "answer": "A", "removedByText": false, "resolvedBy": "The baseline of the comparison" }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Errors in a large app are likely, and an agent with no test loop does not see them.", "assumptions": ["The agent acts on test results when it has them"], "contradictsScenario": false, "standing": "defensible", "reason": "It follows from the lost feedback, and it agrees with reported links between self-testing and success.", "resolvedBy": "" },
+    { "answer": "B", "argument": "A strong model can produce a correct app on the first try.", "assumptions": ["The model makes no errors"], "contradictsScenario": false, "standing": "wrong", "reason": "No model produces whole web apps without errors.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Agents often write weak tests that confirm their own errors, so the tests can add nothing.", "assumptions": ["Self-written tests find no real errors"], "contradictsScenario": false, "standing": "wrong", "reason": "Even simple runs show crashes and broken pages, so the test loop helps on a whole app.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Without tests the agent keeps more of its context and budget for features.", "assumptions": ["Context is the limit, and errors are rare"], "contradictsScenario": false, "standing": "wrong", "reason": "The saved budget does not make up for errors that nobody sees.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [
+    { "word": "Lower / Same / Higher", "decidedBy": "The baseline, which is probably an agent that tests its own work", "isStated": false, "changesAnswer": false, "resolvedBy": "The words compared with an agent that tests its own work" }
+  ],
+  "secondReadWords": ["accuracy"],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "answers",
+      "category": "distractor-quality",
+      "severity": "major",
+      "explanation": "Only \"Same accuracy\" can attract a person with some knowledge. \"Perfect accuracy\" is absurd for generated apps, and \"Higher accuracy\" says that a lack of tests helps.",
+      "recommendation": "Replace the scale of accuracy with concrete outcomes, for example more visual defects only, or slower generation with the same defects."
+    },
+    {
+      "part": "question",
+      "category": "sufficient-information",
+      "severity": "minor",
+      "explanation": "The answers say \"Lower\", \"Same\" and \"Higher\", and the text does not say compared with what.",
+      "recommendation": "Add \"compared with an agent that tests its own work\" to the question."
+    },
+    {
+      "part": "answers",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "\"accuracy\" is not a usual property of a web app. The player must translate it to the share of features that work.",
+      "recommendation": "Write \"fewer working features\" or define accuracy in the question."
+    }
+  ],
+  "verdict": "reword"
+}

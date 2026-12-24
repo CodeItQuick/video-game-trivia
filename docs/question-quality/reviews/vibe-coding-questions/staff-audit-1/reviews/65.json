@@ -1,0 +1,114 @@
+{
+  "questionKey": "41O/8eEzRD6H",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "People at three skill levels give their vibe-coded software similar ratings. Who among them is most able to find faults in it and check it?",
+  "inferredObjective": "The player separates self-rated quality from the skill to verify it.",
+  "givenInformation": [
+    "The survey is from 2026.",
+    "The groups are non-coders, novices and professionals.",
+    "The groups rate their own software similarly."
+  ],
+  "explanationOnly": [
+    "The year of the survey"
+  ],
+  "selectedAnswer": "D",
+  "selectedReason": "The skill to debug and verify comes from programming experience, and similar self-ratings do not measure that skill.",
+  "confidence": 0.96,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    {
+      "text": "Self-rated quality does not show the ability to verify software.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The 'experienced developers' of the answer are the 'professionals' of the setup.",
+      "kind": "prior-knowledge",
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The question asks what the survey implies, and similar ratings imply similar ability.",
+      "answer": "B",
+      "removedByText": true,
+      "resolvedBy": "The setup says that the groups rate their software, and the question asks who can debug it."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "The builder knows what the app must do, so the builder sees wrong behavior first.",
+      "assumptions": ["Knowledge of the purpose is enough to debug."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "A person who cannot read the code can see a symptom but cannot trace its cause.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "The ratings are similar and every group can ask the same model to debug.",
+      "assumptions": ["Ratings follow skill, or the model does all the debugging."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "A rating is an opinion on the result. It does not show the skill to test it.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "A novice has no habits and can question everything.",
+      "assumptions": ["A fresh view finds more faults than experience."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "A novice lacks the knowledge of failure modes that verification needs.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "A person who wrote and repaired software before can read the code, form a hypothesis and test it.",
+      "assumptions": ["Debugging skill grows with experience."],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "This is the group with the skill that the question names.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [
+    {
+      "word": "best",
+      "decidedBy": "The ability to debug and verify the software.",
+      "isStated": true,
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "D",
+  "findings": [
+    {
+      "part": "answers",
+      "category": "distractor-quality",
+      "severity": "major",
+      "explanation": "'Non-coding builders' and 'Complete novices' are plainly the least able to debug. Only 'Each group alike' uses the trap of the similar ratings.",
+      "recommendation": "Ask what the similar ratings show, and give wrong answers that take the ratings as proof of quality or of skill."
+    },
+    {
+      "part": "answers",
+      "category": "guess-resistance",
+      "severity": "major",
+      "explanation": "Without the setup, 'Experienced developers' beside 'Non-coding builders' and 'Complete novices' already answers a question about debugging.",
+      "recommendation": "Replace the list of skill levels with conclusions that a reader can draw from the survey."
+    },
+    {
+      "part": "answer D",
+      "category": "consistent-style",
+      "severity": "minor",
+      "explanation": "The setup says 'professionals' and the answer says 'Experienced developers' for the same group.",
+      "recommendation": "Use one name for the group in both places."
+    }
+  ],
+  "verdict": "reword"
+}

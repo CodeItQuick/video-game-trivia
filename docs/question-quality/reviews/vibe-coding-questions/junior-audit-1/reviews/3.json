@@ -1,0 +1,114 @@
+{
+  "questionKey": "SRBr3UAFFXek",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "In a study, 26 people did a hard web task with ChatGPT. What share of them stopped using ChatGPT before the end?",
+  "inferredObjective": "The player recalls one number from one study: the share of participants who abandoned ChatGPT.",
+  "givenInformation": [
+    "The study is from 2024",
+    "There were 26 participants",
+    "They used ChatGPT",
+    "The task was complex web development"
+  ],
+  "explanationOnly": [
+    "The year of the study",
+    "The number of participants"
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "The question is only worth asking if the share is surprisingly high, and a complex task exposes the limits of a chat assistant. \"All\" is too extreme for 26 people.",
+  "confidence": 0.75,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    {
+      "text": "The task was hard enough for ChatGPT to fail repeatedly for most participants",
+      "kind": "missing",
+      "changesAnswer": true,
+      "resolvedBy": "How far ChatGPT got on the task, or the completion rate"
+    },
+    {
+      "text": "To give up means to stop using ChatGPT for the task, not only to ignore one reply",
+      "kind": "missing",
+      "changesAnswer": true,
+      "resolvedBy": "The definition of abandonment that the study used"
+    },
+    {
+      "text": "The participants had enough skill to continue without the assistant",
+      "kind": "missing",
+      "changesAnswer": true,
+      "resolvedBy": "The experience level of the participants"
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "How many participants stopped the whole task, not only the assistant",
+      "answer": "C",
+      "removedByText": true,
+      "resolvedBy": "The question says \"gave up on the assistant\""
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "On a complex task, each person reaches a point where the assistant loses the context and manual work is faster.",
+      "assumptions": ["The assistant fails for each participant"],
+      "contradictsScenario": false,
+      "standing": "edge-case",
+      "reason": "A result with no exception among 26 people needs a total failure of the tool, and the setup does not suggest one.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "ChatGPT of that time gave incomplete code for tasks with many files. Many people then went back to manual work.",
+      "assumptions": ["Failures were frequent", "The participants were able to work alone"],
+      "contradictsScenario": false,
+      "standing": "edge-case",
+      "reason": "It is a likely result, but the text gives no fact that puts the share at two thirds and not at one tenth.",
+      "resolvedBy": "The reported abandonment rate, which is the answer itself"
+    },
+    {
+      "answer": "C",
+      "argument": "People keep a tool that is free to ask, even after several bad replies. Only a few frustrated participants leave it.",
+      "assumptions": ["The assistant stayed useful for parts of the task"],
+      "contradictsScenario": false,
+      "standing": "edge-case",
+      "reason": "Experience at work supports this as much as it supports a high share. The text does not decide.",
+      "resolvedBy": "The reported abandonment rate"
+    },
+    {
+      "answer": "D",
+      "argument": "The setup says that the participants used ChatGPT, and a study can require its use until the end.",
+      "assumptions": ["The study required the tool"],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The question asks how many gave up, which suggests that the participants were free to stop and that some did.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "secondReadWords": ["gave up on the assistant"],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "question",
+      "category": "one-defensible-answer",
+      "severity": "blocker",
+      "explanation": "\"How many of them gave up\" has no answer that follows from the setup or from work experience. An expert who did not read this study can defend \"Two in three\" and \"One in ten\" equally well.",
+      "recommendation": "Replace the question with one about the reason that people leave an assistant on a complex task, or about what to do at that point."
+    },
+    {
+      "part": "question",
+      "category": "sufficient-information",
+      "severity": "major",
+      "explanation": "The text does not say what counts as \"gave up\", how skilled the participants were, or how well ChatGPT did on the task. Each of these changes the likely share.",
+      "recommendation": "State the definition of abandonment and the experience level of the participants."
+    },
+    {
+      "part": "question",
+      "category": "practical-relevance",
+      "severity": "major",
+      "explanation": "The player must recall a percentage from one study of 26 people. No decision at work depends on whether the share was two thirds.",
+      "recommendation": "Move the number to the explanation and test the lesson that it supports."
+    }
+  ],
+  "verdict": "replace"
+}

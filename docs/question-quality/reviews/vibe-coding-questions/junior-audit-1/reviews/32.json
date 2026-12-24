@@ -1,0 +1,100 @@
+{
+  "questionKey": "R4LePStP5oKQ",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "In a test with 50 web projects of 20 consecutive tasks each, what share of the tasks did Claude 3.7 Sonnet complete correctly on its first attempt?",
+  "inferredObjective": "The player has a realistic expectation of how often a 2025 model completes a chained web development task without a retry.",
+  "givenInformation": [
+    "The model is Claude 3.7 Sonnet, in 2025.",
+    "There are 50 web projects with 20 tasks each.",
+    "The tasks of a project form a sequence.",
+    "Only the first attempt counts."
+  ],
+  "explanationOnly": [
+    "The exact count of projects."
+  ],
+  "selectedAnswer": "D",
+  "selectedReason": "I recall a web development benchmark of this shape on which this model passed about a quarter of the tasks at the first attempt. Tasks that build on earlier work also push the rate down.",
+  "confidence": 0.85,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    {
+      "text": "The tasks were hard enough to put the first-attempt rate near a quarter and not near 60 percent.",
+      "kind": "missing",
+      "changesAnswer": true,
+      "resolvedBy": "The name of the benchmark, or a statement of the task difficulty and of how a failed task affects the later ones."
+    },
+    {
+      "text": "A task counts as solved when its automated tests pass.",
+      "kind": "prior-knowledge",
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The tasks are ordinary, small web changes, on which a strong 2025 model succeeds more often than not.",
+      "answer": "C",
+      "removedByText": false,
+      "resolvedBy": "A statement of the difficulty of the tasks or of the pass criterion."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "Web development is the most common subject in training data, and the model was a leader for code.",
+      "assumptions": ["Each task is small and independent."],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The tasks depend on each other in a sequence of 20, and errors accumulate. A rate near 90 percent does not fit that.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "If one failure stops the project, few tasks count as solved.",
+      "assumptions": ["The model fails almost always at the first tasks."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "A leading code model in 2025 solved many ordinary web tasks, so almost no success is not credible.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "The model scored about 60 percent or more on well-known repository benchmarks of the same year, so web tasks can give a similar rate.",
+      "assumptions": ["The difficulty is like that of the common repository benchmarks."],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "Nothing in the text separates this rate from a lower one for a player who does not know the published figure.",
+      "resolvedBy": "The benchmark name or a comparison with a known score."
+    },
+    {
+      "answer": "D",
+      "argument": "Each task builds on the code of the earlier tasks, and there is no retry, so most tasks fail.",
+      "assumptions": ["Failures carry forward and the tests are strict."],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It fits the chained tasks and the figure that I recall.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "setup",
+      "category": "one-defensible-answer",
+      "severity": "blocker",
+      "explanation": "'50 web projects, each a sequence of 20 development tasks' does not tell how hard the tasks were. An experienced player can reason to 'About 60 percent' as well as to 'About 25 percent'.",
+      "recommendation": "Replace the numeric options with qualitative ones that are far apart, or add an anchor such as the score of the model on an easier test."
+    },
+    {
+      "part": "question",
+      "category": "practical-relevance",
+      "severity": "minor",
+      "explanation": "'How often did it solve a task first time?' asks for a published figure for one old model. No decision depends on the exact number.",
+      "recommendation": "Ask what a developer must plan for when a model works through a chain of tasks, and move the figure to the explanation."
+    }
+  ],
+  "verdict": "reword"
+}

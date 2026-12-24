@@ -1,0 +1,104 @@
+{
+  "questionKey": "Am53wV+ULeBr",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Three studies say that people who understand language models get more from LLM tools. The question asks how strong or of what type the research behind this claim is.",
+  "inferredObjective": "The player can judge the weight of a claim and does not treat a few small studies as firm proof.",
+  "givenInformation": [
+    "There are three studies.",
+    "They link knowledge of how language models work with better results.",
+    "The results are from LLM tools."
+  ],
+  "explanationOnly": [],
+  "selectedAnswer": "D",
+  "selectedReason": "Only three studies exist for the link, and research on AI literacy usually has small groups of participants. The other answers describe much heavier evidence than the setup suggests.",
+  "confidence": 0.92,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    {
+      "text": "The three studies had few participants.",
+      "kind": "missing",
+      "changesAnswer": true,
+      "resolvedBy": "The number of participants of each study, or its design."
+    },
+    {
+      "text": "Academic studies on this subject rarely have large samples.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "'What kind of evidence' asks for the method of the studies, not for their size.",
+      "answer": "C",
+      "removedByText": false,
+      "resolvedBy": "A question that asks how strong the evidence is."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "Vendors have usage data for many users and can compare skilled users with others.",
+      "assumptions": ["The three studies used vendor data and a measure of user knowledge."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Usage logs do not show what a user knows about language models, so they cannot give this link.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "Three studies are enough to pool, and a pooled result is a common way to report a link.",
+      "assumptions": ["Someone combined the results statistically."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "The setup says that the studies themselves found the link, not an analysis across many studies.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "Companies ran large trials of coding assistants, and three such trials can also record the knowledge of the participants.",
+      "assumptions": ["Each study had many participants at work."],
+      "contradictsScenario": false,
+      "standing": "edge-case",
+      "reason": "It is possible, but large trials usually test access to a tool and not knowledge of models.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "The subject is new, the studies are few, and a test of literacy needs direct contact with participants, which keeps the samples small.",
+      "assumptions": ["No large study is among the three."],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It is the answer that agrees best with the small number of studies and with the practice of this research field.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "secondReadWords": ["What kind of evidence"],
+  "answerShownByForm": "D",
+  "findings": [
+    {
+      "part": "setup",
+      "category": "sufficient-information",
+      "severity": "major",
+      "explanation": "'Three studies' gives neither the size nor the design of the studies. The player must assume that they were small, and the answer depends on that.",
+      "recommendation": "Give the approximate sizes or designs in the setup, and ask how much weight the link can carry."
+    },
+    {
+      "part": "answer D",
+      "category": "guess-resistance",
+      "severity": "major",
+      "explanation": "Only 'Small studies only' has the qualifier 'only', and it repeats the word 'studies' of the setup. It is also the one modest answer next to three impressive ones.",
+      "recommendation": "Remove 'only', and do not repeat 'studies', for example 'Small lab samples' if that is accurate."
+    },
+    {
+      "part": "question",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "'What kind of evidence' suggests a method, but answer D gives a size.",
+      "recommendation": "Ask how strong the evidence for the link is."
+    }
+  ],
+  "verdict": "reword"
+}

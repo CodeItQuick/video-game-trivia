@@ -1,0 +1,87 @@
+{
+  "questionKey": "wqJyml8hBxgH",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Which kind of test shows that a service uses more and more memory as it runs?",
+  "inferredObjective": "The player can match a slow resource leak to a long test under load.",
+  "givenInformation": [
+    "The service apps are generated.",
+    "The functional tests pass.",
+    "The team wants to find problems before launch.",
+    "The problem of interest is memory growth over time."
+  ],
+  "explanationOnly": [
+    "How often generated services leak memory in published measurements."
+  ],
+  "selectedAnswer": "D",
+  "selectedReason": "A leak becomes visible only when the service handles many requests for a long period while someone watches its memory. A sustained-load test does that.",
+  "confidence": 0.99,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    {
+      "text": "The team records memory use during the load test.",
+      "kind": "prior-knowledge",
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "Some static rules flag listeners or connections that the code never releases.",
+      "assumptions": ["The leak has a pattern that a rule knows."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Lint reads the source and does not run it, so it cannot show growth over time.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "Repeated captures of a page can show a slow or broken view after a long session.",
+      "assumptions": ["The memory problem has a visible effect."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "An image of the interface contains no memory data, and a service often has no interface.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "A long functional suite runs many requests and can cause an out-of-memory failure.",
+      "assumptions": ["The suite runs long enough against one process."],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The functional tests already pass and showed no problem. Each one is short.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "Constant traffic for hours makes a small leak on each request large enough to see.",
+      "assumptions": ["Memory is measured during the test."],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It is the standard soak test for this defect, and no other option observes a process over time.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "answers",
+      "category": "distractor-quality",
+      "severity": "major",
+      "explanation": "No wrong answer is believable. The setup says that the functional tests already pass, and lint checks and screenshot tests plainly do not observe memory.",
+      "recommendation": "Replace at least two wrong answers with runtime tests that miss a leak, such as a short traffic spike test and a cold-start timing test."
+    },
+    {
+      "part": "answer D",
+      "category": "guess-resistance",
+      "severity": "minor",
+      "explanation": "'Sustained' repeats the idea of 'over time' in the question, so a reader without software knowledge can match the two.",
+      "recommendation": "Describe the symptom in the question, such as a crash after two days, in place of 'over time'."
+    }
+  ],
+  "verdict": "reword"
+}

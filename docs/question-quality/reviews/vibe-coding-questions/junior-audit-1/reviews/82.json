@@ -1,0 +1,31 @@
+{
+  "questionKey": "7nSGHEdygLfz",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Fifty interfaces from AI design tools went through an accessibility test. Which kinds of failure did the test find?",
+  "inferredObjective": "The player knows which accessibility failures to look for in AI-generated interfaces.",
+  "givenInformation": ["Five AI design tools generated 50 interfaces.", "The interfaces were tested for accessibility."],
+  "explanationOnly": ["The year 2025", "The number of tools", "The number of interfaces"],
+  "selectedAnswer": "A",
+  "selectedReason": "Color contrast and target size are accessibility criteria in WCAG. Spelling, load speed and payments are not what an accessibility test measures.",
+  "confidence": 0.99,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "The test used criteria such as those of WCAG, which include contrast and target size.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Both items are measurable accessibility criteria that a static design can fail.", "assumptions": ["The test covered visual criteria"], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only answer that an accessibility test of a design reports.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Image-like generators can garble text, and garbled text hurts readers.", "assumptions": ["The testers recorded text errors"], "contradictsScenario": false, "standing": "wrong", "reason": "Accessibility criteria do not cover spelling, so the test does not report it.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Heavy generated pages can load slowly, which hurts users on weak devices.", "assumptions": ["The designs were deployed pages"], "contradictsScenario": false, "standing": "wrong", "reason": "Load time is a performance measure, and the setup names an accessibility test.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Generated checkout screens often have no working payment code.", "assumptions": ["The designs included live checkouts"], "contradictsScenario": true, "standing": "wrong", "reason": "The tools produced interface designs, and payment function is not an accessibility result.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "secondReadWords": ["target size"],
+  "answerShownByForm": "A",
+  "findings": [
+    { "part": "answers", "category": "distractor-quality", "severity": "major", "explanation": "The setup says \"tested for accessibility\", and \"Spelling mistakes\", \"Slow page loads\" and \"Broken payments\" are not accessibility problems. A player drops all three at once.", "recommendation": "Use other accessibility problems as wrong answers, chosen so that the study did not find them to be common." },
+    { "part": "answer A", "category": "guess-resistance", "severity": "major", "explanation": "\"Contrast, target size\" is the only answer that lists two items. The question asks for \"problems\", so the list stands out as the marked answer.", "recommendation": "Give each answer the same shape: two items in all four, or one item in all four." }
+  ],
+  "verdict": "reword"
+}

@@ -1,0 +1,37 @@
+{
+  "questionKey": "JrdTlEngZvF2",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "First-year students debugged with one of two forms of GPT-4o help. Did they like the standard form or the form that imitates how experts explain?",
+  "inferredObjective": "The player knows if an expert explanation style makes AI debugging help more welcome to beginners.",
+  "givenInformation": ["80 CS1 students fixed bugs.", "They had GPT-4o help.", "One version was the baseline.", "The other version was tuned to an expert explanation style."],
+  "explanationOnly": ["The year 2025.", "The number of students.", "The model name GPT-4o."],
+  "selectedAnswer": "B",
+  "selectedReason": "Expert explanations of a bug are usually focused and give the cause, while default model output is long and general. Students usually like the focused form.",
+  "confidence": 0.7,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    { "text": "The expert style is clearer for a beginner than the default output, not more technical or terse.", "kind": "missing", "changesAnswer": true, "resolvedBy": "A short description of the expert style, such as brief and focused on the cause of the bug." },
+    { "text": "Students saw or rated both versions in a way that shows a preference.", "kind": "missing", "changesAnswer": true, "resolvedBy": "The measure of preference, such as ratings or a direct choice." }
+  ],
+  "otherReadings": [
+    { "reading": "An expert style is written for experts, so beginners find it harder and like the plain default more.", "answer": "A", "removedByText": false, "resolvedBy": "A description of the expert style and of its audience." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Default GPT-4o output is detailed and friendly and often gives the full fix, which a beginner with a bug wants.", "assumptions": ["The expert style withholds the fix or assumes more knowledge."], "contradictsScenario": false, "standing": "defensible", "reason": "The text does not describe the style, and beginners often prefer help that is complete over help that is instructive.", "resolvedBy": "A description of what the expert style changes in the help." },
+    { "answer": "B", "argument": "Experts explain the cause and leave out noise, so the help is easier to use.", "assumptions": ["The style is modeled on experts who teach beginners."], "contradictsScenario": false, "standing": "defensible", "reason": "A deliberate change to the explanation style usually improves how clear the help is.", "resolvedBy": "A description of what the expert style changes in the help." },
+    { "answer": "C", "argument": "Both versions use one model and fix the same bugs, so students can fail to notice a difference.", "assumptions": ["The style difference is small."], "contradictsScenario": false, "standing": "edge-case", "reason": "It needs a tuning effect that is too small to see, and the text does not suggest one.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Some students trust the compiler message more than a model.", "assumptions": ["The compiler output was one of the choices."], "contradictsScenario": true, "standing": "wrong", "reason": "The question asks for a version of the GPT-4o help, and compiler output is not one.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [
+    { "word": "prefer", "decidedBy": "The students' ratings or choices, and the text does not say which.", "isStated": false, "changesAnswer": true, "resolvedBy": "The measure of preference, such as a rating of clarity." }
+  ],
+  "secondReadWords": ["tuned to an expert explanation style"],
+  "answerShownByForm": "",
+  "findings": [
+    { "part": "setup", "category": "one-defensible-answer", "severity": "blocker", "explanation": "\"An expert explanation style\" is not described. If it is brief and focused, \"Tuned version\" fits. If it is written at the level of an expert or withholds the fix, \"Baseline version\" fits. A person who teaches beginners cannot decide.", "recommendation": "Describe the style in a few words, such as shorter and focused on the cause of the bug." },
+    { "part": "question", "category": "sufficient-information", "severity": "major", "explanation": "\"Prefer\" has no measure. Students can rate one version clearer and still choose the other because it gives the fix faster.", "recommendation": "Name the measure, such as which version the students rated as clearer." },
+    { "part": "answer D", "category": "distractor-quality", "severity": "major", "explanation": "\"Compiler output\" is not a version of the GPT-4o help, so it does not answer \"Which version\".", "recommendation": "Replace it with an answer about the two versions, such as a preference that changed with the type of bug." }
+  ],
+  "verdict": "reword"
+}

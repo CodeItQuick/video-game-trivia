@@ -1,0 +1,32 @@
+{
+  "questionKey": "9ZKQ/uu1fwAe",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "When researchers tested the output of AI design tools and site generators, what quality problem or property did they find in it?",
+  "inferredObjective": "The player knows that AI-generated sites are not accessible by default and need an accessibility check.",
+  "givenInformation": ["Researchers tested AI design tools and generative website builders.", "The tests included a screen reader."],
+  "explanationOnly": ["The tests were in 2024 and 2025."],
+  "selectedAnswer": "B",
+  "selectedReason": "A screen reader test measures accessibility, and generated markup often lacks labels, structure and contrast.",
+  "confidence": 0.98,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "Generated interfaces often lack labels, headings and sufficient contrast.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "A generator can take its colors from a design system with checked contrast.", "assumptions": ["Every generated palette is checked."], "contradictsScenario": false, "standing": "wrong", "reason": "Low contrast is a common defect of generated pages, and no tool gives perfect contrast on each site.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Models learn from a web that is mostly inaccessible, so their pages repeat missing labels and poor structure.", "assumptions": ["No person repaired the output before the test."], "contradictsScenario": false, "standing": "defensible", "reason": "It agrees with what practitioners see and with a test that uses a screen reader.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Modern tools produce polished pages, so only small slips remain.", "assumptions": ["The structure of the pages is sound."], "contradictsScenario": false, "standing": "wrong", "reason": "Missing names and roles stop a screen reader user, so the defects are larger than slips.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Component libraries supply accessible parts, so a site built from them can meet a standard.", "assumptions": ["The generator uses such parts correctly on each page."], "contradictsScenario": false, "standing": "wrong", "reason": "Full compliance needs manual work on content, names and focus order, which a generator does not do.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "secondReadWords": ["Typo-level issues"],
+  "answerShownByForm": "B",
+  "findings": [
+    { "part": "answers", "category": "distractor-quality", "severity": "major", "explanation": "'Perfect contrast' and 'Full compliance' claim a flawless result, and no person with some knowledge believes that. Only 'Typo-level issues' remains as a rival.", "recommendation": "Replace the two flawless results with real defect types that a tester can expect, such as slow pages or broken layouts." },
+    { "part": "answers", "category": "guess-resistance", "severity": "major", "explanation": "'Perfect' and 'Full' are absolute words in wrong answers only. With the question covered, they point to 'Accessibility failures'.", "recommendation": "Give all four answers the form of a plain defect without an absolute word." },
+    { "part": "setup", "category": "guess-resistance", "severity": "minor", "explanation": "'including with a screen reader' names the accessibility test, so the reader matches it to the only answer with the word 'Accessibility'.", "recommendation": "Move the screen reader to the explanation, or ask which defect the screen reader test found." }
+  ],
+  "verdict": "reword"
+}

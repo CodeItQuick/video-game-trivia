@@ -1,0 +1,96 @@
+{
+  "questionKey": "Gp2AjNDQ1WTQ",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "People used the features that text-to-SQL tools offer to find and repair wrong queries. How useful were those features?",
+  "inferredObjective": "The player knows that the error-repair features of text-to-SQL tools do not reliably help users to correct a wrong query.",
+  "givenInformation": [
+    "The study dates from 2024.",
+    "It had 26 participants.",
+    "They tried existing error-handling mechanisms of text-to-SQL tools."
+  ],
+  "explanationOnly": [
+    "The number of participants",
+    "The year of the study"
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "Users who cannot read SQL well also struggle to see an error from an explanation or a dialog. User studies of these mechanisms reported a small effect on accuracy and time.",
+  "confidence": 0.97,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    {
+      "text": "Help means better correction of wrong queries by the participants.",
+      "kind": "prior-knowledge",
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "Explanations and repair dialogs did not make users clearly better or faster at the correction of queries.",
+      "assumptions": ["The study measured the repair of errors"],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It fits the known difficulty of the task, and it is the only option that reports a weak effect.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "A step-by-step explanation of a query can let a user spot a wrong filter or join.",
+      "assumptions": ["Users can map the explanation to their intent"],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Users often miss the mismatch even with an explanation, so the measured benefit stayed small.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "If the mechanism points at the exact wrong clause, it can decide whether the repair succeeds.",
+      "assumptions": ["The mechanism locates errors accurately"],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "The tools of that time did not locate errors accurately enough for this.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "A tool that asks about each ambiguity can in theory remove all errors.",
+      "assumptions": ["Every error comes from an ambiguity that the user can settle"],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "No repair mechanism removes all query errors.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [],
+  "secondReadWords": [
+    "error-handling mechanisms"
+  ],
+  "answerShownByForm": "A",
+  "findings": [
+    {
+      "part": "answers",
+      "category": "distractor-quality",
+      "severity": "major",
+      "explanation": "'Strong', 'Decisive' and 'Complete' are three degrees of one claim. A player rejects them together, and 'Complete help' is not credible for any tool.",
+      "recommendation": "Offer different outcomes, such as faster work without better accuracy, or help for SQL experts only."
+    },
+    {
+      "part": "answers",
+      "category": "guess-resistance",
+      "severity": "major",
+      "explanation": "'Limited help' is the only modest answer beside three positive ones, so the set shows it without the question.",
+      "recommendation": "Give at least two answers that describe a weak or mixed effect of different kinds."
+    },
+    {
+      "part": "setup",
+      "category": "comprehension",
+      "severity": "major",
+      "explanation": "'Error-handling mechanisms' suggests exceptions in code. Here it means features that help a user to find and repair a wrong query, and the text does not say so.",
+      "recommendation": "Name an example, such as query explanations or repair by conversation."
+    }
+  ],
+  "verdict": "reword"
+}

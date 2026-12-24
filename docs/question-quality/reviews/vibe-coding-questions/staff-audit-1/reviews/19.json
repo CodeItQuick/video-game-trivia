@@ -1,0 +1,122 @@
+{
+  "questionKey": "QG85yhrNPC99",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A person wants an AI agent to test a generated web app in place of a human. How well did such agents find true defects in 2026?",
+  "inferredObjective": "The player knows that an AI testing agent is not a sufficient check for a generated web app.",
+  "givenInformation": [
+    "The year is 2026.",
+    "The builder has a generated web app.",
+    "The builder plans to give the check to an AI testing agent."
+  ],
+  "explanationOnly": [],
+  "selectedAnswer": "B",
+  "selectedReason": "Testing agents miss defects in behavior that need knowledge of the intent, and they report false defects. The plan to hand over the whole check also reads as a mistake that the question corrects.",
+  "confidence": 0.93,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    {
+      "text": "Testing agents in 2026 missed a large part of the real defects.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "'Reliable' means that the agent finds most real defects and reports few false ones.",
+      "kind": "missing",
+      "changesAnswer": true,
+      "resolvedBy": "A measure in the text, such as the share of known defects that the agents found."
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "'Reliable' is about precision: when the agent reports a defect, the defect is real.",
+      "answer": "A",
+      "removedByText": false,
+      "resolvedBy": "A statement that the measure is the share of real defects found."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "Agents that drive a browser catch broken links, failed forms and console errors well, and these are many of the defects.",
+      "assumptions": [
+        "Most defects are visible faults and not faults of logic."
+      ],
+      "contradictsScenario": false,
+      "standing": "edge-case",
+      "reason": "It holds for an app with only surface defects. The setup does not limit the defects to these.",
+      "resolvedBy": "The measured share of defects found."
+    },
+    {
+      "answer": "B",
+      "argument": "The agent does not know what the app must do, so it accepts wrong behavior that looks correct. It also stops before it covers the long flows.",
+      "assumptions": [
+        "The app has defects in its logic."
+      ],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It agrees with the experience of teams that let agents test alone.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "An agent does not get tired and can repeat each flow many times.",
+      "assumptions": [
+        "Repetition is what finds defects."
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Repetition does not tell the agent which behavior is correct.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "Agents cover more pages in an hour than a manual tester.",
+      "assumptions": [
+        "Coverage per hour is the measure."
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "The question asks about finding real defects and not about speed.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [
+    {
+      "word": "How reliable",
+      "decidedBy": "The share of real defects found, or the share of reports that are real",
+      "isStated": false,
+      "changesAnswer": true,
+      "resolvedBy": "The measure and its threshold in the question."
+    }
+  ],
+  "secondReadWords": [
+    "hand the check"
+  ],
+  "answerShownByForm": "B",
+  "findings": [
+    {
+      "part": "question",
+      "category": "sufficient-information",
+      "severity": "major",
+      "explanation": "'How reliable' has no measure and no threshold. Agents that catch the visible faults are 'Mostly reliable' to one practitioner and 'Still unreliable' to another.",
+      "recommendation": "Ask for a stated measure, for example if the agents found more or less than half of the known defects."
+    },
+    {
+      "part": "answers",
+      "category": "guess-resistance",
+      "severity": "major",
+      "explanation": "Three answers praise the agents, and 'Still unreliable' is the only negative one. The plan in the setup sounds careless, so a reader with no knowledge picks the warning.",
+      "recommendation": "Add a second negative answer that names another weakness, and remove one of the positive answers."
+    },
+    {
+      "part": "answer D",
+      "category": "consistent-style",
+      "severity": "minor",
+      "explanation": "'Beat humans' is a verb phrase about a comparison. The other three answers are grades of reliability.",
+      "recommendation": "Replace it with a phrase that fits 'How reliable'."
+    }
+  ],
+  "verdict": "reword"
+}

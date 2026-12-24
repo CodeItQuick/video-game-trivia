@@ -1,0 +1,92 @@
+{
+  "questionKey": "/O8HSTi5p5z/",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "People with and without a technical background built products with vibe coding tools. At which point did the people without that background regularly fail to continue?",
+  "inferredObjective": "The player knows that the difficult part for non-technical builders comes after the prototype: deployment, operation and maintenance.",
+  "givenInformation": [
+    "The study used a survey and interviews",
+    "It covered technical and non-technical users",
+    "The users built products with vibe coding tools"
+  ],
+  "explanationOnly": [
+    "The method was a survey with interviews"
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "The tools produce a working prototype from plain language. Hosting, security, data and faults in production need engineering knowledge that these users do not have.",
+  "confidence": 0.95,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    {
+      "text": "To run a product for real users needs technical knowledge that the tools do not fully supply",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "Live operation means deployment and the work to keep the product in use",
+      "kind": "prior-knowledge",
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "A person without technical words cannot describe an app well enough to get a first version.",
+      "assumptions": ["The tools need technical input"],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The setup says that the users built products, and a quick first version is the main strength of these tools.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "A product with real users has faults, costs, security and updates. The user cannot diagnose them without knowledge of the system.",
+      "assumptions": ["The users tried to publish the products"],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It is the stage where the gap between technical and non-technical users is largest.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "The market has many similar tools, and a newcomer cannot compare them.",
+      "assumptions": ["The choice is hard to reverse"],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The users already worked with the tools, so this choice did not stop them.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "Without technical terms, the prompts stay vague and the tool goes in circles.",
+      "assumptions": ["Vague prompts stop the work and do not only slow it"],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Weak prompts slow the user, but plain language is enough to reach a product. The lasting block comes at release.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "secondReadWords": ["Live operation"],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "answers",
+      "category": "distractor-quality",
+      "severity": "major",
+      "explanation": "The setup says that the users \"built products with vibe coding tools\". This removes \"First prototype\" and \"Tool choice\" at once, so only \"Prompt writing\" competes.",
+      "recommendation": "Replace answers A and C with later stages that can stop a user, such as new features or visual design changes."
+    },
+    {
+      "part": "answer B",
+      "category": "comprehension",
+      "severity": "major",
+      "explanation": "\"Live operation\" is not a usual term for a junior player. It can mean a live demonstration or the work to run the product for real users.",
+      "recommendation": "Write \"Running it in production\" or \"Deploying and running it\"."
+    }
+  ],
+  "verdict": "reword"
+}
