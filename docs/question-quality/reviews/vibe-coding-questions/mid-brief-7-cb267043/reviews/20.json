@@ -1,0 +1,41 @@
+{
+  "questionKey": "+kFKhCsYEYmF",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "One script gives a correct total for April and a total for March that is 3 percent too high. Which cause fits both results?",
+  "inferredObjective": "The player can use a correct result from the same code to rule out systematic faults in the logic, and look for a fault in the data of the bad month.",
+  "givenInformation": [
+    "The same script calculates both months from an order file.",
+    "The April total agrees with the accounts.",
+    "The March total is 3 percent too high."
+  ],
+  "explanationOnly": [
+    "An AI wrote the script.",
+    "One day is about 3 percent of a month with 31 days, so one repeated day fits the size of the error."
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "A fault in the script or in the formula changes April too. Repeated orders of one day affect only the month of that day, and one day of 31 is about 3 percent.",
+  "confidence": 0.97,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "The same script, with the same logic, made both totals.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The repeated day is in March.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "April has taxed orders and prices with fractions, as an ordinary month does.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "Only the March error needs an explanation, and the April result is not evidence.", "answer": "B", "removedByText": true, "resolvedBy": "The setup says that the April total from the same script is correct." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "A repeated day is a local fault in the data. It raises one month by about one part in 31 and leaves the other month correct.", "assumptions": ["The repeated day is in March."], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only cause that raises March and does not touch April.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Tax in the sum makes a total too high by a small percentage, which looks like this error.", "assumptions": ["April has no taxed orders."], "contradictsScenario": true, "standing": "wrong", "reason": "The same code adds the tax in April, so the April total is also too high.", "resolvedBy": "" },
+    { "answer": "C", "argument": "An AI follows its prompt, so a wrong formula in the prompt gives a wrong total.", "assumptions": ["The formula error has no effect on April."], "contradictsScenario": true, "standing": "wrong", "reason": "One formula applies to both months, and April agrees with the accounts.", "resolvedBy": "" },
+    { "answer": "D", "argument": "A price that is always rounded up pushes the total up, and the total is too high.", "assumptions": ["All April prices are already round."], "contradictsScenario": true, "standing": "wrong", "reason": "The upward shift appears in each month with ordinary prices, so April cannot be correct.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [
+    { "word": "best", "decidedBy": "The fit with both totals: March too high and April correct.", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [],
+  "verdict": "keep"
+}

@@ -1,0 +1,13 @@
+{
+  "questionKey": "TF9V8EudAyze",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "Both objectives concern a success rate that misleads because each repair serves a different kind of fault. The setup shows a result and the player says what limits its reading, so evidence interpretation fits.",
+  "flags": [
+    {
+      "kind": "no-knowledge",
+      "explanation": "The reviewer marked the question as answerable without knowledge. The setup puts two sources of failure (\"a bug in the code\" and \"a misleading prompt\") beside two repairs (\"an edit of the code or a new prompt\"). The answer \"for different kinds of faults\" only joins the two pairs, and the setup mentions no strength, practice or length.",
+      "suggestedFix": "Give the setup a detail that makes a second answer plausible, such as programs of different lengths, together with the fact that rules it out."
+    }
+  ]
+}

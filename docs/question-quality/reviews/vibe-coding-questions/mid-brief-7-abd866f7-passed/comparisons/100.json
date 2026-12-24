@@ -1,0 +1,7 @@
+{
+  "questionKey": "nJPP1PtyzaDs",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "Both objectives name the restart in each cycle as the reason that a slow decline stays hidden. The answers are candidate causes of a missed problem, so diagnosis fits. The setup mentions the restart but not its effect, so the player must know that a restart clears accumulated state such as memory.",
+  "flags": []
+}

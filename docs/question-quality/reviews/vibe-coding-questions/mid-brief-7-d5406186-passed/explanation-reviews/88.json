@@ -1,0 +1,15 @@
+{
+  "explanationKey": "/LIPFSNcS4Xz",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "a",
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"So a check of the rules up to each ending looks at the usual weakness\" supports the line about endings and broken rules.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The start without error messages, the several browsers and the second look at the code are the three other displayed lines. \"These four lines\" refers to them without a letter or a position.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It gives the reason that \"the game rules and the ending conditions were the hardest parts\" for generated games.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "It says that a start without error messages shows \"that the game runs, which is the easier part\". That corrects a player who trusts the error messages.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "\"The benchmarks did not test these four lines\" makes clear that the choice of the line is a conclusion and not a result. The 3,330 projects and 14 models match the evidence.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It gives the years 2025 and 2026, the size of one benchmark and the fact that no check line was tested. The other sample sizes change nothing for the player.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "A player learns to request a check of the rules up to each ending, and also to \"play the finished game yourself too\".", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup already says that the agent can start and play the game and that the specification is the goal. The explanation needs no other scenario fact.", "suggestedFix": "" }
+  ]
+}

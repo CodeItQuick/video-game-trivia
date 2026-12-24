@@ -1,0 +1,100 @@
+{
+  "questionKey": "GPwYgEHnaKic",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Student teams that build products with generative AI.",
+      "inEvidence": "Teams in a student hackathon, team experiments with 47 students, and ten design teams of 40 students. 'Teams, not solo builders'.",
+      "standing": "match",
+      "explanation": "The question keeps both parts of the boundary: students and teams.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "A four-week hackathon where skilled programmers gave no advantage and the parts of weak products did not fit together.",
+      "inEvidence": "'A four-week student hackathon in 2025' where success did not depend on computational expertise.",
+      "standing": "match",
+      "explanation": "The length, the event and the missing effect of skill are the same. The parts that do not fit are an added detail that agrees with weak coordination.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The jury score of each whole product.",
+      "inEvidence": "'Hackathon success' and the result of the team.",
+      "standing": "match",
+      "explanation": "A jury score is a normal form of success in a hackathon. The question does not claim a measured effect of the workshop itself, which the claim does not report.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Weak team roles and communication lead to weak products.",
+      "inEvidence": "Success 'depended on team structure and communication', and 'strong teamwork beat AI access'.",
+      "standing": "match",
+      "explanation": "Team roles are part of team structure. The claim also puts AI access and expertise behind teamwork, as the wrong answers need.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "Support for student teams in a hackathon only.",
+      "inEvidence": "Teams and not solo builders, small student studies, models mostly not named.",
+      "standing": "match",
+      "explanation": "The scenario does not leave the studied setting, so the absent limits do not mislead the player.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "The support that addresses 'the most likely cause'.",
+      "inEvidence": "Moderate grade, with 'decides the result more than technical expertise or access to AI'.",
+      "standing": "match",
+      "explanation": "'Most likely' leaves room for other causes and is weaker than 'decides'.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "mixed",
+    "basis": "'A four-week student hackathon in 2025' was observed, and 'team experiments of 47 students' compared teamwork with AI access"
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "Team roles and communication are the most likely cause of the weak products.",
+      "inEvidence": "'Success depended on team structure and communication', with support from team experiments.",
+      "severity": "none",
+      "explanation": "The claim uses causal words and part of it is experimental. The question asks which cause to address and does not promise that the workshop raises scores.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "The cause for 'many weak products' in one event.",
+      "inEvidence": "Results across teams.",
+      "severity": "none",
+      "explanation": "The question speaks of a group of products and asks for the most likely cause.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "'Most likely cause'.",
+      "inEvidence": "Teamwork mattered more than expertise and AI access.",
+      "severity": "none",
+      "explanation": "The wording gives a probability and not a certainty.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "An inference from last year's scores and from parts that did not fit.",
+      "inEvidence": "Studies of teams, not a benchmark of systems.",
+      "severity": "none",
+      "explanation": "The setup gives its own facts about the event, and the question asks only for the most likely cause.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "Student hackathon teams.",
+      "inEvidence": "Student hackathon and design teams.",
+      "severity": "none",
+      "explanation": "The question does not extend the student finding to professional teams.",
+      "suggestedFix": ""
+    }
+  ]
+}

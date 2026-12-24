@@ -1,0 +1,40 @@
+{
+  "questionKey": "22jkwAKu8VLW",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Two models differ in accessibility faults, but they also used different layout toolkits. Which experiment tells you if the model itself causes the difference?",
+  "inferredObjective": "The player can see a confounding variable in a model comparison and design a test that holds it constant.",
+  "givenInformation": [
+    "Both models made the same 50 screens from the same prompts.",
+    "Model A used Jetpack Compose, a newer toolkit, and model B used an older one.",
+    "The scanner found fewer faults in the screens of model A.",
+    "The draft report credits the model."
+  ],
+  "explanationOnly": [
+    "The name Jetpack Compose.",
+    "Components of a newer toolkit can carry accessibility support by default."
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "Model and toolkit change together in the first test. Only B fixes the toolkit and varies the model, so a difference that remains belongs to the model.",
+  "confidence": 0.98,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "The two models used different toolkits in the first test.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "A layout toolkit can affect the number of accessibility faults.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "Both models can generate screens in the shared toolkit.", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The doubt is that 50 screens are too few, so the result needs a repeat.", "answer": "A", "removedByText": true, "resolvedBy": "The setup names the different toolkits, and the question asks what explains the difference." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "A second sample shows that the difference is not an accident of these 50 screens.", "assumptions": ["Chance is the only rival explanation."], "contradictsScenario": true, "standing": "wrong", "reason": "\"In the same way\" keeps the two toolkits apart, so the repeat cannot separate model from toolkit.", "resolvedBy": "" },
+    { "answer": "B", "argument": "With one toolkit for both, the model is the only thing that differs between the two sets of screens.", "assumptions": ["The scanner and the prompts stay the same."], "contradictsScenario": false, "standing": "defensible", "reason": "It removes the one rival cause that the setup names.", "resolvedBy": "" },
+    { "answer": "C", "argument": "A direct request for accessible screens shows what each model can do for accessibility.", "assumptions": ["The prompt was the cause of the gap."], "contradictsScenario": false, "standing": "wrong", "reason": "It measures the response to a new prompt, and each model can still use its own toolkit.", "resolvedBy": "" },
+    { "answer": "D", "argument": "A scanner can favor one toolkit, so a second scanner tests if the measured gap is real.", "assumptions": ["The first scanner measured wrongly."], "contradictsScenario": false, "standing": "wrong", "reason": "A confirmed gap still has two possible causes, the model and the toolkit.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [],
+  "verdict": "keep"
+}

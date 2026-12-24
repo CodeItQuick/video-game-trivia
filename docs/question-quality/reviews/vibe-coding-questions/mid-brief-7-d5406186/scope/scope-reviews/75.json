@@ -1,0 +1,100 @@
+{
+  "questionKey": "yEhiMwXrse2l",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Analysts who do not know SQL.",
+      "inEvidence": "'Non-experts', with 'no significant gap by expertise'.",
+      "standing": "match",
+      "explanation": "Analysts without SQL are non-experts in the language of the query.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "An AI tool writes queries and shows only the SQL text, and the users miss wrong queries.",
+      "inEvidence": "Users look for errors in generated database queries that are shown in different ways.",
+      "standing": "match",
+      "explanation": "The task and the variable are the same: the view of a generated query. The claim does not name the view behind the 48 percent, but the answer needs only the gain from the step view.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "Whether the analysts can find the errors in the queries.",
+      "inEvidence": "How many errors non-experts catch, with accuracy from 48 to 85 percent.",
+      "standing": "match",
+      "explanation": "Both concern the discovery of errors by users.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Editable steps in everyday language let analysts without SQL check queries.",
+      "inEvidence": "Accuracy rose with 'interactive step-by-step explanations', and the boundary names 'editable step explanations'.",
+      "standing": "match",
+      "explanation": "The view improves the check in both. The absent expertise gap also rejects the option that only people who read SQL find errors.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The reply prefers the step view to an SQL course in a company tool.",
+      "inEvidence": "Research prototypes and user studies. No course was compared.",
+      "standing": "match",
+      "explanation": "The question does not say that a course fails. It rejects only the reason that SQL skill is necessary, and 'no significant gap by expertise' supports that.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "'Because analysts can check those', without a limit.",
+      "inEvidence": "Moderate grade, and 85 percent accuracy with the step view.",
+      "standing": "wider",
+      "explanation": "The flat 'can check those' hides that users still made errors with the step view. The finding is a large improvement, not a complete check.",
+      "suggestedFix": "Change the reason to 'because analysts find more errors in those'."
+    }
+  ],
+  "design": {
+    "kind": "experimental",
+    "basis": "'accuracy rose from 48 to 85 percent, against 56 and 67 percent for two earlier correction methods', in 'a 2024 user study' that compared views"
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The step view makes the analysts able to check the queries.",
+      "inEvidence": "'How a generated database query is shown decides how many errors non-experts catch'.",
+      "severity": "none",
+      "explanation": "The study compared views, and the claim itself says that the view decides the result.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "The analysts as a group can check the steps.",
+      "inEvidence": "Average accuracy of the participants.",
+      "severity": "none",
+      "explanation": "The reply is about a group and promises nothing for one analyst.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "Analysts 'can check those'.",
+      "inEvidence": "85 percent accuracy, so some errors stay.",
+      "severity": "minor",
+      "explanation": "The words read as a dependable ability, but the evidence shows a higher rate. The player still makes the supported choice, which is to change the view.",
+      "suggestedFix": "Change the reason to 'because analysts find more errors in those'."
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The analysts miss many wrong queries, and the tool shows only SQL text.",
+      "inEvidence": "User studies about views of a query, not a score of systems.",
+      "severity": "none",
+      "explanation": "The question asks for a reply to a plan and does not explain one failed query.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "Step explanations in the AI tool of a data team.",
+      "inEvidence": "Research prototypes with text-to-SQL models of 2024, and an earlier study with editable steps.",
+      "severity": "none",
+      "explanation": "The reply recommends the type of view that was tested, for the tested task and type of user. It makes no statement about all tools.",
+      "suggestedFix": ""
+    }
+  ]
+}

@@ -1,0 +1,100 @@
+{
+  "questionKey": "N9OLkH70Zb4v",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "First-year programming students.",
+      "inEvidence": "120 beginning coders and more than 900 CS1 students, \"Programming students, not non-programmers\".",
+      "standing": "match",
+      "explanation": "First-year students of programming are the studied group.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "Students describe programs that they can write themselves, and a model writes the code.",
+      "inEvidence": "Prompts \"for problems at their own skill level\", with a code model.",
+      "standing": "match",
+      "explanation": "\"Can write small programs without help\" gives the same relation between skill and task.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "Key details are absent from the prompts.",
+      "inEvidence": "\"The most common failure of more than 900 CS1 students was leaving out key details\".",
+      "standing": "match",
+      "explanation": "The correct answer repeats the observed failure.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "The skill to write a program does not bring the skill to describe it.",
+      "inEvidence": "\"Beginners cannot reliably describe in words a program that they could write\".",
+      "standing": "match",
+      "explanation": "The finding contradicts the sentence of the teacher directly.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "Small programs, students, and an unnamed model.",
+      "inEvidence": "A code model of 2023 on 48 problems, and a course with GPT-4o mini.",
+      "standing": "match",
+      "explanation": "The failure is in the text of the student, so the age of the models does not reverse the answer. The question does not reach to non-programmers.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "\"Students leave key details out\" is a fact that \"speaks against\" a reason.",
+      "inEvidence": "Moderate grade, \"cannot reliably\", \"most common failure\".",
+      "standing": "match",
+      "explanation": "The general sentence reports a common failure, and it is used only as a counterargument to \"whoever can write\".",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "mixed",
+    "basis": "\"A 2024 controlled study with a code model of 2023 on 48 problems, and a 2026 course with GPT-4o mini\""
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The question gives a fact about prompts and no reason for it.",
+      "inEvidence": "A description of failures.",
+      "severity": "none",
+      "explanation": "Neither the setup nor the answer says that something causes the omissions, or that practice removes them.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "\"Students\" as a group.",
+      "inEvidence": "Results over groups of 120 and more than 900 students.",
+      "severity": "none",
+      "explanation": "No single student of this class is said to fail.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "\"Students leave key details out of prompts\" has no word for the frequency.",
+      "inEvidence": "The most common failure, not a failure in every prompt.",
+      "severity": "none",
+      "explanation": "The plural sentence reads as a common pattern and not as \"always\". A pattern is enough to dispute the universal claim of the teacher.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The test has not taken place.",
+      "inEvidence": "Failures counted across many prompts.",
+      "severity": "none",
+      "explanation": "The question explains no single failed prompt.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "First-year students with \"an AI model\".",
+      "inEvidence": "Beginners with two different models.",
+      "severity": "none",
+      "explanation": "The result about beginners is applied to beginners only.",
+      "suggestedFix": ""
+    }
+  ]
+}

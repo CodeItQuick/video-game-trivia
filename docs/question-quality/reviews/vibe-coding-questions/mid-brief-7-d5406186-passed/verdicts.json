@@ -1,0 +1,187 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "mid.ts",
+  "rubricVersion": "rubric-1",
+  "promptVersion": "reviewer-brief-7",
+  "verdicts": [
+    {
+      "position": 16,
+      "questionKey": "Gbya/M8qECK5",
+      "score": 100,
+      "verdict": "keep",
+      "why": "The score is 100 of 100, and that gives keep.",
+      "critical": [],
+      "improvements": [],
+      "notReviewed": []
+    },
+    {
+      "position": 22,
+      "questionKey": "1wt5NE7GrdHU",
+      "score": 93,
+      "verdict": "keep",
+      "why": "The score is 93 of 100, and that gives keep.",
+      "critical": [],
+      "improvements": [
+        "Question clarity: minor: question: \"To which students does the teacher give the tip\" sounds like a question about what happened, but the setup does not report it. The player must decide what is the best choice.",
+        "Evidence alignment: minor: The question overstates the evidence a little (cause): The answer words the finding as an association, but advice to ask implies an effect. The tip has little risk and fits the finding, so a player would act the same with the exact finding."
+      ],
+      "notReviewed": []
+    },
+    {
+      "position": 25,
+      "questionKey": "mY16egjeUEZH",
+      "score": 97,
+      "verdict": "keep",
+      "why": "The score is 97 of 100, and that gives keep.",
+      "critical": [],
+      "improvements": [
+        "Evidence alignment: minor: The question overstates the evidence a little (generalization): The pattern of one tool stands for the whole kind of tool. The second study points the same way, so the priority of a player would not change."
+      ],
+      "notReviewed": []
+    },
+    {
+      "position": 32,
+      "questionKey": "3omSXnS/9HIO",
+      "score": 96,
+      "verdict": "keep",
+      "why": "The score is 96 of 100, and that gives keep.",
+      "critical": [],
+      "improvements": [
+        "Question clarity: minor: question: \"Which time plan for the developers fits the work that the agent will most likely deliver\" puts the forecast inside a clause about a plan, and \"Besides review\" stands far from the word \"time\" that it limits."
+      ],
+      "notReviewed": []
+    },
+    {
+      "position": 34,
+      "questionKey": "zytryvNEBHSC",
+      "score": 100,
+      "verdict": "keep",
+      "why": "The score is 100 of 100, and that gives keep.",
+      "critical": [],
+      "improvements": [],
+      "notReviewed": []
+    },
+    {
+      "position": 58,
+      "questionKey": "QwZEfgD2TaMZ",
+      "score": 100,
+      "verdict": "keep",
+      "why": "The score is 100 of 100, and that gives keep.",
+      "critical": [],
+      "improvements": [],
+      "notReviewed": []
+    },
+    {
+      "position": 60,
+      "questionKey": "TmLpkfDII6y2",
+      "score": 100,
+      "verdict": "keep",
+      "why": "The score is 100 of 100, and that gives keep.",
+      "critical": [],
+      "improvements": [],
+      "notReviewed": []
+    },
+    {
+      "position": 63,
+      "questionKey": "xhgypgXlzqDc",
+      "score": 100,
+      "verdict": "keep",
+      "why": "The score is 100 of 100, and that gives keep.",
+      "critical": [],
+      "improvements": [],
+      "notReviewed": []
+    },
+    {
+      "position": 67,
+      "questionKey": "Dm8lruzGI5i6",
+      "score": 100,
+      "verdict": "keep",
+      "why": "The score is 100 of 100, and that gives keep.",
+      "critical": [],
+      "improvements": [],
+      "notReviewed": []
+    },
+    {
+      "position": 71,
+      "questionKey": "z0wwRmrS5556",
+      "score": 97,
+      "verdict": "keep",
+      "why": "The score is 97 of 100, and that gives keep.",
+      "critical": [],
+      "improvements": [
+        "Evidence alignment: minor: The question overstates the evidence a little (diagnosis): The question uses an average to explain one pair of runs, and it does not say 'most likely'. A player still learns the same thing: suspect the added structure first."
+      ],
+      "notReviewed": []
+    },
+    {
+      "position": 74,
+      "questionKey": "z+KS/py3pOi0",
+      "score": 100,
+      "verdict": "keep",
+      "why": "The score is 100 of 100, and that gives keep.",
+      "critical": [],
+      "improvements": [],
+      "notReviewed": []
+    },
+    {
+      "position": 78,
+      "questionKey": "c6Yxskj82v6v",
+      "score": 100,
+      "verdict": "keep",
+      "why": "The score is 100 of 100, and that gives keep.",
+      "critical": [],
+      "improvements": [],
+      "notReviewed": []
+    },
+    {
+      "position": 82,
+      "questionKey": "ZhYhapX67fhb",
+      "score": 100,
+      "verdict": "keep",
+      "why": "The score is 100 of 100, and that gives keep.",
+      "critical": [],
+      "improvements": [],
+      "notReviewed": []
+    },
+    {
+      "position": 84,
+      "questionKey": "N9htPIpDKvUA",
+      "score": 100,
+      "verdict": "keep",
+      "why": "The score is 100 of 100, and that gives keep.",
+      "critical": [],
+      "improvements": [],
+      "notReviewed": []
+    },
+    {
+      "position": 88,
+      "questionKey": "sq6ohomJsALO",
+      "score": 100,
+      "verdict": "keep",
+      "why": "The score is 100 of 100, and that gives keep.",
+      "critical": [],
+      "improvements": [],
+      "notReviewed": []
+    },
+    {
+      "position": 91,
+      "questionKey": "PScRC65inRXM",
+      "score": 100,
+      "verdict": "keep",
+      "why": "The score is 100 of 100, and that gives keep.",
+      "critical": [],
+      "improvements": [],
+      "notReviewed": []
+    },
+    {
+      "position": 93,
+      "questionKey": "0WKTk05o7h9o",
+      "score": 100,
+      "verdict": "keep",
+      "why": "The score is 100 of 100, and that gives keep.",
+      "critical": [],
+      "improvements": [],
+      "notReviewed": []
+    }
+  ]
+}

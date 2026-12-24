@@ -1,0 +1,102 @@
+{
+  "questionKey": "0EM1Ak5T9T//",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Four students use an AI coding assistant in four different ways. Which way of work is the usual sign of a student who struggles, so that the teacher goes there with the only available help?",
+  "inferredObjective": "The player recognizes the loop of error, prompt for a fix, next error as the sign of a user who does not build an understanding of the problem, and does not confuse it with slow but healthy habits.",
+  "givenInformation": [
+    "Four senior students build the same app, each with an AI coding assistant.",
+    "One hour has passed.",
+    "The teacher can help one student.",
+    "The teacher looks for the way of work that is typical of students who struggle with such an assistant."
+  ],
+  "explanationOnly": [
+    "The exact time of one hour",
+    "That all students build the same app"
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "A request for a fix right after each error skips the diagnosis. The student hands over each error without a hypothesis, and this loop is the known pattern of weak users of an assistant. Notes before the prompt, a changed plan and a request for an explanation all show reflection.",
+  "confidence": 0.88,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    {
+      "text": "The student in A does not study the error before the request.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "Students who plan, reflect and ask for explanations do better with an assistant than students who only pass errors on.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The teacher helps the student who has the least finished work after one hour.",
+      "answer": "B",
+      "removedByText": true,
+      "resolvedBy": "The setup says that the teacher looks for the way of work that is typical of students who struggle."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "The student reacts to each error with a new request and never finds the cause. Each fix can add the next error, so the student stays in the loop without help.",
+      "assumptions": ["The immediate request replaces the student's own diagnosis"],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It is the only described habit without a moment of thought, and it matches the known pattern of students who struggle with assistants.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "Twenty minutes of notes are a third of the hour, so this student can be stuck at the start and afraid to begin.",
+      "assumptions": ["The notes show a block and not a plan"],
+      "contradictsScenario": false,
+      "standing": "edge-case",
+      "reason": "Notes before a prompt are normally a plan, and the text gives no sign of a block.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "A change of plan after a good result can show that the student has no clear goal and drops work that was fine.",
+      "assumptions": ["The change is aimless"],
+      "contradictsScenario": false,
+      "standing": "edge-case",
+      "reason": "A pause to revise the plan at a stable point is a sign of control. The text does not say that the change is aimless.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "A student who needs an explanation of code that works does not understand the own app, so the teacher can fill the gap.",
+      "assumptions": ["The request shows a lack of skill that the student cannot repair alone"],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "The student already repairs the gap with the request. This use of an assistant is linked to better learning.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [
+    {
+      "word": "first",
+      "decidedBy": "The way of work that is typical of students who struggle with an assistant",
+      "isStated": true,
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "question",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "The setup says that the teacher can help one student, but the question asks who gets help 'first', which suggests that others follow.",
+      "recommendation": "Delete 'first' from the question."
+    }
+  ],
+  "verdict": "keep"
+}

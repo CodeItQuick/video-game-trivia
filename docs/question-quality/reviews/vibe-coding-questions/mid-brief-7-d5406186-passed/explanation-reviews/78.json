@@ -1,0 +1,15 @@
+{
+  "explanationKey": "oW5o8gbbZvtW",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "e",
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"So a step that asks for the intended result fills a real gap\" supports the question to the student about the result.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "\"The other three steps repair a text that is long, covers several faults or uses wrong terms\" matches the three displayed steps. The query and student counts are study facts.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It gives the reason: many debugging queries \"described neither the problem nor the intended behavior\", so the step adds what is absent.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A player who chose the wrong terms reads that such requests exist, \"but a typical request has too little text for these steps to help\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "It says that the studies \"describe the requests, and they did not measure the effect of such a tool\". The advice is thus visibly a conclusion of the author.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It names the 52 students and 2023, and the 20 introductory students and 2025. The population is the same as in the setup, and the year 2023 shows the age of the first model.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "A player learns to expect short beginner requests and to build a step that asks for the intended result.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup gives the first-course students, the code that goes with the request and the limit of one step. That the requests are short is knowledge that the question asks for, not a hidden fact of the scenario.", "suggestedFix": "" }
+  ]
+}

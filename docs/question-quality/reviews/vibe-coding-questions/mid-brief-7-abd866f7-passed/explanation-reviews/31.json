@@ -1,0 +1,15 @@
+{
+  "explanationKey": "b3WDPxrLEzG0",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "a",
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"their most common failure was a prompt without key details\" supports the answer about details that the prompts leave out.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It discusses students who wrote the program first, and it names the three other faults in words that match the displayed answers. The course and the 2024 study are research findings.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It gives the observed failure of more than 900 students, and it corrects the belief that \"students who wrote the program also state each detail\".", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "\"Wrong terms, contradictions and a wrong order of steps can also spoil a prompt, but they were not the most common failure\" tells the player that the fault is real and less common.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "Both results have a year and a sample, and they match the claim. The last sentence is an instruction to the player and does not read as a study result.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It names the years, GPT-4o mini, and the population: \"Both studies tested programming students, so the result does not describe each user of AI.\"", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "\"Before you send a prompt, look for the details that you know and did not write\" is a usable habit.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup already says that the students wrote the programs by hand and that the prompts gave wrong programs. The explanation adds only research.", "suggestedFix": "" }
+  ]
+}

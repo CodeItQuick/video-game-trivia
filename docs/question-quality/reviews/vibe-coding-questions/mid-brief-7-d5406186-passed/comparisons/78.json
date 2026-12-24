@@ -1,0 +1,7 @@
+{
+  "questionKey": "c6Yxskj82v6v",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "Both depend on the fact that the first debugging requests of beginners are short and omit the intended behavior, and both use it to select the step of the tool. The player chooses one step under a limit of time, so practical application fits. The setup does not say how the requests look, so the player must know it.",
+  "flags": []
+}

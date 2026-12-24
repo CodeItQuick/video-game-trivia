@@ -1,0 +1,100 @@
+{
+  "questionKey": "zytryvNEBHSC",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "A complete web app that a coding agent built.",
+      "inEvidence": "300 artifacts from three coding agents in Python, JavaScript and Java.",
+      "standing": "match",
+      "explanation": "The web app is one case of a complete app from a coding agent.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "The app runs on the first laptop and fails at the start on new laptops, where colleagues follow the instructions of the agent.",
+      "inEvidence": "An app \"often does not run on another machine\", tested in a clean environment.",
+      "standing": "match",
+      "explanation": "A new laptop with only the project files and the instructions is a clean environment.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The reason why the app does not start.",
+      "inEvidence": "\"Half of the failures were missing dependencies and configuration rather than faulty code\".",
+      "standing": "match",
+      "explanation": "A package is a dependency and a setting is configuration, and both are absent from the project files.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Something missing from the project files stops the app.",
+      "inEvidence": "Missing dependencies and configuration are failure reasons in a clean environment.",
+      "standing": "match",
+      "explanation": "The missing item is the reason and the failed run is the result in both.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The setup starts after the failure and gives no failure rate.",
+      "inEvidence": "One study, three languages, and a lower run rate for Java.",
+      "standing": "match",
+      "explanation": "The language changes how often an app runs. The claim does not say that it changes the leading reason, so the answer does not need this limit.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "\"What most likely stops the app\".",
+      "inEvidence": "Half of the failures, moderate grade.",
+      "standing": "match",
+      "explanation": "Half is the largest share that the claim names, and no wrong answer has a larger share in the evidence. The question asks only for the most likely reason.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "observational",
+    "basis": "\"One 2026 study of 300 artifacts from three coding agents\", where the researchers ran the artifacts and classified the failures"
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "A missing package or setting stops the app.",
+      "inEvidence": "The study classified the failures by their reason.",
+      "severity": "none",
+      "explanation": "The claim itself names the missing parts as what the failures were. The question does not turn a correlation into a cause.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "One app on three laptops.",
+      "inEvidence": "A share across all failed artifacts.",
+      "severity": "none",
+      "explanation": "The words \"most likely\" keep the answer a probability for this app.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "The most likely reason.",
+      "inEvidence": "Half of the failures.",
+      "severity": "none",
+      "explanation": "The question does not say that this is always the reason.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The player names the most likely reason of one failure.",
+      "inEvidence": "A distribution of reasons across a set of artifacts.",
+      "severity": "none",
+      "explanation": "The question asks for the most likely cause, and the correct answer is the one that the evidence makes most likely.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "\"A coding agent\".",
+      "inEvidence": "Three coding agents and three languages.",
+      "severity": "none",
+      "explanation": "The result covers more than one agent, and the question makes no statement about all agents.",
+      "suggestedFix": ""
+    }
+  ]
+}

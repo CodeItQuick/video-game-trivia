@@ -1,0 +1,100 @@
+{
+  "questionKey": "BF8WLhBbh3ew",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "30 complete apps that coding agents built.",
+      "inEvidence": "300 artifacts from three coding agents, in Python, JavaScript and Java.",
+      "standing": "match",
+      "explanation": "Both are about complete apps from coding agents.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "The apps run on the laptop of the developer, then move to a clean machine with their own setup steps.",
+      "inEvidence": "Artifacts ran \"out of the box in a clean environment\".",
+      "standing": "match",
+      "explanation": "The clean machine and the setup steps of the project reproduce the studied test.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "Whether an app starts, and whether it works after missing packages are installed.",
+      "inEvidence": "The share that ran, and the share of failures from missing dependencies and configuration rather than faulty code.",
+      "standing": "match",
+      "explanation": "The number in the answer separates missing dependencies from faulty code, which is the split that the study reports.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "A failed start does not prove faulty code, because missing packages can explain it.",
+      "inEvidence": "Half of the failures were missing dependencies and configuration.",
+      "standing": "match",
+      "explanation": "Both point to the environment as another source of failed starts than the code.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "Only the missing packages are named, and not the configuration.",
+      "inEvidence": "Missing dependencies and configuration together made half of the failures.",
+      "standing": "match",
+      "explanation": "An app that still fails after the installation can have a configuration problem. Each app that works after the installation still counts against the manager, so the limit does not change which number tests the statement.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "The question asks for a test of a statement and gives no result for the ten apps.",
+      "inEvidence": "Moderate grade, from one study.",
+      "standing": "match",
+      "explanation": "The answer proposes a measurement. It does not say how many apps lack packages.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "observational",
+    "basis": "\"One 2026 study of 300 artifacts from three coding agents\", in which the researchers ran the artifacts and sorted the failures"
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "Installation of the missing packages shows if the code was the problem.",
+      "inEvidence": "The study assigned failures to dependencies and configuration or to faulty code.",
+      "severity": "none",
+      "explanation": "The question asks for a number that tests a cause that the manager assumes. It states no cause itself.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "Ten specific apps do not start.",
+      "inEvidence": "Half of the failures in the sample were not faulty code.",
+      "severity": "none",
+      "explanation": "The question does not transfer the rate of one half to the ten apps. It asks for a check of these apps.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "\"How many of the ten apps work after IT installs missing packages\".",
+      "inEvidence": "Missing dependencies are a frequent source of failure.",
+      "severity": "none",
+      "explanation": "The count stays open, so a frequent result does not become a certain one.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The manager gives a diagnosis, and the player selects the number that tests it.",
+      "inEvidence": "A distribution of failure types over 300 artifacts.",
+      "severity": "none",
+      "explanation": "The answer replaces an untested diagnosis with a measurement of the same ten apps.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "Coding agents that are not named, in one company.",
+      "inEvidence": "Three coding agents and three programming languages.",
+      "severity": "none",
+      "explanation": "The proposed number is useful for each agent and language, and the question claims no failure rate for other tools.",
+      "suggestedFix": ""
+    }
+  ]
+}

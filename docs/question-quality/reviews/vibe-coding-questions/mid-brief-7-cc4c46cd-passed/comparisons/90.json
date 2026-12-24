@@ -1,0 +1,7 @@
+{
+  "questionKey": "M0UGXCjWspNM",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "Both objectives say that certainty about a check of AI-written code goes with trust in the tool and in oneself, and not with the strength of the check. The text sets trust against the kind of check and asks for the higher rating, so it tests exactly this. The player says what follows from stated conditions, so prediction fits. The player needs the direction of the link and no number, and it matters at work when a colleague reports that a check was good.",
+  "flags": []
+}

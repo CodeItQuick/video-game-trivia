@@ -1,0 +1,15 @@
+{
+  "explanationKey": "Sigv1keKpM1u",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "a",
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"The copy of the restaurant app is such a codebase\" places the marked answer on the easier side of the ViBench comparison.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The specification, the set of tests, the first draft and the copy with three functions are the four starts that the player sees.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "A stable base is easier to extend than a build from zero, and with the copy \"the model adds only three functions\".", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A player who chose the complete specification reads that it \"says what the app must do, but the model still builds each function from zero\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "Only the general comparison is credited to ViBench. The sentences about the restaurant app and the other starts apply it without a claim that the study tested them.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "\"The result comes from one study\" and the year 2026 give the limits in the boundary.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns to start a model from existing stable code when it has most of the functions, and to test the result before use.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup says that the restaurant app is stable, that developers wrote it, and that the hotel app needs the same functions and three more.", "suggestedFix": "" }
+  ]
+}

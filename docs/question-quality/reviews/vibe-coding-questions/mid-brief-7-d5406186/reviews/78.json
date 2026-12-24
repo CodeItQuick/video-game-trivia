@@ -1,0 +1,87 @@
+{
+  "questionKey": "c6Yxskj82v6v",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A tool sits between beginner programmers and an AI model and can do one thing to their first help request. Which one thing repairs the gap that beginners' first requests usually have?",
+  "inferredObjective": "The player knows that beginners' first help requests usually omit the intended behavior of the program, and that the model cannot derive that intent from faulty code.",
+  "givenInformation": [
+    "The students are in a first programming course.",
+    "They ask an AI model for help with faults in their programs.",
+    "The tool acts on the first request before the model gets it.",
+    "The code always goes with the request.",
+    "Only one step can be built."
+  ],
+  "explanationOnly": [
+    "Data on how often novice requests omit the expected result."
+  ],
+  "selectedAnswer": "D",
+  "selectedReason": "Beginners typically send the code with a short text such as 'it does not work'. The code is there, but the intended result is not, and only the student can supply it. The other steps rearrange or correct text that is usually too short to need it.",
+  "confidence": 0.9,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    {
+      "text": "First requests of beginners are usually short and leave out the expected result.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The tool can put a question to the student before it sends the request.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "Beginners confuse terms such as parameter and argument, and a wrong term can send the model to the wrong place.",
+      "assumptions": ["The requests contain enough technical terms for this to matter", "The model does not recover the meaning from the code"],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "The code goes with the request, so the model usually sees through a wrong term. It cannot see through an absent goal.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "Irrelevant text can distract a model, so a shorter request focuses it on the fault.",
+      "assumptions": ["Beginners write long requests with much irrelevant text"],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Beginners tend to write too little and not too much, so a cut removes scarce context.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "One request for each fault gives the model a clear task and gives the student one explanation at a time.",
+      "assumptions": ["The student already identified several separate faults"],
+      "contradictsScenario": false,
+      "standing": "edge-case",
+      "reason": "A beginner typically reports one symptom and does not list several faults in the first request.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "The model has the code but not the goal. The question gets the one fact that only the student has.",
+      "assumptions": ["The typical request omits the expected result"],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It adds missing information, and the others only edit information that exists.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [
+    {
+      "word": "typically",
+      "decidedBy": "The most frequent gap in the first requests of beginners",
+      "isStated": true,
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [],
+  "verdict": "keep"
+}

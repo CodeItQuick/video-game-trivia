@@ -1,0 +1,15 @@
+{
+  "explanationKey": "vqm03dZnewdq",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "b",
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "Seven of nine models \"did worse\" on apps that they had generated, so a score from a tested base is too high for this team.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "\"The benchmark gives the model a tested base\" restates the setup. ViBench is introduced as a separate 2026 benchmark, so it is not confused with the benchmark of the scenario.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It names the difference between the two bases and the mechanism: \"complete failures rose sharply, because errors compound\".", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "\"The type of work is equal, but the base is not\" accepts the true half of the answer about equal work and shows what it leaves out.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The result has its source, \"nine models\" and \"seven of the nine\", as in the evidence. The remarks about the base and the small new app read as the reasoning of the author.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "The benchmark, the year and the nine models are given, and \"Two models did not get worse\" tells the player that the effect is not universal.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns to compare the start condition of a benchmark with the real project, and to \"test your own model\".", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup already says that the benchmark supplies a tested app and that the model builds the app of the team from zero.", "suggestedFix": "" }
+  ]
+}

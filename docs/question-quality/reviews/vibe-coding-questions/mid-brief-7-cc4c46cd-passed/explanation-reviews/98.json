@@ -1,0 +1,15 @@
+{
+  "explanationKey": "IcRfOKfv9LLA",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "e",
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"So equal apps did not mean equal skill\" and \"So keep the rule\" support the marked advice and its reason.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It treats the free use, the rule for explanations, the equal apps and the maintenance without AI that the player sees. The 78 learners and Cursor belong to the cited experiment.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It shows the hidden difference: with equally working code, 77 percent of the free group failed the maintenance task, against 39 percent of the group with explanations.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "The player who keeps the rule for better apps reads that \"the rule did not give better apps, so reliability is no reason to keep it\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The numbers sit under \"In a 2026 experiment\" and agree with the evidence. The advice to keep the rule and to add a trial starts with \"So\" after the limits.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It gives the year, the 78 learners and the tool, and says that \"the tasks were short, and many learners with the rule also failed\". That stops a player from seeing the rule as sufficient.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns to keep the rule and to \"give each learner a trial without the AI\", which measures the skill directly.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The goal of maintenance without AI, the two class rules and the equal apps are given before the answers. The blackout task is a detail of the experiment, not of this course.", "suggestedFix": "" }
+  ]
+}

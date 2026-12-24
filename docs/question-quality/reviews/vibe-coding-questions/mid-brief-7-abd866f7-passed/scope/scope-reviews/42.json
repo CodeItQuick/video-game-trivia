@@ -1,0 +1,100 @@
+{
+  "questionKey": "+dlYnr0MbuFE",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Ten colleagues who build a web page with ChatGPT.",
+      "inEvidence": "26 participants, called builders, who used ChatGPT.",
+      "standing": "match",
+      "explanation": "The colleagues are builders with the same tool. The claim does not describe the jobs of the participants, and the question does not rest on a job.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "A complex web page that nobody finished, and repeated wordings of one request.",
+      "inEvidence": "A complex web task with persistent unhelpful responses.",
+      "standing": "match",
+      "explanation": "The task is of the studied kind. Three wordings of one request are a sign of replies that did not help.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "Six of ten colleagues stop their work with ChatGPT.",
+      "inEvidence": "17 of 26 participants abandoned ChatGPT.",
+      "standing": "match",
+      "explanation": "The measure is the same: abandonment of the tool. The proportion in the scenario is also close.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Unhelpful replies come first, and then the colleagues stop.",
+      "inEvidence": "'Persistent unhelpful responses drive builders to give up'.",
+      "standing": "match",
+      "explanation": "The order and the direction agree.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The scenario names ChatGPT and gives no date.",
+      "inEvidence": "One study with ChatGPT of 2024.",
+      "standing": "match",
+      "explanation": "The age of the model can change how often replies are unhelpful. It does not change the reason for the stop when such replies occur.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "'Why did the six colleagues most likely stop'.",
+      "inEvidence": "Moderate grade, and a likelihood of abandonment that is 11 times higher.",
+      "standing": "match",
+      "explanation": "A large increase in likelihood supports an answer in the form of a most likely reason.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "unknown",
+    "basis": "'One 2024 study with ChatGPT of that year' does not say if the researchers assigned conditions"
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The unhelpful replies are the most likely reason for the stop.",
+      "inEvidence": "The claim says that such responses 'drive builders to give up' and 'raised the likelihood of abandonment'.",
+      "severity": "none",
+      "explanation": "The question uses no stronger causal words than the claim, and it adds 'most likely'. The design is not given, so nothing in the entry contradicts those words.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "A likely reason for six named cases.",
+      "inEvidence": "A result across 26 participants.",
+      "severity": "none",
+      "explanation": "The question asks for the most likely reason, and the chats of the six give a sign of it.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "Four of the ten still use ChatGPT.",
+      "inEvidence": "9 of 26 participants did not abandon it.",
+      "severity": "none",
+      "explanation": "The scenario shows that not everyone stops.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The question explains the behavior of people, not a failed task of a system.",
+      "inEvidence": "Abandonment by participants.",
+      "severity": "none",
+      "explanation": "No difference between systems is used, and the question asks for what is most likely.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "ChatGPT only.",
+      "inEvidence": "ChatGPT only.",
+      "severity": "none",
+      "explanation": "The question names the studied tool and does not extend the result to others.",
+      "suggestedFix": ""
+    }
+  ]
+}

@@ -1,0 +1,100 @@
+{
+  "questionKey": "pS7QN+/bZKQo",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "A strong coding agent of 2025 on an existing shop system",
+      "inEvidence": "Two agent frameworks with four leading models of 2025 on existing repositories",
+      "standing": "match",
+      "explanation": "The setup names the year and the strength of the agent, and the shop system is one existing repository.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "Requests in everyday words without hints about the code, and nothing may break",
+      "inEvidence": "\"a pure natural-language request\", with pass-to-pass tests against regressions",
+      "standing": "match",
+      "explanation": "Each condition of the benchmark is in the setup.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The developers must develop most features themselves, and small corrections are not enough",
+      "inEvidence": "The best pairing \"succeeded on 29.94 percent of tasks\"",
+      "standing": "wider",
+      "explanation": "The claim gives the share of tasks that passed. It does not say how near the failed tasks were to a success. The wrong answer \"Time to correct small errors in most features and to review the others\" also fits a success of about 30 percent, so the correct answer needs a fact about the size of the errors that the claim does not give.",
+      "suggestedFix": "Change the correct answer to \"Time to finish or redo most features and to review the others\", and change the first wrong answer to \"Time to finish or redo about half of the features and to review the others\"."
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "The agent fails on more features than it completes",
+      "inEvidence": "Success on about 30 percent",
+      "standing": "match",
+      "explanation": "\"Most\" is the correct side of the measured share.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "\"It is 2025\", with a clear text and tests",
+      "inEvidence": "Leading models of 2025 on one benchmark",
+      "standing": "match",
+      "explanation": "The date stops a player from an application of the rate to later models.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "\"will most likely deliver\"",
+      "inEvidence": "Moderate grade, 29.94 percent for the best pairing",
+      "standing": "match",
+      "explanation": "The question asks for a plan on the most likely result and uses \"most\", not an exact number.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "benchmark",
+    "basis": "\"FeatBench, two agent frameworks with four leading models of 2025\", scored as success on tasks"
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "No cause of the failures is named",
+      "inEvidence": "A success rate",
+      "severity": "none",
+      "explanation": "The question plans for a rate and does not explain it.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "The most likely result for one set of 20 requests",
+      "inEvidence": "A rate over many tasks",
+      "severity": "none",
+      "explanation": "\"Will most likely deliver\" keeps the rate a probability for this company.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "\"most features\"",
+      "inEvidence": "About 70 percent of the tasks without success",
+      "severity": "none",
+      "explanation": "\"Most\" fits the share and does not say all.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "No single failure is explained",
+      "inEvidence": "Scores over a set of tasks",
+      "severity": "none",
+      "explanation": "The question is a forecast over 20 features and not the reason for one failed feature.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "The shop system of a company",
+      "inEvidence": "The repositories of one benchmark",
+      "severity": "minor",
+      "explanation": "The claim does not say that the benchmark has company systems. The setup repeats the test conditions, so a player plans for a low success rate in the same way as with the exact finding.",
+      "suggestedFix": "Add \"The requests are like the tasks of a public benchmark\" to the setup."
+    }
+  ]
+}

@@ -1,0 +1,100 @@
+{
+  "questionKey": "T18jTFlkfuPe",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Customers who cannot program and edit their apps in a chat",
+      "inEvidence": "67 non-programmers, and 10 low-code customers who edited an app through GPT-4 Turbo",
+      "standing": "match",
+      "explanation": "The customers of the setup are the low-code customers of the second study.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "An edit request in a chat with a model",
+      "inEvidence": "People who prompt a code model in chat tools",
+      "standing": "match",
+      "explanation": "The setup is a chat that edits an app, which is the studied type of tool.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The wrong edit comes from the words for the part, and a click supplies the name",
+      "inEvidence": "They \"lack the shared vocabulary\" to say what they want in terms the model can act on",
+      "standing": "match",
+      "explanation": "\"The box on top\" against \"the search field\" shows the vocabulary gap. The question asks what addresses this cause and does not report a measured effect of the click.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Missing vocabulary leads to the wrong edit",
+      "inEvidence": "Missing vocabulary is the barrier between the person and the model",
+      "standing": "match",
+      "explanation": "Both go from the words of the user to the result of the model.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "A chat with an AI model, without a date",
+      "inEvidence": "\"Pre-agent chat tools\" of 2024",
+      "standing": "match",
+      "explanation": "The setup describes a chat tool and no agent. It also states that the failure occurs, so the answer does not depend on how often newer tools fail.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "\"the cause of the wrong edit\"",
+      "inEvidence": "Moderate grade, a communication barrier",
+      "standing": "match",
+      "explanation": "The setup itself isolates the cause: the same model does the same edit when the part has its correct name.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "mixed",
+    "basis": "\"A 2024 controlled study of 67 non-programmers, and a 2024 user study of 10 low-code customers\""
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The wording caused the wrong edit",
+      "inEvidence": "The claim explains the barrier by the lack of shared vocabulary",
+      "severity": "none",
+      "explanation": "The claim states the lack of vocabulary as the content of the barrier, and one of the studies is controlled.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "One customer meets the barrier",
+      "inEvidence": "People who cannot program meet the barrier",
+      "severity": "none",
+      "explanation": "The setup gives the facts of this case, with the message of the developer as the comparison.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "One vague message leads to one wrong edit",
+      "inEvidence": "A barrier, without a rate",
+      "severity": "none",
+      "explanation": "The question does not say that each such message fails.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The reason for one wrong edit",
+      "inEvidence": "Studies of users, not a benchmark or a corpus",
+      "severity": "none",
+      "explanation": "The two messages in the setup support the reason. No difference between benchmark scores is used.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "\"an AI model\", at any date",
+      "inEvidence": "The app edits used GPT-4 Turbo, in chat tools of 2024 before agents",
+      "severity": "minor",
+      "explanation": "The question drops the model and the period. A player still learns to help the user name the part, which is what the exact finding suggests.",
+      "suggestedFix": "Write \"in a simple chat with an AI model of 2024\"."
+    }
+  ]
+}

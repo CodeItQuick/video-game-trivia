@@ -1,0 +1,13 @@
+{
+  "questionKey": "zXkbX6Dni9iI",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "Both objectives judge the rule for explanations by the later skill in maintenance without AI, and not by the apps that the classes made. The blind objective is a wider statement of the same decision. The player advises a teacher to keep or drop a rule under a stated goal, so practical-application fits.",
+  "flags": [
+    {
+      "kind": "no-knowledge",
+      "explanation": "The blind reviewer marked the question as answerable without knowledge. The setup opens with the goal \"to maintain small apps without AI\", and only the key names \"skill in maintenance\". The equal apps in the setup also remove the answer about \"more reliable apps\", so a careful reader reaches the key by general reasoning.",
+      "suggestedFix": "Let a second answer also speak of maintenance without AI, such as a drop of the rule because the learners of both classes can learn maintenance from a working app. The player must then know that a builder can have a working app and not understand it."
+    }
+  ]
+}

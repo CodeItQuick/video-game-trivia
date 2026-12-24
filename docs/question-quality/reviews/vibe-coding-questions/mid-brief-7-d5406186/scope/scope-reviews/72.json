@@ -1,0 +1,100 @@
+{
+  "questionKey": "H0j0YjVTMD+a",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "30 complete apps from coding agents in Python, JavaScript or Java.",
+      "inEvidence": "'300 artifacts from three coding agents across Python, JavaScript and Java'.",
+      "standing": "match",
+      "explanation": "The type of artifact, its origin and the three languages are the same.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "The IT team copies each project to a clean machine and follows its setup steps.",
+      "inEvidence": "Artifacts ran 'out of the box in a clean environment'.",
+      "standing": "match",
+      "explanation": "A clean machine with only the project and its own steps is a clean environment. No repair by the IT team is described.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "How many apps fail at the start, and what the failed apps lack.",
+      "inEvidence": "68.3 percent ran, and 'half of the failures were missing dependencies and configuration'.",
+      "standing": "match",
+      "explanation": "About a third is the rest of 68.3 percent, and 'packages or settings' is a plain form of dependencies and configuration.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Apps from agents often fail on another machine, and half of the failures are not faulty code.",
+      "inEvidence": "The app 'often does not run on another machine', with half of the failures outside the code.",
+      "standing": "match",
+      "explanation": "The answer repeats both parts of the finding without a reversal.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The setup names the three languages and gives no share for each.",
+      "inEvidence": "'Java ran at 44 percent', one study.",
+      "standing": "match",
+      "explanation": "A mostly Java set would fail more often, but the setup presents a mix like the studied one. The other options stay further from the evidence in each mix.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "'What do you expect', with 'about a third' and 'about half'.",
+      "inEvidence": "Moderate grade, one study with exact shares.",
+      "standing": "match",
+      "explanation": "The rounded shares and the word 'expect' fit an estimate from one study.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "benchmark",
+    "basis": "'One 2026 study of 300 artifacts from three coding agents', each scored on whether it 'ran out of the box in a clean environment'"
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "About half of the failed apps lack packages or settings.",
+      "inEvidence": "The study sorted the failures by reason.",
+      "severity": "none",
+      "explanation": "The answer gives the share of each failure type, as the claim does. It predicts no effect of a change.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "An expected share for a set of 30 apps.",
+      "inEvidence": "Shares over 300 artifacts.",
+      "severity": "none",
+      "explanation": "The answer stays a rate for a group and names no app that must fail.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "'What do you expect'.",
+      "inEvidence": "31.7 percent did not run.",
+      "severity": "none",
+      "explanation": "The question asks for an expectation, and 'about' shows that the count can differ.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "A forecast of failure types for the whole set.",
+      "inEvidence": "Failure types across the study.",
+      "severity": "none",
+      "explanation": "No specific failed app receives an explanation.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "Coding agents without a name, in the company of the player.",
+      "inEvidence": "Three coding agents and three languages.",
+      "severity": "none",
+      "explanation": "The evidence covers more than one agent, and the setup limits the languages to the studied ones.",
+      "suggestedFix": ""
+    }
+  ]
+}

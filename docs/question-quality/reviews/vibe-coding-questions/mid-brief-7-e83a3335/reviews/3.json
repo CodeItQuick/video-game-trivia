@@ -1,0 +1,39 @@
+{
+  "questionKey": "uHIQ42c64S+n",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "You compare new models with no success figures, only step logs of some builds. Which behavior in a log best predicts that the finished web apps work?",
+  "inferredObjective": "The player knows that a model that executes and checks its own output during the build is more likely to deliver working apps than a model with tidy files or careful plans.",
+  "givenInformation": [
+    "Four new models are candidates to generate whole web apps",
+    "No success rates exist for them",
+    "Logs of a few builds show each step",
+    "The aim is apps that work"
+  ],
+  "explanationOnly": [
+    "The benchmark that related self-testing to success",
+    "The strength of that correlation"
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "Running and testing the app is the only habit that gives the model feedback on real behavior, so it can repair faults before it delivers.",
+  "confidence": 0.95,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "A model that finds a fault in its own test also tries to repair it", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The word known refers to published evidence on such habits, which agrees with practical experience", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Small, well-named files keep each change local and help the model find the right code later.", "assumptions": ["Readable structure leads to correct behavior"], "contradictsScenario": false, "standing": "wrong", "reason": "Structure affects maintenance, and a neatly divided app can still fail at run time.", "resolvedBy": "" },
+    { "answer": "B", "argument": "The habit exposes start failures, broken forms and wrong results while the model can still correct them.", "assumptions": ["The model acts on what it sees"], "contradictsScenario": false, "standing": "defensible", "reason": "It checks the exact outcome that you care about, and no other listed habit observes the running app.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Long builds lose requirements, so a fresh look at the specification keeps each feature on target.", "assumptions": ["Most failures are forgotten requirements"], "contradictsScenario": false, "standing": "wrong", "reason": "It reduces omissions but shows nothing about whether the written code runs correctly.", "resolvedBy": "" },
+    { "answer": "D", "argument": "A detailed plan settles the data model and the dependencies before code exists, which avoids contradictions.", "assumptions": ["The build follows the plan without errors"], "contradictsScenario": false, "standing": "wrong", "reason": "Weak and strong models can both write long plans, and a plan gives no feedback on the result.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [
+    { "word": "strongest", "decidedBy": "How well the habit predicts that the finished apps work", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [],
+  "verdict": "keep"
+}

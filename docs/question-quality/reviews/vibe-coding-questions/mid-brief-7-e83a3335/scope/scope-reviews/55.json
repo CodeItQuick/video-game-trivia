@@ -1,0 +1,100 @@
+{
+  "questionKey": "u55mKngERMpk",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Users of a product, after small studies of research prototypes.",
+      "inEvidence": "Four studies with 12 to 24 participants on research prototypes, \"not commercial builders\".",
+      "standing": "match",
+      "explanation": "The setup separates the prototypes from the product and asks for a test of the transfer. It does not assume the transfer.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "A display with visible steps against raw code for an AI data analysis.",
+      "inEvidence": "Step-wise or phase-wise decomposition, helper columns and visual traces against a chat reply with raw code.",
+      "standing": "match",
+      "explanation": "The two displays repeat the comparison of the studies.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The share of planted mistakes that each group notices.",
+      "inEvidence": "Visible steps \"made errors easier to find\".",
+      "standing": "match",
+      "explanation": "The benefit in the claim is the detection of errors, and the answer measures detection. Trust, approval time and AI accuracy are other outcomes.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Visible steps helped people check better in the earlier studies.",
+      "inEvidence": "Visible steps help people check the analysis.",
+      "standing": "match",
+      "explanation": "The setup repeats the direction, and the question leaves the result for the product open.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "\"Small studies of research prototypes\", followed by an own test.",
+      "inEvidence": "Small samples, older code generators, and only partial help for business users in a survey.",
+      "standing": "match",
+      "explanation": "The setup states the main limits, and the limits are the reason for the test. The partial help in the survey also supports a test before trust.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "\"Which measurement tests whether your users get the same benefit?\"",
+      "inEvidence": "Moderate grade.",
+      "standing": "match",
+      "explanation": "\"Whether\" keeps the benefit for these users uncertain.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "mixed",
+    "basis": "\"Four small within-subjects studies from 2023 to 2025\" and \"a 2025 survey\""
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "Studies found that visible steps help people check an analysis.",
+      "inEvidence": "Within-subjects comparisons of displays, and a claim that says \"helps people check it\".",
+      "severity": "none",
+      "explanation": "The setup reports what the studies found, and their design compares conditions.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "Shares of mistakes for two groups.",
+      "inEvidence": "Results of groups of participants.",
+      "severity": "none",
+      "explanation": "The question promises no result for one user or for this product.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "The product test can confirm or reject the benefit.",
+      "inEvidence": "Errors were easier to find with visible steps.",
+      "severity": "none",
+      "explanation": "The question does not say that visible steps always help.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "No failure is explained.",
+      "inEvidence": "User studies and a survey, with no benchmark of systems.",
+      "severity": "none",
+      "explanation": "The question is about the choice of a measure.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "A product team tests a finding from prototypes on its own users.",
+      "inEvidence": "\"Research prototypes, not commercial builders\".",
+      "severity": "none",
+      "explanation": "The question teaches the player to test the transfer to a product, which is the opposite of an untested extension.",
+      "suggestedFix": ""
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "questionKey": "pNWANTIU0ASN",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Two models got scores from two different AI evaluators. Which change comes first so that the scores can be compared fairly?",
+  "inferredObjective": "The player sees that the evaluator changes together with the model, and holds the evaluator constant before a comparison.",
+  "givenInformation": [
+    "Both models built web apps from the same specifications.",
+    "An evaluator is an AI agent that clicks through an app and marks each step.",
+    "Evaluator X passed 80 percent of the steps for model A.",
+    "Evaluator Y passed 65 percent of the steps for model B.",
+    "A colleague wants model A."
+  ],
+  "explanationOnly": [
+    "AI evaluators differ in strictness, so the same app can get different pass rates."
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "Each model has its own evaluator, so the gap of 15 points can come from the evaluator and not from the model. One evaluator for both sets removes that difference.",
+  "confidence": 0.97,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "Different evaluators can mark the same app differently.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "Evaluator X did not mark the apps of model B, and Y did not mark those of model A.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The main threat to fairness is noise from a small sample.", "answer": "A", "removedByText": true, "resolvedBy": "The setup names a different evaluator for each model, which more apps do not correct." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "A pass rate from few apps is noisy, and more apps make each rate more reliable.", "assumptions": ["The number of apps is small.", "Both evaluators are equally strict."], "contradictsScenario": false, "standing": "wrong", "reason": "More apps make each rate more precise, but the difference between X and Y stays in the result.", "resolvedBy": "" },
+    { "answer": "B", "argument": "An AI evaluator is not deterministic, so repeated runs show how much its marks vary.", "assumptions": ["Random variation is larger than the difference between evaluators."], "contradictsScenario": false, "standing": "wrong", "reason": "Repeats average the noise of each evaluator, but a strict evaluator stays strict in each run.", "resolvedBy": "" },
+    { "answer": "C", "argument": "One judge for both sets leaves the model as the only planned difference.", "assumptions": ["Evaluators can differ in strictness."], "contradictsScenario": false, "standing": "defensible", "reason": "It removes the one confounding difference that the setup describes.", "resolvedBy": "" },
+    { "answer": "D", "argument": "A longer test covers more of each app and gives a finer score.", "assumptions": ["The present test is too short."], "contradictsScenario": false, "standing": "wrong", "reason": "Nothing in the setup says that the test is short, and two judges still mark the two models.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [
+    { "word": "first", "decidedBy": "The change that makes the comparison fair, which the question states as the purpose.", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [],
+  "verdict": "keep"
+}

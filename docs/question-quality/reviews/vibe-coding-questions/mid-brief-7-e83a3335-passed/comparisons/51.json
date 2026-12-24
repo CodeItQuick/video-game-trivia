@@ -1,0 +1,7 @@
+{
+  "questionKey": "0S371AodhXsD",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "Both objectives lead from failures after new structural rules to the data access code as the most likely source. The reviewer uses the wrong response content as the link, which the setup gives. The player locates a fault from symptoms, so diagnosis fits, and the choice needs knowledge of what queries and object mapping do to a response.",
+  "flags": []
+}

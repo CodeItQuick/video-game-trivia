@@ -1,0 +1,100 @@
+{
+  "questionKey": "0EM1Ak5T9T//",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Four senior students who each use an AI coding assistant.",
+      "inEvidence": "50 senior students, 52 eighth graders with an AI coding assistant and 21 observed novices.",
+      "standing": "match",
+      "explanation": "The setup names 'senior students', and the boundary names '50 senior students' among the groups.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "Students build an app with an assistant, and a teacher watches how they work after one hour.",
+      "inEvidence": "Students worked with an AI coding assistant, and the researchers compared their ways of work.",
+      "standing": "match",
+      "explanation": "The hour and the shared app are details of an example. The way of work with the assistant is what the claim describes.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The typical sign of a struggling student is a request for a fix right after each error.",
+      "inEvidence": "'struggling students used it reactively for answers'.",
+      "standing": "match",
+      "explanation": "A request for a fix after each error is a direct example of reactive use for answers.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Reactive use points to a student who struggles. Plans, reflection and explanation do not.",
+      "inEvidence": "Students who succeed plan more, reflect and use the assistant to understand code. Struggling students use it reactively.",
+      "standing": "match",
+      "explanation": "The correct answer is on the struggling side, and the three wrong answers show the habits of the successful side.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The setup stays with students and names no model.",
+      "inEvidence": "Small student samples, 2023 tools in one study, and models mostly not named.",
+      "standing": "match",
+      "explanation": "The limits do not change which of the four habits the finding ties to struggle, and the question does not leave the classroom.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "The teacher looks for the way of work that is 'typical of students who struggle'.",
+      "inEvidence": "Moderate grade, with group differences between students.",
+      "standing": "match",
+      "explanation": "The word 'typical' presents a tendency of a group, which fits a moderate grade.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "observational",
+    "basis": "'21 observed novices' and 'A 2025 log study of 2,376 ChatGPT interactions'. The claim compares groups of students and names no assigned condition."
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "Reactive use is a sign that the teacher looks for.",
+      "inEvidence": "An association between the way of work and struggle.",
+      "severity": "none",
+      "explanation": "The question does not say that reactive use produces the struggle. It only uses the habit as a marker.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "The teacher picks one student from the typical habit.",
+      "inEvidence": "Differences between groups of students.",
+      "severity": "none",
+      "explanation": "The question asks who shows the typical habit, and does not state that this student surely struggles.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "The habit is 'typical'.",
+      "inEvidence": "Struggling students used the assistant reactively.",
+      "severity": "none",
+      "explanation": "'Typical' leaves room for exceptions.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "No failure of an AI system is explained.",
+      "inEvidence": "The research is about students and not about benchmark scores.",
+      "severity": "none",
+      "explanation": "The question is about the work of students, so this way does not apply.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "Students with an unnamed AI coding assistant.",
+      "inEvidence": "Three student groups with models mostly not named.",
+      "severity": "none",
+      "explanation": "The setup keeps the finding with students and does not carry it to professionals.",
+      "suggestedFix": ""
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "explanationKey": "u3YusUktbg0p",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "a",
+  "checks": [
+    {
+      "check": "agrees-with-key",
+      "passes": true,
+      "reason": "\"the test can help to estimate who writes good prompts\" supports the marked plan to repeat the knowledge test. The later caution, \"treat the estimate as a first guess\", limits the confidence but does not favor another plan.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "agrees-with-text",
+      "passes": true,
+      "reason": "It covers the displayed plans in words: the test, \"lessons improve prompts\", \"practice with prompts increases the knowledge\" and \"Frequent use of AI\". The groups of 45, 36 and 33 students are presented as outside studies, not as the 40 students of the setup. No answer is named by letter or position.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "explains-key",
+      "passes": true,
+      "reason": "It gives the reason: \"The result links knowledge of how the models work with better prompts, so the test can help to estimate\". A link is enough for an estimate, and the contrast with \"A link does not show that lessons improve prompts\" completes the point.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "answers-distractor",
+      "passes": true,
+      "reason": "The strongest wrong answer is to teach how models work so that prompts improve. \"A link does not show that lessons improve prompts\" tells that player that the plan assumes a cause, and \"they need a test of their own\" says what is missing.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "separates-inference",
+      "passes": true,
+      "reason": "The findings are marked as such: \"Three small studies ... link knowledge\" and \"One of them measured prompt quality\". This matches the evidence, which ties prompt quality to knowledge of AI technology and not to overall AI literacy. The advice to treat the estimate as a first guess is drawn from the group size and is not reported as a finding.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "states-limits",
+      "passes": true,
+      "reason": "It gives the number of studies, the years \"2024 to 2026\", the sizes \"45, 36 and 33 students\", the population and the fact that only one study measured prompt quality. It then applies the limit: \"The groups were small, so treat the estimate as a first guess\". The task types and the preprint status do not change the choice of plan.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "states-lesson",
+      "passes": true,
+      "reason": "A player learns to use a link for a cautious estimate and not as proof that training works: \"Both plans can be good, but they need a test of their own\".",
+      "suggestedFix": ""
+    },
+    {
+      "check": "adds-no-premise",
+      "passes": true,
+      "reason": "The setup already gives the knowledge test, the prompt ratings from the same week, the link between them and the new students. \"nobody measured it here\" only points to the absence of AI use frequency from the setup, which lists the two things that were measured.",
+      "suggestedFix": ""
+    }
+  ]
+}

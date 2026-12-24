@@ -1,0 +1,86 @@
+{
+  "questionKey": "CTpeyl28d67D",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A developer already reads each AI-written sales script and it already runs without errors. Which extra check can reveal that a total is wrong although the code seems fine?",
+  "inferredObjective": "The player can choose a check against an independent known value instead of one more look at the code or a repeat of the same calculation.",
+  "givenInformation": [
+    "AI scripts calculate yearly sales for each store from order files.",
+    "A developer reads each script.",
+    "The script must run without errors.",
+    "The extra check must reveal a wrong total when the script looks correct."
+  ],
+  "explanationOnly": [
+    "Studies of silent errors in AI-generated data analysis"
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "A known sales figure is independent of the script, so a difference exposes a wrong total whatever the code looks like.",
+  "confidence": 0.96,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    {
+      "text": "A trusted sales figure exists for at least one store.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The script gives the same output for the same files on each run.",
+      "kind": "prior-knowledge",
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "An explanation in words can reveal a wrong rule, such as returns that count as sales, which the developer overlooked in code.",
+      "assumptions": ["The explanation is faithful and someone notices the wrong rule"],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "The explanation comes from the same source and describes the logic. It does not compare a total with the truth.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "A real figure for one store tests the full chain from order files to total, and a mismatch is visible at once.",
+      "assumptions": ["The known figure is reliable"],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It is the only check that measures the result against something outside the script.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "A different model has different blind spots and can see a faulty join or filter that the developer missed.",
+      "assumptions": ["The error is visible in the code"],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "It repeats the reading check, and the setup wants a check for the case where the script looks correct. Faults in the data remain hidden.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "Two runs that disagree reveal an unstable calculation that one clean run hides.",
+      "assumptions": ["The script is not deterministic"],
+      "contradictsScenario": false,
+      "standing": "edge-case",
+      "reason": "A sales script normally repeats the same wrong total, so a match proves nothing.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "setup",
+      "category": "brevity",
+      "severity": "minor",
+      "explanation": "\"It must be able to show a wrong total when the script looks correct\" states the same requirement as the question, \"can show a wrong store total that the first two checks miss\".",
+      "recommendation": "Delete the last sentence of the setup."
+    }
+  ],
+  "verdict": "keep"
+}

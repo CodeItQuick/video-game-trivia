@@ -1,0 +1,45 @@
+{
+  "questionKey": "QAkYDiproV5i",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A generated service leaks memory under load, and a colleague wants a rewrite by hand. What is true about the memory use of that new version?",
+  "inferredObjective": "The player knows that code by a person can leak memory too, and that only a long load test shows it, whoever wrote the code.",
+  "givenInformation": [
+    "An AI model generated the web service.",
+    "The service passes its functional tests.",
+    "Its memory use grows steadily in a load test of two days.",
+    "The colleague blames generated code and wants a developer to write the service again."
+  ],
+  "explanationOnly": [
+    "Studies compare the memory growth of generated services and services that people wrote.",
+    "A memory profile can find the leak without a rewrite."
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "Developers also write memory leaks, and a functional test is too short to show them. The rewritten service needs the test that found the problem.",
+  "confidence": 0.97,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "Services that developers write can leak memory.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "Functional tests do not show slow memory growth.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "A larger test set exercises more code and finds more defects.", "assumptions": ["Functional tests measure memory over time."], "contradictsScenario": true, "standing": "wrong", "reason": "The present service passes its functional tests and its memory grows, so a pass does not show stable memory.", "resolvedBy": "" },
+    { "answer": "B", "argument": "The risk stays with any author, and the long load test is the check that detects it.", "assumptions": ["People also write leaks."], "contradictsScenario": false, "standing": "defensible", "reason": "It makes no false promise and names the test that found the growth.", "resolvedBy": "" },
+    { "answer": "C", "argument": "A developer can think about object lifetime and caches during the design.", "assumptions": ["Developers always do this correctly."], "contradictsScenario": false, "standing": "wrong", "reason": "Memory leaks were a common defect long before generated code.", "resolvedBy": "" },
+    { "answer": "D", "argument": "A copy of the faulty code carries the leak into the new service.", "assumptions": ["Generated code is the only source of leaks."], "contradictsScenario": false, "standing": "wrong", "reason": "A copy is one path, but \"only if\" is false, because a developer can write a new leak.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "answers",
+      "category": "distractor-quality",
+      "severity": "major",
+      "explanation": "Fewer than two wrong answers attract a person with some knowledge. The setup refutes answer A, because the service already passes functional tests while its memory grows. Answers C and D both need the belief that developers do not write memory leaks (\"developers plan for memory and models do not\", \"only if the developer copies generated code\"), and a person with some experience rejects that at once.",
+      "recommendation": "Replace answer A and one of C and D with true-sounding claims about the rewrite, for example that growth is possible but a short load test at a higher rate is sufficient to show it."
+    }
+  ],
+  "verdict": "reword"
+}

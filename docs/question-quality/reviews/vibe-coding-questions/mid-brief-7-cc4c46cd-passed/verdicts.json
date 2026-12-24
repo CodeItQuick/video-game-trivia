@@ -1,0 +1,82 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "mid.ts",
+  "rubricVersion": "rubric-1",
+  "promptVersion": "reviewer-brief-7",
+  "verdicts": [
+    {
+      "position": 21,
+      "questionKey": "7Jk3vzcNLWCu",
+      "score": 100,
+      "verdict": "keep",
+      "why": "The score is 100 of 100, and that gives keep.",
+      "critical": [],
+      "improvements": [],
+      "notReviewed": []
+    },
+    {
+      "position": 66,
+      "questionKey": "7USWPKooW0vF",
+      "score": 100,
+      "verdict": "keep",
+      "why": "The score is 100 of 100, and that gives keep.",
+      "critical": [],
+      "improvements": [],
+      "notReviewed": []
+    },
+    {
+      "position": 68,
+      "questionKey": "swe5hd+L2Xhe",
+      "score": 98,
+      "verdict": "keep",
+      "why": "The score is 98 of 100, and that gives keep.",
+      "critical": [],
+      "improvements": [
+        "Distractor quality: minor: setup: The setup removes each wrong answer with its own words: \"each part works alone\" removes B, \"the same AI tools\" removes C, and \"less programming experience\" removes D. A careful reader reaches A by elimination and needs little knowledge of teamwork with AI."
+      ],
+      "notReviewed": []
+    },
+    {
+      "position": 72,
+      "questionKey": "BF8WLhBbh3ew",
+      "score": 100,
+      "verdict": "keep",
+      "why": "The score is 100 of 100, and that gives keep.",
+      "critical": [],
+      "improvements": [],
+      "notReviewed": []
+    },
+    {
+      "position": 75,
+      "questionKey": "SCtFKGMA6ErL",
+      "score": 100,
+      "verdict": "keep",
+      "why": "The score is 100 of 100, and that gives keep.",
+      "critical": [],
+      "improvements": [],
+      "notReviewed": []
+    },
+    {
+      "position": 90,
+      "questionKey": "M0UGXCjWspNM",
+      "score": 98,
+      "verdict": "keep",
+      "why": "The score is 98 of 100, and that gives keep.",
+      "critical": [],
+      "improvements": [
+        "Practical relevance: minor: question: \"Which of the two authors do you expect to give the higher rating?\" asks for the prediction of a survey result. The useful lesson, that a team must not accept a script because its author feels sure, stays outside the question."
+      ],
+      "notReviewed": []
+    },
+    {
+      "position": 98,
+      "questionKey": "zXkbX6Dni9iI",
+      "score": 100,
+      "verdict": "keep",
+      "why": "The score is 100 of 100, and that gives keep.",
+      "critical": [],
+      "improvements": [],
+      "notReviewed": []
+    }
+  ]
+}

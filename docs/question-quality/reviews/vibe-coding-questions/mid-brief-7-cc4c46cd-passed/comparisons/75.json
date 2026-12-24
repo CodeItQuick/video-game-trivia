@@ -1,0 +1,13 @@
+{
+  "questionKey": "SCtFKGMA6ErL",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "Both objectives concern a view that lets people without SQL knowledge check the logic of a generated query. The blind objective gives the principle, and the written one asks for the choice that follows from it. The answers are additions to a screen under a stated limit of the users, so practical-application fits.",
+  "flags": [
+    {
+      "kind": "no-knowledge",
+      "explanation": "The blind reviewer marked the question as answerable without knowledge. The setup says that the analysts \"do not know SQL\" and miss queries that \"filter or combine the data in a wrong way\". Only one answer has \"plain words\" and \"query steps\", so a match of the need with the words gives the key.",
+      "suggestedFix": "Remove the diagnosis \"that filter or combine the data in a wrong way\" from the setup and show one wrong result that looks normal, so that the player must find that the error is in the logic. Also make one wrong answer a plain-word text that does not show the logic, such as a summary of the result."
+    }
+  ]
+}

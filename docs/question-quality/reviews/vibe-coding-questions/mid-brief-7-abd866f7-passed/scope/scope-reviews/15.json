@@ -1,0 +1,100 @@
+{
+  "questionKey": "CNuzZit5j4Eq",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "The leading AI agent of 2025.",
+      "inEvidence": "The leading 2025 pairings of agent and model.",
+      "standing": "match",
+      "explanation": "'It is 2025' and 'the leading AI agent' name the systems that were tested.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "A web shop with four features, built from scratch in one run.",
+      "inEvidence": "Building a working website from scratch, with first-time success on project tasks.",
+      "standing": "match",
+      "explanation": "The shop is one website, 'from scratch' is the same condition, and 'one run' fits 'first time'.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The majority of the features need repairs, judged with functional tests for each feature.",
+      "inEvidence": "The best pairing passed 27.8 percent of functional test cases, and 25.1 percent of sequential tasks were solved first time.",
+      "standing": "match",
+      "explanation": "The claim counts test cases and tasks, not features or repair hours. With about three of four failed, repairs to most features are the plan that the figures support.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Most of the generated work does not function yet.",
+      "inEvidence": "Most functional tests failed.",
+      "standing": "match",
+      "explanation": "Both say that failure is more common than success.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The scene is fixed in 2025.",
+      "inEvidence": "Both benchmarks are from 2025, and another claim holds the 2026 rates.",
+      "standing": "match",
+      "explanation": "The date in the first sentence prevents use of the figures for later agents.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "Asks for which work to 'reserve' time before the tests run.",
+      "inEvidence": "Moderate grade, with failure rates near 75 percent on two benchmarks.",
+      "standing": "match",
+      "explanation": "To reserve time is to plan for the expected case. The setup says that the test results are not known.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "benchmark",
+    "basis": "'WebGen-Bench with Bolt.diy on DeepSeek-R1, and Web-Bench with 50 projects of 20 tasks each'."
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "Plans repair work and names no cause.",
+      "inEvidence": "Pass rates of agents and models.",
+      "severity": "none",
+      "explanation": "The answer rests on a rate of failure and not on a reason for it.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "Plans one week for one shop.",
+      "inEvidence": "An average pass rate across many test cases.",
+      "severity": "none",
+      "explanation": "The player reserves time under uncertainty, because the tests did not run yet. The shop is not declared broken.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "Repairs to 'the majority' of the features.",
+      "inEvidence": "'Failed most functional tests'.",
+      "severity": "none",
+      "explanation": "'Majority' has the strength of 'most' and does not say all.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "Does not explain why a feature fails.",
+      "inEvidence": "Aggregate benchmark scores.",
+      "severity": "none",
+      "explanation": "The question looks forward to repair work and gives no diagnosis.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "Speaks only of the leading agent in 2025.",
+      "inEvidence": "The best agent and model of 2025, on two benchmarks.",
+      "severity": "none",
+      "explanation": "If the best pairing fails most tests, the statement about the leading agent stays inside the result.",
+      "suggestedFix": ""
+    }
+  ]
+}

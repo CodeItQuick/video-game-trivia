@@ -1,0 +1,13 @@
+{
+  "questionKey": "T18jTFlkfuPe",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "Both objectives ask for a chat feature that supplies the words that the customer lacks. The reviewer makes the diagnosis before the choice explicit, and the question needs it too. The answers are features to choose, so practical application fits.",
+  "flags": [
+    {
+      "kind": "no-knowledge",
+      "explanation": "The setup puts \"Make the box on top wider\" beside \"Make the search field wider\", with the same model and a different result. The name of the part is the visible difference, and only one answer \"puts its name into the message\". A comparison of the two messages gives the answer.",
+      "suggestedFix": "Remove the message of the developer and its result, so that the player must know why a customer who cannot program gets the wrong edit."
+    }
+  ]
+}

@@ -1,0 +1,110 @@
+{
+  "questionKey": "7DPf08iIzJ0T",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A colleague wants a developer to look at the code of AI analyses and to leave every other kind of flaw to sales staff who were warned about AI errors. Is that division safe when no serious flaw may get through, and why?",
+  "inferredObjective": "The player knows that a warning does not make non-programmers reliable reviewers of AI analyses, also for flaws in data, method or conclusions.",
+  "givenInformation": [
+    "An AI tool writes code that analyzes sales data",
+    "Sales staff who cannot program check each analysis",
+    "The staff got a warning that the AI often errs",
+    "No serious flaw is acceptable in what the management receives",
+    "The colleague wants the developer to check only the code and the staff to find the rest"
+  ],
+  "explanationOnly": [
+    "The measured rate at which warned non-programmers miss serious flaws",
+    "Examples of flaws outside the code, such as a wrong data selection"
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "The proposal rests on the staff as the only guard for all flaws outside the code. People without analysis skills miss flaws in data and method even when warned, and the goal permits no serious miss.",
+  "confidence": 0.9,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    {
+      "text": "The goal is that serious flaws do not reach the management",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "Warned staff still overlook serious flaws in data, method or conclusions",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The flaws outside the code are only questions of sales knowledge, which the staff judge best",
+      "answer": "C",
+      "removedByText": true,
+      "resolvedBy": "The colleague gives the staff all other flaws, and the setup does not limit them to sales knowledge"
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "A wrong filter, a misleading comparison or an unsupported conclusion is not a code fault. The staff can overlook it, and then nobody else looks.",
+      "assumptions": [
+        "Such flaws occur and are hard to see without analysis skill"
+      ],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It names the gap that breaks the stated goal.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "A strong warning makes people suspicious, so they refuse good work and waste time.",
+      "assumptions": [
+        "Lost correct analyses are the main cost"
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "A rejected correct analysis brings no flaw to the management, so this reason does not bear on the goal.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "The staff know which numbers are plausible in their business, and the developer does not.",
+      "assumptions": [
+        "Business knowledge is enough to find all serious flaws outside the code"
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Business knowledge helps with implausible results, but a plausible result from a wrong method passes. The goal does not permit that.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "The staff know that the AI errs often, so they examine each analysis with care.",
+      "assumptions": [
+        "Care leads to detection"
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Attention does not supply the skill to recognize a flaw in the method.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "setup",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "\"No serious flaw must reach the management\" can literally mean that no flaw is obliged to reach them. The context makes the meaning clear.",
+      "recommendation": "Write \"Serious flaws must not reach the management\"."
+    },
+    {
+      "part": "setup",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "\"The other flaws\" has no example. A player must supply a flaw outside the code, such as a wrong data selection, to weigh answer A against answer C.",
+      "recommendation": "Add a short example of such a flaw to the words of the colleague."
+    }
+  ],
+  "verdict": "keep"
+}

@@ -1,0 +1,39 @@
+{
+  "questionKey": "T18jTFlkfuPe",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "The same model edits the wrong part after a vague message and the correct part after a message that names the part. Which feature removes the reason for the failure of the customer?",
+  "inferredObjective": "The player can diagnose that the user lacks the name of the interface part, and can choose a feature that supplies the reference.",
+  "givenInformation": [
+    "The customers cannot program",
+    "\"Make the box on top wider\" gives a wrong edit",
+    "\"Make the search field wider\" gives the correct edit",
+    "Both messages go to the same model"
+  ],
+  "explanationOnly": [
+    "Research on the vocabulary gap of non-programmers who prompt for interface changes",
+    "AI app builders that already offer a select-element mode"
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "The two messages differ in the name of the part only. A click supplies that name without any vocabulary from the customer.",
+  "confidence": 0.97,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "The unclear reference to the part caused the wrong edit", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The customer does not know the usual name of the part", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The cause is the model, which must guess the meaning of \"box on top\" better", "answer": "A", "removedByText": true, "resolvedBy": "The same model makes the correct edit when the part has a clear name" }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "A better model can infer from the layout which box the customer means.", "assumptions": ["The weakness is in the model and not in the message"], "contradictsScenario": true, "standing": "wrong", "reason": "The model succeeds with a clear name, and exact obedience to an ambiguous message does not settle which box is meant.", "resolvedBy": "" },
+    { "answer": "B", "argument": "More room invites the customer to describe the position and the look of the box.", "assumptions": ["The customer was short of space"], "contradictsScenario": true, "standing": "wrong", "reason": "The message that worked is just as short, so the length was not the limit.", "resolvedBy": "" },
+    { "answer": "C", "argument": "The customer points at the part, and the exact name reaches the model.", "assumptions": ["The parts on the screen can be linked to names in the app"], "contradictsScenario": false, "standing": "defensible", "reason": "It supplies exactly the item that separates the failed message from the successful one.", "resolvedBy": "" },
+    { "answer": "D", "argument": "The customer sees a wrong change early and can reject it.", "assumptions": ["Early detection counts as a repair of the cause"], "contradictsScenario": false, "standing": "wrong", "reason": "A preview shows the wrong edit but does not help the customer to name the correct part. The question asks for the cause.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [],
+  "verdict": "keep"
+}

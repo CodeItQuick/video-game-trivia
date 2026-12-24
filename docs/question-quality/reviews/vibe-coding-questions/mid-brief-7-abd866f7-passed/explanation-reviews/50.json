@@ -1,0 +1,15 @@
+{
+  "explanationKey": "XD+Mvvqay0Vy",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "a",
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"gave them speed and access, and also brought new barriers\" matches the reason in the marked answer.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It addresses the faster work, the explained code and the screen reader, which the player sees in the setup or the answers.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It names the barriers: intent that is hard to convey, output across views, and a flood of suggestions. These show why support stays necessary.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "\"So faster work does not show that the barriers are gone\" answers the player who took speed as proof of access.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "It draws the line itself: \"The advice to keep the support is practical advice, and the studies did not test it.\"", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It gives the year and the population, and says \"The studies were small task studies and interviews\".", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns to keep the support and to \"ask the programmers which barriers they meet\".", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "That generated code is text is general knowledge. The faster tasks and the plan of the manager are in the setup.", "suggestedFix": "" }
+  ]
+}

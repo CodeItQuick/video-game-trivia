@@ -1,0 +1,46 @@
+{
+  "questionKey": "+hFo8J5ssIf2",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A current model writes functions equally well from Chinese and English requests. What difference between the languages will a code model from 2024 show?",
+  "inferredObjective": "The player knows that older code models did worse with requests in languages other than English, and that newer models reduced this gap.",
+  "givenInformation": [
+    "The task is 200 short functions, requested once in each language",
+    "The measure is the correctness of the first answer",
+    "A current commercial model does about equally well in both languages",
+    "The same requests go to a code model from 2024"
+  ],
+  "explanationOnly": [],
+  "selectedAnswer": "D",
+  "selectedReason": "Older code models learned mostly from English instructions and comments, so they lost accuracy when the request was in Chinese.",
+  "confidence": 0.84,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    { "text": "Training data for code models was mainly English", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The code model from 2024 was not trained with much Chinese instruction data", "kind": "missing", "changesAnswer": true, "resolvedBy": "The training languages or the type of the 2024 model" }
+  ],
+  "otherReadings": [
+    { "reading": "The 2024 model is one of the strong bilingual code models of a Chinese developer, for which the languages can be about equal", "answer": "C", "removedByText": false, "resolvedBy": "State that the instructions in the training data of the model were mostly English" }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Several well-known code models of 2024 came from Chinese companies, so Chinese requests can have an advantage.", "assumptions": ["The model is tuned mainly on Chinese requests"], "contradictsScenario": false, "standing": "edge-case", "reason": "Even those models learned from much English code and documentation, so a lead for Chinese needs an unusual model.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Output is random, so a small gap between languages can change its sign between runs.", "assumptions": ["The true gap is close to zero"], "contradictsScenario": false, "standing": "wrong", "reason": "With 200 functions, a real language gap of an older model stays visible in most runs.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Short functions are easy, and bilingual code models already existed in 2024, so the result repeats.", "assumptions": ["The model had strong bilingual training"], "contradictsScenario": false, "standing": "edge-case", "reason": "It holds for a bilingual model. The scenario neither names nor excludes one, but the general pattern of older models favors English.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Code models of that period had mostly English instruction data, and tests with translated requests showed lower accuracy for Chinese.", "assumptions": ["The model is typical of its time"], "contradictsScenario": false, "standing": "defensible", "reason": "For a typical older code model, the language of the training data gives English the lead.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [
+    { "word": "better", "decidedBy": "The share of functions for which the first answer is correct", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "setup",
+      "category": "sufficient-information",
+      "severity": "major",
+      "explanation": "\"A code model from 2024\" covers models with mostly English training and strong bilingual models of Chinese developers. The result between Chinese and English depends on this, and the question asks for one definite result.",
+      "recommendation": "Add one fact about the training of the 2024 model, for example that its instruction data was mostly English."
+    }
+  ],
+  "verdict": "reword"
+}

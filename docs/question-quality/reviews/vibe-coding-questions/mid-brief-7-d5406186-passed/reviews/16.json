@@ -1,0 +1,78 @@
+{
+  "questionKey": "Gbya/M8qECK5",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A screenshot-to-code model got 70 percent of the parts right on static pages. Is 70 percent a sound forecast for menus, filters and pop-up windows, or is it too high or too low?",
+  "inferredObjective": "The player knows that a success rate on static layout does not carry over to interactive behavior, which models generate less reliably from screenshots.",
+  "givenInformation": [
+    "The model turns screenshots into code.",
+    "On pages with only text and images, seven of ten parts were correct.",
+    "The next pages have menus, filters and pop-up windows.",
+    "A colleague expects the same rate for the interactive parts to work."
+  ],
+  "explanationOnly": [
+    "The name and the scores of a benchmark that compares static and interactive page generation"
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "Interactive parts need state, events and hidden content that a still image does not show, so the rate from static parts is an optimistic estimate.",
+  "confidence": 0.93,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    {
+      "text": "Models that generate code from screenshots do worse on interaction than on static layout.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The measured pages had no interactive parts.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "The tool and its general code skill are unchanged, so the measured rate is the only evidence and a fair first estimate.",
+      "assumptions": ["Skill is equal across kinds of parts"],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "The test covered only static content, and behavior is a harder task for the same model.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "The menus and filters are visible in the image, so the model has input for them as it had for text.",
+      "assumptions": ["A visible control tells the model how it behaves"],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "A still image shows how a control looks and not what happens after a click.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "Working behavior needs correct appearance and correct logic, and the logic is not visible in the input. The rate falls.",
+      "assumptions": ["Interactive generation is less reliable than static generation"],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It is the only answer that accounts for the change from static to interactive parts in the known direction.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "Dropdowns and dialogs are among the most repeated patterns in public front-end code, so a model can produce them from memory.",
+      "assumptions": ["Common patterns are easier than plain text and images"],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Familiar patterns help, but they do not make behavior easier than text and image layout.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [],
+  "verdict": "keep"
+}

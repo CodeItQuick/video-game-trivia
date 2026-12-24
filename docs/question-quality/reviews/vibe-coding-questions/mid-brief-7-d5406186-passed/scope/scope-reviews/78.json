@@ -1,0 +1,100 @@
+{
+  "questionKey": "c6Yxskj82v6v",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Students in a first programming course who ask an AI model for help",
+      "inEvidence": "52 students who used an LLM teaching assistant and 20 introductory students with ChatGPT",
+      "standing": "match",
+      "explanation": "Both name beginners on a programming course, and the boundary covers 'students on course tasks'.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "The student asks for help with a fault, the code goes with the request, and a tool can improve the first request",
+      "inEvidence": "Debugging queries to an AI, written as brief zero-shot prompts that were rarely refined",
+      "standing": "match",
+      "explanation": "Debugging help is the studied situation. The tool and the attached code are scenario details that leave the missing description in place.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The typical first request lacks the result that the program must give",
+      "inEvidence": "Many debugging queries gave no description of the problem or the intended behavior",
+      "standing": "match",
+      "explanation": "The result that the program must give is the 'intended behavior' that the queries left out. The question asks which step fits the requests, not how much the answers improve.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Requests have too little context, so the step must add some",
+      "inEvidence": "Short requests with little context",
+      "standing": "match",
+      "explanation": "The answer adds the missing information. The option that cuts the request goes against the finding.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "Limited to a first programming course",
+      "inEvidence": "Course tasks, not builders of whole apps, in the GPT-3.5 era and in 2025",
+      "standing": "match",
+      "explanation": "The setup stays with course students and does not extend the result to app builders.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "The step fits what such students 'typically write'",
+      "inEvidence": "Novices 'mostly' send short requests, and 'many' queries lacked the description, with a moderate grade",
+      "standing": "match",
+      "explanation": "'Typically' has about the same strength as 'mostly'.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "observational",
+    "basis": "'More than 2,500 queries from 52 students' over a semester, and a 'lab study of 20 introductory students' with no assigned conditions named"
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "A step that fits the typical request",
+      "inEvidence": "A description of what the requests contain",
+      "severity": "none",
+      "explanation": "The question matches a step to a known gap and predicts no measured effect of it.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "Requests that 'such students typically write'",
+      "inEvidence": "A pattern across the queries of a group",
+      "severity": "none",
+      "explanation": "The question speaks of the group and not of one student.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "'typically'",
+      "inEvidence": "'mostly' and 'many'",
+      "severity": "none",
+      "explanation": "The wording leaves room for requests that do describe the intended result.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "No single failure is explained",
+      "inEvidence": "A corpus of student queries",
+      "severity": "none",
+      "explanation": "The tool is designed for all first requests, so no single case is diagnosed.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "Students and an unnamed AI model",
+      "inEvidence": "Students with an LLM teaching assistant and with ChatGPT",
+      "severity": "none",
+      "explanation": "The result about students is applied to students, and it concerns what they write, across two tools.",
+      "suggestedFix": ""
+    }
+  ]
+}

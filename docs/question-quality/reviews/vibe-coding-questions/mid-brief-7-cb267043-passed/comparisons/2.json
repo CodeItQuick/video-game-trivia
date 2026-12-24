@@ -1,0 +1,7 @@
+{
+  "questionKey": "ViLkym6APWLL",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "Both objectives ask how far a score from a tested base applies when the model extends its own app. The reviewer adds the mechanism of inherited errors, which is the reason in the marked answer. The player says what a shown score supports, so evidence interpretation fits.",
+  "flags": []
+}

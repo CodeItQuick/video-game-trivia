@@ -1,0 +1,100 @@
+{
+  "questionKey": "fRoGx/IjRgY4",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Students in a data analysis course.",
+      "inEvidence": "45 students, 36 non-major students who analyzed data, and 33 master's students in data analytics.",
+      "standing": "match",
+      "explanation": "Two of the three studies are about students who analyze data with an LLM.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "Students work in pairs with a language model, and the teacher chooses one student for each pair.",
+      "inEvidence": "Students worked with ChatGPT or another LLM. The boundary does not mention pairs.",
+      "standing": "match",
+      "explanation": "The pair is a detail of the scenario. The teacher still looks for one person who uses the model well, and the finding is about that person.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "Who \"is likely to use the model well\".",
+      "inEvidence": "Prompt quality, deliberate use and the highest scores.",
+      "standing": "match",
+      "explanation": "These three measures are what good use of the model means here.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Knowledge of how a model works points to good use, and general familiarity does not.",
+      "inEvidence": "\"General AI familiarity does not predict success with LLM tools, but knowing how the models work does\".",
+      "standing": "match",
+      "explanation": "The correct answer is knowledge of the mechanism. The wrong answers describe forms of familiarity or general literacy.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "A choice in a course, with no earlier results and one known fact for each student.",
+      "inEvidence": "Three small studies, one of them a preprint. Prompt skill is held in another claim.",
+      "standing": "match",
+      "explanation": "The setup excludes earlier results as a better predictor and stays with students, so the small samples do not mislead the choice.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "\"Likely to use the model well\" and \"fits this role best\".",
+      "inEvidence": "Moderate grade, \"predicted\".",
+      "standing": "match",
+      "explanation": "A best choice under a stated likelihood is no stronger than a prediction.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "mixed",
+    "basis": "\"knowledge of AI technology predicted prompt quality\" and \"a 2026 randomized pilot of 33 master's students\""
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The knowledge is used as a sign for the selection of a student.",
+      "inEvidence": "The knowledge \"predicted\" prompt quality.",
+      "severity": "none",
+      "explanation": "The question does not say that a lesson about models will improve the results.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "The teacher wants a student \"who is likely to\" do well.",
+      "inEvidence": "Associations across small groups of students.",
+      "severity": "none",
+      "explanation": "The question asks for the most likely fit and does not promise the success of one student.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "\"Likely\" and \"best\".",
+      "inEvidence": "A predictive relation.",
+      "severity": "none",
+      "explanation": "The probability stays visible in the words of the setup.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "No failed task is explained.",
+      "inEvidence": "No benchmark difference is used.",
+      "severity": "none",
+      "explanation": "The question looks forward to a choice and not back at a failure.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "Students in a course on data analysis.",
+      "inEvidence": "Students, mostly on data analysis tasks.",
+      "severity": "none",
+      "explanation": "The finding about students is applied to students and not to professionals.",
+      "suggestedFix": ""
+    }
+  ]
+}

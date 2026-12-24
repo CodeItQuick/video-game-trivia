@@ -1,0 +1,13 @@
+{
+  "questionKey": "Dm8lruzGI5i6",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "Both objectives use the link between knowledge and prompt quality for an estimate and reject a causal reading. The setup shows a result and the player says what it supports, so evidence-interpretation fits.",
+  "flags": [
+    {
+      "kind": "no-knowledge",
+      "explanation": "The reviewer marked the question as answerable without knowledge. The question asks for the plan that \"rests only on what this result shows\". Two answers say \"improve\" or \"improves\", and one uses \"who uses AI most often\", which the setup did not measure. General reasoning about a link and a cause then leaves only the knowledge test.",
+      "suggestedFix": "Remove \"only\" and the cue \"what this result shows\" from the question, and ask which plan the result supports best, so that the player must notice the causal step without a prompt."
+    }
+  ]
+}

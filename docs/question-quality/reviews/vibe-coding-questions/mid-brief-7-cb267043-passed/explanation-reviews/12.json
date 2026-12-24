@@ -1,0 +1,15 @@
+{
+  "explanationKey": "qHmMPwB9vH2+",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "b",
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"A request for a fix right after each error is this pattern\" ties the marked student to the reactive use that the studies found in struggling students.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "Each displayed student appears: the fix after each error, the \"notes before the first prompt\", the \"changed plan\" and the \"request for an explanation\". The other groups of students are research samples.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It gives the reason that \"the struggling students used the assistant reactively, to get answers\" and then connects the habit of the marked student to that finding.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "Twenty minutes of notes can look like a slow start. The explanation says that high-resilience students \"planned significantly more\", so notes before the first prompt are typical of students who do well.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The findings name their studies and agree with the evidence. The applications to the four students follow with \"So notes before the first prompt\" and \"So a request for an explanation\", which mark them as conclusions.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It gives the 21 novices with tools of 2023, the 50 senior students in 2025 and the 52 eighth graders in 2026. It also says that the studies \"show a link and not a cause\".", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns which habit to look for in a person who struggles with an assistant, and that this habit misleads because \"it looks fast\". Planning is shown as the good sign.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup asks for the way of work typical of struggling students, and the answers describe each way of work. The explanation adds findings and no new fact about the four students.", "suggestedFix": "" }
+  ]
+}

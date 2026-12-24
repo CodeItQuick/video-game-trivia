@@ -1,0 +1,15 @@
+{
+  "explanationKey": "jXyElpPloUL8",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "a",
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"A restart clears the memory\" supports the answer that each cycle begins with a service that just started.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It refers to the restart, the two days of cycles, unreached lines, repeated requests and checks of replies, all visible to the player.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "Memory growth needs a long run to appear, and the restart removes the growth before it can show.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "It grants that unreached lines \"can hide other faults\", then says that the restart \"also clears growth in the lines that do run\", so coverage is not the main cause.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The memory growth over 48 to 50 hours is attributed to the studies and limited to \"most combinations\". The effect of a restart is stated as technical knowledge, not as a result.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It gives the years and the load, and says that services that people wrote showed the same pattern. That stops the wrong conclusion that only generated code ages.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "It gives an action: \"Run the service under steady load without a restart and record its memory\".", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup states the restart in each cycle and the two days. \"Short cycles\" is a mild description of the repeated cycle, and the answer does not depend on an exact length.", "suggestedFix": "" }
+  ]
+}

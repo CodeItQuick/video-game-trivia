@@ -1,0 +1,100 @@
+{
+  "questionKey": "pm49Fzdl2N1h",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Student teams that build products with generative AI.",
+      "inEvidence": "Student hackathon teams, team experiments with 47 students and ten design teams of 40 students.",
+      "standing": "match",
+      "explanation": "The question says \"such student teams\", so it keeps the group that the boundary gives.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "A four-week hackathon with teams of different programming skill and free AI models.",
+      "inEvidence": "\"A four-week student hackathon in 2025\", with technical expertise and access to AI as the compared factors.",
+      "standing": "match",
+      "explanation": "The event and its length are the same, and the setup includes both compared factors.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "What decides the results of the teams.",
+      "inEvidence": "\"hackathon success depended on team structure and communication\".",
+      "standing": "match",
+      "explanation": "Team roles are a part of team structure, and communication is named directly.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Teamwork decides more than programming skill or the AI model.",
+      "inEvidence": "How the team works decides the result \"more than technical expertise or access to AI\".",
+      "standing": "match",
+      "explanation": "The order of the factors is the same, and the wrong answers use the weaker factors.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The case is about teams, and the workshop itself has no stated effect.",
+      "inEvidence": "\"Teams, not solo builders\". The claim does not report a test of a workshop.",
+      "standing": "match",
+      "explanation": "The question asks which support \"addresses\" the deciding factor. It does not say that a workshop was tested or that it raises the results.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "\"what tends to decide the results\".",
+      "inEvidence": "Moderate grade from small student studies.",
+      "standing": "match",
+      "explanation": "\"Tends to\" is weaker than the \"decides\" of the claim, so the question is not too sure.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "mixed",
+    "basis": "\"A four-week student hackathon\" and \"ten design teams\" were observed, and the 2026 study had \"team experiments of 47 students\""
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "Teamwork tends to decide the results, and a workshop addresses it.",
+      "inEvidence": "Success \"depended on\" team structure, and strong teamwork \"beat AI access in team experiments\".",
+      "severity": "none",
+      "explanation": "The causal words are not stronger than the words of the claim, a part of which rests on experiments. No gain from the workshop is predicted.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "The support is for every team, and no result is given for one team.",
+      "inEvidence": "Results across teams.",
+      "severity": "none",
+      "explanation": "The question refers to \"such student teams\" as a group.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "\"tends to decide\".",
+      "inEvidence": "Teamwork decided the result more than the other factors.",
+      "severity": "none",
+      "explanation": "The wording states a tendency and not a rule without exceptions.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The hackathon is in the future, and nothing failed.",
+      "inEvidence": "Studies of teams, not a benchmark.",
+      "severity": "none",
+      "explanation": "The question selects a support and does not explain a failure.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "Student teams at a hackathon.",
+      "inEvidence": "Student teams at a hackathon and in experiments.",
+      "severity": "none",
+      "explanation": "The result is not carried over to professional teams or solo builders.",
+      "suggestedFix": ""
+    }
+  ]
+}

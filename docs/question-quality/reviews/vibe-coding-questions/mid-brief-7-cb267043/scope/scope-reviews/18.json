@@ -1,0 +1,100 @@
+{
+  "questionKey": "zxQF7saZ9iz6",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "People in a company with 'the habits that are common among vibe coders'.",
+      "inEvidence": "Vibe coders in 101 practitioner sources, students on Replit and hackathon participants.",
+      "standing": "match",
+      "explanation": "The setup gives these builders the common habits directly, so the finding applies to them.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "Builders make calculators from prompts and get one check before a release.",
+      "inEvidence": "Vibe coders build software and verify it mostly when they run the app.",
+      "standing": "match",
+      "explanation": "A cost calculator is one example of a vibe-coded app, and the check before the release is a use of the finding.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The step that fits the habits and also finds a wrong total that looks normal.",
+      "inEvidence": "Which checks vibe coders do or skip. The claim does not measure which check finds a fault.",
+      "standing": "wider",
+      "explanation": "The claim rules out the step 'Read the code', because builders 'rarely analyze or edit the code'. But 'checks are delegated back to the AI' is one of the reported habits, so the step 'Ask the AI' fits the first condition. The key needs the fact that the AI can confirm a wrong total, and the claim does not give it.",
+      "suggestedFix": "Add to the setup: 'In an earlier test, the AI said that a wrong total was correct.'"
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Builders look at the result of the app and not at the code.",
+      "inEvidence": "They 'mostly verify by running the app' and 'rarely analyze or edit the code'.",
+      "standing": "match",
+      "explanation": "The key works on the output of the app, on the same side as the habit in the claim.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The habits are 'common among vibe coders'.",
+      "inEvidence": "Practitioner sources, students and one hackathon, with models not named.",
+      "standing": "match",
+      "explanation": "The setup assumes the habits for this company, so the player does not have to extend the sample to it.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "The habits are 'common'.",
+      "inEvidence": "Moderate grade, with 'mostly', 'often' and 'rarely'.",
+      "standing": "match",
+      "explanation": "'Common' has about the same strength as the words of the claim.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "observational",
+    "basis": "'A 2025 grey literature review of 101 practitioner sources, a 2025 Replit think-aloud study with students, and a 2025 hackathon observing limited engagement'."
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The step must find a wrong total.",
+      "inEvidence": "A description of habits with no tested cause.",
+      "severity": "none",
+      "explanation": "The question does not say that a habit causes wrong totals. That a hand result shows a wrong total follows from the comparison itself.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "These builders have the common habits.",
+      "inEvidence": "Habits of vibe coders as a group.",
+      "severity": "none",
+      "explanation": "The setup states the habits as a given fact of the story and does not derive them from the group result.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "Habits that are 'common'.",
+      "inEvidence": "Checks are 'often skipped' and code is 'rarely' analyzed.",
+      "severity": "none",
+      "explanation": "The question keeps the frequency and does not turn it into a rule without exceptions.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The wrong total is a risk and not a failure to explain.",
+      "inEvidence": "No benchmark or corpus difference is used.",
+      "severity": "none",
+      "explanation": "The player adds a check and does not say why an AI made an error.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "Builders in a company.",
+      "inEvidence": "Practitioner sources as well as students and hackathon participants.",
+      "severity": "none",
+      "explanation": "The review of practitioner sources reaches past students, and the setup gives the habits to these builders.",
+      "suggestedFix": ""
+    }
+  ]
+}

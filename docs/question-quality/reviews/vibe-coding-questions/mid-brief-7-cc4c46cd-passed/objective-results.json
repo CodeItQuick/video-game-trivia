@@ -1,0 +1,80 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "mid.ts",
+  "withoutIntent": [],
+  "results": [
+    {
+      "position": 21,
+      "questionKey": "7Jk3vzcNLWCu",
+      "sameConcept": true,
+      "reason": "Both objectives ask the player to separate a failed check, which rules a query out, from a passed check on a small sample, which leaves the query open. The text tests this with query A and query B. The written type fits, because the player says what a check on known data does and does not show; evidence-interpretation also fits.",
+      "flags": [
+        {
+          "kind": "no-knowledge",
+          "explanation": "The blind reviewer marked the question as answerable without knowledge. The setup says that the manager writes \"the correct list\" and that query A \"returns a different list\", so general logic gives \"Query A is wrong\". Caution about ten orders then gives \"query B needs a check on other orders\".",
+          "suggestedFix": "Name in the setup what the ten orders contain, such as only orders with one payment, and let the answers name the kind of order on which query B can still be wrong. The player then needs the knowledge that a query can be right for some rows and wrong for others."
+        }
+      ]
+    },
+    {
+      "position": 66,
+      "questionKey": "7USWPKooW0vF",
+      "sameConcept": true,
+      "reason": "Both objectives say that the effect of the request language depends on the model, and that an older code model does better with English. The blind objective states the knowledge and the written one states the choice that uses it. The player chooses an action for a team, so practical-application fits. The answer needs the direction of the effect and no exact number, and it changes what the developers do.",
+      "flags": []
+    },
+    {
+      "position": 68,
+      "questionKey": "swe5hd+L2Xhe",
+      "sameConcept": true,
+      "reason": "Both objectives trace parts that do not fit together to shared decisions that the members did not agree on. The blind version states it as a need before the build, and the written version as the cause after it, which is one concept. The four answers are causes of a symptom, so diagnosis fits.",
+      "flags": [
+        {
+          "kind": "no-knowledge",
+          "explanation": "The blind reviewer marked the question as answerable without knowledge. \"The parts store the same customer in two different ways\" almost says that the members did not agree, and \"Teams with the same AI tools and less programming experience delivered products that fit together\" removes two wrong answers by reading alone.",
+          "suggestedFix": "Replace the sentence about the two ways to store a customer with a symptom that the player must interpret, such as a customer saved in one part that the other part cannot find, while the tests of each part pass."
+        }
+      ]
+    },
+    {
+      "position": 72,
+      "questionKey": "BF8WLhBbh3ew",
+      "sameConcept": true,
+      "reason": "Both objectives separate faulty code from missing packages as the reason for a failed start on a clean machine. The text asks for the number that tells the two apart, which is how the player shows that the failed starts alone prove no faulty code. The player judges what a shown result supports, so evidence-interpretation fits. The player must know that a clean machine can lack a package that a laptop has, and the setup does not say this.",
+      "flags": []
+    },
+    {
+      "position": 75,
+      "questionKey": "SCtFKGMA6ErL",
+      "sameConcept": true,
+      "reason": "Both objectives concern a view that lets people without SQL knowledge check the logic of a generated query. The blind objective gives the principle, and the written one asks for the choice that follows from it. The answers are additions to a screen under a stated limit of the users, so practical-application fits.",
+      "flags": [
+        {
+          "kind": "no-knowledge",
+          "explanation": "The blind reviewer marked the question as answerable without knowledge. The setup says that the analysts \"do not know SQL\" and miss queries that \"filter or combine the data in a wrong way\". Only one answer has \"plain words\" and \"query steps\", so a match of the need with the words gives the key.",
+          "suggestedFix": "Remove the diagnosis \"that filter or combine the data in a wrong way\" from the setup and show one wrong result that looks normal, so that the player must find that the error is in the logic. Also make one wrong answer a plain-word text that does not show the logic, such as a summary of the result."
+        }
+      ]
+    },
+    {
+      "position": 90,
+      "questionKey": "M0UGXCjWspNM",
+      "sameConcept": true,
+      "reason": "Both objectives say that certainty about a check of AI-written code goes with trust in the tool and in oneself, and not with the strength of the check. The text sets trust against the kind of check and asks for the higher rating, so it tests exactly this. The player says what follows from stated conditions, so prediction fits. The player needs the direction of the link and no number, and it matters at work when a colleague reports that a check was good.",
+      "flags": []
+    },
+    {
+      "position": 98,
+      "questionKey": "zXkbX6Dni9iI",
+      "sameConcept": true,
+      "reason": "Both objectives judge the rule for explanations by the later skill in maintenance without AI, and not by the apps that the classes made. The blind objective is a wider statement of the same decision. The player advises a teacher to keep or drop a rule under a stated goal, so practical-application fits.",
+      "flags": [
+        {
+          "kind": "no-knowledge",
+          "explanation": "The blind reviewer marked the question as answerable without knowledge. The setup opens with the goal \"to maintain small apps without AI\", and only the key names \"skill in maintenance\". The equal apps in the setup also remove the answer about \"more reliable apps\", so a careful reader reaches the key by general reasoning.",
+          "suggestedFix": "Let a second answer also speak of maintenance without AI, such as a drop of the rule because the learners of both classes can learn maintenance from a working app. The player must then know that a builder can have a working app and not understand it."
+        }
+      ]
+    }
+  ]
+}

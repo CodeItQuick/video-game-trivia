@@ -1,0 +1,393 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "mid.ts",
+  "promptVersion": "evidence-scope-brief-2",
+  "withoutClaim": [],
+  "results": [
+    {
+      "position": 1,
+      "questionKey": "mokwsPuGfgVr",
+      "claimIds": [
+        "vibe_coding-13"
+      ],
+      "design": {
+        "kind": "benchmark",
+        "basis": "\"Four independent 2026 benchmarks: Vibe Code Bench with 16 frontier models, ViBench ... ProjDevBench with six agents, and RepoZero\""
+      },
+      "passes": false,
+      "flags": [
+        {
+          "aspect": "outcome",
+          "inQuestion": "Which acceptance check finds the most features that do not work: a person who completes each task, a start check, the tests of the model, or a code check by a second model.",
+          "inEvidence": "The share of held-out workflows that work, the share of fully correct apps, and the project-level acceptance rate.",
+          "standing": "different",
+          "explanation": "The claim measures how often the built apps work. It does not compare ways to find the faults. The missing fact is a result that shows that task completion by a person finds more broken features than the other three checks.",
+          "suggestedFix": "Ask what to expect of the delivered app, for example that some of its workflows do not work, or cite a claim that compares acceptance checks."
+        }
+      ],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 2,
+      "questionKey": "ypZdRhfHLLB1",
+      "claimIds": [
+        "vibe_coding-15"
+      ],
+      "design": {
+        "kind": "benchmark",
+        "basis": "\"ViBench, nine models including Claude Opus 4.6 and GPT-5.2, 105 artifacts, 2026\""
+      },
+      "passes": false,
+      "flags": [
+        {
+          "aspect": "certainty",
+          "inQuestion": "The next app \"contains errors that the model made in earlier steps\", stated as a fact about an app that does not exist yet.",
+          "inEvidence": "Grade moderate, with degradation in seven of nine models.",
+          "standing": "wider",
+          "explanation": "The word \"contains\" makes the errors certain. The claim shows a tendency across models, and not errors in each generated app.",
+          "suggestedFix": "Change the correct answer to \"It can contain errors that the model made in earlier steps\"."
+        }
+      ],
+      "overstated": [],
+      "notes": [
+        {
+          "kind": "likelihood",
+          "inQuestion": "The next app \"contains errors\".",
+          "inEvidence": "Seven of nine models degraded.",
+          "severity": "minor",
+          "explanation": "A frequent result is stated as a fact. The player still learns the correct lesson, which is not to expect the same success on self-generated code.",
+          "suggestedFix": "Use \"can contain errors\" in the correct answer."
+        }
+      ]
+    },
+    {
+      "position": 3,
+      "questionKey": "uHIQ42c64S+n",
+      "claimIds": [
+        "vibe_coding-14"
+      ],
+      "design": {
+        "kind": "observational",
+        "basis": "\"Correlational\" and \"a Pearson correlation of 0.72 against end-to-end accuracy\", calculated on the scores of Vibe Code Bench"
+      },
+      "passes": false,
+      "flags": [
+        {
+          "aspect": "certainty",
+          "inQuestion": "\"The strongest known sign\", so stronger than a plan, a second read of the specification and small files.",
+          "inEvidence": "One predictor with a correlation of 0.72, grade moderate. No value is given for another habit.",
+          "standing": "wider",
+          "explanation": "The superlative \"strongest known\" ranks the habit against others. The claim gives no other predictor to compare with, and it does not say that this one was the strongest.",
+          "suggestedFix": "Ask \"Which habit in the logs did research link to models whose apps work?\""
+        }
+      ],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 4,
+      "questionKey": "tcI6GEFP0f6S",
+      "claimIds": [
+        "vibe_coding-24"
+      ],
+      "design": {
+        "kind": "observational",
+        "basis": "\"13,305 interactions from 355 introductory students in 2025, and a 2025 framework analysis\""
+      },
+      "passes": false,
+      "flags": [
+        {
+          "aspect": "population",
+          "inQuestion": "\"You\", a person who can find a wrong comparison in a script of 300 lines and use a code editor.",
+          "inEvidence": "355 introductory students, and a framework analysis of vibe coding skills.",
+          "standing": "wider",
+          "explanation": "The interaction data come from beginners in a course. The question gives the lesson to any builder at work.",
+          "suggestedFix": "Say in the setup that the builder is a beginner in a programming course."
+        },
+        {
+          "aspect": "outcome",
+          "inQuestion": "The risk that a correction breaks another part of the script.",
+          "inEvidence": "How often and when builders change from prompts to manual edits, and how long those edits are.",
+          "standing": "different",
+          "explanation": "The claim describes what builders do. It measures no breakage after a manual edit or after a prompt. The missing fact is a comparison of new faults after each way of repair.",
+          "suggestedFix": "Ask which kind of manual edit builders make most in generated code, with the short repair of one line as the answer, or cite a claim about faults after regeneration."
+        },
+        {
+          "aspect": "direction",
+          "inQuestion": "A manual edit causes fewer new faults than a request to the tool.",
+          "inEvidence": "Harder tasks go together with more manual edits.",
+          "standing": "different",
+          "explanation": "The claim runs from the difficulty of a task to the choice of a manual edit. The question runs from the manual edit to a safer result, and the claim gives no such effect.",
+          "suggestedFix": "Ask about the choice that builders make, and not about the effect of that choice."
+        }
+      ],
+      "overstated": [],
+      "notes": [
+        {
+          "kind": "generalization",
+          "inQuestion": "A lesson about manual repair for any person who builds with an AI tool.",
+          "inEvidence": "Introductory students, plus a framework analysis that names the same decision as a core skill.",
+          "severity": "minor",
+          "explanation": "The data of students are applied to a wider group. The advice for a repair of one known line is the same for a player who knows the exact group.",
+          "suggestedFix": "Make the builder in the setup a beginner."
+        }
+      ]
+    },
+    {
+      "position": 5,
+      "questionKey": "1FD08rf+GL4A",
+      "claimIds": [
+        "vibe_coding-21"
+      ],
+      "design": {
+        "kind": "observational",
+        "basis": "\"A 2025 survey study of marketing and sales professionals\""
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 6,
+      "questionKey": "QMhui7P+ESyH",
+      "claimIds": [
+        "vibe_coding-12"
+      ],
+      "design": {
+        "kind": "benchmark",
+        "basis": "\"Six platforms, three domains and 18 evaluation cells in 2026\" and \"none scored above 60 percent on engineering quality\""
+      },
+      "passes": false,
+      "flags": [
+        {
+          "aspect": "outcome",
+          "inQuestion": "Which observation proves best that the backend works, with a new database row above three signs on the screen.",
+          "inEvidence": "The engineering quality of the apps, and the presence of absent or broken backends.",
+          "standing": "wider",
+          "explanation": "The claim supports the lesson that a good screen is weak evidence. It does not study which observation shows a backend that works, so the rank of the database row above a list that stays after a reload needs another fact.",
+          "suggestedFix": "Ask what the finished screens tell you about the backend, with the answer that they do not show that it works."
+        }
+      ],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 7,
+      "questionKey": "xrVvjpbHa2cJ",
+      "claimIds": [
+        "vibe_coding-29"
+      ],
+      "design": {
+        "kind": "experimental",
+        "basis": "\"20 experiments with 737 participants, 2026\""
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 9,
+      "questionKey": "8w0SmQfcPumE",
+      "claimIds": [
+        "vibe_coding-02"
+      ],
+      "design": {
+        "kind": "observational",
+        "basis": "\"A 2026 survey of 162 vibe coders, and a 2025 think-aloud study\""
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 11,
+      "questionKey": "7wiMSTNFKgRE",
+      "claimIds": [
+        "vibe_coding-68"
+      ],
+      "design": {
+        "kind": "mixed",
+        "basis": "\"A 2023 experiment with ChatGPT\", \"a 2024 quasi-experiment with 50 learners\" and \"a 2025 study of 36 non-major students\" in which expertise \"predicted success\""
+      },
+      "passes": false,
+      "flags": [
+        {
+          "aspect": "population",
+          "inQuestion": "Office staff without programming experience in a company.",
+          "inEvidence": "50 learners, 36 non-major students, and the participants of a 2023 experiment.",
+          "standing": "wider",
+          "explanation": "The absence of programming knowledge agrees, but the boundary names learners and students and no employees. The question uses the finding to select staff.",
+          "suggestedFix": "Make the applicants students without programming experience who apply for a course on building tools."
+        }
+      ],
+      "overstated": [],
+      "notes": [
+        {
+          "kind": "generalization",
+          "inQuestion": "Office staff and any AI chat model.",
+          "inEvidence": "Learners and students, with ChatGPT of 2023 and 2024 in two of the studies.",
+          "severity": "minor",
+          "explanation": "The result moves from students and one product to staff and all chat models. A player who knows the exact groups would still prefer the step list to the other three exercises.",
+          "suggestedFix": "Use students as the applicants, or say in the question that the evidence comes from studies of learners."
+        }
+      ]
+    },
+    {
+      "position": 43,
+      "questionKey": "HnMK603h+9hj",
+      "claimIds": [
+        "vibe_coding-50"
+      ],
+      "design": {
+        "kind": "mixed",
+        "basis": "\"A 2026 between-subjects experiment with 78 AI-native learners\", \"with a 2026 mixed-methods study\". The comparison in the question rests on the experiment."
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 44,
+      "questionKey": "jR6E5So1kz9Z",
+      "claimIds": [
+        "vibe_coding-52"
+      ],
+      "design": {
+        "kind": "observational",
+        "basis": "\"A 2026 experience report from one full-stack team on two systems, and the 2025 product team interviews\""
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 45,
+      "questionKey": "ulhE7n96P5nt",
+      "claimIds": [
+        "vibe_coding-103"
+      ],
+      "design": {
+        "kind": "observational",
+        "basis": "\"across 702 issues in four studies\" and \"four studies of seven mobile UI types\": the text describes a count of issues in generated screens and names no assigned conditions."
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 49,
+      "questionKey": "1TvDXqbzhO0m",
+      "claimIds": [
+        "vibe_coding-40"
+      ],
+      "design": {
+        "kind": "observational",
+        "basis": "\"One 2026 dataset of almost 18,000 open-source sessions\" of \"Real coding agent use\""
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 50,
+      "questionKey": "mlOK7Ri+2hon",
+      "claimIds": [
+        "vibe_coding-93"
+      ],
+      "design": {
+        "kind": "observational",
+        "basis": "\"A 2025 task study\", \"a two-week 2025 study of 16 screen reader programmers\" and \"39 interviews\". The text names no assigned conditions."
+      },
+      "passes": false,
+      "flags": [
+        {
+          "aspect": "outcome",
+          "inQuestion": "Of four barriers, invented functions are the hardest to see in the minutes, and they stay in the code.",
+          "inEvidence": "The barriers exist, and these programmers are \"more exposed to hallucinations than sighted colleagues\".",
+          "standing": "wider",
+          "explanation": "The claim lists the barriers but does not compare their effect on task time. It also does not say that hallucinations stay in finished code. The missing fact is that interruptions, scattered output and repeated requests add minutes, while an unnoticed invention does not.",
+          "suggestedFix": "Add to the setup: \"Interruptions, searches and repeated requests all add minutes.\" The ranking then follows from the setup and not from the research."
+        }
+      ],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 51,
+      "questionKey": "0S371AodhXsD",
+      "claimIds": [
+        "vibe_coding-18"
+      ],
+      "design": {
+        "kind": "benchmark",
+        "basis": "\"80 greenfield and 20 feature tasks across eight web frameworks\", with \"assertion pass rates\""
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 53,
+      "questionKey": "KEC2x7HPLhfD",
+      "claimIds": [
+        "vibe_coding-97"
+      ],
+      "design": {
+        "kind": "benchmark",
+        "basis": "\"Spec2Game, 14 LLMs and 3,330 generated projects\", \"GameXpert-Bench, 97 games across 11 genres\" and \"Boardwalk\""
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 54,
+      "questionKey": "jCd5+2obvv/n",
+      "claimIds": [
+        "vibe_coding-99"
+      ],
+      "design": {
+        "kind": "benchmark",
+        "basis": "\"WorkstreamBench, 18 agents on end-to-end finance spreadsheet tasks\", \"GPT models on small problem statements and the Wall task\" and \"ChatGPT on spreadsheet modeling assessments\""
+      },
+      "passes": false,
+      "flags": [
+        {
+          "aspect": "conditions",
+          "inQuestion": "A loan sheet in which interest leads to profit and profit leads to tax.",
+          "inEvidence": "The result degrades \"once the model chains more than a few calculations\".",
+          "standing": "wider",
+          "explanation": "The answer shows a chain of only three values. The claim places the loss after \"more than a few\", so the case is not clearly past that point. A player can learn that a very short chain is already a risk.",
+          "suggestedFix": "Make the chain longer in the correct answer: \"A loan sheet that chains interest, profit, tax, cash and the next loan balance\"."
+        }
+      ],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 55,
+      "questionKey": "u55mKngERMpk",
+      "claimIds": [
+        "vibe_coding-71"
+      ],
+      "design": {
+        "kind": "mixed",
+        "basis": "\"Four small within-subjects studies from 2023 to 2025\" and \"a 2025 survey\""
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    }
+  ]
+}

@@ -1,0 +1,100 @@
+{
+  "questionKey": "DeOKoHiO+P7O",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Students in a first programming course",
+      "inEvidence": "120 beginning coders and more than 900 CS1 students",
+      "standing": "match",
+      "explanation": "A first programming course is CS1, and the boundary says \"Programming students\".",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "They describe programs that they already wrote by hand, and a model writes the code",
+      "inEvidence": "They describe \"a program that they could write\", at their own skill level",
+      "standing": "match",
+      "explanation": "The programs written by hand show that the students have the skill, which is the studied condition.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The most common fault in the prompts",
+      "inEvidence": "\"the most common failure ... was leaving out key details\"",
+      "standing": "match",
+      "explanation": "Both ask which fault occurs most often.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Prompts leave out details, and the programs are wrong",
+      "inEvidence": "Missing key details are the most common failure",
+      "standing": "match",
+      "explanation": "The answer names the same fault as the claim.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "Students, with no statement about people who cannot program",
+      "inEvidence": "\"Programming students, not non-programmers\"",
+      "standing": "match",
+      "explanation": "The setup stays with students who can write the programs, so it keeps the main limit.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "\"most likely choose\"",
+      "inEvidence": "Moderate grade, a count over more than 900 students",
+      "standing": "match",
+      "explanation": "The question asks for a probable choice and not for a sure one.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "mixed",
+    "basis": "\"A 2024 controlled study with a code model of 2023 on 48 problems, and a 2026 course with GPT-4o mini\""
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The prompt fault goes with wrong programs",
+      "inEvidence": "The claim calls the missing details a failure of the prompts",
+      "severity": "none",
+      "explanation": "The question asks which fault is most common and predicts no effect of the lesson.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "The most likely fault in one class",
+      "inEvidence": "The most common failure over more than 900 students",
+      "severity": "none",
+      "explanation": "\"Most likely\" applies the group result to a class as a probability.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "\"Many of these programs were wrong\" and \"most common fault\"",
+      "inEvidence": "Students struggled, and one failure was the most common",
+      "severity": "none",
+      "explanation": "The wording gives frequency and not a rule for each prompt.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The common fault over many prompts",
+      "inEvidence": "The common failure over many prompts",
+      "severity": "none",
+      "explanation": "The question does not explain one failed program.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "Students of a first course with an AI model",
+      "inEvidence": "Students of a first course, with two models",
+      "severity": "none",
+      "explanation": "The result about students is applied to students only.",
+      "suggestedFix": ""
+    }
+  ]
+}

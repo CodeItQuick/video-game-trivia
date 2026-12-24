@@ -1,0 +1,285 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "mid.ts",
+  "seed": "1798122503214",
+  "questions": [
+    {
+      "position": 9,
+      "questionKey": "8w0SmQfcPumE",
+      "slots": {
+        "A": "c",
+        "B": "b",
+        "C": "a",
+        "D": "e"
+      },
+      "correct": "A",
+      "tags": [
+        "Builders & Skills",
+        "Experience"
+      ],
+      "intent": {
+        "learningObjective": "Distinguish a similar view of software quality from a similar ability to check the software.",
+        "assessmentType": "conceptual-understanding",
+        "intendedAudience": "a developer with some experience of AI tools",
+        "requiredKnowledge": [
+          "what vibe coding is"
+        ],
+        "essentialContext": [
+          "one builder is a professional and one cannot code",
+          "both describe their tools in similar words",
+          "the review plan follows from these words"
+        ],
+        "misconceptionTested": "a builder who describes the weaknesses of a tool like a professional also checked it like a professional",
+        "evidenceClaimIds": [
+          "vibe_coding-02"
+        ],
+        "distractors": [
+          {
+            "optionId": "a",
+            "misconception": "Professionals and non-coders see the quality of vibe-coded software differently.",
+            "whyPlausible": "Professionals work with quality rules each day, so a higher standard seems natural.",
+            "whyIncorrect": "The groups saw the quality in a similar way, and the two descriptions agree with that.",
+            "isInvented": true
+          },
+          {
+            "optionId": "b",
+            "misconception": "The main difference between the builders is their trust in the AI.",
+            "whyPlausible": "A person who cannot read code has to rely more on the tool.",
+            "whyIncorrect": "Both name similar weaknesses, so their words show no gap in trust. The gap is in the means to check.",
+            "isInvented": true
+          },
+          {
+            "optionId": "e",
+            "misconception": "A builder without experience hides the problems of the tool.",
+            "whyPlausible": "People do sometimes avoid a report about faults in their own work.",
+            "whyIncorrect": "Both speak about weaknesses. A person cannot report a fault that the person did not find.",
+            "isInvented": true
+          }
+        ]
+      }
+    },
+    {
+      "position": 44,
+      "questionKey": "jR6E5So1kz9Z",
+      "slots": {
+        "A": "e",
+        "B": "b",
+        "C": "a",
+        "D": "c"
+      },
+      "correct": "D",
+      "tags": [
+        "Prototype to Production",
+        "Left-Out Constraints"
+      ],
+      "intent": {
+        "learningObjective": "Diagnose mixed customer data in a generated app as a constraint that the prompt never stated.",
+        "assessmentType": "diagnosis",
+        "intendedAudience": "a developer with some experience of AI tools",
+        "requiredKnowledge": [
+          "what a user session is",
+          "how a search reads from a shared database"
+        ],
+        "essentialContext": [
+          "the exact prompt",
+          "four companies share one database",
+          "each search shows all companies",
+          "each invoice names the correct company"
+        ],
+        "misconceptionTested": "a generated app that worked for one customer has a new defect when it fails for four customers",
+        "evidenceClaimIds": [
+          "vibe_coding-52"
+        ],
+        "distractors": [
+          {
+            "optionId": "a",
+            "misconception": "Data of another company on the screen means that the login confused the users.",
+            "whyPlausible": "A mixed-up session does show a user the data of another person.",
+            "whyIncorrect": "A wrong session shows one other company, and each search here shows all four.",
+            "isInvented": true
+          },
+          {
+            "optionId": "b",
+            "misconception": "A wrong result means that the AI tool did not follow the prompt.",
+            "whyPlausible": "AI tools do skip instructions, so developers often suspect this first.",
+            "whyIncorrect": "The prompt asks for a search of invoices and says nothing about companies, so the tool did what it says.",
+            "isInvented": true
+          },
+          {
+            "optionId": "e",
+            "misconception": "Invoices appear for the wrong users because the app stored them incorrectly.",
+            "whyPlausible": "A wrong company on a saved invoice also puts it in the wrong list.",
+            "whyIncorrect": "Each invoice names the correct company, so the fault is in what the search returns.",
+            "isInvented": true
+          }
+        ]
+      }
+    },
+    {
+      "position": 49,
+      "questionKey": "1TvDXqbzhO0m",
+      "slots": {
+        "A": "c",
+        "B": "b",
+        "C": "e",
+        "D": "a"
+      },
+      "correct": "A",
+      "tags": [
+        "Builders & Skills",
+        "Code Authorship"
+      ],
+      "intent": {
+        "learningObjective": "Distinguish who wrote the committed code of an agent session from how much the agent helped.",
+        "assessmentType": "conceptual-understanding",
+        "intendedAudience": "a developer with some experience of AI tools",
+        "requiredKnowledge": [
+          "what committed code is",
+          "what a coding agent can do in a session"
+        ],
+        "essentialContext": [
+          "the dataset records who wrote the committed code",
+          "the person wrote all of it in this group"
+        ],
+        "misconceptionTested": "an agent that wrote no committed code gave no help",
+        "evidenceClaimIds": [
+          "vibe_coding-40"
+        ],
+        "distractors": [
+          {
+            "optionId": "a",
+            "misconception": "The person who reviews and commits the code counts as its writer.",
+            "whyPlausible": "The commit in the project history can carry the name of the person.",
+            "whyIncorrect": "The dataset records who wrote the code, and here the agent wrote it.",
+            "isInvented": true
+          },
+          {
+            "optionId": "b",
+            "misconception": "Code that a person corrected counts as code of the person.",
+            "whyPlausible": "The person changed the code last and takes responsibility for it.",
+            "whyIncorrect": "The lines that the person kept came from the agent, so the person did not write all of the code.",
+            "isInvented": true
+          },
+          {
+            "optionId": "e",
+            "misconception": "The person who designs the solution counts as the writer of the code.",
+            "whyPlausible": "A detailed plan holds many of the decisions behind the code.",
+            "whyIncorrect": "A plan is not committed code, and the agent wrote the code.",
+            "isInvented": true
+          }
+        ]
+      }
+    },
+    {
+      "position": 51,
+      "questionKey": "0S371AodhXsD",
+      "slots": {
+        "A": "c",
+        "B": "e",
+        "C": "a",
+        "D": "b"
+      },
+      "correct": "A",
+      "tags": [
+        "Whole-App Generation",
+        "Root Cause"
+      ],
+      "intent": {
+        "learningObjective": "Diagnose the data layer as the most likely source of failures after structural rules were added to an agent-built backend.",
+        "assessmentType": "diagnosis",
+        "intendedAudience": "a developer with some experience of AI tools",
+        "requiredKnowledge": [
+          "what a backend route is",
+          "what a database query is"
+        ],
+        "essentialContext": [
+          "the API is the same as before",
+          "the new rules add layers, a database and an ORM",
+          "the backend starts and returns wrong content"
+        ],
+        "misconceptionTested": "an agent that gets more structural rules fails mostly at the architecture of the code",
+        "evidenceClaimIds": [
+          "vibe_coding-18"
+        ],
+        "distractors": [
+          {
+            "optionId": "a",
+            "misconception": "Failed API tests point first to the routes.",
+            "whyPlausible": "The tests call the routes, so the routes are the first code that a test reaches.",
+            "whyIncorrect": "The API did not change, and data-layer defects were the leading cause when rules accumulated.",
+            "isInvented": true
+          },
+          {
+            "optionId": "b",
+            "misconception": "Generated backends fail mostly on the checks of the input.",
+            "whyPlausible": "Developers often find weak validation in generated code.",
+            "whyIncorrect": "The new rules did not change the request fields, and the tests report wrong response content.",
+            "isInvented": true
+          },
+          {
+            "optionId": "e",
+            "misconception": "The rule on separate layers is the hardest one, so the agent fails there first.",
+            "whyPlausible": "The layers are new, and they spread the code over more files.",
+            "whyIncorrect": "The leading cause of the failures was the data layer, and not the connection of the layers.",
+            "isInvented": true
+          }
+        ]
+      }
+    },
+    {
+      "position": 55,
+      "questionKey": "u55mKngERMpk",
+      "slots": {
+        "A": "e",
+        "B": "a",
+        "C": "b",
+        "D": "c"
+      },
+      "correct": "D",
+      "tags": [
+        "Checking Unread Code",
+        "Measuring the Benefit"
+      ],
+      "intent": {
+        "learningObjective": "Choose a measurement that shows whether visible steps help the users of a product find mistakes in an AI data analysis.",
+        "assessmentType": "practical-application",
+        "intendedAudience": "a developer with some experience of AI tools",
+        "requiredKnowledge": [
+          "how a comparison of two groups works"
+        ],
+        "essentialContext": [
+          "the studies used research prototypes",
+          "the benefit was for people who check an analysis",
+          "two groups try the two displays"
+        ],
+        "misconceptionTested": "users who trust an analysis more, or approve it faster, also check it better",
+        "evidenceClaimIds": [
+          "vibe_coding-71"
+        ],
+        "distractors": [
+          {
+            "optionId": "a",
+            "misconception": "Visible steps are useful because they make the AI more accurate.",
+            "whyPlausible": "Models that work in steps do give better answers to some tasks.",
+            "whyIncorrect": "The benefit was in the check by a person, and this share measures only the AI.",
+            "isInvented": true
+          },
+          {
+            "optionId": "b",
+            "misconception": "Users who trust an analysis checked it well.",
+            "whyPlausible": "A clear display feels safer, and a survey is easy to do.",
+            "whyIncorrect": "A user can trust an analysis that contains a mistake, so trust does not show a better check.",
+            "isInvented": true
+          },
+          {
+            "optionId": "e",
+            "misconception": "A faster approval shows an easier and better check.",
+            "whyPlausible": "A display that is easier to read does save time.",
+            "whyIncorrect": "A user who misses each mistake also approves fast, so time alone does not show a better check.",
+            "isInvented": true
+          }
+        ]
+      }
+    }
+  ]
+}

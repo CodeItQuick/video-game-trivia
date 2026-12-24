@@ -1,0 +1,94 @@
+{
+  "questionKey": "q1YgJGy4/2JB",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Learners who had to explain AI changes and learners who accepted them freely must maintain their own apps without AI. Which group does better, and how many learners still fail?",
+  "inferredObjective": "The player knows that a duty to explain changes protects the ability to maintain code, and that it does not protect every learner.",
+  "givenInformation": [
+    "Both groups are learners who build the same small app with an AI coding tool.",
+    "Group 1 accepts changes freely.",
+    "Group 2 must explain each change before it accepts it.",
+    "The finished apps work equally well.",
+    "The maintenance task is short, is on the learner's own app, and has no AI tool."
+  ],
+  "explanationOnly": [
+    "The exact failure rates of both groups in an experiment."
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "An explanation forces understanding, so group 2 does better. Learners without AI still struggle often, and an explanation can be shallow, so I expect a considerable share of failures. That second part is an estimate.",
+  "confidence": 0.74,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    {
+      "text": "A duty to explain a change gives the learner a better understanding of the code.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The maintenance task is hard enough that a large minority of group 2 fails.",
+      "kind": "missing",
+      "changesAnswer": true,
+      "resolvedBy": "The difficulty of the task, its time limit and the experience of the learners, or a result of group 2 in the setup"
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The short task is an easy change to a small app that the learner explained step by step.",
+      "answer": "A",
+      "removedByText": false,
+      "resolvedBy": "A statement of how hard the task is for these learners"
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "Group 2 explained every change of a small app, and the task is short and on that same app. Most of its learners must manage it.",
+      "assumptions": ["The task is easy for a learner who understands the app"],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "The facts 'small app', 'short task' and 'explain each change' support a low failure rate, and no fact opposes it.",
+      "resolvedBy": "The difficulty of the task or the pass rate of group 2"
+    },
+    {
+      "answer": "B",
+      "argument": "Both groups let the AI write the code, and explanations can be superficial, so neither can work alone.",
+      "assumptions": ["The explanations bring no understanding"],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "An explanation of each change makes the learner process the code, and that usually gives a clear advantage.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "The explanations help, but to explain code is easier than to change it alone, so many learners still fail.",
+      "assumptions": ["The task is hard for a learner without AI"],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "The advantage of group 2 is sound, and a considerable failure rate is plausible for learners.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "The apps work equally well and are small, so each learner knows their own app well enough.",
+      "assumptions": ["A working app shows that its builder understands it"],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "The AI can make a working app for a learner who understands none of it.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "answers",
+      "category": "one-defensible-answer",
+      "severity": "blocker",
+      "explanation": "Answers A and C agree that 'Group 2 does clearly better' and differ only in the failure rate, 'only a few' against 'a large minority'. The setup does not say how hard the 'short maintenance task' is, so a player who knows the subject cannot tell which rate applies. The words 'small app' and 'short' even support A.",
+      "recommendation": "Add one fact to the setup that fixes how hard the task is for these learners, such as a pass rate of comparable learners. Or change the second half of A to a claim that is wrong at any difficulty, for example that the explanations protect every learner."
+    }
+  ],
+  "verdict": "reword"
+}

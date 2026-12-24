@@ -1,0 +1,13 @@
+{
+  "questionKey": "PScRC65inRXM",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "Both say that a correct total does not prove the groups, and that the joined rows need a check. The reviewer states the source table more clearly than the written objective, but the concept is the same. The player chooses a check, so practical application fits.",
+  "flags": [
+    {
+      "kind": "no-knowledge",
+      "explanation": "The reviewer marked the question as answerable without knowledge. The setup asks \"if each order counts in the correct group\", and only the marked answer names the \"customer table\", which is the one source of customer data. The others compare months, counts and a second run, so elimination gives the answer.",
+      "suggestedFix": "Change one wrong answer to a check that also uses the customer table but cannot show a wrong group, such as a comparison of the number of customers."
+    }
+  ]
+}

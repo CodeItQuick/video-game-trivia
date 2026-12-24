@@ -1,0 +1,43 @@
+{
+  "questionKey": "N9OLkH70Zb4v",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "The teacher assumes that the skill to write a small program includes the skill to describe it for a model. Which fact shows that this is not so?",
+  "inferredObjective": "The player knows that a precise description for a model is a separate skill, and that beginners omit details that they apply without thought in code.",
+  "givenInformation": [
+    "The students can write small programs without help.",
+    "In the test they describe such programs in a prompt, and a model writes the code.",
+    "The teacher plans no practice, because whoever can write the program can also describe it."
+  ],
+  "explanationOnly": [],
+  "selectedAnswer": "D",
+  "selectedReason": "If students who can write these programs still omit key details when they describe them, then the ability to write does not give the ability to describe.",
+  "confidence": 0.94,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "The students in answer D are students who can write the programs.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "A plain description is enough for a small program, so no terms from later courses are necessary.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The question calls each answer a fact, so the player accepts all four as true and asks only which one hits the reason. Then a lack of later terms also separates the skill to write from the skill to describe.", "answer": "B", "removedByText": false, "resolvedBy": "A form of answer B that does not attack the reason even when it is true, or a question that asks which statement is true and attacks the reason." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The test format harms the students, so the plan of the teacher is bad.", "assumptions": ["Loss of coding skill matters for the reason"], "contradictsScenario": false, "standing": "wrong", "reason": "It is about a later effect on coding skill and not about whether a coder can describe a program.", "resolvedBy": "" },
+    { "answer": "B", "argument": "If a prompt needs words that the students have not learned, they can write the program and still fail to describe it.", "assumptions": ["The statement is true, as the word \"fact\" suggests"], "contradictsScenario": false, "standing": "edge-case", "reason": "Taken as true it refutes the reason. In practice plain words and examples are enough for a small program, so the statement is not credible.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Students who cannot follow the code cannot repair their prompt.", "assumptions": ["The test asks the students to assess the generated code"], "contradictsScenario": false, "standing": "wrong", "reason": "It is about reading the output, while the reason is about the description that goes in.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Beginners forget to state input formats, return values or special cases, which they settle silently when they write the code themselves.", "assumptions": ["The omission changes what the model builds"], "contradictsScenario": false, "standing": "defensible", "reason": "It is true of beginners and it breaks the step from writing to describing.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "answer B",
+      "category": "one-defensible-answer",
+      "severity": "major",
+      "explanation": "The question asks \"Which fact\", so a player can accept each answer as true. If \"Prompts for small programs need terms from later courses\" is true, students can write a program and not be able to describe it, which refutes the teacher as directly as D does. B fails only because it is untrue, and the wording hides that truth is under test.",
+      "recommendation": "Change answer B so that it does not separate writing from describing even when it is true."
+    }
+  ],
+  "verdict": "reword"
+}

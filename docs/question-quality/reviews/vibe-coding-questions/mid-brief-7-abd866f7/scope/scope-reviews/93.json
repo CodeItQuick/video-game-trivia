@@ -1,0 +1,97 @@
+{
+  "questionKey": "J/i1JL7ltgst",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "A colleague who builds an app with an AI coding tool, compared with other builders.",
+      "inEvidence": "Builders in 7 live-streamed vibe coding sessions.",
+      "standing": "match",
+      "explanation": "The colleague is a builder in a recorded session, as in the study. \"Other builders\" is true of the streamers.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "A recorded session of prompts and waiting.",
+      "inEvidence": "Live-streamed sessions with 254 prompts.",
+      "standing": "match",
+      "explanation": "Both are observed sessions in which a person prompts a model and waits for it.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "A quarter of the time is waiting, and one third of the prompts repeat an earlier request.",
+      "inEvidence": "\"over 20 percent of session time waiting\" and \"nearly 40 percent of prompts repeated an earlier intent\" for some participants.",
+      "standing": "match",
+      "explanation": "The two shares are the two measures of the study, and the values are near the reported ones.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "The shares are not a sign of a problem that is special to this colleague.",
+      "inEvidence": "\"Much of a vibe coding session is waiting and repetition\".",
+      "standing": "match",
+      "explanation": "Both present waiting and repetition as part of such sessions.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "Similar shares \"occur\" in other sessions.",
+      "inEvidence": "\"Small sample\", and the high repetition is \"for some participants\".",
+      "standing": "match",
+      "explanation": "\"Occur\" needs only that some other builders have such shares. It does not say that most of them do.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "\"most likely tell you\".",
+      "inEvidence": "Moderate grade from one study.",
+      "standing": "match",
+      "explanation": "The question asks for the most probable reading, which fits evidence from one small study.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": { "kind": "observational", "basis": "\"One 2025 grounded-theory study of 7 live-streamed sessions and 254 prompts\"" },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The correct answer names no cause of the shares.",
+      "inEvidence": "Shares measured in sessions.",
+      "severity": "none",
+      "explanation": "The answers that blame the prompts or the model are the wrong ones.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "The shares of one session are given, and other sessions are the comparison.",
+      "inEvidence": "Shares across sessions and for some participants.",
+      "severity": "none",
+      "explanation": "The question does not derive the shares of the colleague from the study.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "Similar shares \"occur\".",
+      "inEvidence": "Over 20 percent waiting, and nearly 40 percent repetition for some.",
+      "severity": "none",
+      "explanation": "It does not say that each session has these shares.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "It gives no reason for a failure.",
+      "inEvidence": "No benchmark comparison.",
+      "severity": "none",
+      "explanation": "The correct answer keeps the player away from a diagnosis of the prompts or the model.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "Other builders, with no tool named.",
+      "inEvidence": "Tools that the streamers chose in 2025.",
+      "severity": "none",
+      "explanation": "The statement holds if some other builders show these shares, so it does not extend to all tools or all professionals.",
+      "suggestedFix": ""
+    }
+  ]
+}

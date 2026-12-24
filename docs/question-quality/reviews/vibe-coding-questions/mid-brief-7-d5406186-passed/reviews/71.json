@@ -1,0 +1,39 @@
+{
+  "questionKey": "z0wwRmrS5556",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "The same model gets the same API description twice, but one request gives a backend that fails many more behavior tests. What else in that request probably caused the failures?",
+  "inferredObjective": "The player knows that added structural requirements, such as layers and a prescribed database library, make a model fail more often on behavior.",
+  "givenInformation": [
+    "The model is the same mid-tier model",
+    "Both requests hold the same full API description",
+    "The same tests check the responses",
+    "Request A gives 90 percent and request B gives 60 percent"
+  ],
+  "explanationOnly": [],
+  "selectedAnswer": "A",
+  "selectedReason": "The API description is equal, so the difference is in the structural demands. Each prescribed layer, database and library is one more constraint to satisfy and one more place for a defect, such as a wrong query.",
+  "confidence": 0.85,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    { "text": "The tests look at responses and not at the structure of the code.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "More structural constraints lower the functional correctness of generated backends.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "Request A does not contain the property that the answer names.", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "Request B is the vague one, and a vague request gives worse code.", "answer": "C", "removedByText": true, "resolvedBy": "Both requests contain the same full API description, and the tests check only responses." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The model must keep the API correct and also obey an architecture and a specific library, where data access errors are common.", "assumptions": ["Extra constraints compete with correct behavior in a mid-tier model"], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only property that makes the task harder while the tested behavior stays the same.", "resolvedBy": "" },
+    { "answer": "B", "argument": "One large file is hard to maintain, and a model can lose the overview in it.", "assumptions": ["File layout changes the responses"], "contradictsScenario": false, "standing": "wrong", "reason": "For one generated backend, a single file is the simple case. It removes import and wiring errors.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Precise prompts usually give better results, so open decisions can lead to a poor design.", "assumptions": ["The open decisions affect the responses that the tests check"], "contradictsScenario": false, "standing": "wrong", "reason": "The behavior is fully described. Freedom in structure lets the model use the pattern that it knows best.", "resolvedBy": "" },
+    { "answer": "D", "argument": "A minimal framework gives less built-in validation, so the model must write more itself.", "assumptions": ["The missing built-in features cause most failures"], "contradictsScenario": false, "standing": "wrong", "reason": "Flask is very common in training data and has few conventions to break, so it is a weak cause for a gap of 30 points.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [
+    { "word": "best", "decidedBy": "Which property is most able to lower the pass rate on response tests when the API description is equal", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [],
+  "verdict": "keep"
+}

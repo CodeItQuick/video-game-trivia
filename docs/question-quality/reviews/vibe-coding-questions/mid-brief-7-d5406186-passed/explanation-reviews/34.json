@@ -1,0 +1,15 @@
+{
+  "explanationKey": "FQ9b2tAB9bFZ",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "a",
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"needs something that your laptop has and the project does not mention\" is the undeclared package or setting of the marked answer.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The code fault, the used port, the damaged file and the three new laptops are all displayed. The 300 projects are presented as a study.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It explains the difference between the machines, and adds that half of the failures in clean environments \"were missing dependencies and configuration\".", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A first-start fault is excluded with \"the same code also had a first start on your laptop\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The study sentences hold only the 68.3 percent and the half of failures. The diagnosis of the laptops uses \"most likely\" and reasons from the scenario.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "\"A 2026 study\", \"300 projects\" and \"three coding agents\" show one study with its scope. The rate for Java does not change this diagnosis.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "It ends with an action: \"compare the packages and settings of your laptop with the project files\" before a code change.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup says that the app runs on the first laptop and fails on each of three new ones. The first start on the builder laptop follows from that.", "suggestedFix": "" }
+  ]
+}

@@ -1,0 +1,63 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "mid.ts",
+  "seed": "1798123408240",
+  "questions": [
+    {
+      "position": 43,
+      "questionKey": "VFco3RS2LCYc",
+      "slots": {
+        "A": "e",
+        "B": "b",
+        "C": "c",
+        "D": "a"
+      },
+      "correct": "C",
+      "tags": [
+        "Prototype to Production",
+        "Free Writing"
+      ],
+      "intent": {
+        "learningObjective": "Interpret a working app as weak evidence that a learner who accepted AI changes freely can maintain it alone.",
+        "assessmentType": "evidence-interpretation",
+        "intendedAudience": "a developer with some experience of AI tools",
+        "requiredKnowledge": [
+          "what it means to accept a change from an AI coding tool",
+          "what maintenance of an app is"
+        ],
+        "essentialContext": [
+          "the learners accepted the changes freely",
+          "each app passes the tests",
+          "the later work happens without AI tools"
+        ],
+        "misconceptionTested": "a learner who built a working app with an AI tool can also make small changes to it alone",
+        "evidenceClaimIds": [
+          "vibe_coding-50"
+        ],
+        "distractors": [
+          {
+            "optionId": "a",
+            "misconception": "A working app shows that its builder can change it.",
+            "whyPlausible": "A person who wrote a working app by hand usually can change it.",
+            "whyIncorrect": "The AI wrote this code, and most learners who accepted code freely failed a maintenance task alone.",
+            "isInvented": true
+          },
+          {
+            "optionId": "b",
+            "misconception": "A learner picks up the code from the prompts and the results.",
+            "whyPlausible": "The learner decides what the app does and sees each step of the build.",
+            "whyIncorrect": "Learners who accepted changes freely guided the AI too, and most of them failed without it.",
+            "isInvented": true
+          },
+          {
+            "optionId": "e",
+            "misconception": "Code that a learner accepts without an explanation is worse code.",
+            "whyPlausible": "An explanation of each change looks like a review, and a review can find faults.",
+            "whyIncorrect": "The code of the free group worked as well as other code, and the gap was in the skill of the learner.",
+            "isInvented": true
+          }
+        ]
+      }
+    }
+  ]
+}

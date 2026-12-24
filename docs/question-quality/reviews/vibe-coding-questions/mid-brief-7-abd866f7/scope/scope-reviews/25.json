@@ -1,0 +1,100 @@
+{
+  "questionKey": "bKTNfFTLbr6T",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "People with no web experience who try an AI site generator",
+      "inEvidence": "Twelve novices with Wix ADI",
+      "standing": "match",
+      "explanation": "\"No web experience\" describes novices, and the site generator is the same type of tool.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "A start wizard, then two tasks that adapt the site more and more",
+      "inEvidence": "Onboarding, then work that \"moves to customization\"",
+      "standing": "match",
+      "explanation": "The wizard is the onboarding, and tasks that go further in adaptation are the move to customization.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "How many people complete each step",
+      "inEvidence": "Task completion",
+      "standing": "match",
+      "explanation": "Both use completed work as the measure.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Completion goes down from the wizard to the second task",
+      "inEvidence": "Novices finish onboarding, then completion \"fell to 67 and then 33 percent\"",
+      "standing": "match",
+      "explanation": "The order most, fewer, fewest is the order of the measured figures.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "No sample size or product name",
+      "inEvidence": "Twelve novices, one product, 2025",
+      "standing": "match",
+      "explanation": "The question asks only for the order of the steps and gives no percentage, so the small sample does not change the answer.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "\"Which pattern ... do you expect\"",
+      "inEvidence": "Moderate grade, with a second study that found users blocked past prototyping",
+      "standing": "match",
+      "explanation": "An expected pattern is a fair strength for a moderate finding.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "observational",
+    "basis": "\"Twelve novices with Wix ADI and eye tracking\" and a \"mixed-methods study\", with no assigned conditions named"
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "A pattern over three steps, with no cause named",
+      "inEvidence": "Completion fell as the work moved to customization",
+      "severity": "none",
+      "explanation": "The question asks for a pattern and does not explain it.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "\"Most\", \"fewer\" and \"fewest\" of a group",
+      "inEvidence": "Completion rates of a group",
+      "severity": "none",
+      "explanation": "The answer stays at the level of the group.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "The pattern that you expect",
+      "inEvidence": "67 and then 33 percent",
+      "severity": "none",
+      "explanation": "The question asks for an expectation, and the answer is the pattern that was measured.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "No failure is explained",
+      "inEvidence": "No benchmark is used",
+      "severity": "none",
+      "explanation": "The question gives no reason why a person failed a task.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "\"an AI site generator\"",
+      "inEvidence": "The completion rates come from Wix ADI only",
+      "severity": "minor",
+      "explanation": "One product stands for the type. The setup keeps the wizard and the novices, so a player expects the same drop as with the exact finding.",
+      "suggestedFix": "Write \"try an AI site generator such as Wix ADI\"."
+    }
+  ]
+}

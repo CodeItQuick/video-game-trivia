@@ -1,0 +1,100 @@
+{
+  "questionKey": "YyO+/UwGi3aB",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "People in a company who build calculators from prompts and 'work like most people who build apps in this way'.",
+      "inEvidence": "Vibe coders in 101 practitioner sources, a study with students and a hackathon.",
+      "standing": "match",
+      "explanation": "The setup ties the builders to the general group of vibe coders, and the practitioner sources cover people outside a classroom.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "Builders make a small app from prompts, and a warning can appear in one place.",
+      "inEvidence": "Builders make apps from prompts and check them by running them.",
+      "standing": "match",
+      "explanation": "The warning is an added detail. The builders still work in the studied way, so their habit still applies.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The place where a builder notices a warning.",
+      "inEvidence": "The way in which builders verify: they run the app and rarely analyze or edit the code.",
+      "standing": "match",
+      "explanation": "The studies did not measure how people notice warnings. The answer needs only the step that people see what is on the screen that they use, and the claim says that this is the running app.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Attention goes to the finished page and not to the code, the changes or the tests.",
+      "inEvidence": "Running the app is the main check, quality assurance is often skipped, and code is rarely analyzed.",
+      "standing": "match",
+      "explanation": "Each wrong answer is a place that the claim says builders seldom look at.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "Names no tool and no model.",
+      "inEvidence": "'Models not named', and a base of grey literature and student work.",
+      "standing": "match",
+      "explanation": "The question makes no statement about a model. The type of source does not change the place for the warning.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "'A typical builder most likely'.",
+      "inEvidence": "Moderate grade, with 'mostly', 'often' and 'rarely'.",
+      "standing": "match",
+      "explanation": "The two hedges in the question agree with the frequency words of the claim.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "observational",
+    "basis": "'grey literature review of 101 practitioner sources', 'think-aloud study with students' and 'a 2025 hackathon observing limited engagement'."
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "Asks where a warning is seen.",
+      "inEvidence": "A description of how builders check their work.",
+      "severity": "none",
+      "explanation": "The question uses a habit to select a place and does not state a cause.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "'A typical builder'.",
+      "inEvidence": "What vibe coders mostly do.",
+      "severity": "none",
+      "explanation": "The typical person stands for the group, and the words are 'most likely'.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "'Most likely notice'.",
+      "inEvidence": "'Mostly verify by running the app'.",
+      "severity": "none",
+      "explanation": "The frequent behavior is not stated as a certain one.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The old tax rate is given, and its cause is not asked.",
+      "inEvidence": "No benchmark of systems is part of the claim.",
+      "severity": "none",
+      "explanation": "The question does not explain why the calculator has a fault.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "Company staff who build in the usual way.",
+      "inEvidence": "Practitioner sources, students and hackathon participants.",
+      "severity": "none",
+      "explanation": "The evidence is not limited to students, and the setup says that these staff follow the common pattern.",
+      "suggestedFix": ""
+    }
+  ]
+}

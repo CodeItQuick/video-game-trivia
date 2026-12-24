@@ -1,0 +1,100 @@
+{
+  "questionKey": "FwoZT7RfUnwx",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Five web apps that an AI model built.",
+      "inEvidence": "Whole applications that frontier models and agents built from specifications.",
+      "standing": "match",
+      "explanation": "The five apps are a small example of the studied artifacts.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "Each app comes from its own specification, and testers then try the user workflows.",
+      "inEvidence": "\"Building a whole working application from a specification\", scored on held-out workflows.",
+      "standing": "match",
+      "explanation": "The build and the check after it are of the same kind.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The share of workflows that pass is not the share of apps that are ready.",
+      "inEvidence": "61.8 percent of workflows for the best model, and separately a \"fully correct app first time in 46 percent of tasks\".",
+      "standing": "match",
+      "explanation": "The claim keeps the two measures apart, as the answer does. It does not say how failed workflows spread over apps, but the answer needs only that they can spread, and this follows from the numbers in the setup.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "The number of ready apps can be lower than the workflow rate suggests.",
+      "inEvidence": "The rate of fully correct apps (46 percent) is below the best workflow rate (61.8 percent).",
+      "standing": "match",
+      "explanation": "The two rates point the same way, although they come from different benchmarks.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "One model and one test of five apps, with no general rate.",
+      "inEvidence": "Four 2026 benchmarks with frontier models and agents.",
+      "standing": "match",
+      "explanation": "The player learns how to read a rate and no number to carry to other models.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "The number \"can be\" much lower, and each app \"can contain\" failures.",
+      "inEvidence": "Strong grade, four independent benchmarks.",
+      "standing": "match",
+      "explanation": "The question states a possibility, which is less than the grade allows.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "benchmark",
+    "basis": "\"Four independent 2026 benchmarks: Vibe Code Bench with 16 frontier models, ViBench\""
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The question explains a count and not a cause of failed workflows.",
+      "inEvidence": "Scores of models.",
+      "severity": "none",
+      "explanation": "The \"why\" is about arithmetic: failures can be spread over all apps.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "Each of the five apps \"can\" contain failed workflows.",
+      "inEvidence": "Rates over many tasks.",
+      "severity": "none",
+      "explanation": "The question corrects a manager who turns a total rate into a count of apps, and it does not make that error itself.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "\"Can\" in the question and in the answer.",
+      "inEvidence": "Pass rates below 100 percent.",
+      "severity": "none",
+      "explanation": "Nothing is stated as certain or as usual.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "No reason is given for the failure of a workflow.",
+      "inEvidence": "Benchmark totals.",
+      "severity": "none",
+      "explanation": "The benchmark numbers are not used to explain one of the five apps.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "\"An AI model\" in one test.",
+      "inEvidence": "Many frontier models and six agents.",
+      "severity": "none",
+      "explanation": "The conclusion holds for the stated test and makes no claim about all models.",
+      "suggestedFix": ""
+    }
+  ]
+}

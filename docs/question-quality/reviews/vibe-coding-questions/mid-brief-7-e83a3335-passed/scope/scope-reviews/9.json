@@ -1,0 +1,100 @@
+{
+  "questionKey": "8w0SmQfcPumE",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "A professional developer and a colleague who cannot code.",
+      "inEvidence": "Non-coders, novices and professional developers among 162 vibe coders.",
+      "standing": "match",
+      "explanation": "Both builders belong to a group that the survey names.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "Each person vibe coded a tool, and their descriptions of its strengths and weaknesses are nearly the same.",
+      "inEvidence": "The groups \"perceive the quality of vibe-coded software similarly\".",
+      "standing": "match",
+      "explanation": "Nearly equal descriptions are an example of a similar perception of quality.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The ability to find faults in the tool.",
+      "inEvidence": "The \"capacity to evaluate, debug and verify\" the software.",
+      "standing": "match",
+      "explanation": "To find faults is a part of the capacity to evaluate, debug and verify.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "The opinions are similar, but the ability differs between the two builders.",
+      "inEvidence": "The perception is similar, \"but their capacity ... differs with experience\".",
+      "standing": "match",
+      "explanation": "The question keeps the same contrast, and the difference in experience is clear from the two builders.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The question gives no source and no limit.",
+      "inEvidence": "One survey, and one think-aloud study of students on Replit.",
+      "standing": "match",
+      "explanation": "The student study does not cover this pair, but the survey does. The player learns only that equal opinions do not show equal ability, which the claim supports.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "\"Which difference ... does this review plan most likely ignore?\"",
+      "inEvidence": "Grade moderate.",
+      "standing": "match",
+      "explanation": "\"Most likely\" agrees with a moderate finding about groups.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "observational",
+    "basis": "\"A 2026 survey of 162 vibe coders, and a 2025 think-aloud study\""
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The two builders differ in an ability.",
+      "inEvidence": "The capacity \"differs with experience\".",
+      "severity": "none",
+      "explanation": "The question states a difference and does not say what produces it.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "The most likely difference between two specific persons.",
+      "inEvidence": "Differences between groups with different experience.",
+      "severity": "none",
+      "explanation": "The words \"most likely\" keep the group result an expectation for this pair.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "A difference that the plan \"most likely\" ignores.",
+      "inEvidence": "A difference in capacity between the groups.",
+      "severity": "none",
+      "explanation": "The question does not say that a non-coder never finds a fault.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "No tool failed in the setup.",
+      "inEvidence": "Survey and think-aloud data about people.",
+      "severity": "none",
+      "explanation": "There is no failure of a system to explain.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "A professional developer and a non-coder in a company.",
+      "inEvidence": "A survey that includes both groups, plus students on Replit.",
+      "severity": "none",
+      "explanation": "The survey covers both types of builder, so the question does not depend on the results of the students.",
+      "suggestedFix": ""
+    }
+  ]
+}

@@ -1,0 +1,97 @@
+{
+  "questionKey": "s2woRUGA/UNi",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "A person who checks an AI-written sales analysis.",
+      "inEvidence": "\"People checking an AI-generated data analysis\": 22 analysts and 8 users of ChatGPT data analysis.",
+      "standing": "match",
+      "explanation": "The person and the artifact are the same kind as in the studies.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "The person compares the sum of the groups with the yearly revenue in the accounts.",
+      "inEvidence": "People \"compare results with values they already know\".",
+      "standing": "match",
+      "explanation": "The accounts give the known value, so the setup shows one of the observed checks.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "Which fault stays possible after the total agrees: orders in the wrong customer group.",
+      "inEvidence": "Which checks people do: known values, intermediate tables and systematic plans.",
+      "standing": "different",
+      "explanation": "The studies describe the behavior of people who check. The claim does not say which faults a comparison with a known total finds or misses. The missing fact is that a matched total does not show a wrong assignment to a group. The answer rests on arithmetic in the setup and not on the claim.",
+      "suggestedFix": "Ask which check to add after the total agrees, with the correct answer \"Look at the joined table for the group of some orders\"."
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "A correct total does not prove correct group figures.",
+      "inEvidence": "People use known values and also inspect intermediate tables.",
+      "standing": "match",
+      "explanation": "The claim gives no opposite effect, and the use of a second check agrees with the message of the question.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "One script and one total, with no statement about how common the fault is.",
+      "inEvidence": "\"Small qualitative samples\" with tools of 2023 and 2024.",
+      "standing": "match",
+      "explanation": "The sample size and the age of the tools do not change which fault a total can hide.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "The fault is one that the figures \"can still have\".",
+      "inEvidence": "Moderate grade.",
+      "standing": "match",
+      "explanation": "\"Can\" states a possibility and not a frequency.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": { "kind": "observational", "basis": "\"A 2024 qualitative study of 22 analysts\" and \"a 2024 formative study of 8 users\"" },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "A wrong join can put orders in the wrong group.",
+      "inEvidence": "Observed checking behavior.",
+      "severity": "none",
+      "explanation": "The question does not turn an association from the studies into a cause.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "One analysis can have one fault.",
+      "inEvidence": "No rate or average is given.",
+      "severity": "none",
+      "explanation": "There is no group result that the question makes certain for this script.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "The fault is possible.",
+      "inEvidence": "No frequency of faults.",
+      "severity": "none",
+      "explanation": "The question does not say that the fault is present or frequent.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "No known failure is explained.",
+      "inEvidence": "No benchmark or corpus difference.",
+      "severity": "none",
+      "explanation": "The total agrees, and the question asks only what remains open.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "\"An AI\" wrote the script.",
+      "inEvidence": "Code Interpreter and ChatGPT data analysis.",
+      "severity": "none",
+      "explanation": "The answer does not depend on the tool, so no property of one tool is extended to others.",
+      "suggestedFix": ""
+    }
+  ]
+}

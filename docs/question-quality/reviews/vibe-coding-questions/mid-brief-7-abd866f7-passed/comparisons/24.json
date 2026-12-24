@@ -1,0 +1,13 @@
+{
+  "questionKey": "FdIKcV5wf3fn",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "Both objectives say that a short series of successful repairs by prompt is a weak base for a promise about the next repair. The question shows the series and asks what it supports, so evidence interpretation fits too.",
+  "flags": [
+    {
+      "kind": "no-knowledge",
+      "explanation": "The answer \"Weak, because the next prompt can miss after three prompts that worked\" follows from the general rule that three successes do not secure a fourth. The other weak answer claims that \"a hard one is left\", which the setup does not show. A careful player needs no knowledge of repairs by AI.",
+      "suggestedFix": "Make the key depend on how repair by prompts behaves, for example with a reason about what the founder can do when a prompt misses, instead of the bare possibility of a miss."
+    }
+  ]
+}

@@ -1,0 +1,100 @@
+{
+  "questionKey": "N9htPIpDKvUA",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Students of a course who use a chatbot",
+      "inEvidence": "45 students with ChatGPT, 36 non-major students with an LLM and 33 master's students",
+      "standing": "match",
+      "explanation": "All three studies are about students with LLM tools.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "A test of general AI knowledge at the start, on tools, uses at work and social risks",
+      "inEvidence": "Overall AI literacy and general AI familiarity, set apart from knowledge of AI technology",
+      "standing": "match",
+      "explanation": "The contents of the test are an example of general AI knowledge without the technology part.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "Who writes the best prompts for a chatbot",
+      "inEvidence": "'knowledge of AI technology predicted prompt quality where overall AI literacy did not'",
+      "standing": "match",
+      "explanation": "Prompt quality is the measured result in the evidence and the expected result in the question.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "General scores do not predict good prompts, and knowledge of how a chatbot works is what is missing",
+      "inEvidence": "General familiarity does not predict success, 'but knowing how the models work does'",
+      "standing": "match",
+      "explanation": "The two halves of the answer agree with the two halves of the claim.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "A chatbot with no coding task",
+      "inEvidence": "Small studies, one of them with ChatGPT on non-coding tasks",
+      "standing": "match",
+      "explanation": "The scenario stays with students and general chatbot use, where the prompt quality result was found.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "The expectation 'is weak'",
+      "inEvidence": "Moderate grade from three small studies",
+      "standing": "match",
+      "explanation": "'Weak' says that the expectation has poor support. It does not say that it must fail.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "mixed",
+    "basis": "Knowledge 'predicted prompt quality' in small student studies, together with 'a 2026 randomized pilot of 33 master's students'"
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The expectation is weak 'because the test does not cover how a chatbot works'",
+      "inEvidence": "Knowledge of AI technology predicted prompt quality",
+      "severity": "none",
+      "explanation": "'Because' gives the reason why the test is a poor predictor. It does not say that a lesson on the technology improves prompts.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "The students with the highest scores as a group",
+      "inEvidence": "Prediction across groups of students",
+      "severity": "none",
+      "explanation": "No result is stated for one named student.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "The expectation 'is weak'",
+      "inEvidence": "Overall AI literacy did not predict prompt quality",
+      "severity": "none",
+      "explanation": "The answer leaves open that some students with high scores write good prompts.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "No failure of a system is explained",
+      "inEvidence": "Studies of students, not of system scores",
+      "severity": "none",
+      "explanation": "The question judges a prediction about people.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "Students and a chatbot",
+      "inEvidence": "Students with ChatGPT and other LLM tools",
+      "severity": "none",
+      "explanation": "The group and the kind of tool are the studied ones, with no step to professionals.",
+      "suggestedFix": ""
+    }
+  ]
+}

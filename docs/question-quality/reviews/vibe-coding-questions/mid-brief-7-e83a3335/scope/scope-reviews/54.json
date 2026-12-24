@@ -1,0 +1,100 @@
+{
+  "questionKey": "jCd5+2obvv/n",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Finance spreadsheets that an AI agent built from short requests.",
+      "inEvidence": "18 agents on finance spreadsheet tasks, and GPT models on spreadsheet problems.",
+      "standing": "match",
+      "explanation": "The setup describes whole spreadsheets that come from a request, as the claim does.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "A loan sheet in which interest leads to profit and profit leads to tax.",
+      "inEvidence": "The result degrades \"once the model chains more than a few calculations\".",
+      "standing": "wider",
+      "explanation": "The answer shows a chain of only three values. The claim places the loss after \"more than a few\", so the case is not clearly past that point. A player can learn that a very short chain is already a risk.",
+      "suggestedFix": "Make the chain longer in the correct answer: \"A loan sheet that chains interest, profit, tax, cash and the next loan balance\"."
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "Which sheet contains a wrong result.",
+      "inEvidence": "The result \"degrades\", and the models fall short of professional standards.",
+      "standing": "match",
+      "explanation": "A result that degrades with the chain supports a higher chance of a wrong value in the chained sheet.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Dependent steps bring more risk than many equal rows.",
+      "inEvidence": "Quality falls as the model chains more calculations.",
+      "standing": "match",
+      "explanation": "The chained sheet is the only option with the property that the claim connects to worse results. The claim names no such effect for the number of rows.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "One agent and four sheets.",
+      "inEvidence": "\"inconsistent models\" in one study, on small problem statements.",
+      "standing": "match",
+      "explanation": "The variation between runs makes a check more useful and does not favor another option.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "\"most likely contains a wrong result\"",
+      "inEvidence": "Moderate grade from three evaluations.",
+      "standing": "match",
+      "explanation": "The question ranks a risk and does not say that the loan sheet is wrong.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "benchmark",
+    "basis": "\"WorkstreamBench, 18 agents on end-to-end finance spreadsheet tasks\", \"GPT models on small problem statements and the Wall task\" and \"ChatGPT on spreadsheet modeling assessments\""
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The chained sheet is the most likely one to be wrong.",
+      "inEvidence": "Worse results in models with longer chains.",
+      "severity": "none",
+      "explanation": "The question uses the chain as a sign of risk and predicts no effect of a change.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "The most likely fault among four sheets.",
+      "inEvidence": "Results across many tasks.",
+      "severity": "none",
+      "explanation": "\"Most likely\" keeps the statement about one sheet uncertain.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "\"most likely\"",
+      "inEvidence": "The result degrades with the chain.",
+      "severity": "none",
+      "explanation": "The question does not say that chained sheets always fail or that the others are correct.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "Which sheet to check, before any fault is known.",
+      "inEvidence": "Differences that evaluations measured across tasks.",
+      "severity": "none",
+      "explanation": "The question sets a priority for a check and gives no reason for a known failure.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "An AI agent that the setup does not name.",
+      "inEvidence": "18 agents, GPT models and ChatGPT.",
+      "severity": "none",
+      "explanation": "The evidence covers many agents on finance work, which is the subject of the setup.",
+      "suggestedFix": ""
+    }
+  ]
+}

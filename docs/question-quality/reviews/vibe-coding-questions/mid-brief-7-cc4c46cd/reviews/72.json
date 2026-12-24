@@ -1,0 +1,39 @@
+{
+  "questionKey": "BF8WLhBbh3ew",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Ten generated apps run on the developer laptops but do not start on a clean machine. The manager blames the code. Which measurement can show if the code is the cause?",
+  "inferredObjective": "The player separates a code fault from an incomplete environment, such as undeclared dependencies, and picks the measurement that tells them apart.",
+  "givenInformation": [
+    "All 30 apps run on the laptops of their developers",
+    "IT follows the setup steps of each project on a clean machine",
+    "Ten apps do not start there",
+    "The manager says that the agents wrote faulty code in these ten apps"
+  ],
+  "explanationOnly": [
+    "The total of 30 apps"
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "If an app starts after only a package is added, with the code unchanged, then the code was not what stopped it. This number can therefore contradict the claim of the manager, and the other numbers cannot.",
+  "confidence": 0.96,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    { "text": "A laptop can hold packages that the setup steps do not mention, and a clean machine does not have them", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "IT adds packages and does not change the code", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "An incomplete list of packages is a setup fault and not faulty code", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The statement is about which agent is to blame, so the number must trace the apps to an agent", "answer": "C", "removedByText": true, "resolvedBy": "The quoted statement claims faulty code and compares no agents" }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "It changes only the environment. Apps that then work had sound code, and apps that still fail remain suspects.", "assumptions": ["The installation leaves the code as it is"], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only number whose result can support or weaken the claim about the ten apps.", "resolvedBy": "" },
+    { "answer": "B", "argument": "More code gives more places for faults, so size can explain the failures.", "assumptions": ["Size shows the presence of a fault"], "contradictsScenario": false, "standing": "wrong", "reason": "A large app can be correct, and size does not explain why the same code runs on the laptop.", "resolvedBy": "" },
+    { "answer": "C", "argument": "If one agent produced all ten, that agent probably has a systematic fault.", "assumptions": ["A common origin points to the code"], "contradictsScenario": false, "standing": "wrong", "reason": "One agent can also omit packages from its setup steps each time, so a common origin does not separate a code fault from a setup fault.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Later errors in the other apps show how reliable the code of the agents is in general.", "assumptions": ["The quality of the other apps applies to these ten"], "contradictsScenario": true, "standing": "wrong", "reason": "The claim is about the ten apps that do not start, and this number measures different apps.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [],
+  "verdict": "keep"
+}

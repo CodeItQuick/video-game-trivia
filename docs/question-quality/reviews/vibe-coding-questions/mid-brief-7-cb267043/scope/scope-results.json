@@ -1,0 +1,527 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "mid.ts",
+  "promptVersion": "evidence-scope-brief-2",
+  "withoutClaim": [],
+  "results": [
+    {
+      "position": 1,
+      "questionKey": "jiePAY6rqS5q",
+      "claimIds": [
+        "vibe_coding-13"
+      ],
+      "design": {
+        "kind": "benchmark",
+        "basis": "\"Four independent 2026 benchmarks: Vibe Code Bench with 16 frontier models, ViBench ..., ProjDevBench with six agents, and RepoZero\""
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 2,
+      "questionKey": "ViLkym6APWLL",
+      "claimIds": [
+        "vibe_coding-15"
+      ],
+      "design": {
+        "kind": "benchmark",
+        "basis": "\"ViBench, nine models including Claude Opus 4.6 and GPT-5.2, 105 artifacts, 2026\""
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 3,
+      "questionKey": "2GjS7A953l2g",
+      "claimIds": [
+        "vibe_coding-14"
+      ],
+      "design": {
+        "kind": "benchmark",
+        "basis": "\"Vibe Code Bench, 16 frontier models of 2026. Correlational.\""
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 4,
+      "questionKey": "6PKFbLQIlRAb",
+      "claimIds": [
+        "vibe_coding-24"
+      ],
+      "design": {
+        "kind": "observational",
+        "basis": "\"13,305 interactions from 355 introductory students in 2025, and a 2025 framework analysis\""
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 5,
+      "questionKey": "7DPf08iIzJ0T",
+      "claimIds": [
+        "vibe_coding-21"
+      ],
+      "design": {
+        "kind": "observational",
+        "basis": "\"A 2025 survey study of marketing and sales professionals\""
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 6,
+      "questionKey": "rXPyAB2RdH9l",
+      "claimIds": [
+        "vibe_coding-12"
+      ],
+      "design": {
+        "kind": "benchmark",
+        "basis": "\"Six platforms, three domains and 18 evaluation cells in 2026\", with platforms scored on engineering quality"
+      },
+      "passes": false,
+      "flags": [
+        {
+          "aspect": "conditions",
+          "inQuestion": "App X has polished screens, app Y has plain ones, and each app shows a test report in its list.",
+          "inEvidence": "\"Polished user interfaces over absent or broken backends\".",
+          "standing": "wider",
+          "explanation": "The finding covers app X. It does not cover an app with plain screens, but the answer says \"Neither one\" and gives good screens as the reason for both. The claim also does not say that a screen showed entered data without a working backend.",
+          "suggestedFix": "Give both apps polished screens in the setup, and replace the wrong answer about neglected screens."
+        }
+      ],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 7,
+      "questionKey": "mgpsw6Eghx6G",
+      "claimIds": [
+        "vibe_coding-29"
+      ],
+      "design": {
+        "kind": "experimental",
+        "basis": "\"20 experiments with 737 participants, 2026\""
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 11,
+      "questionKey": "LvjMiYFb5e1K",
+      "claimIds": [
+        "vibe_coding-68"
+      ],
+      "design": {
+        "kind": "mixed",
+        "basis": "\"A 2023 experiment with ChatGPT of that year ..., a 2024 quasi-experiment with 50 learners and ChatGPT, and a 2025 study of 36 non-major students\""
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 43,
+      "questionKey": "2pOSY43b8rn+",
+      "claimIds": [
+        "vibe_coding-50"
+      ],
+      "design": {
+        "kind": "experimental",
+        "basis": "\"A 2026 between-subjects experiment with 78 AI-native learners\". The mixed-methods study in the boundary only adds support for the maintenance problem."
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 45,
+      "questionKey": "22jkwAKu8VLW",
+      "claimIds": [
+        "vibe_coding-103"
+      ],
+      "design": {
+        "kind": "unknown",
+        "basis": "\"One 2026 paper with four studies of seven mobile UI types\" does not say if the researchers assigned the toolkit or compared the screens after generation."
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 50,
+      "questionKey": "cqGeHiPBjTTi",
+      "claimIds": [
+        "vibe_coding-93"
+      ],
+      "design": {
+        "kind": "observational",
+        "basis": "\"A 2025 task study of developers with visual impairments\", \"a two-week 2025 study of 16 screen reader programmers\" and \"39 interviews\". The boundary names no assigned conditions."
+      },
+      "passes": false,
+      "flags": [
+        {
+          "aspect": "certainty",
+          "inQuestion": "\"because these colleagues are more exposed\", as a fact about two people.",
+          "inEvidence": "Moderate grade, from small studies of the group.",
+          "standing": "wider",
+          "explanation": "The word \"are\" gives a group tendency from small samples as a known property of two specific people.",
+          "suggestedFix": "Change the reason in the correct answer to \"because these colleagues are probably more exposed\"."
+        }
+      ],
+      "overstated": [],
+      "notes": [
+        {
+          "kind": "individual",
+          "inQuestion": "\"these colleagues are more exposed\" speaks of two specific people.",
+          "inEvidence": "The greater exposure is a finding about a group in small studies.",
+          "severity": "minor",
+          "explanation": "The answer is certain about two people, but a player with the exact finding also adds the check as a precaution.",
+          "suggestedFix": "Write \"are probably more exposed\" in the correct answer."
+        }
+      ]
+    },
+    {
+      "position": 53,
+      "questionKey": "te6YkPlktf8a",
+      "claimIds": [
+        "vibe_coding-97"
+      ],
+      "design": {
+        "kind": "benchmark",
+        "basis": "\"Spec2Game, 14 LLMs and 3,330 generated projects\", \"GameXpert-Bench, 97 games across 11 genres\" and \"Boardwalk\"."
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 54,
+      "questionKey": "Hz3l2GPJc3O4",
+      "claimIds": [
+        "vibe_coding-99"
+      ],
+      "design": {
+        "kind": "benchmark",
+        "basis": "\"WorkstreamBench, 18 agents on end-to-end finance spreadsheet tasks\", with GPT models on \"the Wall task\" and ChatGPT on \"spreadsheet modeling assessments\"."
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 12,
+      "questionKey": "0EM1Ak5T9T//",
+      "claimIds": [
+        "vibe_coding-85"
+      ],
+      "design": {
+        "kind": "observational",
+        "basis": "'21 observed novices' and 'A 2025 log study of 2,376 ChatGPT interactions'. The claim compares groups of students and names no assigned condition."
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 13,
+      "questionKey": "lwbJTG3VB7yE",
+      "claimIds": [
+        "vibe_coding-02"
+      ],
+      "design": {
+        "kind": "observational",
+        "basis": "'A 2026 survey of 162 vibe coders, and a 2025 think-aloud study'."
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 14,
+      "questionKey": "osECvn4S2Cc/",
+      "claimIds": [
+        "vibe_coding-70"
+      ],
+      "design": {
+        "kind": "observational",
+        "basis": "'A 2025 quantitative study of one of the largest hackathons', 'a 2024 survey' and 'Self-reported use'."
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 15,
+      "questionKey": "CNuzZit5j4Eq",
+      "claimIds": [
+        "vibe_coding-41"
+      ],
+      "design": {
+        "kind": "benchmark",
+        "basis": "'WebGen-Bench with Bolt.diy on DeepSeek-R1, and Web-Bench with 50 projects of 20 tasks each'."
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 16,
+      "questionKey": "8kKij4S0kZx9",
+      "claimIds": [
+        "vibe_coding-96"
+      ],
+      "design": {
+        "kind": "benchmark",
+        "basis": "'Design2Code, 484 real web pages with GPT-4V, GPT-4o, Gemini and Claude models', 'Interaction2Code, 127 pages and 374 interactions' and 'FullFront'."
+      },
+      "passes": false,
+      "flags": [
+        {
+          "aspect": "outcome",
+          "inQuestion": "The part whose removal leaves 'the fewest corrections' in the code of the model.",
+          "inEvidence": "Interactive behavior is worse than the static page. Failures are 'mostly on the visual elements themselves', which models 'omit, distort and misplace'.",
+          "standing": "wider",
+          "explanation": "The claim compares how well models generate interaction and static pages. It does not count corrections for each part of a page. One switch is a single element, and the header with six images or the footer with forty links can collect more omitted or distorted elements, so the claim gives some support to these wrong answers under a count.",
+          "suggestedFix": "Replace the last sentence of the setup with: 'You choose the part with the behavior that the model is most likely to get wrong.'"
+        }
+      ],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 17,
+      "questionKey": "9dI8CBkyrXVk",
+      "claimIds": [
+        "vibe_coding-16"
+      ],
+      "design": {
+        "kind": "benchmark",
+        "basis": "'The same 2026 ViBench study as `-15`'. The name and the comparison of tasks for a model show a benchmark, and the boundary gives no more detail."
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 18,
+      "questionKey": "zxQF7saZ9iz6",
+      "claimIds": [
+        "vibe_coding-06"
+      ],
+      "design": {
+        "kind": "observational",
+        "basis": "'A 2025 grey literature review of 101 practitioner sources, a 2025 Replit think-aloud study with students, and a 2025 hackathon observing limited engagement'."
+      },
+      "passes": false,
+      "flags": [
+        {
+          "aspect": "outcome",
+          "inQuestion": "The step that fits the habits and also finds a wrong total that looks normal.",
+          "inEvidence": "Which checks vibe coders do or skip. The claim does not measure which check finds a fault.",
+          "standing": "wider",
+          "explanation": "The claim rules out the step 'Read the code', because builders 'rarely analyze or edit the code'. But 'checks are delegated back to the AI' is one of the reported habits, so the step 'Ask the AI' fits the first condition. The key needs the fact that the AI can confirm a wrong total, and the claim does not give it.",
+          "suggestedFix": "Add to the setup: 'In an earlier test, the AI said that a wrong total was correct.'"
+        }
+      ],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 19,
+      "questionKey": "26hrEWInEq2+",
+      "claimIds": [
+        "vibe_coding-22"
+      ],
+      "design": {
+        "kind": "observational",
+        "basis": "'understood what LLM-generated code does in only 32.5 percent of task instances' and '32 CS1 students on 160 task instances'. The words give a measured rate and no assigned conditions to compare."
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 20,
+      "questionKey": "+kFKhCsYEYmF",
+      "claimIds": [
+        "vibe_coding-72"
+      ],
+      "design": {
+        "kind": "observational",
+        "basis": "\"A 2024 qualitative study of 22 analysts\" and \"a 2024 formative study of 8 users\"."
+      },
+      "passes": false,
+      "flags": [
+        {
+          "aspect": "outcome",
+          "inQuestion": "Which fault caused a total that is 3 percent too high: repeated orders in the file, or an error in the script or the prompt.",
+          "inEvidence": "What people do when they check an analysis: they check the data as much as the code.",
+          "standing": "different",
+          "explanation": "The studies observed how people check. They did not measure which faults make a total wrong. The correct answer follows from the setup, because the same script gives a correct April total, and not from the claim. A fact about how data faults and code faults show in the results is missing.",
+          "suggestedFix": "Ask for the next check and not for the fault: \"What does the analyst check next?\", with the correct answer \"The March orders in the file, for example for repeated orders\"."
+        }
+      ],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 79,
+      "questionKey": "2kRDV8qmddNW",
+      "claimIds": [
+        "vibe_coding-12"
+      ],
+      "design": {
+        "kind": "benchmark",
+        "basis": "\"Six platforms, three domains and 18 evaluation cells\", with scores such as \"none scored above 60 percent on engineering quality\"."
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 80,
+      "questionKey": "cM8RNBQeoPF4",
+      "claimIds": [
+        "vibe_coding-35"
+      ],
+      "design": {
+        "kind": "benchmark",
+        "basis": "\"built and deployed working code for 71.47 percent of real prompts\", \"reached 14.55 percent on the same prompts\""
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 82,
+      "questionKey": "gfdhcfGP3wM5",
+      "claimIds": [
+        "vibe_coding-79"
+      ],
+      "design": {
+        "kind": "benchmark",
+        "basis": "\"with Bolt and other LLM generation platforms on BaxBench backend scenarios\", \"in 48- to 50-hour runs\""
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 83,
+      "questionKey": "v9PIS+kD+TBJ",
+      "claimIds": [
+        "vibe_coding-40"
+      ],
+      "design": {
+        "kind": "observational",
+        "basis": "\"One 2026 dataset of almost 18,000 open-source sessions\", \"Real coding agent use\""
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 84,
+      "questionKey": "fRoGx/IjRgY4",
+      "claimIds": [
+        "vibe_coding-84"
+      ],
+      "design": {
+        "kind": "mixed",
+        "basis": "\"knowledge of AI technology predicted prompt quality\" and \"a 2026 randomized pilot of 33 master's students\""
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 85,
+      "questionKey": "N9OLkH70Zb4v",
+      "claimIds": [
+        "vibe_coding-87"
+      ],
+      "design": {
+        "kind": "mixed",
+        "basis": "\"A 2024 controlled study with a code model of 2023 on 48 problems, and a 2026 course with GPT-4o mini\""
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 86,
+      "questionKey": "FwoZT7RfUnwx",
+      "claimIds": [
+        "vibe_coding-13"
+      ],
+      "design": {
+        "kind": "benchmark",
+        "basis": "\"Four independent 2026 benchmarks: Vibe Code Bench with 16 frontier models, ViBench\""
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 87,
+      "questionKey": "AfuLMf0jlNLt",
+      "claimIds": [
+        "vibe_coding-62"
+      ],
+      "design": {
+        "kind": "benchmark",
+        "basis": "\"across 13 frontier models in 2026, whole-repository pass@1 ran from 11.7 to 67.7 percent\", \"11 to 14 of 16 requested functions\""
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 88,
+      "questionKey": "NFyPD20zdVH9",
+      "claimIds": [
+        "vibe_coding-97"
+      ],
+      "design": {
+        "kind": "benchmark",
+        "basis": "\"Spec2Game, 14 LLMs and 3,330 generated projects in 2026. GameXpert-Bench, 97 games across 11 genres\""
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    }
+  ]
+}

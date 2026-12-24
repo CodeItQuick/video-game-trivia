@@ -1,0 +1,31 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "mid.ts",
+  "seed": "1798123408240",
+  "questions": [
+    {
+      "position": 43,
+      "questionKey": "VFco3RS2LCYc",
+      "setup": "Learners in a training build a small app with an AI coding tool and accept its changes freely. Each app passes the tests of the training. Next, the learners will maintain such apps at a site without AI tools. The trainer wants to skip a trial task without the AI.",
+      "question": "How do you judge the plan to skip the trial task?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "It is risky, because freely accepted code works less well than explained code"
+        },
+        {
+          "label": "B",
+          "text": "It is sound, because builders learn the code while they guide the AI"
+        },
+        {
+          "label": "C",
+          "text": "It is risky, because many such builders fail when they change an app alone"
+        },
+        {
+          "label": "D",
+          "text": "It is sound, because builders of a working app can usually make small changes"
+        }
+      ]
+    }
+  ]
+}

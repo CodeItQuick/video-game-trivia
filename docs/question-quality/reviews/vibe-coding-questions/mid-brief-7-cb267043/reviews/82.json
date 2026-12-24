@@ -1,0 +1,43 @@
+{
+  "questionKey": "gfdhcfGP3wM5",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A generated service leaks memory under a long load test. A colleague blames the fact that it is generated and expects a human rewrite to cure it. Which reply shows the mistake in that claim?",
+  "inferredObjective": "The player knows that a memory leak is not specific to generated code, so a rewrite by a person is no guarantee against it.",
+  "givenInformation": [
+    "The service is generated and passes its functional tests.",
+    "Memory use grows steadily in a load test of two days.",
+    "The colleague says that generated code causes this and that a rewrite by a developer removes it."
+  ],
+  "explanationOnly": [],
+  "selectedAnswer": "C",
+  "selectedReason": "The claim is that human authorship removes the problem. Services written by people also leak memory, so authorship is not the cure.",
+  "confidence": 0.96,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "Code written by developers also has memory leaks.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The steady growth is a leak and not a cache that fills to a limit.", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The reply must offer a cheaper repair than the rewrite.", "answer": "D", "removedByText": true, "resolvedBy": "The question asks for a correction of the claim, and a larger server does not stop steady growth." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The fault comes from a weak model and not from generation as such, so the colleague generalizes too far.", "assumptions": ["Stronger models never produce leaks"], "contradictsScenario": false, "standing": "wrong", "reason": "No model guarantees code without leaks, and the reply does not touch the claim about the rewrite.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Better tests find defects, so a rewrite is not necessary.", "assumptions": ["Functional tests observe memory over a long time"], "contradictsScenario": true, "standing": "wrong", "reason": "The service already passes functional tests while memory grows, and a test does not prevent a leak.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Retained references, open connections and unbounded caches occur in handwritten services too, so a new author does not remove the risk.", "assumptions": ["Handwritten services can leak"], "contradictsScenario": false, "standing": "defensible", "reason": "It is true and it contradicts the exact claim of the colleague.", "resolvedBy": "" },
+    { "answer": "D", "argument": "With more memory the service survives longer, and a restart can hide the rest.", "assumptions": ["The growth has an upper limit below the new memory size"], "contradictsScenario": true, "standing": "wrong", "reason": "More memory delays the failure and does not stop the growth.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "answers",
+      "category": "distractor-quality",
+      "severity": "major",
+      "explanation": "Only answer A can attract a person with some knowledge. The setup already shows that functional tests pass while memory grows, which rules out B. A larger server that \"stops the growth\" is visibly false for steady growth, which rules out D. C is also the only reply about code that developers write, which is the subject of the claim.",
+      "recommendation": "Replace B and D with replies that also address the origin of the leak or the effect of a rewrite, and that a person with some knowledge can believe."
+    }
+  ],
+  "verdict": "reword"
+}

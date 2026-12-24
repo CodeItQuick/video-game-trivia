@@ -1,0 +1,85 @@
+{
+  "questionKey": "nJPP1PtyzaDs",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A two-day test loop restarts the service before each run, and all is green. Which feature of the loop keeps a gradual degradation out of sight?",
+  "inferredObjective": "The player knows that a restart clears accumulated state such as leaked memory, so only a long uninterrupted run shows a slow decline.",
+  "givenInformation": [
+    "A script restarts the service, runs 400 functional tests and repeats this for two days.",
+    "Each test passes each time.",
+    "A colleague claims that the service can run for days without a problem."
+  ],
+  "explanationOnly": [
+    "An AI model generated the service."
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "A restart frees memory, connections and other accumulated resources, so no process in the test lives longer than one cycle.",
+  "confidence": 0.97,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    {
+      "text": "A slow decline comes from state that accumulates in the running process, such as a memory leak.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "One cycle is much shorter than several days.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "Real traffic varies. The same requests can miss a leak that only other inputs cause.",
+      "assumptions": [
+        "The leak is in a path that the 400 tests do not use."
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Repeated requests are a good way to show a leak if the process stays alive. The restart removes the effect for every kind of request.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "The clock of any gradual problem returns to zero at each restart, so two days of tests are many short runs.",
+      "assumptions": [
+        "The decline builds up in the process."
+      ],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It is the step of the procedure that directly contradicts the claim about days of operation.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "Functional tests see correct replies while memory use grows, so the decline stays unseen.",
+      "assumptions": [
+        "The process lives long enough for the memory to grow."
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "In a long run, a decline finally shows in slow or failed replies. An inspection of the code is not what the procedure lacks.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "Code without a test can hold the fault that causes the decline.",
+      "assumptions": [
+        "The fault is outside the covered lines."
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Coverage is a limit for any fault. Full coverage still hides a slow decline when each cycle restarts the service.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [],
+  "verdict": "keep"
+}

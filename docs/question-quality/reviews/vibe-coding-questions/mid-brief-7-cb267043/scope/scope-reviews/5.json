@@ -1,0 +1,100 @@
+{
+  "questionKey": "7DPf08iIzJ0T",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Sales staff who cannot program.",
+      "inEvidence": "\"Marketing and sales professionals\" and people who cannot program.",
+      "standing": "match",
+      "explanation": "Sales staff are one of the two professional groups in the survey study.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "The staff check AI analyses of sales data after a warning that the AI often errs.",
+      "inEvidence": "\"Business users warned that the AI errs\" who verify AI-generated code.",
+      "standing": "match",
+      "explanation": "The warning and the check of the AI work are the studied situation. The developer check is an added detail that does not change what the staff can find.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "Serious flaws outside the code that the staff do not find.",
+      "inEvidence": "Users \"missed critical flaws, many needing no technical knowledge\".",
+      "standing": "match",
+      "explanation": "Flaws that need no technical knowledge are the flaws that the colleague leaves to the staff.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "The staff miss flaws in spite of the warning.",
+      "inEvidence": "The warned users \"still missed critical flaws\".",
+      "standing": "match",
+      "explanation": "Both say that the warning does not make the check reliable.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The question does not say that other help was tested.",
+      "inEvidence": "Step-by-step reformatting \"helped only partly\", and the study is one survey study with consistent results for beginners.",
+      "standing": "match",
+      "explanation": "The partial help of another format does not change the reply to this proposal, and the question does not offer such a format.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "The staff \"can miss\" serious flaws.",
+      "inEvidence": "Grade moderate, \"cannot reliably verify\".",
+      "standing": "match",
+      "explanation": "\"Can miss\" is a careful form of \"cannot reliably verify\" and is enough to reject a plan in which no serious flaw is acceptable.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "observational",
+    "basis": "\"A 2025 survey study of marketing and sales professionals\""
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "\"Because the staff can miss serious flaws outside the code too\".",
+      "inEvidence": "Users missed critical flaws after a warning.",
+      "severity": "none",
+      "explanation": "The \"because\" gives the reason to disagree. It does not say what causes the missed flaws.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "The staff of one company \"can\" miss flaws.",
+      "inEvidence": "A result for a group of professionals.",
+      "severity": "none",
+      "explanation": "\"Can\" names a risk for this staff and does not predict that they miss a specific flaw.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "A possible miss.",
+      "inEvidence": "Observed misses of critical flaws.",
+      "severity": "none",
+      "explanation": "The answer claims less than a frequent result, and it does not say that the staff always miss flaws.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The question decides on a review process.",
+      "inEvidence": "A study of people, not a score of systems.",
+      "severity": "none",
+      "explanation": "No failure of the AI tool is explained from a measured difference.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "Sales staff at work.",
+      "inEvidence": "Sales and marketing professionals, with similar results for beginners.",
+      "severity": "none",
+      "explanation": "The main study already covers this professional group, so the question does not depend on the beginner results.",
+      "suggestedFix": ""
+    }
+  ]
+}

@@ -1,0 +1,100 @@
+{
+  "questionKey": "xhgypgXlzqDc",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "A product team with a product manager that vibe coded an internal booking app.",
+      "inEvidence": "'Product teams use vibe coding', from interviews with 22 product team members and a study of 85 surveyed users.",
+      "standing": "match",
+      "explanation": "The team in the setup is the type of team that was interviewed.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "The screens of the prototype are complete, and the team wants to go to production.",
+      "inEvidence": "Early front-end prototypes, and the step 'after the minimum viable product'.",
+      "standing": "match",
+      "explanation": "A set of finished screens before production is the point at which the claim places the bottleneck.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The number of screens that use the live calendar and login systems shows the real readiness.",
+      "inEvidence": "'Integration with backends, APIs and deployment pipelines is the main bottleneck'.",
+      "standing": "match",
+      "explanation": "A live calendar and a live login are integrations with backends and APIs. The count measures the part that the claim says is hard.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Complete screens do not show readiness, because the connections to live systems can be absent.",
+      "inEvidence": "Prototypes come early, production use is rare, and integration holds the work back.",
+      "standing": "match",
+      "explanation": "Both put the remaining work in integration and not in the screens.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The answer names live systems and does not name deployment.",
+      "inEvidence": "Tools of 2025, models not named, and deployment pipelines are part of the bottleneck.",
+      "standing": "match",
+      "explanation": "The question asks for the best of four counts, not for a full readiness list. The other three counts all concern the front end.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "The count tests the statement 'best' among four options.",
+      "inEvidence": "Moderate grade, and integration is called the 'main bottleneck'.",
+      "standing": "match",
+      "explanation": "A comparison of four counts is no stronger than the word 'main' in the claim.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "observational",
+    "basis": "'Interviews with 22 product team members in 2025, and a 2026 mixed-methods study of 85 surveyed users'"
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The question selects a measure of readiness.",
+      "inEvidence": "Reports by team members about where the work stops.",
+      "severity": "none",
+      "explanation": "The question predicts no effect of a change and contains no causal statement.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "One team must count its connected screens.",
+      "inEvidence": "Integration is the main bottleneck across the interviewed teams.",
+      "severity": "none",
+      "explanation": "The question does not say that this team is blocked. It says which count tests that.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "No result is given for the count.",
+      "inEvidence": "Teams use vibe coding 'rarely for production'.",
+      "severity": "none",
+      "explanation": "The setup does not state that such prototypes never reach production.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The question tests a report and does not explain a failure.",
+      "inEvidence": "No benchmark or corpus is in the claim.",
+      "severity": "none",
+      "explanation": "No system failed in the setup, so no cause of a failure is given.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "A company product team with an unnamed tool.",
+      "inEvidence": "Product team members and other users with tools of 2025.",
+      "severity": "none",
+      "explanation": "The question stays with the studied type of team and claims nothing about all tools.",
+      "suggestedFix": ""
+    }
+  ]
+}

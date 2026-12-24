@@ -1,0 +1,175 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "mid.ts",
+  "seed": "1798124226288",
+  "questions": [
+    {
+      "position": 21,
+      "questionKey": "7Jk3vzcNLWCu",
+      "setup": "A sales manager cannot read SQL. An AI model wrote two queries, A and B, that list the orders with a late payment. The manager takes ten real orders and writes the correct list by hand. Query A returns a different list for these orders. Query B returns the same list as the manager.",
+      "question": "What does the check of the sales manager show about the two queries?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Neither query is ruled out, because ten orders are too few"
+        },
+        {
+          "label": "B",
+          "text": "Query A is wrong, and query B needs a check on other orders"
+        },
+        {
+          "label": "C",
+          "text": "Query A is wrong, and query B needs no check on other orders"
+        },
+        {
+          "label": "D",
+          "text": "Neither query is ruled out, because the manager cannot read SQL"
+        }
+      ]
+    },
+    {
+      "position": 66,
+      "questionKey": "7USWPKooW0vF",
+      "setup": "Your developers speak Chinese at work, and they write Chinese and English equally well. With a commercial model of 2026, requests for short functions gave equally good code in both languages. To save money, your team now moves to a code model from 2024.",
+      "question": "In which language do you ask the developers to write their requests to the older model?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "In English, because older code models cannot read requests in Chinese"
+        },
+        {
+          "label": "B",
+          "text": "In Chinese, because people describe their work best in their daily language"
+        },
+        {
+          "label": "C",
+          "text": "In English, because older code models solve more tasks from English requests"
+        },
+        {
+          "label": "D",
+          "text": "In either language, because the languages gave equal results before"
+        }
+      ]
+    },
+    {
+      "position": 68,
+      "questionKey": "swe5hd+L2Xhe",
+      "setup": "In a four-week student hackathon, each member of a team builds one part of the product with generative AI. In one team, each part works alone. Together, the parts store the same customer in two different ways. Teams with the same AI tools and less programming experience delivered products that fit together.",
+      "question": "What is the most likely cause of the poor fit between the parts of this team?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The members did not agree on the decisions that their parts share"
+        },
+        {
+          "label": "B",
+          "text": "The members did not test their own parts enough before the last week"
+        },
+        {
+          "label": "C",
+          "text": "The members use AI tools that are too weak for a whole product"
+        },
+        {
+          "label": "D",
+          "text": "The members have too little programming skill to connect generated parts"
+        }
+      ]
+    },
+    {
+      "position": 72,
+      "questionKey": "BF8WLhBbh3ew",
+      "setup": "Coding agents built 30 complete apps, and each app runs on the laptop of its developer. The IT team copies the projects to a clean machine and follows the setup steps of each project. Ten apps do not start. Your manager says: \"The agents wrote faulty code in ten apps.\"",
+      "question": "Which number tests this statement of the manager about the ten apps?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "How many of the ten apps work after IT installs missing packages"
+        },
+        {
+          "label": "B",
+          "text": "How many of the ten apps have more code than the other apps"
+        },
+        {
+          "label": "C",
+          "text": "How many of the ten apps come from the same coding agent"
+        },
+        {
+          "label": "D",
+          "text": "How many of the other 20 apps show errors in later use"
+        }
+      ]
+    },
+    {
+      "position": 75,
+      "questionKey": "SCtFKGMA6ErL",
+      "setup": "Analysts who do not know SQL ask an AI tool for database queries. The screen shows the SQL text and the result. The analysts miss queries that filter or combine the data in a wrong way, because the results look normal.",
+      "question": "Which addition to the screen addresses the errors that these analysts miss?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "A list of the query steps in plain words, open to corrections"
+        },
+        {
+          "label": "B",
+          "text": "A chart of the result, with the totals of each column"
+        },
+        {
+          "label": "C",
+          "text": "A score that shows how certain the model is of its query"
+        },
+        {
+          "label": "D",
+          "text": "A link from each SQL command to its page in the manual"
+        }
+      ]
+    },
+    {
+      "position": 90,
+      "questionKey": "M0UGXCjWspNM",
+      "setup": "Two researchers write analysis scripts with the same AI tool. Author A checks with automated tests, and has little trust in the tool and in their own skill. Author B only runs the script, and has much trust in both. Each author then rates how sure they are of their check.",
+      "question": "Which of the two authors do you expect to give the higher rating?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Neither author, because each check ends with a script that works"
+        },
+        {
+          "label": "B",
+          "text": "Author B, because certainty follows trust more than the kind of check"
+        },
+        {
+          "label": "C",
+          "text": "Author A, because automated tests give better evidence than a run"
+        },
+        {
+          "label": "D",
+          "text": "Author B, because a run on real data checks more than tests do"
+        }
+      ]
+    },
+    {
+      "position": 98,
+      "questionKey": "zXkbX6Dni9iI",
+      "setup": "A course prepares learners to maintain small apps without AI. They first build an app with an AI tool. One class accepts the AI changes freely. The other class must explain each change first. The apps of both classes work equally well. The teacher wants to drop the rule about explanations.",
+      "question": "What do you answer to the teacher about the rule for explanations?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Keep it, because equal apps can hide unequal skill in maintenance"
+        },
+        {
+          "label": "B",
+          "text": "Drop it, because equal apps show equal skill in both classes"
+        },
+        {
+          "label": "C",
+          "text": "Keep it, because explained changes lead to more reliable apps"
+        },
+        {
+          "label": "D",
+          "text": "Drop it, because explanations train words and not practical skill"
+        }
+      ]
+    }
+  ]
+}

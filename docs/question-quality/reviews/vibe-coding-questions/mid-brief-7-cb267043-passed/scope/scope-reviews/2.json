@@ -1,0 +1,100 @@
+{
+  "questionKey": "ViLkym6APWLL",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "An AI model with a high score for new features.",
+      "inEvidence": "\"Nine models including Claude Opus 4.6 and GPT-5.2\".",
+      "standing": "match",
+      "explanation": "A model with a high score is an example of the models in ViBench, which include leading ones.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "The score comes from tasks on a supplied, tested app. The team wants features on an app that the model built itself.",
+      "inEvidence": "The Vibe-on-Vibe setting, in which \"a model extends code it generated itself\".",
+      "standing": "match",
+      "explanation": "The monthly features are extensions of the model's own code. The contrast with a supplied app is the contrast that the word \"degraded\" implies.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "How well the model adds features, against its benchmark score.",
+      "inEvidence": "The models \"degraded\", and complete failure rates rose sharply.",
+      "standing": "match",
+      "explanation": "Both concern success at an extension of an app.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "The score is too high for work on the model's own code.",
+      "inEvidence": "Seven of nine models got worse in the Vibe-on-Vibe setting.",
+      "standing": "match",
+      "explanation": "Worse results on own code mean that a score from supplied code is an overestimate.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The question does not say that some models did not degrade.",
+      "inEvidence": "Two of nine models did not degrade, and the study is one benchmark with 105 artifacts.",
+      "standing": "match",
+      "explanation": "The word \"probably\" leaves room for the two exceptions, so a player does not apply the result as a fixed rule.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "\"It is probably too high\".",
+      "inEvidence": "Grade moderate, seven of nine models.",
+      "standing": "match",
+      "explanation": "\"Probably\" agrees with a moderate grade and a clear majority of the models.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "benchmark",
+    "basis": "\"ViBench, nine models including Claude Opus 4.6 and GPT-5.2, 105 artifacts, 2026\""
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "\"Because errors in its own code add up\".",
+      "inEvidence": "\"Errors compound when a model extends code it generated itself\", from a comparison of settings in a benchmark.",
+      "severity": "none",
+      "explanation": "The reason in the answer is the statement of the claim itself. The question adds no stronger cause.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "A prediction for one model and one team app.",
+      "inEvidence": "A result for seven of nine models.",
+      "severity": "none",
+      "explanation": "The prediction for the one case carries the word \"probably\".",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "The score is \"probably\" too high.",
+      "inEvidence": "Most models degraded, but not all.",
+      "severity": "none",
+      "explanation": "The answer states a likelihood and not a certain result.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The question asks how a score applies to future work.",
+      "inEvidence": "Differences across 105 artifacts.",
+      "severity": "none",
+      "explanation": "No single failed task is explained in the question.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "An unnamed model that builds and extends an app of a team.",
+      "inEvidence": "Nine models in one benchmark.",
+      "severity": "none",
+      "explanation": "The result covers several models, and the hedge covers the step from the benchmark to the team app.",
+      "suggestedFix": ""
+    }
+  ]
+}

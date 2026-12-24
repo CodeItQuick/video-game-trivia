@@ -1,0 +1,113 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "mid.ts",
+  "promptVersion": "evidence-scope-brief-2",
+  "withoutClaim": [],
+  "results": [
+    {
+      "position": 21,
+      "questionKey": "7Jk3vzcNLWCu",
+      "claimIds": [
+        "vibe_coding-75"
+      ],
+      "design": {
+        "kind": "mixed",
+        "basis": "\"A 2022 text-to-SQL study with Codex candidates\" that compared choices with expert annotators, and \"a 2025 study of 18 users in which tests ... improved detection of issues\""
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 66,
+      "questionKey": "7USWPKooW0vF",
+      "claimIds": [
+        "vibe_coding-69"
+      ],
+      "design": {
+        "kind": "benchmark",
+        "basis": "\"Function-level benchmarks: nine code models in 2024, three reasoning models on HumanEval-XL in 2026, and a 2026 Verilog benchmark\""
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 68,
+      "questionKey": "swe5hd+L2Xhe",
+      "claimIds": [
+        "vibe_coding-94"
+      ],
+      "design": {
+        "kind": "mixed",
+        "basis": "\"A four-week student hackathon in 2025, a 2026 multi-institution study with team experiments of 47 students, and ten design teams of 40 students\""
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 72,
+      "questionKey": "BF8WLhBbh3ew",
+      "claimIds": [
+        "vibe_coding-65"
+      ],
+      "design": {
+        "kind": "observational",
+        "basis": "\"One 2026 study of 300 artifacts from three coding agents\", in which the researchers ran the artifacts and sorted the failures"
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 75,
+      "questionKey": "SCtFKGMA6ErL",
+      "claimIds": [
+        "vibe_coding-101"
+      ],
+      "design": {
+        "kind": "experimental",
+        "basis": "\"SQLucid, a 2024 user study\", with accuracy that \"rose from 48 to 85 percent, against 56 and 67 percent for two earlier correction methods\""
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 90,
+      "questionKey": "M0UGXCjWspNM",
+      "claimIds": [
+        "vibe_coding-53"
+      ],
+      "design": {
+        "kind": "observational",
+        "basis": "\"527 accounts from a 2025 survey of researchers who write code, with a 2025 grey literature review\""
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 98,
+      "questionKey": "zXkbX6Dni9iI",
+      "claimIds": [
+        "vibe_coding-50"
+      ],
+      "design": {
+        "kind": "mixed",
+        "basis": "\"A 2026 between-subjects experiment with 78 AI-native learners\", with \"a 2026 mixed-methods study\" of non-technical users"
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    }
+  ]
+}

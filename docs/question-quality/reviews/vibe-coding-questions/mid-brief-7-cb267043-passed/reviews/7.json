@@ -1,0 +1,117 @@
+{
+  "questionKey": "mgpsw6Eghx6G",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Over ten rounds a page must come closer to a reference picture. In each round someone directs the change and someone scores the result, and I can do only one of these. Which allocation between me and the AI gives the best final match?",
+  "inferredObjective": "The player knows that human effort is worth most in the direction of the work, and that the evaluation is the job to delegate to the AI.",
+  "givenInformation": [
+    "The page goes through ten rounds",
+    "The target is a picture that the person and the AI both have",
+    "Each round needs an instruction and a score",
+    "The score only decides if the new page replaces the old one",
+    "The person has time for one job in each round"
+  ],
+  "explanationOnly": [
+    "The study that compared human and AI instructions across rounds",
+    "The observation that results stall or drift when an AI directs all rounds"
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "The instruction determines what changes, and a person sees the relevant differences from the picture and keeps the direction over many rounds. The score only accepts or rejects, so an AI judge that is good enough costs little.",
+  "confidence": 0.86,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    {
+      "text": "Human instructions keep the page on course over many rounds better than AI instructions",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The AI can compare two pages with the picture well enough for an accept or reject decision",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The score has no influence on the content of the next instruction",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The final quality depends most on a reliable judge, because a bad page must never replace a good one",
+      "answer": "A",
+      "removedByText": true,
+      "resolvedBy": "The setup limits the score to the replacement decision, so it cannot create an improvement"
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "The AI has the picture and writes detailed instructions fast. A human judge stops each step in the wrong direction.",
+      "assumptions": [
+        "AI instructions contain enough good steps for the judge to select"
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "A judge can only keep or drop what the instructions produce. AI instructions tend to repeat or drift, so good selection has little to select.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "The first instruction sets the direction, and the AI only refines after that.",
+      "assumptions": [
+        "The direction of the first round lasts for nine more rounds"
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Each round reveals new differences, and without human direction the later rounds lose the target.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "I put my one job into the part that steers the page, and I give the simple comparison to the AI.",
+      "assumptions": [
+        "The AI score is adequate for a choice between two pages"
+      ],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It places the human where the result is decided and respects the limit of one job.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "A change of roles brings two views and prevents that one party gets stuck.",
+      "assumptions": [
+        "Variety is worth more than constant human direction"
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Half of the rounds then have AI direction, which gives up part of the human contribution with no compensation.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [
+    {
+      "word": "closest",
+      "decidedBy": "The similarity of the final page to the picture",
+      "isStated": true,
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "answer B",
+      "category": "consistent-style",
+      "severity": "minor",
+      "explanation": "The question asks how to divide two jobs, but \"You write the first instruction, and the AI writes the others\" gives only one job. Nobody is named for the scores.",
+      "recommendation": "Name the person or the AI that scores the pages in answer B."
+    }
+  ],
+  "verdict": "keep"
+}

@@ -1,0 +1,100 @@
+{
+  "questionKey": "osECvn4S2Cc/",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Women and men at a large hackathon.",
+      "inEvidence": "Women and men at 'one of the largest hackathons'.",
+      "standing": "match",
+      "explanation": "The setup describes the studied group itself.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "Use of generative AI for technical tasks and for brainstorming and market research at the event.",
+      "inEvidence": "The same tasks: 'coding, prototyping and API integration' and 'brainstorming and market research'.",
+      "standing": "match",
+      "explanation": "The setup repeats the tasks and the event of the claim.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The pattern of use across tasks weakens low general interest as an explanation.",
+      "inEvidence": "Use for each kind of task. Interest was not measured.",
+      "standing": "match",
+      "explanation": "The question asks what the pattern weakens, and not what the study measured about interest. A general lack of interest predicts a gap in all tasks, and the claim reports 'minimal or reversed gaps' in two.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Women used it less for technical tasks, and the gap was very small or reversed for the other tasks.",
+      "inEvidence": "Women used it less for technical tasks, 'with minimal or reversed gaps for brainstorming and market research'.",
+      "standing": "match",
+      "explanation": "Both parts of the pattern go the same way as in the claim.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The conclusion is about the pattern at this one hackathon.",
+      "inEvidence": "Self-reported use, and a separate Norwegian survey in which men used chatbots more often and for more kinds of task.",
+      "standing": "match",
+      "explanation": "The survey shows a wider gap in another group, but the question says 'this pattern' and stays with the event. Self-report does not change which explanation the pattern weakens.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "Which explanation the pattern weakens 'most'.",
+      "inEvidence": "Moderate grade.",
+      "standing": "match",
+      "explanation": "'Weaken most' is a comparison between explanations. It does not reject one or prove another.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "observational",
+    "basis": "'A 2025 quantitative study of one of the largest hackathons', 'a 2024 survey' and 'Self-reported use'."
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The organizer collects explanations, and one of them loses support.",
+      "inEvidence": "A difference in use with no tested cause.",
+      "severity": "none",
+      "explanation": "The question names no explanation as the true cause of the gap. It only tests one against the pattern.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "The statement is about women as a group.",
+      "inEvidence": "Group differences in use.",
+      "severity": "none",
+      "explanation": "No single participant or team gets a conclusion.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "Past results: women 'used generative AI less than men'.",
+      "inEvidence": "The same result at the hackathon.",
+      "severity": "none",
+      "explanation": "The setup reports what happened at one event and does not say that it always happens.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "No AI system fails in the setup.",
+      "inEvidence": "The study measured who used the AI.",
+      "severity": "none",
+      "explanation": "The subject is use by people, so there is no failure to diagnose.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "One large hackathon and generative AI in general.",
+      "inEvidence": "One of the largest hackathons, with models not named.",
+      "severity": "none",
+      "explanation": "The question stays with the event and makes no statement about workplaces or other groups.",
+      "suggestedFix": ""
+    }
+  ]
+}

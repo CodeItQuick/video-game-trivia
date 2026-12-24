@@ -1,0 +1,15 @@
+{
+  "explanationKey": "8KAGPCH4eDY1",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "e",
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"The most likely cause is missing agreement between them\" states the same cause as the marked answer.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The customer that is stored in two ways, the other teams, their experience and their tools are all displayed. The hackathon of 2025 is named as research, separate from the team in the setup.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It derives the cause from the symptom, two different decisions about one customer, and removes skill and tools by the comparison with the other teams.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "The player who blames missing tests reads that \"more tests of each part alone do not show that two parts store a customer in different ways\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The diagnosis comes first from the facts of the case. The studies follow with their years, and the advice to ask early who decides starts with \"So\" and is not given as a finding.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It says \"research on student teams\", \"four-week hackathon in 2025\" and \"47 students\", so the player sees the population and the size.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The last sentence gives an action for team work: \"ask a team early who decides what the parts share\".", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "That two members made different decisions follows from the setup, where each member builds one part and the parts store the customer in two ways. No new event appears.", "suggestedFix": "" }
+  ]
+}

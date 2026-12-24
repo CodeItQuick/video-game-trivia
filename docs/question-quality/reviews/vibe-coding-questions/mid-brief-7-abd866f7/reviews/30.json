@@ -1,0 +1,45 @@
+{
+  "questionKey": "4IwtauD8BrlL",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A veteran developer and daily agent user often stops the agent to change its plan, its data structure and the size of its change, although its code passes the tests. What does this say about how she works?",
+  "inferredObjective": "The player recognizes that frequent steering by an expert is deliberate control of the design, not a sign of poor prompts or of a weak agent.",
+  "givenInformation": [
+    "She has fifteen years of experience and one year of daily agent use",
+    "She rejects the first plan, names another data structure and asks for a smaller change",
+    "The code of the agent passed its tests each time"
+  ],
+  "explanationOnly": [
+    "Field studies in which experienced developers plan and supervise agents instead of full delegation"
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "All three interruptions concern the plan, the data structure and the scope. These are design decisions, and the agent continues to write the code.",
+  "confidence": 0.97,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "The plan, the data structure and the size of a change are design decisions", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "A year of daily use is enough to learn how to prompt the agent", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "A full first prompt with the data structure and the scope makes the three corrections unnecessary.", "assumptions": ["Good use of an agent means one prompt without later steering"], "contradictsScenario": false, "standing": "wrong", "reason": "She has used the agent daily for a year, and a reaction to a proposed plan is normal supervision and not a lack of skill.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Three corrections in one feature suggest that the agent does not find a good solution alone.", "assumptions": ["A rejected plan means that the agent cannot do the task"], "contradictsScenario": true, "standing": "wrong", "reason": "The code passed its tests each time, so the agent can do the work. Her objections concern the design.", "resolvedBy": "" },
+    { "answer": "C", "argument": "She decides the structure and the scope, and the agent does the typing.", "assumptions": ["Her corrections are intentional"], "contradictsScenario": false, "standing": "defensible", "reason": "It explains all three interruptions, the passed tests and her experience.", "resolvedBy": "" },
+    { "answer": "D", "argument": "A careful developer tries an agent on supervised work before she trusts it with more.", "assumptions": ["She is still in a trial phase"], "contradictsScenario": true, "standing": "wrong", "reason": "A year of daily use is no trial phase, and she already uses the agent for a feature.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [
+    { "word": "most likely", "decidedBy": "The explanation that fits the content of the interruptions, her experience and the passed tests", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "answer D",
+      "category": "distractor-quality",
+      "severity": "minor",
+      "explanation": "\"She tests the agent before she hands it complete features\" conflicts with \"has used a coding agent each day for a year\", so few players consider it. A and B remain as wrong answers that a player can pick.",
+      "recommendation": "Give D a cause that fits a year of use, for example that she does not trust the tests of the agent."
+    }
+  ],
+  "verdict": "keep"
+}

@@ -1,0 +1,15 @@
+{
+  "explanationKey": "Pm04/SLDNIYN",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "b",
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"So a narrow tool in one day is realistic\" supports a working tool for this file type.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It addresses failing code, wrong plots, a product for other labs and the known plots, all of which the player sees. The omics and inventory tools are research cases.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It shows people with little or no coding experience who finished working tools with one purpose in minutes or in about 13 hours.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "The player who expected screens without correct plots reads that this is \"too dark\", and the inventory app that met all eight requirements shows why.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The outcomes are introduced as \"case reports\", and the general estimate follows with \"So\". \"A failure is still possible\" keeps it from a promise.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It says that \"the builders evaluated their own tools, the scope was narrow, and the reports are silent on long-term upkeep\", and it gives the year.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns what scope to expect in a day, and to compare new plots with the known ones before use.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The narrow task, the known plots, the current tool and the free day are all in the setup.", "suggestedFix": "" }
+  ]
+}

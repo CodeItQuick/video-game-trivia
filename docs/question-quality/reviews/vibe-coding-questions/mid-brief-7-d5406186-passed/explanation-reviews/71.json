@@ -1,0 +1,15 @@
+{
+  "explanationKey": "amFrM3w9lK3Z",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "a",
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "It says that \"a request that prescribes layers, a database and its library fits the lower rate\", which is the marked answer.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The layers, the database and its library, the open request, Flask and the one file all appear in the answers. The 27 points and the eight frameworks are presented as study facts, not as facts of the two teams.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It gives the measured fall from baseline to fully specified tasks and a cause: \"Faults in the data layer were the leading cause\". That connects the prescribed database and library with failed tests.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "It meets the open-request intuition directly: \"It seems natural that an open request gives worse code, but the baseline tasks had fewer structural rules and passed more tests.\"", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The study results come first, and \"So a request that prescribes layers ... fits the lower rate\" marks the conclusion. The 27 points, the data layer and the Flask result all match the evidence.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It gives the year, the eight frameworks, that the fall is an average, and the exception that matters here: mid-tier models did well on minimal frameworks. The count of tasks does not change the use of the answer.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "A player learns to expect more failed tests when a request prescribes more structure, and to expect the faults in the data layer. The text gives an expectation and not an action, which is sufficient.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The same model, the same API description, the same tests and the two pass rates are all in the setup. The explanation adds only study findings.", "suggestedFix": "" }
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "questionKey": "mgpsw6Eghx6G",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "Both objectives give the instructions to the person and the evaluation to the AI. The player divides two jobs under a limit of one job in each round, which is a choice of an action. The answer changes how a person works with a model, so it is more than a recalled finding.",
+  "flags": []
+}

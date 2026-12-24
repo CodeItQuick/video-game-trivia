@@ -1,0 +1,13 @@
+{
+  "questionKey": "pNWANTIU0ASN",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "Both objectives ask the player to hold the evaluator constant so that the model is the only difference. The answers are changes that the player makes, so practical application fits.",
+  "flags": [
+    {
+      "kind": "no-knowledge",
+      "explanation": "The blind reviewer marked the question as answerable without knowledge. The setup pairs \"Evaluator X\" with model A and \"Evaluator Y\" with model B, and the question asks for a \"fair\" comparison. Only one answer removes that visible difference, so general reasoning about fair comparisons is enough.",
+      "suggestedFix": "Ask for the decision that depends on how much evaluators disagree, for example whether the gap of 15 points supports the choice of model A, and do not use the word \"fair\"."
+    }
+  ]
+}

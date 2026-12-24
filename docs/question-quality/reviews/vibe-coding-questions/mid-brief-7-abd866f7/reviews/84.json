@@ -1,0 +1,46 @@
+{
+  "questionKey": "HC9bvm6TRd7z",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A teacher knows one thing about the AI knowledge of each student. Which of these facts best predicts that a student writes good prompts?",
+  "inferredObjective": "The player knows which part of AI literacy goes together with prompt quality: an understanding of how a model works, and not familiarity, tool knowledge or views about AI.",
+  "givenInformation": [
+    "Students work in pairs with a language model in a data analysis course.",
+    "One student of each pair writes the prompts.",
+    "The teacher wants students who are likely to write good prompts.",
+    "She has no earlier prompts and knows one fact about each student."
+  ],
+  "explanationOnly": [
+    "Studies relate parts of AI literacy to the quality of prompts."
+  ],
+  "selectedAnswer": "D",
+  "selectedReason": "A student who knows how a model produces text knows that it uses only the given context, so this student is more likely to supply context and exact instructions.",
+  "confidence": 0.72,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    { "text": "An understanding of the model predicts prompt quality better than frequent use does.", "kind": "missing", "changesAnswer": true, "resolvedBy": "The evidence that relates each part of AI literacy to prompt quality, or a fact in the setup that weakens the other candidates." },
+    { "text": "The \"AI apps\" in answer C give little practice with written prompts.", "kind": "missing", "changesAnswer": true, "resolvedBy": "The type of app in answer C, for example photo or music apps, or chat assistants." }
+  ],
+  "otherReadings": [
+    { "reading": "\"Uses AI apps with ease in daily life\" means daily practice with chat assistants, so the student has experience with prompts.", "answer": "C", "removedByText": false, "resolvedBy": "A statement of which apps the student uses, and if they need written prompts." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "A critical view of AI helps a student to doubt a weak reply and to improve the prompt.", "assumptions": ["Judgment about AI in society transfers to the wording of a prompt."], "contradictsScenario": false, "standing": "wrong", "reason": "A discussion of benefits and risks is general, and it does not show that the student can instruct a model.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Broad knowledge of tools shows interest and an idea of what models can do.", "assumptions": ["Knowledge of names and features comes with use."], "contradictsScenario": false, "standing": "wrong", "reason": "The pairs use one given model, so a list of tools and features does not help with a prompt.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Prompting is a practical skill, and a student who uses AI each day has the most practice.", "assumptions": ["The daily apps are chat assistants that need written prompts."], "contradictsScenario": false, "standing": "defensible", "reason": "With the common meaning of \"AI apps\" in this course, daily practice is as good a sign of skill as theory, and the text does not decide between them.", "resolvedBy": "A statement that the apps do not need written prompts, or that ease comes from simple requests." },
+    { "answer": "D", "argument": "Knowledge of how the model works explains why context, examples and exact instructions matter.", "assumptions": ["The student applies the theory to a prompt."], "contradictsScenario": false, "standing": "defensible", "reason": "It is the one fact that concerns the link between the input and the output of the model.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "answer C",
+      "category": "one-defensible-answer",
+      "severity": "major",
+      "explanation": "\"One who uses AI apps with ease in daily life\" can mean a daily user of chat assistants. Such a student has practice with prompts, which is as good a reason as the theory in answer D. The player must guess that the author does not count these apps as practice.",
+      "recommendation": "Name apps that need no written prompts, for example photo filters and music suggestions, so that daily use is not practice with prompts."
+    }
+  ],
+  "verdict": "reword"
+}

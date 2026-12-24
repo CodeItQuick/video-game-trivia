@@ -1,0 +1,13 @@
+{
+  "questionKey": "u55mKngERMpk",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "Both objectives ask the player to choose the outcome measure that matches the claimed benefit, better checking of an AI analysis. The reviewer states it more generally and names the measures to avoid. The player chooses an action for a product, so practical application fits.",
+  "flags": [
+    {
+      "kind": "no-knowledge",
+      "explanation": "The blind review marks the question as answerable without knowledge. The setup names the benefit, \"help people check an AI data analysis better\", and only \"The share of planted mistakes that each group notices\" describes the result of a check. General reasoning matches the two.",
+      "suggestedFix": "Replace the answer on the correct analyses of the AI with a measure of checking that has a flaw, such as the number of mistakes that users report in analyses with an unknown number of mistakes."
+    }
+  ]
+}

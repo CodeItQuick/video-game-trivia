@@ -1,0 +1,100 @@
+{
+  "questionKey": "6PKFbLQIlRAb",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Students in a first programming course.",
+      "inEvidence": "\"355 introductory students in 2025\".",
+      "standing": "match",
+      "explanation": "The setup names the same group that the study observed.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "Students send prompts or edit by hand, and the tasks become harder during the course.",
+      "inEvidence": "Builders choose between prompts and manual edits \"as tasks get harder\".",
+      "standing": "match",
+      "explanation": "The choice at each step and the rise in difficulty are both in the claim.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The share of steps that are edits by hand, and the size of those edits.",
+      "inEvidence": "The move to manual editing, and edits that are \"short last-mile repairs, often a single line\".",
+      "standing": "match",
+      "explanation": "A record of steps corresponds to the 13,305 recorded interactions, and the edit type is the same.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "The share of manual edits rises on harder tasks.",
+      "inEvidence": "Builders \"move from prompting to manual editing as tasks get harder\".",
+      "standing": "match",
+      "explanation": "A move from prompts to edits is a rise in the share of edits.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The question stays with a first course.",
+      "inEvidence": "The data comes from introductory students, not from professionals.",
+      "standing": "match",
+      "explanation": "The most important limit, the student group, is stated in the first words of the setup.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "\"How do you expect\" and \"most edits\".",
+      "inEvidence": "Grade moderate, and \"most of those edits\".",
+      "standing": "match",
+      "explanation": "The question asks for an expectation and keeps the word \"most\" from the claim.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "observational",
+    "basis": "\"13,305 interactions from 355 introductory students in 2025, and a 2025 framework analysis\""
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The share rises on the harder tasks.",
+      "inEvidence": "An observed shift as tasks get harder.",
+      "severity": "none",
+      "explanation": "The answer describes a pattern that appears with difficulty. It has no \"because\" and recommends no change.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "A share for the students of a course.",
+      "inEvidence": "A pattern across 355 students.",
+      "severity": "none",
+      "explanation": "The measure is a group share, and no single student is predicted.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "The player says what to expect.",
+      "inEvidence": "A usual shift, and a type that covers most edits.",
+      "severity": "none",
+      "explanation": "\"Expect\" and \"most\" keep the answer at the level of the usual result.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The question does not mention a failure of a system.",
+      "inEvidence": "Interaction data of students.",
+      "severity": "none",
+      "explanation": "There is no failed task to explain.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "Beginners in a course.",
+      "inEvidence": "Beginners in a course.",
+      "severity": "none",
+      "explanation": "The question does not move the student result to professional developers.",
+      "suggestedFix": ""
+    }
+  ]
+}

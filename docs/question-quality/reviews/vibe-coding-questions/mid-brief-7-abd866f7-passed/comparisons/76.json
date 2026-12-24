@@ -1,0 +1,13 @@
+{
+  "questionKey": "5HA3gwXS69Ft",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "Both objectives say that a raw prompt count overstates the number of requested features because prompts repeat earlier requests. The player picks the count that tests a conclusion from shown data, so evidence interpretation fits.",
+  "flags": [
+    {
+      "kind": "no-knowledge",
+      "explanation": "The blind reviewer marked the question as answerable without knowledge. The conclusion is about \"20 more features\", and \"Prompts with a goal that no earlier prompt had\" is close to a definition of a new feature request. A player can match the two without the knowledge that prompts often repeat.",
+      "suggestedFix": "Ask what most likely explains the extra 20 prompts, so that the player must supply the fact that many prompts repeat an earlier request."
+    }
+  ]
+}

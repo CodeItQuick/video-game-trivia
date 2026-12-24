@@ -1,0 +1,13 @@
+{
+  "questionKey": "jR6E5So1kz9Z",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "Both objectives ask the player to trace mixed customer data to a separation rule that the prompt never stated. The reviewer also names the exclusion of session and data faults, which is a part of the same diagnosis. The answers are causes, so the written type fits.",
+  "flags": [
+    {
+      "kind": "no-knowledge",
+      "explanation": "The blind review marks the question as answerable without knowledge. The setup quotes the full prompt, \"Users can log in, create invoices and search invoices.\", and a reader sees that it does not mention companies. That observation matches \"The prompt states no rule that separates the companies\" directly.",
+      "suggestedFix": "Describe in the setup what the prompt asked for, without the full quote, so that the player must infer the missing rule from the symptoms."
+    }
+  ]
+}

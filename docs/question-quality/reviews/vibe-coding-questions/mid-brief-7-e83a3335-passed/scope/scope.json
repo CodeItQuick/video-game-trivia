@@ -1,0 +1,107 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "mid.ts",
+  "withoutClaim": [],
+  "questions": [
+    {
+      "position": 9,
+      "questionKey": "8w0SmQfcPumE",
+      "setup": "A professional developer and a colleague who cannot code each vibe coded a tool for your company. They describe the strengths and the weaknesses of their tools in nearly the same words. Your manager therefore plans the same short review for both tools.",
+      "question": "Which difference between the two builders does this review plan most likely ignore?",
+      "correctAnswer": "Their ability to find faults in their tool",
+      "wrongAnswers": [
+        "Their standards for the quality of software",
+        "Their trust in the output of the AI",
+        "Their openness about faults in their tool"
+      ],
+      "claims": [
+        {
+          "id": "vibe_coding-02",
+          "claim": "Non-coders, novices and professional developers perceive the quality of vibe-coded software similarly, but their capacity to evaluate, debug and verify it differs with experience",
+          "grade": "moderate",
+          "boundary": "A 2026 survey of 162 vibe coders, and a 2025 think-aloud study in which advanced students gave far more codebase context than introductory students on Replit"
+        }
+      ]
+    },
+    {
+      "position": 44,
+      "questionKey": "jR6E5So1kz9Z",
+      "setup": "An AI tool built an invoice app from this prompt: \"Users can log in, create invoices and search invoices.\" One company used the app without problems. Now four companies share the app and its database. Each search shows the invoices of all four companies, and each invoice names the correct company.",
+      "question": "What most likely causes the mixed search results?",
+      "correctAnswer": "The prompt states no rule that separates the companies",
+      "wrongAnswers": [
+        "The login gives some users the session of another company",
+        "The tool ignored an instruction that the prompt contains",
+        "The app saves some invoices under the wrong company"
+      ],
+      "claims": [
+        {
+          "id": "vibe_coding-52",
+          "claim": "Taking vibe-coded software toward production moves the effort from writing code to stating and auditing constraints the generator leaves out, such as tenant isolation, background processing and integration",
+          "grade": "moderate",
+          "boundary": "A 2026 experience report from one full-stack team on two systems, and the 2025 product team interviews. Small samples, and access control as a vulnerability belongs to `security`"
+        }
+      ]
+    },
+    {
+      "position": 49,
+      "questionKey": "1TvDXqbzhO0m",
+      "setup": "A dataset of coding agent sessions from open-source projects records who wrote the committed code. In 25 percent of the sessions, the person wrote all of it. A colleague says: \"In those sessions, the agent was useless.\"",
+      "question": "Which session belongs to this 25 percent and speaks against the colleague?",
+      "correctAnswer": "The agent found the faulty function, and the person wrote the fix",
+      "wrongAnswers": [
+        "The agent wrote the fix, and the person reviewed and committed it",
+        "The agent wrote a first version, and the person corrected some lines",
+        "The agent wrote the code, and the person wrote the detailed plan"
+      ],
+      "claims": [
+        {
+          "id": "vibe_coding-40",
+          "claim": "Real coding agent use is bimodal: in 41 percent of sessions the agent wrote virtually all committed code, and in 25 percent the human wrote all of it",
+          "grade": "moderate",
+          "boundary": "One 2026 dataset of almost 18,000 open-source sessions, about 85 percent of them Claude Code. Open-source developers only. The same study's vulnerability and code-survival findings belong to `security` and `code_quality`"
+        }
+      ]
+    },
+    {
+      "position": 51,
+      "questionKey": "0S371AodhXsD",
+      "setup": "An agent built a backend that passed almost all API tests. You then asked for the same API with new rules: separate code layers, a PostgreSQL database and an ORM. An ORM maps objects to tables. The new backend starts, but many tests report wrong response content.",
+      "question": "Which part of the new backend do you inspect first?",
+      "correctAnswer": "The database queries and the object mapping",
+      "wrongAnswers": [
+        "The route definitions and the status codes",
+        "The validation of the request fields",
+        "The function calls between the code layers"
+      ],
+      "claims": [
+        {
+          "id": "vibe_coding-18",
+          "claim": "As structural requirements accumulate, agent-built backends fail more: assertion pass rates fell 27.28 points on average from baseline to fully specified tasks, with data-layer defects the leading cause",
+          "grade": "moderate",
+          "boundary": "80 greenfield and 20 feature tasks across eight web frameworks, 2026. Mid-tier models did well on minimal frameworks such as Flask and worse on convention-heavy ones such as Django"
+        }
+      ]
+    },
+    {
+      "position": 55,
+      "questionKey": "u55mKngERMpk",
+      "setup": "Small studies of research prototypes found that visible steps help people check an AI data analysis better than raw code in a chat. Your product shows raw code. You build a second display with visible steps, and two groups of users try the two displays.",
+      "question": "Which measurement tests whether your users get the same benefit?",
+      "correctAnswer": "The share of planted mistakes that each group notices",
+      "wrongAnswers": [
+        "The share of correct analyses that the AI writes for each group",
+        "The share of users in each group who trust the analysis",
+        "The time that each group needs to approve an analysis"
+      ],
+      "claims": [
+        {
+          "id": "vibe_coding-71",
+          "claim": "Breaking AI-generated data analysis into visible steps helps people check it: step-wise or phase-wise decomposition, helper columns and visual traces of the code made errors easier to find than a chat reply with raw code",
+          "grade": "moderate",
+          "boundary": "Four small within-subjects studies from 2023 to 2025 (n=18, 24, 12 and 18) with code generators of those years, and a 2025 survey in which step formatting helped business users only partly (`-21`). Research prototypes, not commercial builders"
+        }
+      ]
+    }
+  ]
+}

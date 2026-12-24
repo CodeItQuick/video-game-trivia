@@ -1,0 +1,7 @@
+{
+  "questionKey": "Gbya/M8qECK5",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "Both objectives say that a result from static page parts is too optimistic for interactive parts. The question asks for this judgment of a shown test result, so evidence-interpretation fits. The player needs to know that generated behavior is weaker than generated layout.",
+  "flags": []
+}

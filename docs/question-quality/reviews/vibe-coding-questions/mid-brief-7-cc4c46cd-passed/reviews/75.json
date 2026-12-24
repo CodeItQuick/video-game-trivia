@@ -1,0 +1,34 @@
+{
+  "questionKey": "SCtFKGMA6ErL",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "People without SQL knowledge do not notice generated queries with a wrong filter or join, because the output looks plausible. What can the screen add so that they notice these errors?",
+  "inferredObjective": "The player knows that a non-expert can check generated logic only when the tool shows that logic in a form that the person understands.",
+  "givenInformation": [
+    "The analysts do not know SQL",
+    "The screen shows the SQL text and the result",
+    "The missed errors are wrong filters and wrong combinations of data",
+    "The results of the wrong queries look normal"
+  ],
+  "explanationOnly": [],
+  "selectedAnswer": "A",
+  "selectedReason": "The error sits in the steps of the query, and the analysts know the business meaning but not the SQL. Steps in plain words let them compare each filter and combination with their intention, and correct it.",
+  "confidence": 0.97,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "The analysts know which data they want, so they can judge a step in plain words", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The steps in plain words describe the real query", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "It exposes the filter and the combination in the language of the analysts, at the place where the error is.", "assumptions": ["The description agrees with the query"], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only addition that lets a person without SQL inspect the logic itself.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Totals and a chart can reveal a doubled sum after a wrong combination.", "assumptions": ["A wrong result looks strange in a chart"], "contradictsScenario": true, "standing": "wrong", "reason": "The setup says that the wrong results look normal, and a chart shows the same values again.", "resolvedBy": "" },
+    { "answer": "C", "argument": "A low score tells the analysts which queries need a second look.", "assumptions": ["The score is low when the logic is wrong"], "contradictsScenario": false, "standing": "wrong", "reason": "Models are often certain of wrong queries, and a score does not show which filter or combination is wrong.", "resolvedBy": "" },
+    { "answer": "D", "argument": "The analysts can learn each command and then read the query themselves.", "assumptions": ["Manual pages teach a beginner to find a logic error"], "contradictsScenario": false, "standing": "wrong", "reason": "A manual explains what a command does in general. It does not say if this filter fits the question of the analyst.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [],
+  "verdict": "keep"
+}

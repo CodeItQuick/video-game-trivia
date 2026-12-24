@@ -1,0 +1,15 @@
+{
+  "explanationKey": "N2xS1czb8x9H",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "b",
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"A new session starts without the old chat, and a file carries the plan into it\" supports both halves of the marked answer.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The instruction to forget, the new session in the repository and the larger context window are the displayed options, described by content.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It gives the mechanism: the new session removes the old details, and the file keeps the one thing that must survive.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "The commit with a new session fails because it \"finds the two features, but the plan was only in the chat\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The study is used only for what developers do, and the last sentence says that it \"did not compare the results of these habits\". The mechanism is stated as subject knowledge.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "The tools, the session count, the years and the descriptive nature of the study are given. The report of one developer is not used.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns to save a chat-only plan in a file before a fresh session.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "\"the plan was only in the chat\" repeats \"Only in the chat\" from the setup, which also says that the code is in the repository.", "suggestedFix": "" }
+  ]
+}

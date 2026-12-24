@@ -1,0 +1,15 @@
+{
+  "explanationKey": "CRDwmEYboEMh",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "e",
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"One toolkit for both models removes this difference\" supports the test with both models in one toolkit.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "Model A, Jetpack Compose, the other screens, the second scanner and the new prompt all appear in the setup or the answers. The 702 issues belong to the cited paper.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It names the second variable: \"The two sets of screens differ in the model and also in the toolkit\", and then shows that the toolkit alone can cause the result.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "For the new prompt, it says \"in each of them, model A still has the toolkit with the more accessible screens\". That is why a request for accessible screens does not separate the causes.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The finding is tied to \"A 2026 paper with four studies\", and the conclusion for the scenario starts with \"So the toolkit alone can explain\". The numbers agree with the evidence.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It gives the year, the single paper, \"seven types of screen and three AI tools\", and warns that \"a different result is possible for your models\".", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns to hold the toolkit constant before a report credits the model.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup already says that model A uses Jetpack Compose and that model B uses an older toolkit.", "suggestedFix": "" }
+  ]
+}

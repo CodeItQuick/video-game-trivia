@@ -1,0 +1,7 @@
+{
+  "questionKey": "jiePAY6rqS5q",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "Both objectives ask the player to expect several broken workflows in an app from one run, although the first two tests passed. The question asks for the state of the other 18 workflows, so the text tests this expectation, and prediction fits it.",
+  "flags": []
+}

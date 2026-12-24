@@ -1,0 +1,45 @@
+{
+  "questionKey": "34tViTq7jUVR",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "One non-programmer has ChatGPT practice and good writing, the other has skill in problem decomposition. Who more probably completes a five-function tool, and why?",
+  "inferredObjective": "The player knows that the skill to break a problem into parts predicts success with AI-built software better than frequent use of the chatbot does.",
+  "givenInformation": [
+    "Neither student can program.",
+    "The tool has five connected functions.",
+    "Ana uses ChatGPT each day and writes clear texts.",
+    "Ben seldom uses ChatGPT.",
+    "Ben scored high and Ana scored low in a decomposition test."
+  ],
+  "explanationOnly": [],
+  "selectedAnswer": "B",
+  "selectedReason": "Five connected functions need a plan and small steps that can be tested one at a time. Ben has the skill for this, and daily chat use does not give it to Ana.",
+  "confidence": 0.9,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "A tool with connected functions succeeds more often when the requests are small.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "Decomposition skill has more effect on the result than clear writing has.", "kind": "missing", "changesAnswer": true, "resolvedBy": "A statement that both students write equally clear texts, so that writing does not count for Ana." }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The model gets only text. A clear description of five functions gives it what it needs, and a current model can divide the work itself.", "assumptions": ["Clear writing outweighs a low decomposition score"], "contradictsScenario": false, "standing": "edge-case", "reason": "Clear writing does help, but a clear text about an undivided problem leaves the connections between the functions unplanned.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Ben can ask for one function, check it, and connect the next one.", "assumptions": ["Ben uses his skill in his requests"], "contradictsScenario": false, "standing": "defensible", "reason": "The task has several connected parts, and the test measured the skill that such a task needs.", "resolvedBy": "" },
+    { "answer": "C", "argument": "A person who seldom uses a chatbot can be more careful with its output.", "assumptions": ["Rare use shows distrust"], "contradictsScenario": false, "standing": "wrong", "reason": "The setup says nothing about trust, and rare use has many other causes.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Daily use teaches which requests give good replies.", "assumptions": ["Daily chat teaches how to build software"], "contradictsScenario": false, "standing": "wrong", "reason": "General chat use gives little practice with the structure of a program.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [
+    { "word": "more likely", "decidedBy": "Which personal skill has the larger effect on a working multi-part tool", "isStated": false, "changesAnswer": true, "resolvedBy": "Equal writing skill for both students, which leaves decomposition against chatbot practice." }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "setup",
+      "category": "sufficient-information",
+      "severity": "major",
+      "explanation": "Ana \"writes clear texts\", and clear writing is itself a real advantage in work with a language model. The text does not say how Ben writes, so the player must guess that decomposition outweighs writing. The other choice leads to answer A.",
+      "recommendation": "Say that both students write equally clear texts, and keep daily use as the advantage of Ana. Then answer A needs a reason that fits, for example the detail of her requests."
+    }
+  ],
+  "verdict": "reword"
+}

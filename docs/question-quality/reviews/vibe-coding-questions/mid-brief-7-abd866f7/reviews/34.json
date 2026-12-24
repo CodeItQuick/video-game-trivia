@@ -1,0 +1,104 @@
+{
+  "questionKey": "MzVJqdnP7Rif",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "An app that an agent built runs on the laptop where it was built and fails at start on three fresh laptops of the same type. Which cause fits that pattern best?",
+  "inferredObjective": "The player can recognize an undeclared dependency: the build machine has a package that the project does not declare, so each clean machine fails.",
+  "givenInformation": [
+    "The app runs on the laptop where the agent built it.",
+    "Three colleagues copied the project to new laptops of the same type.",
+    "They followed the start instructions of the agent.",
+    "On each of the three laptops the app stops with an error before the first page."
+  ],
+  "explanationOnly": [
+    "How often agents leave a dependency out of the declared list.",
+    "A clean install in a container or on a second machine shows this fault early."
+  ],
+  "selectedAnswer": "D",
+  "selectedReason": "The same failure on every clean machine, and success on the build machine, points to something that the build machine has and the project does not declare. An undeclared package is the usual case, and it fails at start.",
+  "confidence": 0.93,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    {
+      "text": "The start instructions install packages from a dependency list in the project.",
+      "kind": "prior-knowledge",
+      "changesAnswer": false,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The build laptop received the package during the work of the agent, and the new laptops do not have it.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "The build laptop passed its first start long ago, for example with a database that already exists. Each new laptop does its first start now, so a first-start fault also hits all three.",
+      "assumptions": [
+        "The app needs state that the agent created outside the normal start code."
+      ],
+      "contradictsScenario": false,
+      "standing": "edge-case",
+      "reason": "It fits the pattern, but the app also had a first start on the build laptop, and nothing in the text suggests special first-start code. An undeclared package is much more common."
+    ,
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "A copy can lose or damage files, and a damaged source file stops the start.",
+      "assumptions": [
+        "All three copies were damaged in a way that stops the start."
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Copy damage is rare and random. The same failure on three separate copies makes a systematic cause better.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "A busy port stops a web server at start with an error, before any page appears.",
+      "assumptions": [
+        "The same other program uses the port on all three new laptops."
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "New laptops run few programs that hold a development port, and the laptop of the builder is of the same type and has no conflict.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "The agent installed a package on the build laptop and did not add it to the dependency list. An install from that list leaves the package out on each clean laptop.",
+      "assumptions": [
+        "The new laptops install only the packages that the project lists."
+      ],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It explains the success on one laptop, the failure on all three others and the failure at start, with one common cause.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [
+    {
+      "word": "most likely",
+      "decidedBy": "The cause that best fits one working build laptop and three identical failures on clean laptops.",
+      "isStated": true,
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "answer D",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "The words \"the list in the project\" do not say which list. The setup names no list, so a less experienced player must infer that it is the list of packages to install.",
+      "recommendation": "Name the list, for example \"the project's list of packages to install\"."
+    }
+  ],
+  "verdict": "keep"
+}

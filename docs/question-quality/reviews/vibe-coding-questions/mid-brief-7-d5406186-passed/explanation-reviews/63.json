@@ -1,0 +1,15 @@
+{
+  "explanationKey": "mo87shkK2I1Z",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "e",
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"the count of screens that use the live systems shows how much of that work is complete\" selects the marked count.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The demo, the design, the prototype test and the live systems are the four displayed counts, and the report of the manager is the subject.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "Integration with backends, APIs and pipelines is \"the main bottleneck\" after the first product, so that count measures the open work.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A good prototype test is called useful, but \"screens with sample data can reach all three\", so it cannot show readiness for production.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The two studies carry only the use for prototypes and the bottleneck. \"So the count\" then starts the judgment about the report.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It names 22 interviewed team members in 2025 and 85 surveyed users in 2026. The unnamed models do not change which count to ask for.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns to judge a readiness claim by connections to live systems and not by finished screens.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup gives a prototype and a claim about production. \"screens with sample data can reach all three\" states a possibility and does not say that this app uses sample data.", "suggestedFix": "" }
+  ]
+}

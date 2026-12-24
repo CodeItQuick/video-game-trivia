@@ -1,0 +1,15 @@
+{
+  "explanationKey": "3RxBxDpkK4GG",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "a",
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"Nobody stated that each company must see only its own data\" is the marked cause, a prompt with no separation rule.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The invoice search, the one-company period, the four companies and the correct company names all match the displayed setup. No answer is named by a letter or a position.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It shows the mechanism: the app does the search that the prompt asks for, and \"with one company, the gap was invisible\".", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "The session answer is excluded by the symptom: \"A mixed-up session shows the data of one other company, and not of all four.\"", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The diagnosis comes from the scenario. The report is introduced with \"In a 2026 report, one team\", and the advice after it starts with \"So write these rules down\", which marks it as a conclusion.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "\"In a 2026 report, one team took two such systems toward production\" gives the year and the small sample.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns to write down rules such as tenant isolation and to \"check the code against them\".", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The prompt text, the shared database, the results from all four companies and the correct names are all in the setup. Tenant isolation is subject knowledge.", "suggestedFix": "" }
+  ]
+}

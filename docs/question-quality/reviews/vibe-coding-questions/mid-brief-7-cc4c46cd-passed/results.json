@@ -1,0 +1,228 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "mid.ts",
+  "seed": "1798124226288",
+  "promptVersion": "reviewer-brief-7",
+  "date": "2026-12-24T14:59:01.843Z",
+  "results": [
+    {
+      "bank": "vibe-coding-questions",
+      "file": "mid.ts",
+      "position": 21,
+      "questionKey": "7Jk3vzcNLWCu",
+      "tags": [
+        "Checking Unread Code",
+        "Concrete Inputs"
+      ],
+      "selectedAnswer": "B",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "C",
+      "confidence": 0.97,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [
+        {
+          "reading": "The difference comes from a mistake in the hand-made list, so query A is not ruled out",
+          "answer": "A",
+          "removedByText": true,
+          "resolvedBy": "The setup calls the list of the manager the correct list"
+        }
+      ],
+      "inferredObjective": "The player knows that one failed example proves a query wrong, while a passed small sample does not prove a query correct.",
+      "answerableWithoutKnowledge": true,
+      "categories": [],
+      "seriousCategories": []
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "mid.ts",
+      "position": 66,
+      "questionKey": "7USWPKooW0vF",
+      "tags": [
+        "Builders & Skills",
+        "Request Language"
+      ],
+      "selectedAnswer": "C",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "D",
+      "confidence": 0.9,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [
+        {
+          "text": "The 2024 model is not an exception with equal results in both languages. The text does not name the model, but the gap was also measured on code models from Chinese companies, so English stays the better default",
+          "resolvedBy": "The name of the 2024 model or a test of it in both languages"
+        }
+      ],
+      "otherReadings": [
+        {
+          "reading": "The equal results of the first model apply to all code models",
+          "answer": "D",
+          "removedByText": true,
+          "resolvedBy": "The setup ties the equal results to a commercial model of 2026 and says that the team changes the model"
+        }
+      ],
+      "inferredObjective": "The player knows that the effect of the request language depends on the model, and that code models of about 2024 did better with English requests.",
+      "answerableWithoutKnowledge": false,
+      "categories": [],
+      "seriousCategories": []
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "mid.ts",
+      "position": 68,
+      "questionKey": "swe5hd+L2Xhe",
+      "tags": [
+        "Builders & Skills",
+        "Team Communication"
+      ],
+      "selectedAnswer": "A",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "D",
+      "confidence": 0.97,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [],
+      "inferredObjective": "The player recognizes that parallel work with AI needs shared decisions, such as a common data model, before the parts are built.",
+      "answerableWithoutKnowledge": true,
+      "categories": [
+        "distractor-quality"
+      ],
+      "seriousCategories": []
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "mid.ts",
+      "position": 72,
+      "questionKey": "BF8WLhBbh3ew",
+      "tags": [
+        "Whole-App Generation",
+        "Clean Machine"
+      ],
+      "selectedAnswer": "A",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "C",
+      "confidence": 0.96,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [
+        {
+          "reading": "The statement is about which agent is to blame, so the number must trace the apps to an agent",
+          "answer": "C",
+          "removedByText": true,
+          "resolvedBy": "The quoted statement claims faulty code and compares no agents"
+        }
+      ],
+      "inferredObjective": "The player separates a code fault from an incomplete environment, such as undeclared dependencies, and picks the measurement that tells them apart.",
+      "answerableWithoutKnowledge": false,
+      "categories": [],
+      "seriousCategories": []
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "mid.ts",
+      "position": 75,
+      "questionKey": "SCtFKGMA6ErL",
+      "tags": [
+        "Checking Unread Code",
+        "Query Explanations"
+      ],
+      "selectedAnswer": "A",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "C",
+      "confidence": 0.97,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [],
+      "inferredObjective": "The player knows that a non-expert can check generated logic only when the tool shows that logic in a form that the person understands.",
+      "answerableWithoutKnowledge": true,
+      "categories": [],
+      "seriousCategories": []
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "mid.ts",
+      "position": 90,
+      "questionKey": "M0UGXCjWspNM",
+      "tags": [
+        "Checking Unread Code",
+        "Strategy Link"
+      ],
+      "selectedAnswer": "B",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "C",
+      "confidence": 0.88,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [
+        {
+          "reading": "The question asks whose check deserves the higher rating",
+          "answer": "C",
+          "removedByText": true,
+          "resolvedBy": "The setup says that each author rates how sure they are, and the question asks which author gives the higher rating"
+        }
+      ],
+      "inferredObjective": "The player knows that self-reported certainty about a check of AI code reflects trust and self-confidence, and not the strength of the check.",
+      "answerableWithoutKnowledge": false,
+      "categories": [
+        "practical-relevance"
+      ],
+      "seriousCategories": []
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "mid.ts",
+      "position": 98,
+      "questionKey": "zXkbX6Dni9iI",
+      "tags": [
+        "Prototype to Production",
+        "Hidden Skill Gap"
+      ],
+      "selectedAnswer": "A",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "C",
+      "confidence": 0.96,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [
+        {
+          "reading": "The rule exists to improve the apps, so equal apps make it useless",
+          "answer": "B",
+          "removedByText": true,
+          "resolvedBy": "The first sentence of the setup names maintenance without AI as the purpose of the course"
+        }
+      ],
+      "inferredObjective": "The player separates the quality of a product made with AI from the skill of its maker, and judges a teaching rule by the skill that the course aims at.",
+      "answerableWithoutKnowledge": true,
+      "categories": [],
+      "seriousCategories": []
+    }
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "questionKey": "Jy3XjzMHfu+1",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Beginners see prompt, generated code and failed tests together, without guidance. What is their usual reaction to a failure?",
+  "inferredObjective": "The player knows that beginners react to wrong generated code with a longer prompt and not with a study of the code, even when the page shows everything.",
+  "givenInformation": [
+    "The students are in a first programming course.",
+    "An AI model makes small programs for them.",
+    "The page shows the prompt, the code and each failed test side by side.",
+    "The students get no advice on the page.",
+    "Many programs fail a test."
+  ],
+  "explanationOnly": ["Many of the programs fail a test."],
+  "selectedAnswer": "B",
+  "selectedReason": "Beginners find it hard to trace code, and nobody tells them to do it. The easy step is to add detail to the description of the task and try again.",
+  "confidence": 0.86,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    { "text": "Beginners avoid generated code that they do not understand.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "A page that only shows information does not change this habit.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The students write and change the prompts themselves.", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The question asks what the students ought to do.", "answer": "D", "removedByText": true, "resolvedBy": "The question asks what you expect most students to do." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The code is beside the failed test and the programs are small, so a student can point at the bad line.", "assumptions": ["Most beginners can locate a fault"], "contradictsScenario": false, "standing": "wrong", "reason": "To name the wrong line is a skill that a first course still teaches, and the students got no advice.", "resolvedBy": "" },
+    { "answer": "B", "argument": "More words about the goal cost little effort and need no code knowledge.", "assumptions": ["Students take the easy step"], "contradictsScenario": false, "standing": "defensible", "reason": "It agrees with the known habit of beginners and with the absence of guidance.", "resolvedBy": "" },
+    { "answer": "C", "argument": "A frustrated student starts again and hopes for better luck.", "assumptions": ["The student sees the first prompt as worthless"], "contradictsScenario": false, "standing": "edge-case", "reason": "It occurs after several failures. After one failed test, people more often extend the text that they have.", "resolvedBy": "" },
+    { "answer": "D", "argument": "The side-by-side page is made for exactly this path from test to code.", "assumptions": ["The layout alone teaches the method"], "contradictsScenario": false, "standing": "wrong", "reason": "Without advice, most beginners do not use a view for systematic debugging.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [
+    { "word": "most", "decidedBy": "The most frequent reaction in a group of beginners", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "answers",
+      "category": "distractor-quality",
+      "severity": "minor",
+      "explanation": "Answers A and D describe almost the same act. In both, the student studies the code and finds \"the wrong line\". A player who doubts one of them drops both.",
+      "recommendation": "Change answer A to a different reaction, for example a copy of the failed test in the next prompt with no other words, if the evidence shows that this is less frequent."
+    }
+  ],
+  "verdict": "keep"
+}

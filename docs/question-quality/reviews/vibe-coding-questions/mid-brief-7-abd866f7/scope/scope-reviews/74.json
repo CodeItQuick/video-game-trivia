@@ -1,0 +1,100 @@
+{
+  "questionKey": "gJzh4Q4YHMar",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Input scripts for a physics simulator from three LLMs.",
+      "inEvidence": "LAMMPS input scripts from eight LLMs, plus scientific analysis code.",
+      "standing": "match",
+      "explanation": "LAMMPS scripts for molecular dynamics are an instance of input scripts for a physics simulator.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "The parser accepts about 90 percent of the scripts from each LLM.",
+      "inEvidence": "Scripts \"passed the parser 91 percent of the time\".",
+      "standing": "match",
+      "explanation": "The setup repeats the studied state: high acceptance by the parser with correctness still unknown.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "Whether the script describes the planned experiment correctly, seen in its forces and units.",
+      "inEvidence": "Whether a script was \"fully correct\" for its prompt.",
+      "standing": "match",
+      "explanation": "Both ask for scientific correctness and not for acceptance. Forces and units are concrete parts that the scenario adds, and the claim does not name them.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Acceptance and an error-free run do not show correctness, so correctness needs its own measure.",
+      "inEvidence": "\"Generated code that runs can still be scientifically wrong\".",
+      "standing": "match",
+      "explanation": "The wrong answers about the parser and about a run without errors are the signals that the claim calls insufficient.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The question is about scientific scripts and gives no share of correct scripts.",
+      "inEvidence": "\"Domain-specific scientific code\", and 1 of 80 only for the most complex prompt.",
+      "standing": "match",
+      "explanation": "The scenario stays in the scientific domain, and it does not present the extreme result of the complex prompt as normal.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "Measure correctness next, because it is not known.",
+      "inEvidence": "Moderate grade, with a large gap between acceptance and correctness.",
+      "standing": "match",
+      "explanation": "The answer asks for a measurement and predicts no result for the three LLMs.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "benchmark",
+    "basis": "\"One 2026 molecular dynamics evaluation of eight state-of-the-art models, a 2025 benchmark of open-source LLMs\", with scripts scored on fixed prompts."
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The question contains no cause and no effect.",
+      "inEvidence": "A gap between two scores of the same scripts.",
+      "severity": "none",
+      "explanation": "The player selects a measure that fits a goal, so no causal statement is learned.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "Each of three LLMs gets its own measured share.",
+      "inEvidence": "Shares across eight models.",
+      "severity": "none",
+      "explanation": "The question does not transfer the shares of the study to one LLM. It asks the lab to measure each one.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "Accepted scripts are not called wrong.",
+      "inEvidence": "Accepted scripts \"can still be\" wrong.",
+      "severity": "none",
+      "explanation": "The setup leaves open how many accepted scripts are correct.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "No script failed in the setup.",
+      "inEvidence": "Correctness scores over many scripts.",
+      "severity": "none",
+      "explanation": "The question is about the choice of a metric for a comparison and not about the reason for a fault.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "A physics simulator without a name.",
+      "inEvidence": "One simulator with a parser result, and other scientific code with misleading results.",
+      "severity": "none",
+      "explanation": "The step from LAMMPS to a similar simulator is small, the domain is unchanged, and the advice is only to check correctness.",
+      "suggestedFix": ""
+    }
+  ]
+}

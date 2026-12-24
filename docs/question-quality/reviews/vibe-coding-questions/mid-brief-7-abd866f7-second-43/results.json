@@ -1,0 +1,45 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "mid.ts",
+  "seed": "1798123408240",
+  "promptVersion": "reviewer-brief-7",
+  "date": "2026-12-24T14:46:46.822Z",
+  "results": [
+    {
+      "bank": "vibe-coding-questions",
+      "file": "mid.ts",
+      "position": 43,
+      "questionKey": "VFco3RS2LCYc",
+      "tags": [
+        "Prototype to Production",
+        "Free Writing"
+      ],
+      "selectedAnswer": "C",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "D",
+      "confidence": 0.95,
+      "verdict": "reword",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [
+        {
+          "reading": "The words \"skip a trial task without the AI\" mean that the learners pass over a task because the AI is absent.",
+          "answer": "C",
+          "removedByText": true,
+          "resolvedBy": "The question calls it \"the plan to skip the trial task\", and the sentence before it speaks of work without AI tools."
+        }
+      ],
+      "inferredObjective": "The player knows that a working app built with AI does not prove that its builder can change it without AI.",
+      "answerableWithoutKnowledge": false,
+      "categories": [
+        "comprehension"
+      ],
+      "seriousCategories": [
+        "comprehension"
+      ]
+    }
+  ]
+}

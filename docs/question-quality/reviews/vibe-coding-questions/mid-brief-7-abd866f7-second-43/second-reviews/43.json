@@ -1,0 +1,117 @@
+{
+  "questionKey": "VFco3RS2LCYc",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Learners built working apps with an AI tool and did not examine its changes. They will soon maintain such apps with no AI. Is it acceptable to send them without a check of their unaided work, and why?",
+  "inferredObjective": "The player knows that a working app built with AI does not show that its builder can change it without AI, so unaided skill needs its own check.",
+  "givenInformation": [
+    "The learners build a small app with an AI coding tool.",
+    "They accept the changes of the tool freely.",
+    "Each app passes the tests of the training.",
+    "The learners will next maintain such apps at a site without AI tools.",
+    "The trainer wants to skip a trial task that is done without the AI."
+  ],
+  "explanationOnly": [],
+  "selectedAnswer": "C",
+  "selectedReason": "The passed tests show that the apps work, not that the learners understand them. People who accept AI changes freely often cannot modify the code when the AI is gone, and the next job needs exactly that ability. The trial task is the check that finds the gap.",
+  "confidence": 0.95,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    {
+      "text": "The passed tests measure the app and not the unaided skill of the learner.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "Many people who build with AI and accept changes freely do not learn enough of the code to change it alone.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "Maintenance at the site includes changes to the code of the apps.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The question asks if the finished apps are good enough, so the quality of the code decides the risk.",
+      "answer": "A",
+      "removedByText": true,
+      "resolvedBy": "The setup says that each app passes the tests, and that the skipped item is a task for the learners without the AI."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "Code that nobody examined can hide defects that the training tests miss, so apps from free acceptance can be weaker than apps whose code the learner had explained.",
+      "assumptions": [
+        "Free acceptance gives code that works less well.",
+        "The quality of the app is the reason for a trial task without the AI."
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "Each app passes its tests, so the setup shows no functional gap. A trial task without the AI measures the learner, and this reason is about the code.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "A person who writes prompts, sees results and corrects the tool for a whole project meets the structure of the app many times and learns from it.",
+      "assumptions": [
+        "The learners read and think about the changes while they guide the tool."
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The learners accept the changes freely, so they have little contact with the code itself. Guidance by prompt does not give the skill to edit code.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "The next job removes the tool that did the coding. Success with the tool does not predict success without it, and failures are common in this group, so a trial task must come before the job.",
+      "assumptions": [
+        "Unaided change is a different skill from AI-aided building."
+      ],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It names the exact gap between what the training measured and what the site needs, and it agrees with each fact of the setup.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "The apps are small and work, the learners know what each one does, and early maintenance often consists of small edits that a builder can locate.",
+      "assumptions": [
+        "The learners know their own code well enough to edit it.",
+        "The work at the site stays small."
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "A working app is evidence about the app, not about the builder. With free acceptance the builder often cannot find or edit the relevant code, and the setup does not limit the work to small changes.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "secondReadWords": [
+    "explained code"
+  ],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "answer A",
+      "category": "comprehension",
+      "severity": "major",
+      "explanation": "The words \"explained code\" have no referent in the setup. The player reads them twice to find out who explains the code, to whom, and why it is the opposite of \"freely accepted code\".",
+      "recommendation": "Replace \"explained code\" with a full phrase, for example \"code that the learner asked the AI to explain\"."
+    },
+    {
+      "part": "setup",
+      "category": "guess-resistance",
+      "severity": "minor",
+      "explanation": "The setup nearly gives the answer. \"accept its changes freely\" counters answer B, \"passes the tests\" counters answer A, and \"a site without AI tools\" matches \"change an app alone\" in answer C. A careful reader with no software experience can reach C.",
+      "recommendation": "Make the match less direct, for example change \"when they change an app alone\" in answer C so that it does not repeat the condition of the site."
+    }
+  ],
+  "verdict": "reword"
+}

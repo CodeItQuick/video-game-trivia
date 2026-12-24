@@ -1,0 +1,84 @@
+{
+  "questionKey": "26hrEWInEq2+",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A study counted successful attempts, and a teacher reads the number as a share of students. Which possible fact shows that the number does not support a plan to find and excuse that share of students?",
+  "inferredObjective": "The player sees the difference between a rate per attempt and a rate per person, and does not derive a fixed group of able students from it.",
+  "givenInformation": [
+    "Beginners understood AI-generated code in about one third of the task attempts.",
+    "The teacher concludes that one third of the class understands such code.",
+    "The teacher plans to find these students and to excuse them from all code reading exercises."
+  ],
+  "explanationOnly": [
+    "The study that measured the result"
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "The study counts attempts. If the same student succeeds in one task and fails in the next, one third of the attempts does not mean one third of the students, and no fixed group exists that the teacher can excuse.",
+  "confidence": 0.94,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    {
+      "text": "The one third is a share of attempts and not of persons.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "Students in the study made more than one attempt each.",
+      "kind": "prior-knowledge",
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "Which possibility makes the excuse from the exercises a bad idea, apart from the study?",
+      "answer": "A",
+      "removedByText": true,
+      "resolvedBy": "The question asks about the step from the study result to the plan."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "An excuse from all exercises assumes a lasting skill. If the skill fades, the excused students need the exercises later.",
+      "assumptions": ["The skill fades without practice"],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "It attacks the length of the excuse. The wrong move from attempts to students stays untouched, and the group of able students can still exist today.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "If confident students misread code, the teacher picks the wrong students for the excuse.",
+      "assumptions": ["The teacher selects by confidence"],
+      "contradictsScenario": false,
+      "standing": "edge-case",
+      "reason": "It matters only if the teacher asks the students how sure they are. The text does not say how the teacher finds them.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "Success that varies from task to task spreads the third of the attempts over many students, so there is no third of the class to find.",
+      "assumptions": ["Success depends on the task and not only on the student"],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It removes both the conclusion about the class and the reason for an excuse from all exercises.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "Good readers can be bad writers, so the students still need work on code.",
+      "assumptions": ["The reading exercises also train writing"],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "The study and the plan concern code reading only, so a weakness in writing does not touch the inference.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [],
+  "verdict": "keep"
+}

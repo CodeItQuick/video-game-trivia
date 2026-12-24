@@ -1,0 +1,86 @@
+{
+  "questionKey": "zytryvNEBHSC",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "An agent-built app starts on its original laptop but crashes at startup on three clean laptops of the same type, although the instructions were followed. What is the usual cause?",
+  "inferredObjective": "The player can recognize an undeclared dependency or setting as the usual reason that a project runs only on the machine where it was built.",
+  "givenInformation": [
+    "The app was built on one laptop and runs there.",
+    "Three colleagues copied the project to new laptops of the same type.",
+    "They followed the start instructions of the agent.",
+    "The app stops with an error on all three before the first page."
+  ],
+  "explanationOnly": [
+    "Studies of the reproducibility of agent-generated projects in clean environments"
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "The hardware type and the files are the same, so the difference is what the first laptop gained during the build and nobody recorded.",
+  "confidence": 0.96,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    {
+      "text": "New laptops lack software and settings that were added to the first one during the build.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The failure is the same kind on all three laptops.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "A port in use is a common startup error, and a preinstalled service can hold the same port on each laptop.",
+      "assumptions": ["The new laptops run a service that the first one does not"],
+      "contradictsScenario": false,
+      "standing": "edge-case",
+      "reason": "New laptops run few programs, and a preinstalled service would normally also be on the first laptop of the same type.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "The original app already has its data and tables. A fresh start can reach code that expects them and crash.",
+      "assumptions": ["The first laptop has state that did not travel with the project"],
+      "contradictsScenario": false,
+      "standing": "edge-case",
+      "reason": "It is possible, but the app also had a first start on the original laptop, and an unrecorded package or setting is far more common.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "During the build the agent installs packages and sets variables. If the manifest and the instructions omit one, each clean machine fails at startup.",
+      "assumptions": ["The omission exists in the project files"],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It explains the working laptop and the same failure on all clean laptops with one ordinary cause.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "An incomplete copy can lose or corrupt a file that the app needs at startup.",
+      "assumptions": ["The same damage happened in three separate copies"],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Copy damage is rare, and three equal cases are very improbable.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [
+    {
+      "word": "most likely",
+      "decidedBy": "The cause that best explains success on the first laptop and failure on all three new ones",
+      "isStated": true,
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [],
+  "verdict": "keep"
+}

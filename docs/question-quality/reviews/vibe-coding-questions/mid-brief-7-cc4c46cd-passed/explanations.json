@@ -1,0 +1,160 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "mid.ts",
+  "questions": [
+    {
+      "position": 21,
+      "questionKey": "7Jk3vzcNLWCu",
+      "explanationKey": "P5uRcWQJpaHJ",
+      "setup": "A sales manager cannot read SQL. An AI model wrote two queries, A and B, that list the orders with a late payment. The manager takes ten real orders and writes the correct list by hand. Query A returns a different list for these orders. Query B returns the same list as the manager.",
+      "question": "What does the check of the sales manager show about the two queries?",
+      "correctAnswer": "Query A is wrong, and query B needs a check on other orders",
+      "wrongAnswers": {
+        "a": "Neither query is ruled out, because the manager cannot read SQL",
+        "b": "Neither query is ruled out, because ten orders are too few",
+        "e": "Query A is wrong, and query B needs no check on other orders"
+      },
+      "explanation": "A person can judge a query from its results on known data, also without SQL. One wrong list is enough to rule out query A, so ten orders are not too few for that. Query B passed the same check, but ten orders do not contain each case that the full data can hold. In a 2022 study, non-programmers chose between SQL programs from a model by their outputs on chosen inputs. They matched expert annotators at 75 percent accuracy. So this kind of check is useful without knowledge of the code, and it still leaves errors. Keep query B for now, and try it on orders with unusual payments.",
+      "evidence": [
+        {
+          "claimId": "vibe_coding-75",
+          "claim": "Checking behavior on concrete inputs lets people judge programs they cannot read: non-programmers choosing between the outputs of candidate SQL programs on chosen inputs matched expert annotators at 75 percent accuracy",
+          "grade": "moderate",
+          "boundary": "A 2022 text-to-SQL study with Codex candidates, and a 2025 study of 18 users in which tests generated from prompt constraints and shown visually improved detection of issues in LLM data-wrangling scripts"
+        }
+      ]
+    },
+    {
+      "position": 66,
+      "questionKey": "7USWPKooW0vF",
+      "explanationKey": "s3tozJLe6G1J",
+      "setup": "Your developers speak Chinese at work, and they write Chinese and English equally well. With a commercial model of 2026, requests for short functions gave equally good code in both languages. To save money, your team now moves to a code model from 2024.",
+      "question": "In which language do you ask the developers to write their requests to the older model?",
+      "correctAnswer": "In English, because older code models solve more tasks from English requests",
+      "wrongAnswers": {
+        "a": "In either language, because the languages gave equal results before",
+        "b": "In Chinese, because people describe their work best in their daily language",
+        "e": "In English, because older code models cannot read requests in Chinese"
+      },
+      "explanation": "A request in a language other than English costs accuracy, and the cost shrinks with current commercial models. In a 2024 benchmark of short functions, Chinese instructions cut the share of correct first answers by at least 13 percent across nine code models. In a 2026 benchmark, GPT-5, Gemini 2.5 Pro and DeepSeek V3.2 showed only a slight English advantage. So the equal results of the current model do not carry over to the older one. The older models still solved tasks from Chinese requests, so they can read them. These developers write both languages equally well, so their daily language brings no gain in detail that offsets the loss. Compare both languages on the older model with some of your own functions.",
+      "evidence": [
+        {
+          "claimId": "vibe_coding-69",
+          "claim": "Writing the request in a language other than English costs accuracy, and the cost shrinks with current commercial models: Chinese instructions cut pass@1 by at least 13 percent across nine code models, while GPT-5, Gemini 2.5 Pro and DeepSeek V3.2 showed only a slight English advantage",
+          "grade": "moderate",
+          "boundary": "Function-level benchmarks: nine code models in 2024, three reasoning models on HumanEval-XL in 2026, and a 2026 Verilog benchmark where open-source models lost up to 23.9 percent and commercial models stayed near parity. A 2024 study found non-native English speaking students could solve problems by prompting in their own language but struggled to name programming terms"
+        }
+      ]
+    },
+    {
+      "position": 68,
+      "questionKey": "swe5hd+L2Xhe",
+      "explanationKey": "8KAGPCH4eDY1",
+      "setup": "In a four-week student hackathon, each member of a team builds one part of the product with generative AI. In one team, each part works alone. Together, the parts store the same customer in two different ways. Teams with the same AI tools and less programming experience delivered products that fit together.",
+      "question": "What is the most likely cause of the poor fit between the parts of this team?",
+      "correctAnswer": "The members did not agree on the decisions that their parts share",
+      "wrongAnswers": {
+        "a": "The members have too little programming skill to connect generated parts",
+        "b": "The members use AI tools that are too weak for a whole product",
+        "e": "The members did not test their own parts enough before the last week"
+      },
+      "explanation": "Two members made different decisions about the same customer, so the most likely cause is missing agreement between them. Other teams had less programming experience and the same AI tools, and their parts fit. So skill and tools explain the problem poorly. More tests of each part alone do not show that two parts store a customer in different ways. The case fits the research on student teams. In a four-week hackathon in 2025, success depended on team structure and communication, and not on computational expertise. In 2026 team experiments with 47 students, strong teamwork beat access to AI. So ask a team early who decides what the parts share.",
+      "evidence": [
+        {
+          "claimId": "vibe_coding-94",
+          "claim": "In teams that build with generative AI, how the team works decides the result more than technical expertise or access to AI: hackathon success depended on team structure and communication, not computational expertise, and strong teamwork beat AI access in team experiments",
+          "grade": "moderate",
+          "boundary": "A four-week student hackathon in 2025, a 2026 multi-institution study with team experiments of 47 students, and ten design teams of 40 students in 2026, where the technically stronger teams used AI for technical support. Models mostly not named. Teams, not solo builders"
+        }
+      ]
+    },
+    {
+      "position": 72,
+      "questionKey": "BF8WLhBbh3ew",
+      "explanationKey": "sKJey3jgPZZo",
+      "setup": "Coding agents built 30 complete apps, and each app runs on the laptop of its developer. The IT team copies the projects to a clean machine and follows the setup steps of each project. Ten apps do not start. Your manager says: \"The agents wrote faulty code in ten apps.\"",
+      "question": "Which number tests this statement of the manager about the ten apps?",
+      "correctAnswer": "How many of the ten apps work after IT installs missing packages",
+      "wrongAnswers": {
+        "a": "How many of the ten apps come from the same coding agent",
+        "b": "How many of the ten apps have more code than the other apps",
+        "e": "How many of the other 20 apps show errors in later use"
+      },
+      "explanation": "An app can fail on a clean machine because its project does not list a package that the laptop of the developer has. If such an app starts after IT installs the package, faulty code did not stop it. In a 2026 study of 300 apps from three coding agents, 68.3 percent ran out of the box in a clean environment. Half of the failures were missing dependencies and configuration, and not faulty code. So count these cases before you blame the code. The agent or the size of an app can show where failures collect, but not why an app does not start. Errors in the other 20 apps say nothing about the ten.",
+      "evidence": [
+        {
+          "claimId": "vibe_coding-65",
+          "claim": "A complete app generated by a coding agent often does not run on another machine: 68.3 percent of artifacts ran out of the box in a clean environment, and half of the failures were missing dependencies and configuration rather than faulty code",
+          "grade": "moderate",
+          "boundary": "One 2026 study of 300 artifacts from three coding agents across Python, JavaScript and Java. Java ran at 44 percent"
+        }
+      ]
+    },
+    {
+      "position": 75,
+      "questionKey": "SCtFKGMA6ErL",
+      "explanationKey": "Sb+PZHjR+vXo",
+      "setup": "Analysts who do not know SQL ask an AI tool for database queries. The screen shows the SQL text and the result. The analysts miss queries that filter or combine the data in a wrong way, because the results look normal.",
+      "question": "Which addition to the screen addresses the errors that these analysts miss?",
+      "correctAnswer": "A list of the query steps in plain words, open to corrections",
+      "wrongAnswers": {
+        "a": "A chart of the result, with the totals of each column",
+        "b": "A score that shows how certain the model is of its query",
+        "e": "A link from each SQL command to its page in the manual"
+      },
+      "explanation": "The errors are in the logic of the query, so the analysts need a view of that logic that they can read. Steps in plain words show which data the query filters and combines, and a person can correct a wrong step. In a 2024 user study of the prototype SQLucid, accuracy rose from 48 to 85 percent with interactive step-by-step explanations. Two earlier correction methods reached 56 and 67 percent, and the study found no significant gap by expertise. A chart shows the same normal numbers again. A score does not show which part of the query is wrong. A manual explains a command in general, and not the choice in this query. Some errors stay with each view, so try the new screen with your own analysts first.",
+      "evidence": [
+        {
+          "claimId": "vibe_coding-101",
+          "claim": "How a generated database query is shown decides how many errors non-experts catch: with interactive step-by-step explanations, accuracy rose from 48 to 85 percent, against 56 and 67 percent for two earlier correction methods, with no significant gap by expertise",
+          "grade": "moderate",
+          "boundary": "SQLucid, a 2024 user study with text-to-SQL models of that year. A 2024 study of 26 participants that found existing error-handling mechanisms of limited help, and a 2023 study of 24 participants with editable step explanations. Research prototypes. `-71` holds data analysis, and `-75` holds checks on concrete inputs"
+        }
+      ]
+    },
+    {
+      "position": 90,
+      "questionKey": "M0UGXCjWspNM",
+      "explanationKey": "XceLVDORdJXS",
+      "setup": "Two researchers write analysis scripts with the same AI tool. Author A checks with automated tests, and has little trust in the tool and in their own skill. Author B only runs the script, and has much trust in both. Each author then rates how sure they are of their check.",
+      "question": "Which of the two authors do you expect to give the higher rating?",
+      "correctAnswer": "Author B, because certainty follows trust more than the kind of check",
+      "wrongAnswers": {
+        "a": "Author A, because automated tests give better evidence than a run",
+        "b": "Neither author, because each check ends with a script that works",
+        "e": "Author B, because a run on real data checks more than tests do"
+      },
+      "explanation": "A 2025 survey collected 527 accounts of researchers who write code. Their confidence in the check of AI-written code went with their confidence in the tool and in themselves, and not with the way they checked. So expect the higher rating from author B, who trusts both. Automated tests do give better evidence than one run, but the ratings did not follow the kind of check. For the same reason, equal ratings are not the best guess, and a belief in the value of a run does not explain the rating. The survey shows a link and no cause, and one person can differ. So ask an author what the check was, and do not use the rating as an answer.",
+      "evidence": [
+        {
+          "claimId": "vibe_coding-53",
+          "claim": "People who code with AI mostly check its output by running it: automated tests and review by another person are rare, and confidence in the check tracks confidence in the tool and in oneself, not the strategy used",
+          "grade": "moderate",
+          "boundary": "527 accounts from a 2025 survey of researchers who write code, with a 2025 grey literature review of skipped testing. Tools of 2025, models not named"
+        }
+      ]
+    },
+    {
+      "position": 98,
+      "questionKey": "zXkbX6Dni9iI",
+      "explanationKey": "IcRfOKfv9LLA",
+      "setup": "A course prepares learners to maintain small apps without AI. They first build an app with an AI tool. One class accepts the AI changes freely. The other class must explain each change first. The apps of both classes work equally well. The teacher wants to drop the rule about explanations.",
+      "question": "What do you answer to the teacher about the rule for explanations?",
+      "correctAnswer": "Keep it, because equal apps can hide unequal skill in maintenance",
+      "wrongAnswers": {
+        "a": "Drop it, because equal apps show equal skill in both classes",
+        "b": "Drop it, because explanations train words and not practical skill",
+        "e": "Keep it, because explained changes lead to more reliable apps"
+      },
+      "explanation": "In a 2026 experiment, 78 learners built with Cursor. The code of the learners who used the AI freely worked as well as the code of the others. Then the AI was not available for a maintenance task. Of the free group, 77 percent failed, against 39 percent of the group that had to explain each change. So equal apps did not mean equal skill, and the explanations went with a practical advantage. The rule did not give better apps, so reliability is no reason to keep it. The tasks were short, and many learners with the rule also failed. So keep the rule, and also give each learner a trial without the AI.",
+      "evidence": [
+        {
+          "claimId": "vibe_coding-50",
+          "claim": "Builders who let the AI write freely produce code that works as well as scaffolded builders' code, but most of them cannot maintain it without the AI: 77 percent failed a maintenance task during an AI blackout, against 39 percent with an explanation gate",
+          "grade": "moderate",
+          "boundary": "A 2026 between-subjects experiment with 78 AI-native learners, Cursor on Claude 3.5 Sonnet, with a 2026 mixed-methods study finding non-technical users blocked at maintenance. Short tasks, not months of upkeep"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,85 @@
+{
+  "questionKey": "/lI7aTplr+8l",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A teacher sees more hand edits among the steps on hard tasks and concludes that students write most of the code. Which logged data checks that?",
+  "inferredObjective": "The player sees that a count of steps is not an amount of code, and picks the measure that fits the claim.",
+  "givenInformation": [
+    "Each step is a prompt to an AI or an edit by hand.",
+    "On harder tasks, a larger share of the steps are edits.",
+    "The teacher concludes that students write most of the code themselves on hard tasks."
+  ],
+  "explanationOnly": [
+    "It is a first programming course."
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "The claim is about the amount of code. Lines changed per step, split into prompts and edits, shows who produced that amount.",
+  "confidence": 0.96,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    {
+      "text": "The log marks each step as a prompt or an edit, so the lines can be split by source.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "One prompt can produce many lines, and one edit can change a single character.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "Time shows the effort that students put into edits, and effort goes together with authorship.",
+      "assumptions": [
+        "More time on edits means more code by hand."
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "A student can spend ten minutes on a one-line fix, so time does not measure who wrote the code.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "Many prompts before the first edit suggest that the AI wrote the base of the program.",
+      "assumptions": [
+        "The start of the work decides who wrote most of the code."
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "It shows the order of the steps and not the amount of code from each source.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "Lines per step turn the count of steps into a quantity of code for the AI and for the student.",
+      "assumptions": [
+        "The lines can be split by the type of step."
+      ],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It is the only data that measures the quantity in the claim.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "A share needs its total. With few steps per task, a larger share of edits can be noise.",
+      "assumptions": [
+        "The weak point of the claim is the sample size."
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "It supports the share of steps, but it still counts steps and says nothing on the amount of code.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [],
+  "verdict": "keep"
+}

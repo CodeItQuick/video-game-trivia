@@ -1,0 +1,115 @@
+{
+  "questionKey": "LvjMiYFb5e1K",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "I must select five of 20 applicants with no programming background for a course where they make small tools with ChatGPT. Which short library task best predicts who will manage to build a tool?",
+  "inferredObjective": "The player knows which skill of a non-programmer predicts success with AI-built tools: probably the division of a process into ordered steps, more than chat use, writing or taste in interfaces.",
+  "givenInformation": [
+    "The applicants have no programming experience",
+    "They build small tools with ChatGPT in the course",
+    "Five places exist for 20 students",
+    "Each applicant does one short exercise about a library that lends books",
+    "The exercise must estimate success at building a tool"
+  ],
+  "explanationOnly": [
+    "A study that relates computational thinking or writing skill to success with AI-built software"
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "A person who builds a tool with an AI must turn a process into clear steps, states and an order. The division of a loan from the request to the return is the only exercise that shows this skill directly.",
+  "confidence": 0.77,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    {
+      "text": "The division of a problem into steps predicts success more than clear writing does",
+      "kind": "missing",
+      "changesAnswer": true,
+      "resolvedBy": "A fact about where earlier students failed, such as steps that they left out of their requests"
+    },
+    {
+      "text": "Skill with a question to a chat model is different from skill at the specification of a tool",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The best predictor is the exercise most like the course, and only one exercise uses an AI model",
+      "answer": "A",
+      "removedByText": true,
+      "resolvedBy": "The question asks about success at building a tool, and the exercise with the AI only gets information"
+    },
+    {
+      "reading": "ChatGPT does the division into steps itself, so the student succeeds through a clear description",
+      "answer": "B",
+      "removedByText": false,
+      "resolvedBy": "A fact in the setup about what stops students when they build a tool"
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "It is a work sample: the applicant uses the same type of tool as in the course, and I see if the result is useful.",
+      "assumptions": [
+        "Getting an answer needs the same skill as building a tool"
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "One question about rules is easy for nearly everyone with a current model, so it separates the applicants poorly and involves no construction.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "Prompts are text. A person who explains rules clearly to a newcomer also explains them clearly to ChatGPT.",
+      "assumptions": [
+        "Clear expression is the limit for beginners, and the model supplies the structure"
+      ],
+      "contradictsScenario": false,
+      "standing": "edge-case",
+      "reason": "Clear writing does help with AI-built tools, but it explains existing rules and does not show that the person can structure a process. It wins only when the model does the structure.",
+      "resolvedBy": "What stopped earlier students in the course"
+    },
+    {
+      "answer": "C",
+      "argument": "A tool for loans is a sequence of steps. A person who finds all of them in order can request and check them one at a time.",
+      "assumptions": [
+        "Structure is the skill that beginners lack most"
+      ],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It is the exercise nearest to the analysis that a tool needs, and it needs no programming experience.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "A person who recognizes a usable app can judge and improve the output of the AI.",
+      "assumptions": [
+        "Judgment of finished apps carries over to building them"
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "An opinion on finished products does not show the ability to define one.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "setup",
+      "category": "sufficient-information",
+      "severity": "major",
+      "explanation": "The setup does not say what separates students who succeed from students who fail. \"Explain the loan rules to a new member in a clear text\" tests clear description, which is also a known help with prompts. The choice between it and the division into steps depends on which skill is the limit.",
+      "recommendation": "Add one fact about earlier students, such as that their tools lacked parts of the process that they did not think of."
+    },
+    {
+      "part": "setup",
+      "category": "brevity",
+      "severity": "minor",
+      "explanation": "\"You have five places for 20 students\" gives numbers that no answer uses.",
+      "recommendation": "Say only that the course has too few places."
+    }
+  ],
+  "verdict": "reword"
+}

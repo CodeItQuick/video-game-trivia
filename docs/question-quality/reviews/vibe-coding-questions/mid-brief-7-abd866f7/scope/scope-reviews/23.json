@@ -1,0 +1,100 @@
+{
+  "questionKey": "Jy3XjzMHfu+1",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Students in a first programming course.",
+      "inEvidence": "120 beginning coders and more than 900 CS1 students.",
+      "standing": "match",
+      "explanation": "CS1 is a first programming course, so the group is the same.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "A generated program fails a test. The page shows the prompt, the code and the failed test side by side, without advice.",
+      "inEvidence": "Students whose prompts failed did not trace 'the code or the failing tests'.",
+      "standing": "match",
+      "explanation": "The claim implies that code and failing tests were there to trace. It does not say how the page was arranged. The setup says that no advice is given, so the layout is a detail and not a new form of teaching.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "What the students do next after a failed test.",
+      "inEvidence": "Novices add detail to the request and clarify their intent.",
+      "standing": "match",
+      "explanation": "'Explain in more detail what they want' joins the two behaviors that the claim names.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "The students extend the prompt. They do not start again or trace the code.",
+      "inEvidence": "They add detail 'instead of starting over or reading the code'.",
+      "standing": "match",
+      "explanation": "The wrong answers are the behaviors that the claim says novices avoid.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "Predicts behavior and does not recommend it.",
+      "inEvidence": "Beginners extended a failing prompt 'even when a fresh one would have worked better'.",
+      "standing": "match",
+      "explanation": "The question asks what students do and not what works. It does not present the habit as good practice.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "'What do you expect most of these students to do'.",
+      "inEvidence": "Moderate grade, with the same pattern in two student groups.",
+      "standing": "match",
+      "explanation": "An expectation about 'most' students agrees with a general pattern of novices.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "observational",
+    "basis": "'120 beginning coders with a code model of 2023, whose prompting did not improve during the study, and more than 900 CS1 students'. No assigned condition is named."
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "Predicts a common reaction to a failed test.",
+      "inEvidence": "The observed reaction of novices to a wrong program.",
+      "severity": "none",
+      "explanation": "The question does not say that the new page changes the behavior, and it names no driver.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "'Most of these students'.",
+      "inEvidence": "Patterns across groups of beginners.",
+      "severity": "none",
+      "explanation": "The statement stays at the level of the group.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "'Expect most'.",
+      "inEvidence": "'Novices add detail to the request'.",
+      "severity": "none",
+      "explanation": "The question is no stronger than the general wording of the claim.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "Does not say why a program failed its test.",
+      "inEvidence": "Behavior of students after a failure.",
+      "severity": "none",
+      "explanation": "The subject is the reaction of the student and not the fault of the model.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "Limited to students in a first course.",
+      "inEvidence": "Beginners with two different models.",
+      "severity": "none",
+      "explanation": "The student result is applied to students, and the pattern was seen with more than one model.",
+      "suggestedFix": ""
+    }
+  ]
+}

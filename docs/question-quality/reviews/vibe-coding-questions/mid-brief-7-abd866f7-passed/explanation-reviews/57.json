@@ -1,0 +1,15 @@
+{
+  "explanationKey": "dcMCym92fuSX",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "b",
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"AI testing agents showed both weaknesses\" leads to both the wrong delay and the wrong release.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It applies each finding to the displayed rule: \"the rule can release it\" and \"the rule can delay a version that works\".", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "Missed bugs explain the bad release, and false reports explain the needless delay. Each half of the answer has its own cause.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A player who expected only missed bugs reads that 85 percent of the reports were false, and that \"An agent that misses bugs can still file false reports\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "Each result has its year and its test set. The effects on the rule follow after \"So\" and use \"can\".", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It says that the 120 websites were human-built and academic, and that \"Other agents and other apps can give other rates\".", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns what to expect at work: neither a report nor a silence of the agent settles a release.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup describes the release rule and both mistakes. The explanation brings only the performance of agents, which is research.", "suggestedFix": "" }
+  ]
+}

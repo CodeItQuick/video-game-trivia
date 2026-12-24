@@ -1,0 +1,100 @@
+{
+  "questionKey": "34tViTq7jUVR",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Two students who cannot program.",
+      "inEvidence": "Learners, among them 50 learners in a quasi-experiment and 36 non-major students.",
+      "standing": "match",
+      "explanation": "Students without a programming background are inside the groups that the claim and the boundary name.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "Each student builds a tool with five connected functions in ChatGPT.",
+      "inEvidence": "Software development with ChatGPT.",
+      "standing": "match",
+      "explanation": "The tool is one example of software that a learner builds with ChatGPT.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "Who finishes a tool that works.",
+      "inEvidence": "Who could develop software with ChatGPT, and success when building with an LLM.",
+      "standing": "match",
+      "explanation": "A finished tool that works is a direct form of success at development.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "A high score on problem division goes with success. Daily AI use and clear texts do not decide it.",
+      "inEvidence": "The ability to break a task into parts predicts success. AI familiarity and communication skill did not.",
+      "standing": "match",
+      "explanation": "Ben has the predictor, and Ana has the two traits that did not predict success.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "Ben cannot program, but the answer says that he 'can divide the tool into small requests'.",
+      "inEvidence": "Learners without programming knowledge could not turn a task into requests the model could act on, and technical expertise predicted success.",
+      "standing": "wider",
+      "explanation": "The answer gives a person without programming knowledge the ability that the claim says such learners lacked. A player can learn that skill at division is enough without technical knowledge.",
+      "suggestedFix": "Change 'students who cannot program' to 'students with the same small knowledge of programming'."
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "Asks who is 'more likely' to finish.",
+      "inEvidence": "Moderate grade, and a predictor of success in small studies.",
+      "standing": "match",
+      "explanation": "'More likely' has the same strength as 'predicts'.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "mixed",
+    "basis": "'A 2023 experiment', 'a 2024 quasi-experiment with 50 learners' and 'a 2025 study of 36 non-major students in which technical expertise ... predicted success'."
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "Ben is more likely to succeed 'because he can divide the tool into small requests'.",
+      "inEvidence": "A computational thinking score 'predicted' who could develop software.",
+      "severity": "minor",
+      "explanation": "'Because' makes a mechanism of a predictor. The choice of Ben rests on the score alone, so a player with the exact finding would make the same choice.",
+      "suggestedFix": "Change the answer to 'Ben, because skill at dividing a problem predicts success', and give the wrong answers the same form."
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "Compares two named students.",
+      "inEvidence": "Prediction across groups of learners.",
+      "severity": "none",
+      "explanation": "The question asks who is 'more likely', and the evidence makes Ben the more likely one.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "'More likely to finish a tool that works'.",
+      "inEvidence": "'Predicts success'.",
+      "severity": "none",
+      "explanation": "The question keeps the result as a likelihood.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "Predicts success and explains no failure.",
+      "inEvidence": "Studies of learners, not a benchmark.",
+      "severity": "none",
+      "explanation": "No system failure is part of the question.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "Students with ChatGPT.",
+      "inEvidence": "Learners and students with ChatGPT.",
+      "severity": "none",
+      "explanation": "The question names the same tool and the same type of person as the studies.",
+      "suggestedFix": ""
+    }
+  ]
+}

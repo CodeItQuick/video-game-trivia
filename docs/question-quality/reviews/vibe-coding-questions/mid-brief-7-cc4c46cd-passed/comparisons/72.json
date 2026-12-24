@@ -1,0 +1,7 @@
+{
+  "questionKey": "BF8WLhBbh3ew",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "Both objectives separate faulty code from missing packages as the reason for a failed start on a clean machine. The text asks for the number that tells the two apart, which is how the player shows that the failed starts alone prove no faulty code. The player judges what a shown result supports, so evidence-interpretation fits. The player must know that a clean machine can lack a package that a laptop has, and the setup does not say this.",
+  "flags": []
+}

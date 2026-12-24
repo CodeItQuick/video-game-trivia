@@ -1,0 +1,15 @@
+{
+  "explanationKey": "NBYRPZ3Rdpy+",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "a",
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "Pass rates of 27.8 and 25.1 percent for leading 2025 systems support the answer that such agents fail most tests, and \"ten of 40 is a usual result\" says it directly.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The text uses the displayed count of ten of 40, the build from scratch and the description. The benchmark names are research support.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "The two benchmark rates sit close to the 25 percent of the scenario, so the player sees why the result \"needs no special cause\".", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "For the player who blames strict tests, it says that the tests \"check functions that the description names, so a first version must pass them too\". It also handles the weak agent and the unlucky run.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "Each rate is tied to its benchmark, and the conclusion about ten of 40 starts with \"So\". Both numbers match the evidence.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "\"Two 2025 benchmarks\" gives the year, which is the limit that matters because later agents can score differently. The best pair and Claude 3.7 Sonnet are identified as the measured systems.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns to expect a low pass rate from a one-run website build of that year, and to blame the agent or luck only if others do better.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The year, the leading agent, the single run and the origin of the tests are all in the setup. The explanation adds only benchmark findings.", "suggestedFix": "" }
+  ]
+}

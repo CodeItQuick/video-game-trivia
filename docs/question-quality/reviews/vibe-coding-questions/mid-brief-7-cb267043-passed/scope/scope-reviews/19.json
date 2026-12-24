@@ -1,0 +1,100 @@
+{
+  "questionKey": "26hrEWInEq2+",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "'beginning programmers' in a study, and a teacher of beginners.",
+      "inEvidence": "32 CS1 students.",
+      "standing": "match",
+      "explanation": "CS1 students are beginning programmers, and the class of the teacher is the same kind of group.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "Beginners read AI-generated code in separate task attempts.",
+      "inEvidence": "Beginners on '160 task instances' with LLM-generated code that they did not write.",
+      "standing": "match",
+      "explanation": "The setup reports the study situation and keeps the unit of a task attempt.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "A rate of task attempts is not a share of students who understand.",
+      "inEvidence": "'only 32.5 percent of task instances', from 32 students on 160 instances.",
+      "standing": "match",
+      "explanation": "The rate counts task instances. With more instances than students, one student can succeed in one and fail in another, so the key names the exact gap in the step of the teacher.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Beginners understood the code in about one third of the attempts.",
+      "inEvidence": "Comprehension in 32.5 percent of the instances.",
+      "standing": "match",
+      "explanation": "The low rate has the same direction and size in both.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The question warns against a conclusion about persons from the result.",
+      "inEvidence": "A small sample and code that the builder did not write.",
+      "standing": "match",
+      "explanation": "The key teaches a limit of the result. The omitted sample size does not make the player apply the rate to a new situation.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "A 'possibility' that students 'can' understand one task and misread the next.",
+      "inEvidence": "Moderate grade. The claim does not report the spread between students.",
+      "standing": "match",
+      "explanation": "The question asks for a possibility and does not say that the study found this change from task to task.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "observational",
+    "basis": "'understood what LLM-generated code does in only 32.5 percent of task instances' and '32 CS1 students on 160 task instances'. The words give a measured rate and no assigned conditions to compare."
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "No cause of the low comprehension is named.",
+      "inEvidence": "A rate, with automation bias among the causes.",
+      "severity": "none",
+      "explanation": "The question is about what the rate counts and not about its reasons.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "The teacher turns the rate into a fact about specific students, and the key rejects this.",
+      "inEvidence": "A rate across task instances.",
+      "severity": "none",
+      "explanation": "The question corrects this overstatement. The player learns that the rate does not sort students.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "Students 'can' understand one task and misread the next.",
+      "inEvidence": "Mixed results across 160 instances.",
+      "severity": "none",
+      "explanation": "'Can' presents a possible case and gives no frequency.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "No AI system fails a task here.",
+      "inEvidence": "The measure is comprehension by people.",
+      "severity": "none",
+      "explanation": "The question does not explain a failed task of a system.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "A class of beginners.",
+      "inEvidence": "CS1 students.",
+      "severity": "none",
+      "explanation": "The result stays with beginners and does not move to professionals.",
+      "suggestedFix": ""
+    }
+  ]
+}

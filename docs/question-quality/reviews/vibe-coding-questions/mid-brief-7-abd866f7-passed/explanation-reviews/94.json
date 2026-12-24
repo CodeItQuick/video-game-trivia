@@ -1,0 +1,15 @@
+{
+  "explanationKey": "6UZBa64varuJ",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "b",
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"The size of each step shows who produced the code\" supports the count of changed lines for each step.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It covers the share of edits from the setup and each displayed measure: steps, time and prompts before the first edit.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "Edits are often repairs of one line, so \"a large share of edits does not mean a large share of the code\". Size is therefore the missing measure.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "Against the time of each step it says that time \"shows effort, and a student can search for a long time to change one line\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The move to edits and their short length are attributed to the 2025 study. The rejection of the inference of the teacher follows with \"So\".", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "The year and the 355 introductory students are stated, and that population matches the course in the setup.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns that a count of steps does not measure authorship, and that a log must show the size of the changes.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup defines a step and gives the growing share of edits. The short length of edits is reported as a finding, not as a fact about this course.", "suggestedFix": "" }
+  ]
+}

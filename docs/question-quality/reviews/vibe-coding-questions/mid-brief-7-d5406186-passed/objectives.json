@@ -1,0 +1,631 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "mid.ts",
+  "questions": [
+    {
+      "position": 16,
+      "questionKey": "Gbya/M8qECK5",
+      "setup": "An AI model turns screenshots of web pages into code. You tested it on pages that only show text and images, and seven of ten page parts were correct. Next, it rebuilds pages with menus, filters and pop-up windows. A colleague expects that seven of ten of these interactive parts will work correctly.",
+      "question": "How do you judge the forecast of your colleague for the interactive parts?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "About right, because the same model makes both kinds of parts"
+        },
+        {
+          "label": "B",
+          "text": "About right, because the screenshots show both kinds of parts"
+        },
+        {
+          "label": "C",
+          "text": "Too high, because models generate behavior worse than static content"
+        },
+        {
+          "label": "D",
+          "text": "Too low, because menus and filters follow patterns that models know well"
+        }
+      ],
+      "written": {
+        "learningObjective": "Interpret a test on static pages as too hopeful for the interactive parts of generated pages.",
+        "assessmentType": "evidence-interpretation",
+        "requiredKnowledge": [
+          "what the difference between a static and an interactive part of a page is"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player knows that a success rate on static layout does not carry over to interactive behavior, which models generate less reliably from screenshots.",
+        "selectedReason": "Interactive parts need state, events and hidden content that a still image does not show, so the rate from static parts is an optimistic estimate.",
+        "answerableWithoutKnowledge": false
+      }
+    },
+    {
+      "position": 22,
+      "questionKey": "1wt5NE7GrdHU",
+      "setup": "In a course, students build a web page, and only an LLM writes the code. Some students have web experience, and the others are beginners. Many pages show errors during the work. The teacher has a tip: \"Ask the LLM to fix the errors.\" The goal is a page that runs at the end.",
+      "question": "To which students does the teacher give the tip about errors?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "To both groups, because beginners who ask also get running pages more often"
+        },
+        {
+          "label": "B",
+          "text": "Only to beginners, because experienced students find the cause themselves"
+        },
+        {
+          "label": "C",
+          "text": "To neither group, because a fix by an LLM usually adds new errors"
+        },
+        {
+          "label": "D",
+          "text": "Only to experienced students, because beginners cannot judge a fix"
+        }
+      ],
+      "written": {
+        "learningObjective": "Choose to advise beginners and experienced students alike to ask an LLM for error fixes.",
+        "assessmentType": "practical-application",
+        "requiredKnowledge": [
+          "what a request to an LLM to fix an error is"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player knows that a request to the LLM to repair errors helps users of each experience level to reach a running page.",
+        "selectedReason": "Nobody edits code by hand, so each student needs the LLM to repair errors, and the running page is a check that a beginner can do too.",
+        "answerableWithoutKnowledge": false
+      }
+    },
+    {
+      "position": 25,
+      "questionKey": "mY16egjeUEZH",
+      "setup": "Thirty shop owners with no web experience get an AI tool that generates whole sites. A start wizard asks questions and makes a site. Then each owner adapts the site to the shop in several steps. You have a few hours to help them, and you want each owner to finish.",
+      "question": "On which part of the work do you spend most of your help for the shop owners?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "On the start wizard, because people struggle most with a new tool"
+        },
+        {
+          "label": "B",
+          "text": "On the first change, because the owners have enough practice after it"
+        },
+        {
+          "label": "C",
+          "text": "On each part equally, because the AI does the technical work throughout"
+        },
+        {
+          "label": "D",
+          "text": "On the later changes, because more owners fail as the customization continues"
+        }
+      ],
+      "written": {
+        "learningObjective": "Choose the later customization, and not the start wizard, as the place for help to novices with a site generator.",
+        "assessmentType": "practical-application",
+        "requiredKnowledge": [
+          "what a start wizard is"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player knows that AI site builders make the first version easy and that novices fail more as they customize the result.",
+        "selectedReason": "The wizard guides the owner, while later customization needs precise requests on a site that grows more complex, so failures collect there.",
+        "answerableWithoutKnowledge": false
+      }
+    },
+    {
+      "position": 32,
+      "questionKey": "3omSXnS/9HIO",
+      "setup": "It is 2025. A leading coding agent gets 20 feature requests for your existing shop system. Each request uses everyday words, without hints about the code. Each feature needs changes in several files. The agent works alone and has one attempt for each feature. A feature must pass its tests and break nothing.",
+      "question": "Besides review, which time plan for the developers fits the work that the agent will most likely deliver?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Time to repair old functions that a few features break"
+        },
+        {
+          "label": "B",
+          "text": "Time to finish the one or two largest features"
+        },
+        {
+          "label": "C",
+          "text": "Time to finish or redo most of the features"
+        },
+        {
+          "label": "D",
+          "text": "Time to finish or redo about a quarter of the features"
+        }
+      ],
+      "written": {
+        "learningObjective": "Choose a time plan that expects an agent to fail most plain-language feature requests in an existing system.",
+        "assessmentType": "practical-application",
+        "requiredKnowledge": [
+          "what a coding agent is",
+          "what a test of a feature checks"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player can turn a realistic success rate for autonomous multi-file feature work into a staffing plan, and does not carry over high scores from small bug-fix tasks.",
+        "selectedReason": "Leading agents of 2025 completed well under half of multi-file feature tasks in one unaided attempt, so most of the 20 need more work.",
+        "answerableWithoutKnowledge": false
+      }
+    },
+    {
+      "position": 34,
+      "questionKey": "zytryvNEBHSC",
+      "setup": "A coding agent built a complete web app on your laptop, and the app runs there. Three colleagues copy the project to new laptops of the same type. They follow the start instructions of the agent. On each new laptop, the app stops with an error before the first page appears.",
+      "question": "What most likely stops the app on the three new laptops?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "A network port that another program on the laptop already uses"
+        },
+        {
+          "label": "B",
+          "text": "A fault in the code that appears only at the first start"
+        },
+        {
+          "label": "C",
+          "text": "A package or a setting that the project files do not mention"
+        },
+        {
+          "label": "D",
+          "text": "A project file that was damaged when the colleagues copied it"
+        }
+      ],
+      "written": {
+        "learningObjective": "Diagnose a generated app that runs only on the laptop of its builder as a project with an undeclared package or setting.",
+        "assessmentType": "diagnosis",
+        "requiredKnowledge": [
+          "what a package is",
+          "what a network port is"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player can recognize an undeclared dependency or setting as the usual reason that a project runs only on the machine where it was built.",
+        "selectedReason": "The hardware type and the files are the same, so the difference is what the first laptop gained during the build and nobody recorded.",
+        "answerableWithoutKnowledge": false
+      }
+    },
+    {
+      "position": 58,
+      "questionKey": "QwZEfgD2TaMZ",
+      "setup": "In 2026, an AI coding system makes a web app from your page designs and a list of behaviors. You compare each page with its design, and nine of ten pages match. Nobody tested the listed behaviors yet. Your manager wants an estimate of how many of them work.",
+      "question": "Which estimate do you give your manager for the listed behaviors that work?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Fewer than nine of ten, because such apps often look better than they work"
+        },
+        {
+          "label": "B",
+          "text": "About nine of ten, because a page that matches usually has working controls"
+        },
+        {
+          "label": "C",
+          "text": "More than nine of ten, because models write logic better than layouts"
+        },
+        {
+          "label": "D",
+          "text": "About nine of ten, because one system made the pages and the behaviors"
+        }
+      ],
+      "written": {
+        "learningObjective": "Predict that fewer listed behaviors of a generated web app work than its match with the designs suggests.",
+        "assessmentType": "prediction",
+        "requiredKnowledge": [
+          "that the look and the behavior of a page are separate results"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player knows that visual fidelity of an AI-made app is a poor and usually optimistic sign of working behavior.",
+        "selectedReason": "Appearance is the easier target for these systems, and a visual match gives no evidence about logic, so the functional rate is normally lower.",
+        "answerableWithoutKnowledge": false
+      }
+    },
+    {
+      "position": 60,
+      "questionKey": "TmLpkfDII6y2",
+      "setup": "You and a coding agent finished two features in one long session. The code is in the repository. Only in the chat, you also agreed on a plan for a third feature. The agent now mixes details of the three features.",
+      "question": "Which step gives the agent the plan for the third feature without the old details?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Commit the two features, and start a new session in the repository"
+        },
+        {
+          "label": "B",
+          "text": "Write the plan to a file, and start a new session with it"
+        },
+        {
+          "label": "C",
+          "text": "Change to a model with a larger context window, and continue here"
+        },
+        {
+          "label": "D",
+          "text": "Repeat the plan in this chat, and tell the agent to forget the rest"
+        }
+      ],
+      "written": {
+        "learningObjective": "Choose a persistent file to carry a plan from an old agent session into a new one.",
+        "assessmentType": "practical-application",
+        "requiredKnowledge": [
+          "what a new agent session knows of an earlier session",
+          "that a chat keeps its earlier messages as context for the model"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player knows that a new session clears the context, and that information that lives only in the chat must be saved before the session ends.",
+        "selectedReason": "A new session starts without the old conversation, and the file carries the one item that the repository does not hold. No other option does both.",
+        "answerableWithoutKnowledge": false
+      }
+    },
+    {
+      "position": 63,
+      "questionKey": "xhgypgXlzqDc",
+      "setup": "A product team vibe coded a prototype of a room booking app for its company. The product manager reports: \"All 12 screens are complete and users like them. We are 90 percent ready for production.\"",
+      "question": "Which count tests the \"90 percent ready\" of the product manager best?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "How many screens passed the demo without an error"
+        },
+        {
+          "label": "B",
+          "text": "How many screens let users finish their task in a prototype test"
+        },
+        {
+          "label": "C",
+          "text": "How many screens use the live calendar and login systems"
+        },
+        {
+          "label": "D",
+          "text": "How many screens match the design rules of the company"
+        }
+      ],
+      "written": {
+        "learningObjective": "Choose the state of the integration, and not the state of the screens, to judge a claim that a prototype is ready.",
+        "assessmentType": "evidence-interpretation",
+        "requiredKnowledge": [
+          "that a front-end prototype can run on sample data",
+          "that a production app needs connections to other systems"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player separates a prototype that looks complete from software that works with the real systems that production needs.",
+        "selectedReason": "A booking app in production depends on real calendars and real accounts. Prototype screens often use fake data, so the count of connected screens shows the work that the claim ignores.",
+        "answerableWithoutKnowledge": false
+      }
+    },
+    {
+      "position": 67,
+      "questionKey": "Dm8lruzGI5i6",
+      "setup": "You tested what 40 students know about how language models work. In the same week, you rated their prompts. The students with more of this knowledge wrote better prompts. You now plan the next course, with new students.",
+      "question": "Which plan for the next course rests only on what this result shows?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Repeat the knowledge test, to estimate who writes good prompts"
+        },
+        {
+          "label": "B",
+          "text": "Give more practice with prompts, so that the knowledge of models improves"
+        },
+        {
+          "label": "C",
+          "text": "Ask who uses AI most often, to estimate who writes good prompts"
+        },
+        {
+          "label": "D",
+          "text": "Teach how models work, so that the prompts of the students improve"
+        }
+      ],
+      "written": {
+        "learningObjective": "Choose a plan that uses knowledge of models to estimate prompt quality and does not assume a cause.",
+        "assessmentType": "evidence-interpretation",
+        "requiredKnowledge": [
+          "the difference between a link and a cause",
+          "that frequent use of a tool differs from knowledge of how it works"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player separates a correlation, which supports an estimate, from a causal claim, which supports an intervention.",
+        "selectedReason": "The result is an association from a single point in time. It supports the use of one measure to estimate the other, and it does not show that a change of one changes the other.",
+        "answerableWithoutKnowledge": true
+      }
+    },
+    {
+      "position": 71,
+      "questionKey": "z0wwRmrS5556",
+      "setup": "Two teams use the same mid-tier AI model to build a backend. Both requests contain the same full description of the API. The same tests check the responses of both backends. The backend from request A passes 90 percent of the tests. The backend from request B passes 60 percent.",
+      "question": "Which property of request B explains its lower pass rate best?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "It prescribes the code layers, the database and the database library"
+        },
+        {
+          "label": "B",
+          "text": "It lets the model put all of the code in one file"
+        },
+        {
+          "label": "C",
+          "text": "It leaves the code layers and the database to the model"
+        },
+        {
+          "label": "D",
+          "text": "It names a minimal web framework, such as Flask"
+        }
+      ],
+      "written": {
+        "learningObjective": "Diagnose why one of two requests for the same API gives a backend that fails more tests.",
+        "assessmentType": "diagnosis",
+        "requiredKnowledge": [
+          "what a backend and an API test are",
+          "what a code layer and a web framework are"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player knows that added structural requirements, such as layers and a prescribed database library, make a model fail more often on behavior.",
+        "selectedReason": "The API description is equal, so the difference is in the structural demands. Each prescribed layer, database and library is one more constraint to satisfy and one more place for a defect, such as a wrong query.",
+        "answerableWithoutKnowledge": false
+      }
+    },
+    {
+      "position": 74,
+      "questionKey": "z+KS/py3pOi0",
+      "setup": "Your lab compares three LLMs that write input scripts for a physics simulator. The parser of the simulator accepts about 90 percent of the scripts from each LLM. You want the LLM whose scripts most often give scientifically correct results.",
+      "question": "Which share do you measure next to choose the LLM?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Scripts with forces and units that suit the simulated material"
+        },
+        {
+          "label": "B",
+          "text": "Scripts that contain each section in the guide of the simulator"
+        },
+        {
+          "label": "C",
+          "text": "Scripts that give the same output in three separate runs"
+        },
+        {
+          "label": "D",
+          "text": "Scripts that finish the simulation without an error message"
+        }
+      ],
+      "written": {
+        "learningObjective": "Choose a measurement of scientific correctness for generated scripts that the parser accepts.",
+        "assessmentType": "practical-application",
+        "requiredKnowledge": [
+          "what a parser checks",
+          "that a program can run and give a wrong result",
+          "that a repeated result can be wrong each time"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player knows that valid syntax and a clean run do not prove correct content, and chooses a measure of domain correctness.",
+        "selectedReason": "Forces and units that suit the material decide if the simulation describes the real physics. The other measures can all be high for a script that models the wrong thing.",
+        "answerableWithoutKnowledge": true
+      }
+    },
+    {
+      "position": 78,
+      "questionKey": "c6Yxskj82v6v",
+      "setup": "Students in a first programming course ask an AI model for help with faults in their programs. You build a tool that improves the first request of a student before the model gets it. The code always goes with the request. You have time to build one step.",
+      "question": "Which step fits the first request that such students typically write?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Replace wrong technical terms in the text of the student"
+        },
+        {
+          "label": "B",
+          "text": "Cut the request to the sentences about the fault"
+        },
+        {
+          "label": "C",
+          "text": "Split a request about several faults into single requests"
+        },
+        {
+          "label": "D",
+          "text": "Ask the student which result the program must give"
+        }
+      ],
+      "written": {
+        "learningObjective": "Choose a step for a help tool that fits the short first debugging requests of beginners.",
+        "assessmentType": "practical-application",
+        "requiredKnowledge": [
+          "what a debugging request to an AI model contains"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player knows that beginners' first help requests usually omit the intended behavior of the program, and that the model cannot derive that intent from faulty code.",
+        "selectedReason": "Beginners typically send the code with a short text such as 'it does not work'. The code is there, but the intended result is not, and only the student can supply it. The other steps rearrange or correct text that is usually too short to need it.",
+        "answerableWithoutKnowledge": false
+      }
+    },
+    {
+      "position": 82,
+      "questionKey": "ZhYhapX67fhb",
+      "setup": "An AI model generated a web service from a specification. The service passes its functional tests. Under constant load for two days, its memory use grows steadily. The team lead concludes: \"This is a special weakness of generated code.\"",
+      "question": "Which further check tests whether the team lead is right?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The same load on a version that a developer wrote"
+        },
+        {
+          "label": "B",
+          "text": "A load of two weeks on the same generated version"
+        },
+        {
+          "label": "C",
+          "text": "The same load on a version from another AI model"
+        },
+        {
+          "label": "D",
+          "text": "A code review that finds where the memory use grows"
+        }
+      ],
+      "written": {
+        "learningObjective": "Choose the comparison that shows whether memory growth under long load is special to generated code.",
+        "assessmentType": "evidence-interpretation",
+        "requiredKnowledge": [
+          "what a load test is",
+          "what a code review is"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player sees that a claim about a special property of generated code needs a comparison with code that a person wrote.",
+        "selectedReason": "The word 'special' claims a difference between generated and other code. Only a version from a developer under the same load supplies the other side of that comparison.",
+        "answerableWithoutKnowledge": true
+      }
+    },
+    {
+      "position": 84,
+      "questionKey": "N9htPIpDKvUA",
+      "setup": "A course starts with a test of general AI knowledge. The test covers well-known AI tools, uses of AI at work and social risks of AI. The teacher expects that the students with the highest scores will also write the best prompts for a chatbot.",
+      "question": "How do you judge the expectation of the teacher?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "It is sound, because broad knowledge of AI carries over to prompts"
+        },
+        {
+          "label": "B",
+          "text": "It is weak, because the test does not cover how a chatbot works"
+        },
+        {
+          "label": "C",
+          "text": "It is weak, because good prompts need writing skill and not AI knowledge"
+        },
+        {
+          "label": "D",
+          "text": "It is sound, because students who know the risks write prompts with care"
+        }
+      ],
+      "written": {
+        "learningObjective": "Interpret a score for general AI knowledge as a weak sign of good prompts.",
+        "assessmentType": "evidence-interpretation",
+        "requiredKnowledge": [
+          "what a prompt is",
+          "what a chatbot is"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player separates general awareness of AI from the specific knowledge of chatbot behavior that helps a person write prompts.",
+        "selectedReason": "None of the three topics tells a student how a chatbot uses context, instructions or examples. The test therefore measures something other than the knowledge that shapes a prompt. C goes too far because it denies any role for AI knowledge.",
+        "answerableWithoutKnowledge": false
+      }
+    },
+    {
+      "position": 88,
+      "questionKey": "sq6ohomJsALO",
+      "setup": "A coding agent will build a small puzzle game from your specification. The agent can start the game and play it. You want a game that does what the specification says. You can add one line to your request about the check before the agent finishes.",
+      "question": "Which line addresses the usual weakness of games that agents generate?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Open the game in several browsers and repair each difference"
+        },
+        {
+          "label": "B",
+          "text": "Play to each possible ending and repair each broken rule"
+        },
+        {
+          "label": "C",
+          "text": "Start the game and repair each error message"
+        },
+        {
+          "label": "D",
+          "text": "Read the code again and repair each weak function"
+        }
+      ],
+      "written": {
+        "learningObjective": "Choose a final check for an agent that looks at the rules and the endings of a generated game.",
+        "assessmentType": "practical-application",
+        "requiredKnowledge": [
+          "what a coding agent does",
+          "that a game can run and still break its rules"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player knows that generated games usually start and look right but break their rules, and can turn that into a check through play.",
+        "selectedReason": "Generated games usually run without an error, while win, loss and move rules are wrong. Play to the endings exercises those rules, and the goal is agreement with the specification.",
+        "answerableWithoutKnowledge": true
+      }
+    },
+    {
+      "position": 91,
+      "questionKey": "PScRC65inRXM",
+      "setup": "An AI wrote a script that joins an order file with a customer table. Then it adds up the revenue of each customer group. The sum of all groups agrees with the accounts. You also want to know if each order counts in the correct group.",
+      "question": "Which further check can show an order in the wrong group?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Compare the number of joined orders with the order file"
+        },
+        {
+          "label": "B",
+          "text": "Compare the revenue of a second run with the first"
+        },
+        {
+          "label": "C",
+          "text": "Compare the joined orders with the original customer table"
+        },
+        {
+          "label": "D",
+          "text": "Compare the revenue of each month with the accounts"
+        }
+      ],
+      "written": {
+        "learningObjective": "Choose a look at the joined rows when a known total agrees but the groups are not checked.",
+        "assessmentType": "practical-application",
+        "requiredKnowledge": [
+          "what a join of two tables does",
+          "that a sum does not change when a part moves between groups"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player knows that a correct total or row count does not prove a correct assignment, and that the assignment must be checked against its source.",
+        "selectedReason": "The customer table holds the true group of each customer. A comparison of the joined rows with it exposes a wrong assignment. Counts, reruns and monthly totals stay the same when an order moves between groups.",
+        "answerableWithoutKnowledge": true
+      }
+    },
+    {
+      "position": 93,
+      "questionKey": "0WKTk05o7h9o",
+      "setup": "A colleague plans a live show of one hour. She will build a small app from prompts with an AI coding tool. Her schedule has 30 prompts. Each prompt asks for a new feature, and the schedule has no time for waits.",
+      "question": "Which forecast for her hour fits the recorded sessions of other builders?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Waits of over ten minutes in total, and nearly all prompts bring new requests"
+        },
+        {
+          "label": "B",
+          "text": "Waits of two minutes in total, and nearly all prompts bring new requests"
+        },
+        {
+          "label": "C",
+          "text": "Waits of over ten minutes in total, and many prompts can repeat requests"
+        },
+        {
+          "label": "D",
+          "text": "Waits of two minutes in total, and many prompts can repeat requests"
+        }
+      ],
+      "written": {
+        "learningObjective": "Predict that a vibe coding session includes long waits and can include many repeated requests.",
+        "assessmentType": "prediction",
+        "requiredKnowledge": [
+          "what a prompt to an AI coding tool is"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player can plan a session with an AI coding tool: generation time adds up, and many prompts ask again for something that did not work.",
+        "selectedReason": "Two minutes for 30 prompts is four seconds each, which is too short for a tool that edits an app. Builders also regularly repeat a request because the first result was wrong or incomplete.",
+        "answerableWithoutKnowledge": false
+      }
+    }
+  ],
+  "withoutIntent": []
+}

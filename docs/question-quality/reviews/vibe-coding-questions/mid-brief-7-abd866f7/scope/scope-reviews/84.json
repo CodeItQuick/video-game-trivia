@@ -1,0 +1,100 @@
+{
+  "questionKey": "HC9bvm6TRd7z",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Students in a data analysis course.",
+      "inEvidence": "45 students with ChatGPT, 36 non-major students who analyzed data with an LLM, and 33 master's students in data analytics.",
+      "standing": "match",
+      "explanation": "All three studies are about students, and two of them are about students who analyze data.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "Students work in pairs with a language model, and one student writes the prompts.",
+      "inEvidence": "Students who used ChatGPT or another LLM on non-coding tasks and on data analysis.",
+      "standing": "match",
+      "explanation": "The person who writes prompts for data work is the studied case. The pair is a detail of the scenario that does not change who writes the prompt.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "Which student is likely to write good prompts.",
+      "inEvidence": "\"knowledge of AI technology predicted prompt quality\".",
+      "standing": "match",
+      "explanation": "Good prompts in the setup and prompt quality in the claim are the same measure.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Knowledge of how a model produces text points to better prompts. Tool names, daily use and talk about benefits and risks do not.",
+      "inEvidence": "\"General AI familiarity does not predict success with LLM tools, but knowing how the models work does\".",
+      "standing": "match",
+      "explanation": "The correct answer is technical knowledge, and the wrong answers are forms of general familiarity or literacy, as in the claim.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The choice applies to a course in which the teacher has no earlier prompts.",
+      "inEvidence": "Three small studies, one of them a preprint of a pilot.",
+      "standing": "match",
+      "explanation": "The setup stays with students and treats the fact as a substitute for real prompts, so the small samples do not reverse the choice.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "\"likely to write good prompts\" and \"Which student do you suggest\".",
+      "inEvidence": "Moderate grade and a predictor of prompt quality.",
+      "standing": "match",
+      "explanation": "The words \"likely\" and \"suggest\" fit a predictor from small samples.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "mixed",
+    "basis": "\"knowledge of AI technology predicted prompt quality\" is a correlation, and the boundary also names \"a 2026 randomized pilot of 33 master's students\"."
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The knowledge is a sign by which the teacher selects a student.",
+      "inEvidence": "The knowledge \"predicted\" prompt quality.",
+      "severity": "none",
+      "explanation": "Selection needs only a prediction. The question does not say that lessons about models improve prompts.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "One student is suggested on the basis of one fact.",
+      "inEvidence": "A relation across groups of students.",
+      "severity": "none",
+      "explanation": "The setup asks for students who are \"likely\" to write good prompts, so the choice is the best estimate and not a promise.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "\"likely to write good prompts\".",
+      "inEvidence": "A predictor of prompt quality.",
+      "severity": "none",
+      "explanation": "The probability stays visible in the setup.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "No failed task is explained.",
+      "inEvidence": "Differences between students and not between systems on a benchmark.",
+      "severity": "none",
+      "explanation": "The question selects a person before the work starts, so there is no failure to diagnose.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "Students with a language model.",
+      "inEvidence": "Students with ChatGPT and with an LLM for data analysis.",
+      "severity": "none",
+      "explanation": "The finding about students stays with students, and the question does not extend it to professionals.",
+      "suggestedFix": ""
+    }
+  ]
+}

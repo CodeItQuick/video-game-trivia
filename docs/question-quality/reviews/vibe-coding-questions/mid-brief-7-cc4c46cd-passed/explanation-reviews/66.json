@@ -1,0 +1,15 @@
+{
+  "explanationKey": "s3tozJLe6G1J",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "a",
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "Chinese instructions \"cut the share of correct first answers\" for the 2024 code models, which is the marked reason to write in English.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It uses the Chinese and English requests, the short functions, the older model and the equal skill in both languages from the setup. The named models belong to a cited benchmark.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It gives the measured loss for Chinese on nine code models of the same period, and adds that the daily language \"brings no gain in detail that offsets the loss\".", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "The player who trusts the earlier equal results reads that the cost shrinks with current models, and that \"the equal results of the current model do not carry over to the older one\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The two findings carry \"In a 2024 benchmark\" and \"In a 2026 benchmark\" and match the evidence. The transfer to this team starts with \"So\", and the last sentence is open advice.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It names the years, the short functions and the nine models, and tells the team to compare both languages on its own functions. The Verilog result and the students who lacked programming terms do not change the choice for these bilingual developers.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns that a language result from one model must be tested again on another: \"Compare both languages on the older model\".", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The model year, the earlier equal results and the equal writing skill are all in the setup. The rest is research or knowledge of code models.", "suggestedFix": "" }
+  ]
+}

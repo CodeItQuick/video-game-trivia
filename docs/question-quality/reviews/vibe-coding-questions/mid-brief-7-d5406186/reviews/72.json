@@ -1,0 +1,58 @@
+{
+  "questionKey": "H0j0YjVTMD+a",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Someone sets up 30 agent-built apps on clean machines from their own instructions. How many do not start, and how do the causes divide between faulty code and missing packages or settings?",
+  "inferredObjective": "The player recalls the measured failure rate of agent-built projects in a clean environment and the split of the causes.",
+  "givenInformation": [
+    "Coding agents built 30 complete apps on developer laptops",
+    "The languages are Python, JavaScript or Java",
+    "The IT team uses a clean machine and the setup steps of each project"
+  ],
+  "explanationOnly": [],
+  "selectedAnswer": "D",
+  "selectedReason": "Published tests of agent-built projects report that about two thirds start without a repair, and that faulty code is a large part of the failures beside missing dependencies.",
+  "confidence": 0.75,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    { "text": "The apps resemble the projects of the study that gives the rate of about a third.", "kind": "missing", "changesAnswer": true, "resolvedBy": "The failure count of these apps, or the study and its agents and project sizes" },
+    { "text": "Nobody ran the apps successfully on the laptops before the copy.", "kind": "missing", "changesAnswer": true, "resolvedBy": "A sentence that says if the apps started on the laptops" },
+    { "text": "The mix of languages is about even.", "kind": "missing", "changesAnswer": true, "resolvedBy": "The number of apps for each language, because failure rates differ much between Python and Java" }
+  ],
+  "otherReadings": [
+    { "reading": "The apps are complete and ran on the laptops, so their code works and only the environment can be incomplete.", "answer": "A", "removedByText": false, "resolvedBy": "A statement that nobody checked if the apps start" }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Current agents run their own code, so a complete app works on the laptop. The clean machine shows only undeclared packages and settings.", "assumptions": ["The agents or developers ran each app before the copy", "The setup steps are mostly correct"], "contradictsScenario": false, "standing": "edge-case", "reason": "It is correct if the apps were run first and the agents documented the setup well, and the text does not say that.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Generated code contains errors, and agents usually write a dependency file, so code is the main cause.", "assumptions": ["Dependency lists are almost always complete"], "contradictsScenario": false, "standing": "wrong", "reason": "The clean machine is the very condition that shows undeclared packages, so \"nearly all\" from code is not believable.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Modern agents make few apps that do not start, and the rest divide between code and environment.", "assumptions": ["The agents test their setup steps in a clean environment"], "contradictsScenario": false, "standing": "edge-case", "reason": "It fits only very capable agents that check a clean install, and the scenario does not suggest that.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Setup steps written on a used laptop miss things, and generated code also has defects, so both causes are large.", "assumptions": ["The apps match the measured average"], "contradictsScenario": false, "standing": "defensible", "reason": "It agrees with the published average rate and with two independent sources of failure.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [],
+  "secondReadWords": ["about half of those lack packages or settings"],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "setup",
+      "category": "sufficient-information",
+      "severity": "blocker",
+      "explanation": "The answers differ by a rate (\"Very few\" or \"About a third\"), and the setup gives no fact that decides it. It does not name the agents, the share of each language, or if the \"complete apps\" ever started on the laptops. A person who works with current agents can sensibly choose A.",
+      "recommendation": "State in the setup how many apps failed and if they ran on the laptops, and ask only about what follows from that."
+    },
+    {
+      "part": "question",
+      "category": "practical-relevance",
+      "severity": "major",
+      "explanation": "\"What do you expect when the IT team starts the 30 apps?\" asks for two percentages from one measurement. No decision of the IT team depends on the choice between the options.",
+      "recommendation": "Ask for an action, for example what the IT team must check before it accepts an app."
+    },
+    {
+      "part": "answers",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "Each answer joins a rate with a share of \"those\", and the share counts faulty code in B and C but packages or settings in A and D. The player must convert one form to the other to compare them.",
+      "recommendation": "Give the share of the same cause in all four answers."
+    }
+  ],
+  "verdict": "replace"
+}

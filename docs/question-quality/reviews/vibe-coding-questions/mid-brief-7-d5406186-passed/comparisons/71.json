@@ -1,0 +1,7 @@
+{
+  "questionKey": "z0wwRmrS5556",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "Both statements ask why one request for the same API gives a backend that fails more tests. The reviewer names the cause, added structural requirements, and the written objective names the task. The answers are causes of a shown difference, so diagnosis fits.",
+  "flags": []
+}

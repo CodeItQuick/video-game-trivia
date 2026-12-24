@@ -1,0 +1,15 @@
+{
+  "explanationKey": "9eYqye8nSf1T",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "a",
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"they rarely verify the solution that it returns\" and \"most beginners also omit an easy check\" both predict that the students hand in the program unchecked.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "\"The example makes a check easy\" refers to the example in the displayed exercise, and \"a request for a second look and a rewrite\" refers to displayed answers by content. Replit appears only as a part of a cited study.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It gives the habit behind the prediction: beginners \"often give it the whole task\" and rarely verify, so the wrong result goes unnoticed.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "It grants that the use of the example \"seems natural\", then says that an easy check is still omitted \"because they rarely check at all\". That is a direct reply to the comparison with the example.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The habit is credited to the 2024 and 2025 studies. The step to an exercise with an example starts with \"But we expect\", so the player sees that it is the prediction of the author.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It names \"15 first-year students\", ChatGPT, both years and the think-aloud method, and it warns that \"The studies were small, so other courses can differ\". The share of full-task pastes does not change the prediction about checks.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "\"If the check matters, make it a part of the exercise\" tells a person who sets work for beginners what to do.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The first programming course, the program that runs with a wrong result and the example with the correct result are all in the setup. The need for a student \"who doubts the program\" is reasoning, not a new fact.", "suggestedFix": "" }
+  ]
+}

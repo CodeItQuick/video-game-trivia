@@ -1,0 +1,7 @@
+{
+  "questionKey": "m57alUXSFMs2",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "Both objectives say that beginners submit an AI solution without a check, even when the check is easy. \"What will most students ... probably do next?\" asks for the next behavior, so prediction fits. The player needs to know the habit of beginners, because the example in the exercise makes the comparison look like the natural step.",
+  "flags": []
+}

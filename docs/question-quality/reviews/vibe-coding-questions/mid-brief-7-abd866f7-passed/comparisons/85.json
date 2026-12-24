@@ -1,0 +1,7 @@
+{
+  "questionKey": "Qczz8owrIni9",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "Both objectives separate the skill to write a program from the skill to describe it. The reviewer adds the usual fault, the omitted detail, which is also in the marked answer. The player judges whether one skill covers the other, so conceptual understanding fits. Two answers reject the reason of the teacher, so the player must know why it fails.",
+  "flags": []
+}

@@ -1,0 +1,100 @@
+{
+  "questionKey": "fTCpsRS2IBqy",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Sales staff who cannot read SQL.",
+      "inEvidence": "Non-programmers who judge programs that they cannot read.",
+      "standing": "match",
+      "explanation": "The staff are one example of non-programmers.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "A page shows 'a small example table' and the result of each query.",
+      "inEvidence": "Non-programmers chose between the outputs of candidate SQL programs 'on chosen inputs'.",
+      "standing": "wider",
+      "explanation": "The choice between outputs is the same. The setup does not say that the table was chosen for the check, so a player can learn that any small table gives this accuracy.",
+      "suggestedFix": "Change 'a small example table' to 'a small example table that was chosen for this check'."
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "How often the staff pick the right query.",
+      "inEvidence": "The choices matched expert annotators at 75 percent accuracy.",
+      "standing": "match",
+      "explanation": "Both speak of the accuracy of the pick, and 75 percent is 'most requests'.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Visible results help people who cannot read the query.",
+      "inEvidence": "Checks on concrete inputs let people judge programs they cannot read.",
+      "standing": "match",
+      "explanation": "'Results can expose a wrong query' says the same as the first half of the claim.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "Right for most requests, and the answer 'nearly all requests' is wrong.",
+      "inEvidence": "75 percent accuracy, so about one pick in four was not correct.",
+      "standing": "match",
+      "explanation": "The contrast with 'nearly all' keeps the remaining errors visible.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "'How good do you expect the query picks to be'.",
+      "inEvidence": "Moderate grade, with one accuracy figure and a second study of 18 users.",
+      "standing": "match",
+      "explanation": "The question asks for an expectation, and the answer uses 'most' and 'can'.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "unknown",
+    "basis": "'A 2022 text-to-SQL study with Codex candidates' and 'a 2025 study of 18 users' in which tests 'improved detection'. The words do not say whether conditions were assigned."
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "Right for most requests, 'because results can expose a wrong query'.",
+      "inEvidence": "'Checking behavior on concrete inputs lets people judge programs they cannot read', and visual tests 'improved detection'.",
+      "severity": "none",
+      "explanation": "The claim itself uses the causal words 'lets' and 'improved'. The reason in the answer says no more, and it is hedged with 'can'.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "Speaks of the picks of the staff across their requests.",
+      "inEvidence": "An accuracy across many choices.",
+      "severity": "none",
+      "explanation": "The question asks about a rate for a group and not about one pick.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "'Right for most requests'.",
+      "inEvidence": "75 percent accuracy.",
+      "severity": "none",
+      "explanation": "The answer keeps the result below certainty.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "Explains no failed query.",
+      "inEvidence": "Accuracy of human choices.",
+      "severity": "none",
+      "explanation": "The question is about the people who choose and not about why a model failed.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "Sales staff with queries from 'an AI model'.",
+      "inEvidence": "Non-programmers with candidates from Codex.",
+      "severity": "none",
+      "explanation": "The finding is about people who read outputs. The staff belong to that group, and the question compares no models.",
+      "suggestedFix": ""
+    }
+  ]
+}

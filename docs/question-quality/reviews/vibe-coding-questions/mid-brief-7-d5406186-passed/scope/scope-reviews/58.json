@@ -1,0 +1,100 @@
+{
+  "questionKey": "QwZEfgD2TaMZ",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "An AI coding system of 2026 that makes a web app.",
+      "inEvidence": "14 coding systems in 2026 on web and mobile, and 4 apps from 3 vibe coding systems.",
+      "standing": "match",
+      "explanation": "The system, the year and the kind of product are the same.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "The pages match their designs, and nobody tested the listed behaviors.",
+      "inEvidence": "\"A generated web app can look right and still fail in behavior\".",
+      "standing": "match",
+      "explanation": "A good visual match with unknown behavior is the case that the claim warns about. The list of behaviors is an added detail.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The share of behaviors that work, compared with the share of pages that match.",
+      "inEvidence": "Scores on behavior compared with scores on visual match.",
+      "standing": "match",
+      "explanation": "Both set behavior against visual match for the same app. The question asks only which one is lower.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Behavior is below the visual match.",
+      "inEvidence": "\"13 of 14 systems scored lower on behavior than on visual match\".",
+      "standing": "match",
+      "explanation": "The lower side is behavior in both.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "\"In 2026\", with no exact share of working behaviors.",
+      "inEvidence": "Systems of 2026, few apps in one study and one system that is an exception.",
+      "standing": "match",
+      "explanation": "The setup keeps the date, and the answer gives no size for the gap that the boundary cannot support.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "An estimate, with the reason that such apps \"often\" look better than they work.",
+      "inEvidence": "Moderate grade, and 13 of 14 systems.",
+      "standing": "match",
+      "explanation": "\"Estimate\" and \"often\" leave room for the exception.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "mixed",
+    "basis": "\"VISTA, 14 coding systems in 2026 with a best joint score\" is a benchmark, and \"FlowCheck, 23 failures across 4 apps\" and the \"audited deliveries\" are observations of generated apps"
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "\"Because such apps often look better than they work\".",
+      "inEvidence": "A measured difference between two scores.",
+      "severity": "none",
+      "explanation": "The reason repeats the measured pattern to support an estimate. It names no cause of the gap.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "An estimate for one app.",
+      "inEvidence": "A pattern in 13 of 14 systems.",
+      "severity": "none",
+      "explanation": "The manager gets an estimate of what is likely, not a stated fact about the app.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "\"Often\".",
+      "inEvidence": "Almost all systems showed the gap.",
+      "severity": "none",
+      "explanation": "\"Often\" is not stronger than 13 of 14.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "No behavior failed yet, and no reason is asked.",
+      "inEvidence": "Scores across many tasks.",
+      "severity": "none",
+      "explanation": "The question uses the scores for a forecast before any test.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "\"An AI coding system\" and \"such apps\".",
+      "inEvidence": "14 systems in one study and 3 vibe coding systems in another.",
+      "severity": "none",
+      "explanation": "Many systems support the pattern, and the question stays with web apps of the same year.",
+      "suggestedFix": ""
+    }
+  ]
+}

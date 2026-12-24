@@ -1,0 +1,66 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "mid.ts",
+  "results": [
+    {
+      "position": 9,
+      "questionKey": "8w0SmQfcPumE",
+      "explanationKey": "dzZ9mXCBYAdW",
+      "promptVersion": "explanation-brief-1",
+      "status": "revise",
+      "strongestDistractor": "b",
+      "failures": [
+        {
+          "check": "separates-inference",
+          "reason": "Directly after \"standards, trust or openness\", the text says \"the groups in the survey had similar views\". This reads as a survey result on all three. The evidence reports only a similar perception of software quality, and nothing on trust in the AI or openness about faults.",
+          "suggestedFix": "Change \"the groups in the survey had similar views\" to \"the groups in the survey had similar views of software quality\"."
+        }
+      ]
+    },
+    {
+      "position": 9,
+      "questionKey": "8w0SmQfcPumE",
+      "explanationKey": "+aN/Gccb11VY",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "b",
+      "failures": []
+    },
+    {
+      "position": 44,
+      "questionKey": "jR6E5So1kz9Z",
+      "explanationKey": "3RxBxDpkK4GG",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "a",
+      "failures": []
+    },
+    {
+      "position": 49,
+      "questionKey": "1TvDXqbzhO0m",
+      "explanationKey": "Xh129AvMMMcH",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "a",
+      "failures": []
+    },
+    {
+      "position": 51,
+      "questionKey": "0S371AodhXsD",
+      "explanationKey": "0rX+/N58/gDD",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "e",
+      "failures": []
+    },
+    {
+      "position": 55,
+      "questionKey": "u55mKngERMpk",
+      "explanationKey": "jzTTzs/pSoBM",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "b",
+      "failures": []
+    }
+  ]
+}

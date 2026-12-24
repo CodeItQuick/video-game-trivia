@@ -1,0 +1,35 @@
+{
+  "questionKey": "1TvDXqbzhO0m",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "In a quarter of agent sessions a person wrote every committed line. Which example is such a session and still shows that the agent helped?",
+  "inferredObjective": "The player can see that a measure of code authorship does not measure usefulness, because an agent can help without a committed line.",
+  "givenInformation": [
+    "The dataset records who wrote the committed code.",
+    "In 25 percent of the sessions the person wrote all of it.",
+    "The colleague concludes that the agent was useless in those sessions."
+  ],
+  "explanationOnly": ["The sessions come from open-source projects."],
+  "selectedAnswer": "A",
+  "selectedReason": "The person wrote the whole fix, so the session is in the 25 percent, and the agent located the fault, so it was useful. In the other three sessions the agent wrote committed code.",
+  "confidence": 0.97,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "The fix is all of the committed code in the session of answer A.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "To locate a faulty function is a useful part of a repair.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The person who makes the commit counts as the author of the code.", "answer": "D", "removedByText": true, "resolvedBy": "The setup says that the data records who wrote the code." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Diagnosis is often the slow part of a repair. The agent did it and left no line in the commit.", "assumptions": ["The commit holds only the fix"], "contradictsScenario": false, "standing": "defensible", "reason": "It alone meets both conditions: all code from the person, and real help from the agent.", "resolvedBy": "" },
+    { "answer": "B", "argument": "The agent was clearly useful, and the person had the last word on the code.", "assumptions": ["Corrected code counts as fully written by the person"], "contradictsScenario": true, "standing": "wrong", "reason": "Only some lines were corrected, so the rest of the committed code is from the agent.", "resolvedBy": "" },
+    { "answer": "C", "argument": "The person did the thinking, so the work can be credited to the person.", "assumptions": ["A plan counts as committed code"], "contradictsScenario": true, "standing": "wrong", "reason": "The agent wrote the code, which places the session outside the 25 percent.", "resolvedBy": "" },
+    { "answer": "D", "argument": "The commit carries the name of the person, so a simple count assigns it to the person.", "assumptions": ["The dataset records the committer and not the writer"], "contradictsScenario": true, "standing": "wrong", "reason": "The dataset records who wrote the code, and the agent wrote it.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [],
+  "verdict": "keep"
+}

@@ -1,0 +1,105 @@
+{
+  "questionKey": "tO0iD5i+kI22",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Database experts and sales staff both check AI-written queries through plain-language steps. Does one group catch more of the wrong queries, or do they do about equally well?",
+  "inferredObjective": "The player understands that an explanation in plain steps can let people without query knowledge verify generated queries about as well as experts.",
+  "givenInformation": [
+    "An AI tool turns questions into database queries, and some are wrong.",
+    "The tool explains each query as steps in everyday words.",
+    "A user can open and correct each step.",
+    "Experts and sales staff without database knowledge check the same queries with the tool."
+  ],
+  "explanationOnly": [
+    "The study that compared the two groups and its exact shares.",
+    "The ability to correct a step, which matters for repair more than for detection."
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "The steps move the check from query syntax to the logic of the question, which both groups can judge. That removes most of the advantage of the experts, so a gap of \"far more\" is unlikely.",
+  "confidence": 0.85,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    {
+      "text": "The steps describe truly what the query does.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The tool does not give the experts a decisive extra source, such as the text of the query beside the steps.",
+      "kind": "missing",
+      "changesAnswer": false,
+      "resolvedBy": "A statement that says if the tool also shows the query itself."
+    }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "Experts can feel that they do not need simple text, skim it, and miss a wrong step.",
+      "assumptions": [
+        "The experts ignore the main feature of the tool and have no better method."
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Nothing suggests that experts skip the steps, and an expert who skips them still has other knowledge to use.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "An expert knows joins, null values and grouping, so the expert sees faults that a plain summary hides.",
+      "assumptions": [
+        "The tool shows the query.",
+        "Many faults do not show in the steps."
+      ],
+      "contradictsScenario": false,
+      "standing": "edge-case",
+      "reason": "It needs steps that hide the faults. The setup describes steps that a user can open and correct one at a time, so a large gap does not follow.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "The steps turn each query into claims in everyday words, and both groups can compare those claims with the question.",
+      "assumptions": [
+        "The steps are faithful to the query."
+      ],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "The setup gives both groups the same readable evidence, and the design has the purpose to remove the need for query knowledge.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "Sales staff know what plausible sales data looks like, so an odd filter or total is obvious to them.",
+      "assumptions": [
+        "The queries are about sales data.",
+        "Most faults are faults of business meaning."
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "The setup does not say that the queries are about sales, and domain knowledge does not make experts unable to read the same steps.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [
+    {
+      "word": "most likely",
+      "decidedBy": "The share of the wrong queries that each group finds with the tool.",
+      "isStated": true,
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "setup",
+      "category": "sufficient-information",
+      "severity": "minor",
+      "explanation": "Answer B says that the experts \"understand the query itself\", but the setup does not say if the tool shows the query or only its steps. A player who assumes that the query is visible gives B more weight than the scenario intends.",
+      "recommendation": "Say in the setup what the checkers see, for example that both groups work from the steps."
+    }
+  ],
+  "verdict": "keep"
+}

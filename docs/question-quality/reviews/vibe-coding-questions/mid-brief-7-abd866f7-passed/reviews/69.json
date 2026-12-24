@@ -1,0 +1,46 @@
+{
+  "questionKey": "U6k5RKlv/vFa",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A leading agent of 2025 built a full shop site in one run, and it passes only a quarter of the functional tests. What most probably accounts for that?",
+  "inferredObjective": "The player knows the realistic level of agents in 2025: a complete website from one run fails most functional tests, so a low score is normal.",
+  "givenInformation": [
+    "The year is 2025",
+    "The agent is a leading one and received the full description",
+    "It built the site from scratch in one run",
+    "The 40 functional tests come from the same description",
+    "Ten tests pass"
+  ],
+  "explanationOnly": [],
+  "selectedAnswer": "A",
+  "selectedReason": "Evaluations of whole websites built from scratch in 2025 showed low pass rates even for the best agents, so 25 percent is an ordinary result.",
+  "confidence": 0.88,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    { "text": "In 2025, leading agents passed only a minority of functional tests on complete sites from one run", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The tests check only what the description asks for", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The agent belongs to the leading group", "kind": "stated", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "A shop needs a cart, checkout, accounts and stored data that work together. One unattended run seldom gets all of these right, so most tests fail for any agent.", "assumptions": ["The shop is typical in size"], "contradictsScenario": false, "standing": "defensible", "reason": "It agrees with the known difficulty of full builds at that time and with each given fact.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Agent runs vary, and one early fault, such as a broken login, can fail many tests at once.", "assumptions": ["The usual pass rate is above one half"], "contradictsScenario": false, "standing": "wrong", "reason": "Variation is real, but a typical full build of that year did not pass most functional tests.", "resolvedBy": "" },
+    { "answer": "C", "argument": "A first version normally has gaps, and tests for every detail punish it.", "assumptions": ["The tests ask for more than the description does"], "contradictsScenario": true, "standing": "wrong", "reason": "The tests come from the same full description that the agent received, so they ask for nothing extra.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Agents differ, and three quarters of failed tests looks like a weak product.", "assumptions": ["Other leading agents score far higher"], "contradictsScenario": true, "standing": "wrong", "reason": "The setup calls it a leading agent, and its peers had similar trouble with complete sites.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [
+    { "word": "most likely", "decidedBy": "The usual pass rate of leading agents on complete websites in 2025", "isStated": false, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "question",
+      "category": "practical-relevance",
+      "severity": "minor",
+      "explanation": "The choice between A and B rests on the recalled pass rate of agents \"In 2025\". The question names no decision that follows from it, such as a second run, a new agent or smaller steps.",
+      "recommendation": "Tie the explanation to the next step that you must choose after this result."
+    }
+  ],
+  "verdict": "keep"
+}

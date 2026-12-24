@@ -1,0 +1,15 @@
+{
+  "explanationKey": "Xh129AvMMMcH",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "a",
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"An agent that finds the faulty function helps, but it writes no committed code\" places the marked session in the 25 percent and contradicts the colleague.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It treats the displayed sessions: the faulty function, the review, the commit and the plan. The 41 percent is presented as a further result of the dataset, not as a part of the question.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It states the rule that decides membership, \"who wrote the committed code, and not who helped\", and applies it to the session.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A player who counted the reviewed and committed fix as human work reads that \"a review, a commit or a plan does not make the person the author of that code\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The two shares match the evidence, and \"They do not say how useful the agent was in either group\" stops the player from reading usefulness into them.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "\"This 2026 dataset holds almost 18,000 open-source sessions\" gives the year and the population. The large share of Claude Code sessions does not change the difference between authorship and help.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns to read an authorship share as authorship only, and not as a measure of the value of an agent.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup already says that the dataset records who wrote the committed code and that the person wrote all of it in these sessions. The answer needs no other fact.", "suggestedFix": "" }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "questionKey": "2kRDV8qmddNW",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "You see polished screens of a shop app from an AI app builder, and no code. What do you presume about the server side when you give a first estimate of the remaining work?",
+  "inferredObjective": "The player knows that a finished look of an AI-built app says little about its backend, and that the backend usually lags.",
+  "givenInformation": [
+    "An AI app builder made the shop app.",
+    "The screens look finished.",
+    "The founder wants to know the remaining work before the launch.",
+    "You did not see the code."
+  ],
+  "explanationOnly": [
+    "Evaluations of app builders in which the interface scores higher than the backend.",
+    "A shop needs payments, stock, accounts and access rules, which screens do not show."
+  ],
+  "selectedAnswer": "D",
+  "selectedReason": "App builders produce convincing screens more reliably than correct data storage, payments and access control. Without a look at the code, the sound presumption is that parts of the backend are absent or faulty.",
+  "confidence": 0.97,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    { "text": "Nobody has examined the backend yet.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "AI app builders do better on the visible interface than on the backend.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The finished screens are evidence of the state of the whole app.", "answer": "B", "removedByText": true, "resolvedBy": "The setup says that only the screens were shown and that the code is unseen." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "If the app works in the demonstration, the remaining risk is the traffic of a launch.", "assumptions": ["The demonstration used a full backend."], "contradictsScenario": false, "standing": "wrong", "reason": "The founder showed screens only, so nothing supports a complete backend.", "resolvedBy": "" },
+    { "answer": "B", "argument": "One tool made both parts from the same prompts, so their quality is probably similar.", "assumptions": ["The builder is equally good at both parts."], "contradictsScenario": false, "standing": "wrong", "reason": "Builders are known to be weaker at server logic, data and security than at screens.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Generated screens often show sample data, because nobody connected them to the server.", "assumptions": ["A complete backend exists apart from the screens."], "contradictsScenario": false, "standing": "wrong", "reason": "Sample data usually means that the server part is absent or partial, not that it is complete and waits for a connection.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Polished screens hide absent storage, payment and permission logic, and an estimate must leave room for it.", "assumptions": ["This app follows the usual pattern of AI builders."], "contradictsScenario": false, "standing": "defensible", "reason": "It agrees with the known pattern and with the fact that no evidence about the backend exists.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "answers",
+      "category": "guess-resistance",
+      "severity": "minor",
+      "explanation": "A, B and C each call the backend \"complete\" to some degree, and D is the only cautious answer. A player who only suspects a trick in \"they look finished\" can pick the odd one out.",
+      "recommendation": "Change answer A so that it also names a gap in the backend, but a wrong or much smaller one."
+    }
+  ],
+  "verdict": "keep"
+}

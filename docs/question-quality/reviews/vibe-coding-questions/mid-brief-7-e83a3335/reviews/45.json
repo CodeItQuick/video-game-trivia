@@ -1,0 +1,57 @@
+{
+  "questionKey": "ulhE7n96P5nt",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Half of an AI-generated Android app uses Compose and half uses older layouts. With capacity for half of the screens this week, which half do you scan first to find the most accessibility faults?",
+  "inferredObjective": "The player knows that AI-generated screens in the older Android layout system tend to have more accessibility faults than Compose screens, and that Compose screens still need a check.",
+  "givenInformation": [
+    "An AI assistant generated all screens.",
+    "Half use Jetpack Compose, the newer layout toolkit, and half use older layout methods.",
+    "Nobody checked the accessibility.",
+    "The scanner can check half of the screens this week.",
+    "The aim is to find the most faults early."
+  ],
+  "explanationOnly": [],
+  "selectedAnswer": "A",
+  "selectedReason": "Compose components bring some accessibility semantics and touch sizes by default, so I expect more faults in the older screens. Compose screens can still have faults, so they come next and are not skipped.",
+  "confidence": 0.7,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    { "text": "The older AI-generated screens have more accessibility faults than the Compose ones.", "kind": "missing", "changesAnswer": true, "resolvedBy": "A fact about the fault rate of each toolkit, such as the result of a small sample or the defaults that Compose components supply." },
+    { "text": "Compose does not guarantee accessibility, for example for image descriptions and custom controls.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The other half can be scanned after this week.", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "AI models saw less Compose code in training, so their Compose screens are the weaker half.", "answer": "B", "removedByText": false, "resolvedBy": "A fact that shows which half has more faults per screen." },
+    { "reading": "The fault rates are unknown, so a mixed sample is the sound first step.", "answer": "D", "removedByText": false, "resolvedBy": "A fact that shows that the two halves differ." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Older layouts leave labels, touch sizes and roles to the author, and an AI often omits them. Start there, and do not trust Compose blindly.", "assumptions": ["Older screens have the higher fault rate"], "contradictsScenario": false, "standing": "defensible", "reason": "The defaults of the Compose material components favor this order, and the plan still covers all screens.", "resolvedBy": "" },
+    { "answer": "B", "argument": "The training data has many more years of the older layouts, so the AI makes more errors in the newer toolkit.", "assumptions": ["Less training data gives more accessibility faults", "This outweighs the Compose defaults"], "contradictsScenario": false, "standing": "edge-case", "reason": "The premise is plausible, but much old sample code is itself inaccessible, and Compose defaults cover some omissions. The text does not settle it.", "resolvedBy": "The fault rate of each half." },
+    { "answer": "C", "argument": "Compose creates semantics automatically, so scanner time on it is wasted.", "assumptions": ["Compose defaults cover all accessibility needs"], "contradictsScenario": false, "standing": "wrong", "reason": "Compose still needs content descriptions, contrast and semantics for custom controls from the author.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Without data on either half, a mixed batch gives a fair first view.", "assumptions": ["The two toolkits give similar fault rates"], "contradictsScenario": false, "standing": "wrong", "reason": "The toolkits have different defaults, so its reason is untrue, and a mix finds fewer faults early than the worse half.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [
+    { "word": "most", "decidedBy": "The number of accessibility faults found in this week's half", "isStated": true, "changesAnswer": false, "resolvedBy": "" },
+    { "word": "early", "decidedBy": "The scan of this week before the later scan", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": ["because both can have faults"],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "setup",
+      "category": "sufficient-information",
+      "severity": "major",
+      "explanation": "The order depends on which half has more faults. The setup says only that Compose is \"the newer layout toolkit\". An experienced player can reason from the Compose defaults to the older screens, or from thin training data to the Compose screens.",
+      "recommendation": "Add one fact that points to the fault rate, for example that Compose components supply some accessibility information by default and the older ones leave it to the author."
+    },
+    {
+      "part": "answer A",
+      "category": "comprehension",
+      "severity": "major",
+      "explanation": "The reason \"because both can have faults\" does not support the order \"older screens now\". It supports only the later scan of Compose, so the player reads the answer twice and finds no reason for the priority.",
+      "recommendation": "Give a reason for the order, for example that the older screens probably have more faults."
+    }
+  ],
+  "verdict": "reword"
+}

@@ -1,0 +1,95 @@
+{
+  "questionKey": "qyaF2mNiQ7RU",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A nightly AI job seems healthy: orders arrive and no error alert came. Which single extra check finds the bad problems that those two signals cannot show?",
+  "inferredObjective": "The player can separate \"the job ran\" from \"the job produced correct data\", and picks a check of the content against the source.",
+  "givenInformation": [
+    "The tool reads customer emails each night and writes orders into a table.",
+    "An alert already reports a run that stops with an error.",
+    "New orders appeared each day for six weeks, and no alert came.",
+    "Only one check can be added."
+  ],
+  "explanationOnly": [
+    "A language model can extract a wrong quantity or skip an order without an error.",
+    "The sample of ten limits how rare a fault the check can find."
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "The six weeks already show that runs happen and do not crash. They do not show that the orders are correct or complete, and only a comparison with the emails tests that.",
+  "confidence": 0.97,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    {
+      "text": "Extraction with AI can write a wrong order, or miss one, without an error.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "New orders each day mean that the runs took place.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "It is the only check that looks at the emails and the table together, so it finds wrong values and lost orders.",
+      "assumptions": [
+        "The faults are frequent enough for a small weekly sample to meet one in time."
+      ],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "The existing evidence covers failure of the run, and this check covers the remaining gap, the correctness of the data.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "A slow run can be the first sign of a problem with the model or of a growing mailbox.",
+      "assumptions": [
+        "The serious faults change the duration of the run."
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "A run that writes a wrong quantity takes the normal time, so the check stays silent.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "The present alert fires only on an error. A job that never starts sends nothing, and a daily message shows that gap.",
+      "assumptions": [
+        "The job did not start on some nights."
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "Orders appeared each day, so runs that silently did not start are not what the six weeks hide. A finished run can still hold wrong orders.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "A retry removes short failures of the mail server or of the model service.",
+      "assumptions": [
+        "Runs fail with an error."
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "No run failed with an error, and a retry is a repair and not a check of hidden faults.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "answer D",
+      "category": "distractor-quality",
+      "severity": "minor",
+      "explanation": "The question asks for a \"check\", and \"A second start of the run when the first one fails\" is a retry. A player can drop it because of its type, with no thought about the fault. Answers B and C remain believable.",
+      "recommendation": "Replace the retry with something that observes the run, for example an alert when the table receives no order."
+    }
+  ],
+  "verdict": "keep"
+}

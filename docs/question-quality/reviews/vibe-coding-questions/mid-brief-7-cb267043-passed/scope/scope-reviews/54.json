@@ -1,0 +1,100 @@
+{
+  "questionKey": "Hz3l2GPJc3O4",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Finance spreadsheets that an AI agent built.",
+      "inEvidence": "18 agents on finance spreadsheet tasks, and GPT models and ChatGPT on spreadsheet modeling.",
+      "standing": "match",
+      "explanation": "Agents and finance spreadsheets are the subject of both.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "The agent built each whole sheet from one short request.",
+      "inEvidence": "Agents that build a whole spreadsheet model from a request.",
+      "standing": "match",
+      "explanation": "The setup describes the end-to-end task of the claim.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "A wrong result in a sheet.",
+      "inEvidence": "The result \"degrades\", falls short of professional standards, and the models are inconsistent.",
+      "standing": "match",
+      "explanation": "A wrong result is a direct form of a degraded result. The question does not turn a style standard into an error.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "The sheet with the longest chain of dependent calculations has the highest risk.",
+      "inEvidence": "The result degrades \"once the model chains more than a few calculations\".",
+      "standing": "match",
+      "explanation": "The loan sheet goes from interest to profit, tax, cash and balance. The other sheets repeat one or two steps over many rows.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The question ranks four sheets and gives no error rate.",
+      "inEvidence": "One finance benchmark, small problem statements, and modeling assessments.",
+      "standing": "match",
+      "explanation": "The boundary does not mention sheets with many rows, but it gives no support to them as the greater risk. The chain finding is enough for the ranking.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "\"most likely contains a wrong result\".",
+      "inEvidence": "Moderate grade.",
+      "standing": "match",
+      "explanation": "The words \"most likely\" fit the strength of the evidence.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "benchmark",
+    "basis": "\"WorkstreamBench, 18 agents on end-to-end finance spreadsheet tasks\", with GPT models on \"the Wall task\" and ChatGPT on \"spreadsheet modeling assessments\"."
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "A longer chain goes with a higher risk of a wrong result.",
+      "inEvidence": "The result degrades once the chain is longer than a few calculations.",
+      "severity": "none",
+      "explanation": "The question asks where an error is likely and does not name what produces it.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "One of four sheets is the most likely to be wrong.",
+      "inEvidence": "Results across many tasks.",
+      "severity": "none",
+      "explanation": "\"Most likely\" ranks the risk and does not say that this loan sheet is wrong.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "The error is likely, not certain.",
+      "inEvidence": "Results degrade with longer chains.",
+      "severity": "none",
+      "explanation": "The question itself uses the language of likelihood.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The player selects a sheet for a check. No failure is known yet.",
+      "inEvidence": "Agent scores on spreadsheet tasks.",
+      "severity": "none",
+      "explanation": "The benchmark sets a priority for the check and does not explain a failure that occurred.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "One unnamed AI agent.",
+      "inEvidence": "18 agents, with GPT models and ChatGPT in two other studies.",
+      "severity": "none",
+      "explanation": "The finding covers many agents, so it applies to an unnamed one as a likely result.",
+      "suggestedFix": ""
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "explanationKey": "68oV8a0nEo1f",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "b",
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "It says that the test \"measures the broad kind that did not predict good prompts\", and that knowledge of how the models work did predict them. Both halves support the marked answer.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "\"The test of the teacher covers tools, uses and risks\" repeats the setup correctly, and \"no AI knowledge matters\" refers to a displayed answer.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It separates two kinds of knowledge and shows that the test measures the kind without a link to prompt quality.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A player who denied a role for AI knowledge reads: \"It is also wrong that no AI knowledge matters, because knowledge of how the models work did predict them.\"", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "It assigns the prompt-quality result to one study and the deliberate use and high scores to the others. The judgment about the test of the teacher comes after these results, and \"they show no clear cause\" prevents a stronger reading.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It says \"Three small studies of students from 2024 to 2026\" and gives the sizes 45, 36 and 33. The preprint status and the exact tasks do not change the use of the answer.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "\"Use such a score as a first guess only\" tells the player how to treat a general AI score.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The three topics of the test and the expectation of the teacher are in the setup, so the player can see that the working of a chatbot is absent.", "suggestedFix": "" }
+  ]
+}

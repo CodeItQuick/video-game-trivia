@@ -1,0 +1,15 @@
+{
+  "explanationKey": "lehKgnZeEG9H",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "a",
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"Only a comparison with the emails looks at the content of the orders\" points to the marked check.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The alert, the orders, the emails and \"the other three checks\" are all on the screen of the player.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It says that an error alert \"does not see a wrong amount or an order that the tool omitted\", and that the comparison does look at content.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "\"each one watches if or how fast the tool runs\" shows why a morning message about a finished run finds no wrong order.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The finding is tied to \"Two 2026 reports, each about one deployed AI-built tool\". The comparison is then given as a sensible reaction, with \"a good reason to\".", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "\"Two single cases do not show how often such faults occur\" states the limit of single-case reports.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns to \"compare a sample of the output with its source\" when a tool runs without errors.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The wrong amount and the omitted order are examples of possible faults, not new facts of the case. The setup gives the alert and the daily orders.", "suggestedFix": "" }
+  ]
+}

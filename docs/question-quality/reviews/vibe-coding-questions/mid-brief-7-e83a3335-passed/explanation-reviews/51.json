@@ -1,0 +1,15 @@
+{
+  "explanationKey": "0rX+/N58/gDD",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "e",
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"Start with the data layer, which holds the queries and the object mapping\" is the marked answer.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The routes, the validation, the code layers and the unchanged API are all in the displayed question. The pass rates belong to the cited study.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It gives a base rate as the reason for the first inspection: under added structural rules, \"data-layer defects were the leading cause\". It also excludes the parts that follow the unchanged API.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "It concedes that the code layers are new too and that \"a fault there is possible, but it was not the leading cause\". That tells the player why this part comes later.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The numbers are tied to the study and agree with the evidence. \"This is an order for the search and not a proof\" marks the advice as a conclusion.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It names the year, the 100 tasks and the eight web frameworks. The scenario names no framework, so the contrast between Flask and Django does not change where the player looks first.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns to begin with queries and mappings after structural rules are added, and to \"read the failed tests as well\".", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup gives the same API, the new layers, the database, the ORM and the wrong response content. The explanation introduces no new scenario fact.", "suggestedFix": "" }
+  ]
+}

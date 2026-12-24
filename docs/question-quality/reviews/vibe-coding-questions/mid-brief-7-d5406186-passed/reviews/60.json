@@ -1,0 +1,37 @@
+{
+  "questionKey": "TmLpkfDII6y2",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A long chat holds a plan that exists nowhere else, and the agent confuses old and new work. Which action carries the plan forward and drops the old conversation?",
+  "inferredObjective": "The player knows that a new session clears the context, and that information that lives only in the chat must be saved before the session ends.",
+  "givenInformation": [
+    "Two features are finished and their code is in the repository",
+    "The plan for the third feature exists only in the chat",
+    "The agent mixes details of the three features",
+    "The step must deliver the plan and remove the old details"
+  ],
+  "explanationOnly": [],
+  "selectedAnswer": "B",
+  "selectedReason": "A new session starts without the old conversation, and the file carries the one item that the repository does not hold. No other option does both.",
+  "confidence": 0.97,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    { "text": "A new session does not carry the old chat history.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The plan is not in the repository.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "An instruction to forget does not remove text from the context.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The commit also stores the plan, so a new session in the repository finds it.", "answer": "A", "removedByText": true, "resolvedBy": "The setup says that the plan is only in the chat." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "A commit closes the finished work, and a new session gives a clean context in which the agent can read the code.", "assumptions": ["The plan is somewhere in the repository"], "contradictsScenario": true, "standing": "wrong", "reason": "The plan is only in the chat, so the new session does not have it.", "resolvedBy": "" },
+    { "answer": "B", "argument": "The file saves the plan, and the new session drops the conversation about the first two features.", "assumptions": ["The file holds only the plan"], "contradictsScenario": false, "standing": "defensible", "reason": "It meets both conditions of the question: the plan is present and the old conversation is absent.", "resolvedBy": "" },
+    { "answer": "C", "argument": "A larger window gives more space, so the agent does not lose parts of the plan.", "assumptions": ["The confusion comes from a full window"], "contradictsScenario": true, "standing": "wrong", "reason": "The old details stay in the conversation, and the question asks to be without them.", "resolvedBy": "" },
+    { "answer": "D", "argument": "A repeated plan is recent text, and the agent gives recent instructions much weight.", "assumptions": ["The agent can ignore the earlier text on command"], "contradictsScenario": false, "standing": "wrong", "reason": "The earlier messages stay in the context, so the old details still influence the agent.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [],
+  "verdict": "keep"
+}

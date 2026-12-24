@@ -1,0 +1,100 @@
+{
+  "questionKey": "Dm8lruzGI5i6",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "40 students in a course, and then new students in the next course.",
+      "inEvidence": "Three small studies with 45, 36 and 33 students.",
+      "standing": "match",
+      "explanation": "The group has the same type and about the same size as the groups in the boundary.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "Knowledge of models and prompt quality are measured in the same week.",
+      "inEvidence": "Knowledge of AI technology was related to the prompts of students who worked with an LLM.",
+      "standing": "match",
+      "explanation": "The setup describes a measured relation between the same two things and names no task that the studies exclude.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The quality of the prompts that students write.",
+      "inEvidence": "'Knowledge of AI technology predicted prompt quality'.",
+      "standing": "match",
+      "explanation": "The measure is prompt quality in both. The question does not move to output quality or grades.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "The knowledge test serves to estimate prompt quality.",
+      "inEvidence": "The knowledge predicts the prompts, and general familiarity does not.",
+      "standing": "match",
+      "explanation": "The answer uses the relation in the direction of the prediction. The option on frequent use is close to general familiarity, which the claim rejects.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "Only a plan that 'rests only on what this result shows' is accepted.",
+      "inEvidence": "Small studies, one with non-coding tasks and one a preprint pilot.",
+      "standing": "match",
+      "explanation": "The question itself warns against a step past the result, and the use in a similar student course needs no wider group.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "The test helps 'to estimate' who writes good prompts.",
+      "inEvidence": "Moderate grade, with 'predicted'.",
+      "standing": "match",
+      "explanation": "An estimate is as careful as a prediction from small samples.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "mixed",
+    "basis": "'knowledge of AI technology predicted prompt quality' shows a measured relation, and the boundary adds 'a 2026 randomized pilot of 33 master's students'"
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The correct answer uses the test only for an estimate.",
+      "inEvidence": "A predictive relation. The boundary does not say what the randomized pilot assigned.",
+      "severity": "none",
+      "explanation": "The plan that treats knowledge as the cause of better prompts is a wrong answer, so the question rejects the causal reading.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "Estimate which new students write good prompts.",
+      "inEvidence": "A relation across students.",
+      "severity": "none",
+      "explanation": "'Estimate' keeps the uncertainty for each student.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "Students with more knowledge wrote better prompts in the test group.",
+      "inEvidence": "Knowledge predicted prompt quality.",
+      "severity": "none",
+      "explanation": "The setup reports a past result, and the answer does not say that it always repeats.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "No failure is described.",
+      "inEvidence": "Studies of people, not of systems.",
+      "severity": "none",
+      "explanation": "The question is about a course plan and does not explain a failed task.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "The result is used for students in the next course.",
+      "inEvidence": "Findings about students.",
+      "severity": "none",
+      "explanation": "The question does not carry the result to professionals or to other products.",
+      "suggestedFix": ""
+    }
+  ]
+}

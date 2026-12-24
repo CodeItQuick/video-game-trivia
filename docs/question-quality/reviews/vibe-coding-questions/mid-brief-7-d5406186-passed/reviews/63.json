@@ -1,0 +1,38 @@
+{
+  "questionKey": "xhgypgXlzqDc",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A manager infers near-readiness for production from finished, popular screens of a prototype. Which measurement checks that claim?",
+  "inferredObjective": "The player separates a prototype that looks complete from software that works with the real systems that production needs.",
+  "givenInformation": [
+    "The app is a vibe coded prototype for room booking inside a company",
+    "All 12 screens are complete and users like them",
+    "The manager claims 90 percent readiness for production"
+  ],
+  "explanationOnly": [],
+  "selectedAnswer": "C",
+  "selectedReason": "A booking app in production depends on real calendars and real accounts. Prototype screens often use fake data, so the count of connected screens shows the work that the claim ignores.",
+  "confidence": 0.95,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    { "text": "A vibe coded prototype can show finished screens over mock data.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The room booking app needs the calendar and the login of the company.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The claim is about production, not about the design.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "Readiness means that users can do their work with the screens.", "answer": "B", "removedByText": true, "resolvedBy": "The claim is about production, and answer B names a test of the prototype." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "An error in a demo is direct evidence that a screen is not ready.", "assumptions": ["The demo runs under production conditions"], "contradictsScenario": true, "standing": "wrong", "reason": "A demo of a prototype follows a prepared path and can use mock data, so it does not touch the production gap.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Task completion is stronger evidence than the statement that users like the screens.", "assumptions": ["The prototype behaves as the production app does"], "contradictsScenario": false, "standing": "wrong", "reason": "It measures the usability of the prototype. A user can complete a task against fake rooms and a fake account.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Connections to real systems are the usual hidden remainder after the screens are done, and this count makes that remainder visible.", "assumptions": ["The app must connect to these systems"], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only count that looks at a production condition and not at the prototype surface.", "resolvedBy": "" },
+    { "answer": "D", "argument": "A company can refuse the release of an internal app that breaks its design rules.", "assumptions": ["Design conformity is the main release condition"], "contradictsScenario": false, "standing": "wrong", "reason": "Appearance is what the manager already counts. It says nothing about function in production.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [
+    { "word": "best", "decidedBy": "How directly the count checks readiness for production", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [],
+  "verdict": "keep"
+}

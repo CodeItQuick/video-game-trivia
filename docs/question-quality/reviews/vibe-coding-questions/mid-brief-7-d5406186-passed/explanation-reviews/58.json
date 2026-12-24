@@ -1,0 +1,15 @@
+{
+  "explanationKey": "RCKjsuJpvqJP",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "e",
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"a lower estimate for the behaviors fits best\" supports \"Fewer than nine of ten\".", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It treats the estimate, the listed behaviors, the design match and the single system, which the player sees. The 14 systems are given as a benchmark.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "The ground is that 13 of 14 systems \"scored lower on behavior than on visual match\", so the visual result is an optimistic base.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "\"A page that matches its design can also hold a control that does not respond\" breaks the step from a match to working controls.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The benchmark sentence reports the count from the evidence, and \"So a lower estimate\" is a visible conclusion. No size of the gap is claimed.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "The year and the count of systems are given, and \"Your system can differ from this pattern\" limits the transfer. The other studies in the boundary are not cited.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns to lower the estimate and to \"replace the estimate with a test of the listed behaviors\".", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The nine of ten matching pages and the untested behaviors are in the setup, and the explanation needs nothing more about the app.", "suggestedFix": "" }
+  ]
+}

@@ -1,0 +1,116 @@
+{
+  "questionKey": "m57alUXSFMs2",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Beginners get a ChatGPT program that runs but computes the wrong result, and the exercise shows the right result. What does the majority of them do with the program?",
+  "inferredObjective": "The player knows that beginners tend to trust generated code that runs, and that they often submit it without a check, even when a check is easy.",
+  "givenInformation": [
+    "The students are in a first programming course and can use ChatGPT.",
+    "For one exercise ChatGPT usually gives a program that runs without an error and gives a wrong result.",
+    "The exercise text contains an example with the correct result."
+  ],
+  "explanationOnly": [
+    "The study that counted how many students submitted the wrong program.",
+    "The absence of an error message gives false confidence."
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "Nothing signals a fault to the student, because the program runs. Beginners who rely on a chatbot often accept output that looks finished, so most do not compare the result.",
+  "confidence": 0.8,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    {
+      "text": "Beginners tend to trust generated code that runs without an error.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "No automatic test tells the student about the wrong result before the program is handed in.",
+      "kind": "missing",
+      "changesAnswer": false,
+      "resolvedBy": "A statement in the setup that says if the course tests a program before or after it is handed in."
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The question asks what the students must do, not what they do.",
+      "answer": "D",
+      "removedByText": true,
+      "resolvedBy": "The words \"will most students ... probably do\" ask for a prediction."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "A student who reads the program sees unfamiliar constructs and replaces them with code from the course.",
+      "assumptions": [
+        "Most students read the program closely and feel able to change it."
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Beginners seldom change code that runs, and nothing tells them that a part needs a change.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "The chat is open, and one more request for a review costs almost nothing.",
+      "assumptions": [
+        "Most students suspect a fault before they see any sign of one."
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "A request for error search usually follows a visible error. This program shows none.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "The program runs, the task looks finished, and a beginner reads \"no error\" as \"correct\".",
+      "assumptions": [
+        "The students trust the output of ChatGPT."
+      ],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It needs no suspicion from the student and agrees with the known overreliance of beginners on generated code.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "The correct result is in the exercise text, so the comparison takes seconds.",
+      "assumptions": [
+        "Most students have the habit to test a program before they hand it in."
+      ],
+      "contradictsScenario": false,
+      "standing": "edge-case",
+      "reason": "It is what a careful student does. The habit to test is weak in a first course, so it does not describe most students.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [
+    {
+      "word": "most students",
+      "decidedBy": "The action that more than half of the students take.",
+      "isStated": true,
+      "changesAnswer": false,
+      "resolvedBy": ""
+    },
+    {
+      "word": "probably",
+      "decidedBy": "The usual behavior of beginners with generated code.",
+      "isStated": true,
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "question",
+      "category": "practical-relevance",
+      "severity": "minor",
+      "explanation": "The question asks for a prediction of student behavior, and the text names nobody who acts on it. The link to a decision, such as how a teacher sets the exercise, stays implicit.",
+      "recommendation": "Give the prediction a user, for example a teacher who decides if the example in the exercise is enough protection."
+    }
+  ],
+  "verdict": "keep"
+}

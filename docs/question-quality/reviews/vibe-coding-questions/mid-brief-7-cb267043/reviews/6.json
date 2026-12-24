@@ -1,0 +1,103 @@
+{
+  "questionKey": "rXPyAB2RdH9l",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "I entered one repair report in each of two generated apps and saw it appear in a list. What can I conclude about the server side of either app from that alone?",
+  "inferredObjective": "The player knows that a result on the screen is no evidence that a generated app saves data, and that polish says nothing about the backend.",
+  "givenInformation": [
+    "Two AI app builders each made a repair-report app for tenants",
+    "App X has polished screens and app Y has plain ones",
+    "One test report was sent in each app",
+    "Both apps show the report in a list",
+    "Nobody looked behind the screens"
+  ],
+  "explanationOnly": [
+    "A measured gap between the quality of the screens and of the backends of app builders",
+    "The ways to verify storage, such as a second device or the database"
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "A frontend can keep the report in the memory of the page and show it in a list with no saved record. The test therefore proves nothing about the backend of either app.",
+  "confidence": 0.88,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    {
+      "text": "An app can show new data in a list with no backend that stores it",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The tester saw only the screens and did not examine the storage",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The list appeared after a reload or on the device of the landlord, so the report was stored",
+      "answer": "D",
+      "removedByText": true,
+      "resolvedBy": "The setup describes one report and a list, and says that nobody looked behind the screens"
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "Effort is limited, so a builder that spent little on the screens spent more on the logic.",
+      "assumptions": [
+        "The builder trades screen quality for backend quality"
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Plain screens are no evidence of a strong backend, and both can be weak.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "The list can come from page state or sample data. Until someone checks the saved record, neither backend is proven.",
+      "assumptions": [
+        "The word \"shown\" means proven by this test"
+      ],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It claims only what the visible evidence permits.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "Quality tends to go together, so the tool with the better screens is probably better overall.",
+      "assumptions": [
+        "The quality of the screens predicts the quality of the backend"
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "App builders are often strong in screens and weak in backends, and the test did not compare the backends.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "The report went in and came back in a list, which is the normal sign that it was saved.",
+      "assumptions": [
+        "The list reads from the storage of the backend"
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "The list can show local state, so the test does not separate a stored report from one that disappears at a reload.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "answer B",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "The reason \"good screens can hide a broken one\" fits app X only, because app Y has plain screens. The conclusion covers both apps, so the reason does not support all of it.",
+      "recommendation": "Use a reason that covers both apps, such as that a screen can show a report that the app did not store."
+    }
+  ],
+  "verdict": "keep"
+}

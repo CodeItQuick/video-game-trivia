@@ -1,0 +1,48 @@
+{
+  "questionKey": "HnMK603h+9hj",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Two groups build an app with the same AI. One accepts changes without thought, the other must explain each change first. How do the first group's app quality and later unaided change differ from the second group's?",
+  "inferredObjective": "The player knows that a working AI-built app does not show that its builder understands it, and that the gap appears when the builder must change the code alone.",
+  "givenInformation": [
+    "Both groups build the same small app with the same AI tool.",
+    "The AI writes the code in both groups.",
+    "Group 1 accepts changes freely.",
+    "Group 2 must explain each change before accepting it.",
+    "Later, each learner must change the app without the AI."
+  ],
+  "explanationOnly": [],
+  "selectedAnswer": "B",
+  "selectedReason": "The same AI writes the same small app in both groups, so the apps work about equally well. Group 1 never had to understand the code, so its unaided change fails more often.",
+  "confidence": 0.8,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "The learners who explain a change do not find and remove many faults in the AI code, so explanation does not improve the app itself.", "kind": "missing", "changesAnswer": true, "resolvedBy": "A statement of what group 2 does after the explanation, for example that it accepts almost all changes as written." },
+    { "text": "A learner who explains code understands it better than one who accepts it unread.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The AI writes the code in both groups.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The explanation step works as a code review, so group 2 rejects faulty changes and ends with a better app.", "answer": "A", "removedByText": false, "resolvedBy": "Say that the explanation step does not alter which changes group 2 accepts." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "A person who must explain a change notices some faults and refuses it. Free acceptance lets those faults in, so group 1 has a weaker app as well as weaker understanding.", "assumptions": ["Learners detect faults when they explain", "Group 2 rejects or repairs faulty changes"], "contradictsScenario": false, "standing": "edge-case", "reason": "The app is small, the AI writes it in both groups, and learners are weak reviewers, so a clear quality difference is not suggested. The text does not exclude it.", "resolvedBy": "What group 2 does with a change that it cannot explain or finds faulty." },
+    { "answer": "B", "argument": "The code has the same source in both groups, so the function is similar. Only group 2 practised understanding, and the later task without the AI needs exactly that.", "assumptions": ["Explanation builds understanding", "Explanation does not change the code much"], "contradictsScenario": false, "standing": "defensible", "reason": "The common author of the code explains the equal app, and the different practice explains the unequal later change.", "resolvedBy": "" },
+    { "answer": "C", "argument": "The explanation filters faults out of the app, but a short exercise does not teach enough for a later solo change.", "assumptions": ["Explanation improves the app", "Explanation teaches nothing that lasts"], "contradictsScenario": false, "standing": "wrong", "reason": "It needs explanation to be good enough to find faults but useless for understanding, and these do not fit together.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Learners with an AI depend on it in both groups, so all of them fail alike when it is gone.", "assumptions": ["The explanation step gives no understanding"], "contradictsScenario": false, "standing": "wrong", "reason": "Forced self-explanation is a known aid to learning, so the two groups do not arrive at the solo task with equal understanding.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [
+    { "word": "compared with", "decidedBy": "How well the app works and how often the later unaided change fails", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "setup",
+      "category": "sufficient-information",
+      "severity": "major",
+      "explanation": "\"Group 2 must explain each change before accepting it\" also describes a review step. A player who knows that review finds faults can expect a better app from group 2 and pick answer A. The text does not say if the explanation alters the code that group 2 accepts.",
+      "recommendation": "Add one fact, for example that group 2 accepts almost every change as the AI wrote it."
+    }
+  ],
+  "verdict": "reword"
+}

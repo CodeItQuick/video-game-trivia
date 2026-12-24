@@ -1,0 +1,18 @@
+{
+  "questionKey": "CNuzZit5j4Eq",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "Both objectives are about how much of a web shop from one agent run of 2025 works, and about the repairs that follow. The reviewer states it as an estimate with a plan, and the author states it as a prediction of the repairs.",
+  "flags": [
+    {
+      "kind": "different-type",
+      "explanation": "The question \"For which work do you reserve most of this week?\" asks for a decision, and the four answers are kinds of work that the player can plan. The player says \"I do this\", and not \"this happens next\".",
+      "suggestedFix": "Name the type practical-application and start the objective with \"Choose\", or ask what the functional tests show when they run."
+    },
+    {
+      "kind": "no-knowledge",
+      "explanation": "Broken features block a launch, and \"the look and the texts\", \"rare inputs\" and \"cleanup of repeated code\" do not. A player can choose repairs by priority alone, without an idea of how many features an agent of 2025 gets right.",
+      "suggestedFix": "Let the answers differ in the expected share of features that need a repair, so that the priority of the work does not decide."
+    }
+  ]
+}

@@ -1,0 +1,100 @@
+{
+  "questionKey": "zXkbX6Dni9iI",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Learners in a course who build small apps with an AI tool.",
+      "inEvidence": "78 AI-native learners who built with Cursor on Claude 3.5 Sonnet.",
+      "standing": "match",
+      "explanation": "Both groups are learners who build with an AI coding tool.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "One class accepts AI changes freely, the other must explain each change first, and later maintenance is without AI.",
+      "inEvidence": "Free use of the AI against an explanation gate, then a maintenance task during an AI blackout.",
+      "standing": "match",
+      "explanation": "The two classes repeat the two conditions of the experiment, and \"without AI\" repeats the blackout.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "Working apps on one side, and skill in maintenance on the other side.",
+      "inEvidence": "Code that works as well in both groups, and failure on a maintenance task of 77 against 39 percent.",
+      "standing": "match",
+      "explanation": "The question keeps the two measures apart, as the finding does.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "The rule for explanations goes with better maintenance, although the apps are equal.",
+      "inEvidence": "Fewer builders failed maintenance with the explanation gate.",
+      "standing": "match",
+      "explanation": "The advice to keep the rule goes in the direction of the lower failure rate.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The course is about small apps, and no period of maintenance is named.",
+      "inEvidence": "\"Short tasks, not months of upkeep\".",
+      "standing": "match",
+      "explanation": "Small apps stay near the short tasks. The answer speaks of skill and promises nothing about long upkeep, so the limit does not change the decision of the teacher.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "Equal apps \"can hide\" unequal skill.",
+      "inEvidence": "Moderate grade, with a large difference in one experiment.",
+      "standing": "match",
+      "explanation": "\"Can hide\" states a possibility that the experiment showed, and it does not say that the classes certainly differ.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "mixed",
+    "basis": "\"A 2026 between-subjects experiment with 78 AI-native learners\", with \"a 2026 mixed-methods study\" of non-technical users"
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The rule is worth keeping for skill in maintenance.",
+      "inEvidence": "A between-subjects experiment compared free use with an explanation gate.",
+      "severity": "none",
+      "explanation": "The comparison of the gate comes from the experiment, and that design supports an effect of the rule.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "Advice for two classes of one course.",
+      "inEvidence": "Failure rates of two groups, with 39 percent failure also with the gate.",
+      "severity": "none",
+      "explanation": "The answer uses \"can\" and promises no result for one learner or for these classes.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "Equal apps \"can hide\" unequal skill.",
+      "inEvidence": "A higher failure rate without the gate.",
+      "severity": "none",
+      "explanation": "The question presents the hidden difference as possible, and not as something that always occurs.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The teacher asks about a rule, and no learner has failed yet.",
+      "inEvidence": "A difference between groups on a maintenance task.",
+      "severity": "none",
+      "explanation": "The question looks forward to a decision, and it explains no single failure.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "Learners in a course with an AI tool that has no name.",
+      "inEvidence": "Learners with Cursor on Claude 3.5 Sonnet.",
+      "severity": "none",
+      "explanation": "The question stays with learners and small apps. The unnamed tool has the role of the studied tool, and the answer makes no claim about professionals or all tools.",
+      "suggestedFix": ""
+    }
+  ]
+}

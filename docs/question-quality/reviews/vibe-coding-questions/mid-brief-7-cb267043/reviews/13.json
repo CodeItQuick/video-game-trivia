@@ -1,0 +1,86 @@
+{
+  "questionKey": "lwbJTG3VB7yE",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Nine people with very different coding skill tested their own AI-built tools. Which piece of information about them tells you best where undetected faults remain, so that you test those three tools?",
+  "inferredObjective": "The player knows that self-reports of errors and quality depend on the skill of the reporter, so the skill itself is the better signal for hidden faults.",
+  "givenInformation": [
+    "The nine builders range from non-coders to professional developers.",
+    "Each builder tested only their own tool, reported its errors and rated its quality.",
+    "There is time to test three tools.",
+    "The goal is to find faults that the builder missed."
+  ],
+  "explanationOnly": [
+    "The exact number of colleagues",
+    "That the tools are for the company"
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "The target is faults that the builder missed. A builder without coding experience does not know what to test and does not recognize many faults, so the reported errors and the rating look good for the wrong reason. Experience is the one record that does not come from the builder's own judgment of the tool.",
+  "confidence": 0.86,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    {
+      "text": "Builders with little coding experience miss more faults in their own tools than professionals do.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The tools are of similar size, so that no tool has far more faults because it is larger.",
+      "kind": "stated",
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "Pick the tools with the most faults in total, known and unknown.",
+      "answer": "B",
+      "removedByText": true,
+      "resolvedBy": "The setup limits the search to faults that the builder missed."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "Many prompts point to a difficult build with many patches, and patched code hides more faults.",
+      "assumptions": ["A high prompt count comes from trouble and not from careful refinement"],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Careful builders also use many prompts, so the count does not separate missed faults from good iteration.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "Known faults cluster with unknown faults, so a tool with many reported errors probably has more of them.",
+      "assumptions": ["All builders find and report errors equally well"],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The builders range from non-coders to professionals, so the count measures the skill of the tester as much as the tool. A low count and a high count can both mean missed faults.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "A person who cannot code cannot see what is not tested. The tools of the least experienced builders hold the most faults that nobody reported.",
+      "assumptions": ["Experience improves the detection of faults"],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It predicts exactly the quantity that the setup names, the faults that the builder did not find, and it is not a self-assessment of the tool.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "The builders know their tools, and a low rating shows where they already have doubts.",
+      "assumptions": ["Ratings follow the real quality at each skill level"],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "A builder rates only what the builder sees. A missed fault cannot lower the rating.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [],
+  "verdict": "keep"
+}

@@ -1,0 +1,13 @@
+{
+  "questionKey": "9dI8CBkyrXVk",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "Both objectives choose the extension of a proven codebase over a build from zero. The player picks a start for a stated project, so practical application fits.",
+  "flags": [
+    {
+      "kind": "no-knowledge",
+      "explanation": "The reviewer could answer without knowledge. The setup says that the restaurant app \"is stable\" and that the hotel app needs \"the same functions and three more\", so the copy is plainly the start with the least work. The two answers with \"An empty folder\" show their own disadvantage.",
+      "suggestedFix": "Give the copy a real cost in the setup, such as an old code style that the team dislikes, so that a competent player can prefer a new build with a complete specification."
+    }
+  ]
+}

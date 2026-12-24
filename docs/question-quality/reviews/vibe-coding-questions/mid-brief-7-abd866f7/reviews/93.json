@@ -1,0 +1,119 @@
+{
+  "questionKey": "J/i1JL7ltgst",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A recorded AI coding session has 25% waiting and 33% repeated requests. Is that ordinary, or a sign of weak prompts, a weak model or odd repetition?",
+  "inferredObjective": "The player knows the usual share of waiting and of repeated prompts in AI coding sessions.",
+  "givenInformation": [
+    "The colleague waits for the model for a quarter of the session.",
+    "One third of the prompts ask again for something from an earlier prompt."
+  ],
+  "explanationOnly": [
+    "The session is a recording."
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "Repeated requests and long waits are ordinary in this work, and the two shares alone give no evidence of a weak prompt or model.",
+  "confidence": 0.72,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    {
+      "text": "The usual shares of other builders are near one quarter and one third.",
+      "kind": "missing",
+      "changesAnswer": true,
+      "resolvedBy": "The shares of other sessions, given in the setup as a baseline."
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The question asks for a diagnosis of this session, and repeated requests point to prompts that the model did not understand.",
+      "answer": "B",
+      "removedByText": false,
+      "resolvedBy": "Ask how the session compares with other sessions, and give a baseline."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "Anyone who builds with these tools waits often and asks again often. The numbers fit normal work.",
+      "assumptions": [
+        "The baseline is near these shares."
+      ],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It fits common experience and blames no cause that the data does not show.",
+      "resolvedBy": "A baseline from other sessions."
+    },
+    {
+      "answer": "B",
+      "argument": "A person who must ask again for one third of the requests probably did not state them clearly.",
+      "assumptions": [
+        "Other builders repeat less.",
+        "The repetition comes from the prompts and not from the model."
+      ],
+      "contradictsScenario": false,
+      "standing": "edge-case",
+      "reason": "The shares do not show the cause of the repetition, and no baseline shows that others repeat less.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "A weak model is slow and misses requests, which explains both numbers.",
+      "assumptions": [
+        "Other builders use a stronger model with lower shares."
+      ],
+      "contradictsScenario": false,
+      "standing": "edge-case",
+      "reason": "The setup says nothing about the model, and strong models also take time and miss requests.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "Everyone waits for the model, but one repeated prompt in three sounds like a lot.",
+      "assumptions": [
+        "The usual share of repeated prompts is far below one third."
+      ],
+      "contradictsScenario": false,
+      "standing": "edge-case",
+      "reason": "It needs a low baseline for repetition, and common experience with these tools does not support one.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [
+    {
+      "word": "most likely",
+      "decidedBy": "The usual shares in the sessions of other builders",
+      "isStated": false,
+      "changesAnswer": true,
+      "resolvedBy": "The shares of a group of other sessions."
+    }
+  ],
+  "secondReadWords": [
+    "these two shares",
+    "Similar shares occur in the sessions of other builders"
+  ],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "setup",
+      "category": "sufficient-information",
+      "severity": "major",
+      "explanation": "All four answers compare the session with \"other builders\" or with what is \"usual\", but the setup gives no value for other sessions. A player must guess if one third of repeated prompts is normal, and that guess moves the answer from A to D.",
+      "recommendation": "Add the shares of some other sessions, or ask what the two shares do not prove about the colleague."
+    },
+    {
+      "part": "question",
+      "category": "practical-relevance",
+      "severity": "minor",
+      "explanation": "The question asks for a base rate to recall. No decision about the colleague, the tool or the prompts depends on the answer.",
+      "recommendation": "Attach a decision, for example whether the shares justify training for the colleague."
+    },
+    {
+      "part": "question",
+      "category": "comprehension",
+      "severity": "major",
+      "explanation": "The question asks what the shares \"tell you about the session\", but answer A is a statement about other sessions. The reader goes back to the question to see how A answers it.",
+      "recommendation": "Ask how the session compares with the sessions of other builders."
+    }
+  ],
+  "verdict": "reword"
+}

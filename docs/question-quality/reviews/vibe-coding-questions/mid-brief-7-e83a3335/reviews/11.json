@@ -1,0 +1,39 @@
+{
+  "questionKey": "7wiMSTNFKgRE",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "You select five of twenty office workers without programming experience to build small tools with an AI chat model. Which short test predicts best who will manage it?",
+  "inferredObjective": "The player knows that the skill to divide a process into exact steps predicts success with AI-built tools better than taste, general writing or a single good chat result.",
+  "givenInformation": [
+    "The applicants have no programming experience",
+    "They will build small tools with an AI chat model",
+    "Twenty people apply for five places",
+    "Each applicant does one short exercise about vacation requests"
+  ],
+  "explanationOnly": [
+    "Research that relates computational thinking and writing skill to vibe coding results",
+    "A chat model fills gaps in a request with its own guesses"
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "A tool needs a complete, ordered description of the process. The list of steps shows if the applicant can divide the task and notice each decision, which is the part that the AI cannot know.",
+  "confidence": 0.85,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    { "text": "Success depends more on the division of a task into exact steps than on fluent writing", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "One best chat result can come from luck or from the model, and not from the skill of the applicant", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "A builder must judge if a generated tool is good for its users, and this exercise tests that judgment.", "assumptions": ["Judgment of a finished app is the scarce skill"], "contradictsScenario": false, "standing": "wrong", "reason": "Most people can say which app is easier to use, so the exercise separates twenty applicants poorly.", "resolvedBy": "" },
+    { "answer": "B", "argument": "The exercise asks for the same thinking as a tool request: the order, the decisions and the exceptions of a process.", "assumptions": ["The applicants know roughly how a vacation request works"], "contradictsScenario": false, "standing": "defensible", "reason": "It measures directly the skill that turns a work process into a request that a model can implement.", "resolvedBy": "" },
+    { "answer": "C", "argument": "The applicant gives instructions to the model in natural language, so clear writing carries over to clear prompts.", "assumptions": ["A text that is clear to colleagues is also complete enough for a tool"], "contradictsScenario": false, "standing": "wrong", "reason": "Human readers fill gaps in an email. A clear explanation of rules does not show that the writer can divide a process into every step.", "resolvedBy": "" },
+    { "answer": "D", "argument": "It is the nearest to the real work, because the applicant uses an AI chat model.", "assumptions": ["The best result reflects the applicant and not the model"], "contradictsScenario": false, "standing": "wrong", "reason": "Only the best result is visible, not the number of attempts or the requests, and a good chat answer is not a tool.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [
+    { "word": "most", "decidedBy": "How well the exercise predicts success at building a tool", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [],
+  "verdict": "keep"
+}

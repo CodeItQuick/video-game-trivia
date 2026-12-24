@@ -1,0 +1,78 @@
+{
+  "questionKey": "0WKTk05o7h9o",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A one-hour live build has 30 feature prompts and no slack. From how such sessions really go, how much time goes to waits, and how many prompts are new requests and not repeats?",
+  "inferredObjective": "The player can plan a session with an AI coding tool: generation time adds up, and many prompts ask again for something that did not work.",
+  "givenInformation": [
+    "The show lasts one hour.",
+    "The app is small and comes from prompts with an AI coding tool.",
+    "The schedule has 30 prompts, each for a new feature.",
+    "The schedule has no time for waits."
+  ],
+  "explanationOnly": [
+    "The analysis of recorded build sessions that measured wait time and repeated prompts."
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "Two minutes for 30 prompts is four seconds each, which is too short for a tool that edits an app. Builders also regularly repeat a request because the first result was wrong or incomplete.",
+  "confidence": 0.93,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    {
+      "text": "A prompt to an AI coding tool usually takes tens of seconds or more.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "A builder often has to ask again for a feature that did not work.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "Generation takes time, but for a small app a prepared presenter gets each feature at the first attempt.",
+      "assumptions": ["The tool delivers nearly every feature correctly at once"],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Real sessions contain many follow-up prompts for the same fault, and features interact as the app grows.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "A small app and a fast model give almost instant edits, and rehearsed prompts work.",
+      "assumptions": ["Edits take about four seconds", "No prompt fails"],
+      "contradictsScenario": false,
+      "standing": "edge-case",
+      "reason": "It needs unusual speed and unusual reliability together.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "At half a minute for each prompt, the waits pass ten minutes, and failed results force repeats.",
+      "assumptions": ["Typical tool speed and typical error rates"],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "Both halves agree with what builders with these tools experience.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "Small edits are fast, and the real loss is the repetition of prompts.",
+      "assumptions": ["The tool responds in a few seconds"],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Repeats add more generations, and each one takes much longer than a few seconds in a tool that writes and applies code.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [],
+  "verdict": "keep"
+}

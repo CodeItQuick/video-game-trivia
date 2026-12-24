@@ -1,0 +1,15 @@
+{
+  "explanationKey": "a1keN4rcAPVX",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "b",
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "It says of less interest in generative AI that \"this explanation does not fit\", which is what the question asks for.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The task types and the four explanations are those on the screen, and the study is named as the source of the displayed pattern.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "Low interest \"predicts a gap in each kind of task\", and the minimal or reversed gap for brainstorming contradicts that prediction.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "Less practice with AI tools for code is covered: it concerns \"only the technical tasks\", so the pattern agrees with it.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "It credits only the pattern to the study, and it says that \"the study does not show which one is true\" about the remaining explanations.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It gives the year, the single hackathon and the fact that the data are \"self-reported use, and not who built what\". The Norwegian survey does not change how this pattern is read.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns to compare a general cause with the tasks that show no gap, and to expect that such a gap has causes specific to technical work.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The small or reversed gap for the two other tasks, which decides the answer, is already in the setup.", "suggestedFix": "" }
+  ]
+}

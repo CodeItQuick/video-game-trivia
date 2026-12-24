@@ -1,0 +1,103 @@
+{
+  "questionKey": "2GjS7A953l2g",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Two models built apps that nobody examined. One ran and tested its work often, the other rarely. Which one is the better first bet for working apps, and what is a sound reason?",
+  "inferredObjective": "The player uses self-testing during a build as a sign of better results, and does not treat it as proof that the app is correct.",
+  "givenInformation": [
+    "Both models are new and each built whole web apps",
+    "Model A often runs and tests its app during a build",
+    "Model B seldom does",
+    "Nobody checked the apps",
+    "The goal is the model whose apps are more likely to work"
+  ],
+  "explanationOnly": [
+    "The measured correlation between self-testing and success in a whole-app benchmark"
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "A model that runs its app sees failures and can repair them, so frequent tests go together with more working apps. The claim is about likelihood, which is what the goal asks for.",
+  "confidence": 0.93,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    {
+      "text": "Self-testing during a build correlates with apps that work",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "No direct evidence about the quality of the apps exists yet",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "The app passed the tests that the model ran, so it does what the specification demands.",
+      "assumptions": [
+        "The tests of the model cover the whole specification and are correct"
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Tests written by the builder can miss or misread requirements, and the logs do not even say that they passed.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "Feedback from a running app lets the model find and repair faults, so the frequent tester is the better bet.",
+      "assumptions": [
+        "The habit helps in general, without a guarantee for one app"
+      ],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It picks the model on the only available signal and claims no more than the signal gives.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "The same misunderstanding produces the code and its test, so the test adds no information.",
+      "assumptions": [
+        "All faults come from misunderstandings that the test repeats"
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Running an app also exposes crashes, failed builds and broken pages, which do not depend on the understanding of the model.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "A model that must test again and again probably struggles, while the other gets it right without tests.",
+      "assumptions": [
+        "The number of tests is a result of failures only"
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Rare tests mean undetected faults, and nobody has evidence that model B gets it right.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [
+    {
+      "word": "first",
+      "decidedBy": "The likelihood that the apps of the model work",
+      "isStated": true,
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "answer B",
+      "category": "guess-resistance",
+      "severity": "minor",
+      "explanation": "The setup asks for apps that are \"more likely to work\", and answer B repeats this as \"more working apps\". A reader with no software knowledge can match the two phrases.",
+      "recommendation": "Give the mechanism in answer B, such as that the model finds faults when it runs the app, in place of the echo of the goal."
+    }
+  ],
+  "verdict": "keep"
+}

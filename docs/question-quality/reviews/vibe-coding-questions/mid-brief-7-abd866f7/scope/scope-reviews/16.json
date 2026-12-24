@@ -1,0 +1,100 @@
+{
+  "questionKey": "yNRwLb8Hi5eI",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "An AI model that rebuilds a pricing page as code.",
+      "inEvidence": "GPT-4V, GPT-4o, Gemini and Claude models on hundreds of web pages.",
+      "standing": "match",
+      "explanation": "A pricing page is one example of a web page, and the claim covers several model families.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "The model gets one screenshot at the start and one after each possible click, 'so the images show each state of the page'.",
+      "inEvidence": "'Turning a screenshot or mockup into a web page', and Interaction2Code with 127 pages and 374 interactions.",
+      "standing": "wider",
+      "explanation": "The setup gives the model full images of the behavior. The claim does not say whether the models in the interaction study got an image of each state. That fact is necessary to know that the gap holds here.",
+      "suggestedFix": "Delete the two sentences about the screenshots after each click and the states, or add the input of Interaction2Code to the boundary of the claim."
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "Compares the behavior of menus and switches with layout, style and text.",
+      "inEvidence": "Models 'generate interactive behavior worse than the static page', and 'interaction fails more than layout'.",
+      "standing": "match",
+      "explanation": "The wrong answers are all parts of the static page. The claim also says that failures are mostly on 'the visual elements themselves', but its direct comparison puts interaction below the static page.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Interaction is the weakest part.",
+      "inEvidence": "Interactive behavior is worse than the static page.",
+      "standing": "match",
+      "explanation": "Both rank interaction below the static parts.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "Names no model and no year.",
+      "inEvidence": "Models of 2024 and studies of 2024 and 2025.",
+      "standing": "match",
+      "explanation": "The question asks for a ranking of parts and gives no failure rate that a date would change. The claim states this ranking without a date.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "Asks where 'you expect the weakest result'.",
+      "inEvidence": "Moderate grade from several studies.",
+      "standing": "match",
+      "explanation": "An expectation fits a moderate grade.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "benchmark",
+    "basis": "'Design2Code, 484 real web pages', 'Interaction2Code, 127 pages and 374 interactions' and 'FullFront, the whole front-end workflow'."
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "Names the weakest part and gives no reason.",
+      "inEvidence": "A measured difference between interaction and the static page.",
+      "severity": "none",
+      "explanation": "No causal word is in the question or in the answer.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "Asks for the expected weak part of one page.",
+      "inEvidence": "Results across many pages.",
+      "severity": "none",
+      "explanation": "'Do you expect' asks for the most likely result, which the evidence supplies.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "An expectation about the weakest result.",
+      "inEvidence": "Interaction is worse than the static page.",
+      "severity": "none",
+      "explanation": "The question does not say that the menus always fail.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "Predicts a weak part before the page exists.",
+      "inEvidence": "Scores on benchmark pages.",
+      "severity": "none",
+      "explanation": "There is no failed task that the question tries to explain.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "Speaks of 'an AI model'.",
+      "inEvidence": "Several model families and more than one study.",
+      "severity": "none",
+      "explanation": "The result does not come from one tool or one model, so the general word fits the claim.",
+      "suggestedFix": ""
+    }
+  ]
+}

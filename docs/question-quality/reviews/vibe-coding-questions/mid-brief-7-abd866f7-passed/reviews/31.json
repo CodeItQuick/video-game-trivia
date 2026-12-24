@@ -1,0 +1,40 @@
+{
+  "questionKey": "DeOKoHiO+P7O",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Beginners can code a set of programs themselves, but their prompts for the same programs often give wrong code. What is the most frequent defect in such prompts?",
+  "inferredObjective": "The player knows that beginner prompts fail mostly because they omit details that the writer takes for granted.",
+  "givenInformation": [
+    "The students wrote correct programs by hand",
+    "They described the same programs in prompts later",
+    "Many of the generated programs were wrong",
+    "The lesson covers the most common fault in the prompts"
+  ],
+  "explanationOnly": [
+    "The studies of beginner prompts and their counts per type of fault",
+    "The writer knows the detail and does not notice that the text omits it"
+  ],
+  "selectedAnswer": "D",
+  "selectedReason": "Students who solved the task know the logic, so the usual fault is a detail that stays in their head, such as an edge case or an output format. The model then guesses.",
+  "confidence": 0.95,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    { "text": "Omitted details are the most frequent fault in beginner prompts", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The model is able to write these introductory programs from a full description", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Beginners confuse terms such as \"print\" and \"return\", and the model takes the word literally.", "assumptions": ["Wrong terms are more frequent than omissions"], "contradictsScenario": false, "standing": "wrong", "reason": "Such errors occur, but a model often recovers from a loose term, and omissions are more frequent.", "resolvedBy": "" },
+    { "answer": "B", "argument": "A first course trains sequence, and a description in prose can lose the order.", "assumptions": ["Students describe steps and not the wanted result"], "contradictsScenario": false, "standing": "wrong", "reason": "The students put the steps in the correct order in their own programs, so order is not their main weakness.", "resolvedBy": "" },
+    { "answer": "C", "argument": "A prompt that grows with corrections can contain two rules that conflict.", "assumptions": ["The prompts are long enough to conflict"], "contradictsScenario": false, "standing": "wrong", "reason": "Prompts for introductory programs are short, and a contradiction is rare in a task that the writer already solved.", "resolvedBy": "" },
+    { "answer": "D", "argument": "The writer knows the program too well and does not see what the text fails to say.", "assumptions": ["The model fills each gap with a guess"], "contradictsScenario": false, "standing": "defensible", "reason": "It fits students who know the solution, and it is the well-known main fault of beginner prompts.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [
+    { "word": "most common", "decidedBy": "The number of prompts that have the fault", "isStated": true, "changesAnswer": false, "resolvedBy": "" },
+    { "word": "most likely", "decidedBy": "The teacher chooses the most common fault, as the setup says", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [],
+  "verdict": "keep"
+}

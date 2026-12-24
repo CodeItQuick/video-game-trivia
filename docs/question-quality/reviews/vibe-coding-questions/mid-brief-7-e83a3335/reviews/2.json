@@ -1,0 +1,40 @@
+{
+  "questionKey": "ypZdRhfHLLB1",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A model extended a mature, tested app without failures. A colleague infers that it will extend an app of its own just as well. Which feature of that self-made app gives the strongest reason to doubt the inference?",
+  "inferredObjective": "The player sees that success on a sound human codebase does not transfer to a codebase that the model made, because the model's own errors stay in it and later work builds on them.",
+  "givenInformation": [
+    "The first app was written and tested by developers for years",
+    "The model added ten features to it and all ten work",
+    "The colleague expects the same success on an app that the model builds from zero"
+  ],
+  "explanationOnly": [
+    "Benchmarks that compare feature work on a human codebase with work on the model's own codebase",
+    "The size of the drop in success as errors accumulate"
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "The success happened on a base that people had tested for years. In the next app each new feature depends on earlier model output with errors, so the condition behind the success is gone.",
+  "confidence": 0.9,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "The colleague's claim is about how well the model adds features, not about the work of the developers", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "New features depend on existing code, so an earlier error can break them", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The question asks what makes the next app hardest for the team to maintain", "answer": "C", "removedByText": true, "resolvedBy": "The conclusion speaks only of what the model can build and add" }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Less existing code means fewer examples and patterns for the model to follow, so it works with less guidance.", "assumptions": ["The model benefits more from examples than it loses from a large context"], "contradictsScenario": false, "standing": "wrong", "reason": "Less code to read normally makes a change easier, so this property supports the colleague.", "resolvedBy": "" },
+    { "answer": "B", "argument": "The ten good features stood on tested code. Features on top of undetected errors inherit them, and the errors accumulate.", "assumptions": ["The model does not find and repair all its earlier errors"], "contradictsScenario": false, "standing": "defensible", "reason": "It removes exactly the condition that the first result had, a sound base, and it acts directly on whether new features work.", "resolvedBy": "" },
+    { "answer": "C", "argument": "In the first app developers knew the code and could catch or guide a bad change. Nobody can do this in the next app.", "assumptions": ["The developers helped with the ten features"], "contradictsScenario": false, "standing": "wrong", "reason": "The setup credits the model alone with the features, so the knowledge of the team affects later maintenance more than the model's success.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Without an existing structure the model must take design decisions, and a poor structure makes later features harder.", "assumptions": ["The model uses the freedom badly"], "contradictsScenario": false, "standing": "wrong", "reason": "Freedom can lead to a good or a bad structure, so it is weaker evidence than errors that are already present.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [
+    { "word": "most", "decidedBy": "How directly the property undermines the claim that the model adds features just as well", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [],
+  "verdict": "keep"
+}

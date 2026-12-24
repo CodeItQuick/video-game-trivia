@@ -1,0 +1,15 @@
+{
+  "explanationKey": "HL2nPaT2+jPM",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "a",
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"So the tip fits both groups\" is the marked answer. The concessions about beginners and new errors are each turned back to that conclusion.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It discusses the tip, beginners, experienced students and the condition that \"only the LLM writes the code here\". All of these are displayed.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "The reason is that students who asked for fixes \"were more likely to end with runnable code, regardless of prior knowledge\".", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "For a player who doubts beginners, it says \"Beginners cannot judge each fix, but the link was there for them too\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The finding is a likelihood in \"A 2025 study\". \"So the tip fits both groups\" and \"it shows a link and no cause\" keep the advice apart from the result.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It states the year, the population of students, code \"from an LLM only\", and \"This is one study\". The missing model comparison does not change who gets the tip.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns to give the tip to each experience level, as \"sensible advice and no guarantee\".", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The two groups, the rule that only an LLM writes code, and the goal of a running page are all in the setup.", "suggestedFix": "" }
+  ]
+}

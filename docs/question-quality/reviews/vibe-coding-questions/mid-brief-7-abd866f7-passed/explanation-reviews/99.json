@@ -1,0 +1,15 @@
+{
+  "explanationKey": "tgtUWegsv0k+",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "e",
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"What happens when another system is down belongs to no screen\" points to the retry of a failed transfer.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The moved booking, the confirmation, the closed room, the screen prompts and the demo all appear in the question. Tenant isolation is named only as a finding of the report.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It connects the form of the prompts to the gap: they state \"what users do and see\", and recovery from an outage is neither.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "The player who chose the closed room learns that it is an action on a screen, so a prompt about screens is likely to name it.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The reasoning about screens is stated without a source, and the 2026 report is introduced separately with only the constraints that the evidence lists.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "\"The evidence is small: this one team and interviews with product teams in 2025\" gives the limit that matters.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns to expect gaps in integration behavior when prompts describe screens, and that a good demo does not reveal them.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup gives the prompts for each screen, the link to the calendar system and the working demo.", "suggestedFix": "" }
+  ]
+}

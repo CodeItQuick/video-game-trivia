@@ -1,0 +1,100 @@
+{
+  "questionKey": "QAkYDiproV5i",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "A web service that an AI model generated, and the version of it that a developer writes from the specification.",
+      "inEvidence": "Generated service applications on BaxBench backend scenarios, and human-written implementations in the 2026 study.",
+      "standing": "match",
+      "explanation": "Both versions of the service occur in the evidence: \"Generated service applications\" in the claim and \"human-written implementations\" in the boundary.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "The service passes its functional tests, then runs in a load test of two days.",
+      "inEvidence": "Applications that pass their functional tests, under sustained load in 48- to 50-hour runs.",
+      "standing": "match",
+      "explanation": "Two days is 48 hours, and both sides start from passed functional tests.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "Steady growth of memory use, and the test that shows it.",
+      "inEvidence": "\"memory grew steadily in most application and environment combinations\", and functional tests miss it.",
+      "standing": "match",
+      "explanation": "The measure is memory growth over a long run on both sides.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Memory of the rewritten service can also grow.",
+      "inEvidence": "The 2026 study found \"the same aging patterns in human-written implementations\".",
+      "standing": "match",
+      "explanation": "The answer rejects the colleague's idea that only generated code ages, which is what the boundary states.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The author of the code does not remove the need for the long load test.",
+      "inEvidence": "\"the finding is that functional tests miss it, not that generated code ages worse\".",
+      "standing": "match",
+      "explanation": "The most important limit of the boundary is the lesson of the question. The other limits, one group and specific platforms, do not change the answer.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "The memory \"can grow too\".",
+      "inEvidence": "Moderate grade, with growth in most combinations and the same patterns in human code.",
+      "standing": "match",
+      "explanation": "\"Can\" states a possibility, which is not more than two studies with moderate evidence support.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "experimental",
+    "basis": "\"degrade under sustained load: in 48- to 50-hour runs\" across \"application and environment combinations\": the researchers set the load, the applications and the environments."
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "No cause of the growth is named, and the colleague's cause is rejected.",
+      "inEvidence": "Growth occurs in generated and in human-written implementations.",
+      "severity": "none",
+      "explanation": "The answer only says that the growth can occur again. It does not say what produces it.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "One rewritten service can show growth.",
+      "inEvidence": "Most combinations showed growth.",
+      "severity": "none",
+      "explanation": "The answer does not predict growth for this service. It asks for a test to find out.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "\"It can grow too\".",
+      "inEvidence": "\"in most application and environment combinations\".",
+      "severity": "none",
+      "explanation": "A frequent result becomes a possibility and not a certainty.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The growth in the generated service is an observed fact of the setup.",
+      "inEvidence": "Growth measured across many applications.",
+      "severity": "none",
+      "explanation": "The question does not use a corpus difference to explain why this one service grows.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "An unnamed model and a developer's rewrite of a web service.",
+      "inEvidence": "Bolt and other LLM generation platforms, and human-written implementations of backend scenarios.",
+      "severity": "none",
+      "explanation": "The evidence covers more than one platform and also human code, and the answer claims only a possibility.",
+      "suggestedFix": ""
+    }
+  ]
+}

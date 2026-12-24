@@ -1,0 +1,100 @@
+{
+  "questionKey": "mFKzq0QnC471",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "The builders in three studies, and the 200 developers of the manager as possible users of the result.",
+      "inEvidence": "Builders in \"three qualitative studies\" of vibe coding.",
+      "standing": "match",
+      "explanation": "The question keeps the two groups apart. The studies only give topics for a talk with the developers.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "Researchers analyzed recorded sessions, videos, interviews and forum posts about vibe coding.",
+      "inEvidence": "\"2025 sessions, videos, interviews and forum posts\".",
+      "standing": "match",
+      "explanation": "The setup lists the same four sources as the boundary.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The studies give a set of habits, not a share, a ranking or a profile.",
+      "inEvidence": "A \"spectrum of practice\", from no inspection to builders who \"read and adapt what it generates\".",
+      "standing": "match",
+      "explanation": "The claim describes kinds of practice. It gives no number, no fault data and no traits of the builders.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Different habits exist beside each other.",
+      "inEvidence": "Vibe coding is \"not one practice\".",
+      "standing": "match",
+      "explanation": "Neither text says that one habit leads to a result.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The manager must not read a frequency from the studies.",
+      "inEvidence": "The studies are qualitative.",
+      "standing": "match",
+      "explanation": "The correct answer is an application of this limit, because the manager must ask her own developers.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "The manager can take habits \"to ask the developers about\".",
+      "inEvidence": "Moderate grade for the existence of the spectrum.",
+      "standing": "match",
+      "explanation": "A list of topics is a careful use of a moderate qualitative finding.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "observational",
+    "basis": "\"Three qualitative studies of 2025 sessions, videos, interviews and forum posts\""
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "No cause is stated, and the answer about faults that follow a habit is wrong.",
+      "inEvidence": "A description of practices.",
+      "severity": "none",
+      "explanation": "The question rejects the option that joins habits to faults.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "The habits are something to ask about, not something that these developers have.",
+      "inEvidence": "Some builders do one thing and others do another.",
+      "severity": "none",
+      "explanation": "The words \"to ask the developers about\" leave the state of this group open.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "The setup says \"some builders\" and \"others\".",
+      "inEvidence": "The claim uses the same words, \"some builders\" and \"others\".",
+      "severity": "none",
+      "explanation": "No frequency is added, and the option with an estimate is wrong.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "No system and no failure is part of the question.",
+      "inEvidence": "No benchmark is part of the claim.",
+      "severity": "none",
+      "explanation": "The question is about the use of studies, not about a failed task.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "The manager uses the studies for 200 developers of her own company.",
+      "inEvidence": "Builders from qualitative sources, with unnamed models.",
+      "severity": "none",
+      "explanation": "The question transfers only the topics and teaches the player not to transfer numbers or profiles.",
+      "suggestedFix": ""
+    }
+  ]
+}

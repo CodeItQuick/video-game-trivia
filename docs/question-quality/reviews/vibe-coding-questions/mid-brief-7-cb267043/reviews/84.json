@@ -1,0 +1,45 @@
+{
+  "questionKey": "fRoGx/IjRgY4",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A teacher knows one trait of each student and no past results. Which trait best predicts skilled use of a language model in data analysis?",
+  "inferredObjective": "The player knows that an understanding of how a model works predicts good use better than tool knowledge, opinions about AI or comfort with it.",
+  "givenInformation": [
+    "Students do data analysis in pairs with a language model.",
+    "Each pair needs one student who is likely to use the model well.",
+    "The teacher has no earlier results and knows one fact about each student."
+  ],
+  "explanationOnly": [],
+  "selectedAnswer": "D",
+  "selectedReason": "A student who knows how a model produces text knows why it needs context and why fluent output can be false. That guides both the prompt and the check of the result.",
+  "confidence": 0.77,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    { "text": "An understanding of the mechanism carries over to better practical use.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "\"Use the model well\" means good results from the prompts and not mainly caution with wrong output.", "kind": "missing", "changesAnswer": true, "resolvedBy": "A statement of what good use is in this course, for example prompts that lead to a correct analysis." }
+  ],
+  "otherReadings": [
+    { "reading": "Good use is responsible use: the student doubts the output and knows when not to rely on it.", "answer": "B", "removedByText": false, "resolvedBy": "The setup states the result by which good use is judged." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Wide knowledge of tools shows interest and experience with AI.", "assumptions": ["Names and features come from real use"], "contradictsScenario": false, "standing": "wrong", "reason": "The course uses one language model, and a list of products does not show skill with it.", "resolvedBy": "" },
+    { "answer": "B", "argument": "A student who knows the risks checks the figures of the model, and unchecked figures are the main danger in data analysis.", "assumptions": ["Good use is judged by caution", "The discussion covers wrong output and not only social effects"], "contradictsScenario": false, "standing": "edge-case", "reason": "It wins only if good use means caution. A general debate on benefits and risks does not show that the student can direct the model.", "resolvedBy": "" },
+    { "answer": "C", "argument": "A student without fear of AI tries more and learns the model faster.", "assumptions": ["Comfort leads to effective practice"], "contradictsScenario": false, "standing": "wrong", "reason": "Comfort with everyday apps often goes with too much trust and does not show skill.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Knowledge of the mechanism explains the need for context, the variation between answers and invented facts, so the student prompts and checks better.", "assumptions": ["The explanation reflects real understanding"], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only trait that bears on both the input to the model and the judgment of its output.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [
+    { "word": "best", "decidedBy": "How well the trait predicts that the student will \"use the model well\", a phrase that the setup does not define", "isStated": false, "changesAnswer": true, "resolvedBy": "The measure of good use in the course" }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "setup",
+      "category": "sufficient-information",
+      "severity": "major",
+      "explanation": "The words \"use the model well\" decide what \"fits best\" means, and the setup does not define them. If they mean prompts that give good results, D wins. If they mean careful and critical use, a player can defend B, the student who knows the risks.",
+      "recommendation": "State the result that the teacher wants, for example that the student gets correct analysis results from the model."
+    }
+  ],
+  "verdict": "reword"
+}

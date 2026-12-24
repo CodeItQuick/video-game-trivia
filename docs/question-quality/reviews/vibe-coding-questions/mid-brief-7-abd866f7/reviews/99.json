@@ -1,0 +1,101 @@
+{
+  "questionKey": "oTj6HuHrj6Bo",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Ten prompts each covered a screen and its user actions, and the app also talks to a hotel calendar. Which need did that style of prompt probably miss?",
+  "inferredObjective": "The player knows that prompts organized by screens omit behavior that no user sees, such as recovery from a failed integration.",
+  "givenInformation": [
+    "Each of the ten prompts describes one screen and the actions of a user there.",
+    "The app sends each booking to the calendar system of the hotel.",
+    "All screens work in the demo.",
+    "The team lists requirements that no prompt stated."
+  ],
+  "explanationOnly": [
+    "The list is made before the launch."
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "A retry after an outage has no screen and no user action, so a prompt about a screen does not mention it. The other three are actions or messages on a screen.",
+  "confidence": 0.95,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    {
+      "text": "The transfer to the calendar system can fail.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The ten screens cover the usual tasks of guests and managers.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The prompts covered guest screens only, so the manager function is the one that is absent.",
+      "answer": "B",
+      "removedByText": true,
+      "resolvedBy": "The setup speaks of \"a user\" and gives no limit to guests, and the pattern of the prompts is what the question asks about."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "Teams often describe how to create a booking and forget how to change it.",
+      "assumptions": [
+        "No screen covers existing bookings."
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "It is a user action on a screen, which is exactly what the prompts describe.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "Staff functions come to mind later than guest functions, so the prompts can omit them.",
+      "assumptions": [
+        "All ten screens are for guests."
+      ],
+      "contradictsScenario": false,
+      "standing": "edge-case",
+      "reason": "It needs a set of prompts without staff screens, which the setup does not suggest.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "Recovery of a background transfer is invisible in a demo and belongs to no screen.",
+      "assumptions": [
+        "Outages of the hotel system occur."
+      ],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It is the only requirement that the described form of the prompts cannot hold in a natural way.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "A confirmation is a detail that a writer takes for granted and does not state.",
+      "assumptions": [
+        "The prompt for the booking screen stops at the submit action."
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "A guest sees it on a screen, so it falls within the content of the prompts.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [
+    {
+      "word": "most likely",
+      "decidedBy": "How well each requirement fits a prompt about a screen and its user actions",
+      "isStated": true,
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [],
+  "verdict": "keep"
+}

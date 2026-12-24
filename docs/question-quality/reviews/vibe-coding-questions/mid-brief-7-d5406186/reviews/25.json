@@ -1,0 +1,93 @@
+{
+  "questionKey": "mY16egjeUEZH",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "With only a few hours to help thirty novices who build a site with an AI tool, at which stage does your help keep the most of them from giving up or failing?",
+  "inferredObjective": "The player knows that AI site builders make the first version easy and that novices fail more as they customize the result.",
+  "givenInformation": [
+    "Thirty shop owners have no web experience.",
+    "The AI tool generates whole sites.",
+    "A start wizard asks questions and makes a site.",
+    "Each owner then adapts the site in several steps.",
+    "Help time is a few hours, and the aim is that each owner finishes."
+  ],
+  "explanationOnly": [
+    "The user study that measured completion for each customization task"
+  ],
+  "selectedAnswer": "D",
+  "selectedReason": "The wizard guides the owner, while later customization needs precise requests on a site that grows more complex, so failures collect there.",
+  "confidence": 0.88,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    {
+      "text": "Completion falls over successive customization steps for novices with an AI builder.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "A guided wizard that asks questions is easy for a novice.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "Help goes where the most owners fail, because all of them must finish.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "Without web experience, a person who gets stuck on day one never reaches the rest, so a good start protects everything after it.",
+      "assumptions": ["The wizard is hard to complete"],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "A wizard that asks questions and makes the site itself is the most guided part of the work.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "The first change teaches how to phrase a request and check the result, and that skill serves each later step.",
+      "assumptions": ["One change gives enough practice", "Later changes are not harder"],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Later steps bring new kinds of problems and accumulated side effects, so one practiced change is not enough.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "The AI carries the technical load in all stages, so no stage is special and equal time is fair.",
+      "assumptions": ["Difficulty is constant across the stages"],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "The owner must describe and judge each change, and that load is much larger after the wizard.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "The tool does the easy first part almost alone. Specific changes and their side effects are where novices get stuck, so scarce hours do the most there.",
+      "assumptions": ["Failure grows with each customization step"],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It matches the known pattern of a fast first version and a hard finish, and it serves the aim that all owners finish.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [
+    {
+      "word": "most",
+      "decidedBy": "The part where help lets the most owners finish",
+      "isStated": true,
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [],
+  "verdict": "keep"
+}

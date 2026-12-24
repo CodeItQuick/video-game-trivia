@@ -1,0 +1,1714 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "mid.ts",
+  "seed": "1798122957620",
+  "questions": [
+    {
+      "position": 1,
+      "questionKey": "jiePAY6rqS5q",
+      "slots": {
+        "A": "a",
+        "B": "b",
+        "C": "c",
+        "D": "e"
+      },
+      "correct": "C",
+      "tags": [
+        "Whole-App Generation",
+        "End-to-End Success"
+      ],
+      "intent": {
+        "learningObjective": "Predict that several workflows of an app from one run fail, also after the first tests pass.",
+        "assessmentType": "prediction",
+        "intendedAudience": "a developer with some experience of AI tools",
+        "requiredKnowledge": [
+          "what a user workflow of an app is"
+        ],
+        "essentialContext": [
+          "a strong 2026 model built the whole app in one run",
+          "two of 20 workflows were tested and work"
+        ],
+        "misconceptionTested": "a few workflows that work show that a strong model built the whole app correctly, except for details",
+        "evidenceClaimIds": [
+          "vibe_coding-13"
+        ],
+        "distractors": [
+          {
+            "optionId": "a",
+            "misconception": "A strong model builds the normal path of each workflow, and only rare input is a risk.",
+            "whyPlausible": "In code from an experienced developer, the faults that stay are often in rare cases.",
+            "whyIncorrect": "Even the best measured model failed more than a third of the hidden workflows of whole apps.",
+            "isInvented": true
+          },
+          {
+            "optionId": "b",
+            "misconception": "The functions of a generated app are correct, and only its look needs work.",
+            "whyPlausible": "Two tested workflows gave the correct result, and each new app needs layout changes.",
+            "whyIncorrect": "Whole workflows of generated apps fail often, so the functions need repairs and not only the look.",
+            "isInvented": true
+          },
+          {
+            "optionId": "e",
+            "misconception": "An app that a model builds in one run is almost completely broken.",
+            "whyPlausible": "Many developers saw a generated app that failed at the first use.",
+            "whyIncorrect": "The strongest models complete a large part of the workflows, so repairs fit better than a new build.",
+            "isInvented": true
+          }
+        ]
+      }
+    },
+    {
+      "position": 2,
+      "questionKey": "ViLkym6APWLL",
+      "slots": {
+        "A": "c",
+        "B": "e",
+        "C": "a",
+        "D": "b"
+      },
+      "correct": "A",
+      "tags": [
+        "Whole-App Generation",
+        "Compounding Errors"
+      ],
+      "intent": {
+        "learningObjective": "Interpret a score for features in a tested app when the model will extend its own generated app.",
+        "assessmentType": "evidence-interpretation",
+        "intendedAudience": "a developer with some experience of AI tools",
+        "requiredKnowledge": [
+          "what a benchmark score is",
+          "what it means to add a feature to existing code"
+        ],
+        "essentialContext": [
+          "each benchmark task starts from a tested app",
+          "in the plan of the team, the model extends an app that it built"
+        ],
+        "misconceptionTested": "a model extends its own code at least as well as other code, because it wrote that code",
+        "evidenceClaimIds": [
+          "vibe_coding-15"
+        ],
+        "distractors": [
+          {
+            "optionId": "a",
+            "misconception": "A model works better in code that it wrote itself.",
+            "whyPlausible": "A person changes their own code faster than the code of another person.",
+            "whyIncorrect": "Most of the measured models did worse when they extended apps that they had generated.",
+            "isInvented": true
+          },
+          {
+            "optionId": "b",
+            "misconception": "A score for a type of task holds for each app in which the task occurs.",
+            "whyPlausible": "In both cases the model reads an app and adds a feature to it.",
+            "whyIncorrect": "The benchmark app is tested, and the generated app can carry errors into each new feature.",
+            "isInvented": true
+          },
+          {
+            "optionId": "e",
+            "misconception": "The size of the app decides how well a model extends it.",
+            "whyPlausible": "A small app is easier to read, and a change touches fewer parts.",
+            "whyIncorrect": "A small base with errors still passes them to the features that use it.",
+            "isInvented": true
+          }
+        ]
+      }
+    },
+    {
+      "position": 3,
+      "questionKey": "2GjS7A953l2g",
+      "slots": {
+        "A": "e",
+        "B": "c",
+        "C": "b",
+        "D": "a"
+      },
+      "correct": "B",
+      "tags": [
+        "Whole-App Generation",
+        "Self-Testing"
+      ],
+      "intent": {
+        "learningObjective": "Choose between two models without scores by how often each model tests its own app.",
+        "assessmentType": "practical-application",
+        "intendedAudience": "a developer with some experience of AI tools",
+        "requiredKnowledge": [
+          "what a build log is",
+          "what a passed test does and does not show"
+        ],
+        "essentialContext": [
+          "no score of the apps exists",
+          "the logs show how often each model tests its app",
+          "the goal is apps that work"
+        ],
+        "misconceptionTested": "tests that a model runs on its own work say nothing about the quality of its apps",
+        "evidenceClaimIds": [
+          "vibe_coding-14"
+        ],
+        "distractors": [
+          {
+            "optionId": "a",
+            "misconception": "A model that needs many tests writes worse code than a model that needs few.",
+            "whyPlausible": "A developer who is not sure of the code does run it more often.",
+            "whyIncorrect": "Across the measured models, more tests during the build went with more apps that work.",
+            "isInvented": true
+          },
+          {
+            "optionId": "b",
+            "misconception": "Tests by the author of the code have no value as a sign.",
+            "whyPlausible": "A model that misreads the specification can write the same mistake into its test.",
+            "whyIncorrect": "Such mistakes exist, but models that test more still tend to have more apps that work.",
+            "isInvented": true
+          },
+          {
+            "optionId": "e",
+            "misconception": "Tests that a model wrote and passed prove that the app does what the specification says.",
+            "whyPlausible": "Teams accept many changes when the tests pass.",
+            "whyIncorrect": "The model chose what to test, so the tests can miss a requirement or expect a wrong result.",
+            "isInvented": true
+          }
+        ]
+      }
+    },
+    {
+      "position": 4,
+      "questionKey": "6PKFbLQIlRAb",
+      "slots": {
+        "A": "b",
+        "B": "e",
+        "C": "a",
+        "D": "c"
+      },
+      "correct": "D",
+      "tags": [
+        "Iteration & Repair",
+        "Manual Editing"
+      ],
+      "intent": {
+        "learningObjective": "Predict how beginners divide their work between prompts and edits by hand when tasks become harder.",
+        "assessmentType": "prediction",
+        "intendedAudience": "a developer with some experience of AI tools",
+        "requiredKnowledge": [
+          "what a prompt to an AI model is",
+          "what an edit by hand is"
+        ],
+        "essentialContext": [
+          "the students are beginners",
+          "each step is a prompt or an edit by hand",
+          "the tasks become harder"
+        ],
+        "misconceptionTested": "beginners leave more of the work to the AI when a task becomes harder",
+        "evidenceClaimIds": [
+          "vibe_coding-24"
+        ],
+        "distractors": [
+          {
+            "optionId": "a",
+            "misconception": "Beginners use more prompts on harder tasks and correct only details by hand.",
+            "whyPlausible": "A beginner knows less about a hard task, so help from the AI seems more attractive.",
+            "whyIncorrect": "The edits are short repairs, but beginners moved toward edits by hand on harder tasks.",
+            "isInvented": true
+          },
+          {
+            "optionId": "b",
+            "misconception": "Beginners edit by hand mainly to write the simple parts of a task themselves.",
+            "whyPlausible": "Easy tasks do have parts that a beginner can write without help.",
+            "whyIncorrect": "Edits by hand became more common on harder tasks, and most were short repairs.",
+            "isInvented": true
+          },
+          {
+            "optionId": "e",
+            "misconception": "When the AI fails on a hard task, beginners write the difficult part themselves.",
+            "whyPlausible": "A person who gets no correct answer from a tool often does the work alone.",
+            "whyIncorrect": "The share does rise, but most edits repaired generated code and did not replace it.",
+            "isInvented": true
+          }
+        ]
+      }
+    },
+    {
+      "position": 5,
+      "questionKey": "7DPf08iIzJ0T",
+      "slots": {
+        "A": "c",
+        "B": "e",
+        "C": "a",
+        "D": "b"
+      },
+      "correct": "A",
+      "tags": [
+        "Checking Unread Code",
+        "Non-Programmers"
+      ],
+      "intent": {
+        "learningObjective": "Choose not to depend on warned business staff alone for the flaws that need no programming.",
+        "assessmentType": "practical-application",
+        "intendedAudience": "a developer with some experience of AI tools",
+        "requiredKnowledge": [
+          "that a data analysis can be wrong although its code runs"
+        ],
+        "essentialContext": [
+          "the staff cannot program",
+          "the staff read a warning",
+          "the goal is that no serious flaw reaches the management"
+        ],
+        "misconceptionTested": "business staff miss only the flaws that need knowledge of code",
+        "evidenceClaimIds": [
+          "vibe_coding-21"
+        ],
+        "distractors": [
+          {
+            "optionId": "a",
+            "misconception": "Knowledge of the business is enough to find each flaw that is not in the code.",
+            "whyPlausible": "The staff do know the customers and the products better than a developer.",
+            "whyIncorrect": "Such staff missed critical flaws, and many of these needed no technical knowledge.",
+            "isInvented": true
+          },
+          {
+            "optionId": "b",
+            "misconception": "A person who knows that the AI errs finds its errors.",
+            "whyPlausible": "A warning does tell people that they must look for errors.",
+            "whyIncorrect": "The business users in the study had such a warning and still missed critical flaws.",
+            "isInvented": true
+          },
+          {
+            "optionId": "e",
+            "misconception": "The main danger of a warned check is that good work is rejected.",
+            "whyPlausible": "A person who expects errors can become suspicious of a correct result.",
+            "whyIncorrect": "A rejected analysis brings no flaw to the management, so it is no reason against the plan here.",
+            "isInvented": true
+          }
+        ]
+      }
+    },
+    {
+      "position": 6,
+      "questionKey": "rXPyAB2RdH9l",
+      "slots": {
+        "A": "b",
+        "B": "c",
+        "C": "a",
+        "D": "e"
+      },
+      "correct": "B",
+      "tags": [
+        "Prototype to Production",
+        "App Builders"
+      ],
+      "intent": {
+        "learningObjective": "Distinguish what the screens of a generated app show from what they show about its backend.",
+        "assessmentType": "conceptual-understanding",
+        "intendedAudience": "a developer with some experience of AI tools",
+        "requiredKnowledge": [
+          "what a backend is",
+          "that code in the browser can change a page without a server"
+        ],
+        "essentialContext": [
+          "AI app builders made both apps",
+          "the screens differ in polish",
+          "nobody looked behind the screens"
+        ],
+        "misconceptionTested": "polished screens that react to input show that a working backend exists",
+        "evidenceClaimIds": [
+          "vibe_coding-12"
+        ],
+        "distractors": [
+          {
+            "optionId": "a",
+            "misconception": "A tool that makes good screens makes an equally good backend.",
+            "whyPlausible": "A careful developer often shows the same care in each part of an app.",
+            "whyIncorrect": "App builders made polished screens over backends that were absent or broken.",
+            "isInvented": true
+          },
+          {
+            "optionId": "b",
+            "misconception": "A builder that spends little work on the screens spends more on the backend.",
+            "whyPlausible": "Many solid internal tools do have plain screens.",
+            "whyIncorrect": "Plain screens show only how the screens look, and they give no information about the backend.",
+            "isInvented": true
+          },
+          {
+            "optionId": "e",
+            "misconception": "Data that appears in a list was stored by the backend.",
+            "whyPlausible": "Many finished apps load the list from the server after each change.",
+            "whyIncorrect": "The page can add the report to the list in the browser, with no backend at all.",
+            "isInvented": true
+          }
+        ]
+      }
+    },
+    {
+      "position": 7,
+      "questionKey": "mgpsw6Eghx6G",
+      "slots": {
+        "A": "a",
+        "B": "e",
+        "C": "c",
+        "D": "b"
+      },
+      "correct": "C",
+      "tags": [
+        "Builders & Skills",
+        "Human Guidance"
+      ],
+      "intent": {
+        "learningObjective": "Choose to keep the instructions with the person and to give the evaluation to the AI.",
+        "assessmentType": "practical-application",
+        "intendedAudience": "a developer with some experience of AI tools",
+        "requiredKnowledge": [
+          "what an instruction to a code generator is"
+        ],
+        "essentialContext": [
+          "each round has two jobs",
+          "the person has time for one job in each round",
+          "the score only decides which page stays",
+          "the page must match a picture"
+        ],
+        "misconceptionTested": "the AI writes the better instructions, and the person adds the most as a judge",
+        "evidenceClaimIds": [
+          "vibe_coding-29"
+        ],
+        "distractors": [
+          {
+            "optionId": "a",
+            "misconception": "An AI can direct the build, and a person is necessary only to judge the result.",
+            "whyPlausible": "An AI writes long and exact prompts quickly, and a person sees at once if two pictures differ.",
+            "whyIncorrect": "Instructions from an AI often made the performance collapse, and the best mixed groups had the opposite division.",
+            "evidenceClaimId": "vibe_coding-30"
+          },
+          {
+            "optionId": "b",
+            "misconception": "A mix of two sources of instructions is better than one source.",
+            "whyPlausible": "Two views on one problem do help in a code review.",
+            "whyIncorrect": "The AI then directs half of the rounds, and direction is the job that people did better.",
+            "isInvented": true
+          },
+          {
+            "optionId": "e",
+            "misconception": "An AI can direct the build as well as a person after the goal is clear.",
+            "whyPlausible": "The first instruction holds the goal, so the later ones look like details.",
+            "whyIncorrect": "The AI then directs nine of ten rounds, and direction by an AI often led to a collapse.",
+            "evidenceClaimId": "vibe_coding-30"
+          }
+        ]
+      }
+    },
+    {
+      "position": 11,
+      "questionKey": "LvjMiYFb5e1K",
+      "slots": {
+        "A": "b",
+        "B": "a",
+        "C": "c",
+        "D": "e"
+      },
+      "correct": "C",
+      "tags": [
+        "Builders & Skills",
+        "Decomposition"
+      ],
+      "intent": {
+        "learningObjective": "Choose an exercise in breaking a task into parts to estimate which students can build a tool with ChatGPT.",
+        "assessmentType": "practical-application",
+        "intendedAudience": "a developer with some experience of AI tools",
+        "requiredKnowledge": [
+          "what a request to an AI chat model is"
+        ],
+        "essentialContext": [
+          "the students have no programming experience",
+          "the students build small tools with ChatGPT",
+          "each student does one exercise"
+        ],
+        "misconceptionTested": "clear writing or practice with AI chats shows who can build software with an AI model",
+        "evidenceClaimIds": [
+          "vibe_coding-68"
+        ],
+        "distractors": [
+          {
+            "optionId": "a",
+            "misconception": "A student who writes clearly also writes the requests that build a tool.",
+            "whyPlausible": "A request to an AI model is text, so good writing seems to be the skill.",
+            "whyIncorrect": "A clear text about the rules does not divide the work, and communication skill did not predict success.",
+            "isInvented": true
+          },
+          {
+            "optionId": "b",
+            "misconception": "Practice with AI chats carries over to building software with AI.",
+            "whyPlausible": "A student who uses an AI model often knows its habits and its limits.",
+            "whyIncorrect": "One question about the rules needs no division of a task, and AI familiarity did not predict success.",
+            "isInvented": true
+          },
+          {
+            "optionId": "e",
+            "misconception": "A student who recognizes a good app can also direct the build of one.",
+            "whyPlausible": "A builder does need an idea of what is easy to use.",
+            "whyIncorrect": "Both apps are finished, so the exercise does not show if the student can divide the work for a new one.",
+            "isInvented": true
+          }
+        ]
+      }
+    },
+    {
+      "position": 12,
+      "questionKey": "0EM1Ak5T9T//",
+      "slots": {
+        "A": "c",
+        "B": "b",
+        "C": "e",
+        "D": "a"
+      },
+      "correct": "A",
+      "tags": [
+        "Builders & Skills",
+        "Planning"
+      ],
+      "intent": {
+        "learningObjective": "Distinguish reactive use of an AI coding assistant from planned and reflective use.",
+        "assessmentType": "conceptual-understanding",
+        "intendedAudience": "a developer with some experience of AI tools",
+        "requiredKnowledge": [
+          "how people work with an AI coding assistant"
+        ],
+        "essentialContext": [
+          "the builders are students",
+          "the teacher looks for the pattern of students who struggle"
+        ],
+        "misconceptionTested": "a student who gets quick fixes does well, and a student who starts late or asks for explanations struggles",
+        "evidenceClaimIds": [
+          "vibe_coding-85"
+        ],
+        "distractors": [
+          {
+            "optionId": "a",
+            "misconception": "A student who needs an explanation of working code is behind the others.",
+            "whyPlausible": "A question about code that works does show that the student does not understand it yet.",
+            "whyIncorrect": "Students with high computational thinking used the assistant to understand code.",
+            "isInvented": true
+          },
+          {
+            "optionId": "b",
+            "misconception": "A student without a prompt after twenty minutes does not know how to start.",
+            "whyPlausible": "The other students already have code on the screen at that time.",
+            "whyIncorrect": "Notes before the first prompt are a plan, and the successful students planned more.",
+            "isInvented": true
+          },
+          {
+            "optionId": "e",
+            "misconception": "A student who changes the plan after a good result has lost direction.",
+            "whyPlausible": "A changed plan costs time, and the last result was good.",
+            "whyIncorrect": "A look back at the plan is part of the reflective cycle of the successful students.",
+            "isInvented": true
+          }
+        ]
+      }
+    },
+    {
+      "position": 13,
+      "questionKey": "lwbJTG3VB7yE",
+      "slots": {
+        "A": "e",
+        "B": "b",
+        "C": "c",
+        "D": "a"
+      },
+      "correct": "C",
+      "tags": [
+        "Builders & Skills",
+        "Perceived Quality"
+      ],
+      "intent": {
+        "learningObjective": "Choose the experience of the builder, and not the rating by the builder, to direct a check of vibe-coded tools.",
+        "assessmentType": "practical-application",
+        "intendedAudience": "a developer with some experience of AI tools",
+        "requiredKnowledge": [
+          "what a test of a tool by its builder can miss"
+        ],
+        "essentialContext": [
+          "the builders have different coding experience",
+          "each builder tested and rated their own tool",
+          "the goal is to find faults that the builder missed"
+        ],
+        "misconceptionTested": "a builder who made a weaker tool sees this and gives it a lower rating",
+        "evidenceClaimIds": [
+          "vibe_coding-02"
+        ],
+        "distractors": [
+          {
+            "optionId": "a",
+            "misconception": "The tools with the lowest ratings are the tools with the most missed faults.",
+            "whyPlausible": "The builder knows the tool better than each other person in the company.",
+            "whyIncorrect": "Builders with little and with much experience rate alike, so the rating hides who can check a tool.",
+            "isInvented": true
+          },
+          {
+            "optionId": "b",
+            "misconception": "A tool with many reported errors has the most errors that nobody found.",
+            "whyPlausible": "In a tool with many known errors, more errors often follow.",
+            "whyIncorrect": "The count also depends on how well the builder finds errors, and this differs with experience.",
+            "isInvented": true
+          },
+          {
+            "optionId": "e",
+            "misconception": "Many prompts show a tool that the builder did not control.",
+            "whyPlausible": "A long series of prompts can come from repeated failed repairs.",
+            "whyIncorrect": "Many prompts can also come from careful work, so the count does not show what the builder missed.",
+            "isInvented": true
+          }
+        ]
+      }
+    },
+    {
+      "position": 14,
+      "questionKey": "osECvn4S2Cc/",
+      "slots": {
+        "A": "c",
+        "B": "b",
+        "C": "a",
+        "D": "e"
+      },
+      "correct": "A",
+      "tags": [
+        "Builders & Skills",
+        "Who Builds"
+      ],
+      "intent": {
+        "learningObjective": "Interpret a gap in AI use that appears only in technical tasks.",
+        "assessmentType": "evidence-interpretation",
+        "intendedAudience": "a developer with some experience of AI tools",
+        "requiredKnowledge": [
+          "which hackathon tasks are technical"
+        ],
+        "essentialContext": [
+          "the gap in technical tasks",
+          "the very small or reversed gap in the other tasks"
+        ],
+        "misconceptionTested": "a gap in AI use for technical tasks shows a general reluctance to use AI",
+        "evidenceClaimIds": [
+          "vibe_coding-70"
+        ],
+        "distractors": [
+          {
+            "optionId": "a",
+            "misconception": "Equal use for brainstorming shows that the women and men had equal roles.",
+            "whyPlausible": "The use of AI for some tasks was in fact about equal.",
+            "whyIncorrect": "Fewer technical roles lower the use for technical tasks only, and this is the pattern.",
+            "isInvented": true
+          },
+          {
+            "optionId": "b",
+            "misconception": "A person who uses AI well for ideas has equal practice with AI for code.",
+            "whyPlausible": "The same chat tool can serve for ideas and for code.",
+            "whyIncorrect": "Practice with AI for code is a separate skill, and a lack of it agrees with a gap in the technical tasks.",
+            "isInvented": true
+          },
+          {
+            "optionId": "e",
+            "misconception": "A person who uses AI for market research also trusts the code of an AI.",
+            "whyPlausible": "Trust in a tool often extends from one task to the next.",
+            "whyIncorrect": "Less trust in AI code predicts a gap in the technical tasks and in no other task, as the pattern shows.",
+            "isInvented": true
+          }
+        ]
+      }
+    },
+    {
+      "position": 15,
+      "questionKey": "CNuzZit5j4Eq",
+      "slots": {
+        "A": "c",
+        "B": "e",
+        "C": "a",
+        "D": "b"
+      },
+      "correct": "A",
+      "tags": [
+        "Whole-App Generation",
+        "Websites From Scratch"
+      ],
+      "intent": {
+        "learningObjective": "Predict that a website built from scratch by a leading agent of 2025 needs repairs to most of its features.",
+        "assessmentType": "prediction",
+        "intendedAudience": "a developer with some experience of AI tools",
+        "requiredKnowledge": [
+          "what a functional test checks"
+        ],
+        "essentialContext": [
+          "the agent is a leading agent of 2025",
+          "the site comes from one run and from scratch",
+          "the tests did not run yet"
+        ],
+        "misconceptionTested": "a leading agent delivers a site with features that work, so only the finish remains",
+        "evidenceClaimIds": [
+          "vibe_coding-41"
+        ],
+        "distractors": [
+          {
+            "optionId": "a",
+            "misconception": "The normal use of each feature works, and only rare inputs cause faults.",
+            "whyPlausible": "In code from experienced developers, the faults that remain are often in rare cases.",
+            "whyIncorrect": "The best agent failed most functional test cases, so the faults are not limited to rare inputs.",
+            "isInvented": true
+          },
+          {
+            "optionId": "b",
+            "misconception": "The agent builds the functions well, and its design needs the work of a person.",
+            "whyPlausible": "A generated site often needs changes to fit the brand of a company.",
+            "whyIncorrect": "A better look does not repair the many features that fail their tests.",
+            "isInvented": true
+          },
+          {
+            "optionId": "e",
+            "misconception": "The generated code works, and its main weakness is its structure.",
+            "whyPlausible": "Generated code does often repeat the same logic in several places.",
+            "whyIncorrect": "A cleanup keeps the behavior of the code, so a feature that fails still fails after it.",
+            "isInvented": true
+          }
+        ]
+      }
+    },
+    {
+      "position": 16,
+      "questionKey": "8kKij4S0kZx9",
+      "slots": {
+        "A": "b",
+        "B": "e",
+        "C": "c",
+        "D": "a"
+      },
+      "correct": "C",
+      "tags": [
+        "Whole-App Generation",
+        "Screenshot to Page"
+      ],
+      "intent": {
+        "learningObjective": "Choose the interactive part of a page as the part that a model is more likely to get wrong from a screenshot.",
+        "assessmentType": "practical-application",
+        "intendedAudience": "a developer with some experience of AI tools",
+        "requiredKnowledge": [
+          "which parts of a page react to a click"
+        ],
+        "essentialContext": [
+          "the model works from a screenshot",
+          "one part is written by hand",
+          "the goal is the fewest corrections"
+        ],
+        "misconceptionTested": "the part with the most visible elements is the hardest part for a model that copies a screenshot",
+        "evidenceClaimIds": [
+          "vibe_coding-96"
+        ],
+        "distractors": [
+          {
+            "optionId": "a",
+            "misconception": "The part with the most data is the part that the model gets wrong.",
+            "whyPlausible": "A model can omit or misplace cells of a large table.",
+            "whyIncorrect": "The table is static, and models generate interactive behavior worse than static content.",
+            "isInvented": true
+          },
+          {
+            "optionId": "b",
+            "misconception": "Images and icons are the parts that a model cannot copy.",
+            "whyPlausible": "A model can distort a logo or an icon from a screenshot.",
+            "whyIncorrect": "The header is static, so it belongs to the kind of work that models do better.",
+            "isInvented": true
+          },
+          {
+            "optionId": "e",
+            "misconception": "A part with many small elements needs more corrections than a small control.",
+            "whyPlausible": "With forty links, the model has many chances to omit one.",
+            "whyIncorrect": "Plain links in columns are static layout, and the switch needs behavior that models generate worse.",
+            "isInvented": true
+          }
+        ]
+      }
+    },
+    {
+      "position": 17,
+      "questionKey": "9dI8CBkyrXVk",
+      "slots": {
+        "A": "e",
+        "B": "c",
+        "C": "b",
+        "D": "a"
+      },
+      "correct": "B",
+      "tags": [
+        "Whole-App Generation",
+        "Starting Point"
+      ],
+      "intent": {
+        "learningObjective": "Choose a stable codebase that the model extends over a build of the same app from zero.",
+        "assessmentType": "practical-application",
+        "intendedAudience": "a developer with some experience of AI tools",
+        "requiredKnowledge": [
+          "what a codebase, a specification and an automated test are"
+        ],
+        "essentialContext": [
+          "the restaurant app is stable",
+          "the hotel app needs the same functions and three more"
+        ],
+        "misconceptionTested": "a model works better in an empty folder than in older code that other people wrote",
+        "evidenceClaimIds": [
+          "vibe_coding-16"
+        ],
+        "distractors": [
+          {
+            "optionId": "a",
+            "misconception": "A complete specification makes a build from zero easier than work in old code.",
+            "whyPlausible": "Old code can hold habits and limits that a new app does not need.",
+            "whyIncorrect": "The model must still build each function, and a model extends a stable codebase more easily.",
+            "isInvented": true
+          },
+          {
+            "optionId": "b",
+            "misconception": "Tests of the old app give the model as much help as the old app itself.",
+            "whyPlausible": "The model can run the tests and correct its code until they pass.",
+            "whyIncorrect": "Tests show a wrong result, but the model still builds the whole app from zero.",
+            "isInvented": true
+          },
+          {
+            "optionId": "e",
+            "misconception": "A model extends its own draft best, because it knows the draft.",
+            "whyPlausible": "The draft has the style and the structure that the model prefers.",
+            "whyIncorrect": "The draft is a build from zero with errors in it, and not a stable codebase.",
+            "isInvented": true
+          }
+        ]
+      }
+    },
+    {
+      "position": 18,
+      "questionKey": "zxQF7saZ9iz6",
+      "slots": {
+        "A": "e",
+        "B": "b",
+        "C": "a",
+        "D": "c"
+      },
+      "correct": "D",
+      "tags": [
+        "Checking Unread Code",
+        "Unmodified Output"
+      ],
+      "intent": {
+        "learningObjective": "Choose a check that fits builders who run the app and rarely read its code.",
+        "assessmentType": "practical-application",
+        "intendedAudience": "a developer with some experience of AI tools",
+        "requiredKnowledge": [
+          "a program can run without an error and still show a wrong result"
+        ],
+        "essentialContext": [
+          "the builders have the common habits of vibe coders",
+          "the step must find a wrong total that looks normal"
+        ],
+        "misconceptionTested": "people who build from prompts read the code that the AI returns, so a review step fits them",
+        "evidenceClaimIds": [
+          "vibe_coding-06"
+        ],
+        "distractors": [
+          {
+            "optionId": "a",
+            "misconception": "A builder who works from prompts also reads the generated code.",
+            "whyPlausible": "Code review is a normal step before a release in a software team.",
+            "whyIncorrect": "Vibe coders rarely analyze the code, so this step does not fit their habits.",
+            "isInvented": true
+          },
+          {
+            "optionId": "b",
+            "misconception": "An AI that checks its own total finds its own error.",
+            "whyPlausible": "Vibe coders already delegate checks to the AI, so the step is easy to add.",
+            "whyIncorrect": "The AI can repeat the misunderstanding that caused the wrong total, so its answer is not an independent check.",
+            "isInvented": true
+          },
+          {
+            "optionId": "e",
+            "misconception": "Long use of an app shows each fault in it.",
+            "whyPlausible": "Longer use does show crashes and pages that do not open.",
+            "whyIncorrect": "A wrong total that looks normal stays unseen until the builder knows the correct total.",
+            "isInvented": true
+          }
+        ]
+      }
+    },
+    {
+      "position": 19,
+      "questionKey": "26hrEWInEq2+",
+      "slots": {
+        "A": "a",
+        "B": "b",
+        "C": "c",
+        "D": "e"
+      },
+      "correct": "C",
+      "tags": [
+        "Checking Unread Code",
+        "Code Comprehension"
+      ],
+      "intent": {
+        "learningObjective": "Interpret a share of understood task attempts without a change to a share of students.",
+        "assessmentType": "evidence-interpretation",
+        "intendedAudience": "a developer with some experience of AI tools",
+        "requiredKnowledge": [
+          "a percentage counts a specific unit"
+        ],
+        "essentialContext": [
+          "the study counted task attempts",
+          "the teacher reads the share as a share of students"
+        ],
+        "misconceptionTested": "a success rate over tasks is the share of people who have the skill",
+        "evidenceClaimIds": [
+          "vibe_coding-22"
+        ],
+        "distractors": [
+          {
+            "optionId": "a",
+            "misconception": "The plan fails first because the skill of the students does not last.",
+            "whyPlausible": "Beginners do forget material that they do not practice.",
+            "whyIncorrect": "This is a concern for later, and it leaves the wrong reading of the study result in place.",
+            "isInvented": true
+          },
+          {
+            "optionId": "b",
+            "misconception": "The study result rests on how sure the students felt.",
+            "whyPlausible": "Beginners do trust AI-generated code too much.",
+            "whyIncorrect": "The share counts what students understood, so false confidence does not explain the wrong step.",
+            "isInvented": true
+          },
+          {
+            "optionId": "e",
+            "misconception": "A result about code comprehension must also prove the skill to write code.",
+            "whyPlausible": "A programming course teaches both skills, and they do differ.",
+            "whyIncorrect": "The plan excuses students from reading exercises only, so the skill to write code does not decide it.",
+            "isInvented": true
+          }
+        ]
+      }
+    },
+    {
+      "position": 20,
+      "questionKey": "+kFKhCsYEYmF",
+      "slots": {
+        "A": "c",
+        "B": "a",
+        "C": "e",
+        "D": "b"
+      },
+      "correct": "A",
+      "tags": [
+        "Checking Unread Code",
+        "Known Values"
+      ],
+      "intent": {
+        "learningObjective": "Diagnose a fault in the data when the same AI-written script gives one correct and one wrong total.",
+        "assessmentType": "diagnosis",
+        "intendedAudience": "a developer with some experience of AI tools",
+        "requiredKnowledge": [
+          "a script applies the same calculation to each input file"
+        ],
+        "essentialContext": [
+          "the same script made both totals",
+          "the April total is correct",
+          "the March total is too high"
+        ],
+        "misconceptionTested": "a wrong result of an AI-generated analysis comes from the code that the AI wrote",
+        "evidenceClaimIds": [
+          "vibe_coding-72"
+        ],
+        "distractors": [
+          {
+            "optionId": "a",
+            "misconception": "A total that is too high shows that the script adds an amount that does not belong there.",
+            "whyPlausible": "Tax in a sales total is a common fault, and it makes the total too high.",
+            "whyIncorrect": "The script treats tax in the same way each month, so the April total is then also too high.",
+            "isInvented": true
+          },
+          {
+            "optionId": "b",
+            "misconception": "A small difference in a total comes from the way the script rounds.",
+            "whyPlausible": "Rounded prices do cause small differences in a sum.",
+            "whyIncorrect": "The script rounds the April orders in the same way, and the April total is correct.",
+            "isInvented": true
+          },
+          {
+            "optionId": "e",
+            "misconception": "A wrong result of an AI script starts with a wrong prompt.",
+            "whyPlausible": "An unclear or wrong prompt is a frequent cause of wrong code.",
+            "whyIncorrect": "One prompt made the script for both months, and the formula is correct for April.",
+            "isInvented": true
+          }
+        ]
+      }
+    },
+    {
+      "position": 43,
+      "questionKey": "2pOSY43b8rn+",
+      "slots": {
+        "A": "b",
+        "B": "a",
+        "C": "c",
+        "D": "e"
+      },
+      "correct": "C",
+      "tags": [
+        "Prototype to Production",
+        "Free Writing"
+      ],
+      "intent": {
+        "learningObjective": "Predict that free use of an AI tool leaves a small app equally good and makes a later change without the AI fail more often.",
+        "assessmentType": "prediction",
+        "intendedAudience": "a developer with some experience of AI tools",
+        "requiredKnowledge": [
+          "what it means to accept a change from an AI coding tool"
+        ],
+        "essentialContext": [
+          "the same AI tool writes the code in both groups",
+          "only group 2 explains each change",
+          "the tutor does not judge the code",
+          "the later change happens without the AI"
+        ],
+        "misconceptionTested": "code that a learner accepts without an explanation also works less well",
+        "evidenceClaimIds": [
+          "vibe_coding-50"
+        ],
+        "distractors": [
+          {
+            "optionId": "a",
+            "misconception": "Learners who accept changes freely get a weaker app and also fail more later.",
+            "whyPlausible": "An explanation of each change looks like a review, and a review can find faults.",
+            "whyIncorrect": "The explanation tests the learner and not the code, and the code of free builders worked equally well.",
+            "isInvented": true
+          },
+          {
+            "optionId": "b",
+            "misconception": "The explanations protect the quality of the app and do not affect what the learner can do later.",
+            "whyPlausible": "A step before acceptance looks like a check of the code, and not like practice for the learner.",
+            "whyIncorrect": "The difference was in the later task and not in the app: the free group failed the task more often.",
+            "isInvented": true
+          },
+          {
+            "optionId": "e",
+            "misconception": "A learner who built a working app can also change it alone.",
+            "whyPlausible": "The builder saw the app grow, and the two apps work equally well.",
+            "whyIncorrect": "The AI wrote the code, so a working app does not show that the learner understands it.",
+            "isInvented": true
+          }
+        ]
+      }
+    },
+    {
+      "position": 45,
+      "questionKey": "22jkwAKu8VLW",
+      "slots": {
+        "A": "a",
+        "B": "c",
+        "C": "e",
+        "D": "b"
+      },
+      "correct": "B",
+      "tags": [
+        "Prototype to Production",
+        "Native Screens"
+      ],
+      "intent": {
+        "learningObjective": "Interpret fewer accessibility faults of one model as no proof of a better model when the layout toolkits differ.",
+        "assessmentType": "evidence-interpretation",
+        "intendedAudience": "a developer with some experience of AI tools",
+        "requiredKnowledge": [
+          "what an accessibility scanner does",
+          "that Android has more than one layout toolkit"
+        ],
+        "essentialContext": [
+          "both models generate the same screens from the same prompts",
+          "each model uses a different toolkit",
+          "the report names the model as the cause"
+        ],
+        "misconceptionTested": "the accessibility of a generated screen depends on the model, and the layout toolkit is only a matter of style",
+        "evidenceClaimIds": [
+          "vibe_coding-103"
+        ],
+        "distractors": [
+          {
+            "optionId": "a",
+            "misconception": "A result that appears again on other screens shows that the model is the cause.",
+            "whyPlausible": "A repeated test does show that the result is not an accident of these 50 screens.",
+            "whyIncorrect": "Each model keeps its own toolkit, so the repeated result has the same two possible causes.",
+            "isInvented": true
+          },
+          {
+            "optionId": "b",
+            "misconception": "The largest doubt about the result is the accuracy of the scanner.",
+            "whyPlausible": "An automated scanner does miss faults, and two scanners can disagree.",
+            "whyIncorrect": "A better count of the same screens does not separate the model from the toolkit.",
+            "isInvented": true
+          },
+          {
+            "optionId": "e",
+            "misconception": "A model shows its knowledge of accessibility only when the prompt asks for it.",
+            "whyPlausible": "The first prompts did not mention accessibility, so a direct request seems to be a fairer test.",
+            "whyIncorrect": "The new versions still use two different toolkits, so the toolkit can still explain the difference.",
+            "isInvented": true
+          }
+        ]
+      }
+    },
+    {
+      "position": 50,
+      "questionKey": "cqGeHiPBjTTi",
+      "slots": {
+        "A": "b",
+        "B": "e",
+        "C": "c",
+        "D": "a"
+      },
+      "correct": "C",
+      "tags": [
+        "Builders & Skills",
+        "Hidden Barriers"
+      ],
+      "intent": {
+        "learningObjective": "Choose an extra check for invented code when blind colleagues start to use an assistant that sighted developers tried.",
+        "assessmentType": "practical-application",
+        "intendedAudience": "a developer with some experience of AI tools",
+        "requiredKnowledge": [
+          "that an AI assistant can invent functions that do not exist",
+          "that a screen reader reads the screen aloud"
+        ],
+        "essentialContext": [
+          "only sighted developers tried the assistant",
+          "the two colleagues use a screen reader",
+          "the goal has two parts: more speed and no more invented functions"
+        ],
+        "misconceptionTested": "an assistant that gives everyone the same kind of code brings everyone the same risk",
+        "evidenceClaimIds": [
+          "vibe_coding-93"
+        ],
+        "distractors": [
+          {
+            "optionId": "a",
+            "misconception": "A screen reader user gains no speed from an AI code assistant.",
+            "whyPlausible": "Suggestions do interrupt a screen reader, and a person needs time to hear them.",
+            "whyIncorrect": "Blind and low-vision programmers did gain speed and access, so this plan loses the first part of the goal.",
+            "isInvented": true
+          },
+          {
+            "optionId": "b",
+            "misconception": "The same assistant brings the same risk to each developer.",
+            "whyPlausible": "The assistant is the same product, and the checks worked in the trial.",
+            "whyIncorrect": "Only sighted developers were in the trial, and blind programmers were more exposed to hallucinations.",
+            "isInvented": true
+          },
+          {
+            "optionId": "e",
+            "misconception": "A person who hears code line by line notices more invented functions.",
+            "whyPlausible": "A person who hears each line cannot skip over a part as easily as a sighted reader.",
+            "whyIncorrect": "Blind and low-vision programmers were more exposed to hallucinations, and not less.",
+            "isInvented": true
+          }
+        ]
+      }
+    },
+    {
+      "position": 53,
+      "questionKey": "te6YkPlktf8a",
+      "slots": {
+        "A": "b",
+        "B": "c",
+        "C": "e",
+        "D": "a"
+      },
+      "correct": "B",
+      "tags": [
+        "Whole-App Generation",
+        "Running Is Not Done"
+      ],
+      "intent": {
+        "learningObjective": "Distinguish a generated game that runs from a generated game that follows the rules and the ending of its specification.",
+        "assessmentType": "conceptual-understanding",
+        "intendedAudience": "a developer with some experience of AI tools",
+        "requiredKnowledge": [
+          "that a start without an error message tests little of the behavior"
+        ],
+        "essentialContext": [
+          "each game has a written specification",
+          "the script only starts the games",
+          "the customer accepts only a game that follows its specification"
+        ],
+        "misconceptionTested": "a generated game that runs has mostly technical faults left, such as crashes and dead buttons",
+        "evidenceClaimIds": [
+          "vibe_coding-97"
+        ],
+        "distractors": [
+          {
+            "optionId": "a",
+            "misconception": "The largest risk of a generated browser game is a difference between browsers.",
+            "whyPlausible": "Browser differences are a known source of faults in web projects.",
+            "whyIncorrect": "This test asks again if the game runs, and running was the easier part for the models.",
+            "isInvented": true
+          },
+          {
+            "optionId": "b",
+            "misconception": "Generated games fail mostly through errors that need time to appear.",
+            "whyPlausible": "A script that only starts a game does not find a late crash.",
+            "whyIncorrect": "A wrong rule gives no error message, and an open game that nobody plays never uses its rules.",
+            "isInvented": true
+          },
+          {
+            "optionId": "e",
+            "misconception": "A game in which each button responds follows its specification.",
+            "whyPlausible": "Generated apps can have dead buttons, and this test finds them fast.",
+            "whyIncorrect": "A button can respond with a wrong rule, and one press for each button does not reach the ending.",
+            "isInvented": true
+          }
+        ]
+      }
+    },
+    {
+      "position": 54,
+      "questionKey": "Hz3l2GPJc3O4",
+      "slots": {
+        "A": "c",
+        "B": "b",
+        "C": "a",
+        "D": "e"
+      },
+      "correct": "A",
+      "tags": [
+        "Whole-App Generation",
+        "Chained Calculations"
+      ],
+      "intent": {
+        "learningObjective": "Predict that a generated spreadsheet with a long chain of calculations is more likely to be wrong than a large one with a repeated calculation.",
+        "assessmentType": "prediction",
+        "intendedAudience": "a developer with some experience of AI tools",
+        "requiredKnowledge": [
+          "how one spreadsheet formula uses the result of another"
+        ],
+        "essentialContext": [
+          "each spreadsheet came from one short request",
+          "no spreadsheet shows an error message",
+          "only one check is possible"
+        ],
+        "misconceptionTested": "the spreadsheet with the most data is the most difficult one for an AI agent",
+        "evidenceClaimIds": [
+          "vibe_coding-99"
+        ],
+        "distractors": [
+          {
+            "optionId": "a",
+            "misconception": "The sheet with the most rows has the most room for errors.",
+            "whyPlausible": "A language model does make errors when it adds many numbers itself.",
+            "whyIncorrect": "The sheet uses formulas, and one short formula adds the orders of each group.",
+            "isInvented": true
+          },
+          {
+            "optionId": "b",
+            "misconception": "Many converted values give many chances for a wrong result.",
+            "whyPlausible": "The sheet holds 2,400 results, more than a person can check by eye.",
+            "whyIncorrect": "Each result is one multiplication, and no result feeds the next one.",
+            "isInvented": true
+          },
+          {
+            "optionId": "e",
+            "misconception": "A comparison across many departments is the most complex calculation.",
+            "whyPlausible": "The sheet joins two sources of numbers for 60 departments.",
+            "whyIncorrect": "Each department needs one short comparison that does not depend on the others.",
+            "isInvented": true
+          }
+        ]
+      }
+    },
+    {
+      "position": 79,
+      "questionKey": "2kRDV8qmddNW",
+      "slots": {
+        "A": "b",
+        "B": "a",
+        "C": "e",
+        "D": "c"
+      },
+      "correct": "D",
+      "tags": [
+        "Prototype to Production",
+        "Backend Gap"
+      ],
+      "intent": {
+        "learningObjective": "Predict the state of the backend behind the finished screens of an app from an AI app builder.",
+        "assessmentType": "prediction",
+        "intendedAudience": "a developer with some experience of AI tools",
+        "requiredKnowledge": [
+          "what the backend of an app is"
+        ],
+        "essentialContext": [
+          "an AI app builder made the app",
+          "only the screens are known",
+          "the estimate comes before a look at the code"
+        ],
+        "misconceptionTested": "one tool made the whole app, so the backend is as complete as the screens",
+        "evidenceClaimIds": [
+          "vibe_coding-12"
+        ],
+        "distractors": [
+          {
+            "optionId": "a",
+            "misconception": "The quality of the screens shows the quality of the rest of the app.",
+            "whyPlausible": "The same tool made both parts from the same request.",
+            "whyIncorrect": "App builders made polished screens over backends that were absent or broken.",
+            "isInvented": true
+          },
+          {
+            "optionId": "b",
+            "misconception": "A generated app works, and only the number of users is a problem.",
+            "whyPlausible": "A launch does bring more users, and a small server can become slow.",
+            "whyIncorrect": "A larger server does not add a backend part that is absent or repair one that is broken.",
+            "isInvented": true
+          },
+          {
+            "optionId": "e",
+            "misconception": "The builder makes both halves well and fails only where they meet.",
+            "whyPlausible": "Connections between two parts are a common place for faults.",
+            "whyIncorrect": "The weak part of such apps was the backend itself, and not only its connection.",
+            "isInvented": true
+          }
+        ]
+      }
+    },
+    {
+      "position": 80,
+      "questionKey": "cM8RNBQeoPF4",
+      "slots": {
+        "A": "c",
+        "B": "e",
+        "C": "a",
+        "D": "b"
+      },
+      "correct": "A",
+      "tags": [
+        "Prototype to Production",
+        "Human Baseline"
+      ],
+      "intent": {
+        "learningObjective": "Interpret the result of developers on the same requests as evidence about the cause of failed AI apps.",
+        "assessmentType": "evidence-interpretation",
+        "intendedAudience": "a developer with some experience of AI tools",
+        "requiredKnowledge": [
+          "what a deployment is"
+        ],
+        "essentialContext": [
+          "the requests and the platform are the same for both",
+          "the model reached 71 percent and the developers 89 percent"
+        ],
+        "misconceptionTested": "AI apps fail mainly because non-technical people write poor requests",
+        "evidenceClaimIds": [
+          "vibe_coding-35"
+        ],
+        "distractors": [
+          {
+            "optionId": "a",
+            "misconception": "Developers who succeed show that the code of the model is not the problem.",
+            "whyPlausible": "The code is one of the things that differ between the two results, so a player can connect it with the comparison.",
+            "whyIncorrect": "The developers wrote their own code, so their success says nothing against errors in the code of the model.",
+            "isInvented": true
+          },
+          {
+            "optionId": "b",
+            "misconception": "A platform that is the same for both cannot explain a difference.",
+            "whyPlausible": "The comparison does weaken a fault of the platform itself.",
+            "whyIncorrect": "The knowledge of the platform can differ between the model and the developers, although the platform is the same.",
+            "isInvented": true
+          },
+          {
+            "optionId": "e",
+            "misconception": "Requests that developers understand are requests that the model understands.",
+            "whyPlausible": "The requests are the same for both, and most of them were clear enough.",
+            "whyIncorrect": "A model can misread a request that a developer reads correctly, so this explanation stays possible.",
+            "isInvented": true
+          }
+        ]
+      }
+    },
+    {
+      "position": 82,
+      "questionKey": "gfdhcfGP3wM5",
+      "slots": {
+        "A": "e",
+        "B": "b",
+        "C": "c",
+        "D": "a"
+      },
+      "correct": "C",
+      "tags": [
+        "Prototype to Production",
+        "Memory Growth"
+      ],
+      "intent": {
+        "learningObjective": "Distinguish a problem of generated code from a problem that code from developers also has under long load.",
+        "assessmentType": "conceptual-understanding",
+        "intendedAudience": "a developer with some experience of AI tools",
+        "requiredKnowledge": [
+          "what a load test is",
+          "what a functional test checks"
+        ],
+        "essentialContext": [
+          "the service passes its functional tests",
+          "memory grows during two days of load",
+          "the colleague blames the generated code"
+        ],
+        "misconceptionTested": "memory growth under long load is a fault of generated code, and code from developers does not have it",
+        "evidenceClaimIds": [
+          "vibe_coding-79"
+        ],
+        "distractors": [
+          {
+            "optionId": "a",
+            "misconception": "Memory that grows shows that the server is too small.",
+            "whyPlausible": "A larger server does delay the moment when the memory is full.",
+            "whyIncorrect": "The service continues to take more memory, so the larger server also fills.",
+            "isInvented": true
+          },
+          {
+            "optionId": "b",
+            "misconception": "A problem that the tests missed needs more tests of the same kind.",
+            "whyPlausible": "More functional tests do find wrong results that the first tests missed.",
+            "whyIncorrect": "A functional test checks the result of a short call, and the growth appears over many hours.",
+            "isInvented": true
+          },
+          {
+            "optionId": "e",
+            "misconception": "Each weakness of generated code disappears with a stronger model.",
+            "whyPlausible": "Stronger models do write code that passes more functional tests.",
+            "whyIncorrect": "Code from developers showed the same growth, so better code by itself does not rule it out.",
+            "isInvented": true
+          }
+        ]
+      }
+    },
+    {
+      "position": 83,
+      "questionKey": "v9PIS+kD+TBJ",
+      "slots": {
+        "A": "b",
+        "B": "a",
+        "C": "e",
+        "D": "c"
+      },
+      "correct": "D",
+      "tags": [
+        "Builders & Skills",
+        "Code Authorship"
+      ],
+      "intent": {
+        "learningObjective": "Predict how the committed code divides between the agent and the developer in open-source agent sessions.",
+        "assessmentType": "prediction",
+        "intendedAudience": "a developer with some experience of AI tools",
+        "requiredKnowledge": [
+          "what a coding agent is",
+          "what committed code is"
+        ],
+        "essentialContext": [
+          "the developers work on open-source projects",
+          "the script measures each session separately",
+          "the question is about most sessions"
+        ],
+        "misconceptionTested": "in a usual agent session, the developer and the agent each write a large part of the code",
+        "evidenceClaimIds": [
+          "vibe_coding-40"
+        ],
+        "distractors": [
+          {
+            "optionId": "a",
+            "misconception": "The agent writes the first version, and the developer usually writes a third of it again.",
+            "whyPlausible": "Many developers say that they correct the code of an agent before they commit it.",
+            "whyIncorrect": "In the largest group of sessions, the agent wrote virtually all committed code.",
+            "isInvented": true
+          },
+          {
+            "optionId": "b",
+            "misconception": "The developer writes the main code, and the agent usually fills the smaller parts.",
+            "whyPlausible": "Tools that complete lines of code do work in this way.",
+            "whyIncorrect": "Sessions at the two ends, with one author for nearly all code, are the majority.",
+            "isInvented": true
+          },
+          {
+            "optionId": "e",
+            "misconception": "Work with an agent is pair work with equal parts.",
+            "whyPlausible": "An average over all sessions lies near the middle and suggests equal parts.",
+            "whyIncorrect": "The average mixes sessions of two opposite kinds, and most sessions are not near it.",
+            "isInvented": true
+          }
+        ]
+      }
+    },
+    {
+      "position": 84,
+      "questionKey": "fRoGx/IjRgY4",
+      "slots": {
+        "A": "a",
+        "B": "e",
+        "C": "b",
+        "D": "c"
+      },
+      "correct": "D",
+      "tags": [
+        "Builders & Skills",
+        "Model Knowledge"
+      ],
+      "intent": {
+        "learningObjective": "Choose knowledge of how a model works, and not general AI familiarity, as the sign of a student who uses it well.",
+        "assessmentType": "practical-application",
+        "intendedAudience": "a developer with some experience of AI tools",
+        "requiredKnowledge": [
+          "what a language model is"
+        ],
+        "essentialContext": [
+          "the people are students",
+          "no earlier results with the model exist",
+          "one fact is known about each student"
+        ],
+        "misconceptionTested": "people who are familiar with AI in general also use a language model well",
+        "evidenceClaimIds": [
+          "vibe_coding-84"
+        ],
+        "distractors": [
+          {
+            "optionId": "a",
+            "misconception": "A person who knows many AI tools uses one of them well.",
+            "whyPlausible": "Knowledge of the features does help a person to pick a tool.",
+            "whyIncorrect": "This is general familiarity, and it did not predict success with a language model.",
+            "isInvented": true
+          },
+          {
+            "optionId": "b",
+            "misconception": "A person who is at ease with AI apps writes good prompts.",
+            "whyPlausible": "For many programs, a person who feels at ease also works faster.",
+            "whyIncorrect": "Ease with AI is general familiarity, and it says nothing about knowledge of the model.",
+            "isInvented": true
+          },
+          {
+            "optionId": "e",
+            "misconception": "A person who judges AI critically also controls a model well.",
+            "whyPlausible": "A critical person is more likely to doubt a wrong answer of the model.",
+            "whyIncorrect": "Overall AI literacy did not predict the quality of prompts, and knowledge of the technology did.",
+            "isInvented": true
+          }
+        ]
+      }
+    },
+    {
+      "position": 85,
+      "questionKey": "N9OLkH70Zb4v",
+      "slots": {
+        "A": "e",
+        "B": "a",
+        "C": "b",
+        "D": "c"
+      },
+      "correct": "D",
+      "tags": [
+        "Builders & Skills",
+        "Describing Programs"
+      ],
+      "intent": {
+        "learningObjective": "Distinguish the skill to write a program from the skill to describe it in a prompt.",
+        "assessmentType": "conceptual-understanding",
+        "intendedAudience": "a developer with some experience of AI tools",
+        "requiredKnowledge": [
+          "what a prompt is"
+        ],
+        "essentialContext": [
+          "the students can write the programs",
+          "the test asks for a description in a prompt",
+          "the teacher treats the two skills as one"
+        ],
+        "misconceptionTested": "a person who can write a program can also describe it in a prompt that works",
+        "evidenceClaimIds": [
+          "vibe_coding-87"
+        ],
+        "distractors": [
+          {
+            "optionId": "a",
+            "misconception": "A model needs expert terms to write a correct program.",
+            "whyPlausible": "People who never programmed do have trouble with the technical words.",
+            "whyIncorrect": "These students already write the programs, and the usual fault is a missing detail and not a missing term.",
+            "isInvented": true
+          },
+          {
+            "optionId": "b",
+            "misconception": "The main difficulty with an AI model is to understand its code.",
+            "whyPlausible": "Generated code does sometimes use a style that a beginner does not know.",
+            "whyIncorrect": "The teacher speaks about the description of a program, which comes before the generated code.",
+            "isInvented": true
+          },
+          {
+            "optionId": "e",
+            "misconception": "The problem with prompts for beginners is that they forget how to code.",
+            "whyPlausible": "Many teachers worry that students practice less when a model writes the code.",
+            "whyIncorrect": "A later loss of skill does not show that a student who can code fails to describe a program.",
+            "isInvented": true
+          }
+        ]
+      }
+    },
+    {
+      "position": 86,
+      "questionKey": "FwoZT7RfUnwx",
+      "slots": {
+        "A": "a",
+        "B": "e",
+        "C": "c",
+        "D": "b"
+      },
+      "correct": "C",
+      "tags": [
+        "Whole-App Generation",
+        "Workflows vs Apps"
+      ],
+      "intent": {
+        "learningObjective": "Interpret a share of passed workflows without the conclusion that the same share of apps is ready.",
+        "assessmentType": "evidence-interpretation",
+        "intendedAudience": "a developer with some experience of AI tools",
+        "requiredKnowledge": [
+          "what a user workflow is"
+        ],
+        "essentialContext": [
+          "the 60 percent counts workflows",
+          "the total covers all five apps",
+          "the manager counts ready apps"
+        ],
+        "misconceptionTested": "the share of workflows that pass is the share of apps that work",
+        "evidenceClaimIds": [
+          "vibe_coding-13"
+        ],
+        "distractors": [
+          {
+            "optionId": "a",
+            "misconception": "An app that needed several runs is less ready than an app from one run.",
+            "whyPlausible": "Models often do need more than one run for a whole app.",
+            "whyIncorrect": "The testers measured the apps that exist, and the number of runs does not change that result.",
+            "isInvented": true
+          },
+          {
+            "optionId": "b",
+            "misconception": "One very bad app lowers the number of ready apps most.",
+            "whyPlausible": "One very bad app does lower the total share of passed workflows.",
+            "whyIncorrect": "Failures in one app leave the other apps with few or none, so more apps are ready.",
+            "isInvented": true
+          },
+          {
+            "optionId": "e",
+            "misconception": "The cause of the failures decides how many apps are ready.",
+            "whyPlausible": "An unclear specification is a common cause of a wrong feature.",
+            "whyIncorrect": "The cause does not say how the failures divide between the apps.",
+            "isInvented": true
+          }
+        ]
+      }
+    },
+    {
+      "position": 87,
+      "questionKey": "AfuLMf0jlNLt",
+      "slots": {
+        "A": "a",
+        "B": "b",
+        "C": "c",
+        "D": "e"
+      },
+      "correct": "C",
+      "tags": [
+        "Whole-App Generation",
+        "Model Tier"
+      ],
+      "intent": {
+        "learningObjective": "Diagnose the model tier as the likely cause of a large gap between two tools that got the same request.",
+        "assessmentType": "diagnosis",
+        "intendedAudience": "a developer with some experience of AI tools",
+        "requiredKnowledge": [
+          "that AI chat tools offer free and paid models"
+        ],
+        "essentialContext": [
+          "the request is the same",
+          "each tool got three attempts",
+          "the results of each tool are close together"
+        ],
+        "misconceptionTested": "AI chat tools build about the same app, and the features around the model or luck make the difference",
+        "evidenceClaimIds": [
+          "vibe_coding-62"
+        ],
+        "distractors": [
+          {
+            "optionId": "a",
+            "misconception": "A plan before the code decides how much of an app a tool builds.",
+            "whyPlausible": "Many developers ask for a plan first, and a plan does show missing functions.",
+            "whyIncorrect": "A plan can list each function, but the model must still build it, and the tier is the known cause of such a gap.",
+            "isInvented": true
+          },
+          {
+            "optionId": "b",
+            "misconception": "Chance explains a large difference between two AI tools.",
+            "whyPlausible": "The same request does give a different result in each attempt.",
+            "whyIncorrect": "Three attempts for each tool differ by one function, and the tools differ by about ten.",
+            "isInvented": true
+          },
+          {
+            "optionId": "e",
+            "misconception": "A tool with a longer memory builds more of an app.",
+            "whyPlausible": "Memory does help in long work on one project.",
+            "whyIncorrect": "Each attempt starts from one complete request, so earlier chats add little.",
+            "isInvented": true
+          }
+        ]
+      }
+    },
+    {
+      "position": 88,
+      "questionKey": "NFyPD20zdVH9",
+      "slots": {
+        "A": "c",
+        "B": "b",
+        "C": "e",
+        "D": "a"
+      },
+      "correct": "A",
+      "tags": [
+        "Whole-App Generation",
+        "Ending Conditions"
+      ],
+      "intent": {
+        "learningObjective": "Choose a check of the ending of a generated game that already runs.",
+        "assessmentType": "practical-application",
+        "intendedAudience": "a developer with some experience of AI tools",
+        "requiredKnowledge": [
+          "how a simple arcade game works"
+        ],
+        "essentialContext": [
+          "the game came from a written description",
+          "the game runs without an error message",
+          "only one short check is possible"
+        ],
+        "misconceptionTested": "the weak part of a generated game is its technical stability, and not its rules and its ending",
+        "evidenceClaimIds": [
+          "vibe_coding-97"
+        ],
+        "distractors": [
+          {
+            "optionId": "a",
+            "misconception": "Generated games fail mainly on unusual input.",
+            "whyPlausible": "Testers do find faults in games with several keys at the same time.",
+            "whyIncorrect": "The known weak parts are the rules and the ending conditions, and this check reaches neither.",
+            "isInvented": true
+          },
+          {
+            "optionId": "b",
+            "misconception": "Generated games fail mainly in the layout of the screen.",
+            "whyPlausible": "A new window size does break the layout of many web pages.",
+            "whyIncorrect": "The check shows how the game draws itself, and not if it follows its rules to the end.",
+            "isInvented": true
+          },
+          {
+            "optionId": "e",
+            "misconception": "A generated game that starts once possibly does not start again.",
+            "whyPlausible": "A fault that appears only in some runs is a real problem in software.",
+            "whyIncorrect": "To start and run is the stronger side of generated games, and a new start does not reach the ending.",
+            "isInvented": true
+          }
+        ]
+      }
+    }
+  ]
+}

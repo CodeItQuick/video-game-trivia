@@ -3390,10 +3390,24 @@ three drafts failed, so the original questions are back. They still have the def
 - **Cost:** 74 agents and 5.7 million tokens, with the evidence review of the 34 good questions included. One
   accepted question costs about 64,000 tokens.
 - **Most frequent reason for a failed draft:** the key says more than the claim.
-- **Not better:** the blind reviewers judged that a player can answer 52 of the 89 new questions without knowledge of
-  the subject. They judged the same for 42 of the old questions at those positions.
+- **Not measured:** the difficulty. The flag `answerableWithoutKnowledge` of the blind review does not separate easy
+  questions from hard ones, so its counts say nothing about it.
 - **Guesses by form:** `guess-keys.mjs` proves no pattern in the new file. Its strongest strategy gets 31 percent
   of 58 choices, and chance gives 25 percent.
+
+**Result for `mid.ts`, 2026-12-24:** 77 of the 100 questions are new and passed the same four reviews. Nineteen questions
+did not change. For 6, 11, 20 and 43, three drafts failed, so the original questions are back. They still have the
+defects of the audit.
+
+- **Difficulty rule:** the user chose a rule that grows with the tier. In `mid.ts`, about half of the questions need
+  knowledge of the finding. In `senior.ts` and `staff.ts`, most questions need it. No review measures this.
+- **Cost:** 62 agents and 5.2 million tokens. One accepted question costs about 67,500 tokens.
+- **Rounds:** five. The last round passed 7 of 7 drafts, after its brief asked for the simplest question that the claim
+  supports and for no rate or degree.
+- **Most frequent reasons for a failed draft:** the setup lacks the fact that decides between two answers, and the key
+  says more than the claim.
+- **Guesses by form:** the longest answer is the key in 35 percent of the choices. It was 52 percent before. In
+  `senior.ts` and `staff.ts`, which did not change yet, it is 43 and 46 percent.
 
 **Acceptance Criteria:**
 - Each file goes through `docs/question-quality/remediation.md`

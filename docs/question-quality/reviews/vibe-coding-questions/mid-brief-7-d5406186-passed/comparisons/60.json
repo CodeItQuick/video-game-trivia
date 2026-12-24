@@ -1,0 +1,7 @@
+{
+  "questionKey": "TmLpkfDII6y2",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "Both objectives save a chat-only plan before a new session clears the context. The author names the file, and the reviewer states the wider rule. The answers are steps, so practical-application fits. The player must know what a new session keeps and that an instruction to forget does not remove the chat.",
+  "flags": []
+}

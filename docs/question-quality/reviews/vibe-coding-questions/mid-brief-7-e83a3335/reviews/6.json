@@ -1,0 +1,49 @@
+{
+  "questionKey": "QMhui7P+ESyH",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A generated repair app looks complete. After you submit a test report, which thing that you see proves best that a real backend received and handled it?",
+  "inferredObjective": "The player separates effects that the browser alone can produce from evidence of a server side that stores data.",
+  "givenInformation": [
+    "An AI app builder made the app",
+    "Tenants report repairs to a landlord",
+    "The screens look finished",
+    "You act as a tenant in your browser and send one test report"
+  ],
+  "explanationOnly": [
+    "AI app builders sometimes deliver a finished interface with fake or local data",
+    "Browser storage survives a page reload"
+  ],
+  "selectedAnswer": "D",
+  "selectedReason": "The browser alone can produce the list entry, the message and even the entry after a reload through local storage. A new row in the database shows that the report left the browser and was stored.",
+  "confidence": 0.75,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    { "text": "A page can keep data in browser storage, so a reload does not prove a backend", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "You can look into the database of the app, although the setup puts you in the browser as a tenant", "kind": "missing", "changesAnswer": true, "resolvedBy": "A statement that you also have access to the database of the app" }
+  ],
+  "otherReadings": [
+    { "reading": "The evidence must be something that you can observe as a tenant in the browser", "answer": "B", "removedByText": false, "resolvedBy": "A statement in the setup that you can also open the database" }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The list shows the new report in the right position, so the app processed it.", "assumptions": ["The list comes from the server"], "contradictsScenario": false, "standing": "wrong", "reason": "The page can add the entry to its own memory without any request to a server.", "resolvedBy": "" },
+    { "answer": "B", "argument": "A reload clears the memory of the page, so the report was stored and also read back, which tests both directions.", "assumptions": ["The app does not use browser storage"], "contradictsScenario": false, "standing": "edge-case", "reason": "It is the best evidence only if you see nothing outside the browser or know that the app stores nothing locally. Browser storage gives the same observation with no backend.", "resolvedBy": "" },
+    { "answer": "C", "argument": "A report number normally comes from the server that created the record.", "assumptions": ["The number is not made in the page"], "contradictsScenario": false, "standing": "wrong", "reason": "A page can show a fixed message and a made-up number, and generated mock interfaces do this.", "resolvedBy": "" },
+    { "answer": "D", "argument": "The row is in the backend itself, so the report passed from the form through the server to storage.", "assumptions": ["You can see the database"], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only observation that the browser cannot produce alone.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [
+    { "word": "best", "decidedBy": "How surely the observation excludes an app without a working backend", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "setup",
+      "category": "sufficient-information",
+      "severity": "major",
+      "explanation": "The setup says \"You open the app in your browser as a tenant\". A tenant does not see the database, so a player can drop answer D as not observable and pick answer B, the best evidence inside the browser.",
+      "recommendation": "Add that you can also open the database of the app."
+    }
+  ],
+  "verdict": "reword"
+}

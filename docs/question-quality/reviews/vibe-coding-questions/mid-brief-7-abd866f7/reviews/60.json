@@ -1,0 +1,43 @@
+{
+  "questionKey": "y3+0Bv7FdmIi",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A long agent session is confused. You want a fresh session that knows the plan for feature three and nothing of the confusion. Which action does that?",
+  "inferredObjective": "The player knows that a new session does not have the earlier chat, and that a written plan is a clean way to hand over a decision.",
+  "givenInformation": [
+    "Two features are finished and their code is in the repository",
+    "The plan for the third feature was agreed in the chat",
+    "The agent mixes details of the three features",
+    "You decided to start a new session"
+  ],
+  "explanationOnly": [],
+  "selectedAnswer": "D",
+  "selectedReason": "The plan exists only in the chat, and a new session starts without that chat. A file carries the plan alone, so the confused conversation stays behind.",
+  "confidence": 0.97,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    { "text": "A new session does not see the chat of the old session", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The plan is in the chat and not in the repository", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The saved file holds the plan only, without the mixed details", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "One short instruction adds no confusion, and some tools keep a memory between sessions, so the agent can know the plan.", "assumptions": ["The tool recalls earlier sessions"], "contradictsScenario": false, "standing": "edge-case", "reason": "It works only with a memory feature that the scenario does not mention. Without it, the new session has no plan to continue.", "resolvedBy": "" },
+    { "answer": "B", "argument": "The full chat surely contains the plan, so nothing of the agreement is lost.", "assumptions": ["The new session ignores the mixed details"], "contradictsScenario": true, "standing": "wrong", "reason": "The pasted chat carries the mixed details too, and the question asks to leave them behind.", "resolvedBy": "" },
+    { "answer": "C", "argument": "The code is reliable context, and the third feature must fit the first two.", "assumptions": ["The plan can be derived from the finished code"], "contradictsScenario": true, "standing": "wrong", "reason": "The plan was agreed in the chat, so the code of the finished features does not contain it.", "resolvedBy": "" },
+    { "answer": "D", "argument": "The file moves the one thing that is only in the chat, and it moves nothing else.", "assumptions": ["The new session reads the file"], "contradictsScenario": false, "standing": "defensible", "reason": "It meets both conditions of the question with ordinary tool behavior.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "answers",
+      "category": "distractor-quality",
+      "severity": "major",
+      "explanation": "Only answer A tempts a person with some knowledge. The question asks to leave \"the mixed details behind\", and \"Paste the full chat\" visibly brings them. The setup puts the plan \"in the chat\", and answer C visibly reads only the finished features, so it brings no plan.",
+      "recommendation": "Replace answer B or C with a step that seems to carry only the plan but fails, for example one that depends on the old session or on its compacted chat."
+    }
+  ],
+  "verdict": "reword"
+}

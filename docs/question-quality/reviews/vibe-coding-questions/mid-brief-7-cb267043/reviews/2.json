@@ -1,0 +1,102 @@
+{
+  "questionKey": "ViLkym6APWLL",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A benchmark measured how a model adds features to a sound, supplied codebase. We want features added each month to an app that the model wrote itself. Does the score overstate, understate or match what we will get?",
+  "inferredObjective": "The player can see that a benchmark score does not transfer when the start condition differs, because a model that extends its own code inherits its earlier errors.",
+  "givenInformation": [
+    "The model has a high score in a benchmark for new features",
+    "Each benchmark task starts from a tested app that the benchmark supplies",
+    "The team wants the model to build its app from zero",
+    "The model then adds a feature each month"
+  ],
+  "explanationOnly": [
+    "The measured drop when a model continues from its own earlier code",
+    "The name of the benchmark"
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "The benchmark resets to a sound base for each task. The monthly features sit on code that the model wrote, so defects and weak structure from earlier months make later features harder.",
+  "confidence": 0.93,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    {
+      "text": "The benchmark starts from a tested base each time, and the team's app does not",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "Code that a model writes from zero contains errors that later work inherits",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "People repair the app fully between the months, so each feature starts from a sound base as in the benchmark",
+      "answer": "D",
+      "removedByText": true,
+      "resolvedBy": "The setup gives the build and the features to the model and names no repair by people"
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "The score comes from single features on a verified base. Our base is unverified and grows for months, so each fault stays under the next feature.",
+      "assumptions": [
+        "The model makes some errors that nobody removes in full"
+      ],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It uses the one difference between the benchmark and the plan, and the effect goes in the known direction.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "A young codebase is small, so a change touches little and breaks little.",
+      "assumptions": [
+        "The app stays small and its few parts are correct"
+      ],
+      "contradictsScenario": false,
+      "standing": "edge-case",
+      "reason": "It can hold for the first month only. The app grows each month and has no tested base.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "Code in the model's own style is easier for it to extend than the code of strangers.",
+      "assumptions": [
+        "The model keeps knowledge of the code between sessions"
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "A model has no memory of earlier sessions by default, and familiarity of style does not remove the inherited errors.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "Both cases are the addition of a feature to an existing app, so the benchmark fits the work.",
+      "assumptions": [
+        "The quality of the base has no effect on the result"
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The setup says that the benchmark base is tested and supplied, and the team's base is neither.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [
+    {
+      "word": "How well",
+      "decidedBy": "The difference between the score and the success with the monthly features",
+      "isStated": true,
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [],
+  "verdict": "keep"
+}

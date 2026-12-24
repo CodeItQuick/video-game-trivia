@@ -1,0 +1,100 @@
+{
+  "questionKey": "fTCpsRS2IBqy",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Sales staff who cannot read SQL.",
+      "inEvidence": "Non-programmers who judge SQL programs that they cannot read.",
+      "standing": "match",
+      "explanation": "Sales staff without SQL knowledge are an example of the non-programmers in the claim.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "Four candidate queries, a small example table chosen for the check, and a pick between the results.",
+      "inEvidence": "\"Choosing between the outputs of candidate SQL programs on chosen inputs\".",
+      "standing": "match",
+      "explanation": "The procedure has the same three parts: candidates from a model, a chosen input and visible outputs.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "How often the staff pick the right query.",
+      "inEvidence": "Accuracy of 75 percent, equal to expert annotators.",
+      "standing": "match",
+      "explanation": "Both measure the correctness of the selection.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Visible results let the staff reject a wrong query.",
+      "inEvidence": "\"Checking behavior on concrete inputs lets people judge programs they cannot read\".",
+      "standing": "match",
+      "explanation": "Concrete results help the judgment in both.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The table was chosen for this check, and one of the four queries is right.",
+      "inEvidence": "Codex candidates of 2022 on chosen inputs, and a second study of 18 users.",
+      "standing": "match",
+      "explanation": "The setup keeps the limit that matters, the chosen input. The older model affects the candidates, but the setup fixes that one candidate is right.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "\"Right for most requests\".",
+      "inEvidence": "75 percent accuracy, moderate grade.",
+      "standing": "match",
+      "explanation": "\"Most\" fits three of four, and the answer \"nearly all\" is correctly a wrong answer.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "mixed",
+    "basis": "\"A 2022 text-to-SQL study with Codex candidates\" that scored picks against expert annotators, and \"a 2025 study of 18 users in which tests ... improved detection of issues\""
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "\"Because results can expose a wrong query\".",
+      "inEvidence": "The claim says that concrete inputs \"let\" people judge programs, and shown tests \"improved detection\".",
+      "severity": "none",
+      "explanation": "The claim itself gives this mechanism, and the answer uses the soft word \"can\".",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "The picks of one sales staff over many requests.",
+      "inEvidence": "An average accuracy of a group.",
+      "severity": "none",
+      "explanation": "The question asks what to expect, and the answer is a share of the requests for the group.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "Right for most requests, not for all.",
+      "inEvidence": "Three of four picks were accurate.",
+      "severity": "none",
+      "explanation": "The answer keeps room for wrong picks.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "No wrong pick or wrong query is explained.",
+      "inEvidence": "An accuracy across tasks.",
+      "severity": "none",
+      "explanation": "The question gives a forecast and no reason for one failure.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "An unnamed model and business staff.",
+      "inEvidence": "Non-programmers with Codex candidates.",
+      "severity": "none",
+      "explanation": "The finding is about the judgment of non-programmers and not about the quality of one model, and the staff are such people.",
+      "suggestedFix": ""
+    }
+  ]
+}

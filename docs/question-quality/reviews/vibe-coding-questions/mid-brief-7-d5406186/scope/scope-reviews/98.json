@@ -1,0 +1,100 @@
+{
+  "questionKey": "q1YgJGy4/2JB",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Two groups of learners who build with an AI coding tool",
+      "inEvidence": "78 AI-native learners in a between-subjects experiment",
+      "standing": "match",
+      "explanation": "The question keeps the word 'learners' and the comparison between two groups.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "One group accepts freely, the other explains each change first, and then the AI is turned off",
+      "inEvidence": "AI that writes freely against 'an explanation gate', then 'a maintenance task during an AI blackout'",
+      "standing": "match",
+      "explanation": "The free group, the gate and the blackout each have a direct counterpart in the experiment.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "Success or failure on a short maintenance task",
+      "inEvidence": "77 percent failed the task against 39 percent",
+      "standing": "match",
+      "explanation": "The measure is failure on maintenance. 39 percent agrees with 'a large minority', and the difference agrees with 'clearly better'.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "The group that explains does better, although the finished apps work equally well",
+      "inEvidence": "The code works as well in both groups, and fewer learners fail with the gate",
+      "standing": "match",
+      "explanation": "Equal function together with unequal maintenance is the pattern in the claim.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "A 'short maintenance task' on a small app",
+      "inEvidence": "'Short tasks, not months of upkeep'",
+      "standing": "match",
+      "explanation": "The setup states the main limit of the boundary in its own words.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "Which result 'do you expect'",
+      "inEvidence": "Moderate grade, one experiment with a supporting study",
+      "standing": "match",
+      "explanation": "The question asks for an expectation, which fits one experiment of moderate strength.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "mixed",
+    "basis": "'A 2026 between-subjects experiment with 78 AI-native learners', with 'a 2026 mixed-methods study' of non-technical users"
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The group that must explain each change does better",
+      "inEvidence": "The failure rates come from the between-subjects experiment",
+      "severity": "none",
+      "explanation": "The difference between the groups rests on the experimental part of the evidence, which can support an effect of the gate.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "Results for each group",
+      "inEvidence": "Failure rates for each group",
+      "severity": "none",
+      "explanation": "The answer speaks of groups and says that a part of group 2 fails, so no single learner has a certain result.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "'a large minority of it fails'",
+      "inEvidence": "39 percent failed with the gate",
+      "severity": "none",
+      "explanation": "The answer states the remaining failure rate and does not present the gate as sure protection.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "An expected result, with no failed task to explain",
+      "inEvidence": "An experiment with people",
+      "severity": "none",
+      "explanation": "The question looks forward to a task and uses no benchmark difference.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "Learners with an unnamed AI coding tool",
+      "inEvidence": "Learners with Cursor on Claude 3.5 Sonnet",
+      "severity": "none",
+      "explanation": "The scenario copies the studied setting with learners and does not extend it to professionals or to all tools.",
+      "suggestedFix": ""
+    }
+  ]
+}

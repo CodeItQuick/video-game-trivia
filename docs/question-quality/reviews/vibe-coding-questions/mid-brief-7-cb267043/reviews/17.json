@@ -1,0 +1,101 @@
+{
+  "questionKey": "9dI8CBkyrXVk",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A stable restaurant booking app has all functions of the new hotel app except three. What do you hand to the model so that the hotel app most probably works?",
+  "inferredObjective": "The player chooses to extend proven code instead of a build from scratch, because models do better on small additions to a working base.",
+  "givenInformation": [
+    "The company owns a restaurant booking app that developers wrote and that is stable.",
+    "The hotel app needs the same functions and three more.",
+    "An AI model does the work.",
+    "The criterion is the best chance of a working app."
+  ],
+  "explanationOnly": [
+    "That the restaurant app is years old"
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "The copy already works for all functions but three, so the model adds a small amount of code to a proven base. Each other start makes the model write the whole app again, where it can fail at every function.",
+  "confidence": 0.93,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    {
+      "text": "The company can copy the source code of its own app.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "A model adds a few functions to working code more reliably than it builds a full app.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "Hotel booking differs from restaurant booking in its core, for example nights and rooms against tables and times, so the old code misleads the model.",
+      "answer": "D",
+      "removedByText": true,
+      "resolvedBy": "The setup says that the hotel app needs the same functions and three more."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "A draft shows quickly where the model fails, and the error list gives it exact work for the next round.",
+      "assumptions": ["The model repairs its own draft without new errors"],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "The start is code with known errors, while a stable app with the same functions is available.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "Most of the hotel app exists and runs. The task shrinks to three additions, and the existing code shows the model the structure to follow.",
+      "assumptions": ["The shared functions carry over to the hotel"],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "The setup says that the functions are the same and that the app is stable, so the smallest amount of new code carries the smallest risk.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "The tests define the correct behavior exactly, so the model can repeat its work until they pass, in clean new code.",
+      "assumptions": ["The tests cover all functions", "The model reaches a full pass"],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "The model must still rebuild all functions, and the tests do not describe the three new ones.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "A complete specification covers all functions, the three new ones too, and brings no old code or restaurant terms into the hotel app.",
+      "assumptions": ["The old code is hard for the model to change"],
+      "contradictsScenario": false,
+      "standing": "edge-case",
+      "reason": "It wins only if the old code is unusable. The setup calls the app stable and the functions the same.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [
+    {
+      "word": "best",
+      "decidedBy": "The probability that the hotel app works",
+      "isStated": true,
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "setup",
+      "category": "guess-resistance",
+      "severity": "minor",
+      "explanation": "The setup says 'the same functions and three more', and answer B repeats 'the three functions'. A careful reader without software knowledge can match the two and pick B.",
+      "recommendation": "Write 'a list of the missing functions' in answer B."
+    }
+  ],
+  "verdict": "keep"
+}

@@ -1,0 +1,37 @@
+{
+  "questionKey": "5HA3gwXS69Ft",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A colleague treats 20 extra prompts as 20 extra features. Which type of prompt must be counted in each log to see if that is right?",
+  "inferredObjective": "The player knows that many prompts repeat or repair an earlier request, so the raw number of prompts does not measure the number of requested features.",
+  "givenInformation": [
+    "Ana and Ben each made an app with the same tool in two hours.",
+    "The log of Ana has 60 prompts and the log of Ben has 40.",
+    "The colleague concludes that Ana asked for 20 more features."
+  ],
+  "explanationOnly": [
+    "A large part of the prompts in such sessions are repeats, corrections and error reports."
+  ],
+  "selectedAnswer": "D",
+  "selectedReason": "The conclusion is about different features that were requested. A prompt with a new goal starts a new request, while a repeat or a repair of an earlier goal does not.",
+  "confidence": 0.93,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "A new goal in a prompt is usually a new feature.", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" },
+    { "text": "Some prompts repeat or repair an earlier request.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The conclusion is about features that the tool delivered.", "answer": "A", "removedByText": true, "resolvedBy": "The setup says that Ana \"asked for\" the features." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "A code change shows that the tool acted on a request, so it filters out questions and small talk.", "assumptions": ["Each code change belongs to a new feature."], "contradictsScenario": false, "standing": "wrong", "reason": "Repairs and second attempts change the code too, so repeated work on one feature is counted many times.", "resolvedBy": "" },
+    { "answer": "B", "argument": "An app that runs shows that the requested feature is complete.", "assumptions": ["The conclusion is about completed features."], "contradictsScenario": true, "standing": "wrong", "reason": "The conclusion is about what Ana asked for, and a run without an error does not identify a feature.", "resolvedBy": "" },
+    { "answer": "C", "argument": "A prompt that describes a feature is a clear request for that feature.", "assumptions": ["Builders describe each feature in detail, and only one time."], "contradictsScenario": false, "standing": "wrong", "reason": "It misses a feature that was requested in a few words, and it counts a detailed repeat of an old request again.", "resolvedBy": "" },
+    { "answer": "D", "argument": "It counts each request one time and leaves out the repeats and the repairs.", "assumptions": ["The goal of a prompt can be read from the log."], "contradictsScenario": false, "standing": "defensible", "reason": "It is the nearest count of different requested features, which is the claim under test.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [],
+  "verdict": "keep"
+}

@@ -1,0 +1,100 @@
+{
+  "questionKey": "y3+0Bv7FdmIi",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "One developer who works with a coding agent on a repository.",
+      "inEvidence": "899 developers in Cursor and GitHub Copilot sessions, and one developer in a 283-session build.",
+      "standing": "match",
+      "explanation": "A developer with a coding agent is one case of the \"developers in real IDE chat sessions\".",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "A long session holds two finished features and a plan for a third. The agent mixes details, and the developer starts a new session.",
+      "inEvidence": "As a project grows, developers \"start new sessions to refresh context and keep plans in persistent files\".",
+      "standing": "match",
+      "explanation": "The question is about the move to a new session, which the claim covers. The mixed details are only the reason for the move, so the excluded topic of drift within one conversation is not tested.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The plan reaches the new session and the old chat context does not.",
+      "inEvidence": "New sessions refresh the context, plans stay in persistent files, and agents lost coherence across sessions \"until project knowledge was written down\".",
+      "standing": "match",
+      "explanation": "The two results in the question are the two purposes that the claim gives: a refreshed context and a plan that persists.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "A written plan carries knowledge across the session boundary.",
+      "inEvidence": "Coherence across sessions was lost until the knowledge was written down.",
+      "standing": "match",
+      "explanation": "Both say that the written record keeps the knowledge between sessions.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "Save the plan in a file, with no advice on its content.",
+      "inEvidence": "How to write the plan file belongs to another ledger topic, and the coherence result comes from one developer.",
+      "standing": "match",
+      "explanation": "The question does not teach how to write the file, so it stays on the allowed side of the boundary.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "One of four steps does both things that the developer wants.",
+      "inEvidence": "Moderate grade, from a large set of sessions and one experience report.",
+      "standing": "match",
+      "explanation": "The question selects a step for a stated aim. It does not promise that the third feature succeeds.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "observational",
+    "basis": "\"11,579 Cursor and GitHub Copilot sessions from 899 developers\" and \"a 2026 experience report of 283 sessions\""
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The step \"brings the plan into the new session\".",
+      "inEvidence": "Developers keep plans in persistent files, and written knowledge ended the loss of coherence in one build.",
+      "severity": "none",
+      "explanation": "The question describes what a saved file does. It does not claim a measured effect on quality or speed.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "One developer selects a step for one session change.",
+      "inEvidence": "A practice seen across many sessions.",
+      "severity": "none",
+      "explanation": "No average or rate is applied to this developer.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "No frequency is stated.",
+      "inEvidence": "The claim gives a practice, not a success rate.",
+      "severity": "none",
+      "explanation": "The question does not say that a plan file always gives a good result.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The setup reports that the agent mixes the features and asks for no cause.",
+      "inEvidence": "No benchmark difference is part of the claim.",
+      "severity": "none",
+      "explanation": "The question asks for a step, not for the reason of a failure.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "\"A coding agent\", not named.",
+      "inEvidence": "Cursor and GitHub Copilot, plus the agents of one large build.",
+      "severity": "none",
+      "explanation": "The evidence covers more than one tool and real developers, so an unnamed coding agent is a fair example.",
+      "suggestedFix": ""
+    }
+  ]
+}

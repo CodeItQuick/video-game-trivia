@@ -1,0 +1,164 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "mid.ts",
+  "seed": "1798122503214",
+  "promptVersion": "reviewer-brief-7",
+  "date": "2026-12-24T14:31:08.971Z",
+  "results": [
+    {
+      "bank": "vibe-coding-questions",
+      "file": "mid.ts",
+      "position": 9,
+      "questionKey": "8w0SmQfcPumE",
+      "tags": [
+        "Builders & Skills",
+        "Experience"
+      ],
+      "selectedAnswer": "A",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "C",
+      "confidence": 0.85,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [],
+      "inferredObjective": "The player knows that similar self-assessments do not show similar skill in checking generated software, so the tool of a non-coder needs a deeper review.",
+      "answerableWithoutKnowledge": true,
+      "categories": [
+        "comprehension"
+      ],
+      "seriousCategories": []
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "mid.ts",
+      "position": 44,
+      "questionKey": "jR6E5So1kz9Z",
+      "tags": [
+        "Prototype to Production",
+        "Left-Out Constraints"
+      ],
+      "selectedAnswer": "D",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "C",
+      "confidence": 0.96,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [
+        {
+          "reading": "The cause is a fault in the running system, such as bad records or sessions, and not a gap in the prompt.",
+          "answer": "C",
+          "removedByText": true,
+          "resolvedBy": "Each search shows all four companies, which one wrong session does not produce."
+        }
+      ],
+      "inferredObjective": "The player can trace a missing tenant separation to a requirement that the prompt never stated, and can exclude data and session faults from the symptoms.",
+      "answerableWithoutKnowledge": true,
+      "categories": [],
+      "seriousCategories": []
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "mid.ts",
+      "position": 49,
+      "questionKey": "1TvDXqbzhO0m",
+      "tags": [
+        "Builders & Skills",
+        "Code Authorship"
+      ],
+      "selectedAnswer": "A",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "D",
+      "confidence": 0.97,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [
+        {
+          "reading": "The person who makes the commit counts as the author of the code.",
+          "answer": "D",
+          "removedByText": true,
+          "resolvedBy": "The setup says that the data records who wrote the code."
+        }
+      ],
+      "inferredObjective": "The player can see that a measure of code authorship does not measure usefulness, because an agent can help without a committed line.",
+      "answerableWithoutKnowledge": true,
+      "categories": [],
+      "seriousCategories": []
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "mid.ts",
+      "position": 51,
+      "questionKey": "0S371AodhXsD",
+      "tags": [
+        "Whole-App Generation",
+        "Root Cause"
+      ],
+      "selectedAnswer": "A",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "B",
+      "confidence": 0.92,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [
+        {
+          "reading": "The separation into layers is the main change, so the hand-over between layers loses data.",
+          "answer": "B",
+          "removedByText": true,
+          "resolvedBy": "The backend starts and answers, and the symptom is wrong data, which points to the place that reads and maps data."
+        }
+      ],
+      "inferredObjective": "The player can connect wrong response content after a rebuild with a database and an ORM to the data access code, the most frequent fault area.",
+      "answerableWithoutKnowledge": false,
+      "categories": [],
+      "seriousCategories": []
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "mid.ts",
+      "position": 55,
+      "questionKey": "u55mKngERMpk",
+      "tags": [
+        "Checking Unread Code",
+        "Measuring the Benefit"
+      ],
+      "selectedAnswer": "D",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "A",
+      "confidence": 0.96,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [
+        {
+          "reading": "The benefit is a faster check.",
+          "answer": "A",
+          "removedByText": true,
+          "resolvedBy": "The setup says that people check better, not faster, and answer A times the approval, which needs no check at all."
+        }
+      ],
+      "inferredObjective": "The player can choose an outcome measure that matches the claimed benefit, and does not confuse checking ability with speed, trust or model quality.",
+      "answerableWithoutKnowledge": true,
+      "categories": [],
+      "seriousCategories": []
+    }
+  ]
+}

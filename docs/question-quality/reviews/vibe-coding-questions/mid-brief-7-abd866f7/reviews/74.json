@@ -1,0 +1,54 @@
+{
+  "questionKey": "gJzh4Q4YHMar",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "All three LLMs write scripts that parse equally often. Which measure now shows which LLM writes scripts that represent the intended experiment?",
+  "inferredObjective": "The player separates syntactic validity from semantic correctness and picks a measure of the second.",
+  "givenInformation": [
+    "Three LLMs write input scripts for a physics simulator.",
+    "The parser accepts about 90 percent of the scripts from each LLM.",
+    "The goal is the LLM that most often describes the planned experiment correctly."
+  ],
+  "explanationOnly": [
+    "A script can parse and run while it holds a wrong force or a wrong unit."
+  ],
+  "selectedAnswer": "D",
+  "selectedReason": "The goal is a correct description of the experiment, and only a check of forces and units against the experiment looks at the content of the script.",
+  "confidence": 0.97,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "Forces and units are a main part of a correct description of a physics experiment.", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" },
+    { "text": "A simulator can run a physically wrong script without an error.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The next measure is the next stage of a pipeline: parse, then run, then check the content.", "answer": "C", "removedByText": true, "resolvedBy": "The setup states that the goal is a correct description of the planned experiment." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Repeatable output shows that a script is complete and leaves nothing to chance.", "assumptions": ["Repeatability is a sign of a correct description."], "contradictsScenario": false, "standing": "wrong", "reason": "A wrong script gives the same wrong output two times.", "resolvedBy": "" },
+    { "answer": "B", "argument": "The first attempt shows the skill of the LLM without repairs.", "assumptions": ["The 90 percent includes later attempts."], "contradictsScenario": true, "standing": "wrong", "reason": "It is again a measure of the parser, which already gives about the same share for each LLM.", "resolvedBy": "" },
+    { "answer": "C", "argument": "A completed run is a stricter test than the parser and is easy to automate.", "assumptions": ["Wrong physics usually stops the simulation."], "contradictsScenario": false, "standing": "wrong", "reason": "A simulation with a wrong force or unit can finish cleanly, so the share does not show correctness.", "resolvedBy": "" },
+    { "answer": "D", "argument": "It compares the content of the script with the plan, which is the stated goal.", "assumptions": ["Someone can check the scripts against the plan."], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only share that depends on agreement with the experiment.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [
+    { "word": "next", "decidedBy": "The goal in the setup: the LLM that most often describes the experiment correctly.", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "answers",
+      "category": "distractor-quality",
+      "severity": "major",
+      "explanation": "Only answer C attracts a person with some knowledge. Answer B measures the parser again, and the setup already says that the parser does not separate the LLMs. Answer A, \"the same output in two simulations\", tests repeatability, which plainly says nothing about a correct description.",
+      "recommendation": "Replace answer A or B with a measure that looks like a check of content, for example scripts that contain each required section of the input format."
+    },
+    {
+      "part": "answer D",
+      "category": "guess-resistance",
+      "severity": "minor",
+      "explanation": "Answer D says \"fit the experiment\", which repeats \"describes the planned experiment correctly\" from the setup. No other answer uses the word, so a reader can match words without the reasoning.",
+      "recommendation": "Use the word \"experiment\" in one wrong answer too, or remove it from answer D."
+    }
+  ],
+  "verdict": "reword"
+}

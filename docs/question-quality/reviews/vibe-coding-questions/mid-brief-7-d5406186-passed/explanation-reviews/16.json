@@ -1,0 +1,15 @@
+{
+  "explanationKey": "fiyJjbuu6iPx",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "b",
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"its result is too hopeful for menus, filters and pop-up windows\" says the same as the marked answer \"Too high\", and no sentence supports an equal or better rate.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It speaks of \"menus, filters and pop-up windows\" and of a test with \"only static pages\", which match the setup. The 127 pages and 374 interactions belong to the named benchmark.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It joins two facts: models \"generate interactive behavior worse than the static page\", and the test of the player covered static pages only.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "The belief that one model gives one quality is answered by \"The same model and the same type of input do not give the same quality for both kinds of parts\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "\"Interaction2Code ... found\" marks the finding, and \"Your test used only static pages, so\" marks the conclusion of the author. The finding is not stronger than the evidence.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It gives the year 2025, the size of the benchmark, and \"The benchmark tested models of its time\". The other studies in the boundary are not used here.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "\"test your own model on some interactive pages before you plan\" is an action for work.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup already says that the test used pages that \"only show text and images\" and that the next pages have menus, filters and pop-up windows.", "suggestedFix": "" }
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "questionKey": "2pOSY43b8rn+",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Learners who accept AI changes without an explanation are compared with learners who must explain each change first. How do the quality of the first app and the success of a later change without the AI differ?",
+  "inferredObjective": "The player knows that free acceptance of AI code can give an equally good product while it leaves the learner unable to maintain that product.",
+  "givenInformation": [
+    "Both groups build the same small app with the same AI tool.",
+    "Group 1 accepts changes freely.",
+    "Group 2 explains each change to a tutor before acceptance.",
+    "The tutor checks the explanation and does not judge the code.",
+    "Each learner later changes the app without the AI."
+  ],
+  "explanationOnly": [
+    "The name and the failure rates of a study that compared these two ways of work."
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "The same AI writes the code for both groups and the tutor gives no feedback on it, so the apps are similar. Only group 2 had to understand the code, so group 1 fails more often when the AI is gone.",
+  "confidence": 0.83,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    { "text": "Both groups use the same tool for the same app.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "A person who had to explain code can change it more easily later.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The need to explain a change does not make learners of group 2 find and correct faults in it.", "kind": "missing", "changesAnswer": true, "resolvedBy": "A statement that both groups continue until the app passes the same tests, or that a learner of group 2 accepts the change after the explanation without edits." }
+  ],
+  "otherReadings": [
+    { "reading": "The explanation step also works as a review, so group 2 rejects faulty changes and its app works better.", "answer": "B", "removedByText": false, "resolvedBy": "A fact that keeps the first app equal, such as the same acceptance tests for both groups." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Group 1 lets faults through, and all learners are beginners who struggle without the AI.", "assumptions": ["Explanations of the code teach nothing that lasts."], "contradictsScenario": false, "standing": "wrong", "reason": "The explained changes concern the same app that the learner changes later, so the understanding of group 2 helps there.", "resolvedBy": "" },
+    { "answer": "B", "argument": "A person who must explain a change reads it, and a person who reads it notices some faults. Group 1 skips that step, so it loses on the app and on the later change.", "assumptions": ["Learners of group 2 can spot faults and act on them before acceptance."], "contradictsScenario": false, "standing": "edge-case", "reason": "The text gives no feedback on the code and the learners are beginners, so a visible gain in the app is not the expected result. The text does not exclude it.", "resolvedBy": "A statement that both apps must pass the same tests." },
+    { "answer": "C", "argument": "The AI does the building in both groups, so the products match. The groups differ in what the learner understood, and that appears when the learner works alone.", "assumptions": ["The explanation step does not act as a code review."], "contradictsScenario": false, "standing": "defensible", "reason": "The setup separates understanding from code quality with the sentence about the tutor, and only understanding differs.", "resolvedBy": "" },
+    { "answer": "D", "argument": "The app is small and the tool is the same, so the way of acceptance has no large effect.", "assumptions": ["The learners of group 1 pick up the code from use alone."], "contradictsScenario": false, "standing": "wrong", "reason": "Learners who never had to understand the code have less to work with when the AI is absent.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [
+    { "word": "compared with", "decidedBy": "Two outcomes that the answers name: how well the app works, and how often the later change fails.", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "setup",
+      "category": "sufficient-information",
+      "severity": "major",
+      "explanation": "The text says that the tutor \"does not judge the code\", but it does not say if a learner of group 2 can find a fault during the explanation and reject the change. A player who knows that an explanation often exposes faults can reasonably pick B. The choice between B and C rests on this open point.",
+      "recommendation": "Add one fact that makes the first apps comparable, for example that each learner continues until the app passes the same tests, and adapt the first half of the answers if that fact gives it away."
+    }
+  ],
+  "verdict": "reword"
+}

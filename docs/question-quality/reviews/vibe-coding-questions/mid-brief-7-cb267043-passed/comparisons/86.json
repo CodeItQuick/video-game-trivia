@@ -1,0 +1,9 @@
+{
+  "questionKey": "FwoZT7RfUnwx",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "Both objectives separate the share of passed workflows from the share of apps that are ready. The text tests this through the sales manager who turns 60 percent of workflows into three of five apps. A wrong unit in the reading of a shown result is a listed use of evidence interpretation.",
+  "flags": [
+    { "kind": "no-knowledge", "explanation": "The blind reviewer marked the question as answerable without knowledge. The question \"Why can the number of ready apps be much lower than three?\" needs only the arithmetic of failures that are spread over five apps, and the key says \"Each of the five apps can contain failed workflows\".", "suggestedFix": "Ask which further number the manager needs before the conclusion, so that the player must find the correct unit and does not get it from the answer." }
+  ]
+}

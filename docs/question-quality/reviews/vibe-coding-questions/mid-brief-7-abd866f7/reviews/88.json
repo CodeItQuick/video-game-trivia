@@ -1,0 +1,133 @@
+{
+  "questionKey": "SQUicRxrf6DT",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "An agent built an arcade game from a text description and it starts cleanly. With time for one comparison against the description, which part is the most likely to deviate?",
+  "inferredObjective": "The player knows where agent-made games usually deviate from their description when no error shows.",
+  "givenInformation": [
+    "A coding agent made a small arcade game from a written description.",
+    "The game starts and shows no error message.",
+    "There is time to compare one part with the description.",
+    "The aim is the best chance to find a difference."
+  ],
+  "explanationOnly": [
+    "The game goes to a customer."
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "The end of a round depends on rules and state that a start of the game does not exercise, so a wrong or absent win or loss condition stays hidden after a clean start.",
+  "confidence": 0.52,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    {
+      "text": "Agents deviate more often in the game rules than in the look of the figures.",
+      "kind": "missing",
+      "changesAnswer": true,
+      "resolvedBy": "A fact in the setup about what the agent checked, for example that it compared screenshots with the description, or about how exact the description is for the figures."
+    },
+    {
+      "text": "The description states how a round ends.",
+      "kind": "missing",
+      "changesAnswer": true,
+      "resolvedBy": "A sentence that says which parts the description covers."
+    },
+    {
+      "text": "A clean start does not exercise the end of a round.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "A difference is any deviation from the text, small visual ones included, so the part with the most visual detail wins.",
+      "answer": "C",
+      "removedByText": false,
+      "resolvedBy": "Say whether a visual deviation counts, or say that the look was already compared."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "The description names exact keys, so each key is a precise point where the game can deviate.",
+      "assumptions": [
+        "The agent often maps keys wrongly."
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Key handlers are short, common code that agents copy correctly from an explicit list.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "Win and loss logic combines score, lives, collisions and reset. It runs late, so neither a clean start nor a quick look shows its faults.",
+      "assumptions": [
+        "The description covers the end of a round.",
+        "Rules deviate more often than visuals."
+      ],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It is the least exercised behavior after a clean start, and it depends on the most state.",
+      "resolvedBy": "A fact that removes the visual gap, for example that the figures already match."
+    },
+    {
+      "answer": "C",
+      "argument": "The agent writes drawing code and often does not see the result. Figures described in words often come out as plain rectangles or with wrong shapes, and no error reports it.",
+      "assumptions": [
+        "The agent did not look at the rendered game.",
+        "The description gives details of the figures."
+      ],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "Visual fidelity is a known weak point of generated games, and the text gives no fact that ranks it below the round logic.",
+      "resolvedBy": "A fact on whether the agent or the user already compared the look of the figures."
+    },
+    {
+      "answer": "D",
+      "argument": "The start screen has many texts and buttons, so it offers many points to compare.",
+      "assumptions": [
+        "The start screen is not yet seen in detail."
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "The start screen is simple and is the part that the user already saw when the game started.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [
+    {
+      "word": "best chance",
+      "decidedBy": "The rate of deviations for each part of an agent-made game",
+      "isStated": false,
+      "changesAnswer": true,
+      "resolvedBy": "A fact in the setup that makes one part less checked or harder for the agent than the others."
+    }
+  ],
+  "secondReadWords": [
+    "The figures"
+  ],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "answers",
+      "category": "one-defensible-answer",
+      "severity": "blocker",
+      "explanation": "Both \"The end of a round\" and \"The figures: compare their shapes and colors\" are defensible. Round logic is not exercised by a start, and an agent that does not see its output often draws figures that do not match the text. The setup ranks neither.",
+      "recommendation": "Add one fact to the setup that settles it, for example whether the agent or the user already compared the look of the game with the description."
+    },
+    {
+      "part": "question",
+      "category": "sufficient-information",
+      "severity": "major",
+      "explanation": "\"The best chance to find a difference\" depends on how often each part deviates and on what the description covers. The text gives neither, so the player must guess the rate.",
+      "recommendation": "State what the description covers and what was already seen or tested, so that the least checked part follows."
+    },
+    {
+      "part": "answer C",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "\"The figures\" can mean numbers, such as the score, until the reader reaches \"shapes and colors\".",
+      "recommendation": "Write \"The characters and objects\" in place of \"The figures\"."
+    }
+  ],
+  "verdict": "reword"
+}

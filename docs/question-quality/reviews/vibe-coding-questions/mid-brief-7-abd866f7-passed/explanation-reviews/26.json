@@ -1,0 +1,15 @@
+{
+  "explanationKey": "4673ujUDzikv",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "b",
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"Shared instructions and a merge check depend on neither habit\" supports exactly the marked combination.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It discusses the request, the manual steps, the shared instructions and the merge check, which are the parts of the displayed plans.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It names two habits, rare requests and skipped manual steps, and shows that each half of the plan avoids one of them.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "Shared instructions with manual steps left to each developer fail because \"a plan that trusts each developer to do the steps meets the second habit\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The habits are reported as observations, and \"The studies did not test this plan\" separates the recommendation from them.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It gives GitHub Copilot, the years, the lack of training and the single research group. The exact sample sizes would not change the plan.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns to move the request and the follow-up into the process, and to \"check the finished pages too\".", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The missing training and the manual steps of the assistant are in the setup. The two habits come from research, and the question asks for them as \"usual habits\".", "suggestedFix": "" }
+  ]
+}

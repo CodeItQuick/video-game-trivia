@@ -1,0 +1,100 @@
+{
+  "questionKey": "HnMK603h+9hj",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Two groups of learners who build a small app with the same AI tool.",
+      "inEvidence": "78 AI-native learners who used Cursor on Claude 3.5 Sonnet.",
+      "standing": "match",
+      "explanation": "The setup says \"learners\", which is the group that the experiment studied.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "Group 1 accepts changes freely, group 2 explains each change first, and the later change happens without the AI.",
+      "inEvidence": "Free AI writing against an explanation gate, then a maintenance task during an AI blackout.",
+      "standing": "match",
+      "explanation": "Each part of the setup has a counterpart in the experiment: free acceptance, the gate and the blackout. The app is small, as the short tasks were.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "How well the app works, and how often the later change fails.",
+      "inEvidence": "Code that works as well as the code of scaffolded builders, and the failure rate on a maintenance task.",
+      "standing": "match",
+      "explanation": "The two results in the answer are the two results that the claim reports.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Group 1 has an equal app and more failures in the later change.",
+      "inEvidence": "Equal function, and 77 percent failures against 39 percent with the gate.",
+      "standing": "match",
+      "explanation": "The free group failed more often in the experiment, and the answer says the same.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "One later change to a small app.",
+      "inEvidence": "\"Short tasks, not months of upkeep\".",
+      "standing": "match",
+      "explanation": "The question describes one change and makes no statement about long upkeep.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "\"Which pair of results do you expect\", with \"fails more often\".",
+      "inEvidence": "Moderate grade, with a large difference between the two rates.",
+      "standing": "match",
+      "explanation": "The question asks for an expectation and gives a comparison of rates, not a certain failure.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "mixed",
+    "basis": "\"A 2026 between-subjects experiment with 78 AI-native learners\", \"with a 2026 mixed-methods study\". The comparison in the question rests on the experiment."
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The way of accepting changes leads to a different failure rate.",
+      "inEvidence": "A between-subjects experiment compared the two ways.",
+      "severity": "none",
+      "explanation": "The comparison comes from the experimental part, which supports an effect of the gate.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "Results of group 1 compared with group 2.",
+      "inEvidence": "Failure rates of groups.",
+      "severity": "none",
+      "explanation": "The question stays at the level of groups and predicts nothing for one learner.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "The later change \"fails more often\".",
+      "inEvidence": "77 percent against 39 percent.",
+      "severity": "none",
+      "explanation": "\"More often\" keeps the result a rate.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "No failure of one system is explained.",
+      "inEvidence": "The claim compares groups of builders.",
+      "severity": "none",
+      "explanation": "The question predicts group results and gives no diagnosis.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "Learners with an AI tool that the setup does not name.",
+      "inEvidence": "Learners with one tool, Cursor on Claude 3.5 Sonnet.",
+      "severity": "none",
+      "explanation": "The setup keeps the studied group and describes one tool in one case. It does not speak of professionals or of all tools.",
+      "suggestedFix": ""
+    }
+  ]
+}

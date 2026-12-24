@@ -1,0 +1,100 @@
+{
+  "questionKey": "ZYLTr/+hnJYy",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Five AI coding systems that each make a web app.",
+      "inEvidence": "14 coding systems in VISTA, with web and mobile results.",
+      "standing": "match",
+      "explanation": "Five systems are a smaller set of the same kind, and web apps are part of the benchmark.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "Each system gets the same page designs and the same list of behaviors.",
+      "inEvidence": "Systems were scored on visual match and on behavior.",
+      "standing": "match",
+      "explanation": "A score for visual match needs a design to compare with, so the setup is a small version of the benchmark.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "A score for closeness to the designs and a score for working behaviors.",
+      "inEvidence": "Scores 'on behavior' and 'on visual match'.",
+      "standing": "match",
+      "explanation": "The two scores in the question are the two scores in the claim.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "The design score is higher than the behavior score.",
+      "inEvidence": "'13 of 14 systems scored lower on behavior than on visual match'.",
+      "standing": "match",
+      "explanation": "It is the same inequality, read from the other side.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "Your own scores from 0 to 100, with no size for the gap.",
+      "inEvidence": "Systems of 2026 in one benchmark, with a best joint score of 0.553 on web.",
+      "standing": "match",
+      "explanation": "Another scoring method can change the size of the gap. The question asks only for the pattern and gives no size.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "The pattern that 'you expect', for 'most apps'.",
+      "inEvidence": "Moderate grade, with 13 of 14 systems.",
+      "standing": "match",
+      "explanation": "'Most' is not stronger than 13 of 14, and it leaves room for the exception.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "mixed",
+    "basis": "'VISTA, 14 coding systems in 2026 with a best joint score' is a benchmark, and 'FlowCheck, 23 failures across 4 apps' is an analysis of finished apps"
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The question asks for a pattern in scores and gives no reason for it.",
+      "inEvidence": "A difference between two scores.",
+      "severity": "none",
+      "explanation": "No words of cause appear.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "Most of five apps.",
+      "inEvidence": "13 of 14 systems.",
+      "severity": "none",
+      "explanation": "The answer names no single system as sure to follow the pattern.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "An expected pattern for most apps.",
+      "inEvidence": "A pattern in almost all tested systems.",
+      "severity": "none",
+      "explanation": "The question asks what to expect, not what always occurs.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "No app has a failure that needs a reason.",
+      "inEvidence": "Benchmark scores across systems.",
+      "severity": "none",
+      "explanation": "The benchmark result is used to predict scores of the same kind, not to explain one failed task.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "Five unnamed AI coding systems.",
+      "inEvidence": "14 different systems.",
+      "severity": "none",
+      "explanation": "The finding already covers many systems, so an expectation for five others is not built on one tool.",
+      "suggestedFix": ""
+    }
+  ]
+}

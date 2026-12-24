@@ -1,0 +1,100 @@
+{
+  "questionKey": "ypZdRhfHLLB1",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "An AI model that adds features to an app.",
+      "inEvidence": "Nine models, including Claude Opus 4.6 and GPT-5.2, on 105 artifacts.",
+      "standing": "match",
+      "explanation": "An unnamed AI model that extends an app is an ordinary case of the models that ViBench scored.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "The model builds the next app from zero and then adds ten features to its own code, after a success on code of developers.",
+      "inEvidence": "A model \"extends code it generated itself\", the Vibe-on-Vibe setting.",
+      "standing": "match",
+      "explanation": "The next app is exactly the self-generated code of the claim. The setup keeps the app of the developers as a separate, contrasting case.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The features succeed less well on the next app because of earlier errors in it.",
+      "inEvidence": "Models degraded, and complete failure rates rose sharply.",
+      "standing": "match",
+      "explanation": "Both are about how well the model extends the app. \"Just as well\" is the opposite of \"degraded\".",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Errors from earlier steps make later additions worse.",
+      "inEvidence": "\"Errors compound when a model extends code it generated itself\".",
+      "standing": "match",
+      "explanation": "The direction and the mechanism are the same in both texts.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The question names no limit on the models.",
+      "inEvidence": "Seven of nine models degraded, so two did not.",
+      "standing": "match",
+      "explanation": "The question asks what \"weakens\" a conclusion. A result for seven of nine models is enough to weaken it, and the player does not learn that each model fails.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "The next app \"contains errors that the model made in earlier steps\", stated as a fact about an app that does not exist yet.",
+      "inEvidence": "Grade moderate, with degradation in seven of nine models.",
+      "standing": "wider",
+      "explanation": "The word \"contains\" makes the errors certain. The claim shows a tendency across models, and not errors in each generated app.",
+      "suggestedFix": "Change the correct answer to \"It can contain errors that the model made in earlier steps\"."
+    }
+  ],
+  "design": {
+    "kind": "benchmark",
+    "basis": "\"ViBench, nine models including Claude Opus 4.6 and GPT-5.2, 105 artifacts, 2026\""
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "Earlier errors are the reason to doubt the later additions.",
+      "inEvidence": "\"Errors compound\" in a setting where models extend their own code.",
+      "severity": "none",
+      "explanation": "The claim itself names the compounding of errors, and the benchmark set the Vibe-on-Vibe condition.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "The next app of one team gives a reason for doubt.",
+      "inEvidence": "Results across nine models and 105 artifacts.",
+      "severity": "none",
+      "explanation": "The question only weakens a prediction for the one app. It does not predict that the ten features fail.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "The next app \"contains errors\".",
+      "inEvidence": "Seven of nine models degraded.",
+      "severity": "minor",
+      "explanation": "A frequent result is stated as a fact. The player still learns the correct lesson, which is not to expect the same success on self-generated code.",
+      "suggestedFix": "Use \"can contain errors\" in the correct answer."
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "No failure is described. All ten features work.",
+      "inEvidence": "Degradation across benchmark artifacts.",
+      "severity": "none",
+      "explanation": "The question looks forward at a prediction and does not explain one failed task.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "\"An AI model\", with no name.",
+      "inEvidence": "Nine models, of which seven degraded.",
+      "severity": "none",
+      "explanation": "The finding covers several models, and the question uses it only as a reason for doubt.",
+      "suggestedFix": ""
+    }
+  ]
+}

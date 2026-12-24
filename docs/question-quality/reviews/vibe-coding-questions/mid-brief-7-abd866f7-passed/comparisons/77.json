@@ -1,0 +1,7 @@
+{
+  "questionKey": "6ZgQ3WrzzeI4",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "The written objective asks which change saves the most machine time, and the reviewer names the reason that decides it: idle time between turns is the largest part. This is one concept, stated more narrowly by the reviewer. The player predicts the result of a change, so prediction fits. The setup does not say where the minutes go, so the player must know it.",
+  "flags": []
+}

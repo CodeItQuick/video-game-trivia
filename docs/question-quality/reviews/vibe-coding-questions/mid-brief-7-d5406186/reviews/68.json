@@ -1,0 +1,47 @@
+{
+  "questionKey": "GPwYgEHnaKic",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Hackathon products failed because their parts did not combine, and programming skill gave no advantage. Which single support treats that problem?",
+  "inferredObjective": "The player reads the evidence as a coordination problem in the team and not as a lack of coding skill or tools.",
+  "givenInformation": [
+    "Student teams build products with generative AI in four weeks",
+    "The jury scores the whole product",
+    "Teams with skilled programmers scored no better",
+    "In many weak products the parts worked alone but did not fit together",
+    "Only one form of support is possible"
+  ],
+  "explanationOnly": ["The duration of four weeks"],
+  "selectedAnswer": "B",
+  "selectedReason": "Working parts that do not fit together point to people who did not agree on the shared design. The equal scores of skilled programmers make skill an unlikely cause.",
+  "confidence": 0.95,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "Different team members made the parts, so the fit depends on their coordination.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "Programming skill did not raise the score.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The parts did not fit because the AI model could not hold the whole product in view.", "answer": "C", "removedByText": false, "resolvedBy": "A statement that all teams used the same strong model, or that different members built the parts." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Tested prompts give each team a reliable start and save time for integration.", "assumptions": ["The quality of single parts is the problem"], "contradictsScenario": true, "standing": "wrong", "reason": "The parts already worked alone, so better parts leave the failure in place.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Clear roles and regular communication make the members agree on interfaces and on who joins the parts.", "assumptions": ["Members built the parts separately"], "contradictsScenario": false, "standing": "defensible", "reason": "It treats the visible failure between the parts and agrees with the result about skilled programmers.", "resolvedBy": "" },
+    { "answer": "C", "argument": "A stronger model can read more of the project and write parts that match the others.", "assumptions": ["The model made the mismatch, not the split of work"], "contradictsScenario": false, "standing": "edge-case", "reason": "Nothing in the setup points to a limit of the model, and each part that the model wrote worked.", "resolvedBy": "" },
+    { "answer": "D", "argument": "A course can teach students to integrate generated code, which is a skill apart from normal programming.", "assumptions": ["The course concentrates on integration"], "contradictsScenario": false, "standing": "wrong", "reason": "Teams that already had programming skill did not score better, so more of that skill is a poor investment.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [
+    { "word": "most likely", "decidedBy": "The two observations from last year: no advantage from skill, and parts that did not fit", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "setup",
+      "category": "sufficient-information",
+      "severity": "major",
+      "explanation": "The setup says \"each part worked alone, but the parts did not fit together\", and it does not say who built the parts. If one person let a weak model write all of the parts, the mismatch is a limit of the model, and answer C has a fair argument.",
+      "recommendation": "Say that different members built the parts, for example \"each member's part worked alone\"."
+    }
+  ],
+  "verdict": "reword"
+}

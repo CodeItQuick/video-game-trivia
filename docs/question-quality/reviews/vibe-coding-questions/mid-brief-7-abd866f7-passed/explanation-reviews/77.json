@@ -1,0 +1,15 @@
+{
+  "explanationKey": "5NUtN5gf3HKz",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "a",
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"A pause between turns removes the longest part\" supports the pause from each reply until the developer returns.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The paid gaps, the faster model, the parallel tools, the extra processors and the missing logs all appear in the question or its answers.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It joins two facts: user idle periods last minutes while turns end quickly, and the platform pays during those periods.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "The player who chose a faster model learns that it shortens \"only the turns, which are short already\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "Quick turns and idle gaps are attributed to the production traces. The saving from a pause is derived with \"so\" from the billing rule of the scenario.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It names 2026, the GitHub Copilot users and the Claude Code and Codex sessions, and says \"your sessions can differ\".", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns to target idle time before turn speed, and to check this in the logs later.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup says that the machine runs from the first message to the last reply and that each minute costs money. The length of the gaps is a research finding.", "suggestedFix": "" }
+  ]
+}

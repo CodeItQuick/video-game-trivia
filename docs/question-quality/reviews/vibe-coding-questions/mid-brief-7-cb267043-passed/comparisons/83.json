@@ -1,0 +1,7 @@
+{
+  "questionKey": "v9PIS+kD+TBJ",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "Both objectives ask how the committed code of a session divides between the agent and the developer, and the reviewer also names the two extremes. The question asks for the result before the script measures it, so prediction fits. The player needs the shape of the split and no exact number, and the review rules depend on that shape.",
+  "flags": []
+}

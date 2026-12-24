@@ -1,0 +1,15 @@
+{
+  "explanationKey": "BDoF7jV64ijx",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "a",
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "The 41 percent and the 25 percent are both sessions with one main author, and \"Together, these two kinds are about two thirds of the sessions\". That is most sessions.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It speaks of the split of committed code, of halves and thirds, and of review rules, as the question does.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It supports the expectation with the measured shares of the two extremes, which is the possible reason for a question about frequency.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "\"A split into halves or thirds sounds like normal teamwork, but such mixed sessions are the smaller group\" meets the player who chose two thirds for the agent.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The shares are given to \"A 2026 dataset\" and equal the evidence. The advice \"So plan one rule for code from the agent and one for code from a person\" reads as the author's conclusion.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It names the open-source developers, the year and the 85 percent of Claude Code, and adds \"Other groups of developers can differ\".", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player gets a direct action for the review rules: one rule for each main author.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The open-source projects, the measure for each session and the plan for review rules are in the setup. The shares are a research finding.", "suggestedFix": "" }
+  ]
+}

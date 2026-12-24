@@ -1,0 +1,15 @@
+{
+  "explanationKey": "njhWqUXz62zM",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "a",
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "Experienced developers \"keep control of design and implementation\" and steer the agent, which is the marked reading of her behavior.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The three interruptions, the year of daily practice and the passed tests are in the setup. The better prompt, the test period and the failure at the feature are displayed answers.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It classifies the interruptions as \"decisions about design and about the size of a change\", which shows why they mean control.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "The idea that she must learn to prompt \"seems a natural explanation, but she has a year of daily practice\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The study result has its own sentences with the sample. \"So they fit this way of work\" is the author's reading of the case, and the last sentence is advice.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It gives the 13 observed and 99 surveyed professionals, the year, and the interview study in which \"some developers do hand over more\".", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "\"Do not read many corrections as a lack of skill with agents\" is a direct lesson for a colleague or a lead.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "Her experience, her daily use, each interruption and the test results are all given before the question.", "suggestedFix": "" }
+  ]
+}

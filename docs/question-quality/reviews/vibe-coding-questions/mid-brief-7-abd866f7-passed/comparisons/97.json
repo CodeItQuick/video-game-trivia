@@ -1,0 +1,7 @@
+{
+  "questionKey": "9fGUeW029N7i",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "Both objectives ask for a realistic estimate of what a domain expert without much coding experience can build with an AI tool. The reviewer adds the narrow scope and the checkable output, which the setup gives. The player says what exists at the end of the day under stated conditions, so prediction fits. The choice between a working tool and unfinished code needs a sense of what current tools can do.",
+  "flags": []
+}

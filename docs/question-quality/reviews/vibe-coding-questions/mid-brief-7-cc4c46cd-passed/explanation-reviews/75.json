@@ -1,0 +1,15 @@
+{
+  "explanationKey": "Sb+PZHjR+vXo",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "b",
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"Steps in plain words show which data the query filters and combines, and a person can correct a wrong step\" supports the marked list of steps.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It covers the filter and combination errors, the normal results, and the chart, score and manual that the answers offer. SQLucid is introduced as a studied prototype.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It places the errors \"in the logic of the query\" and says that the analysts need a view of that logic that they can read.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "The player who wants a certainty score learns that it \"does not show which part of the query is wrong\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The rise from 48 to 85 percent and the 56 and 67 percent are attributed to the 2024 user study. The statements about charts, scores and manuals are plain reasoning, and no study is credited for them.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "\"2024 user study of the prototype SQLucid\" gives the year and the research status, and \"try the new screen with your own analysts first\" turns that limit into an action.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns to show generated logic in a form that its users can read and correct, and to try the screen before a wide release.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The missing SQL knowledge, the kind of error and the normal look of the results all stand in the setup.", "suggestedFix": "" }
+  ]
+}

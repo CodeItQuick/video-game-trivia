@@ -1,0 +1,92 @@
+{
+  "questionKey": "8kKij4S0kZx9",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A model turns a picture of a pricing page into code. Which part will the model get wrong most, so that you write it yourself?",
+  "inferredObjective": "The player knows that a screenshot shows one static state, so interactive behavior and the content of hidden states are the weak point of code made from an image.",
+  "givenInformation": [
+    "The only input of the model is a screenshot of a pricing page.",
+    "You write exactly one part by hand.",
+    "The aim is the fewest corrections in the code of the model."
+  ],
+  "explanationOnly": [
+    "The counts of icons, links, rows and columns"
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "The switch changes the page, and one image shows only one of its two states. The model must invent the other prices and the behavior. The header, the footer and the table are visible in full, so the model can copy them.",
+  "confidence": 0.85,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    {
+      "text": "The model gets one still image and no description of the behavior.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "Models copy visible static layout more reliably than they infer interaction from an image.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "Write by hand the part that holds the largest amount of visible content, because each item is a chance for a copy error.",
+      "answer": "D",
+      "removedByText": true,
+      "resolvedBy": "The criterion is the number of corrections, and visible content is available to the model in the screenshot."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "The model does not have the logo file or the icon files, so it draws replacements that you must exchange.",
+      "assumptions": ["The exchange of image files counts as many corrections"],
+      "contradictsScenario": false,
+      "standing": "edge-case",
+      "reason": "The exchange of a few files is a small, known step, and the layout of the header is visible and simple.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "Forty small links give forty chances for a wrong text, and the image does not show the link targets.",
+      "assumptions": ["The targets count as errors of the model and are not filled in from a list"],
+      "contradictsScenario": false,
+      "standing": "edge-case",
+      "reason": "The columns are a regular, visible structure. The targets matter only if the task includes them, and the setup does not mention them.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "The model sees one position of the switch. The other prices, the effect on each plan and the change of state are not in the image, so the model guesses them.",
+      "assumptions": ["The page must work and not only look right"],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It is the only part with behavior and with a state that the input cannot show.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "Eighty cells are a lot of text to read from an image, and the model can skip rows or mix up check marks.",
+      "assumptions": ["The model reads small text badly"],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "A regular table is visible in full and is a pattern that models reproduce well. A hand-written table also saves few logical corrections.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [
+    {
+      "word": "fewest",
+      "decidedBy": "The number of corrections that the code of the model needs",
+      "isStated": true,
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [],
+  "verdict": "keep"
+}

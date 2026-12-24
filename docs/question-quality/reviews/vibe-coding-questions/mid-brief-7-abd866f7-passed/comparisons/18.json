@@ -1,0 +1,7 @@
+{
+  "questionKey": "YyO+/UwGi3aB",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "Both objectives ask the player to place a warning where people who build from prompts check their apps. The reviewer only names the habit in more detail: they look at the running result and rarely at code, changes or test output. The player needs that habit to choose, and the setup does not state it. The answers are places for the warning, so a practical application fits.",
+  "flags": []
+}

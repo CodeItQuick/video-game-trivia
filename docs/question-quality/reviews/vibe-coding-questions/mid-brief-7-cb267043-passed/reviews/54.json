@@ -1,0 +1,50 @@
+{
+  "questionKey": "Hz3l2GPJc3O4",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Four AI-made spreadsheets look fine and you can examine one. Which kind of calculation has the highest chance of a wrong number?",
+  "inferredObjective": "The player can direct a limited review to the work with many dependent steps, and not to the work with the most rows.",
+  "givenInformation": [
+    "Each spreadsheet came from one short request.",
+    "All four use formulas and open without an error message.",
+    "Only one can be checked.",
+    "The answers describe the calculation and the size of each sheet."
+  ],
+  "explanationOnly": [
+    "The meeting.",
+    "Results of benchmarks in which AI agents build financial models."
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "The loan sheet links several different calculations, and each depends on the one before. One wrong link or assumption spreads to the final balance. The other sheets repeat one simple operation over many rows.",
+  "confidence": 0.94,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    { "text": "All sheets use formulas, so the row count does not add separate manual arithmetic.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "An AI agent fails more often on a chain of dependent steps than on one repeated formula.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "A short request leaves more financial rules open in the loan sheet than in the other sheets.", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "More rows give more places for an error, so the largest sheet has the highest risk.", "answer": "C", "removedByText": true, "resolvedBy": "The setup says that all four sheets use formulas, so the rows repeat one calculation." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Interest affects profit, profit affects tax, tax affects cash, and cash affects the balance that produces the next interest. Each link needs a correct rule and sign.", "assumptions": ["Errors carry forward through the chain."], "contradictsScenario": false, "standing": "defensible", "reason": "It has the most distinct steps, the most unstated rules and the only chain in which an early error spreads.", "resolvedBy": "" },
+    { "answer": "B", "argument": "800 prices in three currencies give 2,400 results, and a rate can be inverted or a cell reference can shift.", "assumptions": ["The agent makes a reference error in the copied formula."], "contradictsScenario": false, "standing": "wrong", "reason": "It is one multiplication with fixed rates, copied down.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Sums over three dimensions can omit rows or count them twice, and 5,000 orders hide the mistake.", "assumptions": ["The order data has irregular labels or dates."], "contradictsScenario": false, "standing": "wrong", "reason": "A conditional sum is a standard pattern, and no result depends on an earlier result. The text names no problem in the data.", "resolvedBy": "" },
+    { "answer": "D", "argument": "A lookup between costs and budgets can match the wrong department.", "assumptions": ["The department names differ between the two lists."], "contradictsScenario": false, "standing": "wrong", "reason": "It is one subtraction for each of 60 rows, which is the simplest work of the four.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [
+    { "word": "most likely", "decidedBy": "The probability of a wrong result, which follows from the number of different dependent steps and not from the number of rows. This is the knowledge that the question tests.", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "answer A",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "\"Goes from interest to profit, tax, cash and new balance\" does not say directly that each value feeds the next one. A quick reader can take it for a list of columns.",
+      "recommendation": "Use a verb that shows the calculation, for example \"calculates profit from interest, then tax, cash and the new balance\"."
+    }
+  ],
+  "verdict": "keep"
+}

@@ -1,0 +1,15 @@
+{
+  "explanationKey": "GEZqrlmlRMNK",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "a",
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"So count the prompts with a new goal\" is the marked answer in other words.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It discusses prompts, code changes, runs without an error and detailed prompts, which are the four displayed options. The 254 prompts belong to the cited study.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "\"A prompt is not always a new feature\", because many prompts repeat an earlier intent. That is why only new goals can test a claim about features.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A player who counted code changes reads that the tool \"can change the code after a repeated prompt too, so changes count the same feature two times\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The repeat rate is given for \"some participants\", as in the evidence. The counting advice starts with \"So\" and is not presented as a study result.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It names the year, the seven live-streamed sessions and the small size, and tells the player that their own logs matter more than the number.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns not to read a prompt count as a feature count, and what to count in a real log.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The two logs and the conclusion of the colleague come from the setup. Repetition of prompts is presented as a finding, not as a fact about Ana or Ben.", "suggestedFix": "" }
+  ]
+}

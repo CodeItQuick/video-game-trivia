@@ -1,0 +1,35 @@
+{
+  "questionKey": "yNRwLb8Hi5eI",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A model gets screenshots of a pricing page before and after every click and codes the page. Which aspect of its copy will be worst?",
+  "inferredObjective": "The player knows that image-to-code models copy static appearance better than interaction, even with images of every state.",
+  "givenInformation": [
+    "The model gets one screenshot of the start state.",
+    "The model gets one screenshot after each possible click.",
+    "The images together show each state of the page."
+  ],
+  "explanationOnly": [],
+  "selectedAnswer": "B",
+  "selectedReason": "The model must infer from still images which element causes which change, and then write logic for it. Colors, text and layout are directly visible.",
+  "confidence": 0.93,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    { "text": "Models rebuild interaction less well than static appearance, also when they see each state.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The pricing page has menus and switches.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "A model estimates colors and font sizes from pixels, so they are seldom exact.", "assumptions": ["Small visual differences count as the weakest result"], "contradictsScenario": false, "standing": "wrong", "reason": "These differences are slight, and a page with them still works.", "resolvedBy": "" },
+    { "answer": "B", "argument": "A screenshot shows the result of a click but not its trigger, its reversal or its combination with other clicks.", "assumptions": ["Interaction needs inference from the images"], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only part that needs logic which no image contains.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Models can misread small digits, and a wrong price is serious.", "assumptions": ["The screenshots are hard to read"], "contradictsScenario": false, "standing": "edge-case", "reason": "Current models read clear page text well, and nothing says that the images are small or unclear.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Alignment of boxes and columns is a known difficulty in work from images.", "assumptions": ["The layout is unusual"], "contradictsScenario": false, "standing": "wrong", "reason": "A pricing page has a common column layout, and the image shows it directly.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [
+    { "word": "weakest", "decidedBy": "The match of each part with the original page", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [],
+  "verdict": "keep"
+}

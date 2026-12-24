@@ -1,0 +1,40 @@
+{
+  "questionKey": "0S371AodhXsD",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "An agent rebuilt a good API with layers, PostgreSQL and an ORM. It starts, but the bodies of many responses are wrong. Where do you look first?",
+  "inferredObjective": "The player can connect wrong response content after a rebuild with a database and an ORM to the data access code, the most frequent fault area.",
+  "givenInformation": [
+    "The first backend passed almost all API tests.",
+    "The second backend has the same API with separate layers, PostgreSQL and an ORM.",
+    "An ORM maps objects to tables.",
+    "The new backend starts.",
+    "Many tests report wrong response content."
+  ],
+  "explanationOnly": [],
+  "selectedAnswer": "A",
+  "selectedReason": "The content of a response comes from the data. The database and the ORM are new, and wrong queries or mappings return wrong data without a crash.",
+  "confidence": 0.92,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    { "text": "Wrong queries and mappings often return wrong or missing values without a start failure.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The API and its tests are the same as before.", "kind": "stated", "changesAnswer": false, "resolvedBy": "" },
+    { "text": "Wrong response content means the body of the response and not its status code.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The separation into layers is the main change, so the hand-over between layers loses data.", "answer": "B", "removedByText": true, "resolvedBy": "The backend starts and answers, and the symptom is wrong data, which points to the place that reads and maps data." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Two of the three new rules concern the data store. A wrong join, relation or column mapping gives exactly a normal response with wrong values.", "assumptions": ["The fault is in a part that the new rules introduced"], "contradictsScenario": false, "standing": "defensible", "reason": "It is new in this version, and its usual faults match the symptom.", "resolvedBy": "" },
+    { "answer": "B", "argument": "The layers are also new, and a wrong argument or a dropped field between them changes the response.", "assumptions": ["The agent wired the layers incorrectly but without a crash"], "contradictsScenario": false, "standing": "wrong", "reason": "Broken calls between layers mostly give exceptions and server errors. Silent wrong data is more typical of queries and mappings.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Routes are the entry point, and a wrong route affects many tests.", "assumptions": ["The tests report missing routes or wrong codes"], "contradictsScenario": true, "standing": "wrong", "reason": "The tests report wrong content, not missing paths or wrong codes, and the API did not change.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Weak validation lets bad values in, and they come back later in responses.", "assumptions": ["The tests send invalid fields"], "contradictsScenario": false, "standing": "wrong", "reason": "Validation faults show as accepted or refused requests, and no new rule concerns validation.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [
+    { "word": "first", "decidedBy": "The probability that the part causes the wrong content, which is the normal order for a fault search", "isStated": false, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [],
+  "verdict": "keep"
+}

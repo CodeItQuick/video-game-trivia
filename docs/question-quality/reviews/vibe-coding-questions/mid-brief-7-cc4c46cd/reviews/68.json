@@ -1,0 +1,46 @@
+{
+  "questionKey": "swe5hd+L2Xhe",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "The parts of a student product work separately but model the same customer differently. Less experienced teams with the same tools had no such trouble. Why do the parts of this team not fit?",
+  "inferredObjective": "The player recognizes that parallel work with AI needs shared decisions, such as a common data model, before the parts are built.",
+  "givenInformation": [
+    "Each member builds one part with generative AI",
+    "Each part works alone",
+    "The parts store the same customer in two different ways",
+    "Other teams with the same AI tools and less programming experience delivered products that fit together"
+  ],
+  "explanationOnly": [
+    "The hackathon takes four weeks"
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "Two storage formats for one customer are the direct sign of a shared data decision that nobody made for the whole team. The comparison with the other teams removes tools and skill as causes.",
+  "confidence": 0.97,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "The storage format of the customer is a decision that several parts share", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "Separate members with separate AI sessions get different designs unless they agree first", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Each member let the AI choose a customer format, and nobody fixed one format for all parts.", "assumptions": ["No common format existed before the work"], "contradictsScenario": false, "standing": "defensible", "reason": "It explains why the parts work alone and conflict only where they share data.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Earlier tests leave time to find and repair problems before the end.", "assumptions": ["Tests of a single part show a conflict with another part"], "contradictsScenario": true, "standing": "wrong", "reason": "Each part already works alone, so more tests of the single parts do not show two customer formats.", "resolvedBy": "" },
+    { "answer": "C", "argument": "AI tools lose the overview of a large product and generate inconsistent designs.", "assumptions": ["The tools cannot support a product that fits together"], "contradictsScenario": true, "standing": "wrong", "reason": "Other teams delivered fitting products with the same tools.", "resolvedBy": "" },
+    { "answer": "D", "argument": "The connection of generated parts needs real programming skill, and students often lack it.", "assumptions": ["The team has less skill than the teams that succeeded"], "contradictsScenario": true, "standing": "wrong", "reason": "Teams with less programming experience succeeded, so low skill does not explain the difference.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [
+    { "word": "most likely", "decidedBy": "The evidence: the two customer formats, the parts that work alone, and the success of less experienced teams with the same tools", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "setup",
+      "category": "distractor-quality",
+      "severity": "minor",
+      "explanation": "The setup removes each wrong answer with its own words: \"each part works alone\" removes B, \"the same AI tools\" removes C, and \"less programming experience\" removes D. A careful reader reaches A by elimination and needs little knowledge of teamwork with AI.",
+      "recommendation": "Replace answer B with a cause that stays plausible after the setup, such as a late first attempt to combine the parts, if the new text keeps A clearly better."
+    }
+  ],
+  "verdict": "keep"
+}

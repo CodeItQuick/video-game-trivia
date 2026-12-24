@@ -1,0 +1,102 @@
+{
+  "questionKey": "3omSXnS/9HIO",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A top 2025 coding agent makes one unaided attempt at each of 20 multi-file features in an existing shop. How much developer time for repair and completion must you plan in addition to review?",
+  "inferredObjective": "The player can turn a realistic success rate for autonomous multi-file feature work into a staffing plan, and does not carry over high scores from small bug-fix tasks.",
+  "givenInformation": [
+    "The year is 2025 and the agent is a leading one.",
+    "There are 20 feature requests for an existing system.",
+    "Requests use everyday words and give no code hints.",
+    "Each feature changes several files.",
+    "The agent works alone with one attempt for each feature.",
+    "A feature must pass its tests and break nothing."
+  ],
+  "explanationOnly": [
+    "The benchmark for feature implementation and its success rates"
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "Leading agents of 2025 completed well under half of multi-file feature tasks in one unaided attempt, so most of the 20 need more work.",
+  "confidence": 0.85,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    {
+      "text": "Agents of 2025 fail more than half of multi-file features with vague requests and one attempt.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "Scores near three quarters came from smaller tasks, mostly bug fixes in one file.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The month in 2025 matters little for the choice.",
+      "kind": "missing",
+      "changesAnswer": false,
+      "resolvedBy": "The month or the release of the agent"
+    }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "Agents often produce a new feature that works and disturb something nearby, so regressions are the main cost.",
+      "assumptions": ["Almost all features themselves are complete"],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Incomplete features are far more common than a few regressions in this kind of work, so the plan is too small.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "A leading agent handles ordinary shop features and stumbles only on the largest ones.",
+      "assumptions": ["The success rate is above 90 percent"],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "No agent of 2025 had such a rate for unaided multi-file features.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "Several files, vague requests, no feedback and a strict pass rule each lower the success rate, and together they put it below half.",
+      "assumptions": ["Results on feature benchmarks transfer to this shop"],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "Each condition in the setup matches the kind of task on which agents of that year mostly failed.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "Leading agents solved about three quarters of the tasks in a well-known 2025 benchmark, so a quarter remains.",
+      "assumptions": ["Those tasks are as hard as multi-file features"],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "Those tasks were mostly small fixes. The setup describes larger work with less guidance.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [
+    {
+      "word": "most likely",
+      "decidedBy": "The expected share of the 20 features that pass their tests and break nothing",
+      "isStated": true,
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "question",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "\"Which time plan for the developers fits the work that the agent will most likely deliver\" puts the forecast inside a clause about a plan, and \"Besides review\" stands far from the word \"time\" that it limits.",
+      "recommendation": "Shorten it to \"In addition to review, what developer time do you plan for the results of the agent?\""
+    }
+  ],
+  "verdict": "keep"
+}

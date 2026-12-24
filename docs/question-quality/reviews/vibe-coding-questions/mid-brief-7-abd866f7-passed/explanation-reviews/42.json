@@ -1,0 +1,15 @@
+{
+  "explanationKey": "igmIvbLXC86w",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "b",
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"usually did not get a reply that helped\" and the finding on unhelpful replies both support the marked cause.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It reads the clue of the setup, the same request in new words in the last chats, and it covers the displayed reasons to leave.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It connects the symptom to the cause: a person rewords a request because the earlier reply did not help.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "\"A person who wants to save time ... has no reason to ask for the same thing three times\" shows that the speed of a search does not fit the chats.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The 17 of 26 and the factor of 11 are the numbers of the claim, with the study named. The sentences on the chats are plain reasoning about this case.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "\"The study used ChatGPT of 2024\" gives the version, and \"a 2024 study\" with 26 participants shows one small source.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "\"When a colleague repeats a request, offer help early\" gives a signal and an action.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The repeated request, the unfinished page and the move to a search engine are in the setup.", "suggestedFix": "" }
+  ]
+}
