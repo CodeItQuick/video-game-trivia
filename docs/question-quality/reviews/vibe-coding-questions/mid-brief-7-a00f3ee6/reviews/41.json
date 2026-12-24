@@ -1,0 +1,120 @@
+{
+  "questionKey": "9lStIOlF2Ij5",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "After an AI coding tool builds a first version of an app, which type of request makes up most of the remaining prompts in a long session, according to studies of real sessions?",
+  "inferredObjective": "The player knows that most of a long AI coding session goes to iteration on generated code, and plans time for that work and not only for the first generation.",
+  "givenInformation": [
+    "The session with the AI coding tool is long.",
+    "The first prompts describe the app, and the tool writes a first version.",
+    "The player wants to reserve time for the kind of request that fills most of the later prompts.",
+    "The answer must agree with studies of real sessions."
+  ],
+  "explanationOnly": [
+    "The names of the studies",
+    "The share of prompts in each category",
+    "The tools and the participants that the studies observed"
+  ],
+  "selectedAnswer": "D",
+  "selectedReason": "After a first version exists, people run it, see what is wrong or not as wanted, and ask for corrections and adjustments. Refinement and debugging of existing code fill most later prompts. Requests for explanations, tests and documentation are a smaller share.",
+  "confidence": 0.8,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    {
+      "text": "A first version of the code exists before the later prompts start.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "Generated first versions usually need many corrections and adjustments.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The studies count a request for a new feature apart from a request to change existing code, or they count it as a change. The text does not say which.",
+      "kind": "missing",
+      "changesAnswer": false,
+      "resolvedBy": "A statement of whether a new feature counts as a change to the existing code"
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The question asks which work the player must plan because the first description was incomplete.",
+      "answer": "B",
+      "removedByText": true,
+      "resolvedBy": "The setup asks for the kind of request that fills most of the later prompts, and the question asks what studies of real sessions show."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "A person who did not write the code must understand it before the person can direct the next step, so questions about the code can fill a long session.",
+      "assumptions": [
+        "The user reads the generated code and wants to learn it."
+      ],
+      "contradictsScenario": false,
+      "standing": "edge-case",
+      "reason": "This fits a learner or a person who takes over unknown code. The scenario is about a person who builds an app, and such a person mostly asks for changes to the result.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "First prompts rarely describe a full app. After the first version works, the user thinks of missing features and asks for them one at a time.",
+      "assumptions": [
+        "The first version works well enough that few corrections are necessary.",
+        "A new feature is counted apart from a change to the existing code."
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Each new feature also brings its own corrections and adjustments, so requests to change or fix code outnumber requests for new features. If a new feature counts as a change, answer D includes it.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "Tests and documentation are usually absent from a first version, and they are easy work to give to a tool.",
+      "assumptions": [
+        "The user works to a production standard and asks for these explicitly."
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "People who build an app through prompts seldom ask for tests and documentation, and a few prompts are sufficient for them.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "The first version is seldom right. The user runs it, reports errors and asks for adjustments, and this loop repeats through the session.",
+      "assumptions": [
+        "The generated code needs repeated correction or adjustment."
+      ],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It describes the usual loop after a first generation, and it stays the best answer whether or not a new feature counts as a change.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [
+    {
+      "word": "most of the later prompts",
+      "decidedBy": "The share of prompts of each kind after the first version",
+      "isStated": true,
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "secondReadWords": [
+    "change or fix the code that exists"
+  ],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "answers",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "Answers B and D overlap. \"Requests to add features that the first prompts left out\" also change \"the code that exists\", so a player stops to ask whether B is a part of D. D stays the best answer in both cases, but the boundary is not clear on the first read.",
+      "recommendation": "Make D exclude new features, for example with \"Requests to correct or adjust what the code already does\"."
+    }
+  ],
+  "verdict": "keep"
+}

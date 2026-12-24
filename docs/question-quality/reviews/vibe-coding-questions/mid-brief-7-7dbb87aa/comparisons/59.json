@@ -1,0 +1,13 @@
+{
+  "questionKey": "boZ13D2zHioG",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "Both objectives turn on the same flaw: the bug changed together with the style, so the comparison does not show the effect of the style. The question asks for the test that separates the two, which applies the written objective. A choice of the comparison that decides is a form of evidence-interpretation, so the type fits.",
+  "flags": [
+    {
+      "kind": "no-knowledge",
+      "explanation": "Answer A is the only answer with \"on the same bug\". Each other answer keeps \"style A on bug 1\" and \"style B on bug 2\", so a player who compares the wording sees the odd one out. General reasoning about a fair test then gives the key, without knowledge of software work.",
+      "suggestedFix": "Change one wrong answer so that it also uses the same bug but keeps a different confound, for example groups that the beginners choose themselves. Then the words \"the same bug\" do not single out the key."
+    }
+  ]
+}

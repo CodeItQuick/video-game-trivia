@@ -1,0 +1,33 @@
+{
+  "questionKey": "Jw49/g1nSKqC",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A colleague dismisses the tendency of a judge to pick the first option as chance. What did a very large set of judge comparisons reveal about that tendency?",
+  "inferredObjective": "The player knows that position bias in LLM judges is a consistent effect and not chance variation.",
+  "givenInformation": ["The judge prefers the first slot.", "A teammate calls the preference random noise.", "About 150,000 judge comparisons were examined."],
+  "explanationOnly": ["The exact count of 150,000 comparisons"],
+  "selectedAnswer": "C",
+  "selectedReason": "Large studies of LLM judges show position bias beyond chance, with a size that depends on the judge and the task.",
+  "confidence": 0.97,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "The judge is a language model that compares two answers.", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" },
+    { "text": "The result for the studied judges also applies to the judge of this team.", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "A small sample of verdicts can lean to one slot by chance, and capable judges show a small lean.", "assumptions": ["The lean disappears in a large sample."], "contradictsScenario": false, "standing": "wrong", "reason": "Position bias stays measurable at a large sample size, where chance variation averages out.", "resolvedBy": "" },
+    { "answer": "B", "argument": "LLM judges also reward long answers, so the first slot can win because it held the longer text.", "assumptions": ["The longer answer was usually placed first."], "contradictsScenario": true, "standing": "wrong", "reason": "Length bias is another effect. The setup describes a preference for a slot, not for a length.", "resolvedBy": "" },
+    { "answer": "C", "argument": "The preference repeats across judges and tasks far more often than chance allows, so the team must swap the order and compare.", "assumptions": ["The order was varied in the comparisons."], "contradictsScenario": false, "standing": "defensible", "reason": "Repeated measurement with swapped order shows a consistent lean, which is the meaning of a systematic bias.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Newer judge models improved, so the bias went away.", "assumptions": ["All judges after some release have no position bias."], "contradictsScenario": true, "standing": "wrong", "reason": "The setup reports a judge that still shows the preference, and position bias is still found in current models.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [],
+  "secondReadWords": ["about it"],
+  "answerShownByForm": "C",
+  "findings": [
+    { "part": "answers", "category": "distractor-quality", "severity": "major", "explanation": "\"It favors the longest\" is about another bias, and \"It vanished in 2024\" conflicts with a judge that shows the preference now. Only \"It is random noise\" is left as a wrong answer to consider, and it repeats the claim that the setup puts in doubt.", "recommendation": "Replace answers B and D with believable claims about position bias, such as an effect that depends only on the length of the prompt or one that occurs only in small models." },
+    { "part": "answers", "category": "guess-resistance", "severity": "major", "explanation": "\"It is random noise\" and \"It is systematic\" are the only opposed pair. The setup presents the first one as the doubtful view of a teammate, so the pair points to C without any knowledge of judges.", "recommendation": "Do not put the claim to refute in the setup, or give each answer a different cause or pattern for the preference." },
+    { "part": "question", "category": "practical-relevance", "severity": "minor", "explanation": "\"What did 150,000 judge comparisons show\" asks for the headline of a study. The team must decide how to measure or correct the lean, and the question does not ask that.", "recommendation": "Ask which check separates chance from a real preference for the first slot." }
+  ],
+  "verdict": "reword"
+}

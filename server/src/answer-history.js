@@ -57,6 +57,17 @@ class InMemoryAnswerHistory {
     }
 
     /**
+    QUIZ-1245. Each answer and each display of all players, for the metrics of the
+    questions. No route reads it, because it names the players.
+    */
+    async everyone() {
+        return {
+            answers: this.#events.map(row => ({ ...row.event, playerId: row.playerId })),
+            displays: this.#displays.map(row => ({ ...row }))
+        };
+    }
+
+    /**
     QUIZ-1249. How often each question was shown, by its key. An answer from
     before the displays were kept is a display too.
     */
@@ -158,6 +169,18 @@ class PostgresAnswerHistory {
             [playerId]
         );
         return rows.map(row => ({ sessionId: row.session_id, questionerType: row.questioner_type, questionKey: row.question_key }));
+    }
+
+    // ponytail: reads both tables whole. Read by quiz when that is too large for one reply.
+    async everyone() {
+        const [answers, displays] = await Promise.all([
+            this.#sql.query(`SELECT player_id, ${COLUMNS} FROM answer_event ORDER BY answered_at, id`),
+            this.#sql.query('SELECT player_id, session_id, questioner_type, question_key FROM question_display')
+        ]);
+        return {
+            answers: answers.map(row => ({ ...eventOf(row), playerId: row.player_id })),
+            displays: displays.map(row => ({ playerId: row.player_id, sessionId: row.session_id, questionerType: row.questioner_type, questionKey: row.question_key }))
+        };
     }
 
     async displayCounts() {

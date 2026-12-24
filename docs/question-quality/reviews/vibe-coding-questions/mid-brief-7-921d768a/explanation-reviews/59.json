@@ -1,0 +1,55 @@
+{
+  "explanationKey": "JTYxbLE1NR2O",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "e",
+  "checks": [
+    {
+      "check": "agrees-with-key",
+      "passes": true,
+      "reason": "\"Each style had its own bug, so the result mixes the effect of the style with the effect of the bug\" supports the marked answer that bug 2 can be easier. The study finding that the task changed reruns more than the style points the same way.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "agrees-with-text",
+      "passes": true,
+      "reason": "The explanation discusses the pairing of style and bug, the random order, the practice, the tone and the words. The setup or the answers show each of these. It names no answer by a letter or a position.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "explains-key",
+      "passes": true,
+      "reason": "It gives the cause: each style appeared on only one bug, so the test cannot separate the style from the bug. This is a reason and not a repetition of the answer.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "answers-distractor",
+      "passes": true,
+      "reason": "The strongest wrong answer is that style B has more words, because length looks like a confounder. \"The tone and the words are parts of a style, so they do not explain the result without it\" tells the player that length is a part of style B and not a rival to it. The practice answer is also refuted by \"The random order spreads the practice over both bugs\".",
+      "suggestedFix": ""
+    },
+    {
+      "check": "separates-inference",
+      "passes": true,
+      "reason": "\"In studies from 2024 and 2025\" marks the one research sentence, and it matches the boundary: the task affected reruns and failures more than the message style did. The advice \"use each style on each bug\" is a separate last sentence with no claim that a study found it.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "states-limits",
+      "passes": true,
+      "reason": "The explanation gives the years 2024 and 2025. It does not say that the participants were students in a first programming course, but the setup is about beginners, and the answer follows from the design of the test for any population. That limit does not change how a player uses the answer.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "states-lesson",
+      "passes": true,
+      "reason": "\"When you compare two styles, use each style on each bug\" is an action that a player can use in a comparison at work.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "adds-no-premise",
+      "passes": true,
+      "reason": "The setup already says that each beginner fixes \"bug 1 with style A and bug 2 with style B, in a random order\". The explanation adds only reasoning and a research finding, and no new fact of the scenario.",
+      "suggestedFix": ""
+    }
+  ]
+}

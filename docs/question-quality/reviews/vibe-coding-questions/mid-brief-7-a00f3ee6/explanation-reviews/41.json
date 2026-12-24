@@ -1,0 +1,15 @@
+{
+  "explanationKey": "x2DTtFISe/WE",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "a",
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"requests to modify and debug the code continued from one turn to the next\" and \"61 percent of the prompts asked for debugging\" both support the marked answer, which is to change or fix the code that exists. No sentence supports a different answer.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The explanation keeps to the displayed scenario: the opening prompts, the later prompts and the reserve for repair. The session counts and the 61 percent are research findings, not parts of the question. It names no answer by a letter or a position.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It gives evidence and not only a repetition: modify and debug requests continued after \"the opening prompts set the task\", and debugging was 61 percent of the prompts in the student study.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "The strongest wrong answer is the request to add features that were left out. The 61 percent for debugging leaves a minority for all other requests, and \"if you plan only new features, you will probably need more prompts than you expect\" speaks directly to a player who picked it. The sentence \"The studies compared this with the building of new features\" does not state the result, but the majority figure already gives the point.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The findings are attributed to \"Researchers\" and \"a 2025 study\". The advice starts with \"So if you plan\" and uses \"probably\", so it reads as the conclusion of the author. The contrast with new features is also in the evidence claim (\"repair, not new features\").", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It gives the small student sample, the platform and the year (\"a 2025 study of 19 students on Replit\"), and the tools and years of the large sample (\"11,579 Cursor and GitHub Copilot sessions from 2025 to 2026\"). The omitted limits, the think-aloud method and the unnamed models, do not change how a player uses the answer.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "\"Reserve prompts for repair\" tells the player what to do, and \"you will probably need more prompts than you expect\" tells the player what to expect.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup already gives the long session, the first prompts that describe the app, the first version and the later prompts. The explanation adds only research findings and advice, and no new fact of the scenario.", "suggestedFix": "" }
+  ]
+}

@@ -1,0 +1,100 @@
+{
+  "questionKey": "kL7sKsFuEbIr",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "A beginner programmer who reads a function that an AI tool wrote.",
+      "inEvidence": "\"Beginning programmers\", studied as \"32 CS1 students\", and \"LLM-generated code\".",
+      "standing": "match",
+      "explanation": "\"A beginner programmer\" is the group that the claim names, and the function from the AI tool is LLM-generated code.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "The beginner lets an AI tool write a function, reads it, and says that they understand it. The function works in a live app.",
+      "inEvidence": "Students read LLM-generated code in 160 task instances. The boundary says \"comprehension of code the builder did not write\".",
+      "standing": "match",
+      "explanation": "\"Lets an AI tool write a function and reads it\" is the comprehension of code that the person did not write. The live app and the planned change are details of the example, and the finding still applies to the read function.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "Whether the beginner knows what the code does.",
+      "inEvidence": "Whether the students \"understood what LLM-generated code does\".",
+      "standing": "match",
+      "explanation": "\"Ask what the code does\" checks the same thing that the study measured. The answer does not say that the question to the beginner improves understanding or prevents defects, which the claim does not measure.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Beginners often misread the code, so their understanding needs a check.",
+      "inEvidence": "Beginners understood the code \"in only 32.5 percent of task instances\".",
+      "standing": "match",
+      "explanation": "Both say that understanding fails in many cases. The low rate supports a check before the change.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The question names no sample or course, and it is about a function that the AI tool wrote.",
+      "inEvidence": "\"32 CS1 students on 160 task instances, 2025\". Comprehension of one's own AI-assisted code belongs to another area.",
+      "standing": "match",
+      "explanation": "The question stays with beginners and with code that the AI tool wrote, so the missing sample size does not change the answer or send the player outside the evidence.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "\"Beginners often misread it\".",
+      "inEvidence": "Understanding in 32.5 percent of task instances, with the grade \"moderate\".",
+      "standing": "match",
+      "explanation": "\"Often\" is a careful word for a failure in about two of three task instances, and it fits a moderate grade.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "observational",
+    "basis": "\"understood what LLM-generated code does in only 32.5 percent of task instances\" and \"32 CS1 students on 160 task instances\": a measured rate, with no assigned conditions named"
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "\"Because beginners often misread it\" gives the reason for the check.",
+      "inEvidence": "A measured rate of understanding, with automation bias among the causes.",
+      "severity": "none",
+      "explanation": "The word \"because\" gives the reason for an action. It does not state what causes the misreading, and it does not predict an effect of the check.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "The player asks this one beginner what the code does.",
+      "inEvidence": "A rate across 32 students and 160 task instances.",
+      "severity": "none",
+      "explanation": "The answer does not say that this beginner misread the function. It uses the group rate as a reason to find out.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "\"Beginners often misread it\".",
+      "inEvidence": "Understanding in only 32.5 percent of task instances.",
+      "severity": "none",
+      "explanation": "\"Often\" states a frequent result as frequent, and not as what always happens.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "No failure is described. The function works.",
+      "inEvidence": "A rate of understanding by people, and not a benchmark of systems.",
+      "severity": "none",
+      "explanation": "The question does not explain why a system failed a task.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "\"A beginner programmer\" and \"an AI tool\".",
+      "inEvidence": "\"Beginning programmers\", studied as CS1 students, and \"LLM-generated code\".",
+      "severity": "none",
+      "explanation": "The question stays with beginners and does not extend the result to professionals. \"An AI tool\" that writes a function agrees with the general \"LLM-generated code\" of the claim.",
+      "suggestedFix": ""
+    }
+  ]
+}

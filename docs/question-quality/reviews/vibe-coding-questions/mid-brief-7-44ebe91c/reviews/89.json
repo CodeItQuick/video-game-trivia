@@ -1,0 +1,133 @@
+{
+  "questionKey": "kL7sKsFuEbIr",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A beginner read a function that an AI tool wrote, says that they understand it, and wants to change it. The function is already in a live app. What do I, as the person who helps the beginner, do before the change starts?",
+  "inferredObjective": "The player knows that a beginner's claim to understand AI-written code is weak evidence, and that an explanation of the code in the beginner's own words checks the claim.",
+  "givenInformation": [
+    "The programmer is a beginner.",
+    "An AI tool wrote the function.",
+    "The beginner read the function.",
+    "The beginner says that they understand the code and will change it now.",
+    "The function works in a live app.",
+    "The action must come before the change."
+  ],
+  "explanationOnly": [
+    "The study or the rate that shows how often beginners misread code that an AI tool wrote.",
+    "The reason that a reader overestimates their own understanding of code that they did not write."
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "The only evidence of understanding is the beginner's own claim. A request to explain the code tests that claim directly, and beginners often misread code that they did not write. A run tests the code and not the reader, comments add text that the beginner can also misread, and no action accepts the claim without a check.",
+  "confidence": 0.93,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    {
+      "text": "The player is a mentor, a reviewer or a colleague who can stop the beginner before the change.",
+      "kind": "prior-knowledge",
+      "changesAnswer": false,
+      "resolvedBy": ""
+    },
+    {
+      "text": "In answer B, the person who is asked is the beginner and not the AI tool.",
+      "kind": "missing",
+      "changesAnswer": false,
+      "resolvedBy": "The name of the person who is asked, in the text of answer B."
+    },
+    {
+      "text": "Beginners often misread code, also when they say that they understand it.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "A wrong change has a cost, because the function is in a live app.",
+      "kind": "stated",
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "Answer B tells the player to ask the AI tool what the code does, as answer C asks the AI tool for comments. B is then an explanation for the beginner and not a check of the beginner.",
+      "answer": "B",
+      "removedByText": false,
+      "resolvedBy": "Answer B names the beginner as the person who explains the code."
+    },
+    {
+      "reading": "The question asks for the first safety step before a change to live code, such as a run that records the present behavior.",
+      "answer": "A",
+      "removedByText": true,
+      "resolvedBy": "The setup puts the weight on the claim \"I understand this code\" and already says that the function works."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "A run before a change is a good habit. It shows the present behavior, and a beginner who sees the output can connect it to the code.",
+      "assumptions": [
+        "A correct result of the function says something about the understanding of the reader."
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "The setup already says that the function works, so a run adds little. A correct result shows that the code is correct, and it does not show that the beginner knows why.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "The claim to understand is the only evidence, and a beginner often misreads code. An explanation in the beginner's own words shows a wrong idea before it reaches a live app, and it costs a few minutes.",
+      "assumptions": [
+        "The beginner is the person who is asked.",
+        "The beginner's claim is not reliable by itself."
+      ],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It is the only answer that tests the understanding on which the change depends, and its reason is true.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "Comments from the AI tool explain the intent of each part, so the beginner has a guide during the change.",
+      "assumptions": [
+        "The comments are correct.",
+        "The beginner reads the comments and understands them."
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Comments can help a reader, but they do not prevent mistakes, and the AI tool can write a wrong comment. The claim of the beginner stays without a check.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "The beginner read the function and states that they understand it. Another check slows a person who did the correct thing.",
+      "assumptions": [
+        "To read each line is the same as to understand the function."
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "A person can read each line and still have a wrong idea of the behavior. The app is live, so a wrong idea has a cost that a short check avoids.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "secondReadWords": [
+    "\"Ask what the code does\" (answer B does not say who is asked)"
+  ],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "answer B",
+      "category": "comprehension",
+      "severity": "major",
+      "explanation": "\"Ask what the code does\" does not say who is asked. Answer C starts with \"Ask the AI tool\", so a player can read B as a question to the AI tool as well. A player reads B twice to see that it is a check of the beginner.",
+      "recommendation": "Name the person in answer B, for example \"Ask the beginner what the code does\"."
+    },
+    {
+      "part": "answers",
+      "category": "distractor-quality",
+      "severity": "minor",
+      "explanation": "A careful reader with no software knowledge finds B. The setup quotes a claim to understand, and B is the only answer that checks the claim. D accepts the claim, and the setup already says that the function works, which weakens A.",
+      "recommendation": "Give answer A a reason that a person with some knowledge believes, one that the words \"The function works\" do not already weaken."
+    }
+  ],
+  "verdict": "reword"
+}

@@ -1,0 +1,55 @@
+{
+  "explanationKey": "yb6K+X853jgI",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "b",
+  "checks": [
+    {
+      "check": "agrees-with-key",
+      "passes": true,
+      "reason": "The first sentence, \"The most common reason of a mixed group is not always the reason of each part of it\", supports the marked answer. The survey result that beginners came \"to learn and to experiment\" points the same way, and no sentence supports another answer.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "agrees-with-text",
+      "passes": true,
+      "reason": "\"Mixed group\" matches \"people at all levels of experience\", and \"beginner programmers\" matches the setup. The 518 accounts are presented as \"A 2025 review\", not as the 500 posts of the team. No answer is named by a letter or a position.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "explains-key",
+      "passes": true,
+      "reason": "It gives the mechanism, that a total for a mixed group can hide the reason of one part, and then a finding that \"the reasons differ by experience\". This is more than a repetition of the answer.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "answers-distractor",
+      "passes": true,
+      "reason": "The strongest wrong answer says that people do not give a true reason in public posts. \"This is true even if each post gives an honest reason\" shows that the weakness stays when the posts are honest, so honesty is not the main problem.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "separates-inference",
+      "passes": true,
+      "reason": "The findings are marked with \"A 2026 survey found\" and \"A 2025 review of 518 first-hand accounts named\", and they match the evidence. The general rule comes before the studies without a claim that a study found it, and the advice starts with \"So\", which marks it as a conclusion.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "states-limits",
+      "passes": true,
+      "reason": "It gives the year of each source, shows that the difference by experience comes from one survey (\"A 2026 survey\"), and says that the review covers 518 first-hand accounts of \"all the writers together\". No other limit in the boundary changes how a player uses the answer.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "states-lesson",
+      "passes": true,
+      "reason": "The last sentence gives a usable action: \"before you write for one group, look at the answers of that group only\".",
+      "suggestedFix": ""
+    },
+    {
+      "check": "adds-no-premise",
+      "passes": true,
+      "reason": "The setup already says that the posts come from \"people at all levels of experience\" and that the course is for \"beginner programmers\". The explanation adds only research findings and a general rule, not a new fact of the scenario.",
+      "suggestedFix": ""
+    }
+  ]
+}

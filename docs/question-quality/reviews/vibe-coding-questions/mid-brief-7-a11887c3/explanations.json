@@ -1,0 +1,28 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "mid.ts",
+  "questions": [
+    {
+      "position": 48,
+      "questionKey": "SYO7CZUF7vEh",
+      "explanationKey": "ARJ4aUdA5okL",
+      "setup": "A 2026 study measured 100 university students. Students with better writing skill or higher computer science achievement got better vibe coding results. A colleague says: \"The computer science part only shows that these students have better cognitive skills in general.\"",
+      "question": "Which comparison tests what the colleague says?",
+      "correctAnswer": "Students with equal cognitive skills and different computer science achievement",
+      "wrongAnswers": {
+        "a": "Students with equal writing skill and different cognitive skills",
+        "b": "Students with equal computer science achievement and different cognitive skills",
+        "e": "Students with equal vibe coding results and different writing skill"
+      },
+      "explanation": "If the colleague is right, computer science achievement makes no difference between students with equal cognitive skills. The study made this comparison with statistics, and computer science achievement still predicted the results. So general cognitive skills do not explain the whole link. The opposite comparison, with equal computer science achievement, shows what cognitive skills add. It does not show what computer science adds. Writing skill also predicted the results, so both skills matter for a builder. The study measured university and college students in one vibe coding environment. It does not say how professionals perform.",
+      "evidence": [
+        {
+          "claimId": "vibe_coding-04",
+          "claim": "Programming knowledge still predicts vibe coding success: both writing skill and computer-science achievement predicted performance, and CS achievement stayed significant after controlling for general cognitive skills",
+          "grade": "moderate",
+          "boundary": "A preregistered 2026 study of 100 tertiary students in a vibe coding environment that mirrors commercial tools. A 2025 case study found that debugging demanded a foundation in programming concepts"
+        }
+      ]
+    }
+  ]
+}

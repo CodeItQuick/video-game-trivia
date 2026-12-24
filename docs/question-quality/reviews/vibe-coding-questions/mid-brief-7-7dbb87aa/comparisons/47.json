@@ -1,0 +1,13 @@
+{
+  "questionKey": "+B85yi7XKkNo",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "Both objectives match the motive to learn and experiment to the group of beginner programmers. The player chooses an opening for a stated audience, so practical-application fits.",
+  "flags": [
+    {
+      "kind": "no-knowledge",
+      "explanation": "The setup names the three groups, \"people who do not code\", \"beginner programmers\" and \"professionals\". The answers name their audience: \"without the need to write code\" fits the first group, \"software that you must deliver\" fits the professionals, and \"Learn how software works\" fits a beginner. A player pairs them without knowledge of the survey.",
+      "suggestedFix": "Remove the words that name an audience from the answers, such as \"without the need to write code\" and \"that you must deliver\", so that each motive is plausible for a beginner programmer."
+    }
+  ]
+}

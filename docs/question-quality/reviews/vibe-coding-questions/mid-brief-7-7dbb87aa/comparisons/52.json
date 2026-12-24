@@ -1,0 +1,13 @@
+{
+  "questionKey": "cYff/wcOg9wC",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "Both objectives say that a benchmark score holds only for the time budget behind it and does not transfer to a much shorter one. The setup shows the result and the player says what it supports, so evidence-interpretation fits.",
+  "flags": [
+    {
+      "kind": "no-knowledge",
+      "explanation": "The setup puts \"up to 19 days\" beside \"one afternoon\", and answer B repeats that contrast: \"the benchmarks allowed much more time\". B is also the only careful answer, \"It is not known\", beside three claims about the chance. General reasoning gives the key.",
+      "suggestedFix": "Give the answers equal strength: ask which further result the manager needs before the score applies to the afternoon, with the time limit as one of four plausible gaps."
+    }
+  ]
+}

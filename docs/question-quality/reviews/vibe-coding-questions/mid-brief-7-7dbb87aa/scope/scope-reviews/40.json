@@ -1,0 +1,100 @@
+{
+  "questionKey": "RmMTfArRnRp+",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "A beginner who asks an AI assistant for help with a bug, and \"studies of beginners\".",
+      "inEvidence": "\"Novices who ask an AI for debugging help\": 52 students with an LLM teaching assistant and 20 introductory students with ChatGPT.",
+      "standing": "match",
+      "explanation": "The beginner in the setup is one example of the novices in the claim, and the setup names \"studies of beginners\" as the source.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "The debugging request holds the code and \"Fix this, please.\", with no description of the problem or of the intended result.",
+      "inEvidence": "\"many debugging queries gave no description of the problem or the intended behavior\", and ChatGPT users \"wrote brief zero-shot prompts\".",
+      "standing": "match",
+      "explanation": "The request is a short debugging query with little context, which is the situation that the studies describe. The code in the request is a scenario detail.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "Which added information \"helps the assistant most to correct the bug\", so the outcome is the success of the correction.",
+      "inEvidence": "What the requests of novices contain and leave out: \"short requests with little context\", \"no description of the problem or the intended behavior\", \"rarely refined them\".",
+      "standing": "different",
+      "explanation": "The claim describes the content of the requests. It gives no result about how well the assistant corrected a bug, with or without the missing information. The missing fact is a comparison of corrections between requests with and without the intended and current results.",
+      "suggestedFix": "Ask what the studies measured: \"What did many of these requests also leave out?\", with the answer \"A description of the problem and of what the code must do\"."
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "The addition of the intended result and the current result improves the correction, and it does so more than the language, the list of changes or the skill level.",
+      "inEvidence": "Novices \"mostly send short requests with little context\". The claim states no effect of the missing context on the answer.",
+      "standing": "different",
+      "explanation": "The question needs an effect and a ranking of four additions. The claim gives a frequency of omission and no effect in any direction.",
+      "suggestedFix": "Replace \"Which addition helps the assistant most to correct the bug?\" with \"What did many of these requests also leave out?\"."
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "A beginner with one bug. The question does not name the model, the year or the course setting.",
+      "inEvidence": "\"GPT-3.5 era\", a 2025 lab study with ChatGPT, and \"Students on course tasks, not builders of whole apps\".",
+      "standing": "match",
+      "explanation": "The setup stays with a beginner and one bug, and one wrong answer names a course topic. It does not move the finding to builders of whole apps, so the limits that are not stated do not change the answer.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "The setup says \"many of their debugging requests\". The question then says flatly that one addition \"helps the assistant most\".",
+      "inEvidence": "Grade \"moderate\" for a claim about how often novices omit context. No evidence for a ranking of additions.",
+      "standing": "wider",
+      "explanation": "\"Many\" in the setup agrees with the claim. \"Helps the assistant most\" is a definite ranking, and the moderate grade does not apply to it because the claim does not compare additions.",
+      "suggestedFix": "Remove \"helps the assistant most\" and ask what the requests in the studies left out."
+    }
+  ],
+  "design": {
+    "kind": "observational",
+    "basis": "\"More than 2,500 queries from 52 students to an LLM teaching assistant over a 2023 semester\" and \"a 2025 lab study of 20 introductory students with ChatGPT\". The words name no assigned conditions."
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The addition of the intended and current results \"helps the assistant most to correct the bug\".",
+      "inEvidence": "An observation of what novices write in their requests, with no measured effect on the correction.",
+      "severity": "material",
+      "explanation": "The question predicts the effect of a change to the request. The claim shows only that many requests lack this information, and the correct answer depends on the effect and on its rank as the largest.",
+      "suggestedFix": "Ask \"What did many of these requests also leave out?\", with the answer \"A description of the problem and of what the code must do\"."
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "One beginner sends one short request, and \"many\" requests of beginners look like it.",
+      "inEvidence": "\"many debugging queries gave no description of the problem or the intended behavior\".",
+      "severity": "none",
+      "explanation": "The beginner is an example, and the setup keeps the group result as \"many of their debugging requests\". It does not predict that each beginner writes this way.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "\"many of their debugging requests look like this one\".",
+      "inEvidence": "\"mostly send short requests with little context\" and \"many debugging queries\".",
+      "severity": "none",
+      "explanation": "The setup keeps the frequency word \"many\" from the claim. The unsupported effect in the question is a problem of cause and not of a frequency that became a certainty.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The question asks for a useful addition to a request and does not explain why a system failed.",
+      "inEvidence": "Student queries and prompts, with no benchmark difference between systems.",
+      "severity": "none",
+      "explanation": "No measured difference across tasks is used to explain one failure.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "A beginner and \"an AI assistant\", with the finding given to \"studies of beginners\".",
+      "inEvidence": "Students with an LLM teaching assistant and with ChatGPT.",
+      "severity": "none",
+      "explanation": "The question keeps the finding with beginners and does not apply it to professionals or to an enterprise product. \"An AI assistant\" is a fair name for the two tools in the studies.",
+      "suggestedFix": ""
+    }
+  ]
+}

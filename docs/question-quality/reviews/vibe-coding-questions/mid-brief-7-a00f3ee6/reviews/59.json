@@ -1,0 +1,147 @@
+{
+  "questionKey": "CPG5BpX54ZRh",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "The same ten beginners fixed bug 1 with style A and then bug 2 with style B, and they were faster the second time. Which follow-up test best isolates the error message style as the cause of the speed difference?",
+  "inferredObjective": "The player sees that the bug and the order changed together with the style, and picks a comparison that holds the bug constant and removes the practice effect.",
+  "givenInformation": [
+    "Two styles of AI error message are compared.",
+    "Ten beginners fixed bug 1 with style A.",
+    "The same beginners then fixed bug 2 with style B.",
+    "They were faster with style B.",
+    "A colleague concludes that style B is better."
+  ],
+  "explanationOnly": [
+    "The names of the two confounds: task difficulty and practice (order) effect.",
+    "A larger sample reduces random error but does not remove a confound.",
+    "Random assignment to the two halves makes the groups comparable."
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "In the first test the style changed together with the bug and with the order. Only A holds the bug constant and lets each person meet one style, so neither an easier bug nor practice explains a difference.",
+  "confidence": 0.96,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    {
+      "text": "The bug and the order changed together with the style in the first test.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "Bugs differ in difficulty, and people get faster with practice.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "Answer A means that one half gets style A and the other half gets style B.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The halves are split at random, so that they have similar skill.",
+      "kind": "missing",
+      "changesAnswer": false,
+      "resolvedBy": "A word in answer A that says that the split is random."
+    },
+    {
+      "text": "The bug in the second test is new to the beginners, not bug 1 or bug 2.",
+      "kind": "missing",
+      "changesAnswer": false,
+      "resolvedBy": "A word in answer A that says that the bug is new."
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The weakness of the first test is its small sample of ten, so the best second test is a larger one.",
+      "answer": "C",
+      "removedByText": true,
+      "resolvedBy": "The setup says that the bug and the order changed with the style, and the question asks about the cause. A larger repeat keeps both confounds."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "Both styles meet the same bug, and no person moves from one style to the other. A difference in time then points to the style and not to the bug or to practice.",
+      "assumptions": [
+        "Each half gets a different style.",
+        "The two halves have similar skill."
+      ],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It is the only answer that separates the style from the bug and from the order. Five people per group is a small sample, but no other answer removes the confounds at all.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "If style B wins again with another model, the result does not depend on one model, which makes it more credible.",
+      "assumptions": [
+        "The model is a likely cause of the difference."
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Style B still comes second and still goes with bug 2, so the repeat gives the same ambiguous result. The setup does not suggest that the model caused the difference.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "Ten people is a small sample, and one or two fast people can move the average. A hundred people make chance an unlikely explanation.",
+      "assumptions": [
+        "Chance is the main other explanation of the difference."
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The same test keeps the different bugs and the fixed order. A larger sample measures the confounded difference more exactly and does not show its cause.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "The beginners used both styles, so they can say which one helped them.",
+      "assumptions": [
+        "Preference follows the real effect on speed."
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Preference is an opinion and not a measure of speed. The beginners also met each style with a different bug, so their opinion has the same confound.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [
+    {
+      "word": "best",
+      "decidedBy": "How well the test isolates the style as the cause of the difference.",
+      "isStated": true,
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "secondReadWords": [
+    "Give half of the beginners each style"
+  ],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "answer A",
+      "category": "comprehension",
+      "severity": "major",
+      "explanation": "\"Give half of the beginners each style\" needs a second read. It can also mean that one half of the beginners gets both styles, which is not a comparison of two groups. The intended meaning is that one half gets style A and the other half gets style B.",
+      "recommendation": "Say that one half gets style A and the other half gets style B, on the same bug."
+    },
+    {
+      "part": "answers",
+      "category": "distractor-quality",
+      "severity": "major",
+      "explanation": "Only answer C attracts a person with some knowledge. Answer D asks for a preference, while the setup is about speed, so this person sees at once that it does not show a cause. Answer B changes the AI model, and nothing in the setup makes the model a suspect.",
+      "recommendation": "Replace answer B or answer D with a test that corrects only one of the two confounds or appears to, for example one that keeps the fixed order of the styles."
+    },
+    {
+      "part": "answer A",
+      "category": "sufficient-information",
+      "severity": "minor",
+      "explanation": "Answer A does not say that the split is random or that the bug is new. The beginners already fixed bug 1 and bug 2, and unequal halves can also cause a difference. The answer stays the best one, but it is weaker than it needs to be.",
+      "recommendation": "Add that the halves are random and that the bug is new."
+    }
+  ],
+  "verdict": "reword"
+}

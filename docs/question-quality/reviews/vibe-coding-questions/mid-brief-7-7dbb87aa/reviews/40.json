@@ -1,0 +1,116 @@
+{
+  "questionKey": "RmMTfArRnRp+",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A beginner gives an AI assistant only the code and the words \"Fix this, please.\" Which one extra piece of information gives the assistant the best chance to correct the bug?",
+  "inferredObjective": "The player knows that a useful debugging request states the expected behavior and the actual behavior, because code alone does not show what the author intended.",
+  "givenInformation": [
+    "A beginner asks an AI assistant for help with a bug.",
+    "The request holds the code.",
+    "The only other content is \"Fix this, please.\"",
+    "The goal of the addition is to correct the bug."
+  ],
+  "explanationOnly": [
+    "Studies of beginners found that many of their debugging requests look like this one."
+  ],
+  "selectedAnswer": "D",
+  "selectedReason": "The request does not say what is wrong. The code shows what the program does, but not what it is meant to do. The expected result and the actual result define the bug, point to its location and give a check for the correction. The assistant can usually read the language from the code, and the other two additions do not define the fault.",
+  "confidence": 0.96,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    {
+      "text": "The request holds the code and does not describe the fault.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "An assistant can usually recognize the programming language from the code.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "Code alone does not reliably show the behavior that its author intended.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The question asks which addition helps the assistant to give an explanation that suits a beginner.",
+      "answer": "B",
+      "removedByText": true,
+      "resolvedBy": "The question says that the purpose is \"to correct the bug\"."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "The failed attempts stop the assistant from a repeat of a correction that does not work, and they rule out some causes.",
+      "assumptions": [
+        "The beginner already tried changes.",
+        "The assistant already knows what the fault is."
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The request does not say what the fault is. A list of failed changes narrows the causes only after the assistant knows the symptom and the intended behavior.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "The skill level and the course topic let the assistant choose a correction and an explanation that the beginner can follow, and the topic hints at the purpose of the code.",
+      "assumptions": [
+        "The fit of the explanation matters more than the correction, or the topic is enough to show the intended behavior."
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The question asks about the correction of the bug. The level changes the style of the reply, and a course topic is a much weaker statement of intent than the expected result.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "Some bugs come from a difference between language versions, and the version lets the assistant avoid syntax or functions that do not exist there.",
+      "assumptions": [
+        "The bug depends on the language version."
+      ],
+      "contradictsScenario": false,
+      "standing": "edge-case",
+      "reason": "The code usually shows its language, and nothing in the scenario suggests a version problem. The version helps most only for that small group of bugs.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "The expected result and the actual result state what the bug is. They let the assistant find the lines that cause the difference and check the correction against the intent.",
+      "assumptions": [
+        "The code alone does not show the intended behavior."
+      ],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "This is the only addition that defines the fault, and the request in the setup lacks that definition.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [
+    {
+      "word": "most",
+      "decidedBy": "How much the addition increases the chance that the assistant corrects the bug.",
+      "isStated": true,
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "setup",
+      "category": "brevity",
+      "severity": "minor",
+      "explanation": "The sentence \"Studies of beginners found that many of their debugging requests look like this one\" gives no fact that the answer needs. It says how common the request is, not what the request lacks.",
+      "recommendation": "Delete the sentence from the setup, and put it in the explanation."
+    }
+  ],
+  "verdict": "keep"
+}

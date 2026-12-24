@@ -1,0 +1,55 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "mid.ts",
+  "seed": "1798111689670",
+  "questions": [
+    {
+      "position": 59,
+      "questionKey": "PQZdAqZUK2/c",
+      "setup": "You compare two styles of AI error message. Twenty beginners each fix bug 1 with style A and bug 2 with style B, in a random order. They need fewer reruns with style B, and a colleague says that style B is better.",
+      "question": "Which other explanation does this test leave open?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The beginners like the tone of style B more"
+        },
+        {
+          "label": "B",
+          "text": "Bug 2 is easier to fix than bug 1"
+        },
+        {
+          "label": "C",
+          "text": "The beginners had more practice before bug 2"
+        },
+        {
+          "label": "D",
+          "text": "Style B has more words than style A"
+        }
+      ]
+    },
+    {
+      "position": 89,
+      "questionKey": "41PDYE5UHufl",
+      "setup": "A beginner programmer lets an AI tool write a function and reads it. The beginner says: \"I understand this code, so I will change it now.\" The function works in a live app.",
+      "question": "What do you do before the beginner changes the function?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Run the function, because a correct result often shows understanding"
+        },
+        {
+          "label": "B",
+          "text": "Ask the beginner what it does, because beginners often misread code"
+        },
+        {
+          "label": "C",
+          "text": "Ask the AI tool for comments, because comments prevent mistakes"
+        },
+        {
+          "label": "D",
+          "text": "Nothing more, because the beginner read each line of it"
+        }
+      ]
+    }
+  ]
+}

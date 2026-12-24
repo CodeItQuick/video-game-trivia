@@ -1,0 +1,13 @@
+{
+  "questionKey": "RmMTfArRnRp+",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "Both objectives say that a short debugging request must state the intended behavior and the observed behavior. The text asks the player to choose that addition for the request \"Fix this, please.\"",
+  "flags": [
+    {
+      "kind": "no-knowledge",
+      "explanation": "The reviewer marked the question as answerable without knowledge. The setup shows that the request holds only the code and \"Fix this, please.\", so it does not say what is wrong. Only answer D, \"The result that the code must give and its result now\", describes the bug. General reasoning about any request for help gives the answer.",
+      "suggestedFix": "Replace the weakest wrong answers, \"The skill level of the beginner and the course topic\" and \"The programming language of the code and its version\", with additions that also describe the bug but omit the intended behavior, such as the function where the beginner thinks that the fault is."
+    }
+  ]
+}

@@ -1,0 +1,127 @@
+{
+  "questionKey": "dz5T62BtUxbG",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "On a clinical language model, did a 2023 study get better results from prompts that people wrote in words or from prompt vectors that training produced?",
+  "inferredObjective": "The player knows that trained soft prompts can beat hand-written prompts on a clinical language task.",
+  "givenInformation": [
+    "Two kinds of prompt are compared: human-written prompts and soft prompts learned as vectors.",
+    "The model is a clinical model.",
+    "A 2023 study made the comparison."
+  ],
+  "explanationOnly": [
+    "The year of the study"
+  ],
+  "selectedAnswer": "D",
+  "selectedReason": "Soft prompts are optimized on task data by gradient descent, so they usually fit a clinical extraction task better than wording that a person picks. Clinical work from 2023 reports this result.",
+  "confidence": 0.87,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    {
+      "text": "Labeled task data was available to train the soft prompts.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The model was large enough, or its weights were also trained, so that the soft prompts worked.",
+      "kind": "missing",
+      "changesAnswer": true,
+      "resolvedBy": "The size of the model and whether its weights were frozen"
+    },
+    {
+      "text": "Better means a higher score on the clinical task.",
+      "kind": "missing",
+      "changesAnswer": false,
+      "resolvedBy": "The task and the metric of the study"
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The weights of a small clinical model stay frozen and only the vectors are trained. In that condition soft prompts can perform badly.",
+      "answer": "A",
+      "removedByText": false,
+      "resolvedBy": "Whether the weights were frozen, and the size of the model"
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "Clinicians know the vocabulary, their prompts need no training data, and soft prompts on a small frozen model are weak.",
+      "assumptions": ["The model is small and frozen, or there is little labeled data."],
+      "contradictsScenario": false,
+      "standing": "edge-case",
+      "reason": "It holds only for a small frozen model or scarce data, and the setup suggests neither.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "Clinical text is difficult, so prompts of each kind can fall short of the quality that care needs.",
+      "assumptions": ["The study used an absolute quality limit."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "The question asks which one worked better, and prompts of both kinds are known to work on clinical extraction tasks.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "If the model already knows the task, the form of the prompt changes little.",
+      "assumptions": ["The model performs at its ceiling with each prompt."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Two different methods do not give identical scores, and training on task data normally gives an advantage.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "Training searches the full vector space against the task loss, and a person can search only a few wordings.",
+      "assumptions": ["Labeled examples exist.", "The model is large enough or is also tuned."],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "The setup says that the vectors are learned, and optimization on the task normally beats manual wording.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [
+    {
+      "word": "better",
+      "decidedBy": "The score on a clinical task, which the text does not name",
+      "isStated": false,
+      "changesAnswer": true,
+      "resolvedBy": "The criterion: task score favors learned prompts, while cost without labeled data or readability favors human-written prompts"
+    }
+  ],
+  "secondReadWords": ["soft prompts learned as vectors"],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "setup",
+      "category": "sufficient-information",
+      "severity": "major",
+      "explanation": "\"on a clinical model\" does not give the task, the model size or whether the weights were frozen. Soft prompts on a small frozen model can lose, so the player must guess the condition.",
+      "recommendation": "State the task, and state that the model is large or that it is tuned together with the prompts."
+    },
+    {
+      "part": "question",
+      "category": "sufficient-information",
+      "severity": "major",
+      "explanation": "\"worked better\" has no criterion. Task score points to learned prompts, but effort without labeled data points to human-written prompts.",
+      "recommendation": "Replace \"worked better\" with the measured result, such as the extraction score."
+    },
+    {
+      "part": "answers",
+      "category": "distractor-quality",
+      "severity": "major",
+      "explanation": "\"Neither worked\" and \"Both identical\" are fillers for a two-way comparison. Only \"Human-written prompts\" attracts a player with some knowledge.",
+      "recommendation": "Replace the two fillers with conditional results, for example that human-written prompts win when labeled data is plentiful."
+    },
+    {
+      "part": "question",
+      "category": "practical-relevance",
+      "severity": "minor",
+      "explanation": "\"Which did a 2023 study find\" asks for a result to recall, and not for the choice that the player makes at work.",
+      "recommendation": "Ask which prompt type to try for the described task."
+    }
+  ],
+  "verdict": "reword"
+}

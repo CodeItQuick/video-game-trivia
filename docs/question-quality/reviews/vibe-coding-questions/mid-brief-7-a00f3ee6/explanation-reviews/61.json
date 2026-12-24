@@ -1,0 +1,15 @@
+{
+  "explanationKey": "QeKJc+C5AdXk",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "a",
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"they submitted the wrong code and asked the tool to repair it\" is the marked answer, and \"also repeated their prompts\" supports it again. No sentence supports a different answer.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The explanation refers to the displayed teacher, the task that the tool cannot solve and the beginners. The 37 students and the 30 beginners are research findings, not parts of the question. It names no answer by letter or position.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "The question asks what studies predict, and the explanation gives the two observations behind the prediction: the 2025 loop of 37 students and the repeated prompts of 30 beginners in 2024.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A player who expects the beginners to find the fault themselves reads that they \"did not debug on their own\" and asked the tool for the repair instead.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The findings carry their year and group (\"In a 2025 study\", \"In 2024, 30 beginners\"). The advice starts with \"If the teacher wants practice in diagnosis\" and is not attributed to a study. The reported findings stay inside the evidence.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "The explanation gives the years, the group sizes (37 and 30), the student or beginner population, the tools and the condition that ChatGPT \"could not solve directly\" the task. The omitted MATLAB study and the note on learning outcomes do not change how a player uses the answer.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns to ask for diagnosis explicitly: \"the lesson must ask for it, for example with the question 'Which line gives the first wrong value?'\"", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup already gives the task that the tool cannot solve, the beginners, the unlimited use of the tool and the aim of the teacher. The explanation adds only research findings and advice.", "suggestedFix": "" }
+  ]
+}

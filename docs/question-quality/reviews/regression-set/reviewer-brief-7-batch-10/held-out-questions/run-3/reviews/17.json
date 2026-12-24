@@ -1,0 +1,33 @@
+{
+  "questionKey": "XYan2c8vg0AA",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "If you only tell a model to look over its code and repair it, with no test output or error text, what result can you count on according to research?",
+  "inferredObjective": "The player knows that self-correction without external feedback is not dependable, so a repair prompt needs tests or error output.",
+  "givenInformation": ["The prompt asks the model to check and fix its code.", "The prompt has no tests.", "The prompt has no error messages."],
+  "explanationOnly": [],
+  "selectedAnswer": "B",
+  "selectedReason": "Research on intrinsic self-correction finds little or no dependable gain when the model has no external signal, and it sometimes breaks correct work.",
+  "confidence": 0.98,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "The model does not run the code or create its own tests.", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" },
+    { "text": "\"The research\" is the body of work on self-correction without external feedback.", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "A crash often has an obvious cause, such as a missing null check, that a second look finds.", "assumptions": ["Each crash is visible in the source."], "contradictsScenario": false, "standing": "wrong", "reason": "Many crashes depend on runtime input, and the prompt supplies no error, so \"every\" is not reachable.", "resolvedBy": "" },
+    { "answer": "B", "argument": "With no outside signal the model judges its code with the same knowledge that produced the mistake, so the outcome varies.", "assumptions": ["No tool gives feedback."], "contradictsScenario": false, "standing": "defensible", "reason": "The setup removes tests and errors, which are the signals that make repair dependable.", "resolvedBy": "" },
+    { "answer": "C", "argument": "The prompt gives a direct order to fix any mistakes, and a strong model follows orders.", "assumptions": ["The model can detect each mistake."], "contradictsScenario": false, "standing": "wrong", "reason": "To follow the order the model must first find each mistake, and no method guarantees that.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Recent models do catch many slips on a second pass, so a majority seems reasonable.", "assumptions": ["Most mistakes are surface slips."], "contradictsScenario": false, "standing": "wrong", "reason": "Published results without feedback show small and unstable gains, not a dependable majority of repairs.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "secondReadWords": ["Every crash", "reliably achieves ... Nothing reliable"],
+  "answerShownByForm": "B",
+  "findings": [
+    { "part": "answers", "category": "distractor-quality", "severity": "major", "explanation": "\"Every crash\" and \"All fixes\" promise perfection from a prompt with no evidence, so a person with some knowledge drops them at once. Only \"Most fixes\" stays believable.", "recommendation": "Replace answers A and C with limited claims that a developer can believe, such as repair of syntax slips but not of logic errors." },
+    { "part": "answer B", "category": "guess-resistance", "severity": "major", "explanation": "\"Nothing reliable\" repeats the word \"reliably\" from the question, and it is the only negative answer beside \"Every\", \"All\" and \"Most\". The form shows it.", "recommendation": "Write the answer as a concrete outcome, such as a mix of repairs and new mistakes, and do not repeat the word of the question." },
+    { "part": "answers", "category": "comprehension", "severity": "major", "explanation": "\"Every crash\" does not complete \"What does this reliably achieve\". A prompt does not achieve a crash, so the player reads it again to find the meaning that it repairs each crash.", "recommendation": "Write each answer as a complete result, for example that it repairs each crash." }
+  ],
+  "verdict": "reword"
+}

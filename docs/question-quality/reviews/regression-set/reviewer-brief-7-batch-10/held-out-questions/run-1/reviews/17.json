@@ -1,0 +1,96 @@
+{
+  "questionKey": "XYan2c8vg0AA",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "If you only tell a model to check and repair its own code, with no test results or error messages, what can you count on according to research?",
+  "inferredObjective": "The player knows that self-correction without external feedback is not dependable, and that tests or errors are what make repair work.",
+  "givenInformation": [
+    "The prompt asks the model to check its code and fix mistakes.",
+    "The prompt includes no tests and no errors."
+  ],
+  "explanationOnly": [],
+  "selectedAnswer": "B",
+  "selectedReason": "Studies of intrinsic self-correction find little or no gain, and sometimes a loss, when the model gets no outside signal about what is wrong.",
+  "confidence": 0.97,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    {
+      "text": "The model does not run the code itself to get feedback.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "No tests or errors reach the model.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "Crashes come from visible faults such as a null access, which a second look at the code can find.",
+      "assumptions": ["Each crash is visible in the source text."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Many crashes depend on input and state, and the model has no error output to show them.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "Without a signal from outside, the model repeats the reasoning that made the mistake, and it can also break correct code.",
+      "assumptions": ["The model has no tool that runs the code."],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "Research on self-correction without feedback does not show a dependable gain.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "The prompt asks the model to fix any mistakes, and a strong model can do a complete review.",
+      "assumptions": ["The model finds each of its own mistakes."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "No review method finds all defects, and this one has no feedback.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "Current models often notice typical slips on a second pass, so a large part of the simple mistakes disappears.",
+      "assumptions": ["Most mistakes are simple slips."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "The gain without outside feedback is small and unstable, so a majority of fixes is not a reliable result.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "secondReadWords": ["Every crash"],
+  "answerShownByForm": "B",
+  "findings": [
+    {
+      "part": "answers",
+      "category": "distractor-quality",
+      "severity": "major",
+      "explanation": "\"Every crash\" and \"All fixes\" promise a perfect result that no person with some knowledge believes. Only \"Most fixes\" is a credible wrong answer.",
+      "recommendation": "Replace the two absolute answers with partial results, for example that it reliably fixes syntax errors but not logic errors."
+    },
+    {
+      "part": "answer B",
+      "category": "guess-resistance",
+      "severity": "major",
+      "explanation": "\"Nothing reliable\" repeats the word \"reliably\" from the question, and it is the only negative answer beside \"Every\", \"All\" and \"Most\". The form shows it.",
+      "recommendation": "Write the answer as a concrete result, such as little or no gain in correct code, and remove \"reliable\"."
+    },
+    {
+      "part": "answer A",
+      "category": "comprehension",
+      "severity": "major",
+      "explanation": "The question asks what the prompt \"achieves\", and \"Every crash\" then says that it achieves crashes. The player must read it twice to supply a missing verb such as \"fixes\".",
+      "recommendation": "Give each answer a verb, for example \"It fixes the crashes\"."
+    }
+  ],
+  "verdict": "reword"
+}

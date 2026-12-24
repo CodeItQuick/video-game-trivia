@@ -1,0 +1,20 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "mid.ts",
+  "rubricVersion": "rubric-1",
+  "promptVersion": "reviewer-brief-7",
+  "verdicts": [
+    {
+      "position": 40,
+      "questionKey": "0MOLyQghRJ+t",
+      "score": 94,
+      "verdict": "keep",
+      "why": "The score is 94 of 100, and that gives keep. The blind reviewer said reword.",
+      "critical": [],
+      "improvements": [
+        "Distractor quality: major: answers: The setup names the two absent items: \"neither the problem nor the behavior that the student wants\". After that sentence, \"I tried two changes already\", \"This is Python 3.12\" and \"Think about each step first\" each state no problem and no wanted behavior, and a person with some knowledge sees this at once. Fewer than two wrong answers stay plausible, so the player only matches the answer to the words of the setup."
+      ],
+      "notReviewed": []
+    }
+  ]
+}

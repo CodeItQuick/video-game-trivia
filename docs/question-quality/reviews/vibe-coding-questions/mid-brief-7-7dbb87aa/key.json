@@ -1,0 +1,497 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "mid.ts",
+  "seed": "1798110733456",
+  "questions": [
+    {
+      "position": 8,
+      "questionKey": "0hG8kL3qPff7",
+      "slots": {
+        "A": "b",
+        "B": "a",
+        "C": "e",
+        "D": "c"
+      },
+      "correct": "D",
+      "tags": [
+        "Iteration & Repair",
+        "Error Explanations"
+      ],
+      "intent": {
+        "learningObjective": "Predict that plain-language error explanations feel clearer to novices without a reliable gain in repair speed.",
+        "assessmentType": "prediction",
+        "intendedAudience": "a developer with some experience of AI tools",
+        "requiredKnowledge": [
+          "what a compiler message is"
+        ],
+        "essentialContext": [
+          "the students are beginners",
+          "the explanations come from GPT-4",
+          "the teacher tracks both clarity and speed"
+        ],
+        "misconceptionTested": "an explanation that feels clearer also makes the fix faster",
+        "evidenceClaimIds": [
+          "vibe_coding-27"
+        ],
+        "distractors": [
+          {
+            "optionId": "a",
+            "misconception": "A clearer explanation of an error leads to a much faster fix.",
+            "whyPlausible": "A person who understands an error does seem ready to fix it.",
+            "whyIncorrect": "The GPT-4 explanations gave faster fixes in only one of six tasks.",
+            "evidenceClaimId": "vibe_coding-28"
+          },
+          {
+            "optionId": "b",
+            "misconception": "The explanations help the work, although the students do not notice it.",
+            "whyPlausible": "People do sometimes misjudge what helps them.",
+            "whyIncorrect": "The studies found the opposite: the students noticed a gain that the measured speed did not show.",
+            "isInvented": true
+          },
+          {
+            "optionId": "e",
+            "misconception": "Explanations from a model change nothing for a beginner.",
+            "whyPlausible": "A person who distrusts AI help expects no effect at all.",
+            "whyIncorrect": "The students in the studies did find the errors clearer.",
+            "isInvented": true
+          }
+        ]
+      }
+    },
+    {
+      "position": 40,
+      "questionKey": "RmMTfArRnRp+",
+      "slots": {
+        "A": "b",
+        "B": "e",
+        "C": "a",
+        "D": "c"
+      },
+      "correct": "D",
+      "tags": [
+        "Iteration & Repair",
+        "Missing Context"
+      ],
+      "intent": {
+        "learningObjective": "Choose the missing information that a short debugging request needs: the intended behavior and the observed problem.",
+        "assessmentType": "practical-application",
+        "intendedAudience": "a developer with some experience of AI tools",
+        "requiredKnowledge": [
+          "what a prompt to an AI assistant is"
+        ],
+        "essentialContext": [
+          "the request holds only the code and a short instruction"
+        ],
+        "misconceptionTested": "any extra background helps the assistant as much as the goal and the fault",
+        "evidenceClaimIds": [
+          "vibe_coding-82"
+        ],
+        "distractors": [
+          {
+            "optionId": "a",
+            "misconception": "The language version is the fact that the assistant lacks.",
+            "whyPlausible": "Some bugs do come from a difference between two versions.",
+            "whyIncorrect": "The code usually shows its language, and the version does not say what the code must do.",
+            "isInvented": true
+          },
+          {
+            "optionId": "b",
+            "misconception": "A list of earlier attempts is enough to find the bug.",
+            "whyPlausible": "The list stops the assistant from a repetition of a failed fix.",
+            "whyIncorrect": "The assistant still does not know which result is correct.",
+            "isInvented": true
+          },
+          {
+            "optionId": "e",
+            "misconception": "Background on the beginner helps to find the bug.",
+            "whyPlausible": "It does help the assistant to choose simple words.",
+            "whyIncorrect": "It changes the style of the answer, and it says nothing about the fault.",
+            "isInvented": true
+          }
+        ]
+      }
+    },
+    {
+      "position": 47,
+      "questionKey": "+B85yi7XKkNo",
+      "slots": {
+        "A": "a",
+        "B": "c",
+        "C": "e",
+        "D": "b"
+      },
+      "correct": "B",
+      "tags": [
+        "Builders & Skills",
+        "Novice Motives"
+      ],
+      "intent": {
+        "learningObjective": "Match the main motive for vibe coding to the group of beginner programmers.",
+        "assessmentType": "practical-application",
+        "intendedAudience": "a developer with some experience of AI tools",
+        "requiredKnowledge": [
+          "that vibe coding means to build software from prompts"
+        ],
+        "essentialContext": [
+          "there are three groups",
+          "each opening uses the main reason of its group"
+        ],
+        "misconceptionTested": "each group vibe codes because it cannot write code",
+        "evidenceClaimIds": [
+          "vibe_coding-03"
+        ],
+        "distractors": [
+          {
+            "optionId": "a",
+            "misconception": "Beginners come because they do not want to write code.",
+            "whyPlausible": "This is a true reason for people who do not code.",
+            "whyIncorrect": "The survey connects this reason to people who do not code, and beginners named learning.",
+            "isInvented": true
+          },
+          {
+            "optionId": "b",
+            "misconception": "Beginners come to finish work faster.",
+            "whyPlausible": "Speed at work is a common promise of AI tools.",
+            "whyIncorrect": "The survey connects use at work to the professionals.",
+            "isInvented": true
+          },
+          {
+            "optionId": "e",
+            "misconception": "Beginners come to earn money from an app.",
+            "whyPlausible": "Stories about apps that one person sells are common.",
+            "whyIncorrect": "The survey found that beginners come to learn and to experiment.",
+            "isInvented": true
+          }
+        ]
+      }
+    },
+    {
+      "position": 48,
+      "questionKey": "UQZVcmu2N/Rj",
+      "slots": {
+        "A": "e",
+        "B": "a",
+        "C": "b",
+        "D": "c"
+      },
+      "correct": "D",
+      "tags": [
+        "Builders & Skills",
+        "Writing Skill"
+      ],
+      "intent": {
+        "learningObjective": "Choose both writing skill and computer science achievement as predictors of vibe coding performance.",
+        "assessmentType": "practical-application",
+        "intendedAudience": "a developer with some experience of AI tools",
+        "requiredKnowledge": [
+          "that vibe coding means to build software from prompts"
+        ],
+        "essentialContext": [
+          "the school has both scores",
+          "the school uses each score that predicts performance"
+        ],
+        "misconceptionTested": "vibe coding needs only good writing, because the AI writes the code",
+        "evidenceClaimIds": [
+          "vibe_coding-04"
+        ],
+        "distractors": [
+          {
+            "optionId": "a",
+            "misconception": "Vibe coding needs only good writing.",
+            "whyPlausible": "The builder works with prompts, and a prompt is text.",
+            "whyIncorrect": "The computer science score also predicted performance.",
+            "isInvented": true
+          },
+          {
+            "optionId": "b",
+            "misconception": "Vibe coding needs only programming knowledge.",
+            "whyPlausible": "The result is a program, and a programmer can judge it.",
+            "whyIncorrect": "The writing score also predicted performance.",
+            "isInvented": true
+          },
+          {
+            "optionId": "e",
+            "misconception": "The AI makes the skills of the builder unimportant.",
+            "whyPlausible": "The AI writes all of the code.",
+            "whyIncorrect": "Both scores predicted how well the students did.",
+            "isInvented": true
+          }
+        ]
+      }
+    },
+    {
+      "position": 52,
+      "questionKey": "cYff/wcOg9wC",
+      "slots": {
+        "A": "e",
+        "B": "c",
+        "C": "b",
+        "D": "a"
+      },
+      "correct": "B",
+      "tags": [
+        "Whole-App Generation",
+        "Attempt Budgets"
+      ],
+      "intent": {
+        "learningObjective": "Interpret a benchmark score as valid only for the time budget behind it.",
+        "assessmentType": "evidence-interpretation",
+        "intendedAudience": "a developer with some experience of AI tools",
+        "requiredKnowledge": [
+          "what a benchmark for AI agents is"
+        ],
+        "essentialContext": [
+          "the attempts could run for up to 19 days",
+          "the manager gives one afternoon",
+          "the specification is precise in both cases"
+        ],
+        "misconceptionTested": "a benchmark score of an agent also holds for a much shorter run",
+        "evidenceClaimIds": [
+          "vibe_coding-63"
+        ],
+        "distractors": [
+          {
+            "optionId": "a",
+            "misconception": "A precise specification is enough to get the benchmark result.",
+            "whyPlausible": "The specification was important in the benchmarks.",
+            "whyIncorrect": "The benchmarks also gave the agents much more time.",
+            "isInvented": true
+          },
+          {
+            "optionId": "b",
+            "misconception": "A large program always needs the longest run time.",
+            "whyPlausible": "19 days is far longer than an afternoon.",
+            "whyIncorrect": "19 days was the upper end, and not the time that each attempt needs.",
+            "isInvented": true
+          },
+          {
+            "optionId": "e",
+            "misconception": "A newer agent does better in all conditions.",
+            "whyPlausible": "Newer agents often do get better scores.",
+            "whyIncorrect": "The benchmarks did not measure the newer agent or the short run.",
+            "isInvented": true
+          }
+        ]
+      }
+    },
+    {
+      "position": 56,
+      "questionKey": "Z6ZrQFP6hhwA",
+      "slots": {
+        "A": "b",
+        "B": "c",
+        "C": "a",
+        "D": "e"
+      },
+      "correct": "B",
+      "tags": [
+        "Checking Unread Code",
+        "Semantic Barriers"
+      ],
+      "intent": {
+        "learningObjective": "Diagnose a page that passes an automated accessibility check and fails a screen reader user as a fault of meaning.",
+        "assessmentType": "diagnosis",
+        "intendedAudience": "a developer with some experience of AI tools",
+        "requiredKnowledge": [
+          "that images on a web page can have text descriptions"
+        ],
+        "essentialContext": [
+          "the automated checker reports no faults",
+          "the checker tests the code against rules",
+          "the customer cannot tell what the images show"
+        ],
+        "misconceptionTested": "a page that passes the checker has a fault only when something is absent",
+        "evidenceClaimIds": [
+          "vibe_coding-73"
+        ],
+        "distractors": [
+          {
+            "optionId": "a",
+            "misconception": "The model left the descriptions out.",
+            "whyPlausible": "Absent descriptions are a common accessibility fault.",
+            "whyIncorrect": "A checker that tests the code against rules reports an image with no description.",
+            "isInvented": true
+          },
+          {
+            "optionId": "b",
+            "misconception": "The order of the page confuses the customer.",
+            "whyPlausible": "A bad reading order is a real fault that checkers can miss.",
+            "whyIncorrect": "The customer cannot tell what the images show, and the order does not change that.",
+            "isInvented": true
+          },
+          {
+            "optionId": "e",
+            "misconception": "The screen reader must be able to read the image itself.",
+            "whyPlausible": "Some programs do not open each type of image.",
+            "whyIncorrect": "The screen reader reads the description from the code, and not the image.",
+            "isInvented": true
+          }
+        ]
+      }
+    },
+    {
+      "position": 59,
+      "questionKey": "boZ13D2zHioG",
+      "slots": {
+        "A": "c",
+        "B": "e",
+        "C": "a",
+        "D": "b"
+      },
+      "correct": "A",
+      "tags": [
+        "Iteration & Repair",
+        "Task Effect"
+      ],
+      "intent": {
+        "learningObjective": "Interpret a comparison of two error message styles as unclear when each style met a different bug.",
+        "assessmentType": "evidence-interpretation",
+        "intendedAudience": "a developer with some experience of AI tools",
+        "requiredKnowledge": [
+          "what it means to compare two groups"
+        ],
+        "essentialContext": [
+          "each style was used on a different bug",
+          "the same beginners did both"
+        ],
+        "misconceptionTested": "more participants repair a comparison that changes two things at one time",
+        "evidenceClaimIds": [
+          "vibe_coding-83"
+        ],
+        "distractors": [
+          {
+            "optionId": "a",
+            "misconception": "A larger group makes the conclusion correct.",
+            "whyPlausible": "A larger group does make a measured number more certain.",
+            "whyIncorrect": "Each style still meets a different bug, so the cause stays unknown.",
+            "isInvented": true
+          },
+          {
+            "optionId": "b",
+            "misconception": "The order of the two steps is the only problem.",
+            "whyPlausible": "Practice from the first bug can make the second fix faster.",
+            "whyIncorrect": "A new order removes this effect, but each style still has its own bug.",
+            "isInvented": true
+          },
+          {
+            "optionId": "e",
+            "misconception": "Random groups repair each comparison.",
+            "whyPlausible": "Random groups do remove differences between people.",
+            "whyIncorrect": "The two groups still fix different bugs.",
+            "isInvented": true
+          }
+        ]
+      }
+    },
+    {
+      "position": 89,
+      "questionKey": "qzNRWrMk0zJj",
+      "slots": {
+        "A": "b",
+        "B": "c",
+        "C": "a",
+        "D": "e"
+      },
+      "correct": "B",
+      "tags": [
+        "Checking Unread Code",
+        "Reading Generated Code"
+      ],
+      "intent": {
+        "learningObjective": "Choose a check that tests if a beginner understands generated code, and not only the confidence of the beginner.",
+        "assessmentType": "practical-application",
+        "intendedAudience": "a developer with some experience of AI tools",
+        "requiredKnowledge": [
+          "what a function returns"
+        ],
+        "essentialContext": [
+          "the beginner read the code and did not write it",
+          "beginners often misunderstand such code"
+        ],
+        "misconceptionTested": "a person who is sure of the meaning of code understands it",
+        "evidenceClaimIds": [
+          "vibe_coding-22"
+        ],
+        "distractors": [
+          {
+            "optionId": "a",
+            "misconception": "A person knows if they understand code.",
+            "whyPlausible": "It is normal to trust what a person says about their own knowledge.",
+            "whyIncorrect": "Beginners were wrong about such code in most cases, and too much trust in the tool was one cause.",
+            "isInvented": true
+          },
+          {
+            "optionId": "b",
+            "misconception": "A person who knows the purpose of a function understands it.",
+            "whyPlausible": "A summary is a common check of understanding.",
+            "whyIncorrect": "The name of the function already gives the purpose.",
+            "isInvented": true
+          },
+          {
+            "optionId": "e",
+            "misconception": "Familiar code is code that the reader understands.",
+            "whyPlausible": "A person who knows the parts has an advantage.",
+            "whyIncorrect": "The beginner can know each part and still not know the result.",
+            "isInvented": true
+          }
+        ]
+      }
+    },
+    {
+      "position": 92,
+      "questionKey": "ljgqOhs2EX3t",
+      "slots": {
+        "A": "a",
+        "B": "e",
+        "C": "b",
+        "D": "c"
+      },
+      "correct": "D",
+      "tags": [
+        "Checking Unread Code",
+        "Silent Defects"
+      ],
+      "intent": {
+        "learningObjective": "Choose an independent review of results and privacy to find silent faults that tests, users and crash logs miss.",
+        "assessmentType": "practical-application",
+        "intendedAudience": "a developer with some experience of AI tools",
+        "requiredKnowledge": [
+          "what an automated test is"
+        ],
+        "essentialContext": [
+          "the tests pass",
+          "the users like the app",
+          "the app never crashed",
+          "the app will hold patient data"
+        ],
+        "misconceptionTested": "an app that passes its tests and pleases its users is correct",
+        "evidenceClaimIds": [
+          "vibe_coding-19"
+        ],
+        "distractors": [
+          {
+            "optionId": "a",
+            "misconception": "A new server is where the serious faults appear.",
+            "whyPlausible": "A different server can cause new failures.",
+            "whyIncorrect": "The faults that remain are wrong results and privacy faults, and the server does not show them.",
+            "isInvented": true
+          },
+          {
+            "optionId": "b",
+            "misconception": "Serious faults show themselves as crashes.",
+            "whyPlausible": "Crashes are easy to see and to count.",
+            "whyIncorrect": "The serious faults of such apps are often wrong results with no crash.",
+            "evidenceClaimId": "vibe_coding-20"
+          },
+          {
+            "optionId": "e",
+            "misconception": "Users notice serious faults.",
+            "whyPlausible": "Users do find screens that are hard to use.",
+            "whyIncorrect": "A survey on ease of use does not check if the answers or the privacy are correct.",
+            "isInvented": true
+          }
+        ]
+      }
+    }
+  ]
+}

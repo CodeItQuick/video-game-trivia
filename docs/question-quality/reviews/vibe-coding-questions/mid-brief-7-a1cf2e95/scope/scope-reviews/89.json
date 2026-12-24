@@ -1,0 +1,100 @@
+{
+  "questionKey": "x8bhyFehfSSJ",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "A beginner who reads a function that an AI tool wrote.",
+      "inEvidence": "Beginning programmers, 32 CS1 students, who read LLM-generated code.",
+      "standing": "match",
+      "explanation": "\"A beginner\" is one case of \"Beginning programmers\", and a function from an AI tool is LLM-generated code.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "The beginner did not write the function, reads it, and says that they understand it.",
+      "inEvidence": "The boundary says \"comprehension of code the builder did not write\", on 160 task instances.",
+      "standing": "match",
+      "explanation": "The setup describes a beginner who must understand code that an AI tool wrote, which is the situation that was studied. The spoken claim of understanding is a scenario detail.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "Which request best shows whether the beginner understands the function. The answer is to ask for the return value for two equal prices.",
+      "inEvidence": "How often beginners understood what the code does: \"only 32.5 percent of task instances\".",
+      "standing": "different",
+      "explanation": "The finding measures how often understanding occurs. It does not compare ways to test understanding. It supports the doubt about \"I understand how this code works\", but it does not support a question about a specific input over a run, a one-sentence purpose or a pointer to the sort line. The missing fact is which of these requests separates beginners who understand the code from beginners who do not.",
+      "suggestedFix": "Ask how far to trust the beginner's statement, with the correct answer that beginners often do not understand what AI-written code does, so check it first. As an alternative, add a claim that compares ways to test code comprehension."
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "A beginner can say that they understand AI-written code when they do not, so a check is necessary.",
+      "inEvidence": "Beginners understood the code in a minority of task instances, \"with automation bias among the causes\".",
+      "standing": "match",
+      "explanation": "Both point the same way: understanding of AI-written code by a beginner is not a safe assumption. The question states no opposite effect.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "One beginner and one small function that the beginner did not write.",
+      "inEvidence": "32 CS1 students, 160 task instances, 2025. Comprehension of one's own AI-assisted code is outside this claim.",
+      "standing": "match",
+      "explanation": "The question stays with a beginner and with code that \"an AI tool\" wrote, so it does not lead a player past the stated limits on people or on code ownership.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "One request \"best shows\" whether the beginner understands the function.",
+      "inEvidence": "A moderate grade for a comprehension rate, with no ranking of ways to check comprehension.",
+      "standing": "wider",
+      "explanation": "The word \"best\" ranks four requests. The claim and the boundary give no result that ranks them, so the question sounds more sure than the evidence permits.",
+      "suggestedFix": "Remove the ranking word \"best\" and ask about the need to check the beginner's understanding, or add a claim that ranks the checks."
+    }
+  ],
+  "design": {
+    "kind": "observational",
+    "basis": "\"understood what LLM-generated code does in only 32.5 percent of task instances\" and \"32 CS1 students on 160 task instances\". The words give a measured rate and name no assigned conditions."
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The question asks which request shows understanding. It names no cause of a lack of understanding.",
+      "inEvidence": "A measured comprehension rate, with automation bias named among the causes.",
+      "severity": "none",
+      "explanation": "The setup, the question and the correct answer contain no \"because\" and predict no effect of a change.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "\"You want to know if that is true\" leaves open whether this beginner understands the function.",
+      "inEvidence": "A rate across 160 task instances from 32 students.",
+      "severity": "none",
+      "explanation": "The question does not say that this beginner fails to understand. It asks for a check of the one person.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "The beginner's statement can be true or false.",
+      "inEvidence": "Beginners understood the code in 32.5 percent of task instances.",
+      "severity": "none",
+      "explanation": "The words \"if that is true\" keep both results possible, so a frequent result is not stated as one that always happens.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The question describes no failure and gives no reason for one.",
+      "inEvidence": "A comprehension rate of people, not a benchmark difference between systems.",
+      "severity": "none",
+      "explanation": "No measured difference across tasks is used to explain why one system failed one task.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "\"A beginner\" and \"an AI tool\".",
+      "inEvidence": "CS1 students and LLM-generated code.",
+      "severity": "none",
+      "explanation": "The question stays with beginners and does not extend the finding to professionals, to all tools or to an enterprise product.",
+      "suggestedFix": ""
+    }
+  ]
+}

@@ -1,0 +1,100 @@
+{
+  "questionKey": "hAqnpkxy41de",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Ten beginners fix bugs with AI error messages in two styles.",
+      "inEvidence": "CS1 students, 106 with GPT-4 in 2024 and 80 with GPT-4o in 2025, on debugging tasks.",
+      "standing": "match",
+      "explanation": "\"Beginners\" are the novices of the claim, and AI error messages are the artifact that the two studies compared.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "The same beginners use style A on bug 1 and style B on bug 2, so the style and the bug change together. The better test keeps the bug the same and splits the beginners at random.",
+      "inEvidence": "Within-subjects studies of message styles on six debugging tasks each, in which \"the task itself affected reruns and failures more than the message style did\".",
+      "standing": "match",
+      "explanation": "The scenario is a small case of the studied situation: novices, two message styles and more than one debugging task. The task effect in the boundary is the reason to keep the bug the same. The claim does not say that a random split separates the effect of the style from the effect of the people. That fact is general test logic, and it is not a finding that the question attributes to the research.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The beginners are \"faster\" on bug 2, and the player learns that the bug can explain the difference in speed.",
+      "inEvidence": "The style result is about the speed of repair (\"speeds novice repair\"). The task result is about \"reruns and failures\".",
+      "standing": "wider",
+      "explanation": "The correct answer rests on the effect of the task, and the boundary reports that effect for reruns and failures only. It does not say that the task also changed the repair time. The question extends the task effect to speed.",
+      "suggestedFix": "In the setup, replace \"and they are faster\" with \"and they need fewer reruns\"."
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "The bug, and not only the style, can cause the difference between the two results.",
+      "inEvidence": "\"The task itself affected reruns and failures more than the message style did.\"",
+      "standing": "match",
+      "explanation": "In both, the task influences the result of the debugging work and can hide or imitate an effect of the style.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The question does not say which style is better. It asks for a test that separates the style from the bug.",
+      "inEvidence": "The boundary limits the finding to CS1 students, six tasks for each study and two models, and it names the strong effect of the task.",
+      "standing": "match",
+      "explanation": "The limit that changes the answer is the effect of the task, and the correct answer uses it with \"on the same bug\". The other limits do not change the choice of the test. The evidence supports none of the wrong answers, because each one still gives a different bug to each style.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "\"Which second test best shows whether the style caused the difference?\"",
+      "inEvidence": "Moderate grade, from two within-subjects studies.",
+      "standing": "match",
+      "explanation": "The question compares four tests and asks for the best one. It leaves open if the style has an effect, so it does not sound more sure than a moderate grade permits.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "experimental",
+    "basis": "\"Two within-subjects studies of CS1 students on six debugging tasks each\", which compared handwritten expert explanations with GPT-4 and tuned GPT-4o with baseline GPT-4o"
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The question asks which test shows \"whether the style caused the difference\". It does not state that the style or the bug was the cause.",
+      "inEvidence": "The studies are experimental, and the boundary says that the task \"affected\" reruns and failures.",
+      "severity": "none",
+      "explanation": "The cause is the open point that the test must settle, and the design of the studies supports causal words.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "Ten beginners had a faster result, and the question asks for a better test of groups.",
+      "inEvidence": "Results for groups of 106 and 80 students.",
+      "severity": "none",
+      "explanation": "The question predicts no result for one person or one team. The correct answer compares two groups.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "\"Which second test best shows\" compares the tests and states no result as certain.",
+      "inEvidence": "The task affected reruns and failures more than the message style did.",
+      "severity": "none",
+      "explanation": "The question does not say that a different bug always changes the result.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The question does not say why the beginners were faster on bug 2.",
+      "inEvidence": "The studies compared message styles with students. They are not a benchmark of systems.",
+      "severity": "none",
+      "explanation": "The question asks for a test that can find the cause, and it does not use a measured difference to explain one failure.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "Beginners and two unnamed styles of AI error message.",
+      "inEvidence": "CS1 students with GPT-4 and GPT-4o.",
+      "severity": "none",
+      "explanation": "The question stays with beginners and does not extend a result to professionals or to all tools. It makes no statement about which style is better.",
+      "suggestedFix": ""
+    }
+  ]
+}

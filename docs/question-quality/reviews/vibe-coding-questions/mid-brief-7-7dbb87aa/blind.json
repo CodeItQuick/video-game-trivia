@@ -1,0 +1,223 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "mid.ts",
+  "seed": "1798110733456",
+  "questions": [
+    {
+      "position": 8,
+      "questionKey": "0hG8kL3qPff7",
+      "setup": "A programming course for beginners replaces compiler messages with plain-language explanations from GPT-4. The teacher tracks two things: how clear the students find the errors, and how fast they fix them.",
+      "question": "Which result do studies of beginners with both kinds of message predict?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The errors feel no clearer, but the fixes become faster"
+        },
+        {
+          "label": "B",
+          "text": "The errors feel clearer, and the fixes become faster"
+        },
+        {
+          "label": "C",
+          "text": "The errors feel no clearer, and the fixes take about as long"
+        },
+        {
+          "label": "D",
+          "text": "The errors feel clearer, but the fixes take about as long"
+        }
+      ]
+    },
+    {
+      "position": 40,
+      "questionKey": "RmMTfArRnRp+",
+      "setup": "A beginner asks an AI assistant for help with a bug. The request holds the code and three words: \"Fix this, please.\" Studies of beginners found that many of their debugging requests look like this one.",
+      "question": "Which addition helps the assistant most to correct the bug?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The list of changes that the beginner already tried"
+        },
+        {
+          "label": "B",
+          "text": "The skill level of the beginner and the course topic"
+        },
+        {
+          "label": "C",
+          "text": "The programming language of the code and its version"
+        },
+        {
+          "label": "D",
+          "text": "The result that the code must give and its result now"
+        }
+      ]
+    },
+    {
+      "position": 47,
+      "questionKey": "+B85yi7XKkNo",
+      "setup": "You write three short introductions to vibe coding: for people who do not code, for beginner programmers and for professionals. In a 2026 survey, a different reason drew each group to vibe coding.",
+      "question": "Which opening fits the beginner programmers best, if you follow the survey?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Build an app without the need to write code"
+        },
+        {
+          "label": "B",
+          "text": "Learn how software works while you experiment"
+        },
+        {
+          "label": "C",
+          "text": "Earn money from an app that you build alone"
+        },
+        {
+          "label": "D",
+          "text": "Finish the software that you must deliver sooner"
+        }
+      ]
+    },
+    {
+      "position": 48,
+      "questionKey": "UQZVcmu2N/Rj",
+      "setup": "A school chooses ten students for a vibe coding project. It has two scores for each student: writing skill and computer science grades. It will use each score that predicts how well a student vibe codes.",
+      "question": "Which scores does a 2026 study of 100 students support?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Neither of the two scores"
+        },
+        {
+          "label": "B",
+          "text": "Only the writing score"
+        },
+        {
+          "label": "C",
+          "text": "Only the computer science score"
+        },
+        {
+          "label": "D",
+          "text": "Both of the two scores"
+        }
+      ]
+    },
+    {
+      "position": 52,
+      "questionKey": "cYff/wcOg9wC",
+      "setup": "In 2026 benchmarks, AI agents built large programs from precise specifications. In one of them, the best agent solved 19 of 22 tasks. An attempt could run for up to 19 days. Your manager has a precise specification too, and gives a newer agent one afternoon.",
+      "question": "What do the benchmarks say about the chance of success in that afternoon?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "It is above 19 in 22, because the agent is newer"
+        },
+        {
+          "label": "B",
+          "text": "It is not known, because the benchmarks allowed much more time"
+        },
+        {
+          "label": "C",
+          "text": "It is almost zero, because an attempt needs 19 days"
+        },
+        {
+          "label": "D",
+          "text": "It is about 19 in 22, because the specification is precise"
+        }
+      ]
+    },
+    {
+      "position": 56,
+      "questionKey": "Z6ZrQFP6hhwA",
+      "setup": "An AI model generated your web page. An automated accessibility checker, which tests the code against rules, reports no faults. A blind customer uses a screen reader, which reads the page aloud, and cannot tell what the images show.",
+      "question": "What is the most likely cause?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The page puts the images in a confusing order"
+        },
+        {
+          "label": "B",
+          "text": "The descriptions of the images say nothing useful"
+        },
+        {
+          "label": "C",
+          "text": "The code of the images has no descriptions at all"
+        },
+        {
+          "label": "D",
+          "text": "The screen reader does not support this type of image"
+        }
+      ]
+    },
+    {
+      "position": 59,
+      "questionKey": "boZ13D2zHioG",
+      "setup": "You compare two styles of AI error message. Ten beginners fix bug 1 with style A. Then the same beginners fix bug 2 with style B, and they are faster. A colleague says that style B is better.",
+      "question": "Which second test shows best if the style caused the difference?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Two random halves: style A and style B on the same bug"
+        },
+        {
+          "label": "B",
+          "text": "Two random halves: style A on bug 1 and style B on bug 2"
+        },
+        {
+          "label": "C",
+          "text": "A hundred beginners: style A on bug 1 and style B on bug 2"
+        },
+        {
+          "label": "D",
+          "text": "The same beginners: style B on bug 2 and then style A on bug 1"
+        }
+      ]
+    },
+    {
+      "position": 89,
+      "questionKey": "qzNRWrMk0zJj",
+      "setup": "A beginner lets an AI tool write a function called sortByPrice and reads it. The beginner says: \"I understand how this code works.\" In a 2025 study, beginners understood such code in only about a third of the cases.",
+      "question": "Which request shows best if this beginner understands the function?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Ask the beginner to say in one sentence what the function is for"
+        },
+        {
+          "label": "B",
+          "text": "Ask the beginner what the function returns for a new input"
+        },
+        {
+          "label": "C",
+          "text": "Ask the beginner how sure they are that they understand it"
+        },
+        {
+          "label": "D",
+          "text": "Ask the beginner which parts of the function look familiar"
+        }
+      ]
+    },
+    {
+      "position": 92,
+      "questionKey": "ljgqOhs2EX3t",
+      "setup": "A doctor built an app with an AI tool. The app passes all 78 of its automated tests, and users give it 92 of 100 points for ease of use. It never crashed. The clinic will start to use it with patient data.",
+      "question": "Which step before the start is most likely to find a serious fault?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "A test of the app on the server of the clinic"
+        },
+        {
+          "label": "B",
+          "text": "A survey of more doctors on how easy the app is"
+        },
+        {
+          "label": "C",
+          "text": "A trial week that records each crash of the app"
+        },
+        {
+          "label": "D",
+          "text": "An independent check of its answers and its privacy"
+        }
+      ]
+    }
+  ]
+}

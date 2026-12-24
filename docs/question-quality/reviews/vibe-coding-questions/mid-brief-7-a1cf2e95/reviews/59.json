@@ -1,0 +1,115 @@
+{
+  "questionKey": "hAqnpkxy41de",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A first comparison gave style A with bug 1 and then style B with bug 2 to the same people, and style B was faster. The question asks which follow-up experiment best separates the effect of the message style from the other things that changed.",
+  "inferredObjective": "The player sees that the bug and the order changed together with the style, and picks the design that holds the task constant and assigns people at random.",
+  "givenInformation": [
+    "Two styles of AI error message are compared.",
+    "Ten beginners fixed bug 1 with style A.",
+    "The same beginners then fixed bug 2 with style B, and they were faster.",
+    "A colleague concludes that style B is better.",
+    "The second test must show whether the style caused the difference."
+  ],
+  "explanationOnly": [
+    "The number of beginners in the first test is ten.",
+    "The colleague's opinion is not necessary to pick the answer."
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "In the first test the bug and the practice order changed together with the style. Only answer A gives both styles the same bug and uses random groups, so the style is the only planned difference. Each other answer keeps style A tied to bug 1 and style B tied to bug 2.",
+  "confidence": 0.97,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    {
+      "text": "The two bugs can differ in difficulty, so a difference in time can come from the bug.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The two random halves are halves of a group of beginners, and each half uses one style.",
+      "kind": "prior-knowledge",
+      "changesAnswer": false,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The people in the second test did not already fix the bug that the test uses.",
+      "kind": "prior-knowledge",
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The weakness of the first test is its small sample of ten, so the best second test is the larger one.",
+      "answer": "B",
+      "removedByText": true,
+      "resolvedBy": "The question asks whether the style caused the difference, and the setup shows that the bug changed with the style."
+    },
+    {
+      "reading": "The weakness of the first test is only the order, so the best second test reverses the order.",
+      "answer": "D",
+      "removedByText": true,
+      "resolvedBy": "The setup says that style A was used on bug 1 and style B on bug 2, so the bug is also a possible cause."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "Random halves make the groups similar on average, and the same bug removes the difference in difficulty. No person does two tasks, so practice has no effect. A difference in time then points to the style.",
+      "assumptions": ["The halves are groups of beginners.", "The bug is new to both halves."],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It is the only design that separates the style from the bug, and it also removes the order effect.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "Ten people is a small sample, and a hundred people make an accidental difference less likely.",
+      "assumptions": ["Chance is the only problem of the first test."],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The larger sample measures the same mixed effect more exactly. Style and bug still change together.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "Random groups remove the practice effect, because each person fixes only one bug, and they make the groups similar on average.",
+      "assumptions": ["Bug 1 and bug 2 are equally difficult."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "The setup does not say that the bugs are equal. If bug 2 is easier, style B looks better without any effect of the style. Answer A does not have this problem.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "The reversed order tests whether practice made the second task faster, and each person is compared with himself or herself.",
+      "assumptions": ["Bug 1 and bug 2 are equally difficult.", "The beginners do not remember the bugs that they already fixed."],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "Style B stays tied to bug 2, so the bug is still a possible cause. The same beginners also already fixed both bugs.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [
+    {
+      "word": "best",
+      "decidedBy": "How well the test isolates the style as the cause of the difference in time.",
+      "isStated": true,
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "answers",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "Answers A and C say \"Two random halves\" and do not say halves of what. The reader infers that they are halves of a group of beginners. The inference is easy and does not change the answer.",
+      "recommendation": "Name the group in answers A and C, for example \"Beginners in two random halves\"."
+    }
+  ],
+  "verdict": "keep"
+}

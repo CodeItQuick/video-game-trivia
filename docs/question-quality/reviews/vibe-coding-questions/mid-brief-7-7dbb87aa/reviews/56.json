@@ -1,0 +1,122 @@
+{
+  "questionKey": "Z6ZrQFP6hhwA",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A generated page passes an automated accessibility check, but a blind customer who uses a screen reader does not learn what the images show. Which fault in the page or the tools explains both facts best?",
+  "inferredObjective": "The player knows that an automated accessibility checker detects that an image has a text description, but does not judge if the description is useful. A clean report is thus not proof that the page is accessible.",
+  "givenInformation": [
+    "An AI model generated the web page.",
+    "An automated accessibility checker tests the code against rules and reports no faults.",
+    "A blind customer uses a screen reader, which reads the page aloud.",
+    "The customer cannot tell what the images show."
+  ],
+  "explanationOnly": [
+    "An AI model generated the page. The same reasoning applies to a page that a person wrote."
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "A missing text description is one of the basic rules of each automated checker, so a clean report makes answer C unlikely. A checker cannot judge if a description is meaningful, so text such as 'image' or a file name passes and still tells the customer nothing.",
+  "confidence": 0.95,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    {
+      "text": "The automated checker has a rule that reports an image without a text description.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The automated checker does not judge if the text of a description is useful.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "A screen reader reads the text description of an image and does not depend on the image format for normal images.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "Descriptions with useless text are a more usual cause than informative images that the code marks as decorative with an empty description, which also passes a checker.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The question asks for the most usual accessibility fault of images in general, without the checker result.",
+      "answer": "C",
+      "removedByText": true,
+      "resolvedBy": "The setup says that the checker reports no faults."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "A checker does not judge if the order of the content makes sense. A screen reader reads in code order, so a bad order can separate an image from the text that explains it.",
+      "assumptions": [
+        "The customer depends on the nearby text to understand each image."
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "The order changes when an image is announced, not what its description says. With useful descriptions, the customer knows what each image shows in any order.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "The checker verifies that a description exists, not that it means something. A description such as 'image1.png' or 'photo' passes the rule, and the screen reader reads it aloud with no value to the customer.",
+      "assumptions": [
+        "The checker tests that descriptions exist.",
+        "The checker does not judge the meaning of the text."
+      ],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It is the only answer that explains the clean report and the problem of the customer together, with normal tools.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "Missing descriptions are a very usual fault, and they leave a screen reader user with no information. If the code marks the images as decorative with an empty description, the checker reports no fault.",
+      "assumptions": [
+        "The checker has no rule for missing descriptions, or the images have an empty description that marks them as decorative."
+      ],
+      "contradictsScenario": false,
+      "standing": "edge-case",
+      "reason": "A missing description is a basic fault that a checker reports, and the report has no faults. The answer holds only with an empty description on informative images, and the setup does not suggest that.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "Some graphics, such as inline vector graphics or a canvas, are exposed badly by some combinations of browser and screen reader. The code can then be valid while the customer hears nothing.",
+      "assumptions": [
+        "The images use an unusual technique that the screen reader handles badly."
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "A screen reader reads the text description and does not interpret the image file. The setup names no unusual image type, so useless descriptions are much more likely.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [
+    {
+      "word": "most likely",
+      "decidedBy": "The cause that agrees with both facts of the setup, the clean report and the customer who gets no information, and that needs the fewest unusual conditions.",
+      "isStated": true,
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "answer C",
+      "category": "one-defensible-answer",
+      "severity": "minor",
+      "explanation": "An expert knows that an image with an empty description, which marks it as decorative, also passes a checker. 'The code of the images has no descriptions at all' can describe that case, so the clean report does not fully exclude it. 'Most likely' still favors answer B.",
+      "recommendation": "Change answer C to say that the code omits the description attribute of the images, which a checker reports."
+    }
+  ],
+  "verdict": "keep"
+}

@@ -1,0 +1,7 @@
+{
+  "questionKey": "4cSoFUIhTDnC",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "Both objectives say that a claim of \"I checked it\" about AI-written code most likely means that the person only ran the code and looked at the output. The reviewer adds that this is weak evidence of correctness, which is a wider statement of the same concept. The question asks for the most likely check, so the text tests the written objective.",
+  "flags": []
+}

@@ -1,0 +1,123 @@
+{
+  "questionKey": "d4KWE6G8T3NN",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "An outsider with no credentials tries to insert false entries into the long-term memory of an agent. Which defense kept those entries out in the study?",
+  "inferredObjective": "The player knows to verify the origin of a memory at the time of the write, so that an entry from an unauthenticated source is rejected.",
+  "givenInformation": [
+    "The attacker has no credentials",
+    "The target is the long-term store of the agent",
+    "A 2026 study tested 15 enterprise scenarios"
+  ],
+  "explanationOnly": [
+    "The year of the study",
+    "The number of scenarios"
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "An attacker without credentials cannot make a valid signature, so the store can reject the entry before it is saved.",
+  "confidence": 0.86,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    {
+      "text": "The attacker does not hold the signing key",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The attacker writes to the store directly, and not through content that the agent reads and then saves under its own signature",
+      "kind": "missing",
+      "changesAnswer": true,
+      "resolvedBy": "The path by which the planted memory reaches the store"
+    },
+    {
+      "text": "The store verifies the signature of an entry",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The attacker plants the memory through a document or a message that the agent itself saves, so the agent signs it",
+      "answer": "D",
+      "removedByText": false,
+      "resolvedBy": "State that the attacker writes to the store directly"
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "A signature ties each entry to a trusted writer, and an outsider has no key.",
+      "assumptions": [
+        "The write does not pass through the trusted agent"
+      ],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "\"Without credentials\" points to a failure of origin, and signatures address exactly that.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "A stronger model can recognize suspicious content.",
+      "assumptions": [
+        "The model detects planted entries"
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Model size does not control who can write to the store.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "More instructions can tell the agent to distrust odd memories.",
+      "assumptions": [
+        "The agent obeys them each time"
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Instructions are not an access control, and the entry stays in the store.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "A filter at retrieval catches bad entries whatever their path into the store.",
+      "assumptions": [
+        "The filter can tell a plausible false entry from a true one"
+      ],
+      "contradictsScenario": false,
+      "standing": "edge-case",
+      "reason": "It becomes the better control only when the agent itself saves the content, and the setup does not say so.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "secondReadWords": [
+    "Sign each write"
+  ],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "setup",
+      "category": "sufficient-information",
+      "severity": "major",
+      "explanation": "\"tries to plant memories\" does not give the path of the attack. If the agent reads hostile content and saves it, the agent signs that write, and \"Sign each write\" does not stop it.",
+      "recommendation": "Say that the attacker sends writes directly to the memory store."
+    },
+    {
+      "part": "answers",
+      "category": "distractor-quality",
+      "severity": "major",
+      "explanation": "\"Use larger model\" and \"Lengthen system prompt\" do not control who writes to the store, and a person with some knowledge sees this at once. Only \"Filter each retrieval\" competes.",
+      "recommendation": "Replace B and C with real controls for a memory store, such as encryption of the store or an expiry date for entries."
+    },
+    {
+      "part": "setup",
+      "category": "brevity",
+      "severity": "minor",
+      "explanation": "\"A 2026 study tested 15 enterprise scenarios\" gives no fact that the answer needs.",
+      "recommendation": "Move the study and its size to the explanation."
+    }
+  ],
+  "verdict": "reword"
+}

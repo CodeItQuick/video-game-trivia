@@ -1,0 +1,18 @@
+{
+  "questionKey": "Sbj0ymr/gPqn",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "Both objectives ask the player to read a report of clearer errors as no evidence about repair speed. The reviewer states it more widely, as opinion against an outcome that nobody measured. The question text tests the same thing.",
+  "flags": [
+    {
+      "kind": "reading",
+      "explanation": "The setup says \"This survey is the only measurement\", and the question asks about \"the speed of their repairs\". A careful reader sees that nobody measured speed, so the text gives the answer \"It is unknown\".",
+      "suggestedFix": "Remove \"This survey is the only measurement\", and state what the survey asked, so that the player must find the missing measurement."
+    },
+    {
+      "kind": "no-knowledge",
+      "explanation": "Three answers state a definite result (\"It stayed the same\", \"It rose\", \"It fell\") and one says \"It is unknown\". The one careful answer shows itself, with no knowledge of compiler messages or of beginners.",
+      "suggestedFix": "Ask which measurement decides if the repairs are faster, and give four measurements of the same strength as the answers."
+    }
+  ]
+}

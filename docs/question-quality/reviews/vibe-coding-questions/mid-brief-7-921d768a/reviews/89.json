@@ -1,0 +1,117 @@
+{
+  "questionKey": "41PDYE5UHufl",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A beginner read a function that an AI tool wrote, says that they understand it, and wants to change it in a live app. The question asks which step you take before you let the change start.",
+  "inferredObjective": "The player knows that a claim of understanding from a beginner is weak evidence, and that an explanation of the code in the beginner's own words tests that claim.",
+  "givenInformation": [
+    "The programmer is a beginner.",
+    "An AI tool wrote the function, and the beginner read it.",
+    "The beginner says that they understand the code and will change it now.",
+    "The function works in a live app.",
+    "The step comes before the change."
+  ],
+  "explanationOnly": [
+    "The measured rate at which beginners misread code that an AI tool wrote, and the study that measured it.",
+    "The effect that people feel more sure of their understanding than a test of it supports."
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "The open point is whether the beginner understands the code. Only B tests that. The setup already says that the function works, so a run adds nothing about the beginner. Comments from the tool and the act of reading do not show understanding.",
+  "confidence": 0.95,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    {
+      "text": "The beginner's statement is a claim that nobody has tested.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "Beginners often misread code and do not notice it.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "A correct result shows that the code works, not that a reader understands it.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The player is a colleague or a mentor who can ask the beginner a question. The text does not name the role.",
+      "kind": "missing",
+      "changesAnswer": false,
+      "resolvedBy": "The role of the player, for example a mentor or a reviewer of the change."
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The question asks how to protect the live app before a change, so a run of the function gives a baseline.",
+      "answer": "A",
+      "removedByText": true,
+      "resolvedBy": "The setup says that the function works, it quotes the claim of understanding, and the reason in A is about understanding and not about a baseline."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "A run before a change to live code records the present behavior, and it is a normal first step of a safe change.",
+      "assumptions": [
+        "A correct result of the function is evidence that the beginner understands it."
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "The AI tool wrote the function and it already works. A correct result therefore says nothing about the beginner, and the reason that A gives is false.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "An explanation in the beginner's own words shows a wrong reading before it becomes a wrong change in a live app. It costs a minute.",
+      "assumptions": [
+        "Beginners often misread code.",
+        "The player knows enough to judge the explanation."
+      ],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It is the only answer that tests the claim in the setup, and its reason agrees with what people who teach or review beginners see.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "Comments state the intent of code, so a beginner who reads them can correct a wrong idea of the function before the change.",
+      "assumptions": [
+        "The comments of the tool are correct.",
+        "The beginner reads the comments and corrects their own error."
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Comments can help, but they do not prevent mistakes, they can be wrong, and they do not show if the beginner understands the function.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "The beginner read the function and is confident, and a further check slows a small change.",
+      "assumptions": [
+        "A person who read each line understands the function."
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Reading is not understanding, above all for a beginner, and the function is in a live app where an error reaches users.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "setup",
+      "category": "guess-resistance",
+      "severity": "minor",
+      "explanation": "The setup quotes the claim \"I understand this code\" from a \"beginner\", and only answer B asks the beginner to show that understanding. A careful reader without software knowledge can find B from general sense about untested claims.",
+      "recommendation": "Accept this, or replace the weakest wrong answer, D, with another way to check understanding that looks sound and is weaker than an explanation."
+    }
+  ],
+  "verdict": "keep"
+}

@@ -1,0 +1,15 @@
+{
+  "explanationKey": "Xb1cIGOR3wZS",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "b",
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"A beginner who predicts it correctly had to follow the code\" supports the question about two equal prices, and no sentence supports a different answer.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The equal prices, the function name, the run, the purpose and the line that sorts all match the displayed setup and answers. No answer is named by a letter or a position.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It gives a reason: the name \"does not say what happens with two equal prices\", so a correct prediction needs the code, and \"you can compare the prediction with the real result\".", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "\"The name already gives the purpose\" tells a player who picked the one-sentence purpose that the beginner can answer from the name sortByPrice without an understanding of the code.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "\"In a 2025 study\" marks the finding, and the 32.5 percent and \"One cause was automation bias\" match the evidence. The advice comes after \"So\" and reads as the conclusion of the author. The study is not credited with the equal-prices check.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "\"In a 2025 study, 32 first-year students\" and \"160 cases\" give the year, the population and the small size, and \"AI-written code\" gives the type of code.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "\"So do not accept \\\"I understand\\\" without a check\" tells the player what to do, and the prediction of a result shows how to do the check.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup already gives the function name, the AI tool, the beginner and the claim to understand. The other statements are knowledge of the subject or the research finding.", "suggestedFix": "" }
+  ]
+}

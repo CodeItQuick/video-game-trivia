@@ -1,0 +1,68 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "mid.ts",
+  "promptVersion": "evidence-scope-brief-2",
+  "withoutClaim": [],
+  "results": [
+    {
+      "position": 36,
+      "questionKey": "4cSoFUIhTDnC",
+      "claimIds": [
+        "vibe_coding-53"
+      ],
+      "design": {
+        "kind": "observational",
+        "basis": "\"527 accounts from a 2025 survey of researchers who write code, with a 2025 grey literature review of skipped testing\""
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 41,
+      "questionKey": "9lStIOlF2Ij5",
+      "claimIds": [
+        "vibe_coding-92"
+      ],
+      "design": {
+        "kind": "observational",
+        "basis": "'19 students thinking aloud on Replit in 2025, and 11,579 Cursor and GitHub Copilot sessions from 2025 to 2026'"
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 61,
+      "questionKey": "lZN+c9Bz+Rbq",
+      "claimIds": [
+        "vibe_coding-89"
+      ],
+      "design": {
+        "kind": "observational",
+        "basis": "\"30 novices with GPT-4o in 2024 who relied on repeated prompting instead of independent debugging\" and \"engineering students who could not find and fix bugs\" describe what the students did. No words name assigned conditions or a comparison group."
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 62,
+      "questionKey": "CcL55abvlQRx",
+      "claimIds": [
+        "vibe_coding-09"
+      ],
+      "design": {
+        "kind": "observational",
+        "basis": "'A multivocal review of 28 peer-reviewed and 19 grey sources' and 'a 2026 mixed-methods study of 85 surveyed users and 39 interviews'"
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    }
+  ]
+}

@@ -1,0 +1,143 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "mid.ts",
+  "rubricVersion": "rubric-1",
+  "promptVersion": "reviewer-brief-7",
+  "verdicts": [
+    {
+      "position": 8,
+      "questionKey": "piVoSKepzMfr",
+      "score": 76,
+      "verdict": "reword",
+      "why": "The score is 76 of 100, and that gives reword. It also has a critical defect: context-missing.",
+      "critical": [
+        {
+          "kind": "context-missing",
+          "reason": "Both blind reviews fail the question. The controlled studies are the ones that timed novices on prepared erroneous programs, not a large course trial that counted repeated errors and attempts on the students' own code and found an advantage for GPT messages. Resolved by: The study design that the prediction comes from: timed repair of prepared erroneous programs, or attempts in a live course."
+        },
+        {
+          "kind": "context-missing",
+          "reason": "Both blind reviews fail the question. Repair speed is the elapsed time to a correct program, and not the number of attempts or the rate of repeated errors. Resolved by: The measure of repair speed that the teacher and the studies use, for example the minutes from the first error to a working program. I recall a large randomized trial in an online beginner course in which GPT messages reduced repeated errors and the attempts to a fix."
+        },
+        {
+          "kind": "context-missing",
+          "reason": "Both blind reviews fail the question. faster: The measure of speed, which is elapsed time or the number of attempts. The baseline is the compiler messages, and the setup gives it. Resolved by: A statement that speed is the time from the error to a working program."
+        }
+      ],
+      "improvements": [
+        "Sufficient context: major: question: The words 'controlled studies of repair speed' suggest one settled result. As I remember the literature, a timed study on prepared erroneous programs found little speed advantage, but a large course trial found fewer repeated errors and fewer attempts with GPT messages. A player who knows the second result can pick C with a good reason, because the text does not say which type of study decides the prediction.",
+        "Sufficient context: major: assumption-missing: The controlled studies are the ones that timed novices on prepared erroneous programs, not a large course trial that counted repeated errors and attempts on the students' own code and found an advantage for GPT messages.",
+        "Evidence alignment: No evidence scope review of these words exists, so nothing shows that the key agrees with its evidence."
+      ],
+      "notReviewed": [
+        "evidence",
+        "explanation"
+      ]
+    },
+    {
+      "position": 47,
+      "questionKey": "/x30UiTi/lXl",
+      "score": 76,
+      "verdict": "reword",
+      "why": "The score is 76 of 100, and that gives reword. It also has a critical defect: context-missing.",
+      "critical": [
+        {
+          "kind": "context-missing",
+          "reason": "Both blind reviews fail the question. Most beginners in the survey named learning or experimentation as their main reason, and not speed. Resolved by: The result of the survey for beginners, or a fact in the setup about what these beginners want from vibe coding."
+        },
+        {
+          "kind": "context-missing",
+          "reason": "Both blind reviews fail the question. The beginners in the survey named learning and experiments more often than speed. Resolved by: The survey result, or a fact in the setup about what these beginners want from vibe coding, such as practice on projects with no deadline."
+        },
+        {
+          "kind": "context-missing",
+          "reason": "Both blind reviews fail the question. most: The share of beginners in the 2026 survey who gave each reason. The text names the survey but not the result. Resolved by: The survey result, or a fact in the setup that shows what these beginners want."
+        }
+      ],
+      "improvements": [
+        "Sufficient context: major: setup: The answer depends on the result of \"a 2026 survey\" that the text does not describe. The setup gives only that the readers \"can already write small programs\". A player who knows that developers in general name speed first can pick C with good reason, and must guess that beginners differ.",
+        "Sufficient context: major: assumption-missing: Most beginners in the survey named learning or experimentation as their main reason, and not speed.",
+        "Evidence alignment: No evidence scope review of these words exists, so nothing shows that the key agrees with its evidence."
+      ],
+      "notReviewed": [
+        "evidence",
+        "explanation"
+      ]
+    },
+    {
+      "position": 52,
+      "questionKey": "w/SmqvvwHlSS",
+      "score": 86,
+      "verdict": "reword",
+      "why": "The score is 86 of 100, and that gives keep with small improvements. A critical defect overrides the score: research-misstated. The blind reviewer said keep.",
+      "critical": [
+        {
+          "kind": "research-misstated",
+          "reason": "The conditions is wider: The precise specification and the large budget agree with the evidence. But \"up to 19 days for one attempt\" gives only a maximum. It does not say that each attempt had several days, or that no run was shorter. The missing fact is the range of the run times. The large budgets still support the caution in the correct answer. Fix: Replace the second sentence of the setup with \"The agent had a large budget, with up to 19 days for one attempt, and the report gives no separate result for short runs.\""
+        }
+      ],
+      "improvements": [
+        "Question clarity: minor: answer D: The words \"the agent\" mean the agent of the report in answer D, but they mean the newer agent in answer A. The words \"had much more time\" make the meaning clear, but the scenario has two agents.",
+        "Evidence alignment: major: conditions of the question against its evidence, 'wider': The precise specification and the large budget agree with the evidence. But \"up to 19 days for one attempt\" gives only a maximum. It does not say that each attempt had several days, or that no run was shorter. The missing fact is the range of the run times. The large budgets still support the caution in the correct answer.",
+        "Resistance to guesses: minor: setup: The words \"the report shows no shorter runs\" almost state the answer. A careful reader without software knowledge gets from them to \"unknown\" in one step. The fact is necessary, because without it answer D is not certain."
+      ],
+      "notReviewed": []
+    },
+    {
+      "position": 59,
+      "questionKey": "hAqnpkxy41de",
+      "score": 87,
+      "verdict": "reword",
+      "why": "The score is 87 of 100, and that gives keep with small improvements. A critical defect overrides the score: research-misstated. The blind reviewer said keep.",
+      "critical": [
+        {
+          "kind": "research-misstated",
+          "reason": "The outcome is wider: The correct answer rests on the effect of the task, and the boundary reports that effect for reruns and failures only. It does not say that the task also changed the repair time. The question extends the task effect to speed. Fix: In the setup, replace \"and they are faster\" with \"and they need fewer reruns\"."
+        }
+      ],
+      "improvements": [
+        "Question clarity: minor: answers: Answers A and C say \"Two random halves\" and do not say halves of what. The reader infers that they are halves of a group of beginners. The inference is easy and does not change the answer.",
+        "Evidence alignment: major: outcome of the question against its evidence, 'wider': The correct answer rests on the effect of the task, and the boundary reports that effect for reruns and failures only. It does not say that the task also changed the repair time. The question extends the task effect to speed."
+      ],
+      "notReviewed": []
+    },
+    {
+      "position": 89,
+      "questionKey": "x8bhyFehfSSJ",
+      "score": 86,
+      "verdict": "reword",
+      "why": "The score is 86 of 100, and that gives keep with small improvements. A critical defect overrides the score: research-misstated. The blind reviewer said keep.",
+      "critical": [
+        {
+          "kind": "research-misstated",
+          "reason": "The outcome is different: The finding measures how often understanding occurs. It does not compare ways to test understanding. It supports the doubt about \"I understand how this code works\", but it does not support a question about a specific input over a run, a one-sentence purpose or a pointer to the sort line. The missing fact is which of these requests separates beginners who understand the code from beginners who do not. Fix: Ask how far to trust the beginner's statement, with the correct answer that beginners often do not understand what AI-written code does, so check it first. As an alternative, add a claim that compares ways to test code comprehension."
+        },
+        {
+          "kind": "research-misstated",
+          "reason": "The certainty is wider: The word \"best\" ranks four requests. The claim and the boundary give no result that ranks them, so the question sounds more sure than the evidence permits. Fix: Remove the ranking word \"best\" and ask about the need to check the beginner's understanding, or add a claim that ranks the checks."
+        }
+      ],
+      "improvements": [
+        "Question clarity: minor: answer D: \"what it returns for two equal prices\" reads as if the function takes two prices. A function called sortByPrice takes a list of items, so the player must translate the phrase to \"a list in which two items have the same price\". The answer does not change.",
+        "Evidence alignment: major: outcome of the question against its evidence, 'different': The finding measures how often understanding occurs. It does not compare ways to test understanding. It supports the doubt about \"I understand how this code works\", but it does not support a question about a specific input over a run, a one-sentence purpose or a pointer to the sort line. The missing fact is which of these requests separates beginners who understand the code from beginners who do not.",
+        "Evidence alignment: major: certainty of the question against its evidence, 'wider': The word \"best\" ranks four requests. The claim and the boundary give no result that ranks them, so the question sounds more sure than the evidence permits.",
+        "Natural language: minor: answers: Answers A, B and C start with \"Ask the beginner to\" and a verb. Only answer D starts with \"Ask the beginner what\", so it stands apart in grammar."
+      ],
+      "notReviewed": []
+    },
+    {
+      "position": 92,
+      "questionKey": "BWRB4CFzbOCc",
+      "score": 92,
+      "verdict": "keep",
+      "why": "The score is 92 of 100, and that gives keep.",
+      "critical": [],
+      "improvements": [
+        "Question clarity: minor: answer B: \"check its results and its privacy\" needs a second read, because an app does not have privacy. The words mean the way that the app protects patient data.",
+        "Sufficient context: minor: setup: \"All 78 of its automated tests pass\" does not say who wrote the tests. The weakness of the tests is clearer when the reader knows that the AI tool wrote them. The answer does not change.",
+        "Resistance to guesses: minor: answers: A reader with no software knowledge can pick B. It is the only answer with an authority, \"an independent expert\", and the only one that names what is checked, \"its results and its privacy\". Two of the other answers let \"the AI tool\" judge its own work."
+      ],
+      "notReviewed": []
+    }
+  ]
+}

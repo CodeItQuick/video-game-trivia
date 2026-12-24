@@ -1,0 +1,55 @@
+{
+  "explanationKey": "p6QlH+TbIA+N",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "a",
+  "checks": [
+    {
+      "check": "agrees-with-key",
+      "passes": true,
+      "reason": "\"A description such as \"image\" passes the rule and tells the customer nothing\" supports the marked answer, that the descriptions say nothing useful. No sentence supports a different answer.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "agrees-with-text",
+      "passes": true,
+      "reason": "The explanation discusses the checker, the image descriptions, the image order and the image type, which are all in the displayed setup or answers. It names no answer by letter or position. The 2026 figures are a research finding, not a part of the scenario.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "explains-key",
+      "passes": true,
+      "reason": "It gives the mechanism: \"A checker can see if a description exists, but it cannot judge if the words help a person.\" This explains both the clean report and the customer's problem.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "answers-distractor",
+      "passes": true,
+      "reason": "The strongest wrong answer is that the images have no descriptions at all. \"If the descriptions did not exist, the checker reports a fault\" shows that this conflicts with the clean report in the setup.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "separates-inference",
+      "passes": true,
+      "reason": "\"In a 2026 analysis, 300 generated interfaces held 541 faults of meaning that such checkers cannot see\" matches the evidence and is marked as the finding. The advice is a separate sentence that starts with \"So\", which shows that it is the author's conclusion.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "states-limits",
+      "passes": true,
+      "reason": "\"In a 2026 analysis, 300 generated interfaces\" gives the year, the sample size and the population. The remaining details in the boundary, such as the second evaluation from 2025, do not change how a player uses the answer.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "states-lesson",
+      "passes": true,
+      "reason": "\"So test a generated page with a screen reader too\" tells the player what to do at work.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "adds-no-premise",
+      "passes": true,
+      "reason": "The setup already gives the clean checker report, the screen reader and the customer who cannot tell what the images show. The explanation adds only subject knowledge about checkers and a research finding.",
+      "suggestedFix": ""
+    }
+  ]
+}

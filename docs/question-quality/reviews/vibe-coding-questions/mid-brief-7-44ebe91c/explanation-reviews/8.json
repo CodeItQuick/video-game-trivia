@@ -1,0 +1,55 @@
+{
+  "explanationKey": "KLno4eCJ50h+",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "a",
+  "checks": [
+    {
+      "check": "agrees-with-key",
+      "passes": true,
+      "reason": "The marked answer says that the speed is unknown. The explanation supports it: the survey measured 'how clear the errors feel, and not how fast the students fix them'. No sentence says that the speed rose, fell or stayed the same in this course.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "agrees-with-text",
+      "passes": true,
+      "reason": "The explanation discusses the survey, the clearer errors and the repair speed, which are all in the displayed text. The numbers belong to the two cited studies and not to the scenario. It names no answer by letter or position.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "explains-key",
+      "passes": true,
+      "reason": "It gives the reason: the survey measured a feeling of clarity and not speed, and 'These two results can differ'. The two studies then show that they do differ.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "answers-distractor",
+      "passes": true,
+      "reason": "Answer a infers faster repairs from better understanding. The explanation breaks that inference: GPT-4 explanations gave faster repairs 'in only one of six tasks', and people 'felt that the explanations helped, but their measured debugging did not improve to match'.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "separates-inference",
+      "passes": true,
+      "reason": "The findings carry their source ('In a 2024 study of 106 students', 'In a 2026 study of 103 participants') and match the evidence. The advice starts with 'So if the course wants faster repairs', so it reads as the author's conclusion. The evidence does not state that the tasks were 'short', but that phrase narrows the finding and does not enlarge it.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "states-limits",
+      "passes": true,
+      "reason": "It gives the years, the sample sizes, the model GPT-4 and the population: 'Both studies measured beginners on short tasks'. It omits that the 2026 study was crowdsourced, but that does not change how a player uses the answer.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "states-lesson",
+      "passes": true,
+      "reason": "The last sentence gives an action: 'measure the time from the error to the working program'. The player also learns that a feeling of clarity does not show speed.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "adds-no-premise",
+      "passes": true,
+      "reason": "The setup already says that students report clearer errors and that 'This survey is the only measurement'. The answer needs no other scenario fact, and the explanation adds only research findings.",
+      "suggestedFix": ""
+    }
+  ]
+}

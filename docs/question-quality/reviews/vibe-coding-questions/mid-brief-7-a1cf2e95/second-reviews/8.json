@@ -1,0 +1,134 @@
+{
+  "questionKey": "piVoSKepzMfr",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A beginner course swaps compiler messages for GPT-4 explanations that describe the error but do not give the correction. According to controlled studies, do the students find the errors clearer, and do they fix them faster, than with the compiler messages?",
+  "inferredObjective": "The player knows that a clearer or preferred AI explanation of an error does not by itself shorten the time to repair it, so perceived clarity is not evidence of a faster fix.",
+  "givenInformation": [
+    "The students are beginners in a programming course.",
+    "GPT-4 explanations in plain language replace the compiler messages.",
+    "The explanations describe the error and do not give the correction.",
+    "The teacher tracks how clear the errors feel and how fast the students fix them.",
+    "The question asks for the result that controlled studies of repair speed predict."
+  ],
+  "explanationOnly": [
+    "The name and the year of the study.",
+    "The number of participants and the programming language of the study.",
+    "The result for messages that an expert wrote by hand."
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "I recall a controlled study in which novices repaired buggy C programs with compiler messages, GPT-4 messages or expert messages. The students preferred the GPT-4 messages to the compiler messages, but the GPT-4 messages shortened the time to fix in only a small part of the tasks. The setup also says that the student must still find the correction, which is the slow part of the work.",
+  "confidence": 0.86,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    {
+      "text": "The explanations do not contain the corrected code.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "Beginners rate plain-language explanations as clearer than compiler messages.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "Repair speed is the elapsed time to a correct program, and not the number of attempts or the rate of repeated errors.",
+      "kind": "missing",
+      "changesAnswer": true,
+      "resolvedBy": "The measure of repair speed that the teacher and the studies use, for example the minutes from the first error to a working program. I recall a large randomized trial in an online beginner course in which GPT messages reduced repeated errors and the attempts to a fix."
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "Repair speed is the number of attempts before the error is gone, as some course trials measure it.",
+      "answer": "C",
+      "removedByText": false,
+      "resolvedBy": "A statement that the speed is the time in minutes to a working program."
+    },
+    {
+      "reading": "The GPT-4 message also shows the corrected code, so the student copies it.",
+      "answer": "C",
+      "removedByText": true,
+      "resolvedBy": "The setup says that the explanations describe the error and that the student must find the correction."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "Plain language removes the jargon, so the error feels clearer. The student must still locate the fault and design the correction, and a controlled comparison of time to fix found little gain over compiler messages.",
+      "assumptions": [
+        "Repair speed is elapsed time.",
+        "The messages do not give the correction."
+      ],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It agrees with the controlled evidence on time to fix that I know, and with the stated limit that the student must find the correction.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "Students can find a long explanation no easier to read than a short message, and the extra detail can still point them to the fault sooner.",
+      "assumptions": [
+        "Students do not notice the improvement in the wording.",
+        "The added detail shortens the search for the fault."
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Novices report that they prefer plain-language explanations to compiler messages, and the measured gain in time to fix is small.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "Beginners lose much time because they do not understand compiler messages. If they understand the error, they fix it sooner, and a large course trial found fewer repeated errors and fewer attempts with GPT messages.",
+      "assumptions": [
+        "Speed is counted in attempts, or fewer attempts mean less time.",
+        "Comprehension of the message is the main delay."
+      ],
+      "contradictsScenario": false,
+      "standing": "edge-case",
+      "reason": "It is correct if speed is counted in attempts. The usual meaning of how fast is elapsed time, and the controlled evidence on time shows little gain.",
+      "resolvedBy": "The measure of repair speed."
+    },
+    {
+      "answer": "D",
+      "argument": "A long generated explanation can overload a beginner, so it can feel no clearer and give no gain in time.",
+      "assumptions": [
+        "The length of the explanation cancels the benefit of the plain language."
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "The second half agrees with the evidence on time, but novices rate the plain-language messages above compiler messages.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [
+    {
+      "word": "faster",
+      "decidedBy": "The measure of speed, which is elapsed time or the number of attempts. The baseline is the compiler messages, and the setup gives it.",
+      "isStated": false,
+      "changesAnswer": true,
+      "resolvedBy": "A statement that speed is the time from the error to a working program."
+    },
+    {
+      "word": "clearer",
+      "decidedBy": "How clear the errors feel to the students, compared with the compiler messages.",
+      "isStated": true,
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "setup",
+      "category": "sufficient-information",
+      "severity": "major",
+      "explanation": "The text says \"how fast the students fix them\" and \"repair speed\", but it does not say how speed is measured. By elapsed time, the controlled evidence that I know shows little gain, which gives A. By attempts to a fix, I recall a randomized trial in a beginner course that shows a gain for GPT messages, which supports C. A player who knows that trial can pick C.",
+      "recommendation": "State the measure in the setup, for example \"how many minutes the students take to fix them\", and use \"time to fix\" in place of \"repair speed\" in the question."
+    }
+  ],
+  "verdict": "reword"
+}

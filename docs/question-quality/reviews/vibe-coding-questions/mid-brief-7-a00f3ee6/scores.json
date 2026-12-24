@@ -1,0 +1,841 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "mid.ts",
+  "rubricVersion": "rubric-1",
+  "promptVersion": "reviewer-brief-7",
+  "scopePromptVersion": "evidence-scope-brief-2",
+  "scores": [
+    {
+      "position": 8,
+      "questionKey": "wPMG41hwxjco",
+      "rubricVersion": "rubric-1",
+      "score": 75,
+      "verdict": "reword",
+      "dimensions": [
+        {
+          "name": "Question clarity",
+          "points": 20,
+          "of": 20,
+          "reasons": []
+        },
+        {
+          "name": "Sufficient context",
+          "points": 6,
+          "of": 15,
+          "reasons": [
+            "major: question: \"Controlled studies from 2024 and 2026\" does not say which studies or what they measured. A player who knows the 2024 trial in a large online beginner course, where GPT explanations reduced the attempts to resolve an error, has a real reason to pick B. The years do not separate that trial from the studies that timed the fixes.",
+            "major: assumption-missing: The studies that the question means are the ones that measured time to fix and found little or no gain. They are not the 2024 controlled trial in a large online beginner course that, as I remember it, found fewer repeated errors and fewer attempts to a fix with GPT explanations."
+          ]
+        },
+        {
+          "name": "Exactly one defensible answer",
+          "points": 20,
+          "of": 20,
+          "reasons": []
+        },
+        {
+          "name": "Distractor quality",
+          "points": 10,
+          "of": 10,
+          "reasons": []
+        },
+        {
+          "name": "Practical relevance",
+          "points": 10,
+          "of": 10,
+          "reasons": []
+        },
+        {
+          "name": "Evidence alignment",
+          "points": 0,
+          "of": 15,
+          "isUnmeasured": true,
+          "reasons": [
+            "No evidence scope review of these words exists, so nothing shows that the key agrees with its evidence."
+          ]
+        },
+        {
+          "name": "Natural language",
+          "points": 4,
+          "of": 5,
+          "reasons": [
+            "minor: answers: Answer B says \"much faster\" and answer C says \"faster\". The set is otherwise a clean grid of two outcomes, so the extra \"much\" makes B look overstated and leaves a small gain with no clear answer."
+          ]
+        },
+        {
+          "name": "Resistance to guesses",
+          "points": 5,
+          "of": 5,
+          "reasons": []
+        }
+      ]
+    },
+    {
+      "position": 36,
+      "questionKey": "4cSoFUIhTDnC",
+      "rubricVersion": "rubric-1",
+      "score": 94,
+      "verdict": "keep",
+      "dimensions": [
+        {
+          "name": "Question clarity",
+          "points": 16,
+          "of": 20,
+          "reasons": [
+            "minor: setup: The year \"2025\" and the count \"527\" do not help the player to choose an answer."
+          ]
+        },
+        {
+          "name": "Sufficient context",
+          "points": 15,
+          "of": 15,
+          "reasons": []
+        },
+        {
+          "name": "Exactly one defensible answer",
+          "points": 20,
+          "of": 20,
+          "reasons": []
+        },
+        {
+          "name": "Distractor quality",
+          "points": 10,
+          "of": 10,
+          "reasons": []
+        },
+        {
+          "name": "Practical relevance",
+          "points": 8,
+          "of": 10,
+          "reasons": [
+            "minor: question: The question asks the player to estimate the most common survey response (\"most likely ... if the survey is a guide\"). The useful decision is how much to trust \"I checked this script\", and the question does not mention it."
+          ]
+        },
+        {
+          "name": "Evidence alignment",
+          "points": 15,
+          "of": 15,
+          "reasons": []
+        },
+        {
+          "name": "Natural language",
+          "points": 5,
+          "of": 5,
+          "reasons": []
+        },
+        {
+          "name": "Resistance to guesses",
+          "points": 5,
+          "of": 5,
+          "reasons": []
+        }
+      ]
+    },
+    {
+      "position": 40,
+      "questionKey": "wTDJ1FsDi8AO",
+      "rubricVersion": "rubric-1",
+      "score": 79,
+      "verdict": "reword",
+      "dimensions": [
+        {
+          "name": "Question clarity",
+          "points": 20,
+          "of": 20,
+          "reasons": []
+        },
+        {
+          "name": "Sufficient context",
+          "points": 15,
+          "of": 15,
+          "reasons": []
+        },
+        {
+          "name": "Exactly one defensible answer",
+          "points": 20,
+          "of": 20,
+          "reasons": []
+        },
+        {
+          "name": "Distractor quality",
+          "points": 4,
+          "of": 10,
+          "reasons": [
+            "major: answers: Only B is a wrong answer that a person with some knowledge can pick. The question asks for \"the information that such requests most often lack\", and A is \"A request to think step by step\", which is an instruction and not information. D, \"The name of the course and the date of the deadline\", has no relation to a bug, and a player sees that at once."
+          ]
+        },
+        {
+          "name": "Practical relevance",
+          "points": 10,
+          "of": 10,
+          "reasons": []
+        },
+        {
+          "name": "Evidence alignment",
+          "points": 0,
+          "of": 15,
+          "isUnmeasured": true,
+          "reasons": [
+            "No evidence scope review of these words exists, so nothing shows that the key agrees with its evidence."
+          ]
+        },
+        {
+          "name": "Natural language",
+          "points": 5,
+          "of": 5,
+          "reasons": []
+        },
+        {
+          "name": "Resistance to guesses",
+          "points": 5,
+          "of": 5,
+          "reasons": []
+        }
+      ]
+    },
+    {
+      "position": 41,
+      "questionKey": "9lStIOlF2Ij5",
+      "rubricVersion": "rubric-1",
+      "score": 96,
+      "verdict": "keep",
+      "dimensions": [
+        {
+          "name": "Question clarity",
+          "points": 16,
+          "of": 20,
+          "reasons": [
+            "minor: answers: Answers B and D overlap. \"Requests to add features that the first prompts left out\" also change \"the code that exists\", so a player stops to ask whether B is a part of D. D stays the best answer in both cases, but the boundary is not clear on the first read."
+          ]
+        },
+        {
+          "name": "Sufficient context",
+          "points": 15,
+          "of": 15,
+          "reasons": []
+        },
+        {
+          "name": "Exactly one defensible answer",
+          "points": 20,
+          "of": 20,
+          "reasons": []
+        },
+        {
+          "name": "Distractor quality",
+          "points": 10,
+          "of": 10,
+          "reasons": []
+        },
+        {
+          "name": "Practical relevance",
+          "points": 10,
+          "of": 10,
+          "reasons": []
+        },
+        {
+          "name": "Evidence alignment",
+          "points": 15,
+          "of": 15,
+          "reasons": []
+        },
+        {
+          "name": "Natural language",
+          "points": 5,
+          "of": 5,
+          "reasons": []
+        },
+        {
+          "name": "Resistance to guesses",
+          "points": 5,
+          "of": 5,
+          "reasons": []
+        }
+      ]
+    },
+    {
+      "position": 47,
+      "questionKey": "itmR4aDntwhM",
+      "rubricVersion": "rubric-1",
+      "score": 70,
+      "verdict": "reword",
+      "dimensions": [
+        {
+          "name": "Question clarity",
+          "points": 16,
+          "of": 20,
+          "reasons": [
+            "minor: setup: \"the main reason that a 2026 survey found for that group\" does not say what the reason is for. The reader must infer that it is the reason to use vibe coding."
+          ]
+        },
+        {
+          "name": "Sufficient context",
+          "points": 6,
+          "of": 15,
+          "reasons": [
+            "major: setup: The setup says that each introduction opens with \"the main reason that a 2026 survey found for that group\", but it does not say that the reasons differ. If two groups can share a reason, \"Build an app without the need to write code\" is also possible for beginners, and only the survey result settles it.",
+            "major: assumption-missing: The survey found a different main reason for each of the three groups, so that each group matches one answer."
+          ]
+        },
+        {
+          "name": "Exactly one defensible answer",
+          "points": 20,
+          "of": 20,
+          "reasons": []
+        },
+        {
+          "name": "Distractor quality",
+          "points": 8,
+          "of": 10,
+          "reasons": [
+            "minor: answer B: \"the tasks of your job\" names the professionals of the setup almost directly, so a reader without software knowledge removes this answer at once. Together with D, which names the non-coders, this lets such a reader match the groups by their labels."
+          ]
+        },
+        {
+          "name": "Practical relevance",
+          "points": 10,
+          "of": 10,
+          "reasons": []
+        },
+        {
+          "name": "Evidence alignment",
+          "points": 0,
+          "of": 15,
+          "isUnmeasured": true,
+          "reasons": [
+            "No evidence scope review of these words exists, so nothing shows that the key agrees with its evidence."
+          ]
+        },
+        {
+          "name": "Natural language",
+          "points": 5,
+          "of": 5,
+          "reasons": []
+        },
+        {
+          "name": "Resistance to guesses",
+          "points": 5,
+          "of": 5,
+          "reasons": []
+        }
+      ]
+    },
+    {
+      "position": 48,
+      "questionKey": "ZmUOhemv/xsw",
+      "rubricVersion": "rubric-1",
+      "score": 74,
+      "verdict": "reword",
+      "dimensions": [
+        {
+          "name": "Question clarity",
+          "points": 20,
+          "of": 20,
+          "reasons": []
+        },
+        {
+          "name": "Sufficient context",
+          "points": 6,
+          "of": 15,
+          "reasons": [
+            "major: question: \"Which scores predicted performance\" does not say if each score is taken alone or if both are in one model. A player who knows statistics can read it as a unique contribution and then pick \"Only the computer science score\", because the two scores can overlap.",
+            "major: assumption-missing: \"Predicted\" means that each score, taken alone, had a relation with performance, and not that each score still added something after the other score was in the model."
+          ]
+        },
+        {
+          "name": "Exactly one defensible answer",
+          "points": 20,
+          "of": 20,
+          "reasons": []
+        },
+        {
+          "name": "Distractor quality",
+          "points": 10,
+          "of": 10,
+          "reasons": []
+        },
+        {
+          "name": "Practical relevance",
+          "points": 8,
+          "of": 10,
+          "reasons": [
+            "minor: question: The setup describes a school that must fill ten places, but the question asks only \"Which scores predicted performance in the study?\". The player recalls a study result and makes no decision for the school, so the scenario is not used."
+          ]
+        },
+        {
+          "name": "Evidence alignment",
+          "points": 0,
+          "of": 15,
+          "isUnmeasured": true,
+          "reasons": [
+            "No evidence scope review of these words exists, so nothing shows that the key agrees with its evidence."
+          ]
+        },
+        {
+          "name": "Natural language",
+          "points": 5,
+          "of": 5,
+          "reasons": []
+        },
+        {
+          "name": "Resistance to guesses",
+          "points": 5,
+          "of": 5,
+          "reasons": []
+        }
+      ]
+    },
+    {
+      "position": 52,
+      "questionKey": "cTv2xSTWJNRJ",
+      "rubricVersion": "rubric-1",
+      "score": 70,
+      "verdict": "reword",
+      "dimensions": [
+        {
+          "name": "Question clarity",
+          "points": 16,
+          "of": 20,
+          "reasons": [
+            "minor: setup: The setup speaks of 'the time that the benchmarks allowed', which is a limit, and the question asks how long an attempt 'took', which is the time used. The player reads both again to see which one is asked."
+          ]
+        },
+        {
+          "name": "Sufficient context",
+          "points": 6,
+          "of": 15,
+          "reasons": [
+            "major: setup: The setup says only 'In 2026 benchmarks'. Several benchmarks and public long builds from 2026 exist, with run times from hours to weeks. A player who knows one with a limit of days picks 'About two days', and the text gives nothing that shows which benchmark is meant.",
+            "major: question: 'How long did the longest single attempt take' does not say what time is measured. Reports on AI agents often state task length as human working time, and that reading leads to months.",
+            "major: assumption-missing: The benchmarks are ones that let a single attempt run for weeks, and not ones with a limit of hours or a few days.",
+            "major: assumption-missing: The time is elapsed clock time of the agent, and not the estimated time that a human needs for the same work.",
+            "major: comparison-undecided: longest: The elapsed time of each single attempt in the benchmarks"
+          ]
+        },
+        {
+          "name": "Exactly one defensible answer",
+          "points": 20,
+          "of": 20,
+          "reasons": []
+        },
+        {
+          "name": "Distractor quality",
+          "points": 10,
+          "of": 10,
+          "reasons": []
+        },
+        {
+          "name": "Practical relevance",
+          "points": 8,
+          "of": 10,
+          "reasons": [
+            "minor: question: The setup gives a real decision, one attempt in one afternoon, but the question asks only for a number to recall. Two days, three weeks and six months all lead to the same decision: the afternoon is too short."
+          ]
+        },
+        {
+          "name": "Evidence alignment",
+          "points": 0,
+          "of": 15,
+          "isUnmeasured": true,
+          "reasons": [
+            "No evidence scope review of these words exists, so nothing shows that the key agrees with its evidence."
+          ]
+        },
+        {
+          "name": "Natural language",
+          "points": 5,
+          "of": 5,
+          "reasons": []
+        },
+        {
+          "name": "Resistance to guesses",
+          "points": 5,
+          "of": 5,
+          "reasons": []
+        }
+      ]
+    },
+    {
+      "position": 56,
+      "questionKey": "W0n8AyzyiUUg",
+      "rubricVersion": "rubric-1",
+      "score": 75,
+      "verdict": "reword",
+      "dimensions": [
+        {
+          "name": "Question clarity",
+          "points": 20,
+          "of": 20,
+          "reasons": []
+        },
+        {
+          "name": "Sufficient context",
+          "points": 15,
+          "of": 15,
+          "reasons": []
+        },
+        {
+          "name": "Exactly one defensible answer",
+          "points": 16,
+          "of": 20,
+          "reasons": [
+            "minor: answer B: 'No text descriptions' also covers images with an empty alt attribute, which pass a checker. An expert can use this exception to argue for B, although it is not the most likely case."
+          ]
+        },
+        {
+          "name": "Distractor quality",
+          "points": 4,
+          "of": 10,
+          "reasons": [
+            "major: answers: Only B attracts a person with some knowledge. The setup says that the customer is blind and that the screen reader 'reads the page aloud', so 'too little color contrast' in A is out at once. 'Load too slowly for the screen reader' in C names a problem that a person with some knowledge does not connect to a customer who cannot tell what the images show."
+          ]
+        },
+        {
+          "name": "Practical relevance",
+          "points": 10,
+          "of": 10,
+          "reasons": []
+        },
+        {
+          "name": "Evidence alignment",
+          "points": 0,
+          "of": 15,
+          "isUnmeasured": true,
+          "reasons": [
+            "No evidence scope review of these words exists, so nothing shows that the key agrees with its evidence."
+          ]
+        },
+        {
+          "name": "Natural language",
+          "points": 5,
+          "of": 5,
+          "reasons": []
+        },
+        {
+          "name": "Resistance to guesses",
+          "points": 5,
+          "of": 5,
+          "reasons": []
+        }
+      ]
+    },
+    {
+      "position": 59,
+      "questionKey": "CPG5BpX54ZRh",
+      "rubricVersion": "rubric-1",
+      "score": 64,
+      "verdict": "reword",
+      "dimensions": [
+        {
+          "name": "Question clarity",
+          "points": 8,
+          "of": 20,
+          "reasons": [
+            "major: answer A: \"Give half of the beginners each style\" needs a second read. It can also mean that one half of the beginners gets both styles, which is not a comparison of two groups. The intended meaning is that one half gets style A and the other half gets style B."
+          ]
+        },
+        {
+          "name": "Sufficient context",
+          "points": 12,
+          "of": 15,
+          "reasons": [
+            "minor: answer A: Answer A does not say that the split is random or that the bug is new. The beginners already fixed bug 1 and bug 2, and unequal halves can also cause a difference. The answer stays the best one, but it is weaker than it needs to be."
+          ]
+        },
+        {
+          "name": "Exactly one defensible answer",
+          "points": 20,
+          "of": 20,
+          "reasons": []
+        },
+        {
+          "name": "Distractor quality",
+          "points": 4,
+          "of": 10,
+          "reasons": [
+            "major: answers: Only answer C attracts a person with some knowledge. Answer D asks for a preference, while the setup is about speed, so this person sees at once that it does not show a cause. Answer B changes the AI model, and nothing in the setup makes the model a suspect."
+          ]
+        },
+        {
+          "name": "Practical relevance",
+          "points": 10,
+          "of": 10,
+          "reasons": []
+        },
+        {
+          "name": "Evidence alignment",
+          "points": 0,
+          "of": 15,
+          "isUnmeasured": true,
+          "reasons": [
+            "No evidence scope review of these words exists, so nothing shows that the key agrees with its evidence."
+          ]
+        },
+        {
+          "name": "Natural language",
+          "points": 5,
+          "of": 5,
+          "reasons": []
+        },
+        {
+          "name": "Resistance to guesses",
+          "points": 5,
+          "of": 5,
+          "reasons": []
+        }
+      ]
+    },
+    {
+      "position": 61,
+      "questionKey": "lZN+c9Bz+Rbq",
+      "rubricVersion": "rubric-1",
+      "score": 99,
+      "verdict": "keep",
+      "dimensions": [
+        {
+          "name": "Question clarity",
+          "points": 20,
+          "of": 20,
+          "reasons": []
+        },
+        {
+          "name": "Sufficient context",
+          "points": 15,
+          "of": 15,
+          "reasons": []
+        },
+        {
+          "name": "Exactly one defensible answer",
+          "points": 20,
+          "of": 20,
+          "reasons": []
+        },
+        {
+          "name": "Distractor quality",
+          "points": 10,
+          "of": 10,
+          "reasons": []
+        },
+        {
+          "name": "Practical relevance",
+          "points": 10,
+          "of": 10,
+          "reasons": []
+        },
+        {
+          "name": "Evidence alignment",
+          "points": 15,
+          "of": 15,
+          "reasons": []
+        },
+        {
+          "name": "Natural language",
+          "points": 5,
+          "of": 5,
+          "reasons": []
+        },
+        {
+          "name": "Resistance to guesses",
+          "points": 4,
+          "of": 5,
+          "reasons": [
+            "minor: setup: \"The teacher expects the wrong AI code to make them look for the fault themselves\" signals that this expectation fails, which removes D. \"The beginners can use the tool as much as they want\" then points to the answer with more use of the tool. A careful reader with no software knowledge can reach A."
+          ]
+        }
+      ]
+    },
+    {
+      "position": 62,
+      "questionKey": "CcL55abvlQRx",
+      "rubricVersion": "rubric-1",
+      "score": 93,
+      "verdict": "keep",
+      "dimensions": [
+        {
+          "name": "Question clarity",
+          "points": 16,
+          "of": 20,
+          "reasons": [
+            "minor: setup: The phrase \"published in 2026\" and the count \"47\" do not help the player to choose an answer."
+          ]
+        },
+        {
+          "name": "Sufficient context",
+          "points": 15,
+          "of": 15,
+          "reasons": []
+        },
+        {
+          "name": "Exactly one defensible answer",
+          "points": 20,
+          "of": 20,
+          "reasons": []
+        },
+        {
+          "name": "Distractor quality",
+          "points": 8,
+          "of": 10,
+          "reasons": [
+            "minor: answer C: \"Its results become better with each year\" has no link to the setup, which says nothing about change over time. It is also the only answer that does not compare production with prototypes, so a player drops it at once. Answers A and D remain plausible."
+          ]
+        },
+        {
+          "name": "Practical relevance",
+          "points": 10,
+          "of": 10,
+          "reasons": []
+        },
+        {
+          "name": "Evidence alignment",
+          "points": 15,
+          "of": 15,
+          "reasons": []
+        },
+        {
+          "name": "Natural language",
+          "points": 5,
+          "of": 5,
+          "reasons": []
+        },
+        {
+          "name": "Resistance to guesses",
+          "points": 4,
+          "of": 5,
+          "reasons": [
+            "minor: setup: The setup says \"much evidence on prototypes and little on software in production\", and answer B, \"Its results are less known than in prototypes\", is close to a paraphrase of it. The sentence \"It did not measure how often projects fail\" also removes answer A directly. A careful reader finds the answer with no knowledge of software."
+          ]
+        }
+      ]
+    },
+    {
+      "position": 89,
+      "questionKey": "Aq4eLuaIJI1L",
+      "rubricVersion": "rubric-1",
+      "score": 58,
+      "verdict": "reword",
+      "dimensions": [
+        {
+          "name": "Question clarity",
+          "points": 8,
+          "of": 20,
+          "reasons": [
+            "major: answer B: \"Ask what the function returns for an input that you choose\" does not say who is asked. Answer A asks the AI tool and answer C asks the beginner, so a player can read B as a question to the AI tool. On that reading, B does not test the beginner.",
+            "major: answer C: \"how sure they are of their answer\" refers to an answer, but the beginner gave no answer in the setup. The beginner only made a statement. The player must read the option again to find what \"their answer\" is."
+          ]
+        },
+        {
+          "name": "Sufficient context",
+          "points": 6,
+          "of": 15,
+          "reasons": [
+            "major: assumption-missing: In answer B, the beginner is the person who is asked, and not the AI tool."
+          ]
+        },
+        {
+          "name": "Exactly one defensible answer",
+          "points": 20,
+          "of": 20,
+          "reasons": []
+        },
+        {
+          "name": "Distractor quality",
+          "points": 4,
+          "of": 10,
+          "reasons": [
+            "major: answers: The question asks for a check of the beginner. In A the AI tool does the explanation, and in D the function is run, so neither gets any response from the beginner. A person with some knowledge sees this at once. Only C is left as a wrong answer that this person can pick, and the setup already makes a self-report weak. A careful reader who never worked with software can also find B by elimination."
+          ]
+        },
+        {
+          "name": "Practical relevance",
+          "points": 10,
+          "of": 10,
+          "reasons": []
+        },
+        {
+          "name": "Evidence alignment",
+          "points": 0,
+          "of": 15,
+          "isUnmeasured": true,
+          "reasons": [
+            "No evidence scope review of these words exists, so nothing shows that the key agrees with its evidence."
+          ]
+        },
+        {
+          "name": "Natural language",
+          "points": 5,
+          "of": 5,
+          "reasons": []
+        },
+        {
+          "name": "Resistance to guesses",
+          "points": 5,
+          "of": 5,
+          "reasons": []
+        }
+      ]
+    },
+    {
+      "position": 92,
+      "questionKey": "oLWZpdaffp97",
+      "rubricVersion": "rubric-1",
+      "score": 70,
+      "verdict": "reword",
+      "dimensions": [
+        {
+          "name": "Question clarity",
+          "points": 8,
+          "of": 20,
+          "reasons": [
+            "major: answer C: \"Its results and data\" is unclear. \"Results\" can mean the output of the app or the test results and scores in the setup. \"Data\" is also unclear, because the app does not hold patient data before the start. A player reads the phrase twice, and the second meaning makes the review look like a repeat of known numbers."
+          ]
+        },
+        {
+          "name": "Sufficient context",
+          "points": 15,
+          "of": 15,
+          "reasons": []
+        },
+        {
+          "name": "Exactly one defensible answer",
+          "points": 20,
+          "of": 20,
+          "reasons": []
+        },
+        {
+          "name": "Distractor quality",
+          "points": 10,
+          "of": 10,
+          "reasons": []
+        },
+        {
+          "name": "Practical relevance",
+          "points": 10,
+          "of": 10,
+          "reasons": []
+        },
+        {
+          "name": "Evidence alignment",
+          "points": 0,
+          "of": 15,
+          "isUnmeasured": true,
+          "reasons": [
+            "No evidence scope review of these words exists, so nothing shows that the key agrees with its evidence."
+          ]
+        },
+        {
+          "name": "Natural language",
+          "points": 5,
+          "of": 5,
+          "reasons": []
+        },
+        {
+          "name": "Resistance to guesses",
+          "points": 2,
+          "of": 5,
+          "reasons": [
+            "major: answers: Answers A, B and D start with \"A longer\", \"A second\" and \"A second\", so each one announces a repeat of an earlier check. Only C has no repeat word, and only C has the authority phrase \"an outside expert\". With the question covered, C still stands out."
+          ]
+        }
+      ]
+    }
+  ]
+}

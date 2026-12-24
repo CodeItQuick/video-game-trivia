@@ -1,0 +1,13 @@
+{
+  "questionKey": "Aq4eLuaIJI1L",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "Both objectives ask the player to choose a check of the understanding of the beginner, and not a check of the code. A prediction of the return value for a chosen input is that check.",
+  "flags": [
+    {
+      "kind": "no-knowledge",
+      "explanation": "The question asks for a check \"if this beginner understands the function\". A gives an explanation to the beginner, C asks \"how sure they are\", and D checks the \"correct results\" of the code. Only B makes the beginner show something about the function, so general reasoning gives the key.",
+      "suggestedFix": "Replace A or C with a task that the beginner does and that looks like proof of understanding, such as to repeat the explanation of the AI tool from memory. Keep the key."
+    }
+  ]
+}

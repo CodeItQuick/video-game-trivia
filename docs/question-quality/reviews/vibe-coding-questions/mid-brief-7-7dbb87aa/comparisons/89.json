@@ -1,0 +1,13 @@
+{
+  "questionKey": "qzNRWrMk0zJj",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "Both objectives ask the player to choose a check that shows real understanding of generated code and not a self-report. The player picks an action in a case, so practical-application fits.",
+  "flags": [
+    {
+      "kind": "no-knowledge",
+      "explanation": "The setup shows that the statement of the beginner is not reliable: \"beginners understood such code in only about a third of the cases\". Answers C, \"how sure they are\", and D, \"look familiar\", ask for the same opinion again, and the name \"sortByPrice\" gives away answer A. Only B asks for a demonstration, so general reasoning gives the key.",
+      "suggestedFix": "Replace answer C or D with a request that also produces a demonstration but does not need the logic of the code, for example to read the function aloud line by line."
+    }
+  ]
+}

@@ -131,6 +131,18 @@ describe('InMemoryAnswerHistory displays', () => {
     });
 });
 
+describe('InMemoryAnswerHistory everyone', () => {
+    it('gives the answers and the displays of all players, each with its player', async () => {
+        const history = new InMemoryAnswerHistory();
+        await history.display('player-1', shown('sitting-1', 'key-2'));
+        await history.record('player-2', answer({ sessionId: 'sitting-2', questionKey: 'key-1' }));
+
+        const { answers, displays } = await history.everyone();
+        expect(answers).toMatchObject([{ playerId: 'player-2', sessionId: 'sitting-2', questionKey: 'key-1' }]);
+        expect(displays).toEqual([{ playerId: 'player-1', sessionId: 'sitting-1', questionerType: 'security', questionKey: 'key-2' }]);
+    });
+});
+
 describe('InMemoryAnswerHistory displayCounts', () => {
     it('counts each sitting once, and an answer with no display too', async () => {
         const history = new InMemoryAnswerHistory();
@@ -162,6 +174,7 @@ describe('PostgresAnswerHistory with a database that is down', () => {
         ['eventsFor', history => history.eventsFor('player-1')],
         ['display', history => history.display('player-1', answer())],
         ['abandonedFor', history => history.abandonedFor('player-1')],
+        ['everyone', history => history.everyone()],
         ['displayCounts', history => history.displayCounts()],
         ['forget', history => history.forget('player-1')],
         ['reassign', history => history.reassign('player-1', 'player-2')],

@@ -1,0 +1,102 @@
+{
+  "questionKey": "UPB0ayEFBzhp",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A small experiment shows fewer reruns with error message style B. Before you accept that style B caused the difference, which rival cause in the design must you check and exclude first?",
+  "inferredObjective": "The player can find a confounded variable in a small comparison: each style is tied to one bug, so the effect of the style and the effect of the bug cannot be separated. The player also sees that the random order already handles practice.",
+  "givenInformation": [
+    "Twenty beginners take part, and each one fixes both bugs.",
+    "Bug 1 always has style A, and bug 2 always has style B.",
+    "The order is random.",
+    "The beginners need fewer reruns with style B.",
+    "A colleague concludes that style B is better."
+  ],
+  "explanationOnly": [
+    "The name for this problem is a confound.",
+    "A better design swaps the pairs, so that half of the beginners fix bug 1 with style B.",
+    "Random order spreads a practice effect across the two conditions."
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "Style and bug always change together. An easier bug 2 gives the same result with no effect of the style. The random order already spreads practice across both bugs, and tone and length are parts of style B, not rivals to it.",
+  "confidence": 0.93,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "Every beginner has the same pairs: bug 1 with style A and bug 2 with style B.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The random order is the order of the two tasks for each beginner, so practice does not favor bug 2.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "Two different bugs can need a different number of reruns, whatever the message style is.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The tone and the length of a message are parts of its style.", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    {
+      "reading": "\"Rule out first\" means: which explanation can you dismiss at once from the facts given? The random order already dismisses practice.",
+      "answer": "A",
+      "removedByText": false,
+      "resolvedBy": "A question that says that the explanation is still open, for example one that asks which other explanation the result still allows."
+    },
+    {
+      "reading": "All beginners fix bug 1 before bug 2, because the setup names the bugs in that sequence.",
+      "answer": "A",
+      "removedByText": true,
+      "resolvedBy": "The setup says \"in a random order\"."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "People improve on a second task, so practice is a usual threat when each person does two tasks. The names bug 1 and bug 2 suggest a sequence.",
+      "assumptions": ["Most beginners fix bug 2 after bug 1."],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The order is random, so about half of the beginners fix bug 2 first. Practice does not favor style B in a systematic way.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "Style B is only used on bug 2. If bug 2 is easier, the reruns decrease with no help from the style, and the random order does not correct this.",
+      "assumptions": ["The pairs of bug and style are the same for all beginners.", "Bugs differ in difficulty."],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "The design ties bug to style completely, so the data cannot separate the two causes. No other listed answer is a rival cause that the design leaves open.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "A friendlier tone can keep beginners calm, so they read the message with more care and rerun less. The content of the message is then not the cause.",
+      "assumptions": ["Tone is separate from the style that the colleague judges."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Tone is a part of style B. If the tone reduces the reruns, style B is still better, so this explains the claim and does not compete with it.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "The styles can differ in length, and more words can carry more help. The length is then the cause, not the format.",
+      "assumptions": ["Length is separate from the style that the colleague judges."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Length is a property of style B. If the extra words help, style B is still better for these beginners. The difficulty of the bug is outside the style and can cancel the claim.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [
+    {
+      "word": "first",
+      "decidedBy": "The rival cause that the design leaves fully open and that can cancel the colleague's claim. The question does not state this criterion. Another choice is the explanation that the given facts dismiss most easily, which gives answer A.",
+      "isStated": false,
+      "changesAnswer": true,
+      "resolvedBy": "Words in the question that ask for the explanation that the design leaves open."
+    }
+  ],
+  "secondReadWords": ["rule out first"],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "question",
+      "category": "comprehension",
+      "severity": "major",
+      "explanation": "\"Which other explanation do you rule out first?\" has two meanings. It can ask which rival cause you must still check, which gives B. It can also ask which cause you can dismiss at once, and \"in a random order\" dismisses practice, which gives A. The word \"first\" does not state its criterion, so a player who understands the design can pick A.",
+      "recommendation": "Ask for the explanation that the design leaves open, for example \"Which other explanation does this test leave open?\", and remove \"first\"."
+    }
+  ],
+  "verdict": "reword"
+}

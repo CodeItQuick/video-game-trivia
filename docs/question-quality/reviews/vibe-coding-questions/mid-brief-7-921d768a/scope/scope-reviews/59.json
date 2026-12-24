@@ -1,0 +1,100 @@
+{
+  "questionKey": "PQZdAqZUK2/c",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Twenty beginners who fix bugs with the help of AI error messages.",
+      "inEvidence": "CS1 students on debugging tasks, 106 students with GPT-4 in 2024 and 80 with GPT-4o in 2025.",
+      "standing": "match",
+      "explanation": "\"Twenty beginners\" is a specific case of the \"CS1 students\" in the boundary. The smaller number is a detail of the scenario.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "Each beginner uses style A on bug 1 and style B on bug 2, in a random order, so each style is tied to one bug.",
+      "inEvidence": "Two within-subjects studies that compared error message styles on six debugging tasks each.",
+      "standing": "match",
+      "explanation": "The setup is also a within-subjects comparison of message styles on debugging tasks. It ties each style to one bug, and the finding that the task affected reruns more than the style shows why that matters. The boundary does not say how the studies assigned styles to tasks, but the answer does not need that fact.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The number of reruns that a beginner needs to fix a bug.",
+      "inEvidence": "The boundary names \"reruns and failures\" as measures that the task affected.",
+      "standing": "match",
+      "explanation": "The question uses \"fewer reruns\", and the boundary reports the effect of the task on \"reruns\".",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "A difference between the bugs, and not the message style, can produce the difference in reruns.",
+      "inEvidence": "\"The task itself affected reruns and failures more than the message style did.\"",
+      "standing": "match",
+      "explanation": "In the question and in the boundary, the task has an effect on the reruns. The easier bug gives fewer reruns, which agrees with that effect.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "A test that gives each style its own bug cannot separate the effect of the style from the effect of the bug.",
+      "inEvidence": "The task had a larger effect than the message style. Learning effects of error feedback belong to another ledger.",
+      "standing": "match",
+      "explanation": "The correct answer rests on the limit about the task effect. The question makes no statement about learning from error feedback or about the preference of the students.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "The easier bug is an explanation that the test \"leaves open\", not a proven cause.",
+      "inEvidence": "Moderate grade, two within-subjects studies, with a task effect larger than the style effect.",
+      "standing": "match",
+      "explanation": "\"Leave open\" states a possibility only. The moderate evidence supports that level of certainty.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "experimental",
+    "basis": "\"Two within-subjects studies of CS1 students on six debugging tasks each\", which compared expert explanations and tuned GPT-4o with baseline explanations"
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "An easier bug is another possible explanation for the fewer reruns.",
+      "inEvidence": "Within-subjects experiments in which \"the task itself affected reruns and failures more than the message style did\".",
+      "severity": "none",
+      "explanation": "The question offers a possible cause and does not state it as the cause. The experimental design and the word \"affected\" support an effect of the task on reruns.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "The question is about the result of a group of twenty beginners in one test.",
+      "inEvidence": "Group results from 106 and 80 students.",
+      "severity": "none",
+      "explanation": "The question makes no certain statement about one person. It names only what the group test \"leaves open\".",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "The difference between the bugs is an open explanation.",
+      "inEvidence": "The task affected reruns more than the message style did in two studies.",
+      "severity": "none",
+      "explanation": "\"Leave open\" does not say that the bug always, or certainly, explains the result.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The question asks for an explanation that one test cannot exclude.",
+      "inEvidence": "Within-subjects experiments with students, not a benchmark or a corpus.",
+      "severity": "none",
+      "explanation": "The question does not use a benchmark or corpus difference to say why one system failed one task.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "Beginners compare two unnamed styles of AI error message on two bugs.",
+      "inEvidence": "CS1 students, GPT-4 and GPT-4o, six debugging tasks in each study.",
+      "severity": "none",
+      "explanation": "The scenario stays with beginners and error messages. It does not apply the result to professionals or to all tools.",
+      "suggestedFix": ""
+    }
+  ]
+}

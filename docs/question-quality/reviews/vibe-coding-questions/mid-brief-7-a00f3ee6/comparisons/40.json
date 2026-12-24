@@ -1,0 +1,13 @@
+{
+  "questionKey": "wTDJ1FsDi8AO",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "Both objectives ask the player to supply the expected behavior and the actual behavior that a short debugging request lacks. The key states these two items.",
+  "flags": [
+    {
+      "kind": "no-knowledge",
+      "explanation": "The setup shows that the request holds only \"the code and three words\", so a careful player sees that it does not describe the fault. \"The code again\" repeats what is there, and \"The name of the course and the date of the deadline\" has no relation to a bug. Only \"The result that the code must give and its result now\" adds information about the bug.",
+      "suggestedFix": "Replace B and D with information that a beginner can believe is the missing part, such as the language version or the steps that the beginner already tried. Keep the key."
+    }
+  ]
+}

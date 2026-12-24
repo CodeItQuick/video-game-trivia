@@ -1,0 +1,13 @@
+{
+  "questionKey": "UQZVcmu2N/Rj",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "Both objectives say that writing skill and computer science achievement each predict vibe coding performance. The text asks which of the two scores has that support, and the choice of the students depends on the answer.",
+  "flags": [
+    {
+      "kind": "different-type",
+      "explanation": "The question \"Which scores does a 2026 study of 100 students support?\" asks for the result of a study that the setup does not show. The four answers are possible findings, from \"Neither of the two scores\" to \"Both of the two scores\", and not actions under the limits of a case. The player places an own estimate against a measured result, which is research-calibration and not practical-application.",
+      "suggestedFix": "Change the assessment type to research-calibration. The setup already gives the decision that depends on the result."
+    }
+  ]
+}

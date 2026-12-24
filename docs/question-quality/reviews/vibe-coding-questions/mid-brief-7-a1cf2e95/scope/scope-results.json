@@ -1,0 +1,103 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "mid.ts",
+  "promptVersion": "evidence-scope-brief-2",
+  "withoutClaim": [],
+  "results": [
+    {
+      "position": 52,
+      "questionKey": "w/SmqvvwHlSS",
+      "claimIds": [
+        "vibe_coding-63"
+      ],
+      "design": {
+        "kind": "benchmark",
+        "basis": "\"solved 19 of 22 standards-driven tasks\" and \"SWE-AGI with gpt-5.3-codex and claude-opus-4.6, and MirrorCode\""
+      },
+      "passes": false,
+      "flags": [
+        {
+          "aspect": "conditions",
+          "inQuestion": "The specification is precise, the agent had \"several days for each attempt\", and \"the report shows no shorter runs\".",
+          "inEvidence": "The specification is \"precise\" and \"authoritative\". The boundary says \"Large budgets, up to 19 days for one attempt\".",
+          "standing": "wider",
+          "explanation": "The precise specification and the large budget agree with the evidence. But \"up to 19 days for one attempt\" gives only a maximum. It does not say that each attempt had several days, or that no run was shorter. The missing fact is the range of the run times. The large budgets still support the caution in the correct answer.",
+          "suggestedFix": "Replace the second sentence of the setup with \"The agent had a large budget, with up to 19 days for one attempt, and the report gives no separate result for short runs.\""
+        }
+      ],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 59,
+      "questionKey": "hAqnpkxy41de",
+      "claimIds": [
+        "vibe_coding-83"
+      ],
+      "design": {
+        "kind": "experimental",
+        "basis": "\"Two within-subjects studies of CS1 students on six debugging tasks each\", which compared handwritten expert explanations with GPT-4 and tuned GPT-4o with baseline GPT-4o"
+      },
+      "passes": false,
+      "flags": [
+        {
+          "aspect": "outcome",
+          "inQuestion": "The beginners are \"faster\" on bug 2, and the player learns that the bug can explain the difference in speed.",
+          "inEvidence": "The style result is about the speed of repair (\"speeds novice repair\"). The task result is about \"reruns and failures\".",
+          "standing": "wider",
+          "explanation": "The correct answer rests on the effect of the task, and the boundary reports that effect for reruns and failures only. It does not say that the task also changed the repair time. The question extends the task effect to speed.",
+          "suggestedFix": "In the setup, replace \"and they are faster\" with \"and they need fewer reruns\"."
+        }
+      ],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 89,
+      "questionKey": "x8bhyFehfSSJ",
+      "claimIds": [
+        "vibe_coding-22"
+      ],
+      "design": {
+        "kind": "observational",
+        "basis": "\"understood what LLM-generated code does in only 32.5 percent of task instances\" and \"32 CS1 students on 160 task instances\". The words give a measured rate and name no assigned conditions."
+      },
+      "passes": false,
+      "flags": [
+        {
+          "aspect": "outcome",
+          "inQuestion": "Which request best shows whether the beginner understands the function. The answer is to ask for the return value for two equal prices.",
+          "inEvidence": "How often beginners understood what the code does: \"only 32.5 percent of task instances\".",
+          "standing": "different",
+          "explanation": "The finding measures how often understanding occurs. It does not compare ways to test understanding. It supports the doubt about \"I understand how this code works\", but it does not support a question about a specific input over a run, a one-sentence purpose or a pointer to the sort line. The missing fact is which of these requests separates beginners who understand the code from beginners who do not.",
+          "suggestedFix": "Ask how far to trust the beginner's statement, with the correct answer that beginners often do not understand what AI-written code does, so check it first. As an alternative, add a claim that compares ways to test code comprehension."
+        },
+        {
+          "aspect": "certainty",
+          "inQuestion": "One request \"best shows\" whether the beginner understands the function.",
+          "inEvidence": "A moderate grade for a comprehension rate, with no ranking of ways to check comprehension.",
+          "standing": "wider",
+          "explanation": "The word \"best\" ranks four requests. The claim and the boundary give no result that ranks them, so the question sounds more sure than the evidence permits.",
+          "suggestedFix": "Remove the ranking word \"best\" and ask about the need to check the beginner's understanding, or add a claim that ranks the checks."
+        }
+      ],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 92,
+      "questionKey": "BWRB4CFzbOCc",
+      "claimIds": [
+        "vibe_coding-19"
+      ],
+      "design": {
+        "kind": "observational",
+        "basis": "\"Two 2026 single-case reports\"; an independent review of one finished app, and a report of a catalog that \"failed silently\". No assigned conditions are named."
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    }
+  ]
+}

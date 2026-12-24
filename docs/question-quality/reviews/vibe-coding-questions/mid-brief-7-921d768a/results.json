@@ -1,0 +1,86 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "mid.ts",
+  "seed": "1798111689670",
+  "promptVersion": "reviewer-brief-7",
+  "date": "2026-12-24T11:28:53.413Z",
+  "results": [
+    {
+      "bank": "vibe-coding-questions",
+      "file": "mid.ts",
+      "position": 59,
+      "questionKey": "PQZdAqZUK2/c",
+      "tags": [
+        "Iteration & Repair",
+        "Task Effect"
+      ],
+      "selectedAnswer": "B",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "C",
+      "confidence": 0.95,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [
+        {
+          "reading": "The beginners do bug 1 first and bug 2 second, so practice explains the result.",
+          "answer": "C",
+          "removedByText": true,
+          "resolvedBy": "The setup says that each beginner fixes the bugs in a random order."
+        },
+        {
+          "reading": "The question asks which feature of style B causes the fewer reruns.",
+          "answer": "D",
+          "removedByText": true,
+          "resolvedBy": "The question asks for an other explanation, after the colleague's claim that style B is better."
+        }
+      ],
+      "inferredObjective": "The player finds a confound in a small comparison test: the style and the bug always change together, so the test cannot separate their effects. The player also sees that a random order removes the practice effect.",
+      "answerableWithoutKnowledge": true,
+      "categories": [],
+      "seriousCategories": []
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "mid.ts",
+      "position": 89,
+      "questionKey": "41PDYE5UHufl",
+      "tags": [
+        "Checking Unread Code",
+        "Reading Generated Code"
+      ],
+      "selectedAnswer": "B",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "A",
+      "confidence": 0.95,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [
+        {
+          "text": "The player is a colleague or a mentor who can ask the beginner a question. The text does not name the role.",
+          "resolvedBy": "The role of the player, for example a mentor or a reviewer of the change."
+        }
+      ],
+      "otherReadings": [
+        {
+          "reading": "The question asks how to protect the live app before a change, so a run of the function gives a baseline.",
+          "answer": "A",
+          "removedByText": true,
+          "resolvedBy": "The setup says that the function works, it quotes the claim of understanding, and the reason in A is about understanding and not about a baseline."
+        }
+      ],
+      "inferredObjective": "The player knows that a claim of understanding from a beginner is weak evidence, and that an explanation of the code in the beginner's own words tests that claim.",
+      "answerableWithoutKnowledge": true,
+      "categories": [
+        "guess-resistance"
+      ],
+      "seriousCategories": []
+    }
+  ]
+}

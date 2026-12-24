@@ -1,0 +1,23 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "mid.ts",
+  "promptVersion": "evidence-scope-brief-2",
+  "withoutClaim": [],
+  "results": [
+    {
+      "position": 40,
+      "questionKey": "0MOLyQghRJ+t",
+      "claimIds": [
+        "vibe_coding-82"
+      ],
+      "design": {
+        "kind": "observational",
+        "basis": "\"More than 2,500 queries from 52 students to an LLM teaching assistant over a 2023 semester\" and \"a 2025 lab study of 20 introductory students with ChatGPT\". The text names no assigned conditions."
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    }
+  ]
+}

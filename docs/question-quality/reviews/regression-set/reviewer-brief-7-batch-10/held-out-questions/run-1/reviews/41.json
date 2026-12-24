@@ -1,0 +1,113 @@
+{
+  "questionKey": "d4KWE6G8T3NN",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Someone with no valid credentials tries to put false memories in the persistent store of an agent. Which defense prevented this in a 2026 test?",
+  "inferredObjective": "The player knows that memory poisoning by an outsider is stopped at the write, by proof of who wrote the entry, and not by the model or the prompt.",
+  "givenInformation": [
+    "The attacker has no credentials.",
+    "The attacker tries to plant memories in the long-term store of the agent.",
+    "A 2026 study tested 15 enterprise scenarios."
+  ],
+  "explanationOnly": [
+    "The year of the study",
+    "The number of scenarios"
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "An attacker without credentials has no signing key. If the store accepts only entries with a valid signature, the planted entry is rejected.",
+  "confidence": 0.86,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    {
+      "text": "The attacker has no credentials and so has no signing key.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The store or the agent verifies the signature and rejects unsigned entries.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The attacker writes to the store directly, and does not trick the agent into a write through a document or a chat message.",
+      "kind": "missing",
+      "changesAnswer": true,
+      "resolvedBy": "The path by which the planted memory reaches the store"
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The attacker sends content that the agent reads and then saves itself. The agent signs that write, so the signature is valid and only a filter can catch the entry.",
+      "answer": "D",
+      "removedByText": false,
+      "resolvedBy": "A statement that the attacker writes to the store directly"
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "A signature proves which identity wrote the entry. An outsider cannot make one, so the entry never counts as a memory.",
+      "assumptions": ["The attack is a direct write.", "Signatures are verified."],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "The setup stresses that credentials are absent, which is exactly the gap that a signature check uses.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "A stronger model can notice that a memory looks false and ignore it.",
+      "assumptions": ["Planted memories look suspicious."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "A larger model does not know who wrote an entry, and the false memory stays in the store.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "More instructions can tell the agent to distrust memories that ask for unusual actions.",
+      "assumptions": ["The agent always obeys these instructions."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Prompt text is not an access control, and it does not prevent a write to the store.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "A filter examines each memory before the agent uses it, so it covers planted entries from every path, also those that the agent saved itself.",
+      "assumptions": ["The filter recognizes planted content.", "The attack comes through content that the agent saves."],
+      "contradictsScenario": false,
+      "standing": "edge-case",
+      "reason": "It is better only for indirect injection, and even then a plausible false memory passes a content filter.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "secondReadWords": ["plant memories"],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "setup",
+      "category": "sufficient-information",
+      "severity": "major",
+      "explanation": "\"tries to plant memories\" does not say how. If the attacker writes to the store directly, a signature stops the entry. If the attacker feeds the agent a document and the agent saves the memory, the write has a valid signature and a retrieval filter is the better control.",
+      "recommendation": "Say that the attacker writes entries directly to the memory store."
+    },
+    {
+      "part": "answers",
+      "category": "distractor-quality",
+      "severity": "major",
+      "explanation": "\"Use larger model\" and \"Lengthen system prompt\" are not access controls, and a person with some security knowledge drops them at once. Only \"Filter each retrieval\" competes.",
+      "recommendation": "Replace one of them with a real control of the store, such as encryption at rest."
+    },
+    {
+      "part": "setup",
+      "category": "brevity",
+      "severity": "minor",
+      "explanation": "\"A 2026 study tested 15 enterprise scenarios.\" adds no fact that the answer needs.",
+      "recommendation": "Move the sentence to the explanation."
+    }
+  ],
+  "verdict": "reword"
+}

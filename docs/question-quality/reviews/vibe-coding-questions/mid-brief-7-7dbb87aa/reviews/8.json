@@ -1,0 +1,151 @@
+{
+  "questionKey": "0hG8kL3qPff7",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A beginner course swaps raw compiler errors for GPT-4 explanations. Based on studies that compared the two kinds of message with beginners, will students find the errors clearer, and will they fix them faster?",
+  "inferredObjective": "The player knows that a friendlier AI explanation of an error improves how clear the error feels, and that this does not reliably shorten the time to fix it. The player separates perceived help from measured help.",
+  "givenInformation": [
+    "The course is for beginners in programming.",
+    "Plain-language explanations from GPT-4 replace the compiler messages.",
+    "The teacher tracks how clear the students find the errors.",
+    "The teacher tracks how fast the students fix the errors.",
+    "Studies compared beginners with both kinds of message."
+  ],
+  "explanationOnly": [
+    "The name, the size and the design of the study or studies.",
+    "The number of tasks in which the GPT-4 messages gave a shorter time to fix.",
+    "How expert handwritten messages compare with both kinds."
+  ],
+  "selectedAnswer": "D",
+  "selectedReason": "From memory, a controlled study of novices found that GPT-4 error messages beat the compiler messages on time to fix in only a small part of the tasks, while the students rated the explanations more favorably. A clear description of an error does not remove the work to find and make the correct change.",
+  "confidence": 0.86,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    {
+      "text": "Beginners rate plain-language explanations as clearer than compiler messages.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The studies measured the time to fix an error, and not the number of attempts or the rate of repeated errors.",
+      "kind": "missing",
+      "changesAnswer": true,
+      "resolvedBy": "A statement in the question that the studies timed the fixes. As I remember it, a large trial in an online course reported fewer attempts and fewer repeated errors with GPT messages, which points to B."
+    },
+    {
+      "text": "The students get only the explanation, and not corrected code that they can copy.",
+      "kind": "missing",
+      "changesAnswer": true,
+      "resolvedBy": "A statement in the setup that the GPT-4 message explains the error and does not give the corrected code."
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The question asks about all studies of AI error messages for beginners, which include trials that count attempts and repeated errors and that report an improvement.",
+      "answer": "B",
+      "removedByText": false,
+      "resolvedBy": "Words that limit the question to controlled studies that measured the time to fix."
+    },
+    {
+      "reading": "The question asks what the teacher expects, and not what the studies found.",
+      "answer": "B",
+      "removedByText": true,
+      "resolvedBy": "The question says that studies predict the result."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "The explanation can point to the cause, so students fix the error sooner, while the extra text for a beginner reads as no clearer than the short compiler message.",
+      "assumptions": [
+        "Beginners do not rate plain language as clearer.",
+        "The explanation still speeds up the fix."
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Plain language that replaces cryptic compiler text improves the clarity rating more easily than it improves the speed. A gain in speed with no gain in clarity reverses the pattern that studies report.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "Compiler messages are a known obstacle for beginners. A message that states the cause in plain words removes the time to decode it. A large trial with GPT messages reported fewer attempts and fewer repeated errors.",
+      "assumptions": [
+        "Fewer attempts or fewer repeated errors also mean a shorter time to fix.",
+        "The studies that the question means are the ones that report an improvement."
+      ],
+      "contradictsScenario": false,
+      "standing": "edge-case",
+      "reason": "The teacher tracks speed, and the study that I know with a direct measure of time to fix found little gain. The favorable evidence that I know counts attempts and repeats, which are different measures.",
+      "resolvedBy": "A statement that the studies measured the time to fix."
+    },
+    {
+      "answer": "C",
+      "argument": "Beginners often do not read error messages of any kind, and a long generated text can overload them. Then neither the rating nor the time changes.",
+      "assumptions": [
+        "Students skip the messages or find the generated text too long.",
+        "The clarity rating does not react to plain language."
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "The part about time fits the evidence, but students usually rate plain-language explanations more favorably than raw compiler messages.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "Plain language makes the message easier to understand, so ratings go up. The student must still locate the fault and write a correct change, and a controlled comparison found a shorter time to fix in only a small part of the tasks.",
+      "assumptions": [
+        "The studies measured the time to fix.",
+        "The message does not give code to copy."
+      ],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It matches the measures that the teacher tracks and the direct evidence on time to fix that I know.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [
+    {
+      "word": "clearer",
+      "decidedBy": "The rating by the students, compared with the compiler messages that the explanations replace.",
+      "isStated": true,
+      "changesAnswer": false,
+      "resolvedBy": ""
+    },
+    {
+      "word": "faster",
+      "decidedBy": "The time to fix an error, compared with the time with compiler messages. The setup states the measure of the teacher, but the question does not state the measure of the studies.",
+      "isStated": false,
+      "changesAnswer": true,
+      "resolvedBy": "A statement that the studies measured the time to fix, and not attempts or repeated errors."
+    }
+  ],
+  "secondReadWords": [
+    "both kinds of message"
+  ],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "question",
+      "category": "sufficient-information",
+      "severity": "major",
+      "explanation": "\"Studies of beginners with both kinds of message\" does not say what the studies measured. As I remember the literature, a study that timed fixes found little gain, and a large trial that counted attempts and repeated errors found an improvement. A player who knows the second kind of study can pick B with a good reason.",
+      "recommendation": "Say in the question that the studies timed the fixes, for example \"controlled studies that timed beginners with both kinds of message\"."
+    },
+    {
+      "part": "setup",
+      "category": "sufficient-information",
+      "severity": "major",
+      "explanation": "\"Plain-language explanations from GPT-4\" does not say if the message also contains corrected code. If it does, a student can copy the correction, and faster fixes (B) become the reasonable prediction.",
+      "recommendation": "Add that the explanations describe the error and do not include the corrected code, if that matches the evidence."
+    },
+    {
+      "part": "question",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "\"Beginners with both kinds of message\" can mean that each beginner saw both messages together, or that studies compared the two kinds. The reader goes back to the setup to find the two kinds.",
+      "recommendation": "Replace \"with both kinds of message\" with words that name the comparison of GPT-4 messages and compiler messages."
+    }
+  ],
+  "verdict": "reword"
+}

@@ -1,0 +1,100 @@
+{
+  "questionKey": "BWRB4CFzbOCc",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "One app that a doctor built with an AI tool, which calculates the risk of a disease from patient data.",
+      "inEvidence": "\"AI-built tools\" in the claim, and \"A clinician-built app\" in the boundary.",
+      "standing": "match",
+      "explanation": "The setup is the same kind of artifact as the first case report. The disease risk calculation is a scenario detail that the boundary does not name, and it does not move the case outside the finding.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "All 78 automated tests pass, users score ease of use at 92 of 100, the app never crashed, and the clinic wants to start to use it.",
+      "inEvidence": "The app \"passed all 78 automated cases and scored 92 on usability\", and the claim says that the defects are \"not crashes\".",
+      "standing": "match",
+      "explanation": "The test result and the usability score are those of the studied case. The absence of crashes agrees with the claim that the defects are silent. The claim says \"deployed\" and the clinic is about to start, but the independent review of the studied app is the same step.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "A check of the results and the privacy by an independent expert finds a serious fault that remains.",
+      "inEvidence": "\"independent review corrected 17 expected results and found a privacy breach\".",
+      "standing": "match",
+      "explanation": "The correct answer names the two things that the independent review found: wrong results and a privacy fault. The boundary says \"independent review\" and does not say \"expert\", which is a small detail that does not change the answer.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Independent review finds faults that passed tests and good usability did not show.",
+      "inEvidence": "The app passed all the automated cases and scored 92, \"yet independent review corrected 17 expected results and found a privacy breach\".",
+      "standing": "match",
+      "explanation": "The word \"yet\" in the boundary gives the same direction: the review found what the tests and the usability score did not show.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The question describes one app and does not state how many cases were studied or which model was used.",
+      "inEvidence": "\"Two 2026 single-case reports\" and \"Models not named\".",
+      "standing": "match",
+      "explanation": "The question stays with one case that is almost the same as the studied case, and it makes no statement about a model or a rate. The missing limits do not change the answer or send the player to a situation that the evidence does not cover.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "The step is \"most likely\" to find a serious fault that remains.",
+      "inEvidence": "Grade \"moderate\", from two single-case reports. Independent review found faults after the tests passed and the usability score was high.",
+      "standing": "match",
+      "explanation": "\"Most likely\" is a hedge and not a promise, and only independent review has support in the evidence. The boundary does not report a direct comparison with a search by the AI tool or with a week of use by more doctors, but it supports none of these wrong answers.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "observational",
+    "basis": "\"Two 2026 single-case reports\"; an independent review of one finished app, and a report of a catalog that \"failed silently\". No assigned conditions are named."
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "Asks which step is most likely to find a fault. It does not say what causes the fault.",
+      "inEvidence": "The case report says directly that the independent review \"found a privacy breach\".",
+      "severity": "none",
+      "explanation": "The question has no \"because\" or \"drives\". That a review finds a fault is what the report describes, and not a cause that is inferred from a correlation.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "One app, with the step that is \"most likely\" to find a serious fault.",
+      "inEvidence": "A single case with the same test result and usability score.",
+      "severity": "none",
+      "explanation": "The question asks what is most likely, and the evidence is itself about one such app. It does not turn a group average into a certainty for one case.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "\"Which step is most likely to find a serious fault that remains?\"",
+      "inEvidence": "Independent review found faults in the reported case. No rate is given.",
+      "severity": "none",
+      "explanation": "\"Most likely\" does not say that the review always finds a fault, and the correct answer is the step that the evidence supports.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "Asks for the next step for an app. It does not explain why the app failed.",
+      "inEvidence": "Case reports, with no benchmark or corpus difference.",
+      "severity": "none",
+      "explanation": "The question does not use a measured difference across many tasks to explain one failure.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "One app that a doctor built with an unnamed AI tool, for use in a clinic.",
+      "inEvidence": "\"A clinician-built app\", with \"Models not named\".",
+      "severity": "none",
+      "explanation": "The question stays with the same kind of builder and app as the studied case, and it makes no statement about all tools or all products.",
+      "suggestedFix": ""
+    }
+  ]
+}

@@ -1,0 +1,221 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "mid.ts",
+  "seed": "1798111582961",
+  "promptVersion": "reviewer-brief-7",
+  "date": "2026-12-24T11:27:47.459Z",
+  "results": [
+    {
+      "bank": "vibe-coding-questions",
+      "file": "mid.ts",
+      "position": 8,
+      "questionKey": "Sbj0ymr/gPqn",
+      "tags": [
+        "Iteration & Repair",
+        "Error Explanations"
+      ],
+      "selectedAnswer": "C",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "B",
+      "confidence": 0.97,
+      "verdict": "reword",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [
+        {
+          "reading": "The question asks for the most probable effect on repair speed, not for what the survey proves.",
+          "answer": "B",
+          "removedByText": true,
+          "resolvedBy": "The question says \"What does the survey show\", and the setup says that the survey is the only measurement."
+        }
+      ],
+      "inferredObjective": "The player can separate a self-reported perception (clarity) from an outcome that nobody measured (repair speed), and does not infer the second from the first.",
+      "answerableWithoutKnowledge": true,
+      "categories": [
+        "consistent-style",
+        "distractor-quality",
+        "guess-resistance"
+      ],
+      "seriousCategories": [
+        "distractor-quality",
+        "guess-resistance"
+      ]
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "mid.ts",
+      "position": 47,
+      "questionKey": "Q1B5fNe7Zpp/",
+      "tags": [
+        "Builders & Skills",
+        "Novice Motives"
+      ],
+      "selectedAnswer": "A",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "D",
+      "confidence": 0.93,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [
+        {
+          "reading": "The main weakness is in the source of the data: public posts are self-reported and self-selected, so the stated reason is not reliable.",
+          "answer": "D",
+          "removedByText": true,
+          "resolvedBy": "The setup contrasts people at all levels of experience with a course for beginners, and the question asks about the plan, not about the posts in general."
+        }
+      ],
+      "inferredObjective": "The player can see that a result for a mixed group does not automatically hold for one subgroup, here beginner programmers.",
+      "answerableWithoutKnowledge": true,
+      "categories": [
+        "comprehension"
+      ],
+      "seriousCategories": []
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "mid.ts",
+      "position": 52,
+      "questionKey": "uGfF8wj9HpUk",
+      "tags": [
+        "Whole-App Generation",
+        "Attempt Budgets"
+      ],
+      "selectedAnswer": "A",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "D",
+      "confidence": 0.97,
+      "verdict": "reword",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [
+        {
+          "reading": "The question asks what the manager can realistically build in one afternoon, so a result for smaller programs helps to cut the scope.",
+          "answer": "D",
+          "removedByText": true,
+          "resolvedBy": "The setup says that the program has the same size as the programs in the benchmark."
+        },
+        {
+          "reading": "The question asks which agent the manager must choose to finish in one afternoon.",
+          "answer": "C",
+          "removedByText": true,
+          "resolvedBy": "The setup says that the manager wants to use the same agent."
+        }
+      ],
+      "inferredObjective": "The player can see which condition of a benchmark differs from the planned use, here the time limit, and asks for the result under the planned condition before the player trusts the headline score.",
+      "answerableWithoutKnowledge": true,
+      "categories": [
+        "distractor-quality",
+        "guess-resistance"
+      ],
+      "seriousCategories": [
+        "distractor-quality"
+      ]
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "mid.ts",
+      "position": 59,
+      "questionKey": "UPB0ayEFBzhp",
+      "tags": [
+        "Iteration & Repair",
+        "Task Effect"
+      ],
+      "selectedAnswer": "B",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "A",
+      "confidence": 0.93,
+      "verdict": "reword",
+      "contextFailures": [
+        {
+          "reason": "comparison-undecided",
+          "text": "first: The rival cause that the design leaves fully open and that can cancel the colleague's claim. The question does not state this criterion. Another choice is the explanation that the given facts dismiss most easily, which gives answer A.",
+          "resolvedBy": "Words in the question that ask for the explanation that the design leaves open."
+        }
+      ],
+      "missingFacts": [],
+      "otherReadings": [
+        {
+          "reading": "\"Rule out first\" means: which explanation can you dismiss at once from the facts given? The random order already dismisses practice.",
+          "answer": "A",
+          "removedByText": false,
+          "resolvedBy": "A question that says that the explanation is still open, for example one that asks which other explanation the result still allows."
+        },
+        {
+          "reading": "All beginners fix bug 1 before bug 2, because the setup names the bugs in that sequence.",
+          "answer": "A",
+          "removedByText": true,
+          "resolvedBy": "The setup says \"in a random order\"."
+        }
+      ],
+      "inferredObjective": "The player can find a confounded variable in a small comparison: each style is tied to one bug, so the effect of the style and the effect of the bug cannot be separated. The player also sees that the random order already handles practice.",
+      "answerableWithoutKnowledge": true,
+      "categories": [
+        "comprehension"
+      ],
+      "seriousCategories": [
+        "comprehension"
+      ]
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "mid.ts",
+      "position": 89,
+      "questionKey": "kL7sKsFuEbIr",
+      "tags": [
+        "Checking Unread Code",
+        "Reading Generated Code"
+      ],
+      "selectedAnswer": "B",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "C",
+      "confidence": 0.93,
+      "verdict": "reword",
+      "contextFailures": [],
+      "missingFacts": [
+        {
+          "text": "In answer B, the person who is asked is the beginner and not the AI tool.",
+          "resolvedBy": "The name of the person who is asked, in the text of answer B."
+        }
+      ],
+      "otherReadings": [
+        {
+          "reading": "Answer B tells the player to ask the AI tool what the code does, as answer C asks the AI tool for comments. B is then an explanation for the beginner and not a check of the beginner.",
+          "answer": "B",
+          "removedByText": false,
+          "resolvedBy": "Answer B names the beginner as the person who explains the code."
+        },
+        {
+          "reading": "The question asks for the first safety step before a change to live code, such as a run that records the present behavior.",
+          "answer": "A",
+          "removedByText": true,
+          "resolvedBy": "The setup puts the weight on the claim \"I understand this code\" and already says that the function works."
+        }
+      ],
+      "inferredObjective": "The player knows that a beginner's claim to understand AI-written code is weak evidence, and that an explanation of the code in the beginner's own words checks the claim.",
+      "answerableWithoutKnowledge": true,
+      "categories": [
+        "comprehension",
+        "distractor-quality"
+      ],
+      "seriousCategories": [
+        "comprehension"
+      ]
+    }
+  ]
+}

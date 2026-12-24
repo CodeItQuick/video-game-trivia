@@ -1,0 +1,67 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "mid.ts",
+  "withoutClaim": [],
+  "questions": [
+    {
+      "position": 40,
+      "questionKey": "RmMTfArRnRp+",
+      "setup": "A beginner asks an AI assistant for help with a bug. The request holds the code and three words: \"Fix this, please.\" Studies of beginners found that many of their debugging requests look like this one.",
+      "question": "Which addition helps the assistant most to correct the bug?",
+      "correctAnswer": "The result that the code must give and its result now",
+      "wrongAnswers": [
+        "The programming language of the code and its version",
+        "The list of changes that the beginner already tried",
+        "The skill level of the beginner and the course topic"
+      ],
+      "claims": [
+        {
+          "id": "vibe_coding-82",
+          "claim": "Novices who ask an AI for debugging help mostly send short requests with little context: many debugging queries gave no description of the problem or the intended behavior, and ChatGPT users wrote brief zero-shot prompts and rarely refined them",
+          "grade": "moderate",
+          "boundary": "More than 2,500 queries from 52 students to an LLM teaching assistant over a 2023 semester, GPT-3.5 era, and a 2025 lab study of 20 introductory students with ChatGPT. Students on course tasks, not builders of whole apps"
+        }
+      ]
+    },
+    {
+      "position": 48,
+      "questionKey": "UQZVcmu2N/Rj",
+      "setup": "A school chooses ten students for a vibe coding project. It has two scores for each student: writing skill and computer science grades. It will use each score that predicts how well a student vibe codes.",
+      "question": "Which scores does a 2026 study of 100 students support?",
+      "correctAnswer": "Both of the two scores",
+      "wrongAnswers": [
+        "Only the writing score",
+        "Only the computer science score",
+        "Neither of the two scores"
+      ],
+      "claims": [
+        {
+          "id": "vibe_coding-04",
+          "claim": "Programming knowledge still predicts vibe coding success: both writing skill and computer-science achievement predicted performance, and CS achievement stayed significant after controlling for general cognitive skills",
+          "grade": "moderate",
+          "boundary": "A preregistered 2026 study of 100 tertiary students in a vibe coding environment that mirrors commercial tools. A 2025 case study found that debugging demanded a foundation in programming concepts"
+        }
+      ]
+    },
+    {
+      "position": 56,
+      "questionKey": "Z6ZrQFP6hhwA",
+      "setup": "An AI model generated your web page. An automated accessibility checker, which tests the code against rules, reports no faults. A blind customer uses a screen reader, which reads the page aloud, and cannot tell what the images show.",
+      "question": "What is the most likely cause?",
+      "correctAnswer": "The descriptions of the images say nothing useful",
+      "wrongAnswers": [
+        "The code of the images has no descriptions at all",
+        "The page puts the images in a confusing order",
+        "The screen reader does not support this type of image"
+      ],
+      "claims": [
+        {
+          "id": "vibe_coding-73",
+          "claim": "A generated interface can pass automated accessibility checks and still fail screen reader users: 300 UIs from three commercial models held 541 semantic violations, such as meaningless alt text, that syntactic checkers cannot see",
+          "grade": "moderate",
+          "boundary": "A 2026 analysis of 300 LLM-generated UIs, and a 2025 evaluation of ChatGPT and Claude output in which expert review found semantic structure barriers that persisted. Models of 2025 to 2026"
+        }
+      ]
+    }
+  ]
+}

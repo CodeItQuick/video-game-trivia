@@ -1,0 +1,102 @@
+{
+  "questionKey": "Nwfa6CORFFHw",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Before a reward model is used to tune another model on preferences, which unwanted preference of that reward model does a 2024 study tell the team to look for?",
+  "inferredObjective": "The player knows that reward models can score confident wording above hedged wording, which teaches the tuned model to overstate certainty.",
+  "givenInformation": [
+    "The team audits a reward model",
+    "The model will be used for preference tuning",
+    "A 2024 study names a bias"
+  ],
+  "explanationOnly": [
+    "The year of the study"
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "Work on reward models and preference data found a penalty for expressions of uncertainty, so confident wording scores higher whether or not it is right. That is a direct risk for preference tuning.",
+  "confidence": 0.8,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    {
+      "text": "The 2024 study is the one about expressions of confidence and uncertainty, not one about formatting",
+      "kind": "missing",
+      "changesAnswer": true,
+      "resolvedBy": "The subject of the study, for example wording of certainty or visual format"
+    },
+    {
+      "text": "Preference tuning copies a bias of the reward model into the tuned model",
+      "kind": "prior-knowledge",
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The study is about format bias in reward models, which 2024 work also reported for emojis, lists and bold text",
+      "answer": "B",
+      "removedByText": false,
+      "resolvedBy": "State that the audit is about how certain an answer sounds, or remove the emoji answer"
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "Raters and reward models prefer assertive wording, so the tuned model learns to sound sure when it is wrong.",
+      "assumptions": [
+        "The study is about stated certainty"
+      ],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "The bias is documented for reward models and it harms the tuned model.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "Work from 2024 on format bias found that reward models can favor responses with emojis, lists and bold text. An audit must check it.",
+      "assumptions": [
+        "The study is about format"
+      ],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "The bias is documented in the same year for the same kind of model, and the text does not say which study is meant.",
+      "resolvedBy": "The subject of the study"
+    },
+    {
+      "answer": "C",
+      "argument": "Reward models react to visual structure, and a code block is visual structure.",
+      "assumptions": [
+        "Code blocks act as other format features do"
+      ],
+      "contradictsScenario": false,
+      "standing": "edge-case",
+      "reason": "It is relevant mainly when many prompts are about code, and the setup does not suggest that.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "Preference data is mostly English, so a reward model can score other languages badly.",
+      "assumptions": [
+        "The tuned model serves several languages"
+      ],
+      "contradictsScenario": false,
+      "standing": "edge-case",
+      "reason": "The setup says nothing about multilingual use.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [],
+  "secondReadWords": [
+    "stated confidence"
+  ],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "answers",
+      "category": "one-defensible-answer",
+      "severity": "blocker",
+      "explanation": "Answers A and B both name a bias that 2024 work reported for reward models. \"per a 2024 study\" does not say which work is meant, so a player who knows the format-bias work can pick emojis with good reason.",
+      "recommendation": "Replace answer B with a preference that no reward-model study of that year reports, or say in the setup that the audit concerns how certain an answer sounds."
+    }
+  ],
+  "verdict": "reword"
+}

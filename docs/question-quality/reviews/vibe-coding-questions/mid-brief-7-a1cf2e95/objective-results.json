@@ -1,0 +1,79 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "mid.ts",
+  "withoutIntent": [],
+  "results": [
+    {
+      "position": 8,
+      "questionKey": "piVoSKepzMfr",
+      "sameConcept": true,
+      "reason": "Both objectives say that a clearer error explanation does not reliably give a faster repair. The four answers combine the two results, so the player must predict both, as the written objective asks.",
+      "flags": []
+    },
+    {
+      "position": 47,
+      "questionKey": "/x30UiTi/lXl",
+      "sameConcept": true,
+      "reason": "Both objectives name the main motive of beginner programmers for vibe coding. The player uses that motive to choose a first line, so the ranking of the motives decides an action and the written type fits.",
+      "flags": []
+    },
+    {
+      "position": 52,
+      "questionKey": "w/SmqvvwHlSS",
+      "sameConcept": true,
+      "reason": "Both objectives limit a benchmark result to the time budget that produced it. The player says what the report supports for a much shorter run, so the written type fits.",
+      "flags": [
+        {
+          "kind": "reading",
+          "explanation": "The setup says \"the report shows no shorter runs\", and the question asks \"What does the report say about the chance of success in that afternoon?\". A careful reader joins the two sentences and gets \"It is unknown\".",
+          "suggestedFix": "Ask which extra result the manager needs before the afternoon run, and let the four answers name results. The player must then find that the time budget is the limit.",
+          "rule": "QQ030"
+        },
+        {
+          "kind": "no-knowledge",
+          "explanation": "The blind reviewer marked the question as answerable without knowledge. \"It is unknown, because the agent had much more time\" is the only careful answer beside three claims about the chance: \"higher\", \"high\" and \"almost zero\".",
+          "suggestedFix": "Give the four answers the same strength: replace the claims about the chance with four results that the manager can ask for, one of which is a run with an afternoon as its limit."
+        }
+      ]
+    },
+    {
+      "position": 59,
+      "questionKey": "hAqnpkxy41de",
+      "sameConcept": true,
+      "reason": "Both objectives are about a comparison in which the style and the bug changed together. The player must see that the result is unclear to choose the test that separates them, and the types file accepts such a choice as evidence interpretation. The written objective is narrower than the text, because it names the unclear result and not the choice of the better test.",
+      "flags": [
+        {
+          "kind": "no-knowledge",
+          "explanation": "The blind reviewer marked the question as answerable without knowledge. Answer A is the only one with \"on the same bug\". The other three keep style A on bug 1 and style B on bug 2, so a player can find the answer from that pattern alone.",
+          "suggestedFix": "Change one wrong answer so that it also uses one bug for both styles but keeps a different fault, such as the same beginners who fix that bug twice."
+        }
+      ]
+    },
+    {
+      "position": 89,
+      "questionKey": "x8bhyFehfSSJ",
+      "sameConcept": true,
+      "reason": "Both objectives ask the player to choose a check of the understanding of generated code, and to reject a check that shows only that the code works. The answers are actions, so the written type fits.",
+      "flags": [
+        {
+          "kind": "no-knowledge",
+          "explanation": "The blind reviewer marked the question as answerable without knowledge. The name \"sortByPrice\" gives the purpose and points to the sort line, and \"run it and show that it works\" speaks of the code and not of the beginner. Only \"what it returns for two equal prices\" remains, by general reasoning.",
+          "suggestedFix": "Give the function a name that does not state its purpose, so that the answers about the purpose and the line are plausible checks of understanding."
+        }
+      ]
+    },
+    {
+      "position": 92,
+      "questionKey": "BWRB4CFzbOCc",
+      "sameConcept": true,
+      "reason": "Both objectives ask for a check by an independent person of the results and the privacy, because tests, users and stability do not show silent faults. The answers are actions, so the written type fits.",
+      "flags": [
+        {
+          "kind": "no-knowledge",
+          "explanation": "The blind reviewer marked the question as answerable without knowledge. \"Let an independent expert check its results and its privacy\" is the only answer with an expert and the only one that names the serious risks. Two other answers let \"the AI tool\" check its own work, so general reasoning removes them.",
+          "suggestedFix": "Remove \"independent expert\" as the cue: let a qualified person do the step in each answer, and let the answers differ only in what that person examines."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,152 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "mid.ts",
+  "rubricVersion": "rubric-1",
+  "promptVersion": "reviewer-brief-7",
+  "verdicts": [
+    {
+      "position": 8,
+      "questionKey": "wPMG41hwxjco",
+      "missing": "a second blind review, because the question fails"
+    },
+    {
+      "position": 36,
+      "questionKey": "4cSoFUIhTDnC",
+      "score": 94,
+      "verdict": "keep",
+      "why": "The score is 94 of 100, and that gives keep.",
+      "critical": [],
+      "improvements": [
+        "Question clarity: minor: setup: The year \"2025\" and the count \"527\" do not help the player to choose an answer.",
+        "Practical relevance: minor: question: The question asks the player to estimate the most common survey response (\"most likely ... if the survey is a guide\"). The useful decision is how much to trust \"I checked this script\", and the question does not mention it."
+      ],
+      "notReviewed": []
+    },
+    {
+      "position": 40,
+      "questionKey": "wTDJ1FsDi8AO",
+      "score": 79,
+      "verdict": "reword",
+      "why": "The score is 79 of 100, and that gives reword.",
+      "critical": [],
+      "improvements": [
+        "Distractor quality: major: answers: Only B is a wrong answer that a person with some knowledge can pick. The question asks for \"the information that such requests most often lack\", and A is \"A request to think step by step\", which is an instruction and not information. D, \"The name of the course and the date of the deadline\", has no relation to a bug, and a player sees that at once.",
+        "Evidence alignment: No evidence scope review of these words exists, so nothing shows that the key agrees with its evidence."
+      ],
+      "notReviewed": [
+        "evidence",
+        "explanation"
+      ]
+    },
+    {
+      "position": 41,
+      "questionKey": "9lStIOlF2Ij5",
+      "score": 96,
+      "verdict": "keep",
+      "why": "The score is 96 of 100, and that gives keep.",
+      "critical": [],
+      "improvements": [
+        "Question clarity: minor: answers: Answers B and D overlap. \"Requests to add features that the first prompts left out\" also change \"the code that exists\", so a player stops to ask whether B is a part of D. D stays the best answer in both cases, but the boundary is not clear on the first read."
+      ],
+      "notReviewed": []
+    },
+    {
+      "position": 47,
+      "questionKey": "itmR4aDntwhM",
+      "missing": "a second blind review, because the question fails"
+    },
+    {
+      "position": 48,
+      "questionKey": "ZmUOhemv/xsw",
+      "missing": "a second blind review, because the question fails"
+    },
+    {
+      "position": 52,
+      "questionKey": "cTv2xSTWJNRJ",
+      "missing": "a second blind review, because the question fails"
+    },
+    {
+      "position": 56,
+      "questionKey": "W0n8AyzyiUUg",
+      "score": 75,
+      "verdict": "reword",
+      "why": "The score is 75 of 100, and that gives reword.",
+      "critical": [],
+      "improvements": [
+        "Exactly one defensible answer: minor: answer B: 'No text descriptions' also covers images with an empty alt attribute, which pass a checker. An expert can use this exception to argue for B, although it is not the most likely case.",
+        "Distractor quality: major: answers: Only B attracts a person with some knowledge. The setup says that the customer is blind and that the screen reader 'reads the page aloud', so 'too little color contrast' in A is out at once. 'Load too slowly for the screen reader' in C names a problem that a person with some knowledge does not connect to a customer who cannot tell what the images show.",
+        "Evidence alignment: No evidence scope review of these words exists, so nothing shows that the key agrees with its evidence."
+      ],
+      "notReviewed": [
+        "evidence",
+        "explanation"
+      ]
+    },
+    {
+      "position": 59,
+      "questionKey": "CPG5BpX54ZRh",
+      "score": 64,
+      "verdict": "replace",
+      "why": "The score is 64 of 100, and that gives replace. The blind reviewer said reword.",
+      "critical": [],
+      "improvements": [
+        "Question clarity: major: answer A: \"Give half of the beginners each style\" needs a second read. It can also mean that one half of the beginners gets both styles, which is not a comparison of two groups. The intended meaning is that one half gets style A and the other half gets style B.",
+        "Sufficient context: minor: answer A: Answer A does not say that the split is random or that the bug is new. The beginners already fixed bug 1 and bug 2, and unequal halves can also cause a difference. The answer stays the best one, but it is weaker than it needs to be.",
+        "Distractor quality: major: answers: Only answer C attracts a person with some knowledge. Answer D asks for a preference, while the setup is about speed, so this person sees at once that it does not show a cause. Answer B changes the AI model, and nothing in the setup makes the model a suspect.",
+        "Evidence alignment: No evidence scope review of these words exists, so nothing shows that the key agrees with its evidence."
+      ],
+      "notReviewed": [
+        "evidence",
+        "explanation"
+      ]
+    },
+    {
+      "position": 61,
+      "questionKey": "lZN+c9Bz+Rbq",
+      "score": 99,
+      "verdict": "keep",
+      "why": "The score is 99 of 100, and that gives keep.",
+      "critical": [],
+      "improvements": [
+        "Resistance to guesses: minor: setup: \"The teacher expects the wrong AI code to make them look for the fault themselves\" signals that this expectation fails, which removes D. \"The beginners can use the tool as much as they want\" then points to the answer with more use of the tool. A careful reader with no software knowledge can reach A."
+      ],
+      "notReviewed": []
+    },
+    {
+      "position": 62,
+      "questionKey": "CcL55abvlQRx",
+      "score": 93,
+      "verdict": "keep",
+      "why": "The score is 93 of 100, and that gives keep.",
+      "critical": [],
+      "improvements": [
+        "Question clarity: minor: setup: The phrase \"published in 2026\" and the count \"47\" do not help the player to choose an answer.",
+        "Distractor quality: minor: answer C: \"Its results become better with each year\" has no link to the setup, which says nothing about change over time. It is also the only answer that does not compare production with prototypes, so a player drops it at once. Answers A and D remain plausible.",
+        "Resistance to guesses: minor: setup: The setup says \"much evidence on prototypes and little on software in production\", and answer B, \"Its results are less known than in prototypes\", is close to a paraphrase of it. The sentence \"It did not measure how often projects fail\" also removes answer A directly. A careful reader finds the answer with no knowledge of software."
+      ],
+      "notReviewed": []
+    },
+    {
+      "position": 89,
+      "questionKey": "Aq4eLuaIJI1L",
+      "missing": "a second blind review, because the question fails"
+    },
+    {
+      "position": 92,
+      "questionKey": "oLWZpdaffp97",
+      "score": 70,
+      "verdict": "reword",
+      "why": "The score is 70 of 100, and that gives reword.",
+      "critical": [],
+      "improvements": [
+        "Question clarity: major: answer C: \"Its results and data\" is unclear. \"Results\" can mean the output of the app or the test results and scores in the setup. \"Data\" is also unclear, because the app does not hold patient data before the start. A player reads the phrase twice, and the second meaning makes the review look like a repeat of known numbers.",
+        "Evidence alignment: No evidence scope review of these words exists, so nothing shows that the key agrees with its evidence.",
+        "Resistance to guesses: major: answers: Answers A, B and D start with \"A longer\", \"A second\" and \"A second\", so each one announces a repeat of an earlier check. Only C has no repeat word, and only C has the authority phrase \"an outside expert\". With the question covered, C still stands out."
+      ],
+      "notReviewed": [
+        "evidence",
+        "explanation"
+      ]
+    }
+  ]
+}

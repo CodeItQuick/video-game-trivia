@@ -1,0 +1,386 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "mid.ts",
+  "rubricVersion": "rubric-1",
+  "promptVersion": "reviewer-brief-7",
+  "scopePromptVersion": "evidence-scope-brief-2",
+  "scores": [
+    {
+      "position": 8,
+      "questionKey": "piVoSKepzMfr",
+      "rubricVersion": "rubric-1",
+      "score": 76,
+      "verdict": "reword",
+      "dimensions": [
+        {
+          "name": "Question clarity",
+          "points": 20,
+          "of": 20,
+          "reasons": []
+        },
+        {
+          "name": "Sufficient context",
+          "points": 6,
+          "of": 15,
+          "reasons": [
+            "major: question: The words 'controlled studies of repair speed' suggest one settled result. As I remember the literature, a timed study on prepared erroneous programs found little speed advantage, but a large course trial found fewer repeated errors and fewer attempts with GPT messages. A player who knows the second result can pick C with a good reason, because the text does not say which type of study decides the prediction.",
+            "major: assumption-missing: The controlled studies are the ones that timed novices on prepared erroneous programs, not a large course trial that counted repeated errors and attempts on the students' own code and found an advantage for GPT messages."
+          ]
+        },
+        {
+          "name": "Exactly one defensible answer",
+          "points": 20,
+          "of": 20,
+          "reasons": []
+        },
+        {
+          "name": "Distractor quality",
+          "points": 10,
+          "of": 10,
+          "reasons": []
+        },
+        {
+          "name": "Practical relevance",
+          "points": 10,
+          "of": 10,
+          "reasons": []
+        },
+        {
+          "name": "Evidence alignment",
+          "points": 0,
+          "of": 15,
+          "isUnmeasured": true,
+          "reasons": [
+            "No evidence scope review of these words exists, so nothing shows that the key agrees with its evidence."
+          ]
+        },
+        {
+          "name": "Natural language",
+          "points": 5,
+          "of": 5,
+          "reasons": []
+        },
+        {
+          "name": "Resistance to guesses",
+          "points": 5,
+          "of": 5,
+          "reasons": []
+        }
+      ]
+    },
+    {
+      "position": 47,
+      "questionKey": "/x30UiTi/lXl",
+      "rubricVersion": "rubric-1",
+      "score": 76,
+      "verdict": "reword",
+      "dimensions": [
+        {
+          "name": "Question clarity",
+          "points": 20,
+          "of": 20,
+          "reasons": []
+        },
+        {
+          "name": "Sufficient context",
+          "points": 6,
+          "of": 15,
+          "reasons": [
+            "major: setup: The answer depends on the result of \"a 2026 survey\" that the text does not describe. The setup gives only that the readers \"can already write small programs\". A player who knows that developers in general name speed first can pick C with good reason, and must guess that beginners differ.",
+            "major: assumption-missing: Most beginners in the survey named learning or experimentation as their main reason, and not speed."
+          ]
+        },
+        {
+          "name": "Exactly one defensible answer",
+          "points": 20,
+          "of": 20,
+          "reasons": []
+        },
+        {
+          "name": "Distractor quality",
+          "points": 10,
+          "of": 10,
+          "reasons": []
+        },
+        {
+          "name": "Practical relevance",
+          "points": 10,
+          "of": 10,
+          "reasons": []
+        },
+        {
+          "name": "Evidence alignment",
+          "points": 0,
+          "of": 15,
+          "isUnmeasured": true,
+          "reasons": [
+            "No evidence scope review of these words exists, so nothing shows that the key agrees with its evidence."
+          ]
+        },
+        {
+          "name": "Natural language",
+          "points": 5,
+          "of": 5,
+          "reasons": []
+        },
+        {
+          "name": "Resistance to guesses",
+          "points": 5,
+          "of": 5,
+          "reasons": []
+        }
+      ]
+    },
+    {
+      "position": 52,
+      "questionKey": "w/SmqvvwHlSS",
+      "rubricVersion": "rubric-1",
+      "score": 86,
+      "verdict": "keep",
+      "dimensions": [
+        {
+          "name": "Question clarity",
+          "points": 16,
+          "of": 20,
+          "reasons": [
+            "minor: answer D: The words \"the agent\" mean the agent of the report in answer D, but they mean the newer agent in answer A. The words \"had much more time\" make the meaning clear, but the scenario has two agents."
+          ]
+        },
+        {
+          "name": "Sufficient context",
+          "points": 15,
+          "of": 15,
+          "reasons": []
+        },
+        {
+          "name": "Exactly one defensible answer",
+          "points": 20,
+          "of": 20,
+          "reasons": []
+        },
+        {
+          "name": "Distractor quality",
+          "points": 10,
+          "of": 10,
+          "reasons": []
+        },
+        {
+          "name": "Practical relevance",
+          "points": 10,
+          "of": 10,
+          "reasons": []
+        },
+        {
+          "name": "Evidence alignment",
+          "points": 6,
+          "of": 15,
+          "reasons": [
+            "major: conditions of the question against its evidence, 'wider': The precise specification and the large budget agree with the evidence. But \"up to 19 days for one attempt\" gives only a maximum. It does not say that each attempt had several days, or that no run was shorter. The missing fact is the range of the run times. The large budgets still support the caution in the correct answer."
+          ]
+        },
+        {
+          "name": "Natural language",
+          "points": 5,
+          "of": 5,
+          "reasons": []
+        },
+        {
+          "name": "Resistance to guesses",
+          "points": 4,
+          "of": 5,
+          "reasons": [
+            "minor: setup: The words \"the report shows no shorter runs\" almost state the answer. A careful reader without software knowledge gets from them to \"unknown\" in one step. The fact is necessary, because without it answer D is not certain."
+          ]
+        }
+      ]
+    },
+    {
+      "position": 59,
+      "questionKey": "hAqnpkxy41de",
+      "rubricVersion": "rubric-1",
+      "score": 87,
+      "verdict": "keep",
+      "dimensions": [
+        {
+          "name": "Question clarity",
+          "points": 16,
+          "of": 20,
+          "reasons": [
+            "minor: answers: Answers A and C say \"Two random halves\" and do not say halves of what. The reader infers that they are halves of a group of beginners. The inference is easy and does not change the answer."
+          ]
+        },
+        {
+          "name": "Sufficient context",
+          "points": 15,
+          "of": 15,
+          "reasons": []
+        },
+        {
+          "name": "Exactly one defensible answer",
+          "points": 20,
+          "of": 20,
+          "reasons": []
+        },
+        {
+          "name": "Distractor quality",
+          "points": 10,
+          "of": 10,
+          "reasons": []
+        },
+        {
+          "name": "Practical relevance",
+          "points": 10,
+          "of": 10,
+          "reasons": []
+        },
+        {
+          "name": "Evidence alignment",
+          "points": 6,
+          "of": 15,
+          "reasons": [
+            "major: outcome of the question against its evidence, 'wider': The correct answer rests on the effect of the task, and the boundary reports that effect for reruns and failures only. It does not say that the task also changed the repair time. The question extends the task effect to speed."
+          ]
+        },
+        {
+          "name": "Natural language",
+          "points": 5,
+          "of": 5,
+          "reasons": []
+        },
+        {
+          "name": "Resistance to guesses",
+          "points": 5,
+          "of": 5,
+          "reasons": []
+        }
+      ]
+    },
+    {
+      "position": 89,
+      "questionKey": "x8bhyFehfSSJ",
+      "rubricVersion": "rubric-1",
+      "score": 86,
+      "verdict": "keep",
+      "dimensions": [
+        {
+          "name": "Question clarity",
+          "points": 16,
+          "of": 20,
+          "reasons": [
+            "minor: answer D: \"what it returns for two equal prices\" reads as if the function takes two prices. A function called sortByPrice takes a list of items, so the player must translate the phrase to \"a list in which two items have the same price\". The answer does not change."
+          ]
+        },
+        {
+          "name": "Sufficient context",
+          "points": 15,
+          "of": 15,
+          "reasons": []
+        },
+        {
+          "name": "Exactly one defensible answer",
+          "points": 20,
+          "of": 20,
+          "reasons": []
+        },
+        {
+          "name": "Distractor quality",
+          "points": 10,
+          "of": 10,
+          "reasons": []
+        },
+        {
+          "name": "Practical relevance",
+          "points": 10,
+          "of": 10,
+          "reasons": []
+        },
+        {
+          "name": "Evidence alignment",
+          "points": 6,
+          "of": 15,
+          "reasons": [
+            "major: outcome of the question against its evidence, 'different': The finding measures how often understanding occurs. It does not compare ways to test understanding. It supports the doubt about \"I understand how this code works\", but it does not support a question about a specific input over a run, a one-sentence purpose or a pointer to the sort line. The missing fact is which of these requests separates beginners who understand the code from beginners who do not.",
+            "major: certainty of the question against its evidence, 'wider': The word \"best\" ranks four requests. The claim and the boundary give no result that ranks them, so the question sounds more sure than the evidence permits."
+          ]
+        },
+        {
+          "name": "Natural language",
+          "points": 4,
+          "of": 5,
+          "reasons": [
+            "minor: answers: Answers A, B and C start with \"Ask the beginner to\" and a verb. Only answer D starts with \"Ask the beginner what\", so it stands apart in grammar."
+          ]
+        },
+        {
+          "name": "Resistance to guesses",
+          "points": 5,
+          "of": 5,
+          "reasons": []
+        }
+      ]
+    },
+    {
+      "position": 92,
+      "questionKey": "BWRB4CFzbOCc",
+      "rubricVersion": "rubric-1",
+      "score": 92,
+      "verdict": "keep",
+      "dimensions": [
+        {
+          "name": "Question clarity",
+          "points": 16,
+          "of": 20,
+          "reasons": [
+            "minor: answer B: \"check its results and its privacy\" needs a second read, because an app does not have privacy. The words mean the way that the app protects patient data."
+          ]
+        },
+        {
+          "name": "Sufficient context",
+          "points": 12,
+          "of": 15,
+          "reasons": [
+            "minor: setup: \"All 78 of its automated tests pass\" does not say who wrote the tests. The weakness of the tests is clearer when the reader knows that the AI tool wrote them. The answer does not change."
+          ]
+        },
+        {
+          "name": "Exactly one defensible answer",
+          "points": 20,
+          "of": 20,
+          "reasons": []
+        },
+        {
+          "name": "Distractor quality",
+          "points": 10,
+          "of": 10,
+          "reasons": []
+        },
+        {
+          "name": "Practical relevance",
+          "points": 10,
+          "of": 10,
+          "reasons": []
+        },
+        {
+          "name": "Evidence alignment",
+          "points": 15,
+          "of": 15,
+          "reasons": []
+        },
+        {
+          "name": "Natural language",
+          "points": 5,
+          "of": 5,
+          "reasons": []
+        },
+        {
+          "name": "Resistance to guesses",
+          "points": 4,
+          "of": 5,
+          "reasons": [
+            "minor: answers: A reader with no software knowledge can pick B. It is the only answer with an authority, \"an independent expert\", and the only one that names what is checked, \"its results and its privacy\". Two of the other answers let \"the AI tool\" judge its own work."
+          ]
+        }
+      ]
+    }
+  ]
+}

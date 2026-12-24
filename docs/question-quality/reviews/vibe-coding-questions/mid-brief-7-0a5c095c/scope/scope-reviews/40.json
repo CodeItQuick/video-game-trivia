@@ -1,0 +1,100 @@
+{
+  "questionKey": "0MOLyQghRJ+t",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "A beginner who asks an AI assistant for help, with the finding attributed to \"Studies of students\".",
+      "inEvidence": "\"Novices who ask an AI for debugging help\": 52 students with an LLM teaching assistant and 20 introductory students with ChatGPT.",
+      "standing": "match",
+      "explanation": "\"A beginner\" is a novice, and the setup names students as the group that was studied.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "The beginner sends some code with the words \"Fix this, please.\" and no other context.",
+      "inEvidence": "Novices \"mostly send short requests with little context\" when they ask an AI for debugging help.",
+      "standing": "match",
+      "explanation": "The scenario is one specific case of a short debugging request with little context. It does not describe a builder of a whole app, which the boundary excludes.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "Which information is absent from the request: the problem and the behavior that the student wants.",
+      "inEvidence": "\"many debugging queries gave no description of the problem or the intended behavior\".",
+      "standing": "match",
+      "explanation": "The question asks about the content of the request, which is what was measured. \"It prints 9 in place of 10\" gives the problem (9) and the intended behavior (10). The question does not say that the new request gets a better fix.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Many requests lack the two descriptions, and the correct answer supplies them.",
+      "inEvidence": "Many queries \"gave no description of the problem or the intended behavior\".",
+      "standing": "match",
+      "explanation": "The question and the claim both say that the information is absent. No wrong answer gives the problem or the intended behavior, so the evidence supports none of them.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The finding is given as a result of studies of students, with no model or date.",
+      "inEvidence": "A 2023 semester in the GPT-3.5 era and a 2025 lab study. \"Students on course tasks, not builders of whole apps\".",
+      "standing": "match",
+      "explanation": "The setup keeps the student limit. The model era does not change which request contains the absent information, so its omission does not change the answer.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "\"Studies of students found that many debugging requests describe neither\" item.",
+      "inEvidence": "\"many debugging queries gave no description\", with a moderate grade.",
+      "standing": "match",
+      "explanation": "The setup uses the same quantity word, \"many\", and reports the result as a finding of studies.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "observational",
+    "basis": "\"More than 2,500 queries from 52 students to an LLM teaching assistant over a 2023 semester\" and \"a 2025 lab study of 20 introductory students with ChatGPT\". The text names no assigned conditions."
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The question asks which request gives the absent information. It states no effect of that information.",
+      "inEvidence": "An observational description of what the queries contained.",
+      "severity": "none",
+      "explanation": "The setup reports what \"Studies of students found\", and the question does not predict a better result from the new request.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "One beginner sends \"Fix this, please.\"",
+      "inEvidence": "Many queries in a group of students lacked the descriptions.",
+      "severity": "none",
+      "explanation": "The text of this one request is given in the setup, so its lack of a description is visible and is not inferred from the group result.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "\"many debugging requests describe neither the problem nor the behavior\".",
+      "inEvidence": "\"many debugging queries gave no description of the problem or the intended behavior\".",
+      "severity": "none",
+      "explanation": "The question keeps \"many\" and does not say that all requests, or all beginners, omit the information.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The question does not say that a system failed, or why.",
+      "inEvidence": "The claim describes the content of requests and compares no systems.",
+      "severity": "none",
+      "explanation": "No benchmark or corpus difference is used to explain one failure.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "\"Studies of students\" and \"A beginner\" with an unnamed AI assistant.",
+      "inEvidence": "Students with an LLM teaching assistant and with ChatGPT.",
+      "severity": "none",
+      "explanation": "The setup limits the finding to students and does not apply it to professionals or to all tools.",
+      "suggestedFix": ""
+    }
+  ]
+}

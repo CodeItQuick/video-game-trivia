@@ -1,0 +1,55 @@
+{
+  "explanationKey": "HuTjrHXau6ln",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "b",
+  "checks": [
+    {
+      "check": "agrees-with-key",
+      "passes": true,
+      "reason": "\"So ask the beginner to explain the code\" is the marked answer, and \"often does not understand it\" supports its reason, that beginners often misread code. No sentence supports a different answer.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "agrees-with-text",
+      "passes": true,
+      "reason": "The beginner, the AI-written code, the \"correct run\" and the \"new comments\" all match displayed words. The study is a supporting finding. No answer is named by a letter or a position.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "explains-key",
+      "passes": true,
+      "reason": "It gives a reason and not a repetition: students understood such code in \"only 32.5 percent of 160 cases\", and automation bias is one cause. So the claim \"I understand this code\" needs a check.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "answers-distractor",
+      "passes": true,
+      "reason": "A player who picked the run of the function reads \"A correct run tests the function and not the person\", which says directly why a correct result does not show understanding.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "separates-inference",
+      "passes": true,
+      "reason": "\"In a 2025 study\" introduces the finding, and the numbers and \"One of the causes was automation bias\" match the evidence. The advice starts with \"So ask the beginner\", which reads as the conclusion of the author. The opening general sentence says only \"often\", and the finding follows it immediately.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "states-limits",
+      "passes": true,
+      "reason": "It gives the year, the population and the size: \"In a 2025 study, 32 first-year students\" and \"160 cases\". \"AI-written code\" keeps the finding to code that the reader did not write.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "states-lesson",
+      "passes": true,
+      "reason": "The last sentence gives an action for work: \"ask the beginner to explain the code, and compare the explanation with what the code does\".",
+      "suggestedFix": ""
+    },
+    {
+      "check": "adds-no-premise",
+      "passes": true,
+      "reason": "The setup already says that an AI tool wrote the function, that a beginner read it and claims to understand it, and that a change comes next. The explanation adds only a research finding and general knowledge about runs and comments.",
+      "suggestedFix": ""
+    }
+  ]
+}

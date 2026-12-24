@@ -1,0 +1,94 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "mid.ts",
+  "questions": [
+    {
+      "position": 36,
+      "questionKey": "4cSoFUIhTDnC",
+      "explanationKey": "ZeRxGJk/3/Ex",
+      "setup": "A scientist uses an AI tool to write analysis scripts. The scientist tells you: \"I checked this script, and I am sure that it is correct.\" In a 2025 survey, 527 researchers described how they check such code.",
+      "question": "Which check did the scientist most likely do, if the survey is a guide?",
+      "correctAnswer": "Ran the script and looked at the result",
+      "wrongAnswers": {
+        "a": "Wrote automated tests for the script",
+        "b": "Asked a colleague to review the script",
+        "e": "Compared the script with a second AI tool"
+      },
+      "explanation": "Most of the 527 researchers checked AI-written code by running it. Automated tests were rare, and so was a review by another person. The survey did not report a second AI tool as the usual check. It also found that confidence followed trust in the tool and in oneself, and not the kind of check. So the words \"I am sure\" tell you little. Ask what the scientist did, and ask for a test with a known result.",
+      "evidence": [
+        {
+          "claimId": "vibe_coding-53",
+          "claim": "People who code with AI mostly check its output by running it: automated tests and review by another person are rare, and confidence in the check tracks confidence in the tool and in oneself, not the strategy used",
+          "grade": "moderate",
+          "boundary": "527 accounts from a 2025 survey of researchers who write code, with a 2025 grey literature review of skipped testing. Tools of 2025, models not named"
+        }
+      ]
+    },
+    {
+      "position": 41,
+      "questionKey": "9lStIOlF2Ij5",
+      "explanationKey": "x2DTtFISe/WE",
+      "setup": "You plan a long session with an AI coding tool. The first prompts describe the app, and the tool writes a first version. You want to reserve time for the kind of request that fills most of the later prompts.",
+      "question": "Which kind of request do studies of real sessions tell you to expect?",
+      "correctAnswer": "Requests to change or fix the code that exists",
+      "wrongAnswers": {
+        "a": "Requests to add features that the first prompts left out",
+        "b": "Requests to explain how the generated code works",
+        "e": "Requests to write tests and documentation"
+      },
+      "explanation": "Researchers read 11,579 Cursor and GitHub Copilot sessions from 2025 to 2026. After the opening prompts set the task, requests to modify and debug the code continued from one turn to the next. In a 2025 study of 19 students on Replit, 61 percent of the prompts asked for debugging. The studies compared this with the building of new features. So if you plan only new features, you will probably need more prompts than you expect. Reserve prompts for repair.",
+      "evidence": [
+        {
+          "claimId": "vibe_coding-92",
+          "claim": "Most prompting in a vibe coding session is repair, not new features: 61 percent of students' prompts on Replit were debugging requests, and in IDE chat sessions modification and debugging persisted across consecutive turns once the opening turns had framed the task",
+          "grade": "moderate",
+          "boundary": "19 students thinking aloud on Replit in 2025, and 11,579 Cursor and GitHub Copilot sessions from 2025 to 2026. Models not named"
+        }
+      ]
+    },
+    {
+      "position": 61,
+      "questionKey": "lZN+c9Bz+Rbq",
+      "explanationKey": "QeKJc+C5AdXk",
+      "setup": "A teacher gives beginners a programming task that their AI tool cannot solve on its own. The teacher expects the wrong AI code to make them look for the fault themselves. The beginners can use the tool as much as they want.",
+      "question": "What do studies of beginners from 2024 and 2025 predict that most of them do?",
+      "correctAnswer": "They send the code back and ask for another fix",
+      "wrongAnswers": {
+        "a": "They read the code, find the fault and correct it",
+        "b": "They stop using the tool and write their own code",
+        "e": "They split the task into parts that the tool can solve"
+      },
+      "explanation": "In a 2025 study, 37 students had a task that ChatGPT could not solve directly. They fell into a loop: they submitted the wrong code and asked the tool to repair it. In 2024, 30 beginners with GPT-4o also repeated their prompts and did not debug on their own. Each new version came from a tool that could not solve the task. If the teacher wants practice in diagnosis, the lesson must ask for it, for example with the question \"Which line gives the first wrong value?\"",
+      "evidence": [
+        {
+          "claimId": "vibe_coding-89",
+          "claim": "Novices given a task that the AI cannot solve outright fall into a loop of submitting the wrong generated code and asking the AI to fix it, instead of diagnosing the fault",
+          "grade": "moderate",
+          "boundary": "37 students with ChatGPT in 2025 on a task it could not solve directly, 30 novices with GPT-4o in 2024 who relied on repeated prompting instead of independent debugging, and 2025 engineering students who could not find and fix bugs in generated MATLAB code. The learning outcomes of these studies belong to `ai_workflow`"
+        }
+      ]
+    },
+    {
+      "position": 62,
+      "questionKey": "CcL55abvlQRx",
+      "explanationKey": "0e2qHN+W3XHd",
+      "setup": "A review of 47 sources, published in 2026, looked for evidence on vibe coding. It found much evidence on prototypes and little on software in production. It did not measure how often projects fail.",
+      "question": "What does the review support about vibe coding in production?",
+      "correctAnswer": "Its results are less known than in prototypes",
+      "wrongAnswers": {
+        "a": "It fails more often than in prototypes",
+        "b": "It works about as well as in prototypes",
+        "e": "Its results become better with each year"
+      },
+      "explanation": "The review says where evidence exists. Little evidence on production use means that the results there are not well known. It does not mean that the results are bad, and it does not mean that they are good. A claim about more failures needs a measured failure rate, and the review has none. So do not cite it as proof for or against vibe coding in production. Measure your own system before you depend on it.",
+      "evidence": [
+        {
+          "claimId": "vibe_coding-09",
+          "claim": "The evidence for vibe coding is strongest for prototypes and user-interface work and weakest for production, data-intensive and safety-critical use, where maintainability evidence remains limited",
+          "grade": "moderate",
+          "boundary": "A multivocal review of 28 peer-reviewed and 19 grey sources to October 2025, and a 2026 mixed-methods study of 85 surveyed users and 39 interviews. Describes where evidence exists, not a measured failure rate"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "questionKey": "9lStIOlF2Ij5",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "Both objectives say that work on the code that exists fills most of an AI coding session after the first version. The reviewer adds the plan for that time, which the setup also gives as the decision. The question asks which kind of request to expect, so the text tests the written prediction.",
+  "flags": []
+}

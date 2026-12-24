@@ -1,0 +1,151 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "mid.ts",
+  "seed": "1798110854317",
+  "questions": [
+    {
+      "position": 8,
+      "questionKey": "piVoSKepzMfr",
+      "setup": "A programming course for beginners replaces compiler messages with plain-language explanations from GPT-4. They describe the error, and the student must find the correction. The teacher tracks how clear the errors feel and how fast the students fix them.",
+      "question": "Which result do controlled studies of repair speed with these two kinds of message predict?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The errors feel clearer, but the fixes take about as long"
+        },
+        {
+          "label": "B",
+          "text": "The errors feel no clearer, but the fixes become faster"
+        },
+        {
+          "label": "C",
+          "text": "The errors feel clearer, and the fixes become faster"
+        },
+        {
+          "label": "D",
+          "text": "The errors feel no clearer, and the fixes take about as long"
+        }
+      ]
+    },
+    {
+      "position": 47,
+      "questionKey": "/x30UiTi/lXl",
+      "setup": "You write an introduction to vibe coding for beginner programmers. They can already write small programs. You want the first line to match the reason that brings most of them to vibe coding.",
+      "question": "Which first line fits best, if they are like the beginners in a 2026 survey?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Sell an app that you build on your own"
+        },
+        {
+          "label": "B",
+          "text": "Build your app without the need to write code"
+        },
+        {
+          "label": "C",
+          "text": "Finish your software projects in much less time"
+        },
+        {
+          "label": "D",
+          "text": "Learn how software works while you experiment"
+        }
+      ]
+    },
+    {
+      "position": 52,
+      "questionKey": "w/SmqvvwHlSS",
+      "setup": "A report says that an AI agent built most of the large programs in a benchmark from precise specifications. The agent had several days for each attempt, and the report shows no shorter runs. Your manager has a precise specification too, and gives a newer agent one afternoon.",
+      "question": "What does the report say about the chance of success in that afternoon?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "It is higher than in the report, because the agent is newer"
+        },
+        {
+          "label": "B",
+          "text": "It is high, because the specification is precise"
+        },
+        {
+          "label": "C",
+          "text": "It is almost zero, because an agent needs several days"
+        },
+        {
+          "label": "D",
+          "text": "It is unknown, because the agent had much more time"
+        }
+      ]
+    },
+    {
+      "position": 59,
+      "questionKey": "hAqnpkxy41de",
+      "setup": "You compare two styles of AI error message. Ten beginners fix bug 1 with style A. Then the same beginners fix bug 2 with style B, and they are faster. A colleague says that style B is better.",
+      "question": "Which second test best shows whether the style caused the difference?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Two random halves: style A and style B on the same bug"
+        },
+        {
+          "label": "B",
+          "text": "A hundred beginners: style A on bug 1 and style B on bug 2"
+        },
+        {
+          "label": "C",
+          "text": "Two random halves: style A on bug 1 and style B on bug 2"
+        },
+        {
+          "label": "D",
+          "text": "The same beginners: style B on bug 2 and then style A on bug 1"
+        }
+      ]
+    },
+    {
+      "position": 89,
+      "questionKey": "x8bhyFehfSSJ",
+      "setup": "A beginner lets an AI tool write a function called sortByPrice and reads it. The beginner says: \"I understand how this code works.\" You want to know if that is true before the beginner changes the function.",
+      "question": "Which request best shows whether the beginner understands the function?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Ask the beginner to point to the line that sorts the list"
+        },
+        {
+          "label": "B",
+          "text": "Ask the beginner to say in one sentence what it is for"
+        },
+        {
+          "label": "C",
+          "text": "Ask the beginner to run it and show that it works"
+        },
+        {
+          "label": "D",
+          "text": "Ask the beginner what it returns for two equal prices"
+        }
+      ]
+    },
+    {
+      "position": 92,
+      "questionKey": "BWRB4CFzbOCc",
+      "setup": "A doctor built an app with an AI tool. It calculates the risk of a disease from patient data. All 78 of its automated tests pass, users give it 92 of 100 points for ease of use, and it never crashed. The clinic wants to start to use it.",
+      "question": "Which step is most likely to find a serious fault that remains?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Let more doctors use it for a week and report problems"
+        },
+        {
+          "label": "B",
+          "text": "Let an independent expert check its results and its privacy"
+        },
+        {
+          "label": "C",
+          "text": "Let the AI tool write a hundred more automated tests"
+        },
+        {
+          "label": "D",
+          "text": "Let the AI tool search its own code for faults"
+        }
+      ]
+    }
+  ]
+}

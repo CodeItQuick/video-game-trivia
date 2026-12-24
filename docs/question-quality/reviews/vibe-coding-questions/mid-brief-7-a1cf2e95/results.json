@@ -1,0 +1,277 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "mid.ts",
+  "seed": "1798110854317",
+  "promptVersion": "reviewer-brief-7",
+  "date": "2026-12-24T11:15:30.325Z",
+  "results": [
+    {
+      "bank": "vibe-coding-questions",
+      "file": "mid.ts",
+      "position": 8,
+      "questionKey": "piVoSKepzMfr",
+      "tags": [
+        "Iteration & Repair",
+        "Error Explanations"
+      ],
+      "selectedAnswer": "A",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "C",
+      "confidence": 0.85,
+      "verdict": "reword",
+      "contextFailures": [
+        {
+          "reason": "assumption-missing",
+          "text": "The controlled studies are the ones that timed novices on prepared erroneous programs, not a large course trial that counted repeated errors and attempts on the students' own code and found an advantage for GPT messages.",
+          "resolvedBy": "The study design that the prediction comes from: timed repair of prepared erroneous programs, or attempts in a live course."
+        }
+      ],
+      "missingFacts": [
+        {
+          "text": "The controlled studies are the ones that timed novices on prepared erroneous programs, not a large course trial that counted repeated errors and attempts on the students' own code and found an advantage for GPT messages.",
+          "resolvedBy": "The study design that the prediction comes from: timed repair of prepared erroneous programs, or attempts in a live course."
+        }
+      ],
+      "otherReadings": [
+        {
+          "reading": "The question asks what all controlled trials of GPT error messages show about repair, and this includes course trials that found fewer repeated errors and fewer attempts.",
+          "answer": "C",
+          "removedByText": false,
+          "resolvedBy": "A statement that the studies timed students on prepared programs that contain errors."
+        },
+        {
+          "reading": "The GPT-4 messages also give the corrected code, so the student copies it.",
+          "answer": "C",
+          "removedByText": true,
+          "resolvedBy": "The setup says that the messages describe the error and that the student must find the correction."
+        }
+      ],
+      "inferredObjective": "The player knows that a better perceived explanation of an error does not by itself give a faster repair, so perceived clarity is not evidence of performance.",
+      "answerableWithoutKnowledge": false,
+      "categories": [
+        "sufficient-information"
+      ],
+      "seriousCategories": [
+        "sufficient-information"
+      ]
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "mid.ts",
+      "position": 47,
+      "questionKey": "/x30UiTi/lXl",
+      "tags": [
+        "Builders & Skills",
+        "Novice Motives"
+      ],
+      "selectedAnswer": "D",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "C",
+      "confidence": 0.55,
+      "verdict": "reword",
+      "contextFailures": [
+        {
+          "reason": "assumption-missing",
+          "text": "Most beginners in the survey named learning or experimentation as their main reason, and not speed.",
+          "resolvedBy": "The result of the survey for beginners, or a fact in the setup about what these beginners want from vibe coding."
+        }
+      ],
+      "missingFacts": [
+        {
+          "text": "Most beginners in the survey named learning or experimentation as their main reason, and not speed.",
+          "resolvedBy": "The result of the survey for beginners, or a fact in the setup about what these beginners want from vibe coding."
+        }
+      ],
+      "otherReadings": [
+        {
+          "reading": "Beginners are people who cannot write code, so the main reason is access to software without code.",
+          "answer": "B",
+          "removedByText": true,
+          "resolvedBy": "The setup says that they can already write small programs."
+        },
+        {
+          "reading": "The question asks for the line that persuades beginners best, and not for the line that matches their most common reason.",
+          "answer": "C",
+          "removedByText": true,
+          "resolvedBy": "The setup says that the first line must match the reason that brings most of them."
+        }
+      ],
+      "inferredObjective": "The player knows the main motive of beginner programmers for vibe coding, and can tell it apart from the motives that people usually assume, such as speed or no code.",
+      "answerableWithoutKnowledge": false,
+      "categories": [
+        "sufficient-information"
+      ],
+      "seriousCategories": [
+        "sufficient-information"
+      ]
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "mid.ts",
+      "position": 52,
+      "questionKey": "w/SmqvvwHlSS",
+      "tags": [
+        "Whole-App Generation",
+        "Attempt Budgets"
+      ],
+      "selectedAnswer": "D",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "C",
+      "confidence": 0.96,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [
+        {
+          "text": "The size of the program of the manager is similar to the size of the programs in the benchmark.",
+          "resolvedBy": "A statement of the size of the program of the manager."
+        }
+      ],
+      "otherReadings": [
+        {
+          "reading": "The question asks for the best personal estimate of success in the afternoon, not for what the report supports.",
+          "answer": "C",
+          "removedByText": true,
+          "resolvedBy": "The question asks what the report says."
+        }
+      ],
+      "inferredObjective": "The player does not extend a benchmark result to a time budget that the benchmark did not measure, in the optimistic or the pessimistic direction.",
+      "answerableWithoutKnowledge": true,
+      "categories": [
+        "comprehension",
+        "guess-resistance"
+      ],
+      "seriousCategories": []
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "mid.ts",
+      "position": 59,
+      "questionKey": "hAqnpkxy41de",
+      "tags": [
+        "Iteration & Repair",
+        "Task Effect"
+      ],
+      "selectedAnswer": "A",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "C",
+      "confidence": 0.97,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [
+        {
+          "reading": "The weakness of the first test is its small sample of ten, so the best second test is the larger one.",
+          "answer": "B",
+          "removedByText": true,
+          "resolvedBy": "The question asks whether the style caused the difference, and the setup shows that the bug changed with the style."
+        },
+        {
+          "reading": "The weakness of the first test is only the order, so the best second test reverses the order.",
+          "answer": "D",
+          "removedByText": true,
+          "resolvedBy": "The setup says that style A was used on bug 1 and style B on bug 2, so the bug is also a possible cause."
+        }
+      ],
+      "inferredObjective": "The player sees that the bug and the order changed together with the style, and picks the design that holds the task constant and assigns people at random.",
+      "answerableWithoutKnowledge": true,
+      "categories": [
+        "comprehension"
+      ],
+      "seriousCategories": []
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "mid.ts",
+      "position": 89,
+      "questionKey": "x8bhyFehfSSJ",
+      "tags": [
+        "Checking Unread Code",
+        "Reading Generated Code"
+      ],
+      "selectedAnswer": "D",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "B",
+      "confidence": 0.93,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [
+        {
+          "reading": "The question asks if the beginner knows what the function is for, not how it works.",
+          "answer": "B",
+          "removedByText": true,
+          "resolvedBy": "The beginner says \"I understand how this code works\", and the setup asks if that is true."
+        },
+        {
+          "reading": "The question asks if the function itself is correct before the change.",
+          "answer": "C",
+          "removedByText": true,
+          "resolvedBy": "The question asks whether the beginner understands the function, not whether the function works."
+        }
+      ],
+      "inferredObjective": "The player knows that a prediction of the behavior of code for a specific case is stronger evidence of understanding than a named purpose, a located line or a successful run.",
+      "answerableWithoutKnowledge": true,
+      "categories": [
+        "comprehension",
+        "consistent-style"
+      ],
+      "seriousCategories": []
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "mid.ts",
+      "position": 92,
+      "questionKey": "BWRB4CFzbOCc",
+      "tags": [
+        "Checking Unread Code",
+        "Silent Defects"
+      ],
+      "selectedAnswer": "B",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "A",
+      "confidence": 0.96,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [
+        {
+          "text": "The AI tool wrote the 78 tests, and no person checked their expected values against a medical reference.",
+          "resolvedBy": "A statement of who wrote the 78 tests."
+        }
+      ],
+      "otherReadings": [
+        {
+          "reading": "The question asks which step finds the most problems of any type in daily use.",
+          "answer": "A",
+          "removedByText": true,
+          "resolvedBy": "The question asks for a serious fault, and the setup already gives good results from users and no crashes."
+        }
+      ],
+      "inferredObjective": "The player knows that passing tests, good usability scores and stability do not show that the results are correct or that patient data is safe, and that a check from outside the AI tool and its users finds what those signals miss.",
+      "answerableWithoutKnowledge": true,
+      "categories": [
+        "comprehension",
+        "guess-resistance",
+        "sufficient-information"
+      ],
+      "seriousCategories": []
+    }
+  ]
+}

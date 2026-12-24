@@ -1,0 +1,7 @@
+{
+  "questionKey": "W0n8AyzyiUUg",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "Both objectives explain the gap between a clean automated check and a failed screen reader user by descriptions that exist but carry no useful meaning. The player goes from the symptoms to that cause.",
+  "flags": []
+}

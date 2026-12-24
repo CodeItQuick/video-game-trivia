@@ -1,0 +1,106 @@
+{
+  "questionKey": "EGQBepda4are",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "When someone measured ways to split code for retrieval in code completion, how did one chunk per function compare with the other ways?",
+  "inferredObjective": "The player knows that the intuitive split by function is not automatically the best one for retrieval in code completion.",
+  "givenInformation": [
+    "The system does retrieval for code completion",
+    "The proposal is one chunk per function",
+    "A controlled comparison exists"
+  ],
+  "explanationOnly": [],
+  "selectedAnswer": "A",
+  "selectedReason": "Function chunks vary greatly in size and drop the code around the function, such as imports and class context. The setup also presents the proposal as an intuition to test.",
+  "confidence": 0.75,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    {
+      "text": "The comparison is one in which function chunks lost to line-based or window-based splits",
+      "kind": "missing",
+      "changesAnswer": true,
+      "resolvedBy": "The methods that were compared and the metric"
+    },
+    {
+      "text": "The comparison used code completion, as the setup does",
+      "kind": "missing",
+      "changesAnswer": true,
+      "resolvedBy": "The task of the comparison"
+    },
+    {
+      "text": "Function chunks lose context outside the function",
+      "kind": "prior-knowledge",
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The question means any comparison of code chunking, including those that favor splits on syntax boundaries",
+      "answer": "B",
+      "removedByText": false,
+      "resolvedBy": "Name the methods that the comparison tested against function chunks"
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "Function chunks have uneven sizes and leave out imports, fields and neighboring code that completion needs.",
+      "assumptions": [
+        "The other methods keep more context for the same budget"
+      ],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "The reason applies directly to code completion.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "A function is a complete unit of meaning, and splits that respect syntax beat blind splits in some reports.",
+      "assumptions": [
+        "The other methods cut functions in the middle"
+      ],
+      "contradictsScenario": false,
+      "standing": "edge-case",
+      "reason": "Those reports concern syntax-aware chunks with merged sizes, not strictly one chunk per function.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "In a small repository, few functions compete, so whole functions can be retrieved cleanly.",
+      "assumptions": [
+        "The effect depends on repository size"
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Nothing in the setup or in common practice ties the benefit to small repositories.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "The retriever and the context length can matter more than the split.",
+      "assumptions": [
+        "The split has no measurable effect"
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Equality with every other method is improbable, because chunk size changes what fits in the context.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [],
+  "secondReadWords": [
+    "controlled comparison"
+  ],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "question",
+      "category": "sufficient-information",
+      "severity": "major",
+      "explanation": "\"a controlled comparison\" does not say which methods were compared, on which task or with which metric. Results on syntax-based chunks differ between comparisons, so a player who knows another result can pick answer B.",
+      "recommendation": "Add the compared methods and the task, for example fixed line windows on repository-level code completion."
+    }
+  ],
+  "verdict": "reword"
+}

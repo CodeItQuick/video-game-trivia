@@ -1,0 +1,132 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "mid.ts",
+  "rubricVersion": "rubric-1",
+  "promptVersion": "reviewer-brief-7",
+  "verdicts": [
+    {
+      "position": 8,
+      "questionKey": "0hG8kL3qPff7",
+      "missing": "a second blind review, because the question fails"
+    },
+    {
+      "position": 40,
+      "questionKey": "RmMTfArRnRp+",
+      "score": 87,
+      "verdict": "replace",
+      "why": "The score is 87 of 100, and that gives keep with small improvements. A critical defect overrides the score: research-misstated, evidence-contradicts-key. The blind reviewer said keep.",
+      "critical": [
+        {
+          "kind": "research-misstated",
+          "reason": "The outcome is different: The claim describes the content of the requests. It gives no result about how well the assistant corrected a bug, with or without the missing information. The missing fact is a comparison of corrections between requests with and without the intended and current results. Fix: Ask what the studies measured: \"What did many of these requests also leave out?\", with the answer \"A description of the problem and of what the code must do\"."
+        },
+        {
+          "kind": "evidence-contradicts-key",
+          "reason": "The direction is different: The question needs an effect and a ranking of four additions. The claim gives a frequency of omission and no effect in any direction. Fix: Replace \"Which addition helps the assistant most to correct the bug?\" with \"What did many of these requests also leave out?\"."
+        },
+        {
+          "kind": "research-misstated",
+          "reason": "The certainty is wider: \"Many\" in the setup agrees with the claim. \"Helps the assistant most\" is a definite ranking, and the moderate grade does not apply to it because the claim does not compare additions. Fix: Remove \"helps the assistant most\" and ask what the requests in the studies left out."
+        },
+        {
+          "kind": "research-misstated",
+          "reason": "The cause is overstated: The question predicts the effect of a change to the request. The claim shows only that many requests lack this information, and the correct answer depends on the effect and on its rank as the largest. Fix: Ask \"What did many of these requests also leave out?\", with the answer \"A description of the problem and of what the code must do\"."
+        }
+      ],
+      "improvements": [
+        "Question clarity: minor: setup: The sentence \"Studies of beginners found that many of their debugging requests look like this one\" gives no fact that the answer needs. It says how common the request is, not what the request lacks.",
+        "Evidence alignment: major: outcome of the question against its evidence, 'different': The claim describes the content of the requests. It gives no result about how well the assistant corrected a bug, with or without the missing information. The missing fact is a comparison of corrections between requests with and without the intended and current results.",
+        "Evidence alignment: major: direction of the question against its evidence, 'different': The question needs an effect and a ranking of four additions. The claim gives a frequency of omission and no effect in any direction.",
+        "Evidence alignment: major: certainty of the question against its evidence, 'wider': \"Many\" in the setup agrees with the claim. \"Helps the assistant most\" is a definite ranking, and the moderate grade does not apply to it because the claim does not compare additions.",
+        "Evidence alignment: major: The question overstates the evidence (cause): The question predicts the effect of a change to the request. The claim shows only that many requests lack this information, and the correct answer depends on the effect and on its rank as the largest."
+      ],
+      "notReviewed": []
+    },
+    {
+      "position": 47,
+      "questionKey": "+B85yi7XKkNo",
+      "missing": "a second blind review, because the question fails"
+    },
+    {
+      "position": 48,
+      "questionKey": "UQZVcmu2N/Rj",
+      "score": 98,
+      "verdict": "keep",
+      "why": "The score is 98 of 100, and that gives keep.",
+      "critical": [],
+      "improvements": [
+        "Practical relevance: minor: question: The question asks which scores \"a 2026 study of 100 students\" supports, so its last sentence reads as recall of one study and not as the choice that the school makes. The setup does give a decision, so the defect is small."
+      ],
+      "notReviewed": []
+    },
+    {
+      "position": 52,
+      "questionKey": "cYff/wcOg9wC",
+      "missing": "a second blind review, because the question fails"
+    },
+    {
+      "position": 56,
+      "questionKey": "Z6ZrQFP6hhwA",
+      "score": 96,
+      "verdict": "keep",
+      "why": "The score is 96 of 100, and that gives keep.",
+      "critical": [],
+      "improvements": [
+        "Exactly one defensible answer: minor: answer C: An expert knows that an image with an empty description, which marks it as decorative, also passes a checker. 'The code of the images has no descriptions at all' can describe that case, so the clean report does not fully exclude it. 'Most likely' still favors answer B."
+      ],
+      "notReviewed": []
+    },
+    {
+      "position": 59,
+      "questionKey": "boZ13D2zHioG",
+      "score": 73,
+      "verdict": "reword",
+      "why": "The score is 73 of 100, and that gives reword.",
+      "critical": [],
+      "improvements": [
+        "Question clarity: major: question: The words \"shows best if the style caused the difference\" need a second read. \"Best if\" first reads as a condition, that is, the test that is best when the style is the cause. The intended meaning is the test that best shows whether the style is the cause.",
+        "Evidence alignment: No evidence scope review of these words exists, so nothing shows that the key agrees with its evidence."
+      ],
+      "notReviewed": [
+        "evidence",
+        "explanation"
+      ]
+    },
+    {
+      "position": 89,
+      "questionKey": "qzNRWrMk0zJj",
+      "score": 72,
+      "verdict": "reword",
+      "why": "The score is 72 of 100, and that gives reword.",
+      "critical": [],
+      "improvements": [
+        "Question clarity: minor: setup: The sentence \"In a 2025 study, beginners understood such code in only about a third of the cases\" does not help to separate the answers. The question already asks for a check of the claim.",
+        "Sufficient context: minor: answer B: \"A new input\" can be an ordinary list. The name sortByPrice then lets the beginner guess most of the result, which is the same weakness that makes answer A wrong. Answer B stays the best answer, because the sort direction and the special cases still need the code.",
+        "Distractor quality: major: answers: Only answer A is a wrong answer that a person with some knowledge can pick. Answer C (\"how sure they are\") asks again for the self-report that the setup already puts in doubt. Answer D (\"which parts of the function look familiar\") is also a self-report and visibly does not check understanding.",
+        "Evidence alignment: No evidence scope review of these words exists, so nothing shows that the key agrees with its evidence."
+      ],
+      "notReviewed": [
+        "evidence",
+        "explanation"
+      ]
+    },
+    {
+      "position": 92,
+      "questionKey": "ljgqOhs2EX3t",
+      "score": 66,
+      "verdict": "replace",
+      "why": "The score is 66 of 100, and that gives replace. The blind reviewer said reword.",
+      "critical": [],
+      "improvements": [
+        "Question clarity: major: answer D: The words 'its answers' need a second read. The setup never says what the app does or that it gives answers, so the player must guess that the phrase means the output of the app.",
+        "Distractor quality: major: answers: Only answer A tempts a person with some knowledge. The setup says that users give 92 of 100 points for ease of use, and B measures ease of use again. The setup says that the app never crashed, and C records only crashes. A reader drops both at once because each repeats a signal that is already good.",
+        "Evidence alignment: No evidence scope review of these words exists, so nothing shows that the key agrees with its evidence.",
+        "Resistance to guesses: minor: setup: A careful reader with no software experience finds D from the text. 'Patient data' in the setup matches 'privacy' in D, and the setup already covers ease of use and crashes, which removes B and C."
+      ],
+      "notReviewed": [
+        "evidence",
+        "explanation"
+      ]
+    }
+  ]
+}

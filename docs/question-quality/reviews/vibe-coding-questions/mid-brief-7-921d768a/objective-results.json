@@ -1,0 +1,33 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "mid.ts",
+  "withoutIntent": [],
+  "results": [
+    {
+      "position": 59,
+      "questionKey": "PQZdAqZUK2/c",
+      "sameConcept": true,
+      "reason": "Both objectives name the same confound: each style is tied to one bug, so the result cannot separate the effect of the style from the effect of the bug. Both ask the player to find the limit of the shown result. The reviewer adds that the random order removes the practice effect, which is a wider statement of the same concept. The text tests it, because the setup gives bug 1 to style A and bug 2 to style B.",
+      "flags": [
+        {
+          "kind": "no-knowledge",
+          "explanation": "The reviewer marked the question as answerable without knowledge. The setup says \"bug 1 with style A and bug 2 with style B\", and only the answer \"Bug 2 is easier to fix than bug 1\" names that difference. General reasoning about a fair comparison gives the answer, and the player needs no knowledge of software work or of AI error messages. The answers on tone and on the number of words are properties of style B, so they do not compete as other explanations. Only the answer on practice needs a check against \"in a random order\".",
+          "suggestedFix": "Keep the setup, and replace the answers on tone and on words with explanations from outside the style that a detail of the setup rules out, as \"in a random order\" rules out practice. The player then must know what each part of the test design controls."
+        }
+      ]
+    },
+    {
+      "position": 89,
+      "questionKey": "41PDYE5UHufl",
+      "sameConcept": true,
+      "reason": "Both objectives say that a beginner's claim to understand generated code is weak evidence, and both ask the player to act on that before the change. The reviewer names the action, an explanation in the beginner's own words, and the written objective names the finding behind it. The question text tests this concept.",
+      "flags": [
+        {
+          "kind": "no-knowledge",
+          "explanation": "The blind reviewer marked the question as answerable without knowledge. The setup quotes \"I understand this code\", and only answer B, \"Ask the beginner what it does\", checks that claim. \"The function works in a live app\" makes the run in answer A useless, \"comments prevent mistakes\" is too strong, and \"Nothing more\" is a weak choice before a change to a live app. Answer B also states the finding that the player must apply: \"because beginners often misread code\".",
+          "suggestedFix": "Remove the \"because\" reasons from the four answers, so that the key does not state the finding. Then replace \"Nothing more\" with a check that a competent colleague can choose and that does not test the beginner's understanding."
+        }
+      ]
+    }
+  ]
+}

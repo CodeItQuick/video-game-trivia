@@ -1,0 +1,281 @@
+[
+  {
+    "position": 4,
+    "expected": [
+      {
+        "id": 1,
+        "category": "one-defensible-answer",
+        "text": "The question asks \"Which bias should the audit check\". A careful audit can also check a preference for emojis or code blocks, because format biases in reward models are a real concern. Only the unnamed \"2024 study\" selects the key."
+      }
+    ],
+    "findings": [
+      {
+        "id": 1,
+        "part": "answers",
+        "category": "one-defensible-answer",
+        "severity": "blocker",
+        "explanation": "\"Which bias should the audit check, per a 2024 study?\" fits two answers. Studies from 2024 report a reward for confident wording and also a reward for format features such as emojis. A player who knows the format work picks B with good reason."
+      },
+      {
+        "id": 2,
+        "part": "question",
+        "category": "sufficient-information",
+        "severity": "major",
+        "explanation": "\"a 2024 study\" does not identify the study or its subject. Many papers of that year examine reward model bias, so the player must guess which one is meant."
+      }
+    ]
+  },
+  {
+    "position": 6,
+    "expected": [
+      {
+        "id": 1,
+        "category": "distractor-quality",
+        "text": "\"Neither worked\" and \"Both identical\" are filler for a question that asks which one \"worked better\". Only \"Human-written prompts\" is a credible wrong answer."
+      }
+    ],
+    "findings": [
+      {
+        "id": 1,
+        "part": "question",
+        "category": "sufficient-information",
+        "severity": "major",
+        "explanation": "\"worked better\" has no measure and no task. By task score the learned prompts win. By data need or ease of audit the human-written prompts win."
+      },
+      {
+        "id": 2,
+        "part": "answers",
+        "category": "distractor-quality",
+        "severity": "major",
+        "explanation": "\"Neither worked\" and \"Both identical\" do not answer which one worked better, and an exact tie is not credible. Only \"Human-written prompts\" can attract a person with some knowledge."
+      },
+      {
+        "id": 3,
+        "part": "question",
+        "category": "practical-relevance",
+        "severity": "minor",
+        "explanation": "\"Which did a 2023 study find\" asks for a result to recall. The player makes no choice for the clinical model."
+      }
+    ]
+  },
+  {
+    "position": 10,
+    "expected": [],
+    "findings": [
+      {
+        "id": 1,
+        "part": "question",
+        "category": "sufficient-information",
+        "severity": "major",
+        "explanation": "\"a controlled comparison\" names no task, no metric and no rival methods. A comparison on code search, or one against blind line splits only, can rank function chunks first. The player must guess the experiment."
+      },
+      {
+        "id": 2,
+        "part": "question",
+        "category": "practical-relevance",
+        "severity": "minor",
+        "explanation": "\"How did function-level chunking do\" asks for the rank in an experiment. The setup has a decision about the teammate's proposal, and the question does not use it."
+      }
+    ]
+  },
+  {
+    "position": 13,
+    "expected": [
+      {
+        "id": 1,
+        "category": "distractor-quality",
+        "text": "\"It vanished in 2024\" and \"It favors the longest\" are not credible answers about a first-slot preference. Only \"It is random noise\" is left as a wrong answer."
+      },
+      {
+        "id": 2,
+        "category": "guess-resistance",
+        "text": "The setup says that a teammate calls it \"just random noise\", and the key is the direct opposite. The player can pick it without knowledge."
+      }
+    ],
+    "findings": [
+      {
+        "id": 1,
+        "part": "answers",
+        "category": "distractor-quality",
+        "severity": "major",
+        "explanation": "\"It favors the longest\" is about another bias, and \"It vanished in 2024\" conflicts with a judge that shows the preference now. Only \"It is random noise\" is left as a wrong answer to consider, and it repeats the claim that the setup puts in doubt."
+      },
+      {
+        "id": 2,
+        "part": "answers",
+        "category": "guess-resistance",
+        "severity": "major",
+        "explanation": "\"It is random noise\" and \"It is systematic\" are the only opposed pair. The setup presents the first one as the doubtful view of a teammate, so the pair points to C without any knowledge of judges."
+      },
+      {
+        "id": 3,
+        "part": "question",
+        "category": "practical-relevance",
+        "severity": "minor",
+        "explanation": "\"What did 150,000 judge comparisons show\" asks for the headline of a study. The team must decide how to measure or correct the lean, and the question does not ask that."
+      }
+    ]
+  },
+  {
+    "position": 17,
+    "expected": [
+      {
+        "id": 1,
+        "category": "distractor-quality",
+        "text": "Only \"Most fixes\" is a belief that a person holds. \"All fixes\" and \"Every crash\" are claims that nobody with some knowledge picks."
+      }
+    ],
+    "findings": [
+      {
+        "id": 1,
+        "part": "answers",
+        "category": "distractor-quality",
+        "severity": "major",
+        "explanation": "\"Every crash\" and \"All fixes\" promise perfection from a prompt with no evidence, so a person with some knowledge drops them at once. Only \"Most fixes\" stays believable."
+      },
+      {
+        "id": 2,
+        "part": "answer B",
+        "category": "guess-resistance",
+        "severity": "major",
+        "explanation": "\"Nothing reliable\" repeats the word \"reliably\" from the question, and it is the only negative answer beside \"Every\", \"All\" and \"Most\". The form shows it."
+      },
+      {
+        "id": 3,
+        "part": "answers",
+        "category": "comprehension",
+        "severity": "major",
+        "explanation": "\"Every crash\" does not complete \"What does this reliably achieve\". A prompt does not achieve a crash, so the player reads it again to find the meaning that it repairs each crash."
+      }
+    ]
+  },
+  {
+    "position": 18,
+    "expected": [],
+    "findings": []
+  },
+  {
+    "position": 20,
+    "expected": [
+      {
+        "id": 1,
+        "category": "distractor-quality",
+        "text": "Only \"Correct assertions\" is a credible wrong answer. \"Short assertions\" and \"Typed assertions\" are filler that nothing in the setup suggests."
+      }
+    ],
+    "findings": [
+      {
+        "id": 1,
+        "part": "question",
+        "category": "sufficient-information",
+        "severity": "major",
+        "explanation": "\"Where are reviewers least accurate?\" gives no source and no data on the verdicts. The setup reports only confidence. A team that distrusts LLM output can be least accurate on correct assertions, so the player must guess the direction of the errors."
+      },
+      {
+        "id": 2,
+        "part": "answer C",
+        "category": "comprehension",
+        "severity": "major",
+        "explanation": "\"Typed assertions\" is not defined. It can mean assertions about types, assertions in a typed language, or assertions that a person typed."
+      }
+    ]
+  },
+  {
+    "position": 30,
+    "expected": [
+      {
+        "id": 1,
+        "category": "practical-relevance",
+        "text": "\"What share of migrating apps hard-coded model names?\" asks for one percentage. No decision depends on the number."
+      },
+      {
+        "id": 2,
+        "category": "guess-resistance",
+        "text": "The setup says \"as most migrating apps did\". That rules out \"About 10 percent\", \"About half\" and \"None of them\", so the setup gives away the key."
+      }
+    ],
+    "findings": [
+      {
+        "id": 1,
+        "part": "answers",
+        "category": "distractor-quality",
+        "severity": "major",
+        "explanation": "The setup says \"as most migrating apps did\". This removes \"About 10 percent\" and \"None of them\" at once, and it makes \"About half\" weak. Fewer than two wrong answers can attract a person who read the setup."
+      },
+      {
+        "id": 2,
+        "part": "question",
+        "category": "practical-relevance",
+        "severity": "major",
+        "explanation": "\"What share of migrating apps hard-coded model names?\" asks for a statistic only. A developer does the same work if the figure is 94 or 80 percent, and the player learns nothing about the risk to his app."
+      },
+      {
+        "id": 3,
+        "part": "setup",
+        "category": "comprehension",
+        "severity": "minor",
+        "explanation": "\"migrating apps\" does not say what the apps migrate from or to. A reader can think of a cloud or framework migration."
+      }
+    ]
+  },
+  {
+    "position": 39,
+    "expected": [
+      {
+        "id": 1,
+        "category": "comprehension",
+        "text": "The setup is about a budget \"from three to ten\" questions, but the question asks \"What shape did accuracy against clarification rate take?\". The player must read it twice and guess that it asks about a study curve and not about the plan."
+      }
+    ],
+    "findings": [
+      {
+        "id": 1,
+        "part": "question",
+        "category": "sufficient-information",
+        "severity": "major",
+        "explanation": "\"What shape did accuracy against clarification rate take?\" refers to a measurement that the text never introduces. The player does not know the models or the range of rates, and a U shape or a flat line is possible for another experiment."
+      },
+      {
+        "id": 2,
+        "part": "question",
+        "category": "comprehension",
+        "severity": "major",
+        "explanation": "The setup uses \"question budget\" per task and the question uses \"clarification rate\". The link is not explained. The rate can be the share of tasks with a question or the number of questions for a task."
+      },
+      {
+        "id": 3,
+        "part": "question",
+        "category": "practical-relevance",
+        "severity": "minor",
+        "explanation": "The setup has a plan to raise the budget \"from three to ten\", but the question asks only for the form of a plotted curve."
+      }
+    ]
+  },
+  {
+    "position": 41,
+    "expected": [],
+    "findings": [
+      {
+        "id": 1,
+        "part": "setup",
+        "category": "sufficient-information",
+        "severity": "major",
+        "explanation": "\"An attacker without credentials tries to plant memories\" does not say how. If the attacker writes to the store directly, signatures stop the entry. If the attacker feeds text to the agent and the agent saves it, the entry has a valid signature and a filter at retrieval is the better control."
+      },
+      {
+        "id": 2,
+        "part": "answers",
+        "category": "distractor-quality",
+        "severity": "major",
+        "explanation": "\"Use larger model\" and \"Lengthen system prompt\" are not access controls, and a person with some security knowledge drops them at once. Only \"Filter each retrieval\" competes."
+      },
+      {
+        "id": 3,
+        "part": "setup",
+        "category": "brevity",
+        "severity": "minor",
+        "explanation": "\"A 2026 study tested 15 enterprise scenarios\" adds no fact that helps the player choose a control."
+      }
+    ]
+  }
+]

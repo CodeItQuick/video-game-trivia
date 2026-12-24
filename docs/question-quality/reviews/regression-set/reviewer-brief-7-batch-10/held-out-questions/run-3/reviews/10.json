@@ -1,0 +1,35 @@
+{
+  "questionKey": "EGQBepda4are",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "In an experiment that compared ways to split code for a completion retriever, where did one chunk per function rank?",
+  "inferredObjective": "The player knows that the intuitive split by function can lose to other splits, so the choice needs a measurement.",
+  "givenInformation": ["The system retrieves code for code completion.", "The proposal is one chunk per function.", "A controlled comparison of splitting methods exists."],
+  "explanationOnly": [],
+  "selectedAnswer": "A",
+  "selectedReason": "One chunk per function gives very uneven sizes and drops imports, class fields and other code outside functions. Completion needs that context, so windows or syntax-aware merged chunks can do better.",
+  "confidence": 0.8,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    { "text": "The comparison measured code completion and not another task such as code search.", "kind": "missing", "changesAnswer": true, "resolvedBy": "The task and the metric of the comparison" },
+    { "text": "The other methods included sliding windows or syntax-aware chunks with a similar context budget.", "kind": "missing", "changesAnswer": true, "resolvedBy": "The list of splitting methods that were compared" },
+    { "text": "Useful context for completion often sits outside function bodies.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The comparison is one that favors chunks along syntax boundaries over fixed line splits, and function chunks count as syntax-aware.", "answer": "B", "removedByText": false, "resolvedBy": "The methods in the comparison and the task that it measured" }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Function chunks vary from two lines to hundreds and leave out module-level code, so the retriever returns poor context for a completion.", "assumptions": ["The task was completion.", "The rivals keep surrounding code."], "contradictsScenario": false, "standing": "defensible", "reason": "The weaknesses of function chunks apply directly to the completion task of the setup.", "resolvedBy": "" },
+    { "answer": "B", "argument": "A function is a complete unit of meaning, and published work on syntax-aware chunks beats blind line splits.", "assumptions": ["Function chunks behave like general syntax-aware chunks."], "contradictsScenario": false, "standing": "wrong", "reason": "The gain of syntax-aware methods comes from merged and size-balanced chunks. A strict split by function has neither property.", "resolvedBy": "" },
+    { "answer": "C", "argument": "In a small repository the functions are few, so the retriever finds the right one easily.", "assumptions": ["Repository size changes the rank of the methods."], "contradictsScenario": false, "standing": "wrong", "reason": "A small repository makes retrieval easier for every method, so size gives function chunks no special advantage.", "resolvedBy": "" },
+    { "answer": "D", "argument": "With a large context budget, the needed lines arrive whatever the split is.", "assumptions": ["The budget hides the difference."], "contradictsScenario": false, "standing": "edge-case", "reason": "It needs a budget so large that the split has no effect, and the scenario does not suggest one.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [],
+  "secondReadWords": ["How did function-level chunking do"],
+  "answerShownByForm": "",
+  "findings": [
+    { "part": "question", "category": "sufficient-information", "severity": "major", "explanation": "\"a controlled comparison\" names no task, no metric and no rival methods. A comparison on code search, or one against blind line splits only, can rank function chunks first. The player must guess the experiment.", "recommendation": "Say that the comparison measured code completion, and name the rival methods, such as sliding windows and size-balanced syntax chunks." },
+    { "part": "question", "category": "practical-relevance", "severity": "minor", "explanation": "\"How did function-level chunking do\" asks for the rank in an experiment. The setup has a decision about the teammate's proposal, and the question does not use it.", "recommendation": "Ask what weakness of the proposal the team must test before it accepts it." }
+  ],
+  "verdict": "reword"
+}

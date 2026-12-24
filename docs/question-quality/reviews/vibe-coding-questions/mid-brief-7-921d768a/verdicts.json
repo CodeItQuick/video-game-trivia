@@ -1,0 +1,31 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "mid.ts",
+  "rubricVersion": "rubric-1",
+  "promptVersion": "reviewer-brief-7",
+  "verdicts": [
+    {
+      "position": 59,
+      "questionKey": "PQZdAqZUK2/c",
+      "score": 100,
+      "verdict": "keep",
+      "why": "The score is 100 of 100, and that gives keep.",
+      "critical": [],
+      "improvements": [],
+      "notReviewed": []
+    },
+    {
+      "position": 89,
+      "questionKey": "41PDYE5UHufl",
+      "score": 96,
+      "verdict": "keep",
+      "why": "The score is 96 of 100, and that gives keep.",
+      "critical": [],
+      "improvements": [
+        "Evidence alignment: minor: The question overstates the evidence a little (generalization): The words \"misread code\" drop the limit to LLM-generated code. The setup already names a beginner and an AI-written function, so a player does the same check in the same case.",
+        "Resistance to guesses: minor: setup: The setup quotes the claim \"I understand this code\" from a \"beginner\", and only answer B asks the beginner to show that understanding. A careful reader without software knowledge can find B from general sense about untested claims."
+      ],
+      "notReviewed": []
+    }
+  ]
+}

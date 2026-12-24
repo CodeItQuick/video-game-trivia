@@ -1,0 +1,112 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "mid.ts",
+  "withoutIntent": [],
+  "results": [
+    {
+      "position": 8,
+      "questionKey": "0hG8kL3qPff7",
+      "sameConcept": true,
+      "reason": "Both objectives say that plain-language error explanations feel clearer to beginners but do not reliably shorten the repair time. The four answers are the four combinations of the two results, so the player predicts exactly that. The type prediction fits.",
+      "flags": []
+    },
+    {
+      "position": 40,
+      "questionKey": "RmMTfArRnRp+",
+      "sameConcept": true,
+      "reason": "Both objectives say that a short debugging request must state the intended behavior and the observed behavior. The text asks the player to choose that addition for the request \"Fix this, please.\"",
+      "flags": [
+        {
+          "kind": "no-knowledge",
+          "explanation": "The reviewer marked the question as answerable without knowledge. The setup shows that the request holds only the code and \"Fix this, please.\", so it does not say what is wrong. Only answer D, \"The result that the code must give and its result now\", describes the bug. General reasoning about any request for help gives the answer.",
+          "suggestedFix": "Replace the weakest wrong answers, \"The skill level of the beginner and the course topic\" and \"The programming language of the code and its version\", with additions that also describe the bug but omit the intended behavior, such as the function where the beginner thinks that the fault is."
+        }
+      ]
+    },
+    {
+      "position": 47,
+      "questionKey": "+B85yi7XKkNo",
+      "sameConcept": true,
+      "reason": "Both objectives match the motive to learn and experiment to the group of beginner programmers. The player chooses an opening for a stated audience, so practical-application fits.",
+      "flags": [
+        {
+          "kind": "no-knowledge",
+          "explanation": "The setup names the three groups, \"people who do not code\", \"beginner programmers\" and \"professionals\". The answers name their audience: \"without the need to write code\" fits the first group, \"software that you must deliver\" fits the professionals, and \"Learn how software works\" fits a beginner. A player pairs them without knowledge of the survey.",
+          "suggestedFix": "Remove the words that name an audience from the answers, such as \"without the need to write code\" and \"that you must deliver\", so that each motive is plausible for a beginner programmer."
+        }
+      ]
+    },
+    {
+      "position": 48,
+      "questionKey": "UQZVcmu2N/Rj",
+      "sameConcept": true,
+      "reason": "Both objectives say that writing skill and computer science achievement each predict vibe coding performance. The text asks which of the two scores has that support, and the choice of the students depends on the answer.",
+      "flags": [
+        {
+          "kind": "different-type",
+          "explanation": "The question \"Which scores does a 2026 study of 100 students support?\" asks for the result of a study that the setup does not show. The four answers are possible findings, from \"Neither of the two scores\" to \"Both of the two scores\", and not actions under the limits of a case. The player places an own estimate against a measured result, which is research-calibration and not practical-application.",
+          "suggestedFix": "Change the assessment type to research-calibration. The setup already gives the decision that depends on the result."
+        }
+      ]
+    },
+    {
+      "position": 52,
+      "questionKey": "cYff/wcOg9wC",
+      "sameConcept": true,
+      "reason": "Both objectives say that a benchmark score holds only for the time budget behind it and does not transfer to a much shorter one. The setup shows the result and the player says what it supports, so evidence-interpretation fits.",
+      "flags": [
+        {
+          "kind": "no-knowledge",
+          "explanation": "The setup puts \"up to 19 days\" beside \"one afternoon\", and answer B repeats that contrast: \"the benchmarks allowed much more time\". B is also the only careful answer, \"It is not known\", beside three claims about the chance. General reasoning gives the key.",
+          "suggestedFix": "Give the answers equal strength: ask which further result the manager needs before the score applies to the afternoon, with the time limit as one of four plausible gaps."
+        }
+      ]
+    },
+    {
+      "position": 56,
+      "questionKey": "Z6ZrQFP6hhwA",
+      "sameConcept": true,
+      "reason": "Both objectives rest on one limit: an automated checker finds that a description exists, but does not judge if its meaning is useful. The text asks the player to go from a clean report and a customer who \"cannot tell what the images show\" to that cause, so the diagnosis type fits. The player must know what a checker can detect to reject the answer \"The code of the images has no descriptions at all\".",
+      "flags": []
+    },
+    {
+      "position": 59,
+      "questionKey": "boZ13D2zHioG",
+      "sameConcept": true,
+      "reason": "Both objectives turn on the same flaw: the bug changed together with the style, so the comparison does not show the effect of the style. The question asks for the test that separates the two, which applies the written objective. A choice of the comparison that decides is a form of evidence-interpretation, so the type fits.",
+      "flags": [
+        {
+          "kind": "no-knowledge",
+          "explanation": "Answer A is the only answer with \"on the same bug\". Each other answer keeps \"style A on bug 1\" and \"style B on bug 2\", so a player who compares the wording sees the odd one out. General reasoning about a fair test then gives the key, without knowledge of software work.",
+          "suggestedFix": "Change one wrong answer so that it also uses the same bug but keeps a different confound, for example groups that the beginners choose themselves. Then the words \"the same bug\" do not single out the key."
+        }
+      ]
+    },
+    {
+      "position": 89,
+      "questionKey": "qzNRWrMk0zJj",
+      "sameConcept": true,
+      "reason": "Both objectives ask the player to choose a check that shows real understanding of generated code and not a self-report. The player picks an action in a case, so practical-application fits.",
+      "flags": [
+        {
+          "kind": "no-knowledge",
+          "explanation": "The setup shows that the statement of the beginner is not reliable: \"beginners understood such code in only about a third of the cases\". Answers C, \"how sure they are\", and D, \"look familiar\", ask for the same opinion again, and the name \"sortByPrice\" gives away answer A. Only B asks for a demonstration, so general reasoning gives the key.",
+          "suggestedFix": "Replace answer C or D with a request that also produces a demonstration but does not need the logic of the code, for example to read the function aloud line by line."
+        }
+      ]
+    },
+    {
+      "position": 92,
+      "questionKey": "ljgqOhs2EX3t",
+      "sameConcept": true,
+      "reason": "Both objectives ask the player to choose an independent check of output and privacy, because tests, users and crash records do not show those faults. The player picks a step before a release, so practical-application fits.",
+      "flags": [
+        {
+          "kind": "no-knowledge",
+          "explanation": "The setup already covers the other signals: \"92 of 100 points for ease of use\" rules out B and \"It never crashed\" weakens C. The words \"patient data\" point to \"its privacy\" in D, and D is the only answer that names an independent check. General reasoning gives the key.",
+          "suggestedFix": "Replace answer B with a check that also seems to cover the open risk, for example more automated tests that the same AI tool writes, so that the player must know why that check misses silent faults."
+        }
+      ]
+    }
+  ]
+}

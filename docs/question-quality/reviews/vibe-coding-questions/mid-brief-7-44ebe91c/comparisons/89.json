@@ -1,0 +1,13 @@
+{
+  "questionKey": "kL7sKsFuEbIr",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "Both objectives ask the player to treat the claim of a beginner to understand generated code as weak evidence, and to check it before the change. The reviewer names the check, an explanation of the code, which is the action in the key.",
+  "flags": [
+    {
+      "kind": "no-knowledge",
+      "explanation": "Answer B states the finding that the objective asks the player to apply: \"because beginners often misread it\". The other answers defeat themselves: \"a correct result often shows understanding\", \"comments prevent mistakes\" and \"Nothing more\" in a live app. General caution gives the answer.",
+      "suggestedFix": "Remove the reasons from the answers, so that the player must bring the finding, and replace \"Nothing more\" with a check that a competent colleague can choose."
+    }
+  ]
+}

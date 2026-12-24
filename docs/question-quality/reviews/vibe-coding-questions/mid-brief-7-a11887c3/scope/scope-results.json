@@ -1,0 +1,23 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "mid.ts",
+  "promptVersion": "evidence-scope-brief-2",
+  "withoutClaim": [],
+  "results": [
+    {
+      "position": 48,
+      "questionKey": "SYO7CZUF7vEh",
+      "claimIds": [
+        "vibe_coding-04"
+      ],
+      "design": {
+        "kind": "observational",
+        "basis": "\"both writing skill and computer-science achievement predicted performance, and CS achievement stayed significant after controlling for general cognitive skills\". The skills were measured and not assigned. The boundary also names \"A 2025 case study\"."
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    }
+  ]
+}

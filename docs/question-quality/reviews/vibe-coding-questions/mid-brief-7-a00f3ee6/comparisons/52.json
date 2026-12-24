@@ -1,0 +1,7 @@
+{
+  "questionKey": "cTv2xSTWJNRJ",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "Both objectives ask for the order of magnitude of the time behind the results of agents that built large programs. The question asks for the longest attempt, which is a narrower statement of the same concept. The answers are far apart, and the size changes how much time the manager must reserve.",
+  "flags": []
+}

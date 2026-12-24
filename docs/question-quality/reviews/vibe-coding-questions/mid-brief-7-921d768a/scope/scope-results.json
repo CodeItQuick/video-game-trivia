@@ -1,0 +1,47 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "mid.ts",
+  "promptVersion": "evidence-scope-brief-2",
+  "withoutClaim": [],
+  "results": [
+    {
+      "position": 59,
+      "questionKey": "PQZdAqZUK2/c",
+      "claimIds": [
+        "vibe_coding-83"
+      ],
+      "design": {
+        "kind": "experimental",
+        "basis": "\"Two within-subjects studies of CS1 students on six debugging tasks each\", which compared expert explanations and tuned GPT-4o with baseline explanations"
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 89,
+      "questionKey": "41PDYE5UHufl",
+      "claimIds": [
+        "vibe_coding-22"
+      ],
+      "design": {
+        "kind": "observational",
+        "basis": "\"understood what LLM-generated code does in only 32.5 percent of task instances\" and \"32 CS1 students on 160 task instances\": a measured rate, with no assigned conditions named"
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": [
+        {
+          "kind": "generalization",
+          "inQuestion": "The reason names \"beginners\" and \"code\" in general.",
+          "inEvidence": "32 CS1 students who read LLM-generated code.",
+          "severity": "minor",
+          "explanation": "The words \"misread code\" drop the limit to LLM-generated code. The setup already names a beginner and an AI-written function, so a player does the same check in the same case.",
+          "suggestedFix": "Change \"because beginners often misread code\" to \"because beginners often misread AI-written code\"."
+        }
+      ]
+    }
+  ]
+}

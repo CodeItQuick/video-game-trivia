@@ -1,0 +1,48 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "mid.ts",
+  "results": [
+    {
+      "position": 47,
+      "questionKey": "Q1B5fNe7Zpp/",
+      "explanationKey": "ZGPzwQUd5HLM",
+      "promptVersion": "explanation-brief-1",
+      "status": "revise",
+      "strongestDistractor": "b",
+      "failures": [
+        {
+          "check": "answers-distractor",
+          "reason": "The strongest wrong answer is that people do not give a true reason in public posts, because doubt about self-reported reasons is a familiar objection. The explanation cites \"518 first-hand accounts\" without a word on whether such accounts can be trusted, so a player who picked that answer does not learn why it is not the main weakness.",
+          "suggestedFix": "Add one short clause after the first sentence which says that this weakness stays even if each post gives a true reason."
+        }
+      ]
+    },
+    {
+      "position": 8,
+      "questionKey": "Sbj0ymr/gPqn",
+      "explanationKey": "KLno4eCJ50h+",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "a",
+      "failures": []
+    },
+    {
+      "position": 47,
+      "questionKey": "Q1B5fNe7Zpp/",
+      "explanationKey": "yb6K+X853jgI",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "b",
+      "failures": []
+    },
+    {
+      "position": 52,
+      "questionKey": "uGfF8wj9HpUk",
+      "explanationKey": "T/vRcEEQqpH4",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "e",
+      "failures": []
+    }
+  ]
+}

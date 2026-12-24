@@ -1,0 +1,247 @@
+{
+  "bank": "fixtures",
+  "file": "held-out-questions.ts",
+  "seed": "quiz-1201",
+  "questions": [
+    {
+      "position": 4,
+      "questionKey": "Nwfa6CORFFHw",
+      "setup": "A team audits a reward model before using it for preference tuning.",
+      "question": "Which bias should the audit check, per a 2024 study?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "A preference for high stated confidence"
+        },
+        {
+          "label": "B",
+          "text": "A preference for answers with emojis"
+        },
+        {
+          "label": "C",
+          "text": "A preference for answers with code blocks"
+        },
+        {
+          "label": "D",
+          "text": "A preference for answers in English"
+        }
+      ]
+    },
+    {
+      "position": 6,
+      "questionKey": "dz5T62BtUxbG",
+      "setup": "You compare human-written prompts with soft prompts learned as vectors on a clinical model.",
+      "question": "Which did a 2023 study find worked better?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Human-written prompts"
+        },
+        {
+          "label": "B",
+          "text": "Neither worked"
+        },
+        {
+          "label": "C",
+          "text": "Both identical"
+        },
+        {
+          "label": "D",
+          "text": "Learned prompts"
+        }
+      ]
+    },
+    {
+      "position": 10,
+      "questionKey": "EGQBepda4are",
+      "setup": "You are building retrieval for code completion. A teammate proposes splitting the code into one chunk per function.",
+      "question": "How did function-level chunking do in a controlled comparison?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Worse than the other splitting methods tested"
+        },
+        {
+          "label": "B",
+          "text": "Best, since a function is the natural unit"
+        },
+        {
+          "label": "C",
+          "text": "Best, but only for small repositories"
+        },
+        {
+          "label": "D",
+          "text": "Equal to every other way of splitting"
+        }
+      ]
+    },
+    {
+      "position": 13,
+      "questionKey": "Jw49/g1nSKqC",
+      "setup": "A teammate says your judge's preference for the first slot is just random noise.",
+      "question": "What did 150,000 judge comparisons show about it?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "It is random noise"
+        },
+        {
+          "label": "B",
+          "text": "It favors the longest"
+        },
+        {
+          "label": "C",
+          "text": "It is systematic"
+        },
+        {
+          "label": "D",
+          "text": "It vanished in 2024"
+        }
+      ]
+    },
+    {
+      "position": 17,
+      "questionKey": "XYan2c8vg0AA",
+      "setup": "Your prompt says: check your code and fix any mistakes. You give no tests or errors.",
+      "question": "What does the research say this reliably achieves?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Every crash"
+        },
+        {
+          "label": "B",
+          "text": "Nothing reliable"
+        },
+        {
+          "label": "C",
+          "text": "All fixes"
+        },
+        {
+          "label": "D",
+          "text": "Most fixes"
+        }
+      ]
+    },
+    {
+      "position": 18,
+      "questionKey": "tc91KRHgjf5w",
+      "setup": "A study ran static analysis on commits that AI coding assistants wrote. For each of five assistants, more than 15 percent of the commits introduced at least one issue. Your manager reads only this result and says: \"The assistants make our code worse than before.\"",
+      "question": "Which number do you need first to test this statement?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The share of these issues that a later commit removes"
+        },
+        {
+          "label": "B",
+          "text": "The share of these commits that come from your own assistant"
+        },
+        {
+          "label": "C",
+          "text": "The share of these issues that cause a failure in production"
+        },
+        {
+          "label": "D",
+          "text": "The share of commits by people that introduce such an issue"
+        }
+      ]
+    },
+    {
+      "position": 20,
+      "questionKey": "HvDlLKrCqvnl",
+      "setup": "Your team reviews LLM-generated assertions. Reviewers feel equally sure about every verdict.",
+      "question": "Where are reviewers least accurate?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Incorrect assertions"
+        },
+        {
+          "label": "B",
+          "text": "Short assertions"
+        },
+        {
+          "label": "C",
+          "text": "Typed assertions"
+        },
+        {
+          "label": "D",
+          "text": "Correct assertions"
+        }
+      ]
+    },
+    {
+      "position": 30,
+      "questionKey": "boc7xKNd/Not",
+      "setup": "You keep model names hard-coded in your app, as most migrating apps did.",
+      "question": "What share of migrating apps hard-coded model names?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "About 94 percent"
+        },
+        {
+          "label": "B",
+          "text": "About 10 percent"
+        },
+        {
+          "label": "C",
+          "text": "About half"
+        },
+        {
+          "label": "D",
+          "text": "None of them"
+        }
+      ]
+    },
+    {
+      "position": 39,
+      "questionKey": "JdglrxN2nW4o",
+      "setup": "You plan to raise a 7B code model's question budget from three to ten per task.",
+      "question": "What shape did accuracy against clarification rate take?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Straight line"
+        },
+        {
+          "label": "B",
+          "text": "U-shaped curve"
+        },
+        {
+          "label": "C",
+          "text": "Log-shaped curve"
+        },
+        {
+          "label": "D",
+          "text": "Flat line"
+        }
+      ]
+    },
+    {
+      "position": 41,
+      "questionKey": "d4KWE6G8T3NN",
+      "setup": "An attacker without credentials tries to plant memories in your agent's long-term store. A 2026 study tested 15 enterprise scenarios.",
+      "question": "Which control stopped the planted memories?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Sign each write"
+        },
+        {
+          "label": "B",
+          "text": "Use larger model"
+        },
+        {
+          "label": "C",
+          "text": "Lengthen system prompt"
+        },
+        {
+          "label": "D",
+          "text": "Filter each retrieval"
+        }
+      ]
+    }
+  ]
+}

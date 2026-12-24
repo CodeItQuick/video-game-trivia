@@ -1,0 +1,101 @@
+{
+  "questionKey": "boc7xKNd/Not",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Among apps that migrated, what part had model names written directly in the code?",
+  "inferredObjective": "The player recalls one percentage from a study of apps that migrated between models.",
+  "givenInformation": [
+    "Your app has hard-coded model names",
+    "Most migrating apps did the same"
+  ],
+  "explanationOnly": [
+    "The exact share"
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "The setup says that most migrating apps did it. Only 94 percent is a majority.",
+  "confidence": 0.98,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    {
+      "text": "Most means more than half",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "Migrating means a change from one language model to another",
+      "kind": "prior-knowledge",
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "The setup says most, and 94 percent is the only figure above half.",
+      "assumptions": [
+        "Most has its usual meaning"
+      ],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It is the only figure that agrees with the setup.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "Good practice puts model names in configuration, so few apps hard-code them.",
+      "assumptions": [
+        "Apps follow good practice"
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "Ten percent is not most.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "Teams differ, so an even split is a fair estimate.",
+      "assumptions": [
+        "Most is used loosely"
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "About half is not most.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "A migrating app needs a name that it can change easily.",
+      "assumptions": [
+        "All apps use configuration"
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The setup says that most apps did hard-code the names.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "secondReadWords": [
+    "migrating apps"
+  ],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "answers",
+      "category": "distractor-quality",
+      "severity": "major",
+      "explanation": "The setup says \"as most migrating apps did\". This contradicts \"About 10 percent\", \"About half\" and \"None of them\", so no wrong answer stays for a player who read the setup.",
+      "recommendation": "Remove \"as most migrating apps did\" from the setup."
+    },
+    {
+      "part": "question",
+      "category": "practical-relevance",
+      "severity": "minor",
+      "explanation": "The question asks for a percentage to recall. The setup names a real risk, hard-coded model names, but no decision depends on the exact share.",
+      "recommendation": "Ask what the hard-coded names cost at the next model change, or where to keep them."
+    }
+  ],
+  "verdict": "replace"
+}

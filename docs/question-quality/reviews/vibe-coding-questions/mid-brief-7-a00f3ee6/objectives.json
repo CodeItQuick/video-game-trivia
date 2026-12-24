@@ -1,0 +1,475 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "mid.ts",
+  "questions": [
+    {
+      "position": 8,
+      "questionKey": "wPMG41hwxjco",
+      "setup": "A programming course for beginners replaces compiler messages with plain-language explanations from GPT-4. The teacher tracks two things: how clear the students find the errors, and how fast they fix them.",
+      "question": "Which result do controlled studies from 2024 and 2026 predict?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The errors feel no clearer, and the fixes take about as long"
+        },
+        {
+          "label": "B",
+          "text": "The errors feel clearer, and the fixes become much faster"
+        },
+        {
+          "label": "C",
+          "text": "The errors feel no clearer, but the fixes become faster"
+        },
+        {
+          "label": "D",
+          "text": "The errors feel clearer, but the fixes take about as long"
+        }
+      ],
+      "written": {
+        "learningObjective": "Predict that plain-language error explanations feel clearer to novices without a reliable gain in repair speed.",
+        "assessmentType": "prediction",
+        "requiredKnowledge": [
+          "what a compiler message is"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player knows that a better-looking AI explanation of an error improves how clear the error feels, but does not reliably shorten the time to fix it. Perceived help and measured help are different things.",
+        "selectedReason": "Plain-language text is easier to read than a compiler message, so students rate it as clearer. A controlled 2024 study of GPT-4 error messages with novices found a shorter time to fix in only a small part of the tasks. The hard part for a beginner is to find and make the correct change, and a clearer message does not do that part.",
+        "answerableWithoutKnowledge": false
+      }
+    },
+    {
+      "position": 36,
+      "questionKey": "4cSoFUIhTDnC",
+      "setup": "A scientist uses an AI tool to write analysis scripts. The scientist tells you: \"I checked this script, and I am sure that it is correct.\" In a 2025 survey, 527 researchers described how they check such code.",
+      "question": "Which check did the scientist most likely do, if the survey is a guide?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Ran the script and looked at the result"
+        },
+        {
+          "label": "B",
+          "text": "Wrote automated tests for the script"
+        },
+        {
+          "label": "C",
+          "text": "Asked a colleague to review the script"
+        },
+        {
+          "label": "D",
+          "text": "Compared the script with a second AI tool"
+        }
+      ],
+      "written": {
+        "learningObjective": "Predict that a person who says that AI-written code is checked most likely only ran it.",
+        "assessmentType": "prediction",
+        "requiredKnowledge": [
+          "what an automated test is"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player knows that researchers mostly check AI-generated code informally, by a run of the code and a look at the output, and so knows that \"I checked it\" is weak evidence of correctness.",
+        "selectedReason": "Most scientists who write code have little formal training in software engineering. Automated tests and code review are uncommon in research scripts, and a run of the script with a look at the output is the default check. It also needs the least effort, and the scientist must run the script anyway to get the analysis.",
+        "answerableWithoutKnowledge": false
+      }
+    },
+    {
+      "position": 40,
+      "questionKey": "wTDJ1FsDi8AO",
+      "setup": "A beginner asks an AI assistant for help with a bug. The request holds the code and three words: \"Fix this, please.\" Studies of beginners found that many of their debugging requests look like this one.",
+      "question": "Which addition gives the assistant the information that such requests most often lack?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "A request to think step by step before it answers"
+        },
+        {
+          "label": "B",
+          "text": "The code again, with a comment above each line"
+        },
+        {
+          "label": "C",
+          "text": "The result that the code must give and its result now"
+        },
+        {
+          "label": "D",
+          "text": "The name of the course and the date of the deadline"
+        }
+      ],
+      "written": {
+        "learningObjective": "Choose the missing information that a short debugging request needs: the intended behavior and the observed problem.",
+        "assessmentType": "practical-application",
+        "requiredKnowledge": [
+          "what a prompt to an AI assistant is"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player knows that a useful debugging request states the expected behavior and the actual behavior, not only the code.",
+        "selectedReason": "The request already holds the code, but it does not say what is wrong. The expected result and the actual result define the bug. A adds an instruction and no information, B mostly repeats what the request holds, and D has no relation to the bug.",
+        "answerableWithoutKnowledge": true
+      }
+    },
+    {
+      "position": 41,
+      "questionKey": "9lStIOlF2Ij5",
+      "setup": "You plan a long session with an AI coding tool. The first prompts describe the app, and the tool writes a first version. You want to reserve time for the kind of request that fills most of the later prompts.",
+      "question": "Which kind of request do studies of real sessions tell you to expect?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Requests to explain how the generated code works"
+        },
+        {
+          "label": "B",
+          "text": "Requests to add features that the first prompts left out"
+        },
+        {
+          "label": "C",
+          "text": "Requests to write tests and documentation"
+        },
+        {
+          "label": "D",
+          "text": "Requests to change or fix the code that exists"
+        }
+      ],
+      "written": {
+        "learningObjective": "Predict that change and repair, and not new features, fill most of an AI coding session after the first version.",
+        "assessmentType": "prediction",
+        "requiredKnowledge": [
+          "how a chat with an AI coding tool works"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player knows that most of a long AI coding session goes to iteration on generated code, and plans time for that work and not only for the first generation.",
+        "selectedReason": "After a first version exists, people run it, see what is wrong or not as wanted, and ask for corrections and adjustments. Refinement and debugging of existing code fill most later prompts. Requests for explanations, tests and documentation are a smaller share.",
+        "answerableWithoutKnowledge": false
+      }
+    },
+    {
+      "position": 47,
+      "questionKey": "itmR4aDntwhM",
+      "setup": "You write three short introductions to vibe coding: one for people who do not code, one for beginner programmers and one for professionals. Each introduction opens with the main reason that a 2026 survey found for that group.",
+      "question": "Which opening belongs to the beginner programmers?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Earn money from an app that you build alone"
+        },
+        {
+          "label": "B",
+          "text": "Finish the tasks of your job in less time"
+        },
+        {
+          "label": "C",
+          "text": "Learn how software works while you experiment"
+        },
+        {
+          "label": "D",
+          "text": "Build an app without the need to write code"
+        }
+      ],
+      "written": {
+        "learningObjective": "Match the main motive for vibe coding to the group of beginner programmers.",
+        "assessmentType": "practical-application",
+        "requiredKnowledge": [
+          "that vibe coding means to build software from prompts"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player knows that the motive for vibe coding differs by experience, and can match beginner programmers with the motive to learn and experiment.",
+        "selectedReason": "A beginner programmer is a person who learns to program, so the motive to learn through experiments fits this group. The answer about work without code fits non-coders, and the answer about job tasks fits professionals. The answer about money fits no group in particular.",
+        "answerableWithoutKnowledge": true
+      }
+    },
+    {
+      "position": 48,
+      "questionKey": "ZmUOhemv/xsw",
+      "setup": "A school has places for ten students in a vibe coding project. It has two scores for each student: writing skill and computer science grades. A 2026 study of 100 students tested if such scores predict how well a student vibe codes.",
+      "question": "Which scores predicted performance in the study?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Only the writing score"
+        },
+        {
+          "label": "B",
+          "text": "Only the computer science score"
+        },
+        {
+          "label": "C",
+          "text": "Both of the two scores"
+        },
+        {
+          "label": "D",
+          "text": "Neither of the two scores"
+        }
+      ],
+      "written": {
+        "learningObjective": "Estimate that both writing skill and computer science achievement predict vibe coding performance.",
+        "assessmentType": "research-calibration",
+        "requiredKnowledge": [
+          "that vibe coding means to build software from prompts"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player knows that both the ability to write clearly and computer science knowledge relate to vibe coding performance, so that neither one replaces the other.",
+        "selectedReason": "Vibe coding needs a clear description of the wanted program, which is a writing skill, and the ability to judge and correct the result, which computer science knowledge supports. I also recall a study of about 100 students that reported both computer science achievement and writing skill as predictors of vibe coding performance.",
+        "answerableWithoutKnowledge": false
+      }
+    },
+    {
+      "position": 52,
+      "questionKey": "cTv2xSTWJNRJ",
+      "setup": "In 2026 benchmarks, the best AI agents built large programs from precise specifications. Your manager wants the same result and reserves one afternoon for one attempt. You compare this plan with the time that the benchmarks allowed.",
+      "question": "About how long did the longest single attempt take in these benchmarks?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "About three weeks"
+        },
+        {
+          "label": "B",
+          "text": "About three hours"
+        },
+        {
+          "label": "C",
+          "text": "About six months"
+        },
+        {
+          "label": "D",
+          "text": "About two days"
+        }
+      ],
+      "written": {
+        "learningObjective": "Estimate the size of the time budget behind the results of 2026 agents that built large programs.",
+        "assessmentType": "research-calibration",
+        "requiredKnowledge": [
+          "what a benchmark for AI agents is"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player knows the order of magnitude of the run time behind the headline results for long autonomous builds, and so knows that one afternoon is not a comparable budget.",
+        "selectedReason": "Published long autonomous builds in 2026 ran for days to weeks, and the largest programs used very large token budgets. The longest attempt is the extreme of that range, so weeks fits better than two days. Three hours fits inside an afternoon and gives no contrast with the plan, and six months is too long for a benchmark run.",
+        "answerableWithoutKnowledge": false
+      }
+    },
+    {
+      "position": 56,
+      "questionKey": "W0n8AyzyiUUg",
+      "setup": "An AI model generated your web page. An automated accessibility checker, which tests the code against rules, reports no faults. A blind customer uses a screen reader, which reads the page aloud, and cannot tell what the images show.",
+      "question": "What is the most likely cause?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The images have too little color contrast"
+        },
+        {
+          "label": "B",
+          "text": "The images have no text descriptions"
+        },
+        {
+          "label": "C",
+          "text": "The images load too slowly for the screen reader"
+        },
+        {
+          "label": "D",
+          "text": "The descriptions of the images say nothing useful"
+        }
+      ],
+      "written": {
+        "learningObjective": "Diagnose a page that passes an automated accessibility check and fails a screen reader user as a fault of meaning.",
+        "assessmentType": "diagnosis",
+        "requiredKnowledge": [
+          "that images on a web page can have text descriptions"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player knows that an automated accessibility checker detects that a text description is absent, but cannot judge if a description that is present is useful.",
+        "selectedReason": "A checker has a rule for images without a text alternative, so a clean report makes absent descriptions unlikely. A checker cannot judge meaning, so a description such as 'image' or a file name passes and still tells the customer nothing.",
+        "answerableWithoutKnowledge": false
+      }
+    },
+    {
+      "position": 59,
+      "questionKey": "CPG5BpX54ZRh",
+      "setup": "You compare two styles of AI error message. Ten beginners fix bug 1 with style A. Then the same beginners fix bug 2 with style B, and they are faster. A colleague says that style B is better.",
+      "question": "Which second test shows best if the style caused the difference?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Give half of the beginners each style for the same bug"
+        },
+        {
+          "label": "B",
+          "text": "Repeat the same test with a newer AI model"
+        },
+        {
+          "label": "C",
+          "text": "Repeat the same test with a hundred beginners"
+        },
+        {
+          "label": "D",
+          "text": "Ask the beginners which of the two styles they prefer"
+        }
+      ],
+      "written": {
+        "learningObjective": "Interpret a comparison of two error message styles as unclear when each style met a different bug.",
+        "assessmentType": "evidence-interpretation",
+        "requiredKnowledge": [
+          "what it means to compare two groups"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player sees that the bug and the order changed together with the style, and picks a comparison that holds the bug constant and removes the practice effect.",
+        "selectedReason": "In the first test the style changed together with the bug and with the order. Only A holds the bug constant and lets each person meet one style, so neither an easier bug nor practice explains a difference.",
+        "answerableWithoutKnowledge": true
+      }
+    },
+    {
+      "position": 61,
+      "questionKey": "lZN+c9Bz+Rbq",
+      "setup": "A teacher gives beginners a programming task that their AI tool cannot solve on its own. The teacher expects the wrong AI code to make them look for the fault themselves. The beginners can use the tool as much as they want.",
+      "question": "What do studies of beginners from 2024 and 2025 predict that most of them do?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "They send the code back and ask for another fix"
+        },
+        {
+          "label": "B",
+          "text": "They split the task into parts that the tool can solve"
+        },
+        {
+          "label": "C",
+          "text": "They stop using the tool and write their own code"
+        },
+        {
+          "label": "D",
+          "text": "They read the code, find the fault and correct it"
+        }
+      ],
+      "written": {
+        "learningObjective": "Predict that beginners ask the AI again for a repair when it cannot solve the task, and do not diagnose the fault.",
+        "assessmentType": "prediction",
+        "requiredKnowledge": [
+          "what it means to debug code"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player knows that wrong AI output does not by itself make beginners debug. Most of them stay in a loop of new prompts, so a task that defeats the tool does not teach fault finding.",
+        "selectedReason": "Observations of novices with AI tools describe repeated prompts for a fix, with little reading of the code. Another prompt costs the least effort, and nothing in the scenario limits it. Decomposition and debugging are skills that beginners do not have yet.",
+        "answerableWithoutKnowledge": true
+      }
+    },
+    {
+      "position": 62,
+      "questionKey": "CcL55abvlQRx",
+      "setup": "A review of 47 sources, published in 2026, looked for evidence on vibe coding. It found much evidence on prototypes and little on software in production. It did not measure how often projects fail.",
+      "question": "What does the review support about vibe coding in production?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "It fails more often than in prototypes"
+        },
+        {
+          "label": "B",
+          "text": "Its results are less known than in prototypes"
+        },
+        {
+          "label": "C",
+          "text": "Its results become better with each year"
+        },
+        {
+          "label": "D",
+          "text": "It works about as well as in prototypes"
+        }
+      ],
+      "written": {
+        "learningObjective": "Interpret little evidence on production use as an unknown result, and not as a failure.",
+        "assessmentType": "evidence-interpretation",
+        "requiredKnowledge": [
+          "the difference between a prototype and software in production"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player can tell a lack of evidence from evidence of a bad or a good result, and does not draw a claim about production that the review did not measure.",
+        "selectedReason": "Much evidence on prototypes and little on production means that the results in production are less known. The review gives no failure rate, no trend and no comparison of results, so it supports none of the other three claims.",
+        "answerableWithoutKnowledge": true
+      }
+    },
+    {
+      "position": 89,
+      "questionKey": "Aq4eLuaIJI1L",
+      "setup": "A beginner lets an AI tool write a function and reads it. The beginner says: \"I understand what this code does.\" In a 2025 study, beginners understood such code in only about a third of the cases.",
+      "question": "Which check shows best if this beginner understands the function?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Ask the AI tool to explain the function to the beginner"
+        },
+        {
+          "label": "B",
+          "text": "Ask what the function returns for an input that you choose"
+        },
+        {
+          "label": "C",
+          "text": "Ask the beginner how sure they are of their answer"
+        },
+        {
+          "label": "D",
+          "text": "Run the function to see if it gives correct results"
+        }
+      ],
+      "written": {
+        "learningObjective": "Choose a check that tests if a beginner understands generated code, and not if the code works.",
+        "assessmentType": "practical-application",
+        "requiredKnowledge": [
+          "what a function returns"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player knows that a person shows understanding of code when they predict its behavior for a concrete input, and that a claim of understanding, an explanation from a tool or a correct run does not show it.",
+        "selectedReason": "To say what the function returns for an input that another person chose, the beginner must trace the code. The result is right or wrong, so it tests the claim. The other actions give an explanation from the tool, a second self-report, or evidence about the code and not about the beginner.",
+        "answerableWithoutKnowledge": true
+      }
+    },
+    {
+      "position": 92,
+      "questionKey": "oLWZpdaffp97",
+      "setup": "A doctor built an app with an AI tool. The app passes all 78 of its automated tests, and users give it 92 of 100 points for ease of use. It never crashed. The clinic will start to use it with patient data.",
+      "question": "Which step before the start is most likely to find a serious fault?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "A longer trial that records each crash of the app"
+        },
+        {
+          "label": "B",
+          "text": "A second survey on ease of use with more doctors"
+        },
+        {
+          "label": "C",
+          "text": "A review of its results and data by an outside expert"
+        },
+        {
+          "label": "D",
+          "text": "A second run of the tests on the server of the clinic"
+        }
+      ],
+      "written": {
+        "learningObjective": "Choose an independent review of results and privacy to find silent faults that tests, users and crash logs miss.",
+        "assessmentType": "practical-application",
+        "requiredKnowledge": [
+          "what an automated test is"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player knows that passing tests, good usability and no crashes do not show that the output is correct or that patient data is safe, and that an independent expert review covers that gap.",
+        "selectedReason": "Tests, usability and stability already gave good results, and A, B and D measure those same three things again. Only C looks at something not yet checked: whether the output is correct and how the data is handled. Wrong output and exposed data are silent faults that do not crash an app and that its own tests can miss.",
+        "answerableWithoutKnowledge": true
+      }
+    }
+  ],
+  "withoutIntent": []
+}

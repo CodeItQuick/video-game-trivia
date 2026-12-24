@@ -1,0 +1,105 @@
+{
+  "questionKey": "EGQBepda4are",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "When researchers compared ways to split code for retrieval, how did one chunk per function rank against the other ways?",
+  "inferredObjective": "The player knows that the intuitive split by function is not automatically good for retrieval in code completion, and that it lost in a measured comparison.",
+  "givenInformation": [
+    "The system retrieves code to support code completion.",
+    "A teammate proposes one chunk per function.",
+    "A controlled comparison tested function-level chunking."
+  ],
+  "explanationOnly": [
+    "The identity of the comparison"
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "Chunks per function vary widely in size and lose the imports, class context and code between functions. A completion prompt needs that context, so a sliding window or a syntax-aware split with a size budget can beat it.",
+  "confidence": 0.8,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    {
+      "text": "The comparison measured code completion, and not code search by a text query.",
+      "kind": "missing",
+      "changesAnswer": true,
+      "resolvedBy": "The task that the comparison measured"
+    },
+    {
+      "text": "The other methods included window or syntax-aware splits with a similar context budget.",
+      "kind": "missing",
+      "changesAnswer": true,
+      "resolvedBy": "The list of splitting methods and the context budget"
+    },
+    {
+      "text": "Code outside function bodies matters for completion.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The comparison is about code search or question answering, where a complete function is a good unit to return.",
+      "answer": "B",
+      "removedByText": false,
+      "resolvedBy": "A statement that the comparison measured code completion"
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "A function chunk drops the code around it and has an uneven size, so the completion model receives less useful context than with the alternatives.",
+      "assumptions": ["The comparison measured completion.", "The alternatives kept more surrounding context."],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "For completion, the lost surrounding code is a real cost, and the claim of no advantage for functions fits measured results.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "A function is a complete semantic unit, so its embedding has one meaning and the chunk does not cut logic in half.",
+      "assumptions": ["Semantic completeness matters more than surrounding context."],
+      "contradictsScenario": false,
+      "standing": "edge-case",
+      "reason": "It fits search for a complete function, but the setup is about completion, where context outside the function counts.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "A small repository has few functions, so retrieval finds the correct one easily and complete functions fit in the prompt.",
+      "assumptions": ["The effect of the split depends on repository size."],
+      "contradictsScenario": false,
+      "standing": "edge-case",
+      "reason": "The setup gives no repository size, and nothing known ties the advantage to small repositories.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "If the retriever and the context budget dominate the result, the way of splitting has little effect.",
+      "assumptions": ["Other settings dominate the result."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Splitting changes the size and the content of what the model sees, so an equal score for every method is not credible.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "question",
+      "category": "sufficient-information",
+      "severity": "major",
+      "explanation": "\"in a controlled comparison\" does not say what was measured or which methods took part. For code search, a complete function can be the best unit, so the player must guess the task.",
+      "recommendation": "Say that the comparison measured code completion, and name the other methods, such as sliding windows and syntax-tree chunks."
+    },
+    {
+      "part": "question",
+      "category": "practical-relevance",
+      "severity": "minor",
+      "explanation": "The setup gives a design decision, but \"How did function-level chunking do\" asks only for a past result.",
+      "recommendation": "Ask what the player must answer to the teammate's proposal."
+    }
+  ],
+  "verdict": "reword"
+}

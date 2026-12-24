@@ -1,0 +1,132 @@
+{
+  "questionKey": "itmR4aDntwhM",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Three groups use vibe coding: people who do not code, beginner programmers and professionals. A survey found a main reason for each group. Which of the four reasons is the one for beginner programmers?",
+  "inferredObjective": "The player knows that the motive for vibe coding differs by experience, and can match beginner programmers with the motive to learn and experiment.",
+  "givenInformation": [
+    "There are three introductions, one each for non-coders, beginner programmers and professionals.",
+    "Each introduction opens with the main reason that a survey found for that group.",
+    "The question asks for the opening for beginner programmers."
+  ],
+  "explanationOnly": [
+    "The survey is from 2026.",
+    "The introductions are short."
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "A beginner programmer is a person who learns to program, so the motive to learn through experiments fits this group. The answer about work without code fits non-coders, and the answer about job tasks fits professionals. The answer about money fits no group in particular.",
+  "confidence": 0.93,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    {
+      "text": "The survey found a different main reason for each of the three groups, so that each group matches one answer.",
+      "kind": "missing",
+      "changesAnswer": true,
+      "resolvedBy": "A statement in the setup that the main reason was different for each group."
+    },
+    {
+      "text": "The main reason is the reason to use vibe coding.",
+      "kind": "prior-knowledge",
+      "changesAnswer": false,
+      "resolvedBy": ""
+    },
+    {
+      "text": "Beginner programmers want to understand software, and people who do not code want a result without code.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "Two groups can share a main reason, so beginners can also have the wish to build an app without code as their main reason.",
+      "answer": "D",
+      "removedByText": false,
+      "resolvedBy": "A statement that the survey found a different main reason for each group."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "Many beginners come to vibe coding because of stories about solo founders who sell an app, so income can be their main motive.",
+      "assumptions": [
+        "The surveyed beginners put income before skill."
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Income from a solo app is not specific to beginner programmers. The motive to learn fits a person who starts to program better.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "A beginner can be a junior employee who uses AI to keep up with assigned work.",
+      "assumptions": [
+        "The beginners of the survey have a job in software."
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The setup has a separate group for professionals, and tasks of a job with less time fit that group.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "Beginner programmers are in the process of learning. They use the generated code to try ideas and to see how software works.",
+      "assumptions": [
+        "The survey result agrees with the usual motive of this group.",
+        "Each group has its own main reason."
+      ],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It is the only answer that names the goal that separates a beginner programmer from a non-coder and from a professional.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "A beginner cannot write a full app yet, so the largest attraction is an app that needs no handwritten code.",
+      "assumptions": [
+        "Beginners want the finished app more than the skill."
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "The setup has a separate group of people who do not code, and an app without code fits that group better.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [
+    {
+      "word": "main",
+      "decidedBy": "The reason that the survey found as the main one for the group.",
+      "isStated": true,
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "secondReadWords": [
+    "the main reason that a 2026 survey found for that group"
+  ],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "setup",
+      "category": "sufficient-information",
+      "severity": "major",
+      "explanation": "The setup says that each introduction opens with \"the main reason that a 2026 survey found for that group\", but it does not say that the reasons differ. If two groups can share a reason, \"Build an app without the need to write code\" is also possible for beginners, and only the survey result settles it.",
+      "recommendation": "Say in the setup that the survey found a different main reason for each group."
+    },
+    {
+      "part": "setup",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "\"the main reason that a 2026 survey found for that group\" does not say what the reason is for. The reader must infer that it is the reason to use vibe coding.",
+      "recommendation": "Write \"the main reason to vibe code\" in that sentence."
+    },
+    {
+      "part": "answer B",
+      "category": "distractor-quality",
+      "severity": "minor",
+      "explanation": "\"the tasks of your job\" names the professionals of the setup almost directly, so a reader without software knowledge removes this answer at once. Together with D, which names the non-coders, this lets such a reader match the groups by their labels.",
+      "recommendation": "Remove \"of your job\" from the answer, so that it names the speed motive and not the group."
+    }
+  ],
+  "verdict": "reword"
+}

@@ -1,0 +1,13 @@
+{
+  "questionKey": "x8bhyFehfSSJ",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "Both objectives ask the player to choose a check of the understanding of generated code, and to reject a check that shows only that the code works. The answers are actions, so the written type fits.",
+  "flags": [
+    {
+      "kind": "no-knowledge",
+      "explanation": "The blind reviewer marked the question as answerable without knowledge. The name \"sortByPrice\" gives the purpose and points to the sort line, and \"run it and show that it works\" speaks of the code and not of the beginner. Only \"what it returns for two equal prices\" remains, by general reasoning.",
+      "suggestedFix": "Give the function a name that does not state its purpose, so that the answers about the purpose and the line are plausible checks of understanding."
+    }
+  ]
+}

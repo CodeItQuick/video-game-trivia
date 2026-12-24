@@ -1,0 +1,13 @@
+{
+  "questionKey": "hAqnpkxy41de",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "Both objectives are about a comparison in which the style and the bug changed together. The player must see that the result is unclear to choose the test that separates them, and the types file accepts such a choice as evidence interpretation. The written objective is narrower than the text, because it names the unclear result and not the choice of the better test.",
+  "flags": [
+    {
+      "kind": "no-knowledge",
+      "explanation": "The blind reviewer marked the question as answerable without knowledge. Answer A is the only one with \"on the same bug\". The other three keep style A on bug 1 and style B on bug 2, so a player can find the answer from that pattern alone.",
+      "suggestedFix": "Change one wrong answer so that it also uses one bug for both styles but keeps a different fault, such as the same beginners who fix that bug twice."
+    }
+  ]
+}

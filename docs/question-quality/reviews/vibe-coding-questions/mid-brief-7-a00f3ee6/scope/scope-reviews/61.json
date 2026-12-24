@@ -1,0 +1,100 @@
+{
+  "questionKey": "lZN+c9Bz+Rbq",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Beginners in a programming class who use an AI tool, and \"studies of beginners from 2024 and 2025\".",
+      "inEvidence": "\"Novices\": 37 students with ChatGPT in 2025, 30 novices with GPT-4o in 2024, and 2025 engineering students with generated MATLAB code.",
+      "standing": "match",
+      "explanation": "The question names beginners, a teacher and the years of the studies. These agree with the \"novices\" and \"students\" of the claim.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "The task is one that \"their AI tool cannot solve on its own\", and the beginners can use the tool as much as they want.",
+      "inEvidence": "\"Novices given a task that the AI cannot solve outright\", and \"a task it could not solve directly\".",
+      "standing": "match",
+      "explanation": "The task condition is the same as the studied one. Free use of the tool is a scenario detail that fits a loop of repeated prompts. The expectation of the teacher does not change what the beginners do.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "What the beginners do with the wrong code: they send it back and ask for another fix.",
+      "inEvidence": "\"A loop of submitting the wrong generated code and asking the AI to fix it, instead of diagnosing the fault\".",
+      "standing": "match",
+      "explanation": "The correct answer is the behavior that the claim describes. The question says nothing about learning outcomes, which the boundary assigns to another area.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "The beginners ask the tool again, and do not find the fault themselves as the teacher expects.",
+      "inEvidence": "They ask the AI to fix the code \"instead of diagnosing the fault\", and \"relied on repeated prompting instead of independent debugging\".",
+      "standing": "match",
+      "explanation": "The question and the claim put the same behavior in place of independent debugging.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The question limits itself to beginners, to a task that the tool cannot solve, and to studies from 2024 and 2025.",
+      "inEvidence": "Small groups of students, ChatGPT and GPT-4o, 2024 and 2025, and no learning outcomes.",
+      "standing": "match",
+      "explanation": "The question states the limits that change the answer: the beginners, the type of task and the years. The missing sample sizes and tool names do not lead a player to use the finding for other people or other tasks.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "\"What do studies ... predict that most of them do?\"",
+      "inEvidence": "Grade \"moderate\". The claim says that novices \"fall into a loop\", and gives no percentage.",
+      "standing": "match",
+      "explanation": "The question asks for a prediction about most beginners and gives the studies as its source. It does not state a certain result or a number, so it agrees with a general finding of moderate grade.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "observational",
+    "basis": "\"30 novices with GPT-4o in 2024 who relied on repeated prompting instead of independent debugging\" and \"engineering students who could not find and fix bugs\" describe what the students did. No words name assigned conditions or a comparison group."
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The question asks what most beginners do in this situation. It does not say what causes the behavior.",
+      "inEvidence": "The studies describe the behavior of novices on such a task.",
+      "severity": "none",
+      "explanation": "The question predicts a behavior in the studied situation. It has no \"because\" and does not predict the effect of a change.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "\"Most of them\" refers to the group of beginners.",
+      "inEvidence": "The claim is about novices as a group.",
+      "severity": "none",
+      "explanation": "The question keeps the result at the level of the group, and says nothing certain about one beginner.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "\"Predict that most of them do\".",
+      "inEvidence": "Novices \"fall into a loop\" of asking the AI for a fix, with a moderate grade.",
+      "severity": "none",
+      "explanation": "The question asks what to expect of most beginners, and the correct answer is what the evidence makes most likely. \"Most\" leaves room for exceptions.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The question gives no reason for one failure of one system.",
+      "inEvidence": "The evidence is about the behavior of students, not about scores on a benchmark.",
+      "severity": "none",
+      "explanation": "That the tool cannot solve the task is a given fact of the setup, and the question does not explain it.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "The question is about beginners and an unnamed AI tool.",
+      "inEvidence": "Students with ChatGPT and GPT-4o, and engineering students with generated MATLAB code.",
+      "severity": "none",
+      "explanation": "The question stays with beginners in a class and names the years of the studies. It does not extend the result to professionals, to all tools or to an enterprise product.",
+      "suggestedFix": ""
+    }
+  ]
+}

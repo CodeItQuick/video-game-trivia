@@ -1,0 +1,13 @@
+{
+  "questionKey": "PQZdAqZUK2/c",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "Both objectives name the same confound: each style is tied to one bug, so the result cannot separate the effect of the style from the effect of the bug. Both ask the player to find the limit of the shown result. The reviewer adds that the random order removes the practice effect, which is a wider statement of the same concept. The text tests it, because the setup gives bug 1 to style A and bug 2 to style B.",
+  "flags": [
+    {
+      "kind": "no-knowledge",
+      "explanation": "The reviewer marked the question as answerable without knowledge. The setup says \"bug 1 with style A and bug 2 with style B\", and only the answer \"Bug 2 is easier to fix than bug 1\" names that difference. General reasoning about a fair comparison gives the answer, and the player needs no knowledge of software work or of AI error messages. The answers on tone and on the number of words are properties of style B, so they do not compete as other explanations. Only the answer on practice needs a check against \"in a random order\".",
+      "suggestedFix": "Keep the setup, and replace the answers on tone and on words with explanations from outside the style that a detail of the setup rules out, as \"in a random order\" rules out practice. The player then must know what each part of the test design controls."
+    }
+  ]
+}

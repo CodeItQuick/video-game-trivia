@@ -1,0 +1,44 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "mid.ts",
+  "questions": [
+    {
+      "position": 48,
+      "questionKey": "SYO7CZUF7vEh",
+      "setup": "A 2026 study measured 100 university students. Students with better writing skill or higher computer science achievement got better vibe coding results. A colleague says: \"The computer science part only shows that these students have better cognitive skills in general.\"",
+      "question": "Which comparison tests what the colleague says?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Students with equal vibe coding results and different writing skill"
+        },
+        {
+          "label": "B",
+          "text": "Students with equal cognitive skills and different computer science achievement"
+        },
+        {
+          "label": "C",
+          "text": "Students with equal computer science achievement and different cognitive skills"
+        },
+        {
+          "label": "D",
+          "text": "Students with equal writing skill and different cognitive skills"
+        }
+      ],
+      "written": {
+        "learningObjective": "Choose the comparison that separates the effect of computer science achievement from the effect of general cognitive skills on vibe coding.",
+        "assessmentType": "evidence-interpretation",
+        "requiredKnowledge": [
+          "that vibe coding means to build software from prompts",
+          "that a comparison tests one factor when the other factor stays equal"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player can test a claim about a confounder: hold the suspected confounder equal, vary the factor of interest, and see if the outcome still differs.",
+        "selectedReason": "The colleague says that computer science achievement has no link of its own and only stands for cognitive skill. If cognitive skill is equal and achievement differs, the colleague predicts equal vibe coding results. A remaining difference in results counts against the claim.",
+        "answerableWithoutKnowledge": true
+      }
+    }
+  ],
+  "withoutIntent": []
+}

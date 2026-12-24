@@ -1,0 +1,45 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "mid.ts",
+  "seed": "1798111001475",
+  "promptVersion": "reviewer-brief-7",
+  "date": "2026-12-24T11:17:45.284Z",
+  "results": [
+    {
+      "bank": "vibe-coding-questions",
+      "file": "mid.ts",
+      "position": 40,
+      "questionKey": "0MOLyQghRJ+t",
+      "tags": [
+        "Iteration & Repair",
+        "Missing Context"
+      ],
+      "selectedAnswer": "B",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "C",
+      "confidence": 0.98,
+      "verdict": "reword",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [
+        {
+          "reading": "\"The information that is absent\" means any useful context that the first request does not give, such as the language version.",
+          "answer": "C",
+          "removedByText": true,
+          "resolvedBy": "The setup names the absent information: the problem and the behavior that the student wants."
+        }
+      ],
+      "inferredObjective": "The player can recognize a debugging request that states the observed behavior and the desired behavior, and can tell it from a request that adds other context.",
+      "answerableWithoutKnowledge": true,
+      "categories": [
+        "distractor-quality"
+      ],
+      "seriousCategories": [
+        "distractor-quality"
+      ]
+    }
+  ]
+}

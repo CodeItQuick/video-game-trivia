@@ -1,0 +1,100 @@
+{
+  "questionKey": "UQZVcmu2N/Rj",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "A school chooses ten students, and the question names \"a 2026 study of 100 students\".",
+      "inEvidence": "\"A preregistered 2026 study of 100 tertiary students\".",
+      "standing": "match",
+      "explanation": "The question is about students, and the study measured students. The question does not say \"tertiary\", but it does not extend the result to professionals or to another group.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "The students will do a vibe coding project.",
+      "inEvidence": "The students worked \"in a vibe coding environment that mirrors commercial tools\".",
+      "standing": "match",
+      "explanation": "A vibe coding project is a specific case of the vibe coding work that was studied. The selection of students is an added detail, and the finding still applies to it.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The scores must predict \"how well a student vibe codes\". The scores are writing skill and computer science grades.",
+      "inEvidence": "\"both writing skill and computer-science achievement predicted performance\" in vibe coding.",
+      "standing": "match",
+      "explanation": "\"How well a student vibe codes\" is the vibe coding performance of the claim. Grades are an ordinary example of \"computer-science achievement\". The claim does not say if the study measured achievement with grades or with a test, but the correct answer does not depend on that fact.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Each of the two scores predicts how well a student vibe codes.",
+      "inEvidence": "\"both writing skill and computer-science achievement predicted performance\".",
+      "standing": "match",
+      "explanation": "The question uses the same relation, \"predicts\", from the same two predictors to the same outcome. The correct answer \"Both of the two scores\" repeats the word \"both\" of the claim.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The school will use \"each score that predicts\" vibe coding. The question names no control for general cognitive skills.",
+      "inEvidence": "\"CS achievement stayed significant after controlling for general cognitive skills\". The claim does not give that result for writing skill.",
+      "standing": "match",
+      "explanation": "The rule of the school asks only if a score predicts, and the claim says that both do. The question does not say that each score adds information after a control, so the missing limit does not change the answer.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "\"Which scores does a 2026 study of 100 students support?\"",
+      "inEvidence": "The grade is \"moderate\", and the boundary names one preregistered study of 100 students.",
+      "standing": "match",
+      "explanation": "The question asks what one study supports, and it gives the year and the sample size. It does not present the result as settled.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "observational",
+    "basis": "\"both writing skill and computer-science achievement predicted performance\" and \"stayed significant after controlling for general cognitive skills\" describe a correlation between measured traits and performance. The boundary names no assigned conditions, and it adds \"A 2025 case study\"."
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The school uses each score that \"predicts how well a student vibe codes\".",
+      "inEvidence": "An observational result: the two measures \"predicted performance\".",
+      "severity": "none",
+      "explanation": "The question says \"predicts\" and does not say that writing skill or grades cause better vibe coding. It also does not predict the effect of a change in a score.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "The school uses the scores to choose ten students.",
+      "inEvidence": "The two measures predicted performance across 100 students.",
+      "severity": "none",
+      "explanation": "The question asks which scores the study supports as predictors. It does not say that a student with a high score will do well.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "Both scores are supported as predictors.",
+      "inEvidence": "Both measures \"predicted performance\".",
+      "severity": "none",
+      "explanation": "The word \"predicts\" states a statistical relation, as the claim does. The question does not say that the relation always holds.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The question describes no failure of a system.",
+      "inEvidence": "The claim is about the performance of students, and not about a benchmark or a corpus.",
+      "severity": "none",
+      "explanation": "The question does not explain why one system failed one task.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "The scenario is about students at a school, and the question names \"a 2026 study of 100 students\".",
+      "inEvidence": "\"100 tertiary students in a vibe coding environment that mirrors commercial tools\".",
+      "severity": "none",
+      "explanation": "The question applies a finding about students to students. It does not extend the finding to professionals or to all tools.",
+      "suggestedFix": ""
+    }
+  ]
+}

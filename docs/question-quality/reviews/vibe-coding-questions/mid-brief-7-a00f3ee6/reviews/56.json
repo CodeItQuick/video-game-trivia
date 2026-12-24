@@ -1,0 +1,126 @@
+{
+  "questionKey": "W0n8AyzyiUUg",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A generated page passes an automated accessibility check, but a blind screen reader user still cannot learn what the images show. Which fault explains both facts?",
+  "inferredObjective": "The player knows that an automated accessibility checker detects that a text description is absent, but cannot judge if a description that is present is useful.",
+  "givenInformation": [
+    "An AI model generated the web page.",
+    "An automated accessibility checker tests the code against rules and reports no faults.",
+    "A blind customer uses a screen reader, which reads the page aloud.",
+    "The customer cannot tell what the images show."
+  ],
+  "explanationOnly": [
+    "The AI model generated the page. The same fault occurs on a page that a person wrote."
+  ],
+  "selectedAnswer": "D",
+  "selectedReason": "A checker has a rule for images without a text alternative, so a clean report makes absent descriptions unlikely. A checker cannot judge meaning, so a description such as 'image' or a file name passes and still tells the customer nothing.",
+  "confidence": 0.95,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    {
+      "text": "The checker has a rule that reports an image without a text description.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The checker does not judge if the text of a description is useful.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The images are not marked as decorative with an empty alt attribute. A screen reader skips such images, so the customer usually does not meet them at all.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "A screen reader speaks the text description of an image and does not interpret its colors.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The question asks for the usual cause of this customer complaint in general, without regard to the checker result.",
+      "answer": "B",
+      "removedByText": true,
+      "resolvedBy": "The setup says that the checker reports no faults."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "Low contrast is a common accessibility fault on generated pages, and a checker can miss contrast inside an image.",
+      "assumptions": [
+        "The customer has some sight and looks at the images."
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The customer is blind and hears the page. Contrast has no effect on speech output."
+    , "resolvedBy": "" },
+    {
+      "answer": "B",
+      "argument": "Absent descriptions are the best known cause of this complaint. An image with an empty alt attribute, or a CSS background image, has no description and still passes a checker.",
+      "assumptions": [
+        "The images are marked as decorative or are CSS backgrounds, so the rule for absent descriptions does not fire."
+      ],
+      "contradictsScenario": false,
+      "standing": "edge-case",
+      "reason": "In the ordinary case the checker reports an image without a description, and the report is clean. The exception needs images that are wrongly marked as decorative or placed in CSS, which the setup does not suggest.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "A checker of the code does not measure load time, so slow images are compatible with a clean report.",
+      "assumptions": [
+        "The screen reader needs the image file before it can speak about the image."
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "The screen reader speaks the description from the page code. It does not wait for the image file."
+    , "resolvedBy": "" },
+    {
+      "answer": "D",
+      "argument": "A rule can test that a description is present but not that it is useful. Text such as 'image1' passes the check and tells the customer nothing, which explains both facts.",
+      "assumptions": [
+        "The checker tests the presence of a description and not its meaning."
+      ],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It is the only answer that explains the clean report and the complaint together without a special circumstance.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [
+    {
+      "word": "most likely",
+      "decidedBy": "The cause that fits both the clean checker report and the complaint of the customer.",
+      "isStated": true,
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "answers",
+      "category": "distractor-quality",
+      "severity": "major",
+      "explanation": "Only B attracts a person with some knowledge. The setup says that the customer is blind and that the screen reader 'reads the page aloud', so 'too little color contrast' in A is out at once. 'Load too slowly for the screen reader' in C names a problem that a person with some knowledge does not connect to a customer who cannot tell what the images show.",
+      "recommendation": "Replace A, and preferably C, with a cause that affects screen reader output and that a person can believe a checker misses, for example a fault in the way the screen reader finds or reads the descriptions."
+    },
+    {
+      "part": "answer B",
+      "category": "one-defensible-answer",
+      "severity": "minor",
+      "explanation": "'No text descriptions' also covers images with an empty alt attribute, which pass a checker. An expert can use this exception to argue for B, although it is not the most likely case.",
+      "recommendation": "Make B name the case that a checker reports, for example that the alt attribute is absent from the image tags."
+    }
+  ],
+  "verdict": "reword"
+}

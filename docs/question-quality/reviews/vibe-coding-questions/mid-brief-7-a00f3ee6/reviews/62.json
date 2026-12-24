@@ -1,0 +1,123 @@
+{
+  "questionKey": "CcL55abvlQRx",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A literature review found many sources on vibe-coded prototypes, few on vibe-coded production software, and no measured failure rates. Which statement about vibe coding in production can a reader draw from that review?",
+  "inferredObjective": "The player can tell a lack of evidence from evidence of a bad or a good result, and does not draw a claim about production that the review did not measure.",
+  "givenInformation": [
+    "The review covered 47 sources.",
+    "The review was published in 2026.",
+    "It found much evidence on prototypes.",
+    "It found little evidence on software in production.",
+    "It did not measure how often projects fail."
+  ],
+  "explanationOnly": [
+    "The number of sources, 47",
+    "The publication year, 2026"
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "Much evidence on prototypes and little on production means that the results in production are less known. The review gives no failure rate, no trend and no comparison of results, so it supports none of the other three claims.",
+  "confidence": 0.97,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    {
+      "text": "The review found little evidence on production and much on prototypes.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The review did not measure failure rates.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "Little evidence on a subject means that its results are less known, not that they are bad or equal.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The question asks what the small amount of production evidence hints at, so that few production sources suggest that projects fail before production.",
+      "answer": "A",
+      "removedByText": true,
+      "resolvedBy": "The setup says that the review did not measure how often projects fail."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "Production software has stricter needs for security, load and maintenance than a prototype, so generated code that nobody reviews has more ways to fail there. The few production sources fit that picture.",
+      "assumptions": [
+        "The review compared failure rates in production and in prototypes."
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The setup says that the review did not measure how often projects fail, so the review cannot support a claim about failure rates, even if the claim is plausible.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "The review found much evidence on prototypes and little on production. The direct conclusion is that less is known about the results in production.",
+      "assumptions": [
+        "The amount of evidence decides how well the results are known."
+      ],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It states only what the difference in the amount of evidence shows, and it adds no claim about quality or failure.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "Models and tools improve quickly, so a person who works with them expects better results each year.",
+      "assumptions": [
+        "The review compared results across years."
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "The setup reports no comparison across time, and little evidence on production cannot show a yearly trend.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "The review reports no measured difference in failures between production and prototypes, so a colleague can take the two as about equal until data shows otherwise.",
+      "assumptions": [
+        "No measured difference means that there is no difference."
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "A claim that the two are about equal needs evidence on production, and the review found little of it.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "setup",
+      "category": "guess-resistance",
+      "severity": "minor",
+      "explanation": "The setup says \"much evidence on prototypes and little on software in production\", and answer B, \"Its results are less known than in prototypes\", is close to a paraphrase of it. The sentence \"It did not measure how often projects fail\" also removes answer A directly. A careful reader finds the answer with no knowledge of software.",
+      "recommendation": "Accept this if the question tests reasoning from evidence. Otherwise, remove the sentence about failure from the setup and put it in the explanation."
+    },
+    {
+      "part": "answer C",
+      "category": "distractor-quality",
+      "severity": "minor",
+      "explanation": "\"Its results become better with each year\" has no link to the setup, which says nothing about change over time. It is also the only answer that does not compare production with prototypes, so a player drops it at once. Answers A and D remain plausible.",
+      "recommendation": "Replace answer C with a wrong conclusion that a player can draw from the small amount of production evidence."
+    },
+    {
+      "part": "setup",
+      "category": "brevity",
+      "severity": "minor",
+      "explanation": "The phrase \"published in 2026\" and the count \"47\" do not help the player to choose an answer.",
+      "recommendation": "Move the year and the count to the explanation."
+    }
+  ],
+  "verdict": "keep"
+}

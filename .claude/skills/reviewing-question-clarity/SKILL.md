@@ -33,13 +33,13 @@ which has no key. When two requirements conflict,
 
 You probably wrote or read the question in this session, so you know the key and
 the reason for each word. A review from this session repeats what the author
-believes. A fresh agent has no history: it gets the reviewer brief and one
-question, and nothing else. Do not give it the bank file, the path of the bank,
-the ledger, a second question, an earlier review, or a sentence about why the
-question exists.
+believes. A fresh agent has no history: it gets the reviewer brief and the
+questions of its batch, and nothing else. Do not give it the bank file, the path of the bank,
+the ledger, an earlier review, or a sentence about why the question exists.
 
-Use one fresh agent for each question. A reviewer that reads ten questions of
-one bank learns the habits of the author, and the last review is not blind.
+One fresh agent reviews up to ten questions. Most of the cost of an agent is its start, so a batch is
+much cheaper than one agent for each question. On ten held-out questions it found as many known
+defects (QUIZ-1322, `docs/question-quality/regression-set.md`).
 
 ## Process
 
@@ -48,7 +48,7 @@ Work on **one bank file for each run**.
 ### 1. Choose the questions
 
 Review each new or changed question one time or more. `git diff` on the bank file shows them. A
-whole file is too many for one run: a file of 100 questions is 100 agents.
+whole file is too many for one run: a file of 100 questions is 20 agents or more.
 
 From the repository root, `npm run questions:review:blind -- domain/src/<area>-questions/<file>.ts --changed`
 does the choice and step 2 together. It leaves out a question with an Error of the rules and a
@@ -78,21 +78,24 @@ seed, and `--seed <text>` repeats an order.
 
 **Do not open `key.json`.** Only the scripts of steps 5 to 7 read it.
 
-### 3. Send each question to a fresh agent
+### 3. Send the questions to fresh agents
 
-Read `references/reviewer-brief.md`. For each question of `blind.json`, spawn one
-fresh agent. Its prompt is the brief, word for word, with two placeholders
-filled:
+```
+node .claude/skills/reviewing-question-clarity/scripts/batch-prompts.mjs <folder> --kinds blind --out <a scratch folder>
+```
 
-- the one question object, copied from `blind.json`,
-- the output file: `<folder>/reviews/<position>.json`, as an absolute path. If the
-  path tells something about the question, such as "corrected", use a
-  neutral path and copy the file.
+The script writes one prompt file for each ten questions, and prints its path. Each prompt is
+`references/reviewer-brief.md`, word for word, with a list of questions. It leaves out a question
+that has a review. For each prompt file, spawn one fresh agent of the type `question-reviewer`,
+with only this text: "Read the file <path> and do exactly what it says. It is your complete task.
+Open no other file than the ones it names." That agent type has two tools, so it starts with a
+small context. If the type is not available, use a general agent.
 
-Spawn the agents of one batch in one message, so that they run in parallel. Keep
-a batch to ten agents or fewer. Do not change the brief for one question. A
-change to the brief is a new `promptVersion`, and a result is comparable only
-with results of the same version.
+The agent writes one file for each question, `<folder>/reviews/<position>.json`. If the path of the
+folder tells something about the questions, such as "corrected", use a neutral path and copy the files.
+Spawn all agents of a run in one message, so that they run in parallel. Do not change the brief for
+one question. A change to the brief is a new `promptVersion`, and a result is comparable only with
+results of the same version.
 
 ### 4. Check the reviews
 
@@ -103,7 +106,7 @@ node .claude/skills/reviewing-question-clarity/scripts/review-schema.mjs docs/qu
 The script fails when a review is missing, is not JSON, or does not fit the
 schema `REVIEW_SCHEMA` of that file. **Do not repair a review yourself.** You know
 more than the reviewer, and an edit puts that knowledge into the review. Delete
-the file, and send the question to a new fresh agent. If the second review also
+the file, and do step 3 again: the script then writes a prompt for that question only. If the second review also
 fails, report the question and the problem line.
 
 ### 5. Reveal the key
@@ -139,9 +142,9 @@ second review when the first answer is not the key, the question fails, the verd
 `escalate`, a finding states a factual defect, or a blocker or major finding has the
 category `one-defensible-answer` or `sufficient-information`. If it names no question, go to step 7.
 
-For each named question, do step 3 again with a new fresh agent. Use the same brief
-and the same question object, and `<folder>/second-reviews/<position>.json` as the
-output file. Tell the agent nothing about the first review or the reason. Then run:
+For each named question, spawn one new fresh agent. Give it `references/reviewer-brief.md`, word for
+word, the same question object from `blind.json`, and `<folder>/second-reviews/<position>.json` as the
+output file. A second review has no batch. Tell the agent nothing about the first review or the reason. Then run:
 
 ```
 node .claude/skills/reviewing-question-clarity/scripts/compare-reviews.mjs docs/question-quality/reviews/<area>-questions/<file>
@@ -203,7 +206,9 @@ Read `references/objective-brief.md`. Give the brief to one fresh agent, with th
 three paths filled: `objectives.json`, the description of the assessment types and the
 folder `comparisons/`. The agent also checks that the assessment type of the intent fits
 the question. This step is not
-blind, so one agent compares up to ten questions. Then check the result:
+blind, so one agent compares up to ten questions. It can share its agent with the evidence review and
+the explanation review, as [one agent for the reviews that see the key](#one-agent-for-the-reviews-that-see-the-key)
+shows. Then check the result:
 
 ```
 node .claude/skills/reviewing-question-clarity/scripts/compare-objectives.mjs docs/question-quality/reviews/<area>-questions/<file>
@@ -223,6 +228,27 @@ fix. Do not repair a comparison yourself. Send it to a new agent.
 
 Run the [evidence scope review](#evidence-scope-review), with new agents that see the key.
 Without it, a question gets 85 points at most.
+
+#### One agent for the reviews that see the key
+
+The evidence review, the explanation review and the comparison of the objectives all see the key.
+Prepare the inputs of all three first: `scope/scope.json` in the review folder, `explanations.json`
+and `objectives.json`. Then one agent does all three for up to seven questions:
+
+```
+node .claude/skills/reviewing-question-clarity/scripts/batch-prompts.mjs <folder> --kinds scope,explanation,objective --size 7 --out <a scratch folder>
+```
+
+Spawn the agents as in step 3, and run the three check scripts. The script refuses `blind` together with
+another kind, because a blind reviewer must not see a key.
+
+**One failed evidence review is not a confirmed defect.** The reviewer varies: of 13 approved questions,
+three batches failed 3, 1 and 2, and only one question failed in all three. Move the failed review files
+out of `scope/scope-reviews/`, and run `--kinds scope` again for those questions. If a question fails
+again, correct it. If it passes, keep the second review and say so in the report.
+
+For a new draft, run `--kinds scope` alone
+first, because a draft that fails the evidence needs no other review.
 
 ### 9. Give the verdict, and act on it
 
@@ -439,9 +465,9 @@ this review.
    that list is empty, they come from the ledger rows that name the question as `key`.
    The script names each question with no claim. Report those, because nothing reviews them.
 
-2. Read `references/evidence-scope-brief.md`. For each question of `scope.json`, spawn
-   one fresh agent with the brief, word for word, the question object, and the output
-   file `<folder>/scope-reviews/<position>.json`. Give it no explanation and no known defect.
+2. Run `batch-prompts.mjs` with `--kinds scope`, as in step 3 of the process. It reads
+   `scope/scope.json` of the review folder and sends the reviews to `scope/scope-reviews/`. The
+   brief is `references/evidence-scope-brief.md`. Give the agent no explanation and no known defect.
 
 3. Check the reviews. Do not repair one yourself. Send the question to a new agent.
 
@@ -486,9 +512,8 @@ a blind review, and never give a blind reviewer `explanations.json`.
    npm run explanation-input -- src/<area>-questions/<file>.ts --out ../docs/question-quality/reviews/<area>-questions/<file> --only 12,13,14
    ```
 
-2. Read `references/explanation-brief.md`. For each question of `explanations.json`,
-   spawn one fresh agent with the brief, word for word. Fill the question object and
-   the output file, `<folder>/explanation-reviews/<position>.json`, as an absolute path.
+2. Run `batch-prompts.mjs` with `--kinds explanation`, as in step 3 of the process. The brief is
+   `references/explanation-brief.md`, and the reviews go to `<folder>/explanation-reviews/`.
 3. Check the reviews. Do not repair a review yourself. Send it to a new agent.
 
    ```
@@ -530,7 +555,7 @@ Give the user:
 ## Common mistakes
 
 - **You review the question yourself.** You know the key. Only a fresh agent is blind.
-- **You paste the question from the bank file.** The slot `c` shows the key. Copy the object from `blind.json`.
+- **You paste the question from the bank file.** The slot `c` shows the key. Use `batch-prompts.mjs`, which reads `blind.json`.
 - **You add a helpful sentence to the brief.** "This one is about the training cutoff" tells the reviewer the missing fact, and the review cannot find it.
 - **You open `key.json` to see how the reviews are doing.** Then you read each later review with the key in mind. Wait for step 5.
 - **You repair a review that fails the schema.** Send the question to a new agent.

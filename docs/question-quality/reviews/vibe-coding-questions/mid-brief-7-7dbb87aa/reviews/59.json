@@ -1,0 +1,127 @@
+{
+  "questionKey": "boZ13D2zHioG",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Ten beginners fixed bug 1 with error style A, then bug 2 with error style B, and were faster the second time. Which follow-up experiment gives the strongest evidence on whether the error style, and not something else, made them faster?",
+  "inferredObjective": "The player can see that the bug and the order changed together with the style, and can pick a design that varies only the style between comparable groups.",
+  "givenInformation": [
+    "Two styles of AI error message, A and B, are compared.",
+    "The same ten beginners used style A on bug 1 first and style B on bug 2 second.",
+    "They were faster with style B on bug 2.",
+    "A colleague concludes that style B is better.",
+    "The second test must show if the style caused the difference."
+  ],
+  "explanationOnly": [
+    "The terms confounding variable, practice effect and random assignment.",
+    "A crossover design that balances both the order and the bug is also a sound design, but no answer offers it."
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "In the first test the bug and the order changed together with the style. Answer A keeps the bug the same, gives each person one style, and uses random groups, so the style is the only systematic difference. Each other answer keeps style A tied to bug 1 and style B tied to bug 2, so an easier bug 2 still explains the result.",
+  "confidence": 0.97,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    {
+      "text": "The two bugs can differ in difficulty, so a faster fix of bug 2 can come from the bug.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The two random halves are halves of a group of beginners, and each half uses one style.",
+      "kind": "prior-knowledge",
+      "changesAnswer": false,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The second test measures the time to fix the bug, as the first test did.",
+      "kind": "stated",
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The question asks which test shows best that the speed difference is not an accident of a small group of ten.",
+      "answer": "C",
+      "removedByText": true,
+      "resolvedBy": "The question asks if the style caused the difference, not if the difference repeats."
+    },
+    {
+      "reading": "The question asks which test removes the effect of practice from the first test.",
+      "answer": "D",
+      "removedByText": true,
+      "resolvedBy": "The question asks about the style as the cause, and the setup says that the bug changed too."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "Random groups make the people comparable, one bug makes the task equal, and each person does one task, so practice plays no part. A difference in time then points to the style.",
+      "assumptions": [
+        "The groups are large enough for chance differences between people to balance."
+      ],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It is the only answer that separates the style from the bug, and it also removes the order effect.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "Random assignment is the standard way to show a cause, and separate groups remove the practice that the first test allowed.",
+      "assumptions": [
+        "Bug 1 and bug 2 are equally difficult."
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Each style still has its own bug, so a difference can come from the bug. Answer A has the same random groups without this problem.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "Ten people is a small sample. A hundred people make a chance result much less likely.",
+      "assumptions": [
+        "The bugs are equally difficult.",
+        "Practice on bug 1 does not help with bug 2."
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "A larger sample repeats the same design. The bug still changes with the style, so the result is more precise but does not identify the cause.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "The reversed order tests if practice made the second task faster. If style B is still faster when it comes first, practice is not the reason.",
+      "assumptions": [
+        "Bug 1 and bug 2 are equally difficult.",
+        "The beginners do not remember the fixes from the first test."
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "Style B stays on bug 2, so the bug can still explain the result. The same beginners also fixed both bugs already, so memory changes their times.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [
+    {
+      "word": "best",
+      "decidedBy": "How well the test separates the effect of the style from the effects of other differences.",
+      "isStated": true,
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "secondReadWords": [
+    "shows best if"
+  ],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "question",
+      "category": "comprehension",
+      "severity": "major",
+      "explanation": "The words \"shows best if the style caused the difference\" need a second read. \"Best if\" first reads as a condition, that is, the test that is best when the style is the cause. The intended meaning is the test that best shows whether the style is the cause.",
+      "recommendation": "Put \"best\" before \"shows\" and change \"if\" to \"whether\": \"Which second test best shows whether the style caused the difference?\""
+    }
+  ],
+  "verdict": "reword"
+}

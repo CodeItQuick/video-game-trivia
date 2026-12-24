@@ -1,0 +1,31 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "mid.ts",
+  "seed": "1798113826133",
+  "questions": [
+    {
+      "position": 48,
+      "questionKey": "SYO7CZUF7vEh",
+      "setup": "A 2026 study measured 100 university students. Students with better writing skill or higher computer science achievement got better vibe coding results. A colleague says: \"The computer science part only shows that these students have better cognitive skills in general.\"",
+      "question": "Which comparison tests what the colleague says?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Students with equal vibe coding results and different writing skill"
+        },
+        {
+          "label": "B",
+          "text": "Students with equal cognitive skills and different computer science achievement"
+        },
+        {
+          "label": "C",
+          "text": "Students with equal computer science achievement and different cognitive skills"
+        },
+        {
+          "label": "D",
+          "text": "Students with equal writing skill and different cognitive skills"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,116 @@
+{
+  "questionKey": "PQZdAqZUK2/c",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Every beginner used style A on bug 1 and style B on bug 2, in a random order. Style B had fewer reruns. The question asks which cause, other than a better style, can still explain that result.",
+  "inferredObjective": "The player finds a confound in a small comparison test: the style and the bug always change together, so the test cannot separate their effects. The player also sees that a random order removes the practice effect.",
+  "givenInformation": [
+    "Two styles of AI error message are compared.",
+    "Twenty beginners each fix both bugs.",
+    "Bug 1 always has style A, and bug 2 always has style B.",
+    "The order is random.",
+    "The beginners need fewer reruns with style B.",
+    "A colleague concludes that style B is better."
+  ],
+  "explanationOnly": [
+    "The name for this defect is a confound between task and treatment.",
+    "The repair is to counterbalance: half of the beginners get style A on bug 2 and style B on bug 1."
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "Each style is tied to one bug. An easier bug 2 gives fewer reruns with style B even if the two styles are equal. The random order removes practice as a systematic cause, and tone and length are properties of style B itself.",
+  "confidence": 0.95,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    {
+      "text": "Style A is used only on bug 1 and style B is used only on bug 2.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The order of the two bugs is random for each beginner, so practice does not favor bug 2 systematically.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "An easier bug needs fewer reruns.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "An other explanation is one that competes with the claim that style B is better, not a reason why style B is better.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The beginners do bug 1 first and bug 2 second, so practice explains the result.",
+      "answer": "C",
+      "removedByText": true,
+      "resolvedBy": "The setup says that each beginner fixes the bugs in a random order."
+    },
+    {
+      "reading": "The question asks which feature of style B causes the fewer reruns.",
+      "answer": "D",
+      "removedByText": true,
+      "resolvedBy": "The question asks for an other explanation, after the colleague's claim that style B is better."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "Beginners who like the tone can read the message with more care and rerun less, so tone and not content can drive the result.",
+      "assumptions": [
+        "Tone is separate from the style.",
+        "A liked tone reduces reruns."
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Tone is a part of the message style. If tone reduces reruns, style B is still better, so this supports the claim and does not compete with it.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "All style B results come from bug 2 and all style A results come from bug 1. A difference in difficulty gives the same data with equal styles, and a random order does not remove it.",
+      "assumptions": [
+        "The difficulty of the two bugs was not shown to be equal."
+      ],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "The pairing of bug and style is fixed for all twenty beginners, so the test cannot separate the two causes.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "The first bug gives practice for the second one. In a group of only twenty, a random order can by chance put bug 2 second more often.",
+      "assumptions": [
+        "By chance, clearly more beginners did bug 2 second."
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The random order gives bug 1 and bug 2 the same chance to be second, so practice does not favor bug 2 systematically. The difference between the bugs stays whatever the order is.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "A longer message can hold more help, so the number of words and not the style can cause the fewer reruns.",
+      "assumptions": [
+        "Length is separate from the style.",
+        "More words reduce reruns."
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Length is a property of style B. If it reduces reruns, it says why style B is better and does not give a rival cause.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [],
+  "verdict": "keep"
+}

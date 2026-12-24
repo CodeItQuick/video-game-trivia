@@ -1,0 +1,13 @@
+{
+  "questionKey": "itmR4aDntwhM",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "Both objectives match beginner programmers with their main motive for vibe coding, which is to learn while they experiment. The question asks for that match.",
+  "flags": [
+    {
+      "kind": "no-knowledge",
+      "explanation": "The group names give the matches. \"Build an app without the need to write code\" repeats \"people who do not code\", \"Finish the tasks of your job\" fits \"professionals\", and \"Learn how software works\" fits \"beginner programmers\". The player does not need to know the survey or vibe coding.",
+      "suggestedFix": "Replace the answers that point at the other groups with motives that a beginner programmer can also have, such as to finish a project faster or to avoid syntax that they do not know yet. Use only motives that the survey measured."
+    }
+  ]
+}

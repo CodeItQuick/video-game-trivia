@@ -1,0 +1,135 @@
+{
+  "questionKey": "cYff/wcOg9wC",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Benchmarks show that agents built most of a set of large programs from precise specifications, with a time limit of up to 19 days. A manager gives a newer agent a precise specification and one afternoon. Which conclusion about the chance of success in that afternoon do the benchmark results support?",
+  "inferredObjective": "The player does not carry a benchmark success rate over to a situation with a very different time budget, and sees that the result does not give a rate for the shorter time.",
+  "givenInformation": [
+    "AI agents built large programs from precise specifications in 2026 benchmarks.",
+    "In one benchmark, the best agent solved 19 of 22 tasks.",
+    "An attempt could run for up to 19 days.",
+    "The manager has a precise specification.",
+    "The manager's agent is newer.",
+    "The manager's agent gets one afternoon."
+  ],
+  "explanationOnly": [
+    "The year of the benchmarks",
+    "The name of the benchmark and of the best agent"
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "The success rate was measured with a limit of up to 19 days. The setup gives no result for a few hours, so the rate does not transfer to one afternoon, and nothing shows that the chance is near zero either.",
+  "confidence": 0.96,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    {
+      "text": "The benchmark allowed far more time than one afternoon.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The solved attempts used much more than an afternoon, or the benchmarks do not report how many tasks were solved within a few hours.",
+      "kind": "missing",
+      "changesAnswer": true,
+      "resolvedBy": "The running time of the solved attempts, or a statement that the benchmarks report no result for a run of a few hours"
+    },
+    {
+      "text": "A success rate under one time budget does not hold automatically under a much shorter one.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The limit of 19 days belongs to the same benchmark as the result of 19 of 22.",
+      "kind": "missing",
+      "changesAnswer": true,
+      "resolvedBy": "A sentence that ties the time limit to the benchmark with the 19 of 22 result"
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The 19 days are a limit from another of the benchmarks, and the time limit of the benchmark with 19 of 22 is not given. That limit can then be short.",
+      "answer": "D",
+      "removedByText": false,
+      "resolvedBy": "Words such as 'In that benchmark, an attempt could run for up to 19 days'"
+    },
+    {
+      "reading": "Each attempt took 19 days, so an afternoon is far too short.",
+      "answer": "C",
+      "removedByText": true,
+      "resolvedBy": "The setup says 'could run for up to', which is a limit and not a necessary time."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "Newer agents usually score higher on the same benchmark, so the old best score is a floor for a newer agent.",
+      "assumptions": [
+        "The newer agent is better at this type of task.",
+        "The time budget does not affect the success rate."
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The scenario cuts the time from a limit of days to one afternoon. The benchmarks did not measure the newer agent, and newer does not prove better than the best agent.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "The rate of 19 in 22 was measured under a limit of up to 19 days. No fact in the setup gives a rate for a few hours, so the benchmarks do not give the chance for an afternoon.",
+      "assumptions": [
+        "The benchmarks report no result for a run of a few hours.",
+        "The 19 days apply to the quoted result."
+      ],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It is the only answer that claims no more than the given facts support.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "The programs are large and attempts were allowed to run for days, so a few hours are probably far too short to finish one.",
+      "assumptions": [
+        "An attempt needs close to the full limit.",
+        "The manager's program is as large as the benchmark programs."
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The setup says 'could run for up to 19 days'. That is a maximum, so the claim that an attempt needs 19 days is false under the given facts.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "The condition that made the benchmark tasks solvable was a precise specification, and the manager has one too. If most solved attempts finished in hours, the rate still applies.",
+      "assumptions": [
+        "Solved attempts finished within a few hours.",
+        "The manager's program is similar to the benchmark tasks."
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "The answer ignores the different time budget. The setup does not say that the solved attempts were short, so the rate does not transfer on the given facts.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "secondReadWords": [
+    "'In one of them' followed by 'An attempt': it is not clear if the attempt belongs to that one benchmark or to all of them"
+  ],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "setup",
+      "category": "sufficient-information",
+      "severity": "major",
+      "explanation": "'An attempt could run for up to 19 days' gives the limit and not the time that the solved attempts used. If most of the 19 solved tasks finished in a few hours, the benchmarks do say something about an afternoon, and answer D becomes stronger than answer B. The player must guess that the solved attempts were long or that no short-run result exists.",
+      "recommendation": "Add one fact to the setup: the solved attempts ran for much longer than an afternoon, or the benchmarks report no result for a run of a few hours. Use the one that the source supports."
+    },
+    {
+      "part": "setup",
+      "category": "comprehension",
+      "severity": "major",
+      "explanation": "'In one of them, the best agent solved 19 of 22 tasks. An attempt could run for up to 19 days.' The second sentence does not say which benchmark it describes. If the 19 days belong to another benchmark, the time limit behind 19 of 22 is unknown. Answer B says 'the benchmarks', which does not settle it. The number 19 also appears with two meanings.",
+      "recommendation": "Tie the limit to the result, for example with 'In that benchmark, an attempt could run for up to 19 days', if the source supports it."
+    }
+  ],
+  "verdict": "reword"
+}

@@ -1,0 +1,55 @@
+{
+  "explanationKey": "YeQNBfeOCGwO",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "e",
+  "checks": [
+    {
+      "check": "agrees-with-key",
+      "passes": true,
+      "reason": "The words \"An independent review then corrected 17 of the expected results in the tests, and it found a privacy breach\" support the independent check of results and privacy. No sentence supports a different answer.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "agrees-with-text",
+      "passes": true,
+      "reason": "The 78 tests, the score of 92, the absence of crashes and the doctors who use the app are all in the displayed text. The 17 corrected results and the privacy breach are given as findings of \"a 2026 report\". No answer is named by a letter or a position.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "explains-key",
+      "passes": true,
+      "reason": "It gives a reason: the serious faults are \"often silent: the result looks correct and is wrong, and nothing crashes\", and an independent review found such faults after the tests passed.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "answers-distractor",
+      "passes": true,
+      "reason": "The strongest wrong answer is the week of use by more doctors. The explanation says that the result \"looks correct and is wrong\", \"So doctors who use the app can miss them\". It also answers the two answers that use the AI tool.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "separates-inference",
+      "passes": true,
+      "reason": "The findings are tied to \"a 2026 report\". The sentence that faults are \"often silent\" is not stronger than the claim in the evidence. The conclusions about doctors and about the tool use \"So\" and \"can\", and they are not attributed to the report.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "states-limits",
+      "passes": true,
+      "reason": "It gives the year, the clinician-built app and the single case: \"The report describes one app, so it shows where to look and not how often this happens.\" The unnamed models and the second case change nothing for the player.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "states-lesson",
+      "passes": true,
+      "reason": "The player learns to expect silent faults in an app that passes its tests and does not crash, and learns that users and the same AI tool can miss them. The independent review is the step that found them.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "adds-no-premise",
+      "passes": true,
+      "reason": "The setup already gives the AI-built app, the patient data, the passed tests, the ease-of-use score and the absence of crashes. The explanation adds only research findings and general knowledge about AI tools.",
+      "suggestedFix": ""
+    }
+  ]
+}

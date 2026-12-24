@@ -1,0 +1,119 @@
+{
+  "questionKey": "HvDlLKrCqvnl",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "When people judge test assertions that a model wrote, for which kind of assertion do they give the most wrong verdicts?",
+  "inferredObjective": "The player knows that reviewers often accept wrong generated assertions, and that their confidence does not warn them.",
+  "givenInformation": [
+    "The team reviews assertions that an LLM generated.",
+    "Reviewers feel equally sure about every verdict."
+  ],
+  "explanationOnly": [
+    "The equal confidence of the reviewers"
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "Reviewers tend to trust generated code that looks plausible. They approve correct assertions easily, and they miss the ones that encode a wrong expectation.",
+  "confidence": 0.86,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    {
+      "text": "Accuracy is the share of right verdicts within each kind of assertion.",
+      "kind": "prior-knowledge",
+      "changesAnswer": false,
+      "resolvedBy": ""
+    },
+    {
+      "text": "Reviewers lean toward acceptance and not toward rejection.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The question asks for a general research result, and not for a measurement of this team.",
+      "kind": "missing",
+      "changesAnswer": false,
+      "resolvedBy": "A statement that the question refers to a study of reviewers"
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The question is about this team, whose verdicts were not measured, so the setup alone settles nothing.",
+      "answer": "D",
+      "removedByText": false,
+      "resolvedBy": "A statement that the question asks what studies of reviewers found"
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "A wrong assertion looks as tidy as a right one, and a reviewer must work out the expected value to notice it. Many accept it instead.",
+      "assumptions": ["Reviewers lean toward acceptance."],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "Over-acceptance of plausible generated code is a known pattern, and it lowers accuracy on the wrong items.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "A short assertion gives little context, so the reviewer passes it without thought.",
+      "assumptions": ["Length drives the errors."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "A short assertion is usually easier to verify, and length is not the main cause of missed errors.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "Type checks look strict, so reviewers can trust an assertion that only verifies a type.",
+      "assumptions": ["Typed assertion means an assertion on a type."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Types make the claim of an assertion easier to verify, and the setup does not mention them.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "Suspicious reviewers reject generated work, so they mark right assertions as wrong.",
+      "assumptions": ["The team distrusts the model."],
+      "contradictsScenario": false,
+      "standing": "edge-case",
+      "reason": "It needs reviewers who lean toward rejection, and nothing in the setup suggests this.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [
+    {
+      "word": "least accurate",
+      "decidedBy": "The share of right verdicts within each kind of assertion",
+      "isStated": false,
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "secondReadWords": ["Typed assertions", "Where are reviewers least accurate"],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "question",
+      "category": "sufficient-information",
+      "severity": "major",
+      "explanation": "\"Where are reviewers least accurate?\" follows a setup about \"your team\", but the setup gives no accuracy data. The player must guess that a general study result is wanted.",
+      "recommendation": "Say that the question asks what a study of people who judged such assertions found."
+    },
+    {
+      "part": "answer C",
+      "category": "comprehension",
+      "severity": "major",
+      "explanation": "\"Typed assertions\" is not defined. It can mean an assertion on a type, a type assertion in TypeScript, or an assertion in a typed language.",
+      "recommendation": "Replace it with a clear kind, such as assertions on an exception."
+    },
+    {
+      "part": "answers",
+      "category": "distractor-quality",
+      "severity": "major",
+      "explanation": "\"Short\" and \"Typed\" have no link to the problem of wrong verdicts. The real choice is only between \"Incorrect\" and \"Correct\".",
+      "recommendation": "Replace the two answers with kinds that seem hard to judge, such as assertions with several conditions."
+    }
+  ],
+  "verdict": "reword"
+}

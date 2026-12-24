@@ -1,0 +1,120 @@
+{
+  "questionKey": "lZN+c9Bz+Rbq",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A teacher picks a task that the AI tool gets wrong, and hopes that beginners then debug the code themselves. With free use of the tool, what does recent research say that most of the beginners do in fact?",
+  "inferredObjective": "The player knows that wrong AI output does not by itself make beginners debug. Most of them stay in a loop of new prompts, so a task that defeats the tool does not teach fault finding.",
+  "givenInformation": [
+    "The players of the scenario are beginners.",
+    "The AI tool cannot solve the task on its own.",
+    "The teacher expects the wrong code to make the beginners look for the fault themselves.",
+    "The beginners can use the tool without a limit.",
+    "The question asks for the behavior of most beginners, as studies from 2024 and 2025 predict it."
+  ],
+  "explanationOnly": [
+    "The years 2024 and 2025 of the studies"
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "Observations of novices with AI tools describe repeated prompts for a fix, with little reading of the code. Another prompt costs the least effort, and nothing in the scenario limits it. Decomposition and debugging are skills that beginners do not have yet.",
+  "confidence": 0.93,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    {
+      "text": "The beginners have unlimited access to the tool.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "Beginners usually do not have the skill to find a fault in code that they did not write, or to split a task well.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The beginners notice that the code is wrong, for example from a failed run or test.",
+      "kind": "prior-knowledge",
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The question asks what the beginners must do to learn or to finish the task.",
+      "answer": "D",
+      "removedByText": true,
+      "resolvedBy": "The question asks what studies predict that most of them do, not what is best."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "The tool is free to use, a new prompt is the cheapest next step, and studies of novices describe loops of repeated prompts with little work on the code itself.",
+      "assumptions": [
+        "The beginners see that the code fails",
+        "The beginners prefer the step with the least effort"
+      ],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It agrees with the behavior that is reported for novices, and the unlimited access permits it.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "The tool fails on the whole task but can solve small parts, so a beginner who wants to continue with the tool gives it smaller parts.",
+      "assumptions": [
+        "The beginners know how to decompose the task",
+        "The beginners know why the tool failed"
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Decomposition is a skill that novices usually lack. Some strong students do it, but not most.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "After several failures the tool loses the trust of the beginners, and they write the code by hand.",
+      "assumptions": [
+        "The beginners can write the code without help",
+        "Frustration with the tool is stronger than the ease of a new prompt"
+      ],
+      "contradictsScenario": false,
+      "standing": "edge-case",
+      "reason": "Some students leave the tool, usually those with more skill or a wish to learn. The scenario gives no sign that most of them are such students.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "The tool cannot solve the task, so the only way to a correct program is to read the code and repair it, as the teacher expects.",
+      "assumptions": [
+        "The beginners can read and debug code that they did not write",
+        "The beginners see that new prompts do not help"
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Debugging of unfamiliar code is hard for novices, and the free tool gives an easier step. The hope of the teacher is not evidence of the behavior.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [
+    {
+      "word": "most",
+      "decidedBy": "The share of the beginners that shows the behavior in the studies",
+      "isStated": true,
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "setup",
+      "category": "guess-resistance",
+      "severity": "minor",
+      "explanation": "\"The teacher expects the wrong AI code to make them look for the fault themselves\" signals that this expectation fails, which removes D. \"The beginners can use the tool as much as they want\" then points to the answer with more use of the tool. A careful reader with no software knowledge can reach A.",
+      "recommendation": "State the access to the tool in a neutral way, for example \"The beginners have access to the tool during the task\"."
+    }
+  ],
+  "verdict": "keep"
+}

@@ -1,0 +1,55 @@
+{
+  "explanationKey": "ZeRxGJk/3/Ex",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "a",
+  "checks": [
+    {
+      "check": "agrees-with-key",
+      "passes": true,
+      "reason": "\"Most of the 527 researchers checked AI-written code by running it\" supports the marked answer, \"Ran the script and looked at the result\". No sentence supports a different answer.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "agrees-with-text",
+      "passes": true,
+      "reason": "The 527 researchers, the words \"I am sure\", the automated tests, the review by another person and the second AI tool are all in the displayed setup or answers. No answer is named by a letter or a position.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "explains-key",
+      "passes": true,
+      "reason": "The question asks for the most likely check with the survey as the guide. The explanation gives the survey result that decides it: most researchers ran the code, and the other checks were rare. It also says why the confidence of the scientist does not point to a stronger check.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "answers-distractor",
+      "passes": true,
+      "reason": "A player who picked automated tests reads \"Automated tests were rare\". The player also learns that confidence followed trust \"and not the kind of check\", so \"I am sure\" is not a sign of tests.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "separates-inference",
+      "passes": true,
+      "reason": "The findings have the survey as their source (\"Most of the 527 researchers\", \"It also found\") and match the evidence claim. The conclusion starts with \"So\", and the advice is in the imperative (\"Ask what the scientist did\"), so neither reads as a survey result. The sentence on a second AI tool says only that it was not reported as the usual check, which follows from the finding that running the code was the usual check.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "states-limits",
+      "passes": true,
+      "reason": "The explanation names the population and its size, \"the 527 researchers\", and the setup directly above it gives the year, \"a 2025 survey\". The scenario is about a scientist, so the finding is not stretched to a different population. The unnamed models do not change how the player uses the answer.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "states-lesson",
+      "passes": true,
+      "reason": "The player learns that \"the words 'I am sure' tell you little\" and gets an action: \"Ask what the scientist did, and ask for a test with a known result.\"",
+      "suggestedFix": ""
+    },
+    {
+      "check": "adds-no-premise",
+      "passes": true,
+      "reason": "The setup already gives the scientist, the AI-written script, the claim of a check and the survey. The explanation adds only research findings and advice, and no new fact of the scenario.",
+      "suggestedFix": ""
+    }
+  ]
+}

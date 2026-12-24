@@ -1,0 +1,33 @@
+{
+  "questionKey": "boc7xKNd/Not",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Of the apps that went through a migration, what percentage had the model name written directly in the code?",
+  "inferredObjective": "The player recalls a percentage from a study. The text already says that the practice was common.",
+  "givenInformation": ["Your app has hard-coded model names.", "Most migrating apps hard-coded model names."],
+  "explanationOnly": ["That your own app hard-codes the names"],
+  "selectedAnswer": "A",
+  "selectedReason": "The setup says \"most\", and 94 percent is the only answer that is clearly more than half.",
+  "confidence": 0.99,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "Most migrating apps hard-coded the names.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "\"Migrating\" means a move from one LLM version to another.", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The setup says that most apps did it, and a string in the API call is the quickest way to start.", "assumptions": ["\"Most\" means well above half."], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only listed share that agrees with \"most\".", "resolvedBy": "" },
+    { "answer": "B", "argument": "Good practice puts such values in configuration, so few apps need a code change.", "assumptions": ["Teams follow good practice."], "contradictsScenario": true, "standing": "wrong", "reason": "Ten percent is a small minority, and the setup says \"most\".", "resolvedBy": "" },
+    { "answer": "C", "argument": "\"About half\" can include 55 percent, which is still a majority.", "assumptions": ["The true share is slightly over half."], "contradictsScenario": true, "standing": "wrong", "reason": "A writer who knows that the share is near half does not say \"most\".", "resolvedBy": "" },
+    { "answer": "D", "argument": "Apps that plan a migration possibly moved the name to configuration first.", "assumptions": ["Each app prepared for the change."], "contradictsScenario": true, "standing": "wrong", "reason": "The setup says directly that apps did hard-code the names.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "secondReadWords": ["migrating apps"],
+  "answerShownByForm": "",
+  "findings": [
+    { "part": "answers", "category": "distractor-quality", "severity": "major", "explanation": "The setup says \"as most migrating apps did\". This removes \"About 10 percent\" and \"None of them\" at once, and it makes \"About half\" weak. Fewer than two wrong answers can attract a person who read the setup.", "recommendation": "Replace the question. Removal of the words \"as most migrating apps did\" repairs the hint, but it leaves a percentage to guess." },
+    { "part": "question", "category": "practical-relevance", "severity": "major", "explanation": "\"What share of migrating apps hard-coded model names?\" asks for a statistic only. A developer does the same work if the figure is 94 or 80 percent, and the player learns nothing about the risk to his app.", "recommendation": "Replace it with a question about the consequence or the repair of a hard-coded model name when the provider retires the model." },
+    { "part": "setup", "category": "comprehension", "severity": "minor", "explanation": "\"migrating apps\" does not say what the apps migrate from or to. A reader can think of a cloud or framework migration.", "recommendation": "Say that the apps moved from one LLM version to another." }
+  ],
+  "verdict": "replace"
+}

@@ -1,0 +1,43 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "mid.ts",
+  "questions": [
+    {
+      "position": 40,
+      "questionKey": "0MOLyQghRJ+t",
+      "setup": "A beginner sends some code to an AI assistant with the words \"Fix this, please.\" Studies of students found that many debugging requests describe neither the problem nor the behavior that the student wants.",
+      "question": "Which new request gives the information that is absent?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "I tried two changes already. Please fix this function."
+        },
+        {
+          "label": "B",
+          "text": "It prints 9 in place of 10. Please fix this function."
+        },
+        {
+          "label": "C",
+          "text": "This is Python 3.12. Please fix this function."
+        },
+        {
+          "label": "D",
+          "text": "Think about each step first. Please fix this function."
+        }
+      ],
+      "written": {
+        "learningObjective": "Identify a debugging request that states both the intended behavior and the observed problem.",
+        "assessmentType": "practical-application",
+        "requiredKnowledge": [
+          "what a prompt to an AI assistant is"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player can recognize a debugging request that states the observed behavior and the desired behavior, and can tell it from a request that adds other context.",
+        "selectedReason": "\"It prints 9 in place of 10\" states the problem (the output is 9) and the wanted behavior (the output must be 10). These are the two items that the setup names as absent. No other answer states either item.",
+        "answerableWithoutKnowledge": true
+      }
+    }
+  ],
+  "withoutIntent": []
+}

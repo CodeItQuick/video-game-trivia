@@ -1,0 +1,108 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "mid.ts",
+  "results": [
+    {
+      "position": 8,
+      "questionKey": "piVoSKepzMfr",
+      "status": "blocked",
+      "conflicts": [],
+      "first": {
+        "selectedAnswer": "A",
+        "selectedSlot": "c",
+        "agreesWithKey": true,
+        "verdict": "reword",
+        "inferredObjective": "The player knows that a better perceived explanation of an error does not by itself give a faster repair, so perceived clarity is not evidence of performance.",
+        "contextFailures": [
+          {
+            "reason": "assumption-missing",
+            "text": "The controlled studies are the ones that timed novices on prepared erroneous programs, not a large course trial that counted repeated errors and attempts on the students' own code and found an advantage for GPT messages.",
+            "resolvedBy": "The study design that the prediction comes from: timed repair of prepared erroneous programs, or attempts in a live course."
+          }
+        ],
+        "missingFacts": [
+          {
+            "text": "The controlled studies are the ones that timed novices on prepared erroneous programs, not a large course trial that counted repeated errors and attempts on the students' own code and found an advantage for GPT messages.",
+            "resolvedBy": "The study design that the prediction comes from: timed repair of prepared erroneous programs, or attempts in a live course."
+          }
+        ]
+      },
+      "second": {
+        "selectedAnswer": "A",
+        "selectedSlot": "c",
+        "agreesWithKey": true,
+        "verdict": "reword",
+        "inferredObjective": "The player knows that a clearer or preferred AI explanation of an error does not by itself shorten the time to repair it, so perceived clarity is not evidence of a faster fix.",
+        "contextFailures": [
+          {
+            "reason": "assumption-missing",
+            "text": "Repair speed is the elapsed time to a correct program, and not the number of attempts or the rate of repeated errors.",
+            "resolvedBy": "The measure of repair speed that the teacher and the studies use, for example the minutes from the first error to a working program. I recall a large randomized trial in an online beginner course in which GPT messages reduced repeated errors and the attempts to a fix."
+          },
+          {
+            "reason": "comparison-undecided",
+            "text": "faster: The measure of speed, which is elapsed time or the number of attempts. The baseline is the compiler messages, and the setup gives it.",
+            "resolvedBy": "A statement that speed is the time from the error to a working program."
+          }
+        ],
+        "missingFacts": [
+          {
+            "text": "Repair speed is the elapsed time to a correct program, and not the number of attempts or the rate of repeated errors.",
+            "resolvedBy": "The measure of repair speed that the teacher and the studies use, for example the minutes from the first error to a working program. I recall a large randomized trial in an online beginner course in which GPT messages reduced repeated errors and the attempts to a fix."
+          }
+        ]
+      }
+    },
+    {
+      "position": 47,
+      "questionKey": "/x30UiTi/lXl",
+      "status": "blocked",
+      "conflicts": [],
+      "first": {
+        "selectedAnswer": "D",
+        "selectedSlot": "c",
+        "agreesWithKey": true,
+        "verdict": "reword",
+        "inferredObjective": "The player knows the main motive of beginner programmers for vibe coding, and can tell it apart from the motives that people usually assume, such as speed or no code.",
+        "contextFailures": [
+          {
+            "reason": "assumption-missing",
+            "text": "Most beginners in the survey named learning or experimentation as their main reason, and not speed.",
+            "resolvedBy": "The result of the survey for beginners, or a fact in the setup about what these beginners want from vibe coding."
+          }
+        ],
+        "missingFacts": [
+          {
+            "text": "Most beginners in the survey named learning or experimentation as their main reason, and not speed.",
+            "resolvedBy": "The result of the survey for beginners, or a fact in the setup about what these beginners want from vibe coding."
+          }
+        ]
+      },
+      "second": {
+        "selectedAnswer": "D",
+        "selectedSlot": "c",
+        "agreesWithKey": true,
+        "verdict": "reword",
+        "inferredObjective": "The player knows the main motive of beginner programmers for vibe coding, and does not assume that it is speed, income or the wish to avoid code.",
+        "contextFailures": [
+          {
+            "reason": "assumption-missing",
+            "text": "The beginners in the survey named learning and experiments more often than speed.",
+            "resolvedBy": "The survey result, or a fact in the setup about what these beginners want from vibe coding, such as practice on projects with no deadline."
+          },
+          {
+            "reason": "comparison-undecided",
+            "text": "most: The share of beginners in the 2026 survey who gave each reason. The text names the survey but not the result.",
+            "resolvedBy": "The survey result, or a fact in the setup that shows what these beginners want."
+          }
+        ],
+        "missingFacts": [
+          {
+            "text": "The beginners in the survey named learning and experiments more often than speed.",
+            "resolvedBy": "The survey result, or a fact in the setup about what these beginners want from vibe coding, such as practice on projects with no deadline."
+          }
+        ]
+      }
+    }
+  ]
+}

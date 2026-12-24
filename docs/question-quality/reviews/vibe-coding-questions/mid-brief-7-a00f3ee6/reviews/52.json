@@ -1,0 +1,155 @@
+{
+  "questionKey": "cTv2xSTWJNRJ",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "In some 2026 benchmarks where AI agents built large programs from exact specifications, how much time did the longest individual run take?",
+  "inferredObjective": "The player knows the order of magnitude of the run time behind the headline results for long autonomous builds, and so knows that one afternoon is not a comparable budget.",
+  "givenInformation": [
+    "The benchmarks are from 2026.",
+    "The best AI agents built large programs from precise specifications.",
+    "The manager wants the same result from one attempt in one afternoon.",
+    "The player compares the plan with the time that the benchmarks allowed."
+  ],
+  "explanationOnly": [
+    "The names of the benchmarks and of the agents",
+    "The token budget or the cost of the longest attempt",
+    "The size of the program that the longest attempt built",
+    "How many attempts succeeded"
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "Published long autonomous builds in 2026 ran for days to weeks, and the largest programs used very large token budgets. The longest attempt is the extreme of that range, so weeks fits better than two days. Three hours fits inside an afternoon and gives no contrast with the plan, and six months is too long for a benchmark run.",
+  "confidence": 0.55,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    {
+      "text": "The benchmarks are ones that let a single attempt run for weeks, and not ones with a limit of hours or a few days.",
+      "kind": "missing",
+      "changesAnswer": true,
+      "resolvedBy": "The name of the benchmark or benchmarks, or the time or token limit that they set"
+    },
+    {
+      "text": "The time is elapsed clock time of the agent, and not the estimated time that a human needs for the same work.",
+      "kind": "missing",
+      "changesAnswer": true,
+      "resolvedBy": "The words 'elapsed time of the agent run' in the question"
+    },
+    {
+      "text": "One attempt is one continuous run of an agent on one program.",
+      "kind": "prior-knowledge",
+      "changesAnswer": false,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The benchmark time is much longer than one afternoon.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The question asks for the size of the task in human working time, which is how many reports on AI agents state task length.",
+      "answer": "C",
+      "removedByText": false,
+      "resolvedBy": "A statement that the time is the elapsed clock time of the agent"
+    },
+    {
+      "reading": "The question asks for the time limit that the benchmarks allowed, and not for the time that an attempt used.",
+      "answer": "A",
+      "removedByText": true,
+      "resolvedBy": "The question says 'take', which is the time used"
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "The largest programs need a very large number of agent steps, builds and test runs. Public long-running agent projects in 2026 ran for one or more weeks, so the longest benchmark attempt reaches weeks.",
+      "assumptions": [
+        "The benchmarks set a budget large enough for weeks of run time",
+        "The time is elapsed clock time"
+      ],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It agrees with the known scale of long autonomous builds, and it makes the afternoon plan clearly too small. The text does not name the benchmark, so this depends on outside knowledge.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "Many agent benchmarks stop a run after a few hours, and an agent writes code quickly.",
+      "assumptions": [
+        "The benchmarks used a usual limit of a few hours"
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Large programs need far more build and test cycles than three hours allows, and known long autonomous builds ran for days or longer.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "A large program takes a human team months, so the longest attempt also took months.",
+      "assumptions": [
+        "Agent run time is similar to human project time"
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "A benchmark that reports 2026 results for current models cannot wait six months for one run, and agents write code much faster than a human team.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "Reports of agents that work alone for one or two days are common, and two days is already far more than one afternoon.",
+      "assumptions": [
+        "The benchmarks limited a run to a few days"
+      ],
+      "contradictsScenario": false,
+      "standing": "edge-case",
+      "reason": "It is correct only if the unnamed benchmarks had a budget of days. The known extreme for large builds is longer than that.",
+      "resolvedBy": "The name of the benchmark or its run limit"
+    }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [
+    {
+      "word": "longest",
+      "decidedBy": "The elapsed time of each single attempt in the benchmarks",
+      "isStated": false,
+      "changesAnswer": true,
+      "resolvedBy": "The benchmark that is meant, and a statement that the time is elapsed clock time of the agent"
+    }
+  ],
+  "secondReadWords": [
+    "the time that the benchmarks allowed",
+    "these benchmarks"
+  ],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "setup",
+      "category": "sufficient-information",
+      "severity": "major",
+      "explanation": "The setup says only 'In 2026 benchmarks'. Several benchmarks and public long builds from 2026 exist, with run times from hours to weeks. A player who knows one with a limit of days picks 'About two days', and the text gives nothing that shows which benchmark is meant.",
+      "recommendation": "Name or describe the benchmark in the setup, for example its task type and the size of its largest program."
+    },
+    {
+      "part": "question",
+      "category": "sufficient-information",
+      "severity": "major",
+      "explanation": "'How long did the longest single attempt take' does not say what time is measured. Reports on AI agents often state task length as human working time, and that reading leads to months.",
+      "recommendation": "Say that the time is the elapsed clock time of the agent run."
+    },
+    {
+      "part": "question",
+      "category": "practical-relevance",
+      "severity": "minor",
+      "explanation": "The setup gives a real decision, one attempt in one afternoon, but the question asks only for a number to recall. Two days, three weeks and six months all lead to the same decision: the afternoon is too short.",
+      "recommendation": "Ask what the benchmark run time means for the manager's plan, and move the exact duration to the explanation."
+    },
+    {
+      "part": "setup",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "The setup speaks of 'the time that the benchmarks allowed', which is a limit, and the question asks how long an attempt 'took', which is the time used. The player reads both again to see which one is asked.",
+      "recommendation": "Use one of the two in both places, for example 'the time that the attempts took'."
+    }
+  ],
+  "verdict": "reword"
+}

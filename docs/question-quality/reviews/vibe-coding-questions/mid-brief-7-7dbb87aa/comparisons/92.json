@@ -1,0 +1,13 @@
+{
+  "questionKey": "ljgqOhs2EX3t",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "Both objectives ask the player to choose an independent check of output and privacy, because tests, users and crash records do not show those faults. The player picks a step before a release, so practical-application fits.",
+  "flags": [
+    {
+      "kind": "no-knowledge",
+      "explanation": "The setup already covers the other signals: \"92 of 100 points for ease of use\" rules out B and \"It never crashed\" weakens C. The words \"patient data\" point to \"its privacy\" in D, and D is the only answer that names an independent check. General reasoning gives the key.",
+      "suggestedFix": "Replace answer B with a check that also seems to cover the open risk, for example more automated tests that the same AI tool writes, so that the player must know why that check misses silent faults."
+    }
+  ]
+}

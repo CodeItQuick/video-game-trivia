@@ -1,0 +1,135 @@
+{
+  "questionKey": "qzNRWrMk0zJj",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A beginner read an AI-written function and claims to understand it. Which thing that I ask the beginner to do gives the best evidence that the claim is true?",
+  "inferredObjective": "The player knows that a prediction of the behavior of code is better evidence of understanding than a self-report or a restatement of the function name.",
+  "givenInformation": [
+    "An AI tool wrote the function, and the beginner did not.",
+    "The function is called sortByPrice.",
+    "The beginner read the function and says that they understand how it works.",
+    "Beginners understood such code in only about a third of the cases."
+  ],
+  "explanationOnly": [
+    "The 2025 study and its result of about a third. It explains why the claim needs a check, but it does not separate the four answers."
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "To say what the function returns for a new input, the beginner must trace the code. The name sortByPrice already gives the purpose, so answer A needs no understanding. Answers C and D collect only the beginner's own opinion, which is the thing in doubt.",
+  "confidence": 0.95,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    {
+      "text": "The name sortByPrice tells the purpose of the function, so a one-sentence purpose does not prove that the beginner understands the code.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "A self-report of confidence or familiarity is weak evidence of understanding.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The beginner answers from the code and does not run the function or ask the AI tool.",
+      "kind": "prior-knowledge",
+      "changesAnswer": false,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The new input shows something that the name does not give, such as the sort direction or the handling of equal or absent prices.",
+      "kind": "missing",
+      "changesAnswer": false,
+      "resolvedBy": "A description of the new input, for example a list in which two items have the same price."
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "Understanding means that the beginner knows the purpose of the function, not how it works.",
+      "answer": "A",
+      "removedByText": true,
+      "resolvedBy": "The beginner says \"I understand how this code works\", and the function name already gives the purpose."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "A summary in plain words is a known check of code comprehension. A person who sees only single lines cannot give the purpose of the whole.",
+      "assumptions": [
+        "The purpose is not visible without reading the code."
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The name sortByPrice gives the purpose, so a beginner who understands nothing in the body can still answer correctly.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "A prediction for an input that the beginner did not see needs a trace of the code, and the result can be compared with the real output.",
+      "assumptions": [
+        "The beginner predicts the result and does not run the code."
+      ],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It is the only request whose result can be right or wrong and that depends on the body of the function.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "A question about confidence can make the beginner think again and admit a gap.",
+      "assumptions": [
+        "The beginner judges their own understanding accurately."
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The beginner already claims to understand, and the study result shows that understanding of such code is often absent. A second self-report adds no evidence.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "The unfamiliar parts show where the beginner probably has gaps, so the answer directs the next explanation.",
+      "assumptions": [
+        "Familiar syntax means that the beginner understands what the parts do together."
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "A person can recognize a loop or a comparison and still not know what the function does with them. Familiarity is also a self-report.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [
+    {
+      "word": "best",
+      "decidedBy": "The strength of the evidence that the beginner understands how the function works. The question states this with \"shows best if this beginner understands the function\".",
+      "isStated": true,
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "answers",
+      "category": "distractor-quality",
+      "severity": "major",
+      "explanation": "Only answer A is a wrong answer that a person with some knowledge can pick. Answer C (\"how sure they are\") asks again for the self-report that the setup already puts in doubt. Answer D (\"which parts of the function look familiar\") is also a self-report and visibly does not check understanding.",
+      "recommendation": "Replace answer C or answer D with a request that produces something to check but that does not need understanding of the behavior, for example to read the code aloud line by line."
+    },
+    {
+      "part": "answer B",
+      "category": "sufficient-information",
+      "severity": "minor",
+      "explanation": "\"A new input\" can be an ordinary list. The name sortByPrice then lets the beginner guess most of the result, which is the same weakness that makes answer A wrong. Answer B stays the best answer, because the sort direction and the special cases still need the code.",
+      "recommendation": "Name an input that the function name does not settle, for example a list with two equal prices."
+    },
+    {
+      "part": "setup",
+      "category": "brevity",
+      "severity": "minor",
+      "explanation": "The sentence \"In a 2025 study, beginners understood such code in only about a third of the cases\" does not help to separate the answers. The question already asks for a check of the claim.",
+      "recommendation": "Move the sentence about the study to the explanation."
+    }
+  ],
+  "verdict": "reword"
+}

@@ -1,0 +1,120 @@
+{
+  "questionKey": "JdglrxN2nW4o",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "As a 7B code model asks more clarifying questions, how does its accuracy change: steadily, down and then up, with smaller and smaller gains, or not at all?",
+  "inferredObjective": "The player knows that more clarifying questions give diminishing gains, so a much larger question budget is probably not worth its cost.",
+  "givenInformation": [
+    "The model is a 7B code model",
+    "The plan raises the budget from three to ten questions for each task"
+  ],
+  "explanationOnly": [],
+  "selectedAnswer": "C",
+  "selectedReason": "The first questions settle the most important unknowns, and later ones add little. A logarithmic curve shows such diminishing gains.",
+  "confidence": 0.8,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    {
+      "text": "The measured curve rises quickly and then levels off",
+      "kind": "missing",
+      "changesAnswer": true,
+      "resolvedBy": "The source of the measurement, or some accuracy values at different rates"
+    },
+    {
+      "text": "Clarification rate grows with the number of questions for each task",
+      "kind": "missing",
+      "changesAnswer": true,
+      "resolvedBy": "A definition of clarification rate"
+    },
+    {
+      "text": "The most useful questions come first",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "Clarification rate is the share of tasks in which the model asks at all, and not the number of questions for each task",
+      "answer": "A",
+      "removedByText": false,
+      "resolvedBy": "Define clarification rate in the setup"
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "If the rate is the share of tasks with a question, each further task adds a similar gain.",
+      "assumptions": [
+        "The rate counts tasks"
+      ],
+      "contradictsScenario": false,
+      "standing": "edge-case",
+      "reason": "It needs a definition of the rate that does not match the budget in the setup.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "A few poor questions can confuse a small model before enough answers help it.",
+      "assumptions": [
+        "Early questions do harm"
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "No usual mechanism makes the first questions harmful and the later ones useful.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "Each further question settles less than the one before it.",
+      "assumptions": [
+        "Useful questions come first"
+      ],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It is the usual pattern of diminishing returns and it bears on the plan to go from three to ten.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "A small model can be unable to use the answers that it gets.",
+      "assumptions": [
+        "The model ignores clarifications"
+      ],
+      "contradictsScenario": false,
+      "standing": "edge-case",
+      "reason": "The setup does not suggest that the model fails to use answers.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [],
+  "secondReadWords": [
+    "accuracy against clarification rate",
+    "Log-shaped curve"
+  ],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "question",
+      "category": "sufficient-information",
+      "severity": "major",
+      "explanation": "\"What shape did accuracy ... take\" refers to a measurement that the text never introduces. A player cannot know which model behavior was measured and must assume diminishing gains.",
+      "recommendation": "Say in the setup that accuracy was measured at several question counts, and give the gain of the first few questions."
+    },
+    {
+      "part": "question",
+      "category": "comprehension",
+      "severity": "major",
+      "explanation": "\"clarification rate\" is not defined, and the setup speaks of a \"question budget\" for each task. The rate can also be the share of tasks with a question, which changes the expected shape.",
+      "recommendation": "Use one term, for example \"the number of questions per task\", in the setup and in the question."
+    },
+    {
+      "part": "question",
+      "category": "practical-relevance",
+      "severity": "minor",
+      "explanation": "The setup holds a decision, a budget of three or ten, but the question asks only for the name of a curve.",
+      "recommendation": "Ask what gain to expect from questions four to ten."
+    }
+  ],
+  "verdict": "reword"
+}

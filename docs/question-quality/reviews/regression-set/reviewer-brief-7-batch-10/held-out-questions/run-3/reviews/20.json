@@ -1,0 +1,36 @@
+{
+  "questionKey": "HvDlLKrCqvnl",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "People check test assertions that a model wrote, and their confidence never varies. For which kind of assertion do they give the wrong verdict most often?",
+  "inferredObjective": "The player knows that reviewers miss wrong generated assertions more often than they reject right ones, and that confidence gives no warning.",
+  "givenInformation": ["The team reviews assertions that an LLM generated.", "Reviewers feel equally sure about every verdict."],
+  "explanationOnly": [],
+  "selectedAnswer": "A",
+  "selectedReason": "A generated assertion looks plausible, and people tend to accept plausible output. This tendency gives correct verdicts on correct assertions and wrong verdicts on incorrect ones.",
+  "confidence": 0.88,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    { "text": "Reviewers lean toward acceptance of generated output.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The accuracy of these reviewers was measured, and it follows the pattern that studies report.", "kind": "missing", "changesAnswer": true, "resolvedBy": "A statement that the question asks about a study result, or data on the wrong verdicts of this team" }
+  ],
+  "otherReadings": [
+    { "reading": "The reviewers of this team are suspicious of LLM output and reject good assertions too often.", "answer": "D", "removedByText": false, "resolvedBy": "A fact that the reviewers accept most assertions, or a reference to measured results" }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "A wrong expected value reads like a right one, so the reviewer approves it unless he works out the result himself.", "assumptions": ["Reviewers lean toward acceptance."], "contradictsScenario": false, "standing": "defensible", "reason": "Bias toward acceptance of plausible output is well known, and equal confidence means that nothing warns the reviewer.", "resolvedBy": "" },
+    { "answer": "B", "argument": "A short assertion gives little context, so the reviewer passes over it.", "assumptions": ["Length drives the errors."], "contradictsScenario": false, "standing": "edge-case", "reason": "Short assertions are usually easier to check. Length matters only when the meaning depends on hidden context.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Type assertions look safe, so people skip them.", "assumptions": ["The code uses a typed language and the term means type checks."], "contradictsScenario": false, "standing": "wrong", "reason": "A type is easier to confirm than a computed value, and the setup mentions no types.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Developers distrust generated tests, so they flag assertions that are right.", "assumptions": ["The team is more skeptical than usual."], "contradictsScenario": false, "standing": "edge-case", "reason": "It needs unusual distrust, which the scenario does not describe. The common failure is approval of plausible text.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [
+    { "word": "least accurate", "decidedBy": "The share of wrong verdicts for each kind of assertion, which the text leaves to the player", "isStated": false, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": ["Typed assertions", "Where"],
+  "answerShownByForm": "",
+  "findings": [
+    { "part": "question", "category": "sufficient-information", "severity": "major", "explanation": "\"Where are reviewers least accurate?\" gives no source and no data on the verdicts. The setup reports only confidence. A team that distrusts LLM output can be least accurate on correct assertions, so the player must guess the direction of the errors.", "recommendation": "Add one fact about behavior, such as that the reviewers approve nearly every assertion that looks plausible, or say that the question asks what a study of such reviews measured." },
+    { "part": "answer C", "category": "comprehension", "severity": "major", "explanation": "\"Typed assertions\" is not defined. It can mean assertions about types, assertions in a typed language, or assertions that a person typed.", "recommendation": "Write \"Assertions that check a type\"." }
+  ],
+  "verdict": "reword"
+}

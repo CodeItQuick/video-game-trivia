@@ -1,0 +1,119 @@
+{
+  "questionKey": "Q1B5fNe7Zpp/",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A team finds that speed is the most common reason for vibe coding across 500 public posts from people of mixed experience. A colleague wants to use that result to sell a course to beginners. The question asks for the biggest flaw in that step.",
+  "inferredObjective": "The player can see that a result for a mixed group does not automatically hold for one subgroup, here beginner programmers.",
+  "givenInformation": [
+    "The team read 500 public posts about vibe coding.",
+    "The authors of the posts have all levels of experience.",
+    "Speed is the most common reason across the posts.",
+    "The colleague wants to use speed to advertise a course.",
+    "The course is for beginner programmers."
+  ],
+  "explanationOnly": [
+    "The exact number of posts, which only serves answer B."
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "The result is for all experience levels together, and the audience of the course is beginners only. The most common reason of the whole group can differ from the most common reason of the beginners, so the plan has no evidence for its own audience.",
+  "confidence": 0.93,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    {
+      "text": "The result covers all experience levels together, and not the beginners apart.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The reasons of beginners can differ from the reasons of experienced developers.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "A sample of 500 posts is large enough to show which reason is the most common.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The main weakness is in the source of the data: public posts are self-reported and self-selected, so the stated reason is not reliable.",
+      "answer": "D",
+      "removedByText": true,
+      "resolvedBy": "The setup contrasts people at all levels of experience with a course for beginners, and the question asks about the plan, not about the posts in general."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "The finding mixes all experience levels. The course is for beginners. Nothing in the finding says what beginners give as their reason, so the advertisement rests on evidence about a different group.",
+      "assumptions": [
+        "The result is not split by experience level.",
+        "Beginners can have other reasons than experienced people."
+      ],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "The setup gives one result for the mixed group and a plan for one subgroup. This gap applies directly to the plan and stays even when the posts are honest and numerous.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "Public posts about vibe coding number far more than 500, so a small sample can put the wrong reason first.",
+      "assumptions": [
+        "The lead of speed over the second reason is very small."
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "A sample of 500 is normally enough to find the most common reason in a group. More posts from the same mix also leave the beginners unseparated.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "People who cannot write code get the largest gain in speed, so speed can appeal to them and not to people who learn to program.",
+      "assumptions": [
+        "Experienced developers do not care about speed."
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The posts come from people at all levels of experience and speed is their most common reason. Experienced developers also use these tools for speed.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "Public posts are self-reported. People can write what looks good to others, so the stated reason can differ from the real one.",
+      "assumptions": [
+        "Most authors hide or misstate their reason."
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Self-report bias is a real limit, but the answer states as a general fact that people do not give a true reason, and nothing supports that. It also does not touch the gap between the mixed group and the beginners.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [
+    {
+      "word": "main",
+      "decidedBy": "Which weakness most directly breaks the step from the result to an advertisement for beginners. The setup shows it through the contrast between all levels of experience and beginner programmers.",
+      "isStated": true,
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "secondReadWords": [
+    "the reason of the beginners"
+  ],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "answer A",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "The words \"do not show the reason of the beginners\" are awkward and slightly too strong. The setup says that the posts come from people at all levels, so beginners are among the authors. The weakness is that the result does not separate them, not that the posts contain nothing from them.",
+      "recommendation": "Say that the result does not show the beginners apart from the other people."
+    }
+  ],
+  "verdict": "keep"
+}

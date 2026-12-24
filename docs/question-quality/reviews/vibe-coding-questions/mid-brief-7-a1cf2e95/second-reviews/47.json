@@ -1,0 +1,124 @@
+{
+  "questionKey": "/x30UiTi/lXl",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "You write an introduction to vibe coding for beginners who can already write small programs. Which opening line names the reason that most such beginners gave, in a 2026 survey, for the use of vibe coding?",
+  "inferredObjective": "The player knows the main motive of beginner programmers for vibe coding, and does not assume that it is speed, income or the wish to avoid code.",
+  "givenInformation": [
+    "The text is an introduction to vibe coding.",
+    "The readers are beginner programmers who can already write small programs.",
+    "The first line must match the reason that brings most of them to vibe coding.",
+    "The readers are like the beginners in a 2026 survey."
+  ],
+  "explanationOnly": [
+    "The name of the survey, its sample and its percentages.",
+    "The reasons that experienced developers gave, as a contrast."
+  ],
+  "selectedAnswer": "D",
+  "selectedReason": "Beginners who already write small programs are in a phase of learning, so learning and experiments are a plausible main motive. Speed matters more to people who already have projects to deliver. The ability to write small programs makes the no-code motive weaker, and income is usually a motive of a minority. This is an inference about beginners and not a recalled survey result.",
+  "confidence": 0.55,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    {
+      "text": "The beginners in the survey named learning and experiments more often than speed.",
+      "kind": "missing",
+      "changesAnswer": true,
+      "resolvedBy": "The survey result, or a fact in the setup about what these beginners want from vibe coding, such as practice on projects with no deadline."
+    },
+    {
+      "text": "The readers can already write small programs, so the removal of code is not their main need.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "Beginner programmers usually have few projects to deliver, so time saved is less important to them than to professionals.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The question asks which line attracts the most readers as marketing copy, whatever their stated reason is.",
+      "answer": "B",
+      "removedByText": true,
+      "resolvedBy": "The setup says that the first line must match the reason that brings most of them to vibe coding."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "Vibe coding lets one person build and sell a product, and stories of solo founders attract many newcomers.",
+      "assumptions": ["Most beginners come to vibe coding to earn money."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "The setup gives no commercial aim, and a sale needs skills that a person who writes only small programs usually does not have yet. Income is a narrower motive than learning or speed.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "The best-known promise of vibe coding is that you describe the app and the model writes the code. A beginner cannot yet write a full app, so this promise removes the largest barrier.",
+      "assumptions": ["Beginners who write small programs still want to avoid code."],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The readers are programmers who can already write small programs. The motive to avoid code fits people who do not program better than it fits them.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "Speed is the benefit that users of AI coding tools name most often. A beginner is slow, so the time saved is large, and a survey of beginners can show the same first reason.",
+      "assumptions": ["The survey found speed as the most common reason of beginners also."],
+      "contradictsScenario": false,
+      "standing": "edge-case",
+      "reason": "Nothing in the setup suggests projects with a time limit, and beginners usually have a learning aim. But the text has no fact that excludes speed as the first reason.",
+      "resolvedBy": "The survey result, or a fact in the setup about the time pressure or the aim of these beginners."
+    },
+    {
+      "answer": "D",
+      "argument": "People who recently started to program want to understand software and to try ideas. Vibe coding gives fast feedback on an idea, so it is a means to learn and to experiment.",
+      "assumptions": ["The learning aim of beginners is also their reason for vibe coding."],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It fits beginners who already write small programs better than the other three lines. The fit depends on what is usual for beginners, because the text does not give the survey result.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [
+    {
+      "word": "best",
+      "decidedBy": "The match between the first line and the reason that brings most of the beginners to vibe coding.",
+      "isStated": true,
+      "changesAnswer": false,
+      "resolvedBy": ""
+    },
+    {
+      "word": "most",
+      "decidedBy": "The share of beginners in the 2026 survey who gave each reason. The text names the survey but not the result.",
+      "isStated": false,
+      "changesAnswer": true,
+      "resolvedBy": "The survey result, or a fact in the setup that shows what these beginners want."
+    }
+  ],
+  "secondReadWords": [
+    "if they are like the beginners in a 2026 survey"
+  ],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "question",
+      "category": "sufficient-information",
+      "severity": "major",
+      "explanation": "The answer depends on the result of \"a 2026 survey\" that the text does not identify or describe. A player who knows software work can defend speed (C) or learning (D) as the main reason of beginners, and no fact in the setup decides between them. The player must guess the survey result.",
+      "recommendation": "Add one fact to the setup that separates learning from speed, for example that the readers work on practice projects with no deadline."
+    },
+    {
+      "part": "question",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "The condition \"if they are like the beginners in a 2026 survey\" comes after the question and points to an unknown source. The player reads it twice to see that it asks for a survey result and not for a judgment about the first line.",
+      "recommendation": "Move the condition to the setup and say what the survey asked, for example why beginners use vibe coding."
+    }
+  ],
+  "verdict": "reword"
+}
