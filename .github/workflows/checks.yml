@@ -5,7 +5,7 @@ name: Checks
 # update, a GitHub Actions update and the pull request of a person wait for a person.
 #
 # Each check is a job of its own, so the pull request shows it by name, and one
-# failure does not hide the others. The `&` names in the first job are reused below.
+# failure does not hide the others. The `&` names in the first two jobs are reused below.
 on:
   pull_request:
     branches: [main]
@@ -22,10 +22,12 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
-      - &checkout
-        uses: actions/checkout@v7
+      # The build compares the questions with `main`. The checkout is the merge of the pull
+      # request, so its first parent is `main`, and two commits are sufficient. QUIZ-1240.
+      - uses: actions/checkout@v7
         with:
           persist-credentials: false
+          fetch-depth: 2
       - &node
         uses: actions/setup-node@v7
         with:
@@ -35,12 +37,17 @@ jobs:
         run: for dir in . domain server frontend; do (cd "$dir" && npm ci) || exit 1; done
       - run: npm run build
         working-directory: domain
+        env:
+          QUESTIONS_BASE: HEAD^1
 
   build-frontend:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
-      - *checkout
+      - &checkout
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
       - *node
       - *install
       - run: npm run build
