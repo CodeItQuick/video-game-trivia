@@ -17,7 +17,7 @@ const { createTopicPasses, TOPIC_PASS_MARK } = require('./topic-pass');
 const { groupAttempts, quizSummary } = require('./quiz-attempts');
 const { checkSchema } = require('./schema-check');
 const { createUsers } = require('./users');
-const { createAnswerHistory } = require('./answer-history');
+const { createAnswerHistory, activeMsOf } = require('./answer-history');
 const { createLearnerStore } = require('./learner-store');
 const { claimOf } = require('./question-catalog');
 const { registerLearningRoutes } = require('./learning-routes');
@@ -312,10 +312,26 @@ async function recordAnswered(session) {
 const SURVEY_TYPES = new Set(['mbti', 'work-style', 'leadership']);
 
 /**
+QUIZ-1244. Remembers that the player saw the question on the table, so a
+question with no answer counts as abandoned. A write that fails is logged and
+the quiz goes on.
+*/
+async function recordDisplay(sessionId, session) {
+    const question = session.game.getCurrentQuestion();
+    const questionerType = sourceTypeFor(session);
+    if (!question || !session.playerId || session.winner || SURVEY_TYPES.has(questionerType)) {return;}
+    try {
+        await answerHistory.display(session.playerId, { sessionId, questionerType, questionKey: questionKey(question) });
+    } catch (error) {
+        fastify.log.error(`[history] the display was not kept: ${error.message}`);
+    }
+}
+
+/**
 QUIZ-1170. Keeps the answer just given, with the texts the player saw. A write
 that fails is logged and the quiz goes on.
 */
-async function recordHistory(sessionId, session, answerIndex, isCorrect) {
+async function recordHistory(sessionId, session, { answerIndex, isCorrect, activeMs }) {
     const question = session.game.getCurrentQuestion();
     const questionerType = sourceTypeFor(session);
     if (!question || !session.playerId || SURVEY_TYPES.has(questionerType)) {return;}
@@ -334,7 +350,9 @@ async function recordHistory(sessionId, session, answerIndex, isCorrect) {
         chosenAnswer: answers[answerIndex],
         correctAnswer: answers[correctAnswerIndex] ?? '',
         isCorrect,
-        source: 'quiz'
+        source: 'quiz',
+        answerOrder: answers,
+        activeMs
     };
     try {
         await answerHistory.record(session.playerId, event);
@@ -1163,7 +1181,7 @@ fastify.get('/api/ask-question', async function (request, reply) {
         question.setup = session.game.getCurrentQuestionSetup() || '';
     }
     const currentPlayer = session.game.currentPlayer();
-    await persist(request.query.session_id, session);
+    await Promise.all([persist(request.query.session_id, session), recordDisplay(request.query.session_id, session)]);
     const askedQuestion = {
         ...question,
         currentPlayer: currentPlayer?.name,
@@ -1196,7 +1214,7 @@ fastify.get('/api/answer-question', async function (request, reply) {
     if (!session.winner) {
         const result = session.game.answerQuestion(answerIndex);
         await recordOutcome(session, result.isCorrect);
-        await recordHistory(request.query.session_id, session, answerIndex, result.isCorrect);
+        await recordHistory(request.query.session_id, session, { answerIndex, isCorrect: result.isCorrect, activeMs: activeMsOf(request.query.active_ms) });
         // QUIZ-1178. Names the question, so the player can report it.
         const answeredQuestion = session.game.getCurrentQuestion();
         const reportName = answeredQuestion ? { questionerType: sourceTypeFor(session), questionKey: questionKey(answeredQuestion) } : {};

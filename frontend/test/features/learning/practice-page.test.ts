@@ -15,6 +15,7 @@ QUIZ-1173, QUIZ-1180 and QUIZ-1183. One session, one question at a time.
 */
 afterEach(() => {
   vi.unstubAllGlobals();
+  vi.useRealTimers();
   document.body.replaceChildren();
 });
 
@@ -44,13 +45,15 @@ describe('PracticePage', () => {
     expect(answers).toEqual(['Answer A', 'Answer B', 'Answer C', 'Answer D']);
   });
 
-  it('sends the place of the chosen answer', async () => {
+  it('sends the place of the chosen answer, and the time on the screen', async () => {
+    vi.useFakeTimers({ toFake: ['performance'], now: 0 });
     stubApi({ [SESSION]: { body: asking('Q1', 0) }, [`POST ${ANSWERS}`]: { body: reply(true) } });
     const wrapper = await mountPage();
+    vi.advanceTimersByTime(1500);
     await chooseAnswer(wrapper, 1);
 
     const bodies = bodiesTo(ANSWERS);
-    expect(bodies).toEqual([{ questionKey: 'key-Q1', answerIndex: 1 }]);
+    expect(bodies).toEqual([{ questionKey: 'key-Q1', answerIndex: 1, activeMs: 1500 }]);
   });
 
   it.each([[true, 'Right'], [false, 'Wrong']])('says the result %s in a word, with the reason', async (isCorrect, verdict) => {

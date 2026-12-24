@@ -47,6 +47,38 @@ describe('GET /api/answer-question and the history', () => {
         expect(event.isCorrect).toBe(true);
     });
 
+    it('keeps the answers in the order they were shown, and the time on the screen', async () => {
+        const { start } = await sitQuestions(server.app, 'questioner_type=security&player_id=timed', 0);
+        const { question } = await getJson(server.app, `/api/ask-question?session_id=${start.sessionId}`);
+        await getJson(server.app, `/api/answer-question?session_id=${start.sessionId}&answer_idx=1&active_ms=1500`);
+
+        const [event] = await eventsFor('timed');
+        expect([event.answerOrder, event.activeMs]).toEqual([question.slice(1, 5), 1500]);
+    });
+
+    it('keeps no time when the browser sends none', async () => {
+        await sitQuestions(server.app, 'questioner_type=security&player_id=untimed', 1, 1);
+
+        const [event] = await eventsFor('untimed');
+        expect(event.activeMs).toBeNull();
+    });
+
+    it('records a question that was shown and not answered as abandoned', async () => {
+        const { start } = await sitQuestions(server.app, 'questioner_type=security&player_id=walker', 1, 1);
+        await getJson(server.app, `/api/ask-question?session_id=${start.sessionId}`);
+
+        const abandoned = await historyOfApp().abandonedFor('walker');
+        expect(abandoned.map(shown => [shown.sessionId, shown.questionerType])).toEqual([[start.sessionId, 'security']]);
+    });
+
+    it('records no display of a survey', async () => {
+        const { start } = await sitQuestions(server.app, 'questioner_type=leadership&player_id=surveyed', 0);
+        await getJson(server.app, `/api/ask-question?session_id=${start.sessionId}`);
+
+        const abandoned = await historyOfApp().abandonedFor('surveyed');
+        expect(abandoned).toEqual([]);
+    });
+
     it('adds no row when the same answer is sent twice', async () => {
         const { start } = await sitQuestions(server.app, 'questioner_type=security&player_id=double', 1, 1);
         await getJson(server.app, `/api/answer-question?session_id=${start.sessionId}&answer_idx=${RIGHT_ON_A_ZERO_DRAW}`);

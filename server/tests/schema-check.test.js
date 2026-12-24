@@ -61,7 +61,7 @@ describe('expectedColumns', () => {
         const sortedTables = tables.toSorted(byCodeUnit);
         expect(sortedTables).toEqual([
             'answer_event', 'answered_questions', 'branch_progress', 'learner_settings', 'lesson_progress', 'player_tier',
-            'practice_session', 'question_report', 'results', 'sessions', 'topic_pass', 'users'
+            'practice_session', 'question_display', 'question_report', 'results', 'sessions', 'topic_pass', 'users'
         ]);
     });
 });

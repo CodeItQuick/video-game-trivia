@@ -6,7 +6,10 @@ import { mockFetchHolding, mockFetchSequence } from '../../support/fetch-stubs';
 import { mountAndFlush } from '../../support/mounting';
 import { answerWithNoReview } from '../../fixtures/api.json';
 
-afterEach(() => vi.unstubAllGlobals());
+afterEach(() => {
+  vi.unstubAllGlobals();
+  vi.useRealTimers();
+});
 
 // Stub ButtonGroup so tests drive answer selection via emits,
 // without depending on ButtonGroup's internal DOM.
@@ -352,18 +355,20 @@ describe('GamePlay – answerQuestion fetch', () => {
     await flushPromises();
   });
   it('constructs the full answer-question URL correctly', async () => {
+    vi.useFakeTimers({ toFake: ['performance'], now: 0 });
     const askResponse = makeAskResponse();
     const answerResponse = makeAnswerResponse();
     mockFetchSequence(askResponse, answerResponse);
     const wrapper = mountGamePlay();
     await flushPromises();
+    vi.advanceTimersByTime(1500);
 
     await emitAnswer(wrapper, '2');
     await flushPromises();
 
     const fetchMock = vi.mocked(fetch);
 
-    const expectedUrl = `${HOST}/api/answer-question?answer_idx=2&session_id=${SESSION}`;
+    const expectedUrl = `${HOST}/api/answer-question?answer_idx=2&session_id=${SESSION}&active_ms=1500`;
 
     expect(fetchMock).toHaveBeenCalledWith(
 

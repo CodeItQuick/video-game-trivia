@@ -6,6 +6,7 @@ const { recommendedActivities, curriculumActivities, openLessonActivity, persona
 const { itemIdOf, timeOf } = require('./domain/dist/answer-history');
 const { trackById, roleTracks } = require('./domain/dist/role-track');
 const { allLessons } = require('./domain/dist/lessons/index');
+const { activeMsOf } = require('./answer-history');
 const { areaOf } = require('./domain/dist/lessons/lesson-view');
 const { readMinutes } = require('./domain/dist/lessons/lesson-text');
 const { ANSWER_SLOTS, RIGHT_SLOT, entryFor, questionsFor } = require('./question-catalog');
@@ -241,7 +242,7 @@ const sessionResults = (session, progress, { events, mistakes, askable, canAsk }
     };
 };
 
-const answerEvent = (session, item, slot) => {
+const answerEvent = (session, item, slot, activeMs) => {
     const { question, claimId, topic } = entryFor(item.questionerType, item.questionKey);
     return {
         sessionId: session.id,
@@ -254,7 +255,9 @@ const answerEvent = (session, item, slot) => {
         chosenAnswer: question.answer(slot),
         correctAnswer: question.answer(RIGHT_SLOT),
         isCorrect: slot === RIGHT_SLOT,
-        source: session.mode === 'review' ? 'review' : 'practice'
+        source: session.mode === 'review' ? 'review' : 'practice',
+        answerOrder: item.order.map(shown => question.answer(shown)),
+        activeMs
     };
 };
 
@@ -468,10 +471,18 @@ function registerLearningRoutes(fastify, { history, learner, lessonProgress, pla
         routes.get('/api/practice/:id', async (request, reply) => {
             const found = await requireSession(request, reply);
             if (!found) {return reply;}
-            const { session, learnerState } = found;
+            const { playerId, session, learnerState } = found;
             const progress = sessionProgress(session, learnerState);
             const { next } = progress;
             const entry = next && entryFor(next.questionerType, next.questionKey);
+            // QUIZ-1244. The question matters more than the count of its displays.
+            if (entry) {
+                try {
+                    await history.display(playerId, { sessionId: session.id, questionerType: next.questionerType, questionKey: next.questionKey });
+                } catch (error) {
+                    request.log.error(`[history] the display was not kept: ${error.message}`);
+                }
+            }
             return {
                 id: session.id,
                 mode: session.mode,
@@ -491,7 +502,7 @@ function registerLearningRoutes(fastify, { history, learner, lessonProgress, pla
             const found = await requireSession(request, reply);
             if (!found) {return reply;}
             const { playerId, session, learnerState } = found;
-            const { questionKey, answerIndex } = request.body ?? {};
+            const { questionKey, answerIndex, activeMs } = request.body ?? {};
             const item = session.items.find(candidate => candidate.questionKey === questionKey);
             const slot = Number.isSafeInteger(answerIndex) ? item?.order[answerIndex] : undefined;
             const progress = sessionProgress(session, learnerState);
@@ -500,7 +511,7 @@ function registerLearningRoutes(fastify, { history, learner, lessonProgress, pla
             if (slot === undefined || (!isAskable && !answered)) {return reply.code(400).send({ error: 'Unknown question or answer' });}
 
             // A repeated request answers with the answer that was kept.
-            const kept = answered ?? await history.record(playerId, answerEvent(session, item, slot));
+            const kept = answered ?? await history.record(playerId, answerEvent(session, item, slot, activeMsOf(activeMs)));
             const orders = new Map([[questionKey, item.order]]);
             const left = progress.left - (answered ? 0 : 1);
             return { isCorrect: kept.isCorrect, review: reviewOf(kept, shownAnswers(kept, orders)), answered: progress.total - left, total: progress.total, finished: left === 0 };

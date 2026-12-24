@@ -53,7 +53,11 @@ const EXPECTED = {
         '015_answer_event.sql': [
             'id', 'player_id', 'session_id', 'questioner_type', 'question_key', 'claim_id', 'topic', 'question_text',
             'setup', 'chosen_answer', 'correct_answer', 'is_correct', 'source', 'answered_at'
-        ]
+        ],
+        '021_answer_order_and_time.sql': ['answer_order', 'active_ms']
+    },
+    question_display: {
+        '021_answer_order_and_time.sql': ['player_id', 'session_id', 'questioner_type', 'question_key', 'displayed_at']
     },
     practice_session: {
         '016_practice_session.sql': ['session_id', 'player_id', 'mode', 'items', 'created_at']

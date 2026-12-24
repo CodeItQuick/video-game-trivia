@@ -2,6 +2,7 @@
 import { ref, computed } from 'vue';
 import ButtonGroup from '../../components/ButtonGroup.vue';
 import QuestionReport from '../../components/QuestionReport.vue';
+import { useActiveTime } from '../../active-time';
 import type { QuestionReviewData } from '../../components/question-review-types';
 import { quizDefinitionFor } from '../../quiz-registry/quiz-registry';
 
@@ -38,6 +39,7 @@ const answering = ref(false);
 // It stays on its question while the player writes.
 const lastAnswered = ref<QuestionReviewData>();
 const isWritingFeedback = ref(false);
+const activeTime = useActiveTime();
 const questionError = ref<string>();
 const actionError = ref<string>();
 
@@ -52,6 +54,7 @@ const askQuestion = async () => {
     }
     const askQuestionResponse = await response.json();
     console.log(askQuestionResponse);
+    activeTime.restart();
     currentCategory.value = askQuestionResponse?.category || '';
     currentQuestion.value = askQuestionResponse?.question || '';
     currentSetup.value = askQuestionResponse?.setup || '';
@@ -67,7 +70,7 @@ const answerQuestion = async (answerIndex: number) => {
   answering.value = true;
   actionError.value = undefined;
   try {
-    const answerQuestionUrl = `${properties.hostAddress}/api/answer-question?answer_idx=${answerIndex}&session_id=${properties.sessionId}`;
+    const answerQuestionUrl = `${properties.hostAddress}/api/answer-question?answer_idx=${answerIndex}&session_id=${properties.sessionId}&active_ms=${activeTime.elapsed()}`;
     const response = await fetch(answerQuestionUrl);
     if (!response.ok) {
       const serverError = `Server error: ${response.status}`;
