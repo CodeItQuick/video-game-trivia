@@ -1,0 +1,100 @@
+{
+  "questionKey": "4cSoFUIhTDnC",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "A scientist who uses an AI tool to write analysis scripts, set beside a 2025 survey of 527 researchers.",
+      "inEvidence": "\"527 accounts from a 2025 survey of researchers who write code\", about people who code with AI.",
+      "standing": "match",
+      "explanation": "The scientist is one example of the \"researchers who write code\" that the survey studied. The setup names the same survey and the same number of people.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "The scientist checked a script that an AI tool wrote, and says \"I am sure that it is correct\".",
+      "inEvidence": "People who code with AI check its output mostly by running it, and \"confidence in the check tracks confidence in the tool and in oneself, not the strategy used\".",
+      "standing": "match",
+      "explanation": "The check of AI output is the situation that was studied. The scientist's confidence does not point to a stronger check, because the claim says that confidence does not track the strategy used.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "Which check the scientist most likely did.",
+      "inEvidence": "The checks that people use on AI output: they mostly run it, and \"automated tests and review by another person are rare\".",
+      "standing": "match",
+      "explanation": "The question and the claim are both about the type of check that people do. The question does not say that the check is effective or that the script is correct.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Running the script is more likely than automated tests, review by a colleague or a comparison with a second AI tool.",
+      "inEvidence": "People \"mostly check its output by running it\", and automated tests and review by another person \"are rare\".",
+      "standing": "match",
+      "explanation": "The order is the same. The claim does not name a comparison with a second AI tool, but \"mostly\" puts running the code first, so the evidence does not support that wrong answer.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The setup names the year, the number of people and the group: \"In a 2025 survey, 527 researchers described how they check such code\".",
+      "inEvidence": "A 2025 survey of researchers who write code, a 2025 grey literature review of skipped testing, and \"Tools of 2025, models not named\".",
+      "standing": "match",
+      "explanation": "The setup gives the main limits. The missing note that the models are not named does not change the answer or how a player uses it.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "\"Which check did the scientist most likely do, if the survey is a guide?\"",
+      "inEvidence": "Grade moderate, with the word \"mostly\" in the claim.",
+      "standing": "match",
+      "explanation": "\"Most likely\" and \"if the survey is a guide\" agree with a moderate grade and with \"mostly\".",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "observational",
+    "basis": "\"527 accounts from a 2025 survey of researchers who write code, with a 2025 grey literature review of skipped testing\""
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The question asks which check is most likely and states no cause.",
+      "inEvidence": "A survey and a grey literature review describe what people do.",
+      "severity": "none",
+      "explanation": "The question has no \"because\" and predicts no effect of a change. It does not say that the scientist's confidence comes from the check.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "One scientist \"most likely\" ran the script and looked at the result.",
+      "inEvidence": "A group result: people who code with AI \"mostly check its output by running it\".",
+      "severity": "none",
+      "explanation": "The question asks for the most likely check, and the correct answer is the check that the evidence makes most likely.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "\"Most likely\", with the condition \"if the survey is a guide\".",
+      "inEvidence": "\"Mostly\" for running the code, and \"rare\" for automated tests and review by another person.",
+      "severity": "none",
+      "explanation": "The question keeps the result as a likelihood and does not say that all researchers check code in this way.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The question describes no failure and asks for no reason for one.",
+      "inEvidence": "The claim reports how people check code, not why a system failed a task.",
+      "severity": "none",
+      "explanation": "The question uses no benchmark or corpus difference to explain one failure.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "One scientist with an AI tool that is not named, beside a survey of researchers.",
+      "inEvidence": "Researchers who write code, with \"Tools of 2025, models not named\".",
+      "severity": "none",
+      "explanation": "The case stays in the group that the survey studied. The question does not extend the result to professional developers or to all tools.",
+      "suggestedFix": ""
+    }
+  ]
+}

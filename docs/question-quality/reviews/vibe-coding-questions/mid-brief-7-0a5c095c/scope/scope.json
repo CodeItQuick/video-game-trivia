@@ -1,0 +1,27 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "mid.ts",
+  "withoutClaim": [],
+  "questions": [
+    {
+      "position": 40,
+      "questionKey": "0MOLyQghRJ+t",
+      "setup": "A beginner sends some code to an AI assistant with the words \"Fix this, please.\" Studies of students found that many debugging requests describe neither the problem nor the behavior that the student wants.",
+      "question": "Which new request gives the information that is absent?",
+      "correctAnswer": "It prints 9 in place of 10. Please fix this function.",
+      "wrongAnswers": [
+        "This is Python 3.12. Please fix this function.",
+        "I tried two changes already. Please fix this function.",
+        "Think about each step first. Please fix this function."
+      ],
+      "claims": [
+        {
+          "id": "vibe_coding-82",
+          "claim": "Novices who ask an AI for debugging help mostly send short requests with little context: many debugging queries gave no description of the problem or the intended behavior, and ChatGPT users wrote brief zero-shot prompts and rarely refined them",
+          "grade": "moderate",
+          "boundary": "More than 2,500 queries from 52 students to an LLM teaching assistant over a 2023 semester, GPT-3.5 era, and a 2025 lab study of 20 introductory students with ChatGPT. Students on course tasks, not builders of whole apps"
+        }
+      ]
+    }
+  ]
+}

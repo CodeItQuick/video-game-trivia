@@ -1,0 +1,48 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "mid.ts",
+  "results": [
+    {
+      "position": 52,
+      "questionKey": "w/SmqvvwHlSS",
+      "explanationKey": "u/N7pWI4q7m5",
+      "promptVersion": "explanation-brief-1",
+      "status": "revise",
+      "strongestDistractor": "b",
+      "failures": [
+        {
+          "check": "separates-inference",
+          "reason": "\"The chance is not zero either, because no short run was measured\" states a fact about the chance that the evidence does not give. A missing measurement shows only that the report cannot say that the chance is near zero. It does not show that the chance is above zero.",
+          "suggestedFix": "Change \"The chance is not zero either, because no short run was measured\" to \"The report does not show that the chance is almost zero either, because no short run was measured\"."
+        }
+      ]
+    },
+    {
+      "position": 59,
+      "questionKey": "hAqnpkxy41de",
+      "explanationKey": "/cxOibHuMaeH",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "e",
+      "failures": []
+    },
+    {
+      "position": 89,
+      "questionKey": "x8bhyFehfSSJ",
+      "explanationKey": "Xb1cIGOR3wZS",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "b",
+      "failures": []
+    },
+    {
+      "position": 92,
+      "questionKey": "BWRB4CFzbOCc",
+      "explanationKey": "YeQNBfeOCGwO",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "e",
+      "failures": []
+    }
+  ]
+}

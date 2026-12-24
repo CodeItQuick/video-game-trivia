@@ -1,0 +1,31 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "mid.ts",
+  "seed": "1798111001475",
+  "questions": [
+    {
+      "position": 40,
+      "questionKey": "0MOLyQghRJ+t",
+      "setup": "A beginner sends some code to an AI assistant with the words \"Fix this, please.\" Studies of students found that many debugging requests describe neither the problem nor the behavior that the student wants.",
+      "question": "Which new request gives the information that is absent?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "I tried two changes already. Please fix this function."
+        },
+        {
+          "label": "B",
+          "text": "It prints 9 in place of 10. Please fix this function."
+        },
+        {
+          "label": "C",
+          "text": "This is Python 3.12. Please fix this function."
+        },
+        {
+          "label": "D",
+          "text": "Think about each step first. Please fix this function."
+        }
+      ]
+    }
+  ]
+}

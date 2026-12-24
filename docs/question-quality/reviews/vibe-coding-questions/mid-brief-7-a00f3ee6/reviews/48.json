@@ -1,0 +1,107 @@
+{
+  "questionKey": "ZmUOhemv/xsw",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A 2026 study of 100 students tested if writing skill and computer science grades go together with how well a student vibe codes. The question asks which of the two scores had that relation: one, the other, both or neither.",
+  "inferredObjective": "The player knows that both the ability to write clearly and computer science knowledge relate to vibe coding performance, so that neither one replaces the other.",
+  "givenInformation": [
+    "A school has places for ten students in a vibe coding project.",
+    "The school has a writing score and computer science grades for each student.",
+    "A 2026 study of 100 students tested if such scores predict how well a student vibe codes."
+  ],
+  "explanationOnly": [
+    "The year of the study, 2026.",
+    "The sample size of 100 students.",
+    "The number of places, ten."
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "Vibe coding needs a clear description of the wanted program, which is a writing skill, and the ability to judge and correct the result, which computer science knowledge supports. I also recall a study of about 100 students that reported both computer science achievement and writing skill as predictors of vibe coding performance.",
+  "confidence": 0.85,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    {
+      "text": "The study measured writing skill and computer science achievement in a way that is similar to the two scores of the school.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "A clear prompt and the ability to judge the generated program both affect the result of vibe coding.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "\"Predicted\" means that each score, taken alone, had a relation with performance, and not that each score still added something after the other score was in the model.",
+      "kind": "missing",
+      "changesAnswer": true,
+      "resolvedBy": "A statement in the question that each score is taken alone, or that the two scores are in one model."
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "Which score still predicts performance after the study controls for the other score or for general ability?",
+      "answer": "B",
+      "removedByText": false,
+      "resolvedBy": "A statement of whether the study looked at each score alone or at both together."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "The input of vibe coding is natural language and the player does not write code, so the skill that matters is clear writing.",
+      "assumptions": ["Computer science knowledge gives no advantage when the model writes the code."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "A person who vibe codes must still break down the problem, find faults and ask for the correct repair, and computer science knowledge helps with each of these.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "Knowledge of programs decides if a person can specify, judge and repair the output, and models tolerate poor writing.",
+      "assumptions": ["Writing skill gives no information about performance, or its effect disappears after a control for the other score."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "The prompt is the only input, so clear writing also relates to the result. The answer becomes correct only if \"predicted\" means a unique contribution and writing has none.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "The work has two parts, a clear request and a judgment of the result. Writing skill supports the first and computer science knowledge supports the second.",
+      "assumptions": ["\"Predicted\" means that each score had a relation with performance."],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It agrees with how the work is done and with the reported result that I recall. No other answer accounts for both parts of the work.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "Vibe coding is a new skill, so school scores from before it do not show who is good at it, and only practice with the tool does.",
+      "assumptions": ["Old academic scores have no relation with a new skill.", "The sample is too small to show a relation."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Academic scores usually relate to performance on a related problem-solving task, and a sample of 100 is sufficient to show a moderate relation.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "question",
+      "category": "sufficient-information",
+      "severity": "major",
+      "explanation": "\"Which scores predicted performance\" does not say if each score is taken alone or if both are in one model. A player who knows statistics can read it as a unique contribution and then pick \"Only the computer science score\", because the two scores can overlap.",
+      "recommendation": "Add that each score is taken alone, or that the two scores are tested together, whichever the study did."
+    },
+    {
+      "part": "question",
+      "category": "practical-relevance",
+      "severity": "minor",
+      "explanation": "The setup describes a school that must fill ten places, but the question asks only \"Which scores predicted performance in the study?\". The player recalls a study result and makes no decision for the school, so the scenario is not used.",
+      "recommendation": "Ask which scores the school has a reason to use for the ten places, according to the study."
+    }
+  ],
+  "verdict": "reword"
+}

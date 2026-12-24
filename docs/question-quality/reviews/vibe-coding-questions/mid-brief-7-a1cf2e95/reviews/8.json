@@ -1,0 +1,139 @@
+{
+  "questionKey": "piVoSKepzMfr",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Beginners get GPT-4 explanations of their errors in place of raw compiler messages. The explanations do not give the fix. According to controlled studies that timed repairs, do the errors feel clearer, and do the students fix them faster?",
+  "inferredObjective": "The player knows that a better perceived explanation of an error does not by itself give a faster repair, so perceived clarity is not evidence of performance.",
+  "givenInformation": [
+    "The students are beginners in a programming course.",
+    "GPT-4 plain-language explanations replace the compiler messages.",
+    "The explanations describe the error, and the student must find the correction.",
+    "The teacher tracks perceived clarity and the time to fix.",
+    "The question asks for the result that controlled studies of repair speed predict."
+  ],
+  "explanationOnly": [
+    "The name of the study that compared compiler messages, GPT-4 messages and expert messages.",
+    "The number of tasks on which GPT-4 messages were faster than compiler messages.",
+    "The result for messages that an expert wrote by hand."
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "The controlled study that I know timed novices on erroneous programs with compiler, GPT-4 and expert messages. GPT-4 messages were faster than compiler messages on only a small part of the tasks, but the students rated them better. The setup also says that the student must still find the correction, which is the slow part.",
+  "confidence": 0.85,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    {
+      "text": "The outcome is the time to fix an error, not the number of attempts.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The explanations do not give the corrected code.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "Beginners find plain-language explanations clearer than compiler messages.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The controlled studies are the ones that timed novices on prepared erroneous programs, not a large course trial that counted repeated errors and attempts on the students' own code and found an advantage for GPT messages.",
+      "kind": "missing",
+      "changesAnswer": true,
+      "resolvedBy": "The study design that the prediction comes from: timed repair of prepared erroneous programs, or attempts in a live course."
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The question asks what all controlled trials of GPT error messages show about repair, and this includes course trials that found fewer repeated errors and fewer attempts.",
+      "answer": "C",
+      "removedByText": false,
+      "resolvedBy": "A statement that the studies timed students on prepared programs that contain errors."
+    },
+    {
+      "reading": "The GPT-4 messages also give the corrected code, so the student copies it.",
+      "answer": "C",
+      "removedByText": true,
+      "resolvedBy": "The setup says that the messages describe the error and that the student must find the correction."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "Plain language is easier to read than compiler output, so the errors feel clearer. The student must still locate and design the correction, and timed comparisons with novices found little or no speed advantage on most tasks.",
+      "assumptions": [
+        "The studies measured time to fix.",
+        "The messages do not give the correction."
+      ],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It agrees with the timed comparison of GPT-4 and compiler messages, and with the fact that the student must still find the correction.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "Students can be poor judges of their own understanding, so a message can help them without a change in the rating.",
+      "assumptions": [
+        "Students do not notice that plain language is easier to read."
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Novices usually rate plain-language explanations above compiler messages, and timed studies do not show a general speed advantage.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "Compiler messages are a known obstacle for novices. A clear explanation removes the time to decode them, and a large course trial of GPT messages found fewer repeated errors and fewer attempts to resolve an error.",
+      "assumptions": [
+        "Fewer attempts also mean less time.",
+        "The result of a live course trial applies here."
+      ],
+      "contradictsScenario": false,
+      "standing": "edge-case",
+      "reason": "The trial evidence is about attempts and repeated errors, and the question asks about speed. The timed comparison does not support a general speed advantage.",
+      "resolvedBy": "A statement that the studies timed the repair of prepared programs."
+    },
+    {
+      "answer": "D",
+      "argument": "Generated explanations can be long and sometimes wrong, so beginners can find them as confusing as the compiler output and gain no time.",
+      "assumptions": [
+        "The GPT-4 explanations are too long or too inaccurate to feel clearer."
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "The speed part agrees with the timed evidence, but students prefer the plain-language messages to compiler messages.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [
+    {
+      "word": "clearer",
+      "decidedBy": "The student rating of the GPT-4 messages against the compiler messages.",
+      "isStated": true,
+      "changesAnswer": false,
+      "resolvedBy": ""
+    },
+    {
+      "word": "faster",
+      "decidedBy": "The time to fix an error with GPT-4 messages against the time with compiler messages.",
+      "isStated": true,
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "question",
+      "category": "sufficient-information",
+      "severity": "major",
+      "explanation": "The words 'controlled studies of repair speed' suggest one settled result. As I remember the literature, a timed study on prepared erroneous programs found little speed advantage, but a large course trial found fewer repeated errors and fewer attempts with GPT messages. A player who knows the second result can pick C with a good reason, because the text does not say which type of study decides the prediction.",
+      "recommendation": "Add the design of the study to the question, for example that the studies timed beginners who repaired prepared programs that contain errors."
+    }
+  ],
+  "verdict": "reword"
+}

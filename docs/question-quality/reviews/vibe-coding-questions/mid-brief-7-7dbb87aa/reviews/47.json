@@ -1,0 +1,121 @@
+{
+  "questionKey": "+B85yi7XKkNo",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A survey found that non-coders, beginner programmers and professionals each came to vibe coding for a different reason. Pick the opening line that matches the reason of the beginner programmers.",
+  "inferredObjective": "The player can match a message about vibe coding to the motivation of an audience, and knows that beginner programmers are drawn by learning and experiments.",
+  "givenInformation": [
+    "There are three introductions, one for each group: people who do not code, beginner programmers and professionals.",
+    "In a 2026 survey, a different reason drew each group to vibe coding.",
+    "The opening must fit the beginner programmers and follow the survey."
+  ],
+  "explanationOnly": [
+    "The year of the survey, 2026.",
+    "The name and the sample of the survey, which the text does not give."
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "A beginner programmer already chose to learn to program, so a promise to learn how software works fits. Answer A fits the people who do not code, and answer D fits the professionals with deadlines. Each group has a different reason, so B is left for the beginners, with C as an extra answer.",
+  "confidence": 0.91,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    {
+      "text": "The survey found that learning and experiments drew the beginner programmers, and not income or an app without code.",
+      "kind": "missing",
+      "changesAnswer": true,
+      "resolvedBy": "The reason that the survey reports for the beginner programmers, or the reasons that it reports for the other two groups."
+    },
+    {
+      "text": "Each group has a different reason, so one opening does not serve two groups.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "Beginner programmers want to learn how software works, and professionals have delivery deadlines.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "Beginners cannot write much code yet, so the opening must promise that they do not need to.",
+      "answer": "A",
+      "removedByText": true,
+      "resolvedBy": "The setup has a separate group of people who do not code, and says that each group has a different reason."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "A beginner has ideas that are larger than their skill, so an app without the need to write code is attractive.",
+      "assumptions": ["Beginners want the result more than the skill.", "The people who do not code have another reason."],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "This reason fits the people who do not code much better, and the setup says that the reasons of the groups differ.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "Beginner programmers are in the middle of learning. A tool that lets them try things and see how software works serves that goal directly.",
+      "assumptions": ["The survey found learning and experiments as the reason of the beginners."],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It is the only answer that names the goal that defines a beginner programmer, and A and D match the other two groups.",
+      "resolvedBy": "The reason that the survey reports for the beginner programmers."
+    },
+    {
+      "answer": "C",
+      "argument": "Many people start to program for income, and stories about solo founders with AI tools are common. A beginner can come to vibe coding for that.",
+      "assumptions": ["The survey found income as the main reason of the beginners."],
+      "contradictsScenario": false,
+      "standing": "edge-case",
+      "reason": "Nothing in the scenario suggests income, and the reason is not specific to beginners. It is correct only if the survey reports it.",
+      "resolvedBy": "The reason that the survey reports for the beginner programmers."
+    },
+    {
+      "answer": "D",
+      "argument": "Beginners also have deadlines, for example in a course or a first job, and faster work helps them.",
+      "assumptions": ["Beginners have software that they must deliver."],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "Delivery obligations describe the professionals, who are a separate group with a different reason.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [
+    {
+      "word": "best",
+      "decidedBy": "The match between the opening and the reason that the survey reports for beginner programmers. The question states this criterion, but the text does not give the reported reason.",
+      "isStated": true,
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "secondReadWords": ["Finish the software that you must deliver sooner"],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "setup",
+      "category": "sufficient-information",
+      "severity": "major",
+      "explanation": "The question says \"if you follow the survey\", but the setup says only that \"a different reason drew each group\". It does not name the survey or give any reason that it found. The player infers the reason from the group names, and cannot exclude that the survey reports income (answer C) for beginners.",
+      "recommendation": "Add to the setup the reasons that the survey found for the other two groups, or one fact about what the beginners in the survey wanted."
+    },
+    {
+      "part": "answer D",
+      "category": "comprehension",
+      "severity": "major",
+      "explanation": "In \"Finish the software that you must deliver sooner\", the word \"sooner\" can belong to \"finish\" or to \"deliver\". The player reads the answer twice.",
+      "recommendation": "Move the word: \"Finish sooner the software that you must deliver\", or \"Deliver your software sooner\"."
+    },
+    {
+      "part": "answers",
+      "category": "practical-relevance",
+      "severity": "minor",
+      "explanation": "A careful reader without software knowledge can match \"without the need to write code\" to people who do not code, \"must deliver\" to professionals and \"Learn\" to beginners. The question then tests the match of words more than knowledge of vibe coding.",
+      "recommendation": "Make the words of answers A and D repeat the group descriptions less directly."
+    }
+  ],
+  "verdict": "reword"
+}

@@ -1,0 +1,422 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "mid.ts",
+  "seed": "1798110733456",
+  "promptVersion": "reviewer-brief-7",
+  "date": "2026-12-24T11:13:22.220Z",
+  "results": [
+    {
+      "bank": "vibe-coding-questions",
+      "file": "mid.ts",
+      "position": 8,
+      "questionKey": "0hG8kL3qPff7",
+      "tags": [
+        "Iteration & Repair",
+        "Error Explanations"
+      ],
+      "selectedAnswer": "D",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "B",
+      "confidence": 0.86,
+      "verdict": "reword",
+      "contextFailures": [
+        {
+          "reason": "assumption-missing",
+          "text": "The studies measured the time to fix an error, and not the number of attempts or the rate of repeated errors.",
+          "resolvedBy": "A statement in the question that the studies timed the fixes. As I remember it, a large trial in an online course reported fewer attempts and fewer repeated errors with GPT messages, which points to B."
+        },
+        {
+          "reason": "assumption-missing",
+          "text": "The students get only the explanation, and not corrected code that they can copy.",
+          "resolvedBy": "A statement in the setup that the GPT-4 message explains the error and does not give the corrected code."
+        },
+        {
+          "reason": "comparison-undecided",
+          "text": "faster: The time to fix an error, compared with the time with compiler messages. The setup states the measure of the teacher, but the question does not state the measure of the studies.",
+          "resolvedBy": "A statement that the studies measured the time to fix, and not attempts or repeated errors."
+        }
+      ],
+      "missingFacts": [
+        {
+          "text": "The studies measured the time to fix an error, and not the number of attempts or the rate of repeated errors.",
+          "resolvedBy": "A statement in the question that the studies timed the fixes. As I remember it, a large trial in an online course reported fewer attempts and fewer repeated errors with GPT messages, which points to B."
+        },
+        {
+          "text": "The students get only the explanation, and not corrected code that they can copy.",
+          "resolvedBy": "A statement in the setup that the GPT-4 message explains the error and does not give the corrected code."
+        }
+      ],
+      "otherReadings": [
+        {
+          "reading": "The question asks about all studies of AI error messages for beginners, which include trials that count attempts and repeated errors and that report an improvement.",
+          "answer": "B",
+          "removedByText": false,
+          "resolvedBy": "Words that limit the question to controlled studies that measured the time to fix."
+        },
+        {
+          "reading": "The question asks what the teacher expects, and not what the studies found.",
+          "answer": "B",
+          "removedByText": true,
+          "resolvedBy": "The question says that studies predict the result."
+        }
+      ],
+      "inferredObjective": "The player knows that a friendlier AI explanation of an error improves how clear the error feels, and that this does not reliably shorten the time to fix it. The player separates perceived help from measured help.",
+      "answerableWithoutKnowledge": false,
+      "categories": [
+        "comprehension",
+        "sufficient-information"
+      ],
+      "seriousCategories": [
+        "sufficient-information"
+      ]
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "mid.ts",
+      "position": 40,
+      "questionKey": "RmMTfArRnRp+",
+      "tags": [
+        "Iteration & Repair",
+        "Missing Context"
+      ],
+      "selectedAnswer": "D",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "A",
+      "confidence": 0.96,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [
+        {
+          "reading": "The question asks which addition helps the assistant to give an explanation that suits a beginner.",
+          "answer": "B",
+          "removedByText": true,
+          "resolvedBy": "The question says that the purpose is \"to correct the bug\"."
+        }
+      ],
+      "inferredObjective": "The player knows that a useful debugging request states the expected behavior and the actual behavior, because code alone does not show what the author intended.",
+      "answerableWithoutKnowledge": true,
+      "categories": [
+        "brevity"
+      ],
+      "seriousCategories": []
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "mid.ts",
+      "position": 47,
+      "questionKey": "+B85yi7XKkNo",
+      "tags": [
+        "Builders & Skills",
+        "Novice Motives"
+      ],
+      "selectedAnswer": "B",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "C",
+      "confidence": 0.91,
+      "verdict": "reword",
+      "contextFailures": [
+        {
+          "reason": "assumption-missing",
+          "text": "The survey found that learning and experiments drew the beginner programmers, and not income or an app without code.",
+          "resolvedBy": "The reason that the survey reports for the beginner programmers, or the reasons that it reports for the other two groups."
+        }
+      ],
+      "missingFacts": [
+        {
+          "text": "The survey found that learning and experiments drew the beginner programmers, and not income or an app without code.",
+          "resolvedBy": "The reason that the survey reports for the beginner programmers, or the reasons that it reports for the other two groups."
+        }
+      ],
+      "otherReadings": [
+        {
+          "reading": "Beginners cannot write much code yet, so the opening must promise that they do not need to.",
+          "answer": "A",
+          "removedByText": true,
+          "resolvedBy": "The setup has a separate group of people who do not code, and says that each group has a different reason."
+        }
+      ],
+      "inferredObjective": "The player can match a message about vibe coding to the motivation of an audience, and knows that beginner programmers are drawn by learning and experiments.",
+      "answerableWithoutKnowledge": true,
+      "categories": [
+        "comprehension",
+        "practical-relevance",
+        "sufficient-information"
+      ],
+      "seriousCategories": [
+        "comprehension",
+        "sufficient-information"
+      ]
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "mid.ts",
+      "position": 48,
+      "questionKey": "UQZVcmu2N/Rj",
+      "tags": [
+        "Builders & Skills",
+        "Writing Skill"
+      ],
+      "selectedAnswer": "D",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "C",
+      "confidence": 0.88,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [
+        {
+          "reading": "A score counts only when it still predicts performance after the other score or general cognitive ability is held constant.",
+          "answer": "C",
+          "removedByText": true,
+          "resolvedBy": "The setup gives the rule: the school will use each score that predicts how well a student vibe codes. It names no control for another factor."
+        }
+      ],
+      "inferredObjective": "The player knows that both writing skill and computer science achievement predict how well a person vibe codes, so that neither prose skill nor computer science knowledge is irrelevant when work goes through an AI tool.",
+      "answerableWithoutKnowledge": false,
+      "categories": [
+        "practical-relevance"
+      ],
+      "seriousCategories": []
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "mid.ts",
+      "position": 52,
+      "questionKey": "cYff/wcOg9wC",
+      "tags": [
+        "Whole-App Generation",
+        "Attempt Budgets"
+      ],
+      "selectedAnswer": "B",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "D",
+      "confidence": 0.96,
+      "verdict": "reword",
+      "contextFailures": [
+        {
+          "reason": "assumption-missing",
+          "text": "The solved attempts used much more than an afternoon, or the benchmarks do not report how many tasks were solved within a few hours.",
+          "resolvedBy": "The running time of the solved attempts, or a statement that the benchmarks report no result for a run of a few hours"
+        },
+        {
+          "reason": "assumption-missing",
+          "text": "The limit of 19 days belongs to the same benchmark as the result of 19 of 22.",
+          "resolvedBy": "A sentence that ties the time limit to the benchmark with the 19 of 22 result"
+        }
+      ],
+      "missingFacts": [
+        {
+          "text": "The solved attempts used much more than an afternoon, or the benchmarks do not report how many tasks were solved within a few hours.",
+          "resolvedBy": "The running time of the solved attempts, or a statement that the benchmarks report no result for a run of a few hours"
+        },
+        {
+          "text": "The limit of 19 days belongs to the same benchmark as the result of 19 of 22.",
+          "resolvedBy": "A sentence that ties the time limit to the benchmark with the 19 of 22 result"
+        }
+      ],
+      "otherReadings": [
+        {
+          "reading": "The 19 days are a limit from another of the benchmarks, and the time limit of the benchmark with 19 of 22 is not given. That limit can then be short.",
+          "answer": "D",
+          "removedByText": false,
+          "resolvedBy": "Words such as 'In that benchmark, an attempt could run for up to 19 days'"
+        },
+        {
+          "reading": "Each attempt took 19 days, so an afternoon is far too short.",
+          "answer": "C",
+          "removedByText": true,
+          "resolvedBy": "The setup says 'could run for up to', which is a limit and not a necessary time."
+        }
+      ],
+      "inferredObjective": "The player does not carry a benchmark success rate over to a situation with a very different time budget, and sees that the result does not give a rate for the shorter time.",
+      "answerableWithoutKnowledge": true,
+      "categories": [
+        "comprehension",
+        "sufficient-information"
+      ],
+      "seriousCategories": [
+        "comprehension",
+        "sufficient-information"
+      ]
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "mid.ts",
+      "position": 56,
+      "questionKey": "Z6ZrQFP6hhwA",
+      "tags": [
+        "Checking Unread Code",
+        "Semantic Barriers"
+      ],
+      "selectedAnswer": "B",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "C",
+      "confidence": 0.95,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [
+        {
+          "reading": "The question asks for the most usual accessibility fault of images in general, without the checker result.",
+          "answer": "C",
+          "removedByText": true,
+          "resolvedBy": "The setup says that the checker reports no faults."
+        }
+      ],
+      "inferredObjective": "The player knows that an automated accessibility checker detects that an image has a text description, but does not judge if the description is useful. A clean report is thus not proof that the page is accessible.",
+      "answerableWithoutKnowledge": false,
+      "categories": [
+        "one-defensible-answer"
+      ],
+      "seriousCategories": []
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "mid.ts",
+      "position": 59,
+      "questionKey": "boZ13D2zHioG",
+      "tags": [
+        "Iteration & Repair",
+        "Task Effect"
+      ],
+      "selectedAnswer": "A",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "B",
+      "confidence": 0.97,
+      "verdict": "reword",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [
+        {
+          "reading": "The question asks which test shows best that the speed difference is not an accident of a small group of ten.",
+          "answer": "C",
+          "removedByText": true,
+          "resolvedBy": "The question asks if the style caused the difference, not if the difference repeats."
+        },
+        {
+          "reading": "The question asks which test removes the effect of practice from the first test.",
+          "answer": "D",
+          "removedByText": true,
+          "resolvedBy": "The question asks about the style as the cause, and the setup says that the bug changed too."
+        }
+      ],
+      "inferredObjective": "The player can see that the bug and the order changed together with the style, and can pick a design that varies only the style between comparable groups.",
+      "answerableWithoutKnowledge": true,
+      "categories": [
+        "comprehension"
+      ],
+      "seriousCategories": [
+        "comprehension"
+      ]
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "mid.ts",
+      "position": 89,
+      "questionKey": "qzNRWrMk0zJj",
+      "tags": [
+        "Checking Unread Code",
+        "Reading Generated Code"
+      ],
+      "selectedAnswer": "B",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "A",
+      "confidence": 0.95,
+      "verdict": "reword",
+      "contextFailures": [],
+      "missingFacts": [
+        {
+          "text": "The new input shows something that the name does not give, such as the sort direction or the handling of equal or absent prices.",
+          "resolvedBy": "A description of the new input, for example a list in which two items have the same price."
+        }
+      ],
+      "otherReadings": [
+        {
+          "reading": "Understanding means that the beginner knows the purpose of the function, not how it works.",
+          "answer": "A",
+          "removedByText": true,
+          "resolvedBy": "The beginner says \"I understand how this code works\", and the function name already gives the purpose."
+        }
+      ],
+      "inferredObjective": "The player knows that a prediction of the behavior of code is better evidence of understanding than a self-report or a restatement of the function name.",
+      "answerableWithoutKnowledge": true,
+      "categories": [
+        "brevity",
+        "distractor-quality",
+        "sufficient-information"
+      ],
+      "seriousCategories": [
+        "distractor-quality"
+      ]
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "mid.ts",
+      "position": 92,
+      "questionKey": "ljgqOhs2EX3t",
+      "tags": [
+        "Checking Unread Code",
+        "Silent Defects"
+      ],
+      "selectedAnswer": "D",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "A",
+      "confidence": 0.96,
+      "verdict": "reword",
+      "contextFailures": [],
+      "missingFacts": [
+        {
+          "text": "The app gives answers, such as a calculation or advice, that a person can check.",
+          "resolvedBy": "A few words in the setup that say what the app does for the doctor."
+        }
+      ],
+      "otherReadings": [
+        {
+          "reading": "Which step finds a fault that appears only in the real environment of the clinic?",
+          "answer": "A",
+          "removedByText": true,
+          "resolvedBy": "The question asks for any serious fault, and the setup points to patient data and not to a change of server."
+        }
+      ],
+      "inferredObjective": "The player knows that passed tests, a good usability score and no crashes do not show that an AI-built app gives correct output or protects sensitive data, and picks the check that covers that gap.",
+      "answerableWithoutKnowledge": true,
+      "categories": [
+        "comprehension",
+        "distractor-quality",
+        "guess-resistance"
+      ],
+      "seriousCategories": [
+        "comprehension",
+        "distractor-quality"
+      ]
+    }
+  ]
+}

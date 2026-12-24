@@ -1,0 +1,13 @@
+{
+  "questionKey": "BWRB4CFzbOCc",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "Both objectives ask for a check by an independent person of the results and the privacy, because tests, users and stability do not show silent faults. The answers are actions, so the written type fits.",
+  "flags": [
+    {
+      "kind": "no-knowledge",
+      "explanation": "The blind reviewer marked the question as answerable without knowledge. \"Let an independent expert check its results and its privacy\" is the only answer with an expert and the only one that names the serious risks. Two other answers let \"the AI tool\" check its own work, so general reasoning removes them.",
+      "suggestedFix": "Remove \"independent expert\" as the cue: let a qualified person do the step in each answer, and let the answers differ only in what that person examines."
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "explanationKey": "0e2qHN+W3XHd",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "a",
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"Little evidence on production use means that the results there are not well known\" supports the marked answer, \"Its results are less known than in prototypes\". No sentence supports a different answer.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The explanation discusses the review, production use and the missing failure rate, which are all in the setup. \"A claim about more failures\" refers to a displayed answer by its content, not by a letter or a position.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It gives the reason: \"The review says where evidence exists\", so little evidence on production means that the results are not well known, and not that they are bad or good.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A player who picked \"It fails more often than in prototypes\" reads \"A claim about more failures needs a measured failure rate, and the review has none\". That says directly why the answer is wrong.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The review is credited only with where evidence exists and with no failure rate, which agrees with the evidence. The advice starts with \"So do not cite it\" and \"Measure your own system\", so it reads as the conclusion of the author.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "The limit that decides the use of the answer is that the review describes where evidence exists and not a failure rate. The explanation gives it: \"the review has none\". The setup already gives the 47 sources and the year 2026. The October 2025 end date of the sources does not change what this review supports.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The player learns two actions: \"do not cite it as proof for or against vibe coding in production\" and \"Measure your own system before you depend on it\".", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup already gives the two facts that the answer needs: \"little on software in production\" and \"It did not measure how often projects fail\". The explanation adds no new fact of the scenario.", "suggestedFix": "" }
+  ]
+}

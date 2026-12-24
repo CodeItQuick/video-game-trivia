@@ -1,0 +1,110 @@
+{
+  "questionKey": "UQZVcmu2N/Rj",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A school wants to select students for a vibe coding project and will use any score that predicts vibe coding performance. According to a 2026 study of 100 students, does writing skill predict it, do computer science grades predict it, do both, or does neither?",
+  "inferredObjective": "The player knows that both writing skill and computer science achievement predict how well a person vibe codes, so that neither prose skill nor computer science knowledge is irrelevant when work goes through an AI tool.",
+  "givenInformation": [
+    "A school chooses ten students for a vibe coding project.",
+    "The school has a writing skill score and computer science grades for each student.",
+    "The school will use each score that predicts how well a student vibe codes.",
+    "The evidence is a 2026 study of 100 students."
+  ],
+  "explanationOnly": [
+    "The number of students that the school chooses (ten).",
+    "The year and the sample size of the study."
+  ],
+  "selectedAnswer": "D",
+  "selectedReason": "I recall a 2026 study of about 100 students that reported both writing skill and computer science achievement as significant predictors of vibe coding proficiency. The result also fits practice: a person must describe the wanted result clearly, and must understand what the software does to direct and correct it.",
+  "confidence": 0.88,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    {
+      "text": "The study found that writing skill predicts vibe coding performance.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The study found that computer science achievement predicts vibe coding performance.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "A score counts when it predicts performance on its own, because the school will use each score that predicts.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "A score counts only when it still predicts performance after the other score or general cognitive ability is held constant.",
+      "answer": "C",
+      "removedByText": true,
+      "resolvedBy": "The setup gives the rule: the school will use each score that predicts how well a student vibe codes. It names no control for another factor."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "The AI tool writes the code and accepts rough prompts, so neither earlier grades nor writing skill separates students. Practice with the tool matters more.",
+      "assumptions": [
+        "The tool removes the effect of earlier skill.",
+        "The study found no relation for either score."
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "A person must still specify the result and judge the output. The study that I recall found a relation for both scores.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "The input to vibe coding is natural language and the person does not write code. Clear writing is thus the skill that matters, and computer science grades measure a skill that the tool replaces.",
+      "assumptions": [
+        "Computer science achievement gives no advantage when the tool writes the code."
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Computer science knowledge helps a person to break down the task, name the correct concepts and find the cause of a failure. The study that I recall found that it predicts performance.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "The result is software, so a person who understands software directs the tool better. Current models tolerate poor prose, so writing skill adds little.",
+      "assumptions": [
+        "Writing skill has no relation to vibe coding performance."
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "The person works through written instructions, so writing skill also has a relation to the result. The study that I recall reported that relation.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "Vibe coding needs a clear written description and an understanding of software. Each score measures one of these, and the study found that each one predicts performance.",
+      "assumptions": [
+        "The study reported a significant relation for each score.",
+        "A score counts when it predicts performance on its own."
+      ],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It agrees with the study result that I recall, and the rule in the setup admits each score that predicts performance.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "question",
+      "category": "practical-relevance",
+      "severity": "minor",
+      "explanation": "The question asks which scores \"a 2026 study of 100 students\" supports, so its last sentence reads as recall of one study and not as the choice that the school makes. The setup does give a decision, so the defect is small.",
+      "recommendation": "Ask which scores the school uses, and keep the study as the evidence for that choice."
+    }
+  ],
+  "verdict": "keep"
+}

@@ -1,0 +1,72 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "mid.ts",
+  "results": [
+    {
+      "position": 41,
+      "questionKey": "9lStIOlF2Ij5",
+      "explanationKey": "Ylwh9MXyQSLq",
+      "promptVersion": "explanation-brief-1",
+      "status": "revise",
+      "strongestDistractor": "a",
+      "failures": [
+        {
+          "check": "separates-inference",
+          "reason": "\"New features, explanations and tests also occur, but they do not fill most of a session\" reads as a result of the studies. The evidence compares repair with new features only, and it reports nothing about explanation or test requests. \"A plan that counts only features leaves out most of the work\" also turns a share of prompts into a share of the work, with no sign that this is the author's conclusion.",
+          "suggestedFix": "Limit the comparison to what the evidence reports, for example \"Most of the prompts were repair, not new features\", and change \"leaves out most of the work\" to \"can leave out most of the later prompts\"."
+        }
+      ]
+    },
+    {
+      "position": 41,
+      "questionKey": "9lStIOlF2Ij5",
+      "explanationKey": "wKDYlf9sZEjn",
+      "promptVersion": "explanation-brief-1",
+      "status": "revise",
+      "strongestDistractor": "a",
+      "failures": [
+        {
+          "check": "separates-inference",
+          "reason": "The advice is clearly the author's, because \"So if you plan only new features\" marks it as a conclusion. But \"they did not count explanations or tests\" is stated as a fact about both studies, and the evidence says nothing about whether they counted those requests. The explanation claims more than the evidence says.",
+          "suggestedFix": "Delete \", and they did not count explanations or tests\", or add that fact to the evidence if the studies support it."
+        }
+      ]
+    },
+    {
+      "position": 36,
+      "questionKey": "4cSoFUIhTDnC",
+      "explanationKey": "ZeRxGJk/3/Ex",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "a",
+      "failures": []
+    },
+    {
+      "position": 41,
+      "questionKey": "9lStIOlF2Ij5",
+      "explanationKey": "x2DTtFISe/WE",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "a",
+      "failures": []
+    },
+    {
+      "position": 61,
+      "questionKey": "lZN+c9Bz+Rbq",
+      "explanationKey": "QeKJc+C5AdXk",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "a",
+      "failures": []
+    },
+    {
+      "position": 62,
+      "questionKey": "CcL55abvlQRx",
+      "explanationKey": "0e2qHN+W3XHd",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "a",
+      "failures": []
+    }
+  ]
+}

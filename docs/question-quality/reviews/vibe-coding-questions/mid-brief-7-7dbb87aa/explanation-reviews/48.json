@@ -1,0 +1,55 @@
+{
+  "explanationKey": "nEMPZf+SLgQ+",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "b",
+  "checks": [
+    {
+      "check": "agrees-with-key",
+      "passes": true,
+      "reason": "\"Both scores predicted performance in the preregistered study\" supports the marked answer, \"Both of the two scores\". No sentence supports a different answer or reverses the finding.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "agrees-with-text",
+      "passes": true,
+      "reason": "The explanation discusses the writing score, the computer science score and the school, and the player sees all three. It names no answer by a letter or a position. The control for general cognitive skills is a research finding, not a part of the question.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "explains-key",
+      "passes": true,
+      "reason": "The setup says that the school uses each score that predicts performance. The explanation gives the finding that both scores predicted it, and adds that the computer science score \"continued to predict it after the researchers took general cognitive skills into account\". That is a reason and not only a repetition.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "answers-distractor",
+      "passes": true,
+      "reason": "A player who picked only the computer science score reads the reason for that belief, \"because the result is code\", and reads that the writing score also predicted performance. The explanation treats the writing-only belief in the same way, \"because the work is done in prompts\".",
+      "suggestedFix": ""
+    },
+    {
+      "check": "separates-inference",
+      "passes": true,
+      "reason": "The findings are tied to \"the preregistered study\" and match the evidence. \"A school that uses one of the scores ignores a useful one\" is about the school in the scenario, so it reads as the conclusion of the author and not as a result of the study.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "states-limits",
+      "passes": true,
+      "reason": "The explanation says that the study \"measured university and college students in one vibe coding environment\" and that it \"does not say how younger pupils or professionals perform\". The question already shows the year and the 100 students. The 2025 case study on debugging does not change the use of the answer.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "states-lesson",
+      "passes": true,
+      "reason": "\"A school that uses one of the scores ignores a useful one\" tells the player to use both writing skill and computer science knowledge when they choose people for vibe coding. The last sentence tells the player to be careful before they apply this to professionals.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "adds-no-premise",
+      "passes": true,
+      "reason": "The setup gives the two scores and the rule to use each score that predicts performance. The question gives the study. The explanation adds only research findings and limits of the study, and no new fact about the school or its students.",
+      "suggestedFix": ""
+    }
+  ]
+}

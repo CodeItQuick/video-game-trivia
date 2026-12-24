@@ -1,0 +1,107 @@
+{
+  "questionKey": "0MOLyQghRJ+t",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A beginner asked an AI assistant to fix code and did not say what is wrong or what the code must do. Which rewritten request supplies those two facts?",
+  "inferredObjective": "The player can recognize a debugging request that states the observed behavior and the desired behavior, and can tell it from a request that adds other context.",
+  "givenInformation": [
+    "A beginner sent code to an AI assistant with only the words \"Fix this, please.\"",
+    "Many debugging requests from students describe neither the problem nor the behavior that the student wants.",
+    "The question asks for the request that gives the absent information."
+  ],
+  "explanationOnly": [
+    "Which studies of students found this, and how often it occurred.",
+    "Why an assistant repairs code better when it knows the actual and the expected result."
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "\"It prints 9 in place of 10\" states the problem (the output is 9) and the wanted behavior (the output must be 10). These are the two items that the setup names as absent. No other answer states either item.",
+  "confidence": 0.98,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    {
+      "text": "The absent information is the problem and the behavior that the student wants.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The code goes with the new request, as it did with the first one.",
+      "kind": "prior-knowledge",
+      "changesAnswer": false,
+      "resolvedBy": ""
+    },
+    {
+      "text": "\"9 in place of 10\" means that 9 is the actual output and 10 is the wanted output.",
+      "kind": "prior-knowledge",
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "\"The information that is absent\" means any useful context that the first request does not give, such as the language version.",
+      "answer": "C",
+      "removedByText": true,
+      "resolvedBy": "The setup names the absent information: the problem and the behavior that the student wants."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "The request tells the assistant that earlier attempts failed, which is useful context in a debugging session and can prevent a repeated suggestion.",
+      "assumptions": [
+        "The history of attempts counts as the absent information."
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "It does not say what the two changes were, what the code does wrong or what it must do. Both items that the setup names stay absent.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "The request gives the actual output and the expected output in one sentence, so the assistant knows the symptom and the target.",
+      "assumptions": [
+        "The absent information is the problem and the wanted behavior."
+      ],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It is the only answer that states the problem and the wanted behavior, which the setup names as absent.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "The language version is a real fact that a bug report often includes, and some defects depend on the version.",
+      "assumptions": [
+        "The absent information is the environment, and the defect depends on the Python version."
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The version describes the environment. It gives neither the problem nor the wanted behavior.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "An instruction to reason in steps is a known prompt technique that can improve the answer of a model on a hard task.",
+      "assumptions": [
+        "An instruction about the method of the assistant can replace facts about the defect."
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "It gives an instruction to the assistant and no information about the code, the problem or the wanted behavior.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "answers",
+      "category": "distractor-quality",
+      "severity": "major",
+      "explanation": "The setup names the two absent items: \"neither the problem nor the behavior that the student wants\". After that sentence, \"I tried two changes already\", \"This is Python 3.12\" and \"Think about each step first\" each state no problem and no wanted behavior, and a person with some knowledge sees this at once. Fewer than two wrong answers stay plausible, so the player only matches the answer to the words of the setup.",
+      "recommendation": "Change at least two of the wrong answers so that each gives a part of the absent information, for example only a vague symptom without the wanted result, or only the purpose of the function without the symptom. Then make the question ask for the request that gives both items."
+    }
+  ],
+  "verdict": "reword"
+}

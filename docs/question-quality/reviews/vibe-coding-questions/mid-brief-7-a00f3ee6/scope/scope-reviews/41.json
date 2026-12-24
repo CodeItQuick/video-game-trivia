@@ -1,0 +1,100 @@
+{
+  "questionKey": "9lStIOlF2Ij5",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "A person who builds an app in a long session with an AI coding tool, and 'studies of real sessions'.",
+      "inEvidence": "19 students on Replit in 2025, and 11,579 Cursor and GitHub Copilot sessions from 2025 to 2026.",
+      "standing": "match",
+      "explanation": "Replit, Cursor and GitHub Copilot are AI coding tools, and the claim is about prompts in sessions with them. The scenario is one example of such a session.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "The first prompts describe the app, the tool writes a first version, and later prompts follow in a long session.",
+      "inEvidence": "Modification and debugging 'persisted across consecutive turns once the opening turns had framed the task'.",
+      "standing": "match",
+      "explanation": "The first prompts that describe the app are the opening turns that frame the task. The later prompts are the consecutive turns after them.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The kind of request that fills most of the later prompts.",
+      "inEvidence": "'61 percent of students' prompts on Replit were debugging requests', and modification and debugging persisted across turns in IDE chat sessions.",
+      "standing": "match",
+      "explanation": "Both are about the type of the prompts. The claim gives no exact share for the later prompts alone, but it states that 'most prompting' is repair and that modification and debugging continue after the opening turns. 'Change or fix' covers both types.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Requests to change or fix existing code are more frequent than requests for features, explanations, tests or documentation.",
+      "inEvidence": "'Most prompting in a vibe coding session is repair, not new features'.",
+      "standing": "match",
+      "explanation": "The order is the same, and the claim explicitly puts new features behind repair. The evidence supports no wrong answer.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "No sample, date or model is named.",
+      "inEvidence": "19 students who thought aloud, sessions from 2025 to 2026, and 'Models not named'.",
+      "standing": "match",
+      "explanation": "The small student sample limits the 61 percent figure, but the question does not use that figure. The IDE sessions support the same answer, so the limits do not change what a player plans.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "'Which kind of request do studies of real sessions tell you to expect?'",
+      "inEvidence": "Grade moderate, from two sets of sessions that point the same way.",
+      "standing": "match",
+      "explanation": "The question asks what to 'expect' and names studies as the source. That certainty fits a moderate grade.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "observational",
+    "basis": "'19 students thinking aloud on Replit in 2025, and 11,579 Cursor and GitHub Copilot sessions from 2025 to 2026'"
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "It asks which kind of request to expect, and it states no cause.",
+      "inEvidence": "Observed shares and sequences of prompt types.",
+      "severity": "none",
+      "explanation": "The question describes a frequency. It does not say 'because' and does not predict the effect of a change.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "One person plans one session and reserves time for the expected kind of request.",
+      "inEvidence": "Shares and patterns across many prompts and sessions.",
+      "severity": "none",
+      "explanation": "The question asks what to 'expect', and the correct answer is what the evidence makes most likely.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "The kind of request that fills 'most' of the later prompts, as studies tell you to 'expect'.",
+      "inEvidence": "'Most prompting in a vibe coding session is repair'.",
+      "severity": "none",
+      "explanation": "'Most' and 'expect' state a frequent result, not what always happens.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "No system fails a task, and the question asks for no reason for a failure.",
+      "inEvidence": "Types of prompts in sessions.",
+      "severity": "none",
+      "explanation": "The question does not explain one case from a difference across a corpus.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "'An AI coding tool', with no tool or type of user named.",
+      "inEvidence": "Students on Replit, plus 11,579 sessions on Cursor and GitHub Copilot.",
+      "severity": "none",
+      "explanation": "The evidence covers three tools and is not limited to the student sample. The question makes no claim about all tools or about enterprise products.",
+      "suggestedFix": ""
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "questionKey": "CcL55abvlQRx",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "Both objectives ask the player to read little evidence on production use as an unknown result, and not as a bad or a good result. The reviewer names a good result as well as a failure, which is a wider statement of the same concept. The setup shows a result and the question asks what it supports, so the text aims at the written objective.",
+  "flags": [
+    {
+      "kind": "reading",
+      "explanation": "The setup says that the review found \"much evidence on prototypes and little on software in production\". The answer \"Its results are less known than in prototypes\" says the same thing in other words, so a careful reader matches the two. The sentence \"It did not measure how often projects fail\" also rules out \"It fails more often than in prototypes\", which is the misreading that the objective is about.",
+      "suggestedFix": "Delete \"It did not measure how often projects fail\" from the setup, and change the correct answer so that it states what follows from the gap in the evidence and does not repeat the gap."
+    },
+    {
+      "kind": "no-knowledge",
+      "explanation": "The reviewer marked the question as answerable without knowledge. The other three answers claim a result that the setup does not give: \"fails more often\", \"become better with each year\" and \"works about as well\". Only \"Its results are less known than in prototypes\" is careful, so general reasoning finds it without the knowledge of what a prototype or production is.",
+      "suggestedFix": "Give the four answers the same strength, so that the correct answer is not the only one that makes no claim about how well vibe coding works in production."
+    }
+  ]
+}

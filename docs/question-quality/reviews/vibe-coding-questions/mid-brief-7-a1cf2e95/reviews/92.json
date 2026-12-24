@@ -1,0 +1,147 @@
+{
+  "questionKey": "BWRB4CFzbOCc",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A doctor used an AI tool to build an app that calculates disease risk. The tests pass, the users like it and it does not crash. Before the clinic uses it, which next check has the best chance to show a serious problem that those three signals did not show?",
+  "inferredObjective": "The player knows that passing tests, good usability scores and stability do not show that the results are correct or that patient data is safe, and that a check from outside the AI tool and its users finds what those signals miss.",
+  "givenInformation": [
+    "A doctor built the app with an AI tool.",
+    "The app calculates the risk of a disease from patient data.",
+    "All 78 automated tests pass.",
+    "Users give it 92 of 100 points for ease of use.",
+    "The app never crashed.",
+    "The clinic wants to start to use it.",
+    "The question asks for the step that is most likely to find a serious fault that remains."
+  ],
+  "explanationOnly": [
+    "The exact number of tests (78) and the exact usability score (92 of 100). The answer needs only that both are good."
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "The serious faults that can remain are a wrong risk value that looks plausible and exposed patient data. Tests, ease of use and stability do not show either one. An independent expert compares the results with a correct reference and examines how the data is handled. The other steps repeat a signal that is already good or let the AI tool judge its own work.",
+  "confidence": 0.96,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    {
+      "text": "The app handles patient data and gives a medical result, so wrong results and privacy failures are serious faults.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "Passing tests do not show that the calculation is medically correct, because a test can hold the same wrong expectation as the code.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "A user does not usually notice a wrong risk value that looks plausible, or a hidden privacy fault.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "An AI tool that tests or reviews its own code tends to repeat its own wrong assumptions.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The AI tool wrote the 78 tests, and no person checked their expected values against a medical reference.",
+      "kind": "missing",
+      "changesAnswer": false,
+      "resolvedBy": "A statement of who wrote the 78 tests."
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The question asks which step finds the most problems of any type in daily use.",
+      "answer": "A",
+      "removedByText": true,
+      "resolvedBy": "The question asks for a serious fault, and the setup already gives good results from users and no crashes."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "Real use with more doctors and real patients shows cases that the tests did not cover, and doctors have the medical knowledge to notice an odd risk value.",
+      "assumptions": [
+        "The doctors compare each result with their own calculation.",
+        "The fault is visible to a user within a week."
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Users already tried the app and rated it well. A plausible wrong value or a privacy fault gives no visible sign, so users do not report it. The step also exposes patients to the fault.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "An expert who did not build the app compares its results with a correct reference and examines the handling of patient data. These are the two areas where a serious fault can remain after the good signals of the setup.",
+      "assumptions": [
+        "The expert has the knowledge to judge the calculation and the data handling."
+      ],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It is the only step that examines correctness and privacy directly, and the only one that uses a judge other than the AI tool or the users.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "A hundred more tests cover more inputs and edge cases, and automated tests are a normal way to find faults that a small set missed.",
+      "assumptions": [
+        "The expected values of the new tests come from a correct medical reference."
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "The tool that wrote the code also decides what the correct result is. A wrong formula then gets a test that agrees with it. More tests of this type repeat a signal that is already good.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "An AI review is cheap and fast, and AI tools do find real defects and security faults when they are asked to review code.",
+      "assumptions": [
+        "The fault is visible in the code and does not come from a wrong assumption about the medicine."
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "The tool can find some code faults, but it is not independent and has no reference for the correct risk. An independent expert finds more of the serious faults here.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [
+    {
+      "word": "most likely",
+      "decidedBy": "The chance that the step shows a serious fault that the tests, the usability score and the absence of crashes did not show.",
+      "isStated": true,
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "secondReadWords": [
+    "check its results and its privacy"
+  ],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "answers",
+      "category": "guess-resistance",
+      "severity": "minor",
+      "explanation": "A reader with no software knowledge can pick B. It is the only answer with an authority, \"an independent expert\", and the only one that names what is checked, \"its results and its privacy\". Two of the other answers let \"the AI tool\" judge its own work.",
+      "recommendation": "Give the other answers an equal level of detail about what they check, for example name the results or the patient data in answer C or answer D."
+    },
+    {
+      "part": "answer B",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "\"check its results and its privacy\" needs a second read, because an app does not have privacy. The words mean the way that the app protects patient data.",
+      "recommendation": "Replace \"its privacy\" with \"how it protects patient data\"."
+    },
+    {
+      "part": "setup",
+      "category": "sufficient-information",
+      "severity": "minor",
+      "explanation": "\"All 78 of its automated tests pass\" does not say who wrote the tests. The weakness of the tests is clearer when the reader knows that the AI tool wrote them. The answer does not change.",
+      "recommendation": "Say that the AI tool also wrote the 78 tests."
+    }
+  ],
+  "verdict": "keep"
+}

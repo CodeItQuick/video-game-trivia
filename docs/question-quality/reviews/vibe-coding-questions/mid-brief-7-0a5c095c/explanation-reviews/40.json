@@ -1,0 +1,15 @@
+{
+  "explanationKey": "UFhlGHroSJy1",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "a",
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"The request with 10 and 9 gives both parts\" supports the marked answer, and no sentence supports a different answer.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The 10 and 9, the language version, the earlier attempts and the instruction to think all match displayed answers. The text names no answer by letter or position. The counts of questions and students are research findings.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It maps the answer to the two absent parts, \"the behavior that the beginner wants and the problem that occurs now\", and adds that the assistant \"cannot see what the beginner wanted\".", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A player who picked the Python version reads that the language version and the earlier attempts \"are facts, but they do not say what is wrong\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The findings are tied to \"more than 2,500 questions from 52 students\" and \"A 2025 lab study of 20 students\", and they match the evidence. The advice starts with \"So before you ask for a fix\" and does not read as a study result. The text does not claim that a study measured better fixes.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It gives the population and the size of both studies: \"52 students\" and \"20 students\". It omits the 2023 semester and the GPT-3.5 era of the first study, but the finding is about what students write, so that limit does not change how a player uses the answer.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The last sentence gives a direct action: \"before you ask for a fix, write the result that you want and the result that you get\".", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup already says that the beginner sends code and that many requests describe neither the problem nor the wanted behavior. The explanation adds only research findings and general knowledge about the assistant.", "suggestedFix": "" }
+  ]
+}

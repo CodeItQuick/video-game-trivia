@@ -1,0 +1,146 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "mid.ts",
+  "withoutIntent": [],
+  "results": [
+    {
+      "position": 8,
+      "questionKey": "wPMG41hwxjco",
+      "sameConcept": true,
+      "reason": "Both objectives say that plain-language explanations of errors feel clearer to novices but do not reliably shorten the repair time. The four answers cross the two measures, so the text asks for that prediction.",
+      "flags": []
+    },
+    {
+      "position": 36,
+      "questionKey": "4cSoFUIhTDnC",
+      "sameConcept": true,
+      "reason": "Both objectives say that a claim of \"I checked it\" about AI-written code most likely means that the person only ran the code and looked at the output. The reviewer adds that this is weak evidence of correctness, which is a wider statement of the same concept. The question asks for the most likely check, so the text tests the written objective.",
+      "flags": []
+    },
+    {
+      "position": 40,
+      "questionKey": "wTDJ1FsDi8AO",
+      "sameConcept": true,
+      "reason": "Both objectives ask the player to supply the expected behavior and the actual behavior that a short debugging request lacks. The key states these two items.",
+      "flags": [
+        {
+          "kind": "no-knowledge",
+          "explanation": "The setup shows that the request holds only \"the code and three words\", so a careful player sees that it does not describe the fault. \"The code again\" repeats what is there, and \"The name of the course and the date of the deadline\" has no relation to a bug. Only \"The result that the code must give and its result now\" adds information about the bug.",
+          "suggestedFix": "Replace B and D with information that a beginner can believe is the missing part, such as the language version or the steps that the beginner already tried. Keep the key."
+        }
+      ]
+    },
+    {
+      "position": 41,
+      "questionKey": "9lStIOlF2Ij5",
+      "sameConcept": true,
+      "reason": "Both objectives say that work on the code that exists fills most of an AI coding session after the first version. The reviewer adds the plan for that time, which the setup also gives as the decision. The question asks which kind of request to expect, so the text tests the written prediction.",
+      "flags": []
+    },
+    {
+      "position": 47,
+      "questionKey": "itmR4aDntwhM",
+      "sameConcept": true,
+      "reason": "Both objectives match beginner programmers with their main motive for vibe coding, which is to learn while they experiment. The question asks for that match.",
+      "flags": [
+        {
+          "kind": "no-knowledge",
+          "explanation": "The group names give the matches. \"Build an app without the need to write code\" repeats \"people who do not code\", \"Finish the tasks of your job\" fits \"professionals\", and \"Learn how software works\" fits \"beginner programmers\". The player does not need to know the survey or vibe coding.",
+          "suggestedFix": "Replace the answers that point at the other groups with motives that a beginner programmer can also have, such as to finish a project faster or to avoid syntax that they do not know yet. Use only motives that the survey measured."
+        }
+      ]
+    },
+    {
+      "position": 48,
+      "questionKey": "ZmUOhemv/xsw",
+      "sameConcept": true,
+      "reason": "Both objectives say that writing skill and computer science achievement each predict vibe coding performance. The setup ties the result to a decision, the choice of ten students, and each answer leads to a different use of the scores.",
+      "flags": []
+    },
+    {
+      "position": 52,
+      "questionKey": "cTv2xSTWJNRJ",
+      "sameConcept": true,
+      "reason": "Both objectives ask for the order of magnitude of the time behind the results of agents that built large programs. The question asks for the longest attempt, which is a narrower statement of the same concept. The answers are far apart, and the size changes how much time the manager must reserve.",
+      "flags": []
+    },
+    {
+      "position": 56,
+      "questionKey": "W0n8AyzyiUUg",
+      "sameConcept": true,
+      "reason": "Both objectives explain the gap between a clean automated check and a failed screen reader user by descriptions that exist but carry no useful meaning. The player goes from the symptoms to that cause.",
+      "flags": []
+    },
+    {
+      "position": 59,
+      "questionKey": "CPG5BpX54ZRh",
+      "sameConcept": true,
+      "reason": "Both objectives concern a comparison in which the bug changed together with the style. The question asks for the comparison that separates the two, and the player must see the confounded result to choose it.",
+      "flags": [
+        {
+          "kind": "no-knowledge",
+          "explanation": "The setup states the confound openly: \"bug 1 with style A\" and then \"bug 2 with style B\". Only A says \"the same bug\", and it is the only answer that changes the design of the test. General reasoning about a fair comparison gives the key, without knowledge of AI error messages.",
+          "suggestedFix": "Change B or D to a second design that looks fair but keeps a confound, such as the same beginners who fix the same bug again with the other style. The player must then reason about the order and the bug."
+        }
+      ]
+    },
+    {
+      "position": 61,
+      "questionKey": "lZN+c9Bz+Rbq",
+      "sameConcept": true,
+      "reason": "Both objectives say that beginners ask the AI tool for another repair when its code is wrong, and do not look for the fault themselves. The reviewer adds the result for the teacher, which is a wider statement of the same concept. The question asks what most beginners do, so the text tests the written prediction.",
+      "flags": [
+        {
+          "kind": "no-knowledge",
+          "explanation": "The reviewer marked the question as answerable without knowledge, and the text supports that. \"The teacher expects the wrong AI code to make them look for the fault themselves\" signals that the expectation is wrong, which removes the answer \"They read the code, find the fault and correct it\". \"The beginners can use the tool as much as they want\" then points to \"They send the code back and ask for another fix\", which is also the answer with the least effort.",
+          "suggestedFix": "Delete the sentence about what the teacher expects, and keep the task, the beginners and the free use of the tool. The setup then does not show which result is the surprise."
+        }
+      ]
+    },
+    {
+      "position": 62,
+      "questionKey": "CcL55abvlQRx",
+      "sameConcept": true,
+      "reason": "Both objectives ask the player to read little evidence on production use as an unknown result, and not as a bad or a good result. The reviewer names a good result as well as a failure, which is a wider statement of the same concept. The setup shows a result and the question asks what it supports, so the text aims at the written objective.",
+      "flags": [
+        {
+          "kind": "reading",
+          "explanation": "The setup says that the review found \"much evidence on prototypes and little on software in production\". The answer \"Its results are less known than in prototypes\" says the same thing in other words, so a careful reader matches the two. The sentence \"It did not measure how often projects fail\" also rules out \"It fails more often than in prototypes\", which is the misreading that the objective is about.",
+          "suggestedFix": "Delete \"It did not measure how often projects fail\" from the setup, and change the correct answer so that it states what follows from the gap in the evidence and does not repeat the gap.",
+          "rule": "QQ030"
+        },
+        {
+          "kind": "no-knowledge",
+          "explanation": "The reviewer marked the question as answerable without knowledge. The other three answers claim a result that the setup does not give: \"fails more often\", \"become better with each year\" and \"works about as well\". Only \"Its results are less known than in prototypes\" is careful, so general reasoning finds it without the knowledge of what a prototype or production is.",
+          "suggestedFix": "Give the four answers the same strength, so that the correct answer is not the only one that makes no claim about how well vibe coding works in production."
+        }
+      ]
+    },
+    {
+      "position": 89,
+      "questionKey": "Aq4eLuaIJI1L",
+      "sameConcept": true,
+      "reason": "Both objectives ask the player to choose a check of the understanding of the beginner, and not a check of the code. A prediction of the return value for a chosen input is that check.",
+      "flags": [
+        {
+          "kind": "no-knowledge",
+          "explanation": "The question asks for a check \"if this beginner understands the function\". A gives an explanation to the beginner, C asks \"how sure they are\", and D checks the \"correct results\" of the code. Only B makes the beginner show something about the function, so general reasoning gives the key.",
+          "suggestedFix": "Replace A or C with a task that the beginner does and that looks like proof of understanding, such as to repeat the explanation of the AI tool from memory. Keep the key."
+        }
+      ]
+    },
+    {
+      "position": 92,
+      "questionKey": "oLWZpdaffp97",
+      "sameConcept": true,
+      "reason": "Both objectives ask the player to choose an independent review of results and data, because tests, usability scores and the absence of crashes do not show silent faults.",
+      "flags": [
+        {
+          "kind": "no-knowledge",
+          "explanation": "The setup lists tests, ease of use and no crashes as good. A \"records each crash\", B is \"a second survey on ease of use\" and D is \"a second run of the tests\", so each one repeats a check that already passed. Only \"A review of its results and data by an outside expert\" is new, and a player can choose it by elimination.",
+          "suggestedFix": "Replace one or two of the answers that repeat a check with a new check that misses silent faults, such as a load test with many users at one time. The player must then know which check finds wrong results and exposed data."
+        }
+      ]
+    }
+  ]
+}

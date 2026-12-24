@@ -1,0 +1,7 @@
+{
+  "questionKey": "Z6ZrQFP6hhwA",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "Both objectives rest on one limit: an automated checker finds that a description exists, but does not judge if its meaning is useful. The text asks the player to go from a clean report and a customer who \"cannot tell what the images show\" to that cause, so the diagnosis type fits. The player must know what a checker can detect to reject the answer \"The code of the images has no descriptions at all\".",
+  "flags": []
+}

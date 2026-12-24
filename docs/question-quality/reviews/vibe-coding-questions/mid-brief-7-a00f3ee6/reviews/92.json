@@ -1,0 +1,135 @@
+{
+  "questionKey": "oLWZpdaffp97",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A doctor's AI-built app passes its tests, is easy to use and does not crash. Before the clinic uses it with real patient data, which extra check has the best chance to expose a serious problem that is still hidden?",
+  "inferredObjective": "The player knows that passing tests, good usability and no crashes do not show that the output is correct or that patient data is safe, and that an independent expert review covers that gap.",
+  "givenInformation": [
+    "A doctor built the app with an AI tool.",
+    "The app passes all of its automated tests.",
+    "Users rate it high for ease of use.",
+    "It never crashed.",
+    "The clinic will start to use it with patient data."
+  ],
+  "explanationOnly": [
+    "The exact number of tests, 78.",
+    "The exact usability score, 92 of 100."
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "Tests, usability and stability already gave good results, and A, B and D measure those same three things again. Only C looks at something not yet checked: whether the output is correct and how the data is handled. Wrong output and exposed data are silent faults that do not crash an app and that its own tests can miss.",
+  "confidence": 0.95,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    {
+      "text": "Nobody independent has reviewed the output or the data handling of the app yet.",
+      "kind": "prior-knowledge",
+      "changesAnswer": false,
+      "resolvedBy": ""
+    },
+    {
+      "text": "Serious faults in a medical app include wrong results and exposed patient data, which do not always cause a crash or a failed test.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The outside expert has the skill to judge the output or the data handling of the app.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "\"Its results and data\" means the test results and the survey scores already in the setup, so the expert only reads the good numbers again.",
+      "answer": "D",
+      "removedByText": false,
+      "resolvedBy": "Words in answer C that say what the expert examines, such as the output of the app and how it stores patient data."
+    },
+    {
+      "reading": "A serious fault means a failure that stops the app in the clinic, such as a crash or a setup problem on the server.",
+      "answer": "D",
+      "removedByText": true,
+      "resolvedBy": "The setup says that the app never crashed and that it will use patient data, which points to faults of another kind."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "No crash so far can come from a short trial. A longer trial meets more inputs and more unusual conditions, so it can expose rare failures.",
+      "assumptions": [
+        "The earlier trial was short.",
+        "The serious fault shows itself as a crash."
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "The trial records crashes only. A wrong result or a data leak does not crash the app, so the trial does not record it.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "More doctors use the app in more ways, and one of them can notice a problem and report it in the survey.",
+      "assumptions": [
+        "Doctors report faults in a survey on ease of use."
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "The survey measures ease of use, which is already high. An easy app can still be wrong or unsafe.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "The builder is a doctor, and an AI tool wrote the code. An independent expert can find wrong output and unsafe data handling that the tests, the users and the crash record do not show.",
+      "assumptions": [
+        "The expert has the relevant skill.",
+        "The review covers the output of the app and its data handling."
+      ],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It is the only step that examines a property that the setup did not already check, and that property holds the serious risk for patient data.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "The server of the clinic can have other versions, settings and permissions. Tests that pass on one machine can fail on another, and this is a normal check before a release.",
+      "assumptions": [
+        "The tests ran on a different environment before.",
+        "The serious fault depends on the environment and an existing test covers it."
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "The same 78 tests have the same gaps on each server. They can find an environment problem, but not a fault that no test covers.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [
+    {
+      "word": "most likely",
+      "decidedBy": "Which step examines a kind of fault that the earlier checks did not cover. The setup lists the earlier checks, so the player can compare the steps.",
+      "isStated": true,
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "secondReadWords": [
+    "its results and data"
+  ],
+  "answerShownByForm": "C",
+  "findings": [
+    {
+      "part": "answer C",
+      "category": "comprehension",
+      "severity": "major",
+      "explanation": "\"Its results and data\" is unclear. \"Results\" can mean the output of the app or the test results and scores in the setup. \"Data\" is also unclear, because the app does not hold patient data before the start. A player reads the phrase twice, and the second meaning makes the review look like a repeat of known numbers.",
+      "recommendation": "Name what the expert examines, for example the correctness of the output of the app and the way it protects patient data."
+    },
+    {
+      "part": "answers",
+      "category": "guess-resistance",
+      "severity": "major",
+      "explanation": "Answers A, B and D start with \"A longer\", \"A second\" and \"A second\", so each one announces a repeat of an earlier check. Only C has no repeat word, and only C has the authority phrase \"an outside expert\". With the question covered, C still stands out.",
+      "recommendation": "Remove the repeat words from at least two wrong answers, or describe C without \"outside expert\", so that the four answers read as steps of the same kind."
+    }
+  ],
+  "verdict": "reword"
+}

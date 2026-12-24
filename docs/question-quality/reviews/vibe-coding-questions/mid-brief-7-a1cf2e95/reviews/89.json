@@ -1,0 +1,133 @@
+{
+  "questionKey": "x8bhyFehfSSJ",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A beginner read an AI-written function, sortByPrice, and claims to understand how it works. Which one request gives the strongest evidence that the claim is true or false?",
+  "inferredObjective": "The player knows that a prediction of the behavior of code for a specific case is stronger evidence of understanding than a named purpose, a located line or a successful run.",
+  "givenInformation": [
+    "An AI tool wrote the function, and the beginner did not.",
+    "The function is called sortByPrice.",
+    "The beginner read the function and claims to understand how it works.",
+    "You want to test the claim before the beginner changes the function."
+  ],
+  "explanationOnly": [
+    "The name of the function already gives its purpose and hints at the line that sorts.",
+    "Research on program comprehension separates the skill to trace code from the skill to recognize its purpose.",
+    "People often overrate their understanding of code that they only read.",
+    "A comparator that returns 0 for equal prices keeps the input order when the sort is stable."
+  ],
+  "selectedAnswer": "D",
+  "selectedReason": "The beginner must work out the behavior of the code for a specific input that the name does not reveal. The name sortByPrice gives away the purpose and makes the sort line easy to find, and a run needs no understanding.",
+  "confidence": 0.93,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    {
+      "text": "The name sortByPrice is enough to state the purpose of the function.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "A prediction of behavior for a specific input is stronger evidence of understanding than a statement of purpose, a located line or a successful run.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The beginner answers from the code and does not run it or ask the AI tool.",
+      "kind": "prior-knowledge",
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The question asks if the beginner knows what the function is for, not how it works.",
+      "answer": "B",
+      "removedByText": true,
+      "resolvedBy": "The beginner says \"I understand how this code works\", and the setup asks if that is true."
+    },
+    {
+      "reading": "The question asks if the function itself is correct before the change.",
+      "answer": "C",
+      "removedByText": true,
+      "resolvedBy": "The question asks whether the beginner understands the function, not whether the function works."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "The beginner must connect the behavior to a specific place in the code, which is also the place that a change is likely to touch.",
+      "assumptions": [
+        "The line that sorts is hard to recognize without an understanding of the code."
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "A call with a word such as sort in it is easy to find by its name. To find the line does not show that the beginner knows how it orders the items.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "A short summary in plain words shows that a reader sees the whole and not only separate lines.",
+      "assumptions": [
+        "The beginner cannot get the purpose from another source than the code."
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The name sortByPrice already states the purpose, so a beginner who understood nothing of the body can answer.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "To show that the function works, the beginner must choose an input and know what output is correct.",
+      "assumptions": [
+        "The beginner must predict and explain the output, not only show it."
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "A run is evidence about the function, not about the person. A beginner can run code and see a sorted list with no idea of how it works.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "The case of equal prices is not visible in the name. The beginner must follow the comparison in the code to predict the result, and a wrong mental model shows at once.",
+      "assumptions": [
+        "The beginner predicts the result from the code."
+      ],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It is the only request that makes the beginner reason about the behavior of the code for a specific input.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [
+    {
+      "word": "best",
+      "decidedBy": "How well the reply separates a beginner who knows how the code works from one who only read it. The setup gives this goal with \"You want to know if that is true\".",
+      "isStated": true,
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "secondReadWords": [
+    "what it returns for two equal prices"
+  ],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "answer D",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "\"what it returns for two equal prices\" reads as if the function takes two prices. A function called sortByPrice takes a list of items, so the player must translate the phrase to \"a list in which two items have the same price\". The answer does not change.",
+      "recommendation": "Change \"for two equal prices\" to \"when two items have the same price\"."
+    },
+    {
+      "part": "answers",
+      "category": "consistent-style",
+      "severity": "minor",
+      "explanation": "Answers A, B and C start with \"Ask the beginner to\" and a verb. Only answer D starts with \"Ask the beginner what\", so it stands apart in grammar.",
+      "recommendation": "Give answer D the same form, for example \"Ask the beginner to predict\" before the result."
+    }
+  ],
+  "verdict": "keep"
+}

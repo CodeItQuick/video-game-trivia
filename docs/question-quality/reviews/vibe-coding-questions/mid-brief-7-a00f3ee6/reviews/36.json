@@ -1,0 +1,123 @@
+{
+  "questionKey": "4cSoFUIhTDnC",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A scientist says that they checked an AI-written analysis script and are sure that it is correct. Based on how surveyed researchers say they check such code, which kind of check is the most probable one behind that statement?",
+  "inferredObjective": "The player knows that researchers mostly check AI-generated code informally, by a run of the code and a look at the output, and so knows that \"I checked it\" is weak evidence of correctness.",
+  "givenInformation": [
+    "A scientist uses an AI tool to write analysis scripts.",
+    "The scientist says that they checked this script and are sure that it is correct.",
+    "A survey asked researchers how they check such code.",
+    "The survey is the guide for the estimate."
+  ],
+  "explanationOnly": [
+    "The survey is from 2025.",
+    "The survey had 527 respondents."
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "Most scientists who write code have little formal training in software engineering. Automated tests and code review are uncommon in research scripts, and a run of the script with a look at the output is the default check. It also needs the least effort, and the scientist must run the script anyway to get the analysis.",
+  "confidence": 0.93,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    {
+      "text": "The most common check in the survey is the most likely check of this scientist.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": "The question says \"if the survey is a guide\"."
+    },
+    {
+      "text": "Researchers seldom write automated tests or get code review for analysis scripts.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "Researchers check AI-written code by a run and a look at the output more often than with a second AI tool.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The words \"I am sure that it is correct\" are a clue that this scientist did a strong check, so the question asks which check justifies that confidence.",
+      "answer": "B",
+      "removedByText": true,
+      "resolvedBy": "The question asks what the scientist most likely did with the survey as the guide, not what justifies the confidence."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "A scientist must run an analysis script to get a result, and a result that looks plausible is what most researchers accept as a check. It is the cheapest check and needs no software engineering skill.",
+      "assumptions": [
+        "Informal checks are the most common ones among researchers."
+      ],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "Research code usually has no automated tests and no code review, and a look at the output is the usual check of a script.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "The scientist is sure that the script is correct, and automated tests are the check that gives such confidence. An AI tool also makes tests cheap to write.",
+      "assumptions": [
+        "Researchers commonly write tests for one-off analysis scripts."
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Automated tests are uncommon in research scripts, so this is a less likely check than a run of the script.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "Peer review is part of the culture of science, so a scientist can ask a colleague to look at the script.",
+      "assumptions": [
+        "The habit of peer review for papers extends to analysis scripts."
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Code review is uncommon in research groups, and the scientist says \"I checked\", which describes a check that the scientist did alone.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "A person who already uses an AI tool can paste the script into a second tool at almost no cost and ask if it is correct.",
+      "assumptions": [
+        "Researchers commonly use more than one AI tool to check code."
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "This check is an extra step on top of a run of the script, and fewer people do it than look at the output.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [
+    {
+      "word": "most likely",
+      "decidedBy": "How frequently the surveyed researchers reported each check.",
+      "isStated": true,
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "question",
+      "category": "practical-relevance",
+      "severity": "minor",
+      "explanation": "The question asks the player to estimate the most common survey response (\"most likely ... if the survey is a guide\"). The useful decision is how much to trust \"I checked this script\", and the question does not mention it.",
+      "recommendation": "Add a few words that connect the estimate to a decision, for example that the player must decide how far to rely on the script."
+    },
+    {
+      "part": "setup",
+      "category": "brevity",
+      "severity": "minor",
+      "explanation": "The year \"2025\" and the count \"527\" do not help the player to choose an answer.",
+      "recommendation": "Write \"In a survey, researchers described how they check such code\", and move the year and the count to the explanation."
+    }
+  ],
+  "verdict": "keep"
+}

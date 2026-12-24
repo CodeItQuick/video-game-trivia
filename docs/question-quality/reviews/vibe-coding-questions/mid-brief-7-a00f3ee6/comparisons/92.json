@@ -1,0 +1,13 @@
+{
+  "questionKey": "oLWZpdaffp97",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "Both objectives ask the player to choose an independent review of results and data, because tests, usability scores and the absence of crashes do not show silent faults.",
+  "flags": [
+    {
+      "kind": "no-knowledge",
+      "explanation": "The setup lists tests, ease of use and no crashes as good. A \"records each crash\", B is \"a second survey on ease of use\" and D is \"a second run of the tests\", so each one repeats a check that already passed. Only \"A review of its results and data by an outside expert\" is new, and a player can choose it by elimination.",
+      "suggestedFix": "Replace one or two of the answers that repeat a check with a new check that misses silent faults, such as a load test with many users at one time. The player must then know which check finds wrong results and exposed data."
+    }
+  ]
+}

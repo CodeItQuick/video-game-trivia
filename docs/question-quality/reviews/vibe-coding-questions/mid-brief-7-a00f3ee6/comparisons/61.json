@@ -1,0 +1,13 @@
+{
+  "questionKey": "lZN+c9Bz+Rbq",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "Both objectives say that beginners ask the AI tool for another repair when its code is wrong, and do not look for the fault themselves. The reviewer adds the result for the teacher, which is a wider statement of the same concept. The question asks what most beginners do, so the text tests the written prediction.",
+  "flags": [
+    {
+      "kind": "no-knowledge",
+      "explanation": "The reviewer marked the question as answerable without knowledge, and the text supports that. \"The teacher expects the wrong AI code to make them look for the fault themselves\" signals that the expectation is wrong, which removes the answer \"They read the code, find the fault and correct it\". \"The beginners can use the tool as much as they want\" then points to \"They send the code back and ask for another fix\", which is also the answer with the least effort.",
+      "suggestedFix": "Delete the sentence about what the teacher expects, and keep the task, the beginners and the free use of the tool. The setup then does not show which result is the surprise."
+    }
+  ]
+}

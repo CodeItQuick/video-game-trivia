@@ -1,0 +1,119 @@
+{
+  "questionKey": "w/SmqvvwHlSS",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A report shows that an agent succeeded on most large programs with precise specifications and several days per attempt. What can you conclude from that report about a newer agent that gets a precise specification and only one afternoon?",
+  "inferredObjective": "The player does not extend a benchmark result to a time budget that the benchmark did not measure, in the optimistic or the pessimistic direction.",
+  "givenInformation": [
+    "An AI agent built most of the large programs in a benchmark.",
+    "The specifications in the benchmark were precise.",
+    "The agent had several days for each attempt.",
+    "The report shows no shorter runs.",
+    "The manager also has a precise specification.",
+    "The manager gives a newer agent one afternoon."
+  ],
+  "explanationOnly": [
+    "The name of the benchmark and of the report.",
+    "The exact success rate and the exact time limit of the attempts.",
+    "The name of the agent and of the newer agent."
+  ],
+  "selectedAnswer": "D",
+  "selectedReason": "The report measured attempts of several days only and shows no shorter runs. It gives no evidence about a run of one afternoon, so the chance of success there is unknown from the report.",
+  "confidence": 0.96,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    {
+      "text": "The report has no data for runs as short as one afternoon.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": "The setup says that the report shows no shorter runs."
+    },
+    {
+      "text": "The time that an agent gets can change its chance to finish a large program.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The size of the program of the manager is similar to the size of the programs in the benchmark.",
+      "kind": "missing",
+      "changesAnswer": false,
+      "resolvedBy": "A statement of the size of the program of the manager."
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The question asks for the best personal estimate of success in the afternoon, not for what the report supports.",
+      "answer": "C",
+      "removedByText": true,
+      "resolvedBy": "The question asks what the report says."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "Newer agents usually do better than older ones on the same tasks, so the reported success rate is a lower limit for the newer agent.",
+      "assumptions": [
+        "The newer agent is better at this type of task.",
+        "The gain from the newer agent is larger than the loss from the shorter time."
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "The report did not test the newer agent, and the newer agent gets much less time. The report supports no comparison between the two cases.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "The benchmark succeeded with precise specifications, and the manager has one too, so the main condition for success is the same.",
+      "assumptions": [
+        "The precise specification caused the success, and the time did not matter."
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "The specification is only one of the two conditions of the result. The other condition, several days for each attempt, is not met, and the report does not show that it is unimportant.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "The agent got several days for each large program, so one afternoon is a small part of the time that the work took.",
+      "assumptions": [
+        "The agent needed all of the time that it had."
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "The report says that the agent had several days, not that it needed them. Without shorter runs, the report does not support a chance near zero.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "The only evidence is from attempts of several days. No shorter run is shown, so the report cannot give a chance for one afternoon.",
+      "assumptions": [
+        "The report has no data for shorter runs, as the setup states."
+      ],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It is the only answer that does not claim more than the report measured. The setup gives both facts that it needs.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "answer D",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "The words \"the agent\" mean the agent of the report in answer D, but they mean the newer agent in answer A. The words \"had much more time\" make the meaning clear, but the scenario has two agents.",
+      "recommendation": "In answer D, write \"the agent in the report\"."
+    },
+    {
+      "part": "setup",
+      "category": "guess-resistance",
+      "severity": "minor",
+      "explanation": "The words \"the report shows no shorter runs\" almost state the answer. A careful reader without software knowledge gets from them to \"unknown\" in one step. The fact is necessary, because without it answer D is not certain.",
+      "recommendation": "Keep the fact, but state it more neutrally, for example as the time limit that applied to every attempt in the report."
+    }
+  ],
+  "verdict": "keep"
+}

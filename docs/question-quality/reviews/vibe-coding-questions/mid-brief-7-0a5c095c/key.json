@@ -1,0 +1,61 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "mid.ts",
+  "seed": "1798111001475",
+  "questions": [
+    {
+      "position": 40,
+      "questionKey": "0MOLyQghRJ+t",
+      "slots": {
+        "A": "b",
+        "B": "c",
+        "C": "a",
+        "D": "e"
+      },
+      "correct": "B",
+      "tags": [
+        "Iteration & Repair",
+        "Missing Context"
+      ],
+      "intent": {
+        "learningObjective": "Identify a debugging request that states both the intended behavior and the observed problem.",
+        "assessmentType": "practical-application",
+        "intendedAudience": "a developer with some experience of AI tools",
+        "requiredKnowledge": [
+          "what a prompt to an AI assistant is"
+        ],
+        "essentialContext": [
+          "the first request holds only the code and a short instruction",
+          "many requests describe neither the problem nor the wanted behavior"
+        ],
+        "misconceptionTested": "any extra detail in a debugging request fills the gap",
+        "evidenceClaimIds": [
+          "vibe_coding-82"
+        ],
+        "distractors": [
+          {
+            "optionId": "a",
+            "misconception": "A technical detail such as the version fills the gap.",
+            "whyPlausible": "Some bugs do come from a difference between two versions.",
+            "whyIncorrect": "The version does not say what the code must do or what goes wrong.",
+            "isInvented": true
+          },
+          {
+            "optionId": "b",
+            "misconception": "A note about earlier attempts describes the problem.",
+            "whyPlausible": "It shows that the beginner worked on the bug.",
+            "whyIncorrect": "It does not say what goes wrong or which result is correct.",
+            "isInvented": true
+          },
+          {
+            "optionId": "e",
+            "misconception": "An instruction on how to think replaces the missing facts.",
+            "whyPlausible": "Prompts that ask for steps are common advice.",
+            "whyIncorrect": "The instruction gives the assistant no fact about the goal or the problem.",
+            "isInvented": true
+          }
+        ]
+      }
+    }
+  ]
+}

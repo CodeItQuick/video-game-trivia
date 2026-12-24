@@ -1,0 +1,100 @@
+{
+  "questionKey": "Z6ZrQFP6hhwA",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "One web page that an AI model generated, and a blind customer who uses a screen reader.",
+      "inEvidence": "300 UIs from three commercial models, an evaluation of ChatGPT and Claude output, and failures for screen reader users.",
+      "standing": "match",
+      "explanation": "An AI-generated web page is one case of the 'LLM-generated UIs' that were studied, and the claim names 'screen reader users'.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "An automated checker that tests the code against rules reports no faults, and the user still cannot tell what the images show.",
+      "inEvidence": "A generated interface can pass automated accessibility checks and still fail screen reader users, because syntactic checkers cannot see semantic violations.",
+      "standing": "match",
+      "explanation": "The setup describes the same two states as the claim: the page passes 'automated accessibility checks' and it fails a screen reader user.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The descriptions of the images say nothing useful.",
+      "inEvidence": "541 semantic violations, such as meaningless alt text.",
+      "standing": "match",
+      "explanation": "Image descriptions that say nothing useful are the 'meaningless alt text' that the claim names as an example of a semantic violation.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Useless descriptions are the reason that the user cannot tell what the images show, and the checker does not report them.",
+      "inEvidence": "Semantic violations such as meaningless alt text fail screen reader users, and syntactic checkers cannot see them.",
+      "standing": "match",
+      "explanation": "The question goes from the semantic fault to the failure for the user, which is the same direction as the claim.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The setup says 'an AI model' and gives no model or date.",
+      "inEvidence": "Three commercial models, ChatGPT and Claude output, and models of 2025 to 2026.",
+      "standing": "match",
+      "explanation": "The question does not name the limit on model dates, but the limit does not change the answer. The lesson is that a check of rules does not show that a description is useful, and the claim supports it.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "The question asks for 'the most likely cause'.",
+      "inEvidence": "Moderate grade. The claim says that an interface 'can pass' the checks and still fail users.",
+      "standing": "match",
+      "explanation": "The words 'most likely' leave room for other causes, which agrees with a moderate grade and with 'can'.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "observational",
+    "basis": "A 2026 analysis of 300 LLM-generated UIs, and a 2025 evaluation of ChatGPT and Claude output in which expert review found semantic structure barriers that persisted"
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "Useless image descriptions are the most likely cause of the problem of the user.",
+      "inEvidence": "An observational analysis found semantic violations, such as meaningless alt text, that fail screen reader users and that syntactic checkers cannot see.",
+      "severity": "none",
+      "explanation": "The question identifies a fault that the claim itself links to the failure of screen reader users. It does not turn a correlation into a cause.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "The most likely cause for one page and one customer.",
+      "inEvidence": "Violations that were counted across 300 UIs.",
+      "severity": "none",
+      "explanation": "The question asks for 'the most likely cause' and does not state a certain result for the one page.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "The question asks what is most likely.",
+      "inEvidence": "A generated interface can pass the checks and still hold faults such as meaningless alt text.",
+      "severity": "none",
+      "explanation": "The words 'most likely' do not say that the result always happens.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The question explains why one page fails one user.",
+      "inEvidence": "The corpus shows a type of fault that passes syntactic checkers and fails screen reader users.",
+      "severity": "none",
+      "explanation": "The setup gives the facts that point to this fault: no fault from the checker, and images that the user cannot understand. The question asks only for the most likely cause.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "A web page from an AI model that is not named.",
+      "inEvidence": "UIs from three commercial models, and output of ChatGPT and Claude.",
+      "severity": "none",
+      "explanation": "The evidence covers more than one model, and the question gives one example. It makes no statement about all models.",
+      "suggestedFix": ""
+    }
+  ]
+}

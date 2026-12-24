@@ -1,0 +1,55 @@
+{
+  "explanationKey": "u/N7pWI4q7m5",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "b",
+  "checks": [
+    {
+      "check": "agrees-with-key",
+      "passes": true,
+      "reason": "\"Such a score does not describe one afternoon\" and \"no short run was measured\" support the marked answer, that the chance is unknown because the agent had much more time. No sentence supports a different answer.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "agrees-with-text",
+      "passes": true,
+      "reason": "The explanation discusses the displayed scenario: the precise specification, the one afternoon, the newer agent and the absence of short runs. The numbers \"19 of 22\" and \"up to 19 days\" are given as a research finding. No answer is named by a letter or a position.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "explains-key",
+      "passes": true,
+      "reason": "It gives the reason: \"A benchmark score belongs to the time budget behind it\", and the attempts had days, so the score \"does not describe one afternoon\".",
+      "suggestedFix": ""
+    },
+    {
+      "check": "answers-distractor",
+      "passes": true,
+      "reason": "A player who picked the almost-zero answer reads \"The chance is not zero either, because no short run was measured\", and learns that the report has no data to support a claim of failure in a short run.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "separates-inference",
+      "passes": false,
+      "reason": "\"The chance is not zero either, because no short run was measured\" states a fact about the chance that the evidence does not give. A missing measurement shows only that the report cannot say that the chance is near zero. It does not show that the chance is above zero.",
+      "suggestedFix": "Change \"The chance is not zero either, because no short run was measured\" to \"The report does not show that the chance is almost zero either, because no short run was measured\"."
+    },
+    {
+      "check": "states-limits",
+      "passes": true,
+      "reason": "It gives the limits that change the use of the answer: the year (\"In 2026 benchmarks\"), the type of task (\"large tasks from precise specifications\") and the budget (\"up to 19 days\"). The names of the benchmarks and models change nothing for the player.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "states-lesson",
+      "passes": true,
+      "reason": "The last sentence gives an action for work: \"Before you promise a date, give the agent one small part of the program and measure the time.\"",
+      "suggestedFix": ""
+    },
+    {
+      "check": "adds-no-premise",
+      "passes": true,
+      "reason": "The setup already gives each necessary fact: \"several days for each attempt\", \"the report shows no shorter runs\", the precise specification, the newer agent and the one afternoon. The explanation adds only research numbers.",
+      "suggestedFix": ""
+    }
+  ]
+}

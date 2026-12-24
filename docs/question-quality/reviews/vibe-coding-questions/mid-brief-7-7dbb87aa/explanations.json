@@ -1,0 +1,50 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "mid.ts",
+  "questions": [
+    {
+      "position": 48,
+      "questionKey": "UQZVcmu2N/Rj",
+      "explanationKey": "nEMPZf+SLgQ+",
+      "setup": "A school chooses ten students for a vibe coding project. It has two scores for each student: writing skill and computer science grades. It will use each score that predicts how well a student vibe codes.",
+      "question": "Which scores does a 2026 study of 100 students support?",
+      "correctAnswer": "Both of the two scores",
+      "wrongAnswers": {
+        "a": "Only the writing score",
+        "b": "Only the computer science score",
+        "e": "Neither of the two scores"
+      },
+      "explanation": "Both scores predicted performance in the preregistered study. The computer science score continued to predict it after the researchers took general cognitive skills into account. A person can expect only writing to matter, because the work is done in prompts. A person can also expect only computer science to matter, because the result is code. A school that uses one of the scores ignores a useful one. The study measured university and college students in one vibe coding environment. It does not say how younger pupils or professionals perform.",
+      "evidence": [
+        {
+          "claimId": "vibe_coding-04",
+          "claim": "Programming knowledge still predicts vibe coding success: both writing skill and computer-science achievement predicted performance, and CS achievement stayed significant after controlling for general cognitive skills",
+          "grade": "moderate",
+          "boundary": "A preregistered 2026 study of 100 tertiary students in a vibe coding environment that mirrors commercial tools. A 2025 case study found that debugging demanded a foundation in programming concepts"
+        }
+      ]
+    },
+    {
+      "position": 56,
+      "questionKey": "Z6ZrQFP6hhwA",
+      "explanationKey": "p6QlH+TbIA+N",
+      "setup": "An AI model generated your web page. An automated accessibility checker, which tests the code against rules, reports no faults. A blind customer uses a screen reader, which reads the page aloud, and cannot tell what the images show.",
+      "question": "What is the most likely cause?",
+      "correctAnswer": "The descriptions of the images say nothing useful",
+      "wrongAnswers": {
+        "a": "The code of the images has no descriptions at all",
+        "b": "The page puts the images in a confusing order",
+        "e": "The screen reader does not support this type of image"
+      },
+      "explanation": "A checker can see if a description exists, but it cannot judge if the words help a person. A description such as \"image\" passes the rule and tells the customer nothing. If the descriptions did not exist, the checker reports a fault. The order of the images does not explain why each one stays unclear. A screen reader reads the description, so the type of the image is not important. In a 2026 analysis, 300 generated interfaces held 541 faults of meaning that such checkers cannot see. So test a generated page with a screen reader too.",
+      "evidence": [
+        {
+          "claimId": "vibe_coding-73",
+          "claim": "A generated interface can pass automated accessibility checks and still fail screen reader users: 300 UIs from three commercial models held 541 semantic violations, such as meaningless alt text, that syntactic checkers cannot see",
+          "grade": "moderate",
+          "boundary": "A 2026 analysis of 300 LLM-generated UIs, and a 2025 evaluation of ChatGPT and Claude output in which expert review found semantic structure barriers that persisted. Models of 2025 to 2026"
+        }
+      ]
+    }
+  ]
+}

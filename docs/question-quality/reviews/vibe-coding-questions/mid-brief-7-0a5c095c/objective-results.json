@@ -1,0 +1,26 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "mid.ts",
+  "withoutIntent": [],
+  "results": [
+    {
+      "position": 40,
+      "questionKey": "0MOLyQghRJ+t",
+      "sameConcept": true,
+      "reason": "Both objectives ask the player to recognize the debugging request that states the observed behavior and the wanted behavior. The question text tests this: only \"It prints 9 in place of 10\" states both. The reviewer adds the contrast with requests that give other context, which is a wider statement of the same concept.",
+      "flags": [
+        {
+          "kind": "reading",
+          "explanation": "The setup names the two absent items: \"many debugging requests describe neither the problem nor the behavior that the student wants\". The question then asks for \"the information that is absent\". A careful reader matches these words to \"It prints 9 in place of 10\" and does not decide what a debugging request needs.",
+          "suggestedFix": "Remove the sentence \"Studies of students found that...\" from the setup, and ask which new request helps the assistant most to find the defect. The player must then know which information a debugging request needs.",
+          "rule": "QQ030"
+        },
+        {
+          "kind": "no-knowledge",
+          "explanation": "The blind reviewer marked the question as answerable without knowledge. The setup lists what is absent, and only \"It prints 9 in place of 10\" describes a wrong result and a wanted result. The other answers give \"two changes already\", \"Python 3.12\" and \"Think about each step first\", so general reasoning removes them.",
+          "suggestedFix": "Remove the list of absent items from the setup. Also change one wrong answer so that it states only the observed problem, for example the wrong output without the expected output. The player must then know that a request needs both items."
+        }
+      ]
+    }
+  ]
+}

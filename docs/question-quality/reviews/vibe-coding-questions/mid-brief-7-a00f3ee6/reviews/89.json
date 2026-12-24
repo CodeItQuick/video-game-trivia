@@ -1,0 +1,138 @@
+{
+  "questionKey": "Aq4eLuaIJI1L",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A beginner claims to understand a function that an AI tool wrote. Which of four actions gives the best evidence that the claim is true?",
+  "inferredObjective": "The player knows that a person shows understanding of code when they predict its behavior for a concrete input, and that a claim of understanding, an explanation from a tool or a correct run does not show it.",
+  "givenInformation": [
+    "An AI tool wrote the function.",
+    "The beginner read the function.",
+    "The beginner says that they understand what the code does.",
+    "In a 2025 study, beginners understood such code in only about a third of the cases.",
+    "The question asks for the check that shows best if the beginner understands the function."
+  ],
+  "explanationOnly": [
+    "The year of the study.",
+    "The exact share of cases in which beginners understood the code."
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "To say what the function returns for an input that another person chose, the beginner must trace the code. The result is right or wrong, so it tests the claim. The other actions give an explanation from the tool, a second self-report, or evidence about the code and not about the beginner.",
+  "confidence": 0.96,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    {
+      "text": "In answer B, the beginner is the person who is asked, and not the AI tool.",
+      "kind": "missing",
+      "changesAnswer": true,
+      "resolvedBy": "The words \"Ask the beginner\" in answer B."
+    },
+    {
+      "text": "The beginner predicts the result and does not run the function first.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The person who checks knows the correct result for the chosen input, or can run the function to get it.",
+      "kind": "prior-knowledge",
+      "changesAnswer": false,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The claim of a beginner to understand the code is not reliable evidence.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "Answer B tells you to ask the AI tool what the function returns, because answer A also asks the AI tool and answer B names nobody. Then answer B does not test the beginner, and answer C is the only one that gets a response from the beginner.",
+      "answer": "C",
+      "removedByText": false,
+      "resolvedBy": "Answer B names the beginner as the person who is asked."
+    },
+    {
+      "reading": "The question asks if the function itself is correct.",
+      "answer": "D",
+      "removedByText": true,
+      "resolvedBy": "The question says \"if this beginner understands the function\"."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "An explanation from the tool gives the beginner a reference. The beginner can compare it with their own idea of the code and find a gap.",
+      "assumptions": ["The beginner compares the explanation honestly with their earlier idea and reports the difference."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "The tool does the explanation, so the beginner produces nothing that can be examined. It teaches and does not check.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "The beginner must trace the code to predict the result for a new input. The prediction is right or wrong, so it does not depend on what the beginner believes about their own understanding.",
+      "assumptions": ["The beginner is asked.", "The beginner answers without a run of the function."],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It is the only action that makes the beginner show knowledge of the behavior of the code in a form that can be wrong.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "A question about certainty can make the beginner think again and admit a doubt. Low certainty is a useful signal.",
+      "assumptions": ["The certainty of a beginner matches their real understanding."],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "It is a second self-report. The setup shows that beginners often do not understand such code, so a stronger claim adds little evidence.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "A run shows what the function really does, and a person who sees the results learns its behavior.",
+      "assumptions": ["Correct behavior of the function says something about the reader of the function."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "A run tests the code. The function can be correct while the beginner does not understand it.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [
+    {
+      "word": "best",
+      "decidedBy": "The strength of the evidence that the beginner understands the function. The question states this with \"shows best if this beginner understands the function\".",
+      "isStated": true,
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "secondReadWords": [
+    "\"Ask what the function returns\" in answer B: the text does not say who is asked",
+    "\"their answer\" in answer C: the scenario has no answer, only a statement by the beginner"
+  ],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "answer B",
+      "category": "comprehension",
+      "severity": "major",
+      "explanation": "\"Ask what the function returns for an input that you choose\" does not say who is asked. Answer A asks the AI tool and answer C asks the beginner, so a player can read B as a question to the AI tool. On that reading, B does not test the beginner.",
+      "recommendation": "Name the person: \"Ask the beginner what the function returns for an input that you choose\"."
+    },
+    {
+      "part": "answer C",
+      "category": "comprehension",
+      "severity": "major",
+      "explanation": "\"how sure they are of their answer\" refers to an answer, but the beginner gave no answer in the setup. The beginner only made a statement. The player must read the option again to find what \"their answer\" is.",
+      "recommendation": "Refer to the statement in the setup, for example \"how sure they are that they understand it\"."
+    },
+    {
+      "part": "answers",
+      "category": "distractor-quality",
+      "severity": "major",
+      "explanation": "The question asks for a check of the beginner. In A the AI tool does the explanation, and in D the function is run, so neither gets any response from the beginner. A person with some knowledge sees this at once. Only C is left as a wrong answer that this person can pick, and the setup already makes a self-report weak. A careful reader who never worked with software can also find B by elimination.",
+      "recommendation": "Change A and D so that the beginner does something that looks like proof of understanding but is weaker than a prediction, for example a summary of the function in general words."
+    }
+  ],
+  "verdict": "reword"
+}

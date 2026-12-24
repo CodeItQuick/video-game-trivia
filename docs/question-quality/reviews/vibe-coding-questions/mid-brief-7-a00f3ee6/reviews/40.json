@@ -1,0 +1,116 @@
+{
+  "questionKey": "wTDJ1FsDi8AO",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A beginner sends an AI assistant only the code and a plea to fix it. Which added item supplies the information that this kind of bare debugging request usually leaves out?",
+  "inferredObjective": "The player knows that a useful debugging request states the expected behavior and the actual behavior, not only the code.",
+  "givenInformation": [
+    "A beginner asks an AI assistant for help with a bug.",
+    "The request holds the code and the words \"Fix this, please.\" and nothing else.",
+    "Many debugging requests from beginners look like this one.",
+    "The question asks for the addition that gives information that such requests most often lack."
+  ],
+  "explanationOnly": [
+    "Which studies of beginners found the pattern, and how frequent it was.",
+    "Why a model that sees only the code can repair a different problem from the one that the beginner has."
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "The request already holds the code, but it does not say what is wrong. The expected result and the actual result define the bug. A adds an instruction and no information, B mostly repeats what the request holds, and D has no relation to the bug.",
+  "confidence": 0.97,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    {
+      "text": "The request does not state the expected result or the actual result.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "A description of the expected and the actual behavior helps to locate a bug.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The code alone does not reliably show what the beginner wants it to do.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "Which addition to the prompt most improves the reply of the assistant, whether or not it adds information?",
+      "answer": "A",
+      "removedByText": true,
+      "resolvedBy": "The question asks for the addition that gives information that the request lacks."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "A request for step-by-step reasoning is a known prompt technique, and it can improve the analysis of a bug.",
+      "assumptions": [
+        "The request lacks a reasoning instruction more than it lacks facts about the bug."
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "It is an instruction about the method of the assistant. It gives no information about the bug, and the question asks for information.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "Comments on each line can show what the beginner believes that each line does, so the assistant can compare the intent with the code.",
+      "assumptions": [
+        "The comments state the intent of the beginner and not only what the line does."
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "The request already holds the code. Comments on lines do not state the symptom, and a beginner with a bug can write comments that are wrong. C states the goal and the symptom directly.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "The expected result and the actual result tell the assistant what the bug is. The request holds neither of them.",
+      "assumptions": [
+        "The assistant needs a description of the problem to repair the correct thing."
+      ],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It is the only answer that describes the bug, and the setup shows that this description is absent.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "The name of the course can tell the assistant the level of the beginner and the methods that the course permits.",
+      "assumptions": [
+        "The difficulty is the level of the explanation and not the bug."
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The course name and the deadline tell nothing about what the code does wrong.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [
+    {
+      "word": "most often",
+      "decidedBy": "How frequently each type of information is absent from the debugging requests of beginners.",
+      "isStated": false,
+      "changesAnswer": false,
+      "resolvedBy": "A count of the missing items in the studies settles it. The answer stays the same, because only C describes the bug."
+    }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "answers",
+      "category": "distractor-quality",
+      "severity": "major",
+      "explanation": "Only B is a wrong answer that a person with some knowledge can pick. The question asks for \"the information that such requests most often lack\", and A is \"A request to think step by step\", which is an instruction and not information. D, \"The name of the course and the date of the deadline\", has no relation to a bug, and a player sees that at once.",
+      "recommendation": "Replace D with a fact about the code that a beginner can believe is the missing part, such as the language and its version. Replace A with another item of information that sounds useful but does not describe the bug."
+    }
+  ],
+  "verdict": "reword"
+}

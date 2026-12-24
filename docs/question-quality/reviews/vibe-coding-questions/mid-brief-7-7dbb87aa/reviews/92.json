@@ -1,0 +1,145 @@
+{
+  "questionKey": "ljgqOhs2EX3t",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A doctor made an app with an AI tool. It passes its tests, users find it easy, and it did not crash. Before the clinic uses it with real patient data, which one extra step has the best chance to show a serious problem that the present evidence does not show?",
+  "inferredObjective": "The player knows that passed tests, a good usability score and no crashes do not show that an AI-built app gives correct output or protects sensitive data, and picks the check that covers that gap.",
+  "givenInformation": [
+    "A doctor built the app with an AI tool.",
+    "The app passes all 78 of its automated tests.",
+    "Users give it 92 of 100 points for ease of use.",
+    "The app never crashed.",
+    "The clinic will start to use it with patient data.",
+    "The step occurs before the start."
+  ],
+  "explanationOnly": [
+    "The exact number of tests (78).",
+    "The exact usability score (92 of 100).",
+    "The study or case that the scenario comes from."
+  ],
+  "selectedAnswer": "D",
+  "selectedReason": "The setup already gives evidence on ease of use and on crashes, so B and C repeat known signals. No evidence covers if the output is correct or if patient data is protected, and those faults are silent and serious in a clinic. A finds deployment faults, but it does not look for wrong output or a data leak.",
+  "confidence": 0.96,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    {
+      "text": "The app will handle patient data, so a privacy fault is serious.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "Passed automated tests do not show that the output is correct or that the data is protected, because the tests can miss the same things that the builder missed.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "A wrong output or a data leak usually causes no crash.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The app gives answers, such as a calculation or advice, that a person can check.",
+      "kind": "missing",
+      "changesAnswer": false,
+      "resolvedBy": "A few words in the setup that say what the app does for the doctor."
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "Which step finds a fault that appears only in the real environment of the clinic?",
+      "answer": "A",
+      "removedByText": true,
+      "resolvedBy": "The question asks for any serious fault, and the setup points to patient data and not to a change of server."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "An app that works on the machine of its builder can fail in production. The configuration, the access rights and the network of the clinic server differ, and a test there can show a serious fault before patients are affected.",
+      "assumptions": [
+        "The app did not run on the clinic server before.",
+        "The most serious faults come from the environment and not from the app."
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "A test on the server mostly shows if the app runs there. It does not examine if the output is correct or if patient data can leak, and the setup gives no sign of an environment problem.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "More doctors can report confusing screens, and a confusing screen in a clinic can cause a harmful mistake.",
+      "assumptions": [
+        "The present usability score comes from too few or the wrong users.",
+        "A serious fault shows itself as a usability problem."
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The setup already reports a high score for ease of use. A survey of opinion on ease does not find wrong output or a data leak.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "A week of realistic use gives more load and more varied input than earlier use, so it can show crashes that did not occur before.",
+      "assumptions": [
+        "The serious faults of the app cause crashes.",
+        "The earlier use was too short to show them."
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "The app never crashed, and the trial records crashes only. Wrong output and privacy faults cause no crash, so the trial does not record them.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "Correct output and privacy are the two risks that matter most with patient data, and no present evidence covers them. A person who did not build the app does not share the blind spots of the builder and the AI tool.",
+      "assumptions": [
+        "The passed tests do not prove correct output or privacy.",
+        "The reviewer has the skill to check both."
+      ],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It is the only step that looks at the areas with no evidence, and faults in those areas are both silent and serious.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [
+    {
+      "word": "most likely",
+      "decidedBy": "The chance that the step shows a serious fault that the tests, the usability score and the crash record did not show.",
+      "isStated": true,
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "secondReadWords": [
+    "its answers"
+  ],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "answers",
+      "category": "distractor-quality",
+      "severity": "major",
+      "explanation": "Only answer A tempts a person with some knowledge. The setup says that users give 92 of 100 points for ease of use, and B measures ease of use again. The setup says that the app never crashed, and C records only crashes. A reader drops both at once because each repeats a signal that is already good.",
+      "recommendation": "Change B or C to a step that can find a new kind of fault but misses wrong output and privacy, such as a larger set of automated tests that the same AI tool writes."
+    },
+    {
+      "part": "answer D",
+      "category": "comprehension",
+      "severity": "major",
+      "explanation": "The words 'its answers' need a second read. The setup never says what the app does or that it gives answers, so the player must guess that the phrase means the output of the app.",
+      "recommendation": "Say in the setup what the app does, for example that it calculates doses, or write 'its results' in answer D."
+    },
+    {
+      "part": "setup",
+      "category": "guess-resistance",
+      "severity": "minor",
+      "explanation": "A careful reader with no software experience finds D from the text. 'Patient data' in the setup matches 'privacy' in D, and the setup already covers ease of use and crashes, which removes B and C.",
+      "recommendation": "Let one more wrong answer also refer to the patient data, so that the match of words does not select D."
+    }
+  ],
+  "verdict": "reword"
+}

@@ -1,0 +1,48 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "mid.ts",
+  "results": [
+    {
+      "position": 40,
+      "questionKey": "RmMTfArRnRp+",
+      "explanationKey": "blgD4/7SDIld",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "b",
+      "failures": []
+    },
+    {
+      "position": 48,
+      "questionKey": "UQZVcmu2N/Rj",
+      "explanationKey": "wdj2WGof7Yug",
+      "promptVersion": "explanation-brief-1",
+      "status": "revise",
+      "strongestDistractor": "a",
+      "failures": [
+        {
+          "check": "states-limits",
+          "reason": "The question gives the year and the 100 students, and the explanation gives the one environment and the limit on professionals. But it says only that \"The study measured students\", and the boundary says tertiary students. The scenario is about \"a school\", so a player can apply the result to younger pupils that the study did not measure.",
+          "suggestedFix": "In the last sentence, change \"measured students\" to \"measured university and college students\"."
+        }
+      ]
+    },
+    {
+      "position": 48,
+      "questionKey": "UQZVcmu2N/Rj",
+      "explanationKey": "nEMPZf+SLgQ+",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "b",
+      "failures": []
+    },
+    {
+      "position": 56,
+      "questionKey": "Z6ZrQFP6hhwA",
+      "explanationKey": "p6QlH+TbIA+N",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "a",
+      "failures": []
+    }
+  ]
+}

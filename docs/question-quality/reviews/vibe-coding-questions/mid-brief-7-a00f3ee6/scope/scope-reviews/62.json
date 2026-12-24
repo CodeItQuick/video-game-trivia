@@ -1,0 +1,100 @@
+{
+  "questionKey": "CcL55abvlQRx",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "A review of 47 sources on vibe coding, published in 2026.",
+      "inEvidence": "A multivocal review of 28 peer-reviewed and 19 grey sources to October 2025, and a 2026 mixed-methods study of 85 surveyed users and 39 interviews.",
+      "standing": "match",
+      "explanation": "28 and 19 sources make the 47 sources of the setup. The boundary does not give the publication year of the review, only that its sources go to October 2025. The year does not change the answer.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "Vibe coding for software in production, compared with prototypes.",
+      "inEvidence": "The evidence is 'strongest for prototypes and user-interface work and weakest for production, data-intensive and safety-critical use'.",
+      "standing": "match",
+      "explanation": "Prototypes and production are both named in the claim, and the question compares the same two situations.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "How much is known about the results: 'Its results are less known than in prototypes'.",
+      "inEvidence": "The strength of the evidence for each use. The boundary says that it 'Describes where evidence exists, not a measured failure rate'.",
+      "standing": "match",
+      "explanation": "The correct answer is about the amount of knowledge and not about the quality or the failure of the software. That is the measure of the claim.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Less is known about production than about prototypes.",
+      "inEvidence": "The evidence is strongest for prototypes and weakest for production.",
+      "standing": "match",
+      "explanation": "'Less known than in prototypes' goes the same way as 'strongest for prototypes' and 'weakest for production'.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The setup says that the review 'did not measure how often projects fail'.",
+      "inEvidence": "'Describes where evidence exists, not a measured failure rate'.",
+      "standing": "match",
+      "explanation": "The setup states the one limit that changes the answer. This limit also removes the wrong answer 'It fails more often than in prototypes'.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "The question asks what the review supports, and the answer is a statement about limited knowledge.",
+      "inEvidence": "Moderate grade, with evidence that is strongest for prototypes and weakest for production.",
+      "standing": "match",
+      "explanation": "'What does the review support' ties the answer to the source. The setup says 'much evidence on prototypes' where the claim says only 'strongest', but the answer uses only the comparison, which the claim supports.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "observational",
+    "basis": "'A multivocal review of 28 peer-reviewed and 19 grey sources' and 'a 2026 mixed-methods study of 85 surveyed users and 39 interviews'"
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "Results in production are less known than in prototypes.",
+      "inEvidence": "An observational description of where evidence exists.",
+      "severity": "none",
+      "explanation": "The question does not say that vibe coding or production use causes a result. It describes only what the review found.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "A statement about the review as a whole.",
+      "inEvidence": "A statement about the body of evidence.",
+      "severity": "none",
+      "explanation": "The question does not apply the finding to one person, one team or one project.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "Results are 'less known'. The setup says that failure frequency was not measured.",
+      "inEvidence": "'not a measured failure rate'.",
+      "severity": "none",
+      "explanation": "The question gives no likelihood or frequency of a result, so it does not change one into a certainty.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "No failure of one system or one task is explained.",
+      "inEvidence": "A review of sources, a survey and interviews.",
+      "severity": "none",
+      "explanation": "The question asks what the review supports and does not ask for the reason of a failure.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "Vibe coding in production, compared with prototypes.",
+      "inEvidence": "The claim is about vibe coding in general and names production and prototypes.",
+      "severity": "none",
+      "explanation": "The claim is not limited to one tool, one model or students, and the question keeps to the uses that the claim names.",
+      "suggestedFix": ""
+    }
+  ]
+}

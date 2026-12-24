@@ -1,0 +1,28 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "mid.ts",
+  "questions": [
+    {
+      "position": 40,
+      "questionKey": "0MOLyQghRJ+t",
+      "explanationKey": "UFhlGHroSJy1",
+      "setup": "A beginner sends some code to an AI assistant with the words \"Fix this, please.\" Studies of students found that many debugging requests describe neither the problem nor the behavior that the student wants.",
+      "question": "Which new request gives the information that is absent?",
+      "correctAnswer": "It prints 9 in place of 10. Please fix this function.",
+      "wrongAnswers": {
+        "a": "This is Python 3.12. Please fix this function.",
+        "b": "I tried two changes already. Please fix this function.",
+        "e": "Think about each step first. Please fix this function."
+      },
+      "explanation": "The request with 10 and 9 gives both parts: the behavior that the beginner wants and the problem that occurs now. In more than 2,500 questions from 52 students, many debugging questions gave neither part. A 2025 lab study of 20 students also found short prompts that the students rarely refined. The assistant sees the code, but it cannot see what the beginner wanted. The language version and the earlier attempts are facts, but they do not say what is wrong. An instruction to think adds no fact. So before you ask for a fix, write the result that you want and the result that you get.",
+      "evidence": [
+        {
+          "claimId": "vibe_coding-82",
+          "claim": "Novices who ask an AI for debugging help mostly send short requests with little context: many debugging queries gave no description of the problem or the intended behavior, and ChatGPT users wrote brief zero-shot prompts and rarely refined them",
+          "grade": "moderate",
+          "boundary": "More than 2,500 queries from 52 students to an LLM teaching assistant over a 2023 semester, GPT-3.5 era, and a 2025 lab study of 20 introductory students with ChatGPT. Students on course tasks, not builders of whole apps"
+        }
+      ]
+    }
+  ]
+}

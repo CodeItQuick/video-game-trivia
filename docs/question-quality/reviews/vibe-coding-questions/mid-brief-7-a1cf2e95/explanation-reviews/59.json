@@ -1,0 +1,55 @@
+{
+  "explanationKey": "/cxOibHuMaeH",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "e",
+  "checks": [
+    {
+      "check": "agrees-with-key",
+      "passes": true,
+      "reason": "\"When two random groups fix the same bug with different styles, only the style is different\" supports the marked answer, two random halves on the same bug. No sentence supports another answer.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "agrees-with-text",
+      "passes": true,
+      "reason": "\"The two styles met two different bugs\" matches the setup, and \"More beginners, a new order or random groups\" matches the three displayed wrong answers by their content, not by a letter. The 2024 and 2025 studies are a supporting finding, not a part of the scenario.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "explains-key",
+      "passes": true,
+      "reason": "It gives the cause of the problem, \"bug 2 was possibly just easier\", and then says why the marked test removes it: with the same bug, \"only the style is different\".",
+      "suggestedFix": ""
+    },
+    {
+      "check": "answers-distractor",
+      "passes": true,
+      "reason": "The strongest wrong answer has random halves but keeps style A on bug 1 and style B on bug 2. The explanation answers it directly: \"random groups do not help if each style still has its own bug\".",
+      "suggestedFix": ""
+    },
+    {
+      "check": "separates-inference",
+      "passes": true,
+      "reason": "\"In studies from 2024 and 2025\" marks the one reported finding, and it matches the evidence that the task affected reruns and failures more than the message style did. The advice starts with \"So before you compare\", so it reads as the conclusion of the author.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "states-limits",
+      "passes": true,
+      "reason": "It gives the years and limits the finding to \"the number of reruns and failures\". It does not say that the participants were CS1 students, but the scenario is also about beginners, and the advice to use the same task does not depend on that population. The missing limit changes nothing for the player.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "states-lesson",
+      "passes": true,
+      "reason": "The last sentence gives an action for work: \"before you compare two tools or two prompts, give them the same task\".",
+      "suggestedFix": ""
+    },
+    {
+      "check": "adds-no-premise",
+      "passes": true,
+      "reason": "The setup already says that style A was used on bug 1 and style B on bug 2 by the same beginners. \"Bug 2 was possibly just easier\" is an inference from those facts, stated as a possibility, not a new fact of the scenario.",
+      "suggestedFix": ""
+    }
+  ]
+}

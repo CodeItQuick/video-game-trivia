@@ -1,0 +1,18 @@
+{
+  "questionKey": "w/SmqvvwHlSS",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "Both objectives limit a benchmark result to the time budget that produced it. The player says what the report supports for a much shorter run, so the written type fits.",
+  "flags": [
+    {
+      "kind": "reading",
+      "explanation": "The setup says \"the report shows no shorter runs\", and the question asks \"What does the report say about the chance of success in that afternoon?\". A careful reader joins the two sentences and gets \"It is unknown\".",
+      "suggestedFix": "Ask which extra result the manager needs before the afternoon run, and let the four answers name results. The player must then find that the time budget is the limit."
+    },
+    {
+      "kind": "no-knowledge",
+      "explanation": "The blind reviewer marked the question as answerable without knowledge. \"It is unknown, because the agent had much more time\" is the only careful answer beside three claims about the chance: \"higher\", \"high\" and \"almost zero\".",
+      "suggestedFix": "Give the four answers the same strength: replace the claims about the chance with four results that the manager can ask for, one of which is a run with an afternoon as its limit."
+    }
+  ]
+}
