@@ -229,6 +229,29 @@ describe('POST /api/practice for mistakes', () => {
 });
 
 describe('a practice session', () => {
+    it('counts a question as abandoned until it is answered', async () => {
+        await seedAnswer('leaver', SAMPLING_QUESTION);
+        const id = await startedId('leaver', { mode: 'practice' });
+        const { question } = await practiceOf('leaver', id);
+        const before = await historyOfApp().abandonedFor('leaver');
+        await answerNext(server.app, 'leaver', id, true);
+
+        const after = await historyOfApp().abandonedFor('leaver');
+        expect(before).toEqual([{ sessionId: id, questionerType: 'llm-fundamentals', questionKey: question.key }]);
+        expect(after).toEqual([]);
+    });
+
+    it('keeps the answers in the order they were shown, and the time on the screen', async () => {
+        await seedAnswer('timed-practice', SAMPLING_QUESTION);
+        const id = await startedId('timed-practice', { mode: 'practice' });
+        const { question } = await practiceOf('timed-practice', id);
+        await postJson(server.app, `/api/practice/${id}/answers?player_id=timed-practice`, { questionKey: question.key, answerIndex: 0, activeMs: 1500 });
+
+        const events = await historyOfApp().eventsFor('timed-practice');
+        const { answerOrder, activeMs, source } = events.find(event => event.sessionId === id);
+        expect([answerOrder, activeMs, source]).toEqual([question.answers, 1500, 'practice']);
+    });
+
     it('corrects a mistake, and says so at the end', async () => {
         await seedAnswer('corrector', SAMPLING_QUESTION);
         const id = await startedId('corrector', { mode: 'practice' });

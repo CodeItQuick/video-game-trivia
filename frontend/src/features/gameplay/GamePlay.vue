@@ -1,6 +1,9 @@
 <script setup lang="ts">
 import { ref, computed } from 'vue';
 import ButtonGroup from '../../components/ButtonGroup.vue';
+import QuestionReport from '../../components/QuestionReport.vue';
+import { useActiveTime } from '../../active-time';
+import type { QuestionReviewData } from '../../components/question-review-types';
 import { quizDefinitionFor } from '../../quiz-registry/quiz-registry';
 
 const properties = defineProps<{
@@ -32,6 +35,11 @@ const totalQuestionsNeeded = ref(quizDefinition.totalQuestions);
 // asked. Every quiz auto-advances, so the options are replaced in place and a
 // second click would otherwise land on a question nobody has read yet.
 const answering = ref(false);
+// QUIZ-1243. The quiz moves on at once, so feedback is about the question before.
+// It stays on its question while the player writes.
+const lastAnswered = ref<QuestionReviewData>();
+const isWritingFeedback = ref(false);
+const activeTime = useActiveTime();
 const questionError = ref<string>();
 const actionError = ref<string>();
 
@@ -46,6 +54,7 @@ const askQuestion = async () => {
     }
     const askQuestionResponse = await response.json();
     console.log(askQuestionResponse);
+    activeTime.restart();
     currentCategory.value = askQuestionResponse?.category || '';
     currentQuestion.value = askQuestionResponse?.question || '';
     currentSetup.value = askQuestionResponse?.setup || '';
@@ -61,7 +70,7 @@ const answerQuestion = async (answerIndex: number) => {
   answering.value = true;
   actionError.value = undefined;
   try {
-    const answerQuestionUrl = `${properties.hostAddress}/api/answer-question?answer_idx=${answerIndex}&session_id=${properties.sessionId}`;
+    const answerQuestionUrl = `${properties.hostAddress}/api/answer-question?answer_idx=${answerIndex}&session_id=${properties.sessionId}&active_ms=${activeTime.elapsed()}`;
     const response = await fetch(answerQuestionUrl);
     if (!response.ok) {
       const serverError = `Server error: ${response.status}`;
@@ -78,6 +87,7 @@ const answerQuestion = async (answerIndex: number) => {
     }
 
     totalQuestionsAnswered.value = answerQuestionResponse?.totalQuestionsAnswered || 0;
+    if (!isWritingFeedback.value) {lastAnswered.value = answerQuestionResponse?.questionReview;}
 
     // Every quiz advances straight to the next question. Answers are reviewed
     // together on the game-over screen, which is where the explanations and
@@ -206,6 +216,18 @@ void askQuestion();
       </div>
       </Transition>
     </div>
+
+    <QuestionReport
+      v-if="isMultipleChoice && lastAnswered?.questionKey && lastAnswered.questionerType"
+      :key="lastAnswered.questionKey"
+      class="max-w-2xl mx-auto mt-12"
+      :host-address="hostAddress"
+      :questioner-type="lastAnswered.questionerType"
+      :question-key="lastAnswered.questionKey"
+      :question-text="[lastAnswered.setup, lastAnswered.questionText].filter(Boolean).join(' ')"
+      label="Give feedback on the last question"
+      @writing="isWriting => { isWritingFeedback = isWriting; }"
+    />
   </div>
 </template>
 

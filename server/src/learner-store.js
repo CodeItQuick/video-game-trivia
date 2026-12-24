@@ -129,13 +129,13 @@ class PostgresLearnerStore {
         );
     }
 
-    async report(playerId, { questionerType, questionKey, questionText, reason, comment }) {
+    async report(playerId, { questionerType, questionKey, topic, questionText, reason, comment }) {
         await this.#sql.query(
-            `INSERT INTO question_report (player_id, questioner_type, question_key, question_text, reason, comment)
-             VALUES ($1, $2, $3, $4, $5, $6)
+            `INSERT INTO question_report (player_id, questioner_type, question_key, question_text, reason, comment, topic)
+             VALUES ($1, $2, $3, $4, $5, $6, $7)
              ON CONFLICT (player_id, questioner_type, question_key) DO UPDATE
-                 SET reason = EXCLUDED.reason, comment = EXCLUDED.comment, reported_at = now()`,
-            [playerId, questionerType, questionKey, questionText, reason, comment]
+                 SET reason = EXCLUDED.reason, comment = EXCLUDED.comment, topic = EXCLUDED.topic, reported_at = now()`,
+            [playerId, questionerType, questionKey, questionText, reason, comment, topic]
         );
     }
 
@@ -145,6 +145,7 @@ class PostgresLearnerStore {
             playerId: row.player_id,
             questionerType: row.questioner_type,
             questionKey: row.question_key,
+            topic: row.topic,
             questionText: row.question_text,
             reason: row.reason,
             comment: row.comment,
@@ -172,8 +173,8 @@ class PostgresLearnerStore {
         );
         await this.#sql.query('DELETE FROM learner_settings WHERE player_id = $1', [fromPlayerId]);
         await this.#sql.query(
-            `INSERT INTO question_report (player_id, questioner_type, question_key, question_text, reason, comment, reported_at)
-             SELECT $2, questioner_type, question_key, question_text, reason, comment, reported_at
+            `INSERT INTO question_report (player_id, questioner_type, question_key, question_text, reason, comment, reported_at, topic)
+             SELECT $2, questioner_type, question_key, question_text, reason, comment, reported_at, topic
              FROM question_report WHERE player_id = $1
              ON CONFLICT DO NOTHING`,
             [fromPlayerId, toPlayerId]
@@ -191,18 +192,31 @@ function createLearnerStore() {
     return process.env.DATABASE_URL ? new PostgresLearnerStore() : sharedMemory;
 }
 
+// QUIZ-1243. A player can also say that nothing is wrong.
+const isDefect = report => report.reason !== 'clear';
+const defectCount = question => question.reports.filter(report => isDefect(report)).length;
+
 /**
-The reported questions, the most reported first. QUIZ-1178.
+The reported questions, the one with the most reported defects first. QUIZ-1178.
 */
 function rankedReports(reports) {
     const byQuestion = new Map();
     for (const report of reports) {
         const key = JSON.stringify([report.questionerType, report.questionKey]);
-        const ranked = byQuestion.get(key) ?? { questionerType: report.questionerType, questionText: report.questionText, reports: [] };
+        const ranked = byQuestion.get(key) ?? { questionerType: report.questionerType, topic: report.topic, questionText: report.questionText, reports: [] };
         ranked.reports.push({ reason: report.reason, comment: report.comment, reportedAt: report.reportedAt });
         byQuestion.set(key, ranked);
     }
-    return byQuestion.values().toArray().toSorted((first, second) => second.reports.length - first.reports.length);
+    return byQuestion.values().toArray().toSorted((first, second) => defectCount(second) - defectCount(first));
 }
 
-module.exports = { InMemoryLearnerStore, PostgresLearnerStore, createLearnerStore, rankedReports };
+/**
+How many defects the players reported on each question, by its key. QUIZ-1249.
+*/
+function defectCounts(reports) {
+    const defects = reports.filter(report => isDefect(report));
+    const byKey = Map.groupBy(defects, report => report.questionKey);
+    return Object.fromEntries([...byKey].map(([key, own]) => [key, own.length]));
+}
+
+module.exports = { InMemoryLearnerStore, PostgresLearnerStore, createLearnerStore, defectCounts, rankedReports };

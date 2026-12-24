@@ -6,7 +6,10 @@ import { mockFetchHolding, mockFetchSequence } from '../../support/fetch-stubs';
 import { mountAndFlush } from '../../support/mounting';
 import { answerWithNoReview } from '../../fixtures/api.json';
 
-afterEach(() => vi.unstubAllGlobals());
+afterEach(() => {
+  vi.unstubAllGlobals();
+  vi.useRealTimers();
+});
 
 // Stub ButtonGroup so tests drive answer selection via emits,
 // without depending on ButtonGroup's internal DOM.
@@ -352,18 +355,20 @@ describe('GamePlay – answerQuestion fetch', () => {
     await flushPromises();
   });
   it('constructs the full answer-question URL correctly', async () => {
+    vi.useFakeTimers({ toFake: ['performance'], now: 0 });
     const askResponse = makeAskResponse();
     const answerResponse = makeAnswerResponse();
     mockFetchSequence(askResponse, answerResponse);
     const wrapper = mountGamePlay();
     await flushPromises();
+    vi.advanceTimersByTime(1500);
 
     await emitAnswer(wrapper, '2');
     await flushPromises();
 
     const fetchMock = vi.mocked(fetch);
 
-    const expectedUrl = `${HOST}/api/answer-question?answer_idx=2&session_id=${SESSION}`;
+    const expectedUrl = `${HOST}/api/answer-question?answer_idx=2&session_id=${SESSION}&active_ms=1500`;
 
     expect(fetchMock).toHaveBeenCalledWith(
 
@@ -511,5 +516,45 @@ describe('GamePlay – gameOver event', () => {
     await flushPromises();
     const gameOverEvents = wrapper.emitted('gameOver');
     expect(gameOverEvents).toBeUndefined();
+  });
+});
+
+// ---------------------------------------------------------------------------
+// QUIZ-1243. Feedback on the question before
+// ---------------------------------------------------------------------------
+
+const reviewOf = (questionText: string) => ({ questionerType: 'developer', questionKey: `key-${questionText}`, setup: 'A scenario.', questionText });
+
+// Answers one question, whose review names `questionText`.
+const answerQuestionNamed = async (wrapper: ReturnType<typeof mount>, questionText: string) => {
+  const answerResponse = makeAnswerResponse({ questionReview: reviewOf(questionText) });
+  mockFetchSequence(answerResponse, makeEndTurnResponse(), makeAskResponse());
+  emitAnswer(wrapper, '1');
+  await flushPromises();
+};
+
+describe('GamePlay – feedback', () => {
+  it('offers no feedback before the first answer', async () => {
+    const wrapper = await mountGamePlayAndFlush();
+    const controls = wrapper.findAll('.question-report');
+    expect(controls).toHaveLength(0);
+  });
+
+  it('offers feedback on the question that was just answered', async () => {
+    const wrapper = await mountGamePlayAndFlush();
+    await answerQuestionNamed(wrapper, 'First');
+    const named = wrapper.get('.question-report__question').text();
+    expect(named).toBe('A scenario. First');
+  });
+
+  it('keeps the form on its question while the player writes', async () => {
+    const wrapper = await mountGamePlayAndFlush();
+    await answerQuestionNamed(wrapper, 'First');
+    const details = wrapper.get<HTMLDetailsElement>('.question-report details');
+    details.element.open = true;
+    await details.trigger('toggle');
+    await answerQuestionNamed(wrapper, 'Second');
+    const named = wrapper.get('.question-report__question').text();
+    expect(named).toBe('A scenario. First');
   });
 });

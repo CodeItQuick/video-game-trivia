@@ -6,6 +6,7 @@ const { recommendedActivities, curriculumActivities, openLessonActivity, persona
 const { itemIdOf, timeOf } = require('./domain/dist/answer-history');
 const { trackById, roleTracks } = require('./domain/dist/role-track');
 const { allLessons } = require('./domain/dist/lessons/index');
+const { activeMsOf } = require('./answer-history');
 const { areaOf } = require('./domain/dist/lessons/lesson-view');
 const { readMinutes } = require('./domain/dist/lessons/lesson-text');
 const { ANSWER_SLOTS, RIGHT_SLOT, entryFor, questionsFor } = require('./question-catalog');
@@ -15,7 +16,12 @@ const PAGE_SIZE = 20;
 const MODES = new Set(['practice', 'review', 'mixed']);
 const SESSION_LENGTHS = new Set([5, 10, 20]);
 const MAX_DAILY_TARGET = 200;
-const REPORT_REASONS = new Set(['wrong-answer', 'unclear', 'outdated', 'other']);
+// QUIZ-1243. The categories of `QuestionReport.vue`. `unclear` is the old one for
+// both wordings, and a page that was open during a deploy still sends it.
+const REPORT_REASONS = new Set([
+    'clear', 'question-wording', 'answer-wording', 'missing-information', 'several-correct', 'none-correct',
+    'wrong-answer', 'explanation-unclear', 'outdated', 'too-easy', 'other', 'unclear'
+]);
 const MAX_COMMENT = 1000;
 const ENOUGH_REVIEWS = 10;
 const HISTORY_LIMIT = 50;
@@ -236,7 +242,7 @@ const sessionResults = (session, progress, { events, mistakes, askable, canAsk }
     };
 };
 
-const answerEvent = (session, item, slot) => {
+const answerEvent = (session, item, slot, activeMs) => {
     const { question, claimId, topic } = entryFor(item.questionerType, item.questionKey);
     return {
         sessionId: session.id,
@@ -249,7 +255,9 @@ const answerEvent = (session, item, slot) => {
         chosenAnswer: question.answer(slot),
         correctAnswer: question.answer(RIGHT_SLOT),
         isCorrect: slot === RIGHT_SLOT,
-        source: session.mode === 'review' ? 'review' : 'practice'
+        source: session.mode === 'review' ? 'review' : 'practice',
+        answerOrder: item.order.map(shown => question.answer(shown)),
+        activeMs
     };
 };
 
@@ -463,10 +471,18 @@ function registerLearningRoutes(fastify, { history, learner, lessonProgress, pla
         routes.get('/api/practice/:id', async (request, reply) => {
             const found = await requireSession(request, reply);
             if (!found) {return reply;}
-            const { session, learnerState } = found;
+            const { playerId, session, learnerState } = found;
             const progress = sessionProgress(session, learnerState);
             const { next } = progress;
             const entry = next && entryFor(next.questionerType, next.questionKey);
+            // QUIZ-1244. The question matters more than the count of its displays.
+            if (entry) {
+                try {
+                    await history.display(playerId, { sessionId: session.id, questionerType: next.questionerType, questionKey: next.questionKey });
+                } catch (error) {
+                    request.log.error(`[history] the display was not kept: ${error.message}`);
+                }
+            }
             return {
                 id: session.id,
                 mode: session.mode,
@@ -486,7 +502,7 @@ function registerLearningRoutes(fastify, { history, learner, lessonProgress, pla
             const found = await requireSession(request, reply);
             if (!found) {return reply;}
             const { playerId, session, learnerState } = found;
-            const { questionKey, answerIndex } = request.body ?? {};
+            const { questionKey, answerIndex, activeMs } = request.body ?? {};
             const item = session.items.find(candidate => candidate.questionKey === questionKey);
             const slot = Number.isSafeInteger(answerIndex) ? item?.order[answerIndex] : undefined;
             const progress = sessionProgress(session, learnerState);
@@ -495,7 +511,7 @@ function registerLearningRoutes(fastify, { history, learner, lessonProgress, pla
             if (slot === undefined || (!isAskable && !answered)) {return reply.code(400).send({ error: 'Unknown question or answer' });}
 
             // A repeated request answers with the answer that was kept.
-            const kept = answered ?? await history.record(playerId, answerEvent(session, item, slot));
+            const kept = answered ?? await history.record(playerId, answerEvent(session, item, slot, activeMsOf(activeMs)));
             const orders = new Map([[questionKey, item.order]]);
             const left = progress.left - (answered ? 0 : 1);
             return { isCorrect: kept.isCorrect, review: reviewOf(kept, shownAnswers(kept, orders)), answered: progress.total - left, total: progress.total, finished: left === 0 };
@@ -649,9 +665,10 @@ function registerLearningRoutes(fastify, { history, learner, lessonProgress, pla
             if (typeof comment !== 'string' || !REPORT_REASONS.has(reason)) {return reply.code(400).send({ error: 'Unknown reason' });}
             const entry = entryFor(questionerType, questionKey);
             const events = entry ? [] : await history.eventsFor(playerId);
-            const questionText = entry?.question.message() ?? events.find(event => event.questionKey === questionKey && event.questionerType === questionerType)?.questionText;
+            const seen = events.find(event => event.questionKey === questionKey && event.questionerType === questionerType);
+            const questionText = entry?.question.message() ?? seen?.questionText;
             if (!questionText) {return reply.code(404).send({ error: 'Question not found' });}
-            await learner.report(playerId, { questionerType, questionKey, questionText, reason, comment: comment.trim().slice(0, MAX_COMMENT) });
+            await learner.report(playerId, { questionerType, questionKey, topic: entry?.topic ?? seen?.topic ?? absent, questionText, reason, comment: comment.trim().slice(0, MAX_COMMENT) });
             return { received: true };
         });
 

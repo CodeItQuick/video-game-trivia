@@ -41,5 +41,9 @@ This store does not fall back to memory when the database fails, and the other
 stores do. A copy of half a history gives a wrong answer that looks right. A quiz
 logs the failure and goes on. A practice answer tells the player to try again.
 
+A question that was shown and not answered is not in this table. It is a row of
+`question_display` with no answer beside it (QUIZ-1244). In this table, each reader
+would have to leave it out, and one that forgot would count it as a wrong answer.
+
 Each page reads the whole history of one player. A player answers a few thousand
 questions at most. If that read becomes slow, read by claim.

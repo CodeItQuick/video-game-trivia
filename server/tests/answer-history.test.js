@@ -4,7 +4,7 @@ import { UNREACHABLE } from './support/database.js';
 
 const thisModuleUrl = import.meta.url;
 const require = createRequire(thisModuleUrl);
-const { InMemoryAnswerHistory, PostgresAnswerHistory, createAnswerHistory } = require('../src/answer-history');
+const { InMemoryAnswerHistory, PostgresAnswerHistory, activeMsOf, createAnswerHistory } = require('../src/answer-history');
 
 /**
 QUIZ-1170. Every answer a player gave. The SQL is not run here, because no
@@ -85,10 +85,84 @@ describe('InMemoryAnswerHistory', () => {
     });
 });
 
+const shown = (sessionId, questionKey) => ({ sessionId, questionerType: 'security', questionKey });
+
+describe('InMemoryAnswerHistory displays', () => {
+    it('calls a question abandoned until it is answered in the same sitting', async () => {
+        const history = new InMemoryAnswerHistory();
+        await history.display('player-1', shown('sitting-1', 'key-1'));
+        await history.display('player-1', shown('sitting-1', 'key-2'));
+        await history.display('player-1', shown('sitting-2', 'key-1'));
+        await history.record('player-1', answer());
+
+        const abandoned = await history.abandonedFor('player-1');
+        expect(abandoned).toEqual([
+            { sessionId: 'sitting-1', questionerType: 'security', questionKey: 'key-2' },
+            { sessionId: 'sitting-2', questionerType: 'security', questionKey: 'key-1' }
+        ]);
+    });
+
+    it('keeps one display of a question that is shown twice', async () => {
+        const history = new InMemoryAnswerHistory();
+        await history.display('player-1', shown('sitting-1', 'key-1'));
+        await history.display('player-1', shown('sitting-1', 'key-1'));
+
+        const abandoned = await history.abandonedFor('player-1');
+        expect(abandoned).toHaveLength(1);
+    });
+
+    it('moves the displays of a browser onto an account', async () => {
+        const history = new InMemoryAnswerHistory();
+        await history.display('guid-1', shown('sitting-1', 'key-1'));
+        await history.reassign('guid-1', 'auth0|account-1');
+
+        const [moved, left] = await Promise.all([history.abandonedFor('auth0|account-1'), history.abandonedFor('guid-1')]);
+        expect([moved.length, left.length]).toEqual([1, 0]);
+    });
+
+    it('forgets the displays of one player only', async () => {
+        const history = new InMemoryAnswerHistory();
+        await history.display('player-1', shown('sitting-1', 'key-1'));
+        await history.display('player-2', shown('sitting-1', 'key-1'));
+        await history.forget('player-1');
+
+        const [first, second] = await Promise.all([history.abandonedFor('player-1'), history.abandonedFor('player-2')]);
+        expect([first.length, second.length]).toEqual([0, 1]);
+    });
+});
+
+describe('InMemoryAnswerHistory displayCounts', () => {
+    it('counts each sitting once, and an answer with no display too', async () => {
+        const history = new InMemoryAnswerHistory();
+        await history.display('player-1', shown('sitting-1', 'key-1'));
+        await history.record('player-1', answer({ sessionId: 'sitting-1', questionKey: 'key-1' }));
+        await history.record('player-2', answer({ sessionId: 'sitting-2', questionKey: 'key-1' }));
+        await history.display('player-2', shown('sitting-2', 'key-2'));
+
+        const counts = await history.displayCounts();
+        expect(counts).toEqual({ 'key-1': 2, 'key-2': 1 });
+    });
+});
+
+describe('activeMsOf', () => {
+    it.each([['1500', 1500], [0, 0], [86_400_000, 86_400_000]])('reads %s', (value, time) => {
+        const read = activeMsOf(value);
+        expect(read).toBe(time);
+    });
+
+    it.each([undefined, '', 'soon', -1, 86_400_001])('keeps no time for %s', value => {
+        const read = activeMsOf(value);
+        expect(read).toBeNull();
+    });
+});
+
 describe('PostgresAnswerHistory with a database that is down', () => {
     it.each([
         ['record', history => history.record('player-1', answer())],
         ['eventsFor', history => history.eventsFor('player-1')],
+        ['display', history => history.display('player-1', answer())],
+        ['abandonedFor', history => history.abandonedFor('player-1')],
+        ['displayCounts', history => history.displayCounts()],
         ['forget', history => history.forget('player-1')],
         ['reassign', history => history.reassign('player-1', 'player-2')],
     ])('fails out loud on %s', async (_name, call) => {

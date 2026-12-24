@@ -53,7 +53,11 @@ const EXPECTED = {
         '015_answer_event.sql': [
             'id', 'player_id', 'session_id', 'questioner_type', 'question_key', 'claim_id', 'topic', 'question_text',
             'setup', 'chosen_answer', 'correct_answer', 'is_correct', 'source', 'answered_at'
-        ]
+        ],
+        '021_answer_order_and_time.sql': ['answer_order', 'active_ms']
+    },
+    question_display: {
+        '021_answer_order_and_time.sql': ['player_id', 'session_id', 'questioner_type', 'question_key', 'displayed_at']
     },
     practice_session: {
         '016_practice_session.sql': ['session_id', 'player_id', 'mode', 'items', 'created_at']
@@ -62,7 +66,8 @@ const EXPECTED = {
         '017_learner_settings.sql': ['player_id', 'settings', 'updated_at']
     },
     question_report: {
-        '018_question_report.sql': ['player_id', 'questioner_type', 'question_key', 'question_text', 'reason', 'comment', 'reported_at']
+        '018_question_report.sql': ['player_id', 'questioner_type', 'question_key', 'question_text', 'reason', 'comment', 'reported_at'],
+        '020_question_report_topic.sql': ['topic']
     }
 };
 

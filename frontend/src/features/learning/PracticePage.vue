@@ -4,6 +4,7 @@ import AppButton from '../../components/AppButton.vue';
 import ButtonGroup from '../../components/ButtonGroup.vue';
 import QuestionReview from '../../components/QuestionReview.vue';
 import { useLessonIndex } from './lesson-index';
+import { useActiveTime } from '../../active-time';
 import { withTrack } from '../../lesson-link';
 import { SITE_TITLE, pageTitle } from '../../page-title';
 import { dateTimeText } from '../../progress';
@@ -48,6 +49,7 @@ const TITLES: Record<PracticeMode, string> = { practice: 'Practice', review: 'Re
 
 const api = useLearningApi(properties.hostAddress);
 const lessonIndex = useLessonIndex(properties.hostAddress);
+const activeTime = useActiveTime();
 
 const practice = ref<Session>();
 const reply = ref<Reply>();
@@ -69,6 +71,7 @@ const load = async () => {
     const loaded = await api.get<Session>(`/api/practice/${encodeURIComponent(properties.sessionId)}`);
     practice.value = loaded;
     reply.value = undefined;
+    activeTime.restart();
     if (!properties.backLabel) {document.title = pageTitle(TITLES[loaded.mode]);}
     await focusHeading();
   } catch (error_) {
@@ -84,7 +87,7 @@ const answer = async (index: number) => {
   isSending.value = true;
   error.value = undefined;
   try {
-    const { status, body } = await api.post<Reply>(`/api/practice/${encodeURIComponent(properties.sessionId)}/answers`, { questionKey: question.key, answerIndex: index });
+    const { status, body } = await api.post<Reply>(`/api/practice/${encodeURIComponent(properties.sessionId)}/answers`, { questionKey: question.key, answerIndex: index, activeMs: activeTime.elapsed() });
     if (status !== 200) {throw new Error(`Server error: ${status}`);}
     reply.value = body;
     await focusHeading();

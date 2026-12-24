@@ -3,9 +3,9 @@ import { createRequire } from 'node:module';
 
 const thisModuleUrl = import.meta.url;
 const require = createRequire(thisModuleUrl);
-const { InMemoryLearnerStore, rankedReports } = require('../src/learner-store');
+const { InMemoryLearnerStore, defectCounts, rankedReports } = require('../src/learner-store');
 
-const REPORT = { questionerType: 'security', questionKey: 'key-1', questionText: 'What stops an injection?', reason: 'unclear', comment: '' };
+const REPORT = { questionerType: 'security', questionKey: 'key-1', topic: 'Injection', questionText: 'What stops an injection?', reason: 'unclear', comment: '' };
 
 describe('InMemoryLearnerStore settings', () => {
     it('changes one choice and keeps the others', async () => {
@@ -61,6 +61,25 @@ describe('InMemoryLearnerStore reports', () => {
         const reports = await store.reports();
         expect(reports.map(report => report.reason)).toEqual(['wrong-answer']);
     });
+
+    it('moves the report of a browser onto the account, with its topic', async () => {
+        const store = new InMemoryLearnerStore();
+        await store.report('guid-1', REPORT);
+        await store.reassign('guid-1', 'account-1');
+
+        const reports = await store.reports();
+        expect(reports.map(report => [report.playerId, report.topic])).toEqual([['account-1', 'Injection']]);
+    });
+
+    it('forgets the reports of one player only', async () => {
+        const store = new InMemoryLearnerStore();
+        await store.report('player-1', REPORT);
+        await store.report('player-2', REPORT);
+        await store.forget('player-1');
+
+        const reports = await store.reports();
+        expect(reports.map(report => report.playerId)).toEqual(['player-2']);
+    });
 });
 
 describe('rankedReports', () => {
@@ -68,5 +87,19 @@ describe('rankedReports', () => {
         const other = { ...REPORT, questionKey: 'key-2', questionText: 'What is a nonce?' };
         const ranked = rankedReports([REPORT, other, { ...other, playerId: 'player-2' }]);
         expect(ranked.map(question => [question.questionText, question.reports.length])).toEqual([['What is a nonce?', 2], ['What stops an injection?', 1]]);
+    });
+
+    it('puts a reported defect before a question that players call clear', () => {
+        const clear = { ...REPORT, questionKey: 'key-2', questionText: 'What is a nonce?', reason: 'clear' };
+        const ranked = rankedReports([clear, { ...clear, playerId: 'player-2' }, REPORT]);
+        expect(ranked.map(question => question.questionText)).toEqual(['What stops an injection?', 'What is a nonce?']);
+    });
+});
+
+describe('defectCounts', () => {
+    it('counts the defects of each question, and leaves out a question that players call clear', () => {
+        const other = { ...REPORT, questionKey: 'key-2', reason: 'clear' };
+        const counts = defectCounts([REPORT, { ...REPORT, playerId: 'player-2' }, other]);
+        expect(counts).toEqual({ 'key-1': 2 });
     });
 });
