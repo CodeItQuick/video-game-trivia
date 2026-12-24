@@ -19,6 +19,7 @@ import { changedQuestions } from './bank-history.mjs';
 import { counted, outcomesOf } from './guessing/harness.mjs';
 import { bankOfBranch, bySeriousness, isPattern, judged, strongest, thresholds } from './guessing/report.mjs';
 import { strategies } from './guessing/strategies.mjs';
+import { table } from './table.mjs';
 import { bankFolders, readBanks } from './read-bank.mjs';
 
 const REPOSITORY = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
@@ -69,11 +70,6 @@ function points(share) {
     return `${sign}${(100 * share).toFixed(1)}`;
 }
 const interval = ({ choices, low, high }) => choices === 0 ? '-' : `${percent(low)} to ${percent(high)}`;
-
-function table(rows) {
-    const widths = rows[0].map((_, column) => Math.max(...rows.map(row => String(row[column]).length)));
-    return rows.map(row => row.map((cell, column) => column === 0 ? String(cell).padEnd(widths[column]) : String(cell).padStart(widths[column])).join('  ')).join('\n');
-}
 
 const MEASURES = ['choices', 'coverage', 'accuracy', 'interval', 'over chance', 'action'];
 const measuresOf = one => [one.choices, percent(one.coverage), percent(one.accuracy), interval(one), points(one.difference), one.action];

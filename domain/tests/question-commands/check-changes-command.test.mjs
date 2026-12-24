@@ -57,6 +57,28 @@ describe('node domain/scripts/check-changes.mjs', { timeout: 60_000 }, () => {
         expect(status).toBe(0);
     });
 
+    it('exits 0 for the old Error of a question whose folder got a new name', () => {
+        repository.writeBank([twice]);
+        repository.commit();
+        repository.git('mv', 'domain/src/area-questions', 'domain/src/other-questions');
+
+        const { status, stdout } = check();
+
+        expect(stdout).toContain('0 question(s) checked, 0 issue(s)');
+        expect(status).toBe(0);
+    });
+
+    it('prints that a new question has no objective, and exits 0', () => {
+        repository.writeBank([clean]);
+        repository.commit();
+        repository.writeBank([clean, longKey]);
+
+        const { status, stderr } = check();
+
+        expect(stderr).toContain('QQ027 area-questions/rookie.ts #2: a new or changed question has no learning objective');
+        expect(status).toBe(0);
+    });
+
     it('prints a Warning, and exits 0', () => {
         repository.writeBank([clean]);
         repository.commit();

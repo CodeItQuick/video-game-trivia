@@ -10,7 +10,7 @@
 //
 // It leaves out a question with an Error of the rules, a question with a finished review of the
 // present words, and a question whose review started in an earlier run. It names the folder of
-// that run, so the run continues there. `--again` also takes a question that an older version of
+// that run, so the run continues there, and each reviewed question that needs one more review. `--again` also takes a question that an older version of
 // the brief reviewed. `--status` prepares nothing, and lists the questions that wait for a review.
 //
 // It exits 0 for each status, because a review is work for agents. It exits 2 when it cannot run.
@@ -35,7 +35,7 @@ const REVIEWS = path.join(REPOSITORY, 'docs/question-quality/reviews');
 const WHOLE_NUMBER = /^[1-9]\d*$/;
 
 const inRepository = file => path.relative(REPOSITORY, path.resolve(file)).replaceAll('\\', '/');
-const placeOf = ({ file, index }) => `${path.resolve(file)}#${index}`;
+const placeOf = ({ file, index }) => `${inRepository(file)}#${index}`;
 
 /**
 The places of the questions with an open Error. A rule on a whole bank needs each file of the bank.
@@ -43,7 +43,7 @@ The places of the questions with an open Error. A rule on a whole bank needs eac
 async function placesWithError(questions) {
     const folders = [...new Set(questions.map(one => path.dirname(path.resolve(one.file))))];
     const all = folders.flatMap(folder => readBanks(folder).banks).flatMap(one => one.questions);
-    const { issues } = checkBanks(await loadRules(), all, { isAsked: () => true, pathInRepository: file => path.resolve(file) });
+    const { issues } = checkBanks(await loadRules(), all, { isAsked: () => true, pathInRepository: inRepository });
     return new Set(issues.filter(one => one.severity === 'Error' && !one.accepted).map(one => `${one.file}#${one.index}`));
 }
 
@@ -55,7 +55,8 @@ function prepare(root, file, questions) {
     const digest = hash('sha256', JSON.stringify(questions.map(one => wordsOf(one.raw))), 'hex').slice(0, 8);
     const folder = path.join(root, questions[0].bank, `${path.basename(file, '.ts')}-${PROMPT_VERSION.replace('reviewer-', '')}-${digest}`);
     const positions = questions.map(one => one.index);
-    if (!existsSync(path.join(folder, 'blind.json'))) {
+    // The script writes this file last, so a run that stopped between the two files starts again.
+    if (!existsSync(path.join(folder, 'key.json'))) {
         const command = ['node_modules/ts-node/dist/bin.js', '--transpile-only', '--project', 'scripts/tsconfig.json', 'scripts/blind-questions.ts'];
         execFileSync(process.execPath, [...command, path.resolve(file), '--out', folder, '--only', positions.join(',')], { cwd: DOMAIN, stdio: ['ignore', 'ignore', 'inherit'] });
     }
@@ -66,10 +67,11 @@ const placeText = question => `${inRepository(question.file)} #${question.index}
 
 const positionsText = positions => positions.map(position => `#${position}`).join(', ');
 
-function textOf({ counts, waiting, prepared, unfinished, withError }) {
+function textOf({ counts, waiting, prepared, unfinished, withError, open }) {
     return [
         ...waiting.map(one => `pending  ${one.question}: ${one.why}`),
         ...withError.map(one => `not reviewed, because a rule finds an Error  ${one}`),
+        ...open.map(one => `continue ${one.question} in ${one.folder}: ${one.why}`),
         ...unfinished.map(one => `continue the review of ${positionsText(one.positions)} in ${one.folder}`),
         ...prepared.map(one => `prepared ${positionsText(one.positions)} in ${one.folder}`),
         Object.entries(counts).map(([status, count]) => `${count} ${status}`).join(', '),
@@ -82,8 +84,8 @@ const rowOf = ({ question, status, why, isReviewed, hasEvidence, promptVersion, 
 });
 
 function byFolder(statuses) {
-    const groups = Map.groupBy(statuses, one => one.unfinished);
-    return [...groups].map(([folder, all]) => ({ folder: inRepository(folder), positions: all.map(one => one.question.index) }));
+    const groups = Map.groupBy(statuses.map(one => one.unfinished), one => one.folder);
+    return [...groups].map(([folder, all]) => ({ folder: inRepository(folder), positions: all.map(one => one.position) }));
 }
 
 async function main() {
@@ -120,6 +122,8 @@ async function main() {
         waiting: values.status ? statuses.filter(one => one.status === 'pending').map(one => ({ question: placeText(one.question), why: one.why })) : [],
         withError: wanted.filter(one => errors.has(placeOf(one.question))).map(one => placeText(one.question)),
         unfinished: byFolder(started),
+        // A reviewed question can still need a second review, or one of its evidence, objective or explanation.
+        open: values.status ? [] : statuses.filter(one => one.isReviewed && one.status === 'pending').map(one => ({ question: placeText(one.question), folder: inRepository(one.folder), why: one.why })),
         prepared: [...Map.groupBy(batch, one => one.question.file)].map(([file, all]) => prepare(reviewsFolder, file, all.map(one => one.question))),
     };
     console.log(values.json ? JSON.stringify({ ...result, ...(values.status && { questions: statuses.map(one => rowOf(one)) }) }, undefined, 2) : textOf(result));

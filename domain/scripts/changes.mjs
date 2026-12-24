@@ -1,4 +1,5 @@
 // What a branch changed that decides which question checks must run. QUIZ-1239 and QUIZ-1240.
+import path from 'node:path';
 import { QUESTION_SKILLS } from '../../.claude/skills/sharpening-quiz-questions/scripts/validate-question-skills.mjs';
 
 const SKILLS = '.claude/skills/';
@@ -28,5 +29,14 @@ export function skillsToCheck(files) {
         ? QUESTION_SKILLS
         : QUESTION_SKILLS.filter(name => files.some(file => file.startsWith(`${SKILLS}${name}/`)));
 }
+
+/**
+The targets to check when only `changed` skills count. The check refuses a name that is no question
+skill, so such a target stays.
+*/
+export const changedTargets = (targets, changed) => targets.filter(target => {
+    const name = path.basename(target.endsWith('SKILL.md') ? path.dirname(target) : target);
+    return !QUESTION_SKILLS.includes(name) || changed.includes(name);
+});
 
 export const isRuleChanged = files => files.some(file => !file.endsWith('.md') && RULE_PLACES.some(place => file.startsWith(place)));

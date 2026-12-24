@@ -65,13 +65,17 @@ export function changedBankFolders(root, commit) {
 
 /**
 The questions that are new or changed since the branch left a ref. A change to any field counts.
+A question of a file that the branch deleted or renamed did not change when another file holds it now.
 */
 export function changedQuestions(root, gitReference, questions) {
     const commit = mergeBase(root, gitReference);
     const byFile = Map.groupBy(questions, one => one.file);
+    const moved = changedFiles(root, commit)
+        .filter(file => /^domain\/src\/[^/]+-questions\/[^/]+\.ts$/.test(file) && !existsSync(path.join(root, file)))
+        .flatMap(file => readBankText(git(root, ['show', `${commit}:${file}`])).questions);
     const changed = [...byFile].flatMap(([file, now]) => {
         const base = questionsAt(root, commit, path.resolve(file), now.map(one => one.raw));
-        const baseTexts = new Set(base.map(raw => JSON.stringify(raw)));
+        const baseTexts = new Set([...base, ...moved].map(raw => JSON.stringify(raw)));
         return now.filter(one => !baseTexts.has(JSON.stringify(one.raw)));
     });
     return new Set(changed);

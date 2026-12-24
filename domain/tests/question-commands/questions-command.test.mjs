@@ -24,9 +24,15 @@ describe('node domain/scripts/questions.mjs', { timeout: 60_000 }, () => {
     it('gives each npm command a check', () => {
         const { scripts } = JSON.parse(readFileSync(PACKAGE, 'utf8'));
 
-        expect(Object.keys(scripts).filter(name => name.startsWith('questions:'))).toEqual([
-            'questions:lint', 'questions:validate-skills', 'questions:validate-evidence', 'questions:review:blind',
-            'questions:guessability', 'questions:regression', 'questions:report', 'questions:check',
+        expect(Object.entries(scripts).filter(([name]) => name.startsWith('questions:'))).toEqual([
+            ['questions:lint', 'node ./domain/scripts/questions.mjs lint'],
+            ['questions:validate-skills', 'node ./domain/scripts/questions.mjs validate-skills'],
+            ['questions:validate-evidence', 'node ./domain/scripts/questions.mjs validate-evidence'],
+            ['questions:review:blind', 'node ./domain/scripts/questions.mjs review:blind'],
+            ['questions:guessability', 'node ./domain/scripts/questions.mjs guessability'],
+            ['questions:regression', 'node ./domain/scripts/questions.mjs regression'],
+            ['questions:report', 'node ./domain/scripts/questions.mjs report'],
+            ['questions:check', 'node ./domain/scripts/questions.mjs check'],
         ]);
     });
 
@@ -60,10 +66,10 @@ describe('node domain/scripts/questions.mjs', { timeout: 60_000 }, () => {
         expect(status).toBe(1);
     });
 
-    it('validate-evidence checks the ledger of a bank folder, and prints JSON', () => {
-        const bank = path.join(import.meta.dirname, '../../src/devops-questions');
+    it('validate-evidence checks the ledger of a bank question, and prints JSON', () => {
+        const question = path.join(import.meta.dirname, '../../src/devops-questions/rookie.ts#3');
 
-        const { status, stdout } = run('validate-evidence', bank, '--json');
+        const { status, stdout } = run('validate-evidence', question, '--json');
 
         const { results } = JSON.parse(stdout);
         expect(results.map(one => [one.check, one.exitCode])).toEqual([
@@ -72,9 +78,21 @@ describe('node domain/scripts/questions.mjs', { timeout: 60_000 }, () => {
         expect(status).toBe(0);
     });
 
+    it('validate-evidence prints the warnings of a ledger that passes', () => {
+        const ledger = path.join(import.meta.dirname, '../../../docs/research/practice/databases.md');
+
+        const { status, stdout } = run('validate-evidence', ledger);
+
+        expect(stdout).toContain('Warnings (');
+        expect(status).toBe(0);
+    });
+
     it.each([
         ['an unknown command', ['judge'], 'usage: node domain/scripts/questions.mjs <'],
         ['a target that does not exist', ['lint', 'no-bank'], 'no-bank does not exist'],
+        ['a target with no ledger', ['validate-evidence', PACKAGE], 'no ledger names these targets'],
+        ['an empty ref', ['validate-evidence', '--base', ''], "'' is not one"],
+        ['a script that is no rule', ['regression', COMMAND], 'holds no rule'],
         ['a ref that git does not know', ['lint', '--base', 'no-ref'], "'no-ref' is not one"],
     ])('exits 2 for %s', (_, given, message) => {
         const { status, stderr } = run(...given);

@@ -35,6 +35,16 @@ describe('node domain/scripts/question-report.mjs', { timeout: 60_000 }, () => {
         expect(stdout).toContain('Not compared with the baseline');
     });
 
+    it('compares a whole bank when another target is one file', () => {
+        const bank = path.join(import.meta.dirname, '../../src/devops-questions');
+
+        const { stdout } = repository.run(COMMAND, bank, 'domain/src/area-questions/rookie.ts', '--json');
+
+        const { changes, strongest } = JSON.parse(stdout);
+        expect(changes).toEqual({});
+        expect(strongest['devops-questions'].strategy).toBe('longest');
+    });
+
     it('exits 2 when --save has a target', () => {
         const { status, stderr } = repository.run(COMMAND, 'domain/src/area-questions', '--save');
 

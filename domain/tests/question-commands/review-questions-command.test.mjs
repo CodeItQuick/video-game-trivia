@@ -1,4 +1,4 @@
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync, readFileSync, renameSync, rmSync } from 'node:fs';
 import path from 'node:path';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { Repository } from './repository.mjs';
@@ -46,6 +46,50 @@ describe('node domain/scripts/review-questions.mjs', { timeout: 60_000 }, () => 
         expect(again.prepared).toEqual([]);
     });
 
+    it('names the position in the review folder after an earlier question of the bank went away', () => {
+        repository.writeBank([first, second]);
+        prepare();
+        repository.writeBank([second]);
+
+        const { unfinished, prepared } = prepare();
+
+        expect(unfinished.map(one => one.positions)).toEqual([[2]]);
+        expect(prepared).toEqual([]);
+    });
+
+    it('does not say that the words of a prepared question changed', () => {
+        repository.writeBank([first]);
+        prepare();
+
+        const { questions } = prepare('--status');
+
+        expect(questions.map(one => one.why)).toEqual(['no blind review of it is finished']);
+    });
+
+    it('prepares a new folder when an older brief started the review', () => {
+        repository.writeBank([first]);
+        const [{ folder }] = prepare().prepared;
+        const started = folderOf({ folder });
+        const older = started.replace('brief-7', 'brief-6');
+        renameSync(started, older);
+
+        const again = prepare();
+
+        expect(again.unfinished).toEqual([]);
+        expect(again.prepared).toEqual([{ folder, positions: [1] }]);
+    });
+
+    it('writes the form again when an earlier run wrote no key', () => {
+        repository.writeBank([first]);
+        const [{ folder }] = prepare().prepared;
+        const keyFile = path.join(folderOf({ folder }), 'key.json');
+        rmSync(keyFile);
+
+        prepare();
+
+        expect(existsSync(keyFile)).toBe(true);
+    });
+
     it('leaves out a question with an Error of the rules', () => {
         repository.writeBank([twice, second]);
 
@@ -65,7 +109,7 @@ describe('node domain/scripts/review-questions.mjs', { timeout: 60_000 }, () => 
         repository.write(path.join(place, 'results.json'), JSON.stringify({ ...old, results: [{ position: 1, questionKey }] }));
         repository.write(path.join(place, 'verdicts.json'), JSON.stringify({ ...old, verdicts: [{ position: 1, questionKey, verdict: 'keep', why: 'Good.', notReviewed: ['evidence', 'objective', 'explanation'] }] }));
 
-        expect(prepare()).toMatchObject({ counts: { approved: 1, pending: 0 }, prepared: [] });
+        expect(prepare()).toMatchObject({ counts: { approved: 1, pending: 0 }, open: [], prepared: [] });
         expect(prepare('--again').prepared.map(one => one.positions)).toEqual([[1]]);
     });
 

@@ -54,7 +54,7 @@ export function judged(count, comparisons, settings = thresholds) {
     } else if (accuracy > lowest.upTo && interval.low <= CHANCE) {
         action = NOT_PROVEN;
     }
-    return { ...count, coverage: choices / questions, accuracy, difference: accuracy === undefined ? undefined : accuracy - CHANCE, ...interval, action };
+    return { ...count, coverage: questions === 0 ? undefined : choices / questions, accuracy, difference: accuracy === undefined ? undefined : accuracy - CHANCE, ...interval, action };
 }
 
 function orderOf({ actions }) {

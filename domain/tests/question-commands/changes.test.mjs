@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { isRuleChanged, skillsToCheck } from '../../scripts/changes.mjs';
+import { changedTargets, isRuleChanged, skillsToCheck } from '../../scripts/changes.mjs';
 
 describe('skillsToCheck', () => {
     it('names the question skill of a changed file, and no other skill', () => {
@@ -13,6 +13,14 @@ describe('skillsToCheck', () => {
             'sharpening-quiz-questions', 'evidence-based-practice-questions', 'keying-a-bank-to-its-ledger',
             'converting-a-bank-to-categories', 'research-backed-questions', 'reviewing-question-clarity',
         ]);
+    });
+});
+
+describe('changedTargets', () => {
+    it('leaves out a question skill that did not change, and keeps a name that the check must refuse', () => {
+        const targets = ['/skills/reviewing-question-clarity', '/skills/sharpening-quiz-questions/SKILL.md', '/skills/adding-a-quiz'];
+
+        expect(changedTargets(targets, ['sharpening-quiz-questions'])).toEqual(['/skills/sharpening-quiz-questions/SKILL.md', '/skills/adding-a-quiz']);
     });
 });
 

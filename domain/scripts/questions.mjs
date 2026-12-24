@@ -12,7 +12,7 @@ import process from 'node:process';
 import { parseArgs } from 'node:util';
 import { parseBanks } from '../../.claude/skills/evidence-based-practice-questions/scripts/validate-ledger.mjs';
 import { changedFiles, defaultReference, mergeBase } from './bank-history.mjs';
-import { isRuleChanged, skillsToCheck } from './changes.mjs';
+import { changedTargets, isRuleChanged, skillsToCheck } from './changes.mjs';
 import { REPOSITORY, runScript as run } from './run-script.mjs';
 
 const SKILLS = '.claude/skills';
@@ -21,7 +21,8 @@ const TS_NODE = ['domain/node_modules/ts-node/dist/bin.js', '--transpile-only', 
 
 const passed = output => ({ exitCode: 0, output });
 
-const inRepository = target => path.relative(REPOSITORY, path.resolve(target)).replaceAll('\\', '/');
+// `rookie.ts#3` names one question, and its evidence is in the ledger of the file.
+const inRepository = target => path.relative(REPOSITORY, path.resolve(target.replace(/#\d+$/, ''))).replaceAll('\\', '/');
 const isInside = (file, places) => places.some(place => file === place || file.startsWith(`${place}/`));
 
 /**
@@ -56,8 +57,10 @@ const CHECKS = {
     'guesses': options => run('domain/scripts/guess-keys.mjs', ...options.targets, ...flags(options)),
     'skills': ({ targets, changed, json }) => {
         const skills = changed ? skillsToCheck(changed) : [];
-        if (changed && skills.length === 0) {return passed('No question skill changed\n');}
-        return run(`${SKILLS}/sharpening-quiz-questions/scripts/validate-question-skills.mjs`, ...(targets.length > 0 ? targets : skills), ...(json ? ['--json'] : []));
+        const asked = changed ? changedTargets(targets, skills) : targets;
+        const given = targets.length > 0 ? asked : skills;
+        if (changed && given.length === 0) {return passed('No question skill changed\n');}
+        return run(`${SKILLS}/sharpening-quiz-questions/scripts/validate-question-skills.mjs`, ...given, ...(json ? ['--json'] : []));
     },
     'review:blind': options => run('domain/scripts/review-questions.mjs', ...options.targets, ...flags(options), '--batch', options.batch, ...(options.again ? ['--again'] : [])),
     'report': options => run('domain/scripts/question-report.mjs', ...options.targets, ...flags(options)),
@@ -76,7 +79,7 @@ The checks of the evidence: each ledger, the citations of the banks, and the are
 function evidenceChecks({ targets, changed }) {
     const ledgers = ledgersOf(targets, changed);
     const checks = ledgers.map(file => [`ledger ${file}`, () => run(`${SKILLS}/evidence-based-practice-questions/scripts/validate-ledger.mjs`, file)]);
-    if (ledgers.length === 0) {checks.push(['ledgers', () => passed(changed ? 'No ledger changed, and no bank of a ledger\n' : 'No ledger names these targets\n')]);}
+    if (ledgers.length === 0) {checks.push(['ledgers', () => passed('No ledger changed, and no bank of a ledger\n')]);}
     return [...checks, ['citations', CHECKS.citations], ['citation wiring', CHECKS['citation wiring']]];
 }
 
@@ -88,7 +91,10 @@ const REVIEWS = 'reviews of the new questions';
 const COMMANDS = {
     'lint': () => [['rules', CHECKS.rules]],
     'validate-skills': () => [['skills', CHECKS.skills]],
-    'validate-evidence': options => evidenceChecks(options),
+    'validate-evidence': options => {
+        if (options.targets.length > 0 && ledgersOf(options.targets).length === 0) {throw new Error('no ledger names these targets');}
+        return evidenceChecks(options);
+    },
     'review:blind': () => [['blind review', CHECKS['review:blind']]],
     'guessability': () => [['guesses', CHECKS.guesses]],
     'regression': () => [['regression', CHECKS.regression]],
@@ -143,6 +149,10 @@ function print(command, all, json) {
         console.log(`\n${check}: exit code ${exitCode}\n${withoutWarnings(output)}${errors}`);
     }
     for (const { check, exitCode } of all) {console.log(`${exitCode === 0 ? 'passes' : 'FAILS '}  ${check}`);}
+    if (command === 'validate-evidence') {
+        const withWarnings = all.filter(one => one.exitCode === 0 && /^Warnings \(/m.test(one.output));
+        for (const { output } of withWarnings) {console.log(`\n${output.trimEnd()}`);}
+    }
     // A question that waits for a review is no defect, so this check passes and still prints.
     const reviews = all.find(one => one.check === REVIEWS && one.exitCode === 0);
     if (reviews) {console.log(`\n${REVIEWS}:\n${reviews.output.trimEnd()}`);}
@@ -169,7 +179,7 @@ async function main() {
     if (absent) {throw new Error(`${absent} does not exist`);}
     const isCompared = values.changed || values.base !== undefined;
     const reference = isCompared ? values.base ?? defaultReference(REPOSITORY) : undefined;
-    const changed = reference && changedFiles(REPOSITORY, mergeBase(REPOSITORY, reference));
+    const changed = reference === undefined ? undefined : changedFiles(REPOSITORY, mergeBase(REPOSITORY, reference));
     const options = { targets: targets.map(target => path.resolve(target)), reference, changed, json: values.json, batch: values.batch ?? '10', again: values.again };
     const all = await results(checksOf(options), options);
     print(command, all, values.json);

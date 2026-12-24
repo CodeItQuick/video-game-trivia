@@ -1,4 +1,4 @@
-import { cpSync, mkdtempSync, readFileSync, rmSync } from 'node:fs';
+import { cpSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
@@ -26,8 +26,8 @@ describe('statusesOf', () => {
         rmSync(folder, { recursive: true, force: true });
     });
 
-    const statusOf = async (raw, ledger = claims) => {
-        const sources = { reviews: await readReviews(folder), claimsOf: () => ledger.map(one => ({ ...one, sources: ['1'], questions: [] })), explanations: explanationStatuses(folder) };
+    const statusOf = async (raw, ledger = claims, studies = ['1']) => {
+        const sources = { reviews: await readReviews(folder), claimsOf: () => ledger.map(one => ({ ...one, sources: studies, questions: [] })), explanations: explanationStatuses(folder) };
         const [{ status, why, unfinished }] = statusesOf(placed('llm-apis-questions/senior.ts', [raw]), sources);
         return { status, why, unfinished };
     };
@@ -50,10 +50,38 @@ describe('statusesOf', () => {
         expect(await statusOf(question, changed)).toMatchObject({ status: 'pending', why: 'the claims changed after the evidence scope review' });
     });
 
+    it('removes the approval when the claim leaves the ledger', async () => {
+        expect(await statusOf(question, [])).toMatchObject({ status: 'pending', why: "the claim 'llm_apis-117' is not in a ledger" });
+    });
+
+    it('removes the approval when the claim loses its sources', async () => {
+        expect(await statusOf(question, claims, [])).toMatchObject({ status: 'pending', why: "the claim 'llm_apis-117' names no source" });
+    });
+
+    it.each([
+        ['learningObjective', 'Name the author of a paper'],
+        ['assessmentType', 'diagnosis'],
+    ])('removes the approval after a change to the %s of the intent', async (field, value) => {
+        const changed = { ...question, intent: { ...question.intent, [field]: value } };
+
+        expect(await statusOf(changed)).toMatchObject({ status: 'pending', why: 'the objective or the type changed after the review' });
+    });
+
+    it('waits for a new review after the author corrected a defect of the explanation', async () => {
+        const file = path.join(folder, 'draft/explanation-results.json');
+        const record = JSON.parse(readFileSync(file, 'utf8'));
+        record.results[0] = { ...record.results[0], status: 'failed', failures: [{ check: 'agrees-with-key', reason: 'It supports B.', suggestedFix: 'Correct it.' }] };
+        writeFileSync(file, JSON.stringify(record));
+
+        expect(await statusOf(question)).toMatchObject({ status: 'revision' });
+        expect(await statusOf({ ...question, explanation: 'Another reason.' })).toMatchObject({ status: 'pending', why: 'the explanation changed after the review that found its defect' });
+    });
+
     it.each([
         ['the evidence scope review', 'scope', 'the evidence scope review did not run'],
         ['the comparison of the objectives', 'objective-results.json', 'the comparison of the objectives did not run'],
         ['the explanation review', 'explanation-results.json', 'no review read the present explanation'],
+        ['the stored verdict', 'verdicts.json', expect.stringMatching(/^its verdict is not stored/)],
     ])('leaves the question pending without %s', async (_, absent, why) => {
         rmSync(path.join(folder, 'draft', absent), { recursive: true });
 
@@ -63,7 +91,7 @@ describe('statusesOf', () => {
     it('names the folder of a review that did not finish', async () => {
         rmSync(path.join(folder, 'draft/results.json'));
 
-        expect(await statusOf(question)).toEqual({ status: 'pending', why: 'no blind review of it is finished', unfinished: path.join(folder, 'draft') });
+        expect(await statusOf(question)).toEqual({ status: 'pending', why: 'no blind review of it is finished', unfinished: { folder: path.join(folder, 'draft'), position: 1 } });
     });
 
     it('gives the replacement of a question with the verdict replace', async () => {

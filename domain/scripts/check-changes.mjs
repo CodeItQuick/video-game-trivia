@@ -8,6 +8,9 @@
 // skill changed, and the tests and the measure of the rules when a rule changed. An Error exits 1,
 // and a Warning only prints. A question that did not change is not checked. It exits 2 when it
 // cannot compare.
+//
+// Rules QQ027, QQ028 and QQ031 ask for an objective, the rationales and an approved explanation. They
+// only print here, and `npm run questions:check -- --changed` fails on them.
 import { spawnSync } from 'node:child_process';
 import path from 'node:path';
 import process from 'node:process';
@@ -36,6 +39,9 @@ function main() {
 
     if (changedBankFolders(root, commit).length > 0) {
         results.push(isPassed(`The rules on the questions that changed since ${reference}`, [path.join(SCRIPTS, 'question-rules.mjs'), '--root', root, '--since', reference]));
+        const intentCheck = ['node_modules/ts-node/dist/bin.js', '--transpile-only', '--project', 'scripts/tsconfig.json', 'scripts/check-questions.ts', '--root', root, '--since', reference];
+        // It gives work that the author still has, so its result does not count.
+        isPassed('The intent and the explanation of those questions. This part does not fail the build', intentCheck, DOMAIN);
     }
     if (skills.length > 0) {
         results.push(isPassed(`The changed question skills: ${skills.join(', ')}`, [SKILL_CHECK, '--root', root, ...skills]));

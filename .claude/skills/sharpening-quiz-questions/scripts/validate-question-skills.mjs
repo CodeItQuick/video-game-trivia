@@ -230,7 +230,7 @@ function main(argv) {
     const root = resolve(values.root ?? resolve(here, '..', '..', '..', '..'));
 
     // A target is the folder of a skill or its SKILL.md.
-    const given = positionals.map(target => basename(target.endsWith('SKILL.md') ? dirname(target) : resolve(target)));
+    const given = positionals.map(target => resolve(target)).map(target => basename(target.endsWith('SKILL.md') ? dirname(target) : target));
     const unknown = given.filter(name => !QUESTION_SKILLS.includes(name));
     if (unknown.length > 0) throw new Error(`not a question skill: ${unknown.join(', ')}. The question skills are ${QUESTION_SKILLS.join(', ')}`);
     const skills = given.length > 0 ? [...new Set(given)] : QUESTION_SKILLS;

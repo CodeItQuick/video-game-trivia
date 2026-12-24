@@ -33,13 +33,16 @@ Put `--` before the targets and the flags, because npm keeps the flags that come
 | `questions:check` | Each command above but the report, and `check-questions.ts` | A bank | One of the checks exits 1 |
 
 With `--changed`, `questions:validate-skills` reads only the changed skills, and
-`questions:regression` runs only when a rule changed. The citations and the wiring are always checked whole.
+`questions:regression` runs only when a rule changed. The citations, the wiring and the schema of
+the intents (`check-questions.ts`) are always checked whole. `questions:validate-evidence` also prints the
+warnings of a ledger that passes, and it exits 2 for a target that no ledger names.
 
 ## The blind review and its approvals
 
 `questions:review:blind` prepares the next batch of blind reviews, and an agent for each question does
 the review. `--batch <number>` is the largest number of questions of a run, and 10 is the default. The
-reviews that an earlier run started count in that number, and the command names their folder.
+reviews that an earlier run started count in that number. The command names their folder and their
+position there. It also names each reviewed question that still needs another review.
 
 The command gives no review to these questions:
 
@@ -48,16 +51,17 @@ The command gives no review to these questions:
   again. Name a file or a folder to choose the questions.
 
 An approval has no store of its own. Each folder of `docs/question-quality/reviews/` holds the key of the
-question, the version of the brief, the words and the claims. The command compares them with the bank.
-`node domain/scripts/review-questions.mjs --status` gives one status to each question:
+question, the version of the brief, the words, the objective and the claims. The command compares them with
+the bank. `node domain/scripts/review-questions.mjs --status` lists each pending question with its reason, and
+the count of each status. With `--json` it gives the status of each question:
 
 | Status | Meaning |
 |---|---|
-| `approved` | Each review of the present content ran, and the verdict is keep |
+| `approved` | Each review of the present content ran, the verdict is keep, and `verdicts.json` holds it |
 | `revision` | The verdict is reword, or the explanation review failed |
 | `replacement` | The verdict is replace |
 | `person` | The verdict is escalate |
-| `pending` | A review did not run, did not finish, or read other words, another claim or another explanation |
+| `pending` | A review did not run, did not finish, or read other words, another claim, another objective or another explanation |
 
 A low score with no evidence scope review gives `pending`, because the score takes the
 points of the evidence away until that review runs.
@@ -73,7 +77,7 @@ assessment types, the guesses, the words, the evidence, and one line for each ba
 
 [bank-baseline.json](bank-baseline.json) holds the counts of each bank on 2026-12-24, before any question
 of E103 changed. The report lists each count that is different now. It compares whole banks only, so a file or
-`--changed` gives no comparison. `node domain/scripts/question-report.mjs --save` writes a new baseline.
+`--changed` gives no comparison. With no target, it also names a bank that does not exist now. `node domain/scripts/question-report.mjs --save` writes a new baseline.
 Save one only when a round of changes ends, because the old numbers are then only in git.
 
 ## Exit codes
@@ -97,3 +101,6 @@ QQ008, QQ015 and QQ016 measure the length of a key, the sentences and the word b
 `npm run build` in `domain/` runs a smaller set on what changed: `domain/scripts/check-changes.mjs`.
 It runs the rules on the changed questions, the skill check for a changed question skill, and the
 tests and the measure of the rules for a changed rule. QUIZ-1240.
+
+The build prints each new or changed question with no learning objective, no rationale or no approved
+explanation (QQ027, QQ028 and QQ031), and it does not fail on them. `questions:check -- --changed` does fail.
