@@ -52,23 +52,6 @@ export function mmrOf(game: Game): number {
 }
 
 /**
-Asks until the current question carries a citation, up to `attempts`.
-
-Selection within a tier is random and only some questions are keyed to a
-claim, so a single ask proves nothing either way.
-*/
-export function askUntilCited(game: Game, attempts: number) {
-    let citations = game.getLastQuestionDetails().citations;
-    const shouldKeepAsking = (attempt: number) => attempt < attempts && citations.length === 0;
-
-    for (let attempt = 0; shouldKeepAsking(attempt); attempt++) {
-        game.askQuestion();
-        citations = game.getLastQuestionDetails().citations;
-    }
-    return citations;
-}
-
-/**
 The last "The category is …" line the game logged, or undefined before the first ask.
 */
 export function lastCategoryLogged(consoleWrapper: ConsoleWrapper): string | undefined {
