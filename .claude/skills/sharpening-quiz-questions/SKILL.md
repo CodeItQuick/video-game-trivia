@@ -300,6 +300,11 @@ npm run generate:citations
 cd domain && npm test -- --run && npm run build && npm run lint
 ```
 
+From the repository root, `npm run questions:lint -- <bank>` runs `question-rules.mjs`,
+`npm run questions:validate-evidence -- <bank>` runs `validate-ledger.mjs` on the ledger of the
+bank, and `npm run questions:check -- <bank>` runs each check that can block.
+`docs/question-quality/commands.md` lists the commands and their exit codes.
+
 `npm run build` runs the citation generator with `--check`, so it fails if the
 generated file is stale or a reference stopped resolving. That is the tripwire
 for a question having moved.
@@ -480,7 +485,7 @@ Each pass, pick 2-3 dimensions with the worst signal in the file. Don't try to f
 |---|---|---|
 | **Answer length parity** | The correct answer is conspicuously longer or more hedged | `scripts/answer-length-stats.mjs <file>`, which flags >25% deviation from the a/b/e average, relaxing to 35% when that average is under 10 words |
 | **Distractor quality** | A player removes the wrong answers without thought | `references/distractor-rules.md`. For each of a, b and e, write the misconception and why it is plausible. Two or more must be credible to a player with part of the knowledge, and the third must still relate to the objective |
-| **Lexical hedging bias** | Words like "usually/often/can/typically" cluster in correct answers; "always/never/only/completely" cluster in wrong ones | `node domain/scripts/question-rules.mjs --rule QQ005,QQ006 <file>` from the repository root. It also reports the rate of each kind for the keys and for the wrong answers |
+| **Lexical hedging bias** | Words like "usually/often/can/typically" cluster in correct answers; "always/never/only/completely" cluster in wrong ones | `node domain/scripts/question-rules.mjs --rule QQ005,QQ006 <file>` from the repository root. `npm run questions:lint -- <file>` runs each rule. It also reports the rate of each kind for the keys and for the wrong answers |
 | **Format monotony** | Every stem is "What is X?" / "What does X mean?" | Track format per question; aim for a mix (see below), and keep pure recall well under half the file |
 | **Conversational tone** | Stems read like textbook definitions, not something you'd ask a person | Rewrite stems as scenario/reaction/judgment prompts where the topic supports it |
 | **Option parallelism** | One option breaks the grammatical shape the other three share: passive voice, a different connector, a colon-gloss | `scripts/option-parallelism.mjs <dir>`, which flags only a lone deviant `c`. See Option Parallelism below |

@@ -14,7 +14,7 @@
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { parseArgs } from 'node:util';
-import { mergeBase, questionsAt } from './bank-history.mjs';
+import { changedBankFolders, changedQuestions, mergeBase } from './bank-history.mjs';
 import { checkBanks, loadRules } from './question-rules/engine.mjs';
 import { bankFolders, readBanks } from './read-bank.mjs';
 
@@ -32,17 +32,6 @@ function banksOf(target) {
     const isAsked = one => position === undefined || one.index === Number(position);
     if (surveys.length === 0 && questions.every(one => !isAsked(one))) {throw new Error(`${target} holds no question`);}
     return { questions, surveys, isAsked };
-}
-
-function changedSince(root, gitReference, questions) {
-    const commit = mergeBase(root, gitReference);
-    const byFile = Map.groupBy(questions, one => one.file);
-    const changed = [...byFile].flatMap(([file, now]) => {
-        const base = questionsAt(root, commit, path.resolve(file), now.map(one => one.raw));
-        const baseTexts = new Set(base.map(raw => JSON.stringify(raw)));
-        return now.filter(one => !baseTexts.has(JSON.stringify(one.raw)));
-    });
-    return new Set(changed);
 }
 
 const placeOf = one => `${path.resolve(one.file)}#${one.index}`;
@@ -71,11 +60,13 @@ async function main() {
     });
     const root = path.resolve(values.root ?? REPOSITORY);
     const rules = await loadRules(values.rule?.split(','));
-    const targets = (positionals.length > 0 ? positionals : bankFolders(root)).map(target => banksOf(target));
+    // A bank with no changed file holds no changed question, so the command does not read it.
+    const everyFolder = () => values.since === undefined ? bankFolders(root) : changedBankFolders(root, mergeBase(root, values.since));
+    const targets = (positionals.length > 0 ? positionals : everyFolder()).map(target => banksOf(target));
     // Two targets can hold the same question, such as a file and its folder.
     const all = new Map(targets.flatMap(one => one.questions).map(one => [placeOf(one), one])).values().toArray();
     const askedPlaces = new Set(targets.flatMap(one => one.questions.filter(question => one.isAsked(question)).map(question => placeOf(question))));
-    const changed = values.since === undefined ? undefined : changedSince(root, values.since, all);
+    const changed = values.since === undefined ? undefined : changedQuestions(root, values.since, all);
     const asked = new Set(all.filter(one => askedPlaces.has(placeOf(one)) && (changed?.has(one) ?? true)));
 
     const pathInRepository = file => path.relative(root, path.resolve(file)).replaceAll('\\', '/');
