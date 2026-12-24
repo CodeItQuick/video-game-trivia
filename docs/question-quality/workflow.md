@@ -66,6 +66,9 @@ gives the verdict from the score and from the critical defects.
 review the draft, and `revision-loop.mjs` compares it with the original. After three failed
 drafts, the question goes to the user, and the bank keeps the original.
 
+[The remediation of one bank file](remediation.md) is the order of the work for an old bank, with the cost
+of the pilot.
+
 `adding-a-quiz` is not on this route. It wires a bank into the app, and it does
 not change a question.
 

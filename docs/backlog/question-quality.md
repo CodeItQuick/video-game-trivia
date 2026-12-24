@@ -3074,7 +3074,21 @@ player most.
 ---
 
 ### QUIZ-1250 · Fix one bank as the pilot, and file the other banks from its cost
-**Type:** Feature | **Priority:** P1
+**Type:** Feature | **Priority:** P1 | **Status:** ✅ Done
+**Shipped:** 2026-12-24. The pilot is `domain/src/vibe-coding-questions/mid.ts`. The user chose it in place of
+`llm-fundamentals-questions/junior.ts`. 13 of its 100 questions went through the reviews.
+
+- **Replaced:** 8, with new words and no `id`: 36, 40, 41, 48, 56, 61, 62 and 92. Each one has a blind review, an
+  evidence check and an approved explanation, and scores from 92 to 99.
+- **Reworded with the same key:** 0. **Kept with no change:** 87.
+- **Sent to the user:** 5, and the originals stay: 8, 47, 52, 59 and 89. Three drafts of each one failed. In 8 and
+  47 the setup does not hold a fact that the answer needs. In 52, 59 and 89 the question says more than its evidence.
+- **Cost:** 64 agents, about 5.8 million tokens, and about 32 minutes of agent time in total.
+
+The files of the bank with a defect flag went from 66 questions to 58, and those of `mid.ts` from 19 to 11. The longest
+answer is the key in 41.8% of the choices, from 42.1%. It is 44.2% in `mid.ts`, from 45.3%. In Prototype to Production
+it rose from 52.6% to 53.9%. 13 questions have a type, from 5. The topics did not change.
+`docs/question-quality/remediation.md` is the procedure for the next file, and QUIZ-1294 to QUIZ-1321 are the other banks.
 **Depends on:** QUIZ-1206, QUIZ-1234, QUIZ-1249
 **Discovered by:** the user's specification on 2026-12-21, sections E103.3 and
 E103.4. One area ships first and the repeat is documented, as the lesson batches
@@ -3172,6 +3186,482 @@ nobody looked up a fact. QUIZ-1278 changes only explanations, so these stay.
 - Each defective key or wrong answer is corrected and passes the blind review
 - Each pair has two different objectives, or this ticket says why the pair stays
 
+### QUIZ-1294 · Fix the llm-fundamentals bank
+**Type:** Feature | **Priority:** P2
+**Depends on:** QUIZ-1250
+**Discovered by:** the pilot of QUIZ-1250 on 2026-12-24. The tickets of QUIZ-1294 to QUIZ-1321 are in the
+order of the ranking of QUIZ-1249.
+
+**Value alone:** a player of this bank gets questions that are clear, true to their evidence and hard to guess.
+
+**Size:** 160 questions with a defect: `junior.ts` 38, `senior.ts` 42, `staff.ts` 42, `mid.ts` 38. At the cost of the pilot,
+that is about 784 agents and 72 million tokens. One run takes one file.
+
+**Acceptance Criteria:**
+- Each file goes through `docs/question-quality/remediation.md`
+- Each question with a defect passes its reviews, or the original stays and the user gets the question
+- The topic coverage and the tier coverage of the bank do not change
+- The ticket records the counts and the agents, and compares the bank with its baseline
+
+### QUIZ-1295 · Fix the context-retrieval bank
+**Type:** Feature | **Priority:** P2
+**Depends on:** QUIZ-1250
+**Discovered by:** the pilot of QUIZ-1250 on 2026-12-24. The tickets of QUIZ-1294 to QUIZ-1321 are in the
+order of the ranking of QUIZ-1249.
+
+**Value alone:** a player of this bank gets questions that are clear, true to their evidence and hard to guess.
+
+**Size:** 171 questions with a defect: `junior.ts` 37, `mid.ts` 45, `staff.ts` 45, `senior.ts` 44. At the cost of the pilot,
+that is about 838 agents and 77 million tokens. One run takes one file.
+
+**Acceptance Criteria:**
+- Each file goes through `docs/question-quality/remediation.md`
+- Each question with a defect passes its reviews, or the original stays and the user gets the question
+- The topic coverage and the tier coverage of the bank do not change
+- The ticket records the counts and the agents, and compares the bank with its baseline
+
+### QUIZ-1296 · Fix the llm-apis bank
+**Type:** Feature | **Priority:** P2
+**Depends on:** QUIZ-1250
+**Discovered by:** the pilot of QUIZ-1250 on 2026-12-24. The tickets of QUIZ-1294 to QUIZ-1321 are in the
+order of the ranking of QUIZ-1249.
+
+**Value alone:** a player of this bank gets questions that are clear, true to their evidence and hard to guess.
+
+**Size:** 136 questions with a defect: `junior.ts` 36, `mid.ts` 36, `staff.ts` 35, `senior.ts` 29. At the cost of the pilot,
+that is about 666 agents and 61 million tokens. One run takes one file.
+
+**Acceptance Criteria:**
+- Each file goes through `docs/question-quality/remediation.md`
+- Each question with a defect passes its reviews, or the original stays and the user gets the question
+- The topic coverage and the tier coverage of the bank do not change
+- The ticket records the counts and the agents, and compares the bank with its baseline
+
+### QUIZ-1297 · Fix the prompting bank
+**Type:** Feature | **Priority:** P2
+**Depends on:** QUIZ-1250
+**Discovered by:** the pilot of QUIZ-1250 on 2026-12-24. The tickets of QUIZ-1294 to QUIZ-1321 are in the
+order of the ranking of QUIZ-1249.
+
+**Value alone:** a player of this bank gets questions that are clear, true to their evidence and hard to guess.
+
+**Size:** 93 questions with a defect: `junior.ts` 29, `mid.ts` 27, `staff.ts` 19, `senior.ts` 18. At the cost of the pilot,
+that is about 456 agents and 42 million tokens. One run takes one file.
+
+**Acceptance Criteria:**
+- Each file goes through `docs/question-quality/remediation.md`
+- Each question with a defect passes its reviews, or the original stays and the user gets the question
+- The topic coverage and the tier coverage of the bank do not change
+- The ticket records the counts and the agents, and compares the bank with its baseline
+
+### QUIZ-1298 · Fix the llm-evaluation bank
+**Type:** Feature | **Priority:** P2
+**Depends on:** QUIZ-1250
+**Discovered by:** the pilot of QUIZ-1250 on 2026-12-24. The tickets of QUIZ-1294 to QUIZ-1321 are in the
+order of the ranking of QUIZ-1249.
+
+**Value alone:** a player of this bank gets questions that are clear, true to their evidence and hard to guess.
+
+**Size:** 100 questions with a defect: `junior.ts` 25, `staff.ts` 29, `mid.ts` 26, `senior.ts` 20. At the cost of the pilot,
+that is about 490 agents and 45 million tokens. One run takes one file.
+
+**Acceptance Criteria:**
+- Each file goes through `docs/question-quality/remediation.md`
+- Each question with a defect passes its reviews, or the original stays and the user gets the question
+- The topic coverage and the tier coverage of the bank do not change
+- The ticket records the counts and the agents, and compares the bank with its baseline
+
+### QUIZ-1299 · Fix the ai-governance bank
+**Type:** Feature | **Priority:** P2
+**Depends on:** QUIZ-1250
+**Discovered by:** the pilot of QUIZ-1250 on 2026-12-24. The tickets of QUIZ-1294 to QUIZ-1321 are in the
+order of the ranking of QUIZ-1249.
+
+**Value alone:** a player of this bank gets questions that are clear, true to their evidence and hard to guess.
+
+**Size:** 94 questions with a defect: `junior.ts` 21, `staff.ts` 27, `mid.ts` 23, `senior.ts` 23. At the cost of the pilot,
+that is about 461 agents and 42 million tokens. One run takes one file.
+
+**Acceptance Criteria:**
+- Each file goes through `docs/question-quality/remediation.md`
+- Each question with a defect passes its reviews, or the original stays and the user gets the question
+- The topic coverage and the tier coverage of the bank do not change
+- The ticket records the counts and the agents, and compares the bank with its baseline
+
+### QUIZ-1300 · Fix the ai-code-review bank
+**Type:** Feature | **Priority:** P2
+**Depends on:** QUIZ-1250
+**Discovered by:** the pilot of QUIZ-1250 on 2026-12-24. The tickets of QUIZ-1294 to QUIZ-1321 are in the
+order of the ranking of QUIZ-1249.
+
+**Value alone:** a player of this bank gets questions that are clear, true to their evidence and hard to guess.
+
+**Size:** 58 questions with a defect: `junior.ts` 17, `staff.ts` 17, `senior.ts` 13, `mid.ts` 11. At the cost of the pilot,
+that is about 284 agents and 26 million tokens. One run takes one file.
+
+**Acceptance Criteria:**
+- Each file goes through `docs/question-quality/remediation.md`
+- Each question with a defect passes its reviews, or the original stays and the user gets the question
+- The topic coverage and the tier coverage of the bank do not change
+- The ticket records the counts and the agents, and compares the bank with its baseline
+
+### QUIZ-1301 · Fix the ai-workflow bank
+**Type:** Feature | **Priority:** P2
+**Depends on:** QUIZ-1250
+**Discovered by:** the pilot of QUIZ-1250 on 2026-12-24. The tickets of QUIZ-1294 to QUIZ-1321 are in the
+order of the ranking of QUIZ-1249.
+
+**Value alone:** a player of this bank gets questions that are clear, true to their evidence and hard to guess.
+
+**Size:** 37 questions with a defect: `junior.ts` 13, `staff.ts` 10, `senior.ts` 9, `mid.ts` 5. At the cost of the pilot,
+that is about 181 agents and 17 million tokens. One run takes one file.
+
+**Acceptance Criteria:**
+- Each file goes through `docs/question-quality/remediation.md`
+- Each question with a defect passes its reviews, or the original stays and the user gets the question
+- The topic coverage and the tier coverage of the bank do not change
+- The ticket records the counts and the agents, and compares the bank with its baseline
+
+### QUIZ-1302 · Fix the agentic-coding bank
+**Type:** Feature | **Priority:** P2
+**Depends on:** QUIZ-1250
+**Discovered by:** the pilot of QUIZ-1250 on 2026-12-24. The tickets of QUIZ-1294 to QUIZ-1321 are in the
+order of the ranking of QUIZ-1249.
+
+**Value alone:** a player of this bank gets questions that are clear, true to their evidence and hard to guess.
+
+**Size:** 54 questions with a defect: `junior.ts` 12, `mid.ts` 15, `senior.ts` 14, `staff.ts` 13. At the cost of the pilot,
+that is about 265 agents and 24 million tokens. One run takes one file.
+
+**Acceptance Criteria:**
+- Each file goes through `docs/question-quality/remediation.md`
+- Each question with a defect passes its reviews, or the original stays and the user gets the question
+- The topic coverage and the tier coverage of the bank do not change
+- The ticket records the counts and the agents, and compares the bank with its baseline
+
+### QUIZ-1303 · Fix the ai-security bank
+**Type:** Feature | **Priority:** P2
+**Depends on:** QUIZ-1250
+**Discovered by:** the pilot of QUIZ-1250 on 2026-12-24. The tickets of QUIZ-1294 to QUIZ-1321 are in the
+order of the ranking of QUIZ-1249.
+
+**Value alone:** a player of this bank gets questions that are clear, true to their evidence and hard to guess.
+
+**Size:** 62 questions with a defect: `junior.ts` 10, `senior.ts` 19, `staff.ts` 17, `mid.ts` 16. At the cost of the pilot,
+that is about 304 agents and 28 million tokens. One run takes one file.
+
+**Acceptance Criteria:**
+- Each file goes through `docs/question-quality/remediation.md`
+- Each question with a defect passes its reviews, or the original stays and the user gets the question
+- The topic coverage and the tier coverage of the bank do not change
+- The ticket records the counts and the agents, and compares the bank with its baseline
+
+### QUIZ-1304 · Fix the other three files of the vibe-coding bank
+**Type:** Feature | **Priority:** P2
+**Depends on:** QUIZ-1250
+**Discovered by:** the pilot of QUIZ-1250 on 2026-12-24. The tickets of QUIZ-1294 to QUIZ-1321 are in the
+order of the ranking of QUIZ-1249.
+
+**Value alone:** a player of this bank gets questions that are clear, true to their evidence and hard to guess.
+
+**Size:** 47 questions with a defect: `junior.ts` 9, `senior.ts` 19, `staff.ts` 19. At the cost of the pilot,
+that is about 230 agents and 21 million tokens. One run takes one file.
+
+**Acceptance Criteria:**
+- Each file goes through `docs/question-quality/remediation.md`
+- Each question with a defect passes its reviews, or the original stays and the user gets the question
+- The topic coverage and the tier coverage of the bank do not change
+- The ticket records the counts and the agents, and compares the bank with its baseline
+
+### QUIZ-1305 · Fix the agent-specs bank
+**Type:** Feature | **Priority:** P2
+**Depends on:** QUIZ-1250
+**Discovered by:** the pilot of QUIZ-1250 on 2026-12-24. The tickets of QUIZ-1294 to QUIZ-1321 are in the
+order of the ranking of QUIZ-1249.
+
+**Value alone:** a player of this bank gets questions that are clear, true to their evidence and hard to guess.
+
+**Size:** 43 questions with a defect: `junior.ts` 8, `senior.ts` 13, `staff.ts` 13, `mid.ts` 9. At the cost of the pilot,
+that is about 211 agents and 19 million tokens. One run takes one file.
+
+**Acceptance Criteria:**
+- Each file goes through `docs/question-quality/remediation.md`
+- Each question with a defect passes its reviews, or the original stays and the user gets the question
+- The topic coverage and the tier coverage of the bank do not change
+- The ticket records the counts and the agents, and compares the bank with its baseline
+
+### QUIZ-1306 · Fix the dev bank
+**Type:** Feature | **Priority:** P2
+**Depends on:** QUIZ-1250
+**Discovered by:** the pilot of QUIZ-1250 on 2026-12-24. The tickets of QUIZ-1294 to QUIZ-1321 are in the
+order of the ranking of QUIZ-1249.
+
+**Value alone:** a player of this bank gets questions that are clear, true to their evidence and hard to guess.
+
+**Size:** 191 questions with a defect: `mid-level-developer.ts` 91, `staff-developer.ts` 43, `senior-developer.ts` 41, `junior-developer.ts` 16. At the cost of the pilot,
+that is about 936 agents and 86 million tokens. One run takes one file.
+
+**Acceptance Criteria:**
+- Each file goes through `docs/question-quality/remediation.md`
+- Each question with a defect passes its reviews, or the original stays and the user gets the question
+- The topic coverage and the tier coverage of the bank do not change
+- The ticket records the counts and the agents, and compares the bank with its baseline
+
+### QUIZ-1307 · Fix the databases bank
+**Type:** Feature | **Priority:** P2
+**Depends on:** QUIZ-1250
+**Discovered by:** the pilot of QUIZ-1250 on 2026-12-24. The tickets of QUIZ-1294 to QUIZ-1321 are in the
+order of the ranking of QUIZ-1249.
+
+**Value alone:** a player of this bank gets questions that are clear, true to their evidence and hard to guess.
+
+**Size:** 157 questions with a defect: `principal-data-engineer.ts` 56, `database-engineer.ts` 44, `backend-engineer.ts` 35, `application-developer.ts` 22. At the cost of the pilot,
+that is about 769 agents and 71 million tokens. One run takes one file.
+
+**Acceptance Criteria:**
+- Each file goes through `docs/question-quality/remediation.md`
+- Each question with a defect passes its reviews, or the original stays and the user gets the question
+- The topic coverage and the tier coverage of the bank do not change
+- The ticket records the counts and the agents, and compares the bank with its baseline
+
+### QUIZ-1308 · Fix the observability bank
+**Type:** Feature | **Priority:** P2
+**Depends on:** QUIZ-1250
+**Discovered by:** the pilot of QUIZ-1250 on 2026-12-24. The tickets of QUIZ-1294 to QUIZ-1321 are in the
+order of the ranking of QUIZ-1249.
+
+**Value alone:** a player of this bank gets questions that are clear, true to their evidence and hard to guess.
+
+**Size:** 167 questions with a defect: `principal-sre.ts` 45, `service-owner.ts` 42, `sre.ts` 42, `on-call-developer.ts` 38. At the cost of the pilot,
+that is about 818 agents and 75 million tokens. One run takes one file.
+
+**Acceptance Criteria:**
+- Each file goes through `docs/question-quality/remediation.md`
+- Each question with a defect passes its reviews, or the original stays and the user gets the question
+- The topic coverage and the tier coverage of the bank do not change
+- The ticket records the counts and the agents, and compares the bank with its baseline
+
+### QUIZ-1309 · Fix the concurrency bank
+**Type:** Feature | **Priority:** P2
+**Depends on:** QUIZ-1250
+**Discovered by:** the pilot of QUIZ-1250 on 2026-12-24. The tickets of QUIZ-1294 to QUIZ-1321 are in the
+order of the ranking of QUIZ-1249.
+
+**Value alone:** a player of this bank gets questions that are clear, true to their evidence and hard to guess.
+
+**Size:** 121 questions with a defect: `concurrent-developer.ts` 33, `principal-systems-engineer.ts` 32, `concurrent-novice.ts` 31, `systems-engineer.ts` 25. At the cost of the pilot,
+that is about 593 agents and 54 million tokens. One run takes one file.
+
+**Acceptance Criteria:**
+- Each file goes through `docs/question-quality/remediation.md`
+- Each question with a defect passes its reviews, or the original stays and the user gets the question
+- The topic coverage and the tier coverage of the bank do not change
+- The ticket records the counts and the agents, and compares the bank with its baseline
+
+### QUIZ-1310 · Fix the devops bank
+**Type:** Feature | **Priority:** P2
+**Depends on:** QUIZ-1250
+**Discovered by:** the pilot of QUIZ-1250 on 2026-12-24. The tickets of QUIZ-1294 to QUIZ-1321 are in the
+order of the ranking of QUIZ-1249.
+
+**Value alone:** a player of this bank gets questions that are clear, true to their evidence and hard to guess.
+
+**Size:** 82 questions with a defect: `staff.ts` 32, `sre.ts` 24, `platform.ts` 16, `rookie.ts` 10. At the cost of the pilot,
+that is about 402 agents and 37 million tokens. One run takes one file.
+
+**Acceptance Criteria:**
+- Each file goes through `docs/question-quality/remediation.md`
+- Each question with a defect passes its reviews, or the original stays and the user gets the question
+- The topic coverage and the tier coverage of the bank do not change
+- The ticket records the counts and the agents, and compares the bank with its baseline
+
+### QUIZ-1311 · Fix the system-design bank
+**Type:** Feature | **Priority:** P2
+**Depends on:** QUIZ-1250
+**Discovered by:** the pilot of QUIZ-1250 on 2026-12-24. The tickets of QUIZ-1294 to QUIZ-1321 are in the
+order of the ranking of QUIZ-1249.
+
+**Value alone:** a player of this bank gets questions that are clear, true to their evidence and hard to guess.
+
+**Size:** 97 questions with a defect: `principal.ts` 32, `distinguished.ts` 23, `architect.ts` 21, `staff.ts` 21. At the cost of the pilot,
+that is about 475 agents and 44 million tokens. One run takes one file.
+
+**Acceptance Criteria:**
+- Each file goes through `docs/question-quality/remediation.md`
+- Each question with a defect passes its reviews, or the original stays and the user gets the question
+- The topic coverage and the tier coverage of the bank do not change
+- The ticket records the counts and the agents, and compares the bank with its baseline
+
+### QUIZ-1312 · Fix the frontend bank
+**Type:** Feature | **Priority:** P2
+**Depends on:** QUIZ-1250
+**Discovered by:** the pilot of QUIZ-1250 on 2026-12-24. The tickets of QUIZ-1294 to QUIZ-1321 are in the
+order of the ranking of QUIZ-1249.
+
+**Value alone:** a player of this bank gets questions that are clear, true to their evidence and hard to guess.
+
+**Size:** 80 questions with a defect: `principal-frontend.ts` 25, `senior-frontend.ts` 23, `frontend-developer.ts` 16, `ui-developer.ts` 16. At the cost of the pilot,
+that is about 392 agents and 36 million tokens. One run takes one file.
+
+**Acceptance Criteria:**
+- Each file goes through `docs/question-quality/remediation.md`
+- Each question with a defect passes its reviews, or the original stays and the user gets the question
+- The topic coverage and the tier coverage of the bank do not change
+- The ticket records the counts and the agents, and compares the bank with its baseline
+
+### QUIZ-1313 · Fix the security bank
+**Type:** Feature | **Priority:** P2
+**Depends on:** QUIZ-1250
+**Discovered by:** the pilot of QUIZ-1250 on 2026-12-24. The tickets of QUIZ-1294 to QUIZ-1321 are in the
+order of the ranking of QUIZ-1249.
+
+**Value alone:** a player of this bank gets questions that are clear, true to their evidence and hard to guess.
+
+**Size:** 90 questions with a defect: `ciso.ts` 25, `security-analyst.ts` 24, `security-engineer.ts` 23, `penetration-tester.ts` 18. At the cost of the pilot,
+that is about 441 agents and 41 million tokens. One run takes one file.
+
+**Acceptance Criteria:**
+- Each file goes through `docs/question-quality/remediation.md`
+- Each question with a defect passes its reviews, or the original stays and the user gets the question
+- The topic coverage and the tier coverage of the bank do not change
+- The ticket records the counts and the agents, and compares the bank with its baseline
+
+### QUIZ-1314 · Fix the systems-integration bank
+**Type:** Feature | **Priority:** P2
+**Depends on:** QUIZ-1250
+**Discovered by:** the pilot of QUIZ-1250 on 2026-12-24. The tickets of QUIZ-1294 to QUIZ-1321 are in the
+order of the ranking of QUIZ-1249.
+
+**Value alone:** a player of this bank gets questions that are clear, true to their evidence and hard to guess.
+
+**Size:** 82 questions with a defect: `mid.ts` 22, `staff.ts` 22, `junior.ts` 19, `senior.ts` 19. At the cost of the pilot,
+that is about 402 agents and 37 million tokens. One run takes one file.
+
+**Acceptance Criteria:**
+- Each file goes through `docs/question-quality/remediation.md`
+- Each question with a defect passes its reviews, or the original stays and the user gets the question
+- The topic coverage and the tier coverage of the bank do not change
+- The ticket records the counts and the agents, and compares the bank with its baseline
+
+### QUIZ-1315 · Fix the agile bank
+**Type:** Feature | **Priority:** P2
+**Depends on:** QUIZ-1250
+**Discovered by:** the pilot of QUIZ-1250 on 2026-12-24. The tickets of QUIZ-1294 to QUIZ-1321 are in the
+order of the ranking of QUIZ-1249.
+
+**Value alone:** a player of this bank gets questions that are clear, true to their evidence and hard to guess.
+
+**Size:** 64 questions with a defect: `agile-coach.ts` 20, `scrum-master.ts` 19, `enterprise-coach.ts` 14, `team-member.ts` 11. At the cost of the pilot,
+that is about 314 agents and 29 million tokens. One run takes one file.
+
+**Acceptance Criteria:**
+- Each file goes through `docs/question-quality/remediation.md`
+- Each question with a defect passes its reviews, or the original stays and the user gets the question
+- The topic coverage and the tier coverage of the bank do not change
+- The ticket records the counts and the agents, and compares the bank with its baseline
+
+### QUIZ-1316 · Fix the solution-scoping bank
+**Type:** Feature | **Priority:** P2
+**Depends on:** QUIZ-1250
+**Discovered by:** the pilot of QUIZ-1250 on 2026-12-24. The tickets of QUIZ-1294 to QUIZ-1321 are in the
+order of the ranking of QUIZ-1249.
+
+**Value alone:** a player of this bank gets questions that are clear, true to their evidence and hard to guess.
+
+**Size:** 52 questions with a defect: `staff.ts` 19, `senior.ts` 12, `mid.ts` 11, `junior.ts` 10. At the cost of the pilot,
+that is about 255 agents and 23 million tokens. One run takes one file.
+
+**Acceptance Criteria:**
+- Each file goes through `docs/question-quality/remediation.md`
+- Each question with a defect passes its reviews, or the original stays and the user gets the question
+- The topic coverage and the tier coverage of the bank do not change
+- The ticket records the counts and the agents, and compares the bank with its baseline
+
+### QUIZ-1317 · Fix the code-quality bank
+**Type:** Feature | **Priority:** P2
+**Depends on:** QUIZ-1250
+**Discovered by:** the pilot of QUIZ-1250 on 2026-12-24. The tickets of QUIZ-1294 to QUIZ-1321 are in the
+order of the ranking of QUIZ-1249.
+
+**Value alone:** a player of this bank gets questions that are clear, true to their evidence and hard to guess.
+
+**Size:** 65 questions with a defect: `clean-coder.ts` 18, `principal-engineer.ts` 17, `code-reviewer.ts` 15, `software-craftsperson.ts` 15. At the cost of the pilot,
+that is about 319 agents and 29 million tokens. One run takes one file.
+
+**Acceptance Criteria:**
+- Each file goes through `docs/question-quality/remediation.md`
+- Each question with a defect passes its reviews, or the original stays and the user gets the question
+- The topic coverage and the tier coverage of the bank do not change
+- The ticket records the counts and the agents, and compares the bank with its baseline
+
+### QUIZ-1318 · Fix the pilot-delivery bank
+**Type:** Feature | **Priority:** P2
+**Depends on:** QUIZ-1250
+**Discovered by:** the pilot of QUIZ-1250 on 2026-12-24. The tickets of QUIZ-1294 to QUIZ-1321 are in the
+order of the ranking of QUIZ-1249.
+
+**Value alone:** a player of this bank gets questions that are clear, true to their evidence and hard to guess.
+
+**Size:** 53 questions with a defect: `staff.ts` 18, `junior.ts` 13, `mid.ts` 13, `senior.ts` 9. At the cost of the pilot,
+that is about 260 agents and 24 million tokens. One run takes one file.
+
+**Acceptance Criteria:**
+- Each file goes through `docs/question-quality/remediation.md`
+- Each question with a defect passes its reviews, or the original stays and the user gets the question
+- The topic coverage and the tier coverage of the bank do not change
+- The ticket records the counts and the agents, and compares the bank with its baseline
+
+### QUIZ-1319 · Fix the customer-discovery bank
+**Type:** Feature | **Priority:** P2
+**Depends on:** QUIZ-1250
+**Discovered by:** the pilot of QUIZ-1250 on 2026-12-24. The tickets of QUIZ-1294 to QUIZ-1321 are in the
+order of the ranking of QUIZ-1249.
+
+**Value alone:** a player of this bank gets questions that are clear, true to their evidence and hard to guess.
+
+**Size:** 47 questions with a defect: `senior.ts` 15, `staff.ts` 13, `junior.ts` 11, `mid.ts` 8. At the cost of the pilot,
+that is about 230 agents and 21 million tokens. One run takes one file.
+
+**Acceptance Criteria:**
+- Each file goes through `docs/question-quality/remediation.md`
+- Each question with a defect passes its reviews, or the original stays and the user gets the question
+- The topic coverage and the tier coverage of the bank do not change
+- The ticket records the counts and the agents, and compares the bank with its baseline
+
+### QUIZ-1320 · Fix the software-testing bank
+**Type:** Feature | **Priority:** P2
+**Depends on:** QUIZ-1250
+**Discovered by:** the pilot of QUIZ-1250 on 2026-12-24. The tickets of QUIZ-1294 to QUIZ-1321 are in the
+order of the ranking of QUIZ-1249.
+
+**Value alone:** a player of this bank gets questions that are clear, true to their evidence and hard to guess.
+
+**Size:** 48 questions with a defect: `junior-tester.ts` 15, `mid-tester.ts` 13, `staff-tester.ts` 12, `senior-tester.ts` 8. At the cost of the pilot,
+that is about 235 agents and 22 million tokens. One run takes one file.
+
+**Acceptance Criteria:**
+- Each file goes through `docs/question-quality/remediation.md`
+- Each question with a defect passes its reviews, or the original stays and the user gets the question
+- The topic coverage and the tier coverage of the bank do not change
+- The ticket records the counts and the agents, and compares the bank with its baseline
+
+### QUIZ-1321 · Fix the api-design bank
+**Type:** Feature | **Priority:** P2
+**Depends on:** QUIZ-1250
+**Discovered by:** the pilot of QUIZ-1250 on 2026-12-24. The tickets of QUIZ-1294 to QUIZ-1321 are in the
+order of the ranking of QUIZ-1249.
+
+**Value alone:** a player of this bank gets questions that are clear, true to their evidence and hard to guess.
+
+**Size:** 45 questions with a defect: `principal-api-architect.ts` 14, `api-designer.ts` 11, `api-consumer.ts` 10, `api-developer.ts` 10. At the cost of the pilot,
+that is about 221 agents and 20 million tokens. One run takes one file.
+
+**Acceptance Criteria:**
+- Each file goes through `docs/question-quality/remediation.md`
+- Each question with a defect passes its reviews, or the original stays and the user gets the question
+- The topic coverage and the tier coverage of the bank do not change
+- The ticket records the counts and the agents, and compares the bank with its baseline
+
 ---
 
 ## Summary Table
@@ -3236,7 +3726,7 @@ nobody looked up a fact. QUIZ-1278 changes only explanations, so these stay.
 | QUIZ-1247 | Print the questions that most need a review | E100 Learner Feedback and Question Analytics | P2 | No |
 | QUIZ-1248 | Measure every bank, and change none | E103 Existing Question Bank Remediation | P1 | Yes |
 | QUIZ-1249 | Rank the questions by how much they need a fix | E103 Existing Question Bank Remediation | P1 | Yes |
-| QUIZ-1250 | Fix one bank as the pilot, and file the other banks from its cost | E103 Existing Question Bank Remediation | P1 | No |
+| QUIZ-1250 | Fix one bank as the pilot, and file the other banks from its cost | E103 Existing Question Bank Remediation | P1 | Yes |
 | QUIZ-1254 | The friction gate reads a setup on two lines as no setup | E90 Improve Question Readability and Natural Language | P2 | Yes |
 | QUIZ-1255 | The skill check passes frontmatter that a YAML parser rejects | E89 Question Authoring Skill Maintenance | P2 | Yes |
 | QUIZ-1256 | The skill check misses a missing file under four path forms | E89 Question Authoring Skill Maintenance | P2 | Yes |
@@ -3268,3 +3758,31 @@ nobody looked up a fact. QUIZ-1278 changes only explanations, so these stay.
 | QUIZ-1285 | Two numeric keys do not hold the number of their claim | E103 Existing Question Bank Remediation | P2 | Yes |
 | QUIZ-1289 | QQ012 says that a benchmark has no name when the name is before "is a" | E101 Question Quality Regression Suite | P3 | Yes |
 | QUIZ-1290 | QQ011 and QQ022 name no question with their own defect in the set | E101 Question Quality Regression Suite | P2 | Yes |
+| QUIZ-1294 | Fix the llm-fundamentals bank | E103 Existing Question Bank Remediation | P2 | No |
+| QUIZ-1295 | Fix the context-retrieval bank | E103 Existing Question Bank Remediation | P2 | No |
+| QUIZ-1296 | Fix the llm-apis bank | E103 Existing Question Bank Remediation | P2 | No |
+| QUIZ-1297 | Fix the prompting bank | E103 Existing Question Bank Remediation | P2 | No |
+| QUIZ-1298 | Fix the llm-evaluation bank | E103 Existing Question Bank Remediation | P2 | No |
+| QUIZ-1299 | Fix the ai-governance bank | E103 Existing Question Bank Remediation | P2 | No |
+| QUIZ-1300 | Fix the ai-code-review bank | E103 Existing Question Bank Remediation | P2 | No |
+| QUIZ-1301 | Fix the ai-workflow bank | E103 Existing Question Bank Remediation | P2 | No |
+| QUIZ-1302 | Fix the agentic-coding bank | E103 Existing Question Bank Remediation | P2 | No |
+| QUIZ-1303 | Fix the ai-security bank | E103 Existing Question Bank Remediation | P2 | No |
+| QUIZ-1304 | Fix the other three files of the vibe-coding bank | E103 Existing Question Bank Remediation | P2 | No |
+| QUIZ-1305 | Fix the agent-specs bank | E103 Existing Question Bank Remediation | P2 | No |
+| QUIZ-1306 | Fix the dev bank | E103 Existing Question Bank Remediation | P2 | No |
+| QUIZ-1307 | Fix the databases bank | E103 Existing Question Bank Remediation | P2 | No |
+| QUIZ-1308 | Fix the observability bank | E103 Existing Question Bank Remediation | P2 | No |
+| QUIZ-1309 | Fix the concurrency bank | E103 Existing Question Bank Remediation | P2 | No |
+| QUIZ-1310 | Fix the devops bank | E103 Existing Question Bank Remediation | P2 | No |
+| QUIZ-1311 | Fix the system-design bank | E103 Existing Question Bank Remediation | P2 | No |
+| QUIZ-1312 | Fix the frontend bank | E103 Existing Question Bank Remediation | P2 | No |
+| QUIZ-1313 | Fix the security bank | E103 Existing Question Bank Remediation | P2 | No |
+| QUIZ-1314 | Fix the systems-integration bank | E103 Existing Question Bank Remediation | P2 | No |
+| QUIZ-1315 | Fix the agile bank | E103 Existing Question Bank Remediation | P2 | No |
+| QUIZ-1316 | Fix the solution-scoping bank | E103 Existing Question Bank Remediation | P2 | No |
+| QUIZ-1317 | Fix the code-quality bank | E103 Existing Question Bank Remediation | P2 | No |
+| QUIZ-1318 | Fix the pilot-delivery bank | E103 Existing Question Bank Remediation | P2 | No |
+| QUIZ-1319 | Fix the customer-discovery bank | E103 Existing Question Bank Remediation | P2 | No |
+| QUIZ-1320 | Fix the software-testing bank | E103 Existing Question Bank Remediation | P2 | No |
+| QUIZ-1321 | Fix the api-design bank | E103 Existing Question Bank Remediation | P2 | No |
