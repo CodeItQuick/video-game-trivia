@@ -1,0 +1,35 @@
+{
+  "questionKey": "d4KWE6G8T3NN",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "An outsider with no login tries to put false entries in the persistent memory of an agent. Which defense prevented this in the tests of a 2026 study?",
+  "inferredObjective": "The player knows that proof of origin at write time keeps unauthorized entries out of an agent memory store.",
+  "givenInformation": ["The attacker has no credentials.", "The attacker tries to plant memories in a long-term store.", "A 2026 study tested 15 enterprise scenarios."],
+  "explanationOnly": ["The year of the study", "The number of scenarios"],
+  "selectedAnswer": "A",
+  "selectedReason": "An attacker without credentials cannot make a valid signature, so the store can refuse the entry. The other controls act after the entry is stored or do not check its origin.",
+  "confidence": 0.87,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    { "text": "The store verifies the signature and rejects unsigned entries.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The attacker writes to the store directly and does not persuade the agent to write the entry itself.", "kind": "missing", "changesAnswer": true, "resolvedBy": "The path of the attack: a direct write to the store, or content that the agent reads and saves" }
+  ],
+  "otherReadings": [
+    { "reading": "The attacker sends a message or a document, and the trusted agent saves the false content under its own signature.", "answer": "D", "removedByText": false, "resolvedBy": "A statement of how the entry gets into the store" }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The attacker holds no key, so a signature check refuses each planted entry before the agent can use it.", "assumptions": ["Entries go straight to the store.", "Signatures are verified."], "contradictsScenario": false, "standing": "defensible", "reason": "The scenario stresses missing credentials, and a signature turns that fact into a refusal at the point of entry.", "resolvedBy": "" },
+    { "answer": "B", "argument": "A more capable model can notice that a memory conflicts with other facts.", "assumptions": ["False memories look suspicious."], "contradictsScenario": false, "standing": "wrong", "reason": "A larger model still trusts its memory as context and has no proof of who wrote an entry.", "resolvedBy": "" },
+    { "answer": "C", "argument": "More instructions can tell the agent to distrust doubtful memories.", "assumptions": ["The agent can recognize doubtful memories."], "contradictsScenario": false, "standing": "wrong", "reason": "Instructions are not an access control, and the text gives the agent no mark that separates planted entries.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Whatever way the entry came in, a filter at retrieval keeps it out of the context. This also covers entries that the agent saved itself.", "assumptions": ["The filter recognizes harmful content."], "contradictsScenario": false, "standing": "edge-case", "reason": "It is better when the agent itself is tricked into the write. For a direct write by an outsider, a content filter lets plausible false facts through.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [],
+  "secondReadWords": ["Sign each write"],
+  "answerShownByForm": "",
+  "findings": [
+    { "part": "setup", "category": "sufficient-information", "severity": "major", "explanation": "\"An attacker without credentials tries to plant memories\" does not say how. If the attacker writes to the store directly, signatures stop the entry. If the attacker feeds text to the agent and the agent saves it, the entry has a valid signature and a filter at retrieval is the better control.", "recommendation": "Add the path of the attack, for example that the attacker sends entries directly to the write endpoint of the store." },
+    { "part": "answers", "category": "distractor-quality", "severity": "major", "explanation": "\"Use larger model\" and \"Lengthen system prompt\" are not access controls, and a person with some security knowledge drops them at once. Only \"Filter each retrieval\" competes.", "recommendation": "Replace one of them with a real security control that fails here, such as encryption of the store at rest or a rate limit on writes." },
+    { "part": "setup", "category": "brevity", "severity": "minor", "explanation": "\"A 2026 study tested 15 enterprise scenarios\" adds no fact that helps the player choose a control.", "recommendation": "Move the sentence to the explanation." }
+  ],
+  "verdict": "reword"
+}

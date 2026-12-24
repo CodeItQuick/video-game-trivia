@@ -1,0 +1,121 @@
+{
+  "questionKey": "HvDlLKrCqvnl",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "When people judge test assertions that a model generated, for which kind of assertion are their verdicts most often wrong?",
+  "inferredObjective": "The player knows that people miss wrong generated assertions more often than they reject right ones, and that confidence does not warn them.",
+  "givenInformation": [
+    "The team reviews assertions that a model generated",
+    "Reviewers feel equally sure about every verdict"
+  ],
+  "explanationOnly": [],
+  "selectedAnswer": "A",
+  "selectedReason": "A wrong assertion usually looks plausible, and reviewers tend to accept generated output. Their equal confidence hides the misses.",
+  "confidence": 0.8,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    {
+      "text": "Reviewers tend to accept generated output, so misses are more frequent than false alarms",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The accuracy was measured apart for correct and incorrect assertions, with the result that incorrect ones did worse",
+      "kind": "missing",
+      "changesAnswer": true,
+      "resolvedBy": "A statement of the measured result or of the tendency of these reviewers to accept"
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The reviewers are strict and reject many right assertions",
+      "answer": "D",
+      "removedByText": false,
+      "resolvedBy": "State if the reviewers tend to accept or to reject"
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "To see that an assertion is wrong, the reviewer must work out the expected behavior. To accept it needs no effort.",
+      "assumptions": [
+        "Reviewers lean to acceptance"
+      ],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It agrees with the known bias toward acceptance of generated output.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "A short assertion gives little context, so its intent is hard to judge.",
+      "assumptions": [
+        "Length controls the difficulty"
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "A short assertion has less to check, and the setup gives no sign that length matters.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "Type checks look safe, so reviewers do not examine them.",
+      "assumptions": [
+        "Typed means an assertion on a type"
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "A check on a type is simple to verify, and the term has no clear meaning here.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "Suspicious reviewers reject right assertions on behavior that surprises them.",
+      "assumptions": [
+        "The reviewers distrust the model"
+      ],
+      "contradictsScenario": false,
+      "standing": "edge-case",
+      "reason": "The setup does not suggest distrust, and acceptance is the more usual lean.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [
+    {
+      "word": "least accurate",
+      "decidedBy": "The share of wrong verdicts for each kind of assertion",
+      "isStated": false,
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "secondReadWords": [
+    "Typed assertions"
+  ],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "setup",
+      "category": "sufficient-information",
+      "severity": "major",
+      "explanation": "The setup says only that reviewers feel \"equally sure\". It does not show if they tend to accept or to reject, so the choice between \"Incorrect assertions\" and \"Correct assertions\" is an assumption.",
+      "recommendation": "Add one fact, for example that the reviewers accept most of the assertions that they see."
+    },
+    {
+      "part": "answers",
+      "category": "distractor-quality",
+      "severity": "major",
+      "explanation": "\"Short assertions\" and \"Typed assertions\" have no link to the setup. The opposite pair A and D shows that the answer is one of the two.",
+      "recommendation": "Replace B and C with kinds of assertion that are hard to judge, such as assertions on boundary values."
+    },
+    {
+      "part": "answer C",
+      "category": "comprehension",
+      "severity": "major",
+      "explanation": "\"Typed assertions\" is not a usual term. It can mean assertions on a type or assertions in a typed language, so the player reads it twice.",
+      "recommendation": "Say what the assertion checks, for example \"Assertions on a type\"."
+    }
+  ],
+  "verdict": "reword"
+}

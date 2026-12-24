@@ -1,0 +1,37 @@
+{
+  "questionKey": "dz5T62BtUxbG",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "On a clinical language model, did prompts typed by people or prompts trained as vectors give better results in a 2023 paper?",
+  "inferredObjective": "The player recalls that trained soft prompts beat hand-written prompts on clinical language tasks.",
+  "givenInformation": ["Two prompt types are compared: human-written text and learned vectors.", "The model is a clinical model.", "A 2023 study made the comparison."],
+  "explanationOnly": ["The year of the study"],
+  "selectedAnswer": "D",
+  "selectedReason": "Soft prompts are optimized on task data, so they usually fit an extraction task better than fixed text. The 2023 clinical extraction work that I know reports this result.",
+  "confidence": 0.91,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    { "text": "Labeled task data was available to train the soft prompts.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "\"Worked better\" means a higher score on the clinical task, not lower cost or easier inspection.", "kind": "missing", "changesAnswer": true, "resolvedBy": "The measure that the study used, such as the F1 score for concept extraction" }
+  ],
+  "otherReadings": [
+    { "reading": "\"Worked better\" covers practical use in a clinic, where staff must read and audit the prompt.", "answer": "A", "removedByText": false, "resolvedBy": "The task and the measure of the comparison" }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Clinicians put domain knowledge into words, and text prompts need no training data and can be audited.", "assumptions": ["Little labeled data exists, or readability counts."], "contradictsScenario": false, "standing": "edge-case", "reason": "It wins only with scarce data or another measure. The setup says that the vectors were already learned.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Clinical text is hard, and prompts alone can fall short of full fine-tuning.", "assumptions": ["Both methods failed to reach a useful score."], "contradictsScenario": false, "standing": "wrong", "reason": "Prompt methods do give usable results on clinical extraction, and the question asks for the better of the two.", "resolvedBy": "" },
+    { "answer": "C", "argument": "A strong pretrained model can hide the difference between prompt types.", "assumptions": ["The model is insensitive to the prompt."], "contradictsScenario": false, "standing": "wrong", "reason": "Models are sensitive to prompts, and an exact tie between a trained and an untrained input is not credible.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Gradient training searches a continuous space that words cannot reach, so the prompt is fitted to the task.", "assumptions": ["Task score is the measure."], "contradictsScenario": false, "standing": "defensible", "reason": "Training on the task gives the learned vectors a direct advantage in task score, which published clinical results confirm.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [
+    { "word": "better", "decidedBy": "The score on the clinical task, which the text does not name", "isStated": false, "changesAnswer": true, "resolvedBy": "The task and the metric, for example accuracy of concept extraction" }
+  ],
+  "secondReadWords": ["soft prompts learned as vectors"],
+  "answerShownByForm": "",
+  "findings": [
+    { "part": "question", "category": "sufficient-information", "severity": "major", "explanation": "\"worked better\" has no measure and no task. By task score the learned prompts win. By data need or ease of audit the human-written prompts win.", "recommendation": "Name the task and the measure, for example accuracy when the model extracts clinical concepts, and say that labeled training data exists." },
+    { "part": "answers", "category": "distractor-quality", "severity": "major", "explanation": "\"Neither worked\" and \"Both identical\" do not answer which one worked better, and an exact tie is not credible. Only \"Human-written prompts\" can attract a person with some knowledge.", "recommendation": "Replace answers B and C with outcomes that depend on a condition, such as a winner that changes with the amount of labeled data." },
+    { "part": "question", "category": "practical-relevance", "severity": "minor", "explanation": "\"Which did a 2023 study find\" asks for a result to recall. The player makes no choice for the clinical model.", "recommendation": "Ask which prompt type to choose under the stated data and measure." }
+  ],
+  "verdict": "reword"
+}

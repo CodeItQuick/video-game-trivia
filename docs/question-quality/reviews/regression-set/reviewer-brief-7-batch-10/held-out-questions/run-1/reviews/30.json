@@ -1,0 +1,99 @@
+{
+  "questionKey": "boc7xKNd/Not",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Of the apps that moved from one model to another, what percentage had the model name written directly in the code?",
+  "inferredObjective": "The player recalls one percentage about hard-coded model names. No skill is tested.",
+  "givenInformation": [
+    "Your app has hard-coded model names.",
+    "Most migrating apps also had hard-coded model names."
+  ],
+  "explanationOnly": [
+    "The exact percentage"
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "The setup says that most migrating apps did this, and 94 percent is the only answer that means most.",
+  "confidence": 0.98,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    {
+      "text": "Most migrating apps hard-coded the names.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "A model name is a short string that developers put directly in the call, and the setup says that most apps did so.",
+      "assumptions": ["Most means clearly more than half."],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It is the only value that agrees with \"most migrating apps\".",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "Mature teams keep such values in configuration, so hard-coded names are rare.",
+      "assumptions": ["Migrating apps are mature and well configured."],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "Ten percent is not most.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "Practice is mixed, and a value slightly above half can be called both most and about half.",
+      "assumptions": ["The true value is slightly above 50 percent."],
+      "contradictsScenario": false,
+      "standing": "edge-case",
+      "reason": "It agrees with \"most\" only if the value is just above half, and a writer normally does not use \"most\" for that.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "An app that migrates needs flexible model names, so none has them in the code.",
+      "assumptions": ["Migration requires configured names."],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The setup says that most of them did it.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "secondReadWords": ["migrating apps"],
+  "answerShownByForm": "A",
+  "findings": [
+    {
+      "part": "setup",
+      "category": "guess-resistance",
+      "severity": "minor",
+      "explanation": "\"as most migrating apps did\" gives the answer, because only \"About 94 percent\" means most.",
+      "recommendation": "Delete \"as most migrating apps did\"."
+    },
+    {
+      "part": "question",
+      "category": "practical-relevance",
+      "severity": "major",
+      "explanation": "\"What share of migrating apps\" asks for a percentage to recall. The player's decision about a hard-coded name is the same at 60 or at 94 percent.",
+      "recommendation": "Test the consequence of a hard-coded name in a model migration, and not its frequency."
+    },
+    {
+      "part": "answers",
+      "category": "distractor-quality",
+      "severity": "major",
+      "explanation": "\"About 10 percent\" and \"None of them\" contradict the setup, and \"About half\" fits it badly. No wrong answer attracts a player who read the setup.",
+      "recommendation": "Use answers that all agree with the setup, such as different consequences of the hard-coded name."
+    },
+    {
+      "part": "setup",
+      "category": "comprehension",
+      "severity": "major",
+      "explanation": "\"migrating apps\" does not say what the apps migrate from or to. The player reads it twice to conclude that it means a change of model.",
+      "recommendation": "Write \"apps that moved to a new model\"."
+    }
+  ],
+  "verdict": "replace"
+}

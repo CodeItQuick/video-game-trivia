@@ -1,0 +1,34 @@
+{
+  "questionKey": "Nwfa6CORFFHw",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A team inspects a reward model before it trains another model with it. Which unwanted preference, reported by some 2024 study, must the team look for?",
+  "inferredObjective": "The player knows that reward models can favor confident wording over hedged wording, so that preference tuning makes a model overconfident.",
+  "givenInformation": ["A team audits a reward model.", "The reward model will be used for preference tuning.", "A 2024 study reported a bias."],
+  "explanationOnly": ["The year of the study"],
+  "selectedAnswer": "A",
+  "selectedReason": "Work from 2024 on expressed uncertainty found that preference data and reward models penalize hedged answers. This bias also harms users the most, because the tuned model sounds sure when it is wrong.",
+  "confidence": 0.8,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    { "text": "The 2024 study is the one about expressed uncertainty, not one about format bias.", "kind": "missing", "changesAnswer": true, "resolvedBy": "The subject of the study, or the symptom that the team wants to prevent" },
+    { "text": "A reward model passes its biases to the model that is tuned with it.", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The question asks about the format biases of reward models, which 2024 work also reported, with emojis among them.", "answer": "B", "removedByText": false, "resolvedBy": "A statement of the harm to prevent, such as a tuned model that sounds certain when it is wrong" }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Raters and reward models score hedged text lower, so tuning removes honest uncertainty. An audit must catch this.", "assumptions": ["The study is about expressed uncertainty."], "contradictsScenario": false, "standing": "defensible", "reason": "The bias is documented for reward models in 2024 and it changes how far users can trust the tuned model.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Research from 2024 on format bias showed that reward models and preference data favor surface features, and it named emojis as one of them. An audit that ignores format rewards decoration.", "assumptions": ["The study is about format bias."], "contradictsScenario": false, "standing": "defensible", "reason": "This bias is also documented in 2024 for reward models, and nothing in the text ranks it below the bias for confidence.", "resolvedBy": "The subject of the study or the harm that the audit must prevent" },
+    { "answer": "C", "argument": "Reward models favor rich formatting, and a code block is formatting.", "assumptions": ["The format bias extends to code blocks."], "contradictsScenario": false, "standing": "edge-case", "reason": "The reported format patterns are mostly lists, bold text, length and emojis. Code blocks matter only for some prompt sets.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Preference data is mostly English, so a reward model can score other languages badly.", "assumptions": ["The tuned model serves several languages."], "contradictsScenario": false, "standing": "edge-case", "reason": "The scenario names no multilingual use, so this check matters only in a case that the text does not suggest.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [],
+  "secondReadWords": ["per a 2024 study"],
+  "answerShownByForm": "",
+  "findings": [
+    { "part": "answers", "category": "one-defensible-answer", "severity": "blocker", "explanation": "\"Which bias should the audit check, per a 2024 study?\" fits two answers. Studies from 2024 report a reward for confident wording and also a reward for format features such as emojis. A player who knows the format work picks B with good reason.", "recommendation": "State the harm that the team wants to prevent, for example that the tuned model must keep its honest expressions of doubt, or replace answer B with a bias that is not documented." },
+    { "part": "question", "category": "sufficient-information", "severity": "major", "explanation": "\"a 2024 study\" does not identify the study or its subject. Many papers of that year examine reward model bias, so the player must guess which one is meant.", "recommendation": "Remove the reference to the study and ask which bias causes a stated symptom." }
+  ],
+  "verdict": "reword"
+}

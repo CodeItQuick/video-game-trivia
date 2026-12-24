@@ -1,0 +1,261 @@
+[
+  {
+    "position": 4,
+    "expected": [
+      {
+        "id": 1,
+        "category": "one-defensible-answer",
+        "text": "The question asks \"Which bias should the audit check\". A careful audit can also check a preference for emojis or code blocks, because format biases in reward models are a real concern. Only the unnamed \"2024 study\" selects the key."
+      }
+    ],
+    "findings": [
+      {
+        "id": 1,
+        "part": "answers",
+        "category": "one-defensible-answer",
+        "severity": "blocker",
+        "explanation": "Answers A and B both name a bias that 2024 work reported for reward models. \"per a 2024 study\" does not say which work is meant, so a player who knows the format-bias work can pick emojis with good reason."
+      }
+    ]
+  },
+  {
+    "position": 6,
+    "expected": [
+      {
+        "id": 1,
+        "category": "distractor-quality",
+        "text": "\"Neither worked\" and \"Both identical\" are filler for a question that asks which one \"worked better\". Only \"Human-written prompts\" is a credible wrong answer."
+      }
+    ],
+    "findings": [
+      {
+        "id": 1,
+        "part": "answers",
+        "category": "distractor-quality",
+        "severity": "major",
+        "explanation": "The question asks \"which ... worked better\", so \"Neither worked\" and \"Both identical\" do not fit it. Only \"Human-written prompts\" remains as a wrong answer that a person with some knowledge can pick."
+      },
+      {
+        "id": 2,
+        "part": "question",
+        "category": "practical-relevance",
+        "severity": "minor",
+        "explanation": "The question asks what \"a 2023 study\" found, and the setup gives no decision that depends on the result."
+      }
+    ]
+  },
+  {
+    "position": 10,
+    "expected": [],
+    "findings": [
+      {
+        "id": 1,
+        "part": "question",
+        "category": "sufficient-information",
+        "severity": "major",
+        "explanation": "\"a controlled comparison\" does not say which methods were compared, on which task or with which metric. Results on syntax-based chunks differ between comparisons, so a player who knows another result can pick answer B."
+      }
+    ]
+  },
+  {
+    "position": 13,
+    "expected": [
+      {
+        "id": 1,
+        "category": "distractor-quality",
+        "text": "\"It vanished in 2024\" and \"It favors the longest\" are not credible answers about a first-slot preference. Only \"It is random noise\" is left as a wrong answer."
+      },
+      {
+        "id": 2,
+        "category": "guess-resistance",
+        "text": "The setup says that a teammate calls it \"just random noise\", and the key is the direct opposite. The player can pick it without knowledge."
+      }
+    ],
+    "findings": [
+      {
+        "id": 1,
+        "part": "answers",
+        "category": "distractor-quality",
+        "severity": "major",
+        "explanation": "\"It favors the longest\" is about length and not about a slot, and \"It vanished in 2024\" contradicts a judge that shows the preference now. Only \"It is random noise\" stays, and the setup presents it as the claim to refute."
+      },
+      {
+        "id": 2,
+        "part": "answers",
+        "category": "guess-resistance",
+        "severity": "major",
+        "explanation": "The setup says \"just random noise\" and answer C says \"It is systematic\", the plain opposite. A reader with no knowledge of judges picks the opposite of the refuted claim."
+      }
+    ]
+  },
+  {
+    "position": 17,
+    "expected": [
+      {
+        "id": 1,
+        "category": "distractor-quality",
+        "text": "Only \"Most fixes\" is a belief that a person holds. \"All fixes\" and \"Every crash\" are claims that nobody with some knowledge picks."
+      }
+    ],
+    "findings": [
+      {
+        "id": 1,
+        "part": "answers",
+        "category": "guess-resistance",
+        "severity": "major",
+        "explanation": "\"Nothing reliable\" repeats the word \"reliably\" of the question, and the answers \"Every crash\" and \"All fixes\" are absolute. The form points to answer B."
+      },
+      {
+        "id": 2,
+        "part": "answers",
+        "category": "distractor-quality",
+        "severity": "major",
+        "explanation": "A person with some knowledge rejects \"Every crash\" and \"All fixes\" at once. Only \"Most fixes\" stays as a wrong answer to consider."
+      },
+      {
+        "id": 3,
+        "part": "answer A",
+        "category": "comprehension",
+        "severity": "major",
+        "explanation": "\"Every crash\" does not fit \"What does ... this reliably achieve\": a prompt does not achieve a crash. The player must read it again to guess that it means a fix for each crash."
+      }
+    ]
+  },
+  {
+    "position": 18,
+    "expected": [],
+    "findings": [
+      {
+        "id": 1,
+        "part": "answer B",
+        "category": "comprehension",
+        "severity": "minor",
+        "explanation": "'These commits' are the commits of the study, but 'come from your own assistant' can sound as if your team wrote some of them. The setup does not say which assistant the team uses, so the player stops to find the meaning."
+      }
+    ]
+  },
+  {
+    "position": 20,
+    "expected": [
+      {
+        "id": 1,
+        "category": "distractor-quality",
+        "text": "Only \"Correct assertions\" is a credible wrong answer. \"Short assertions\" and \"Typed assertions\" are filler that nothing in the setup suggests."
+      }
+    ],
+    "findings": [
+      {
+        "id": 1,
+        "part": "setup",
+        "category": "sufficient-information",
+        "severity": "major",
+        "explanation": "The setup says only that reviewers feel \"equally sure\". It does not show if they tend to accept or to reject, so the choice between \"Incorrect assertions\" and \"Correct assertions\" is an assumption."
+      },
+      {
+        "id": 2,
+        "part": "answers",
+        "category": "distractor-quality",
+        "severity": "major",
+        "explanation": "\"Short assertions\" and \"Typed assertions\" have no link to the setup. The opposite pair A and D shows that the answer is one of the two."
+      },
+      {
+        "id": 3,
+        "part": "answer C",
+        "category": "comprehension",
+        "severity": "major",
+        "explanation": "\"Typed assertions\" is not a usual term. It can mean assertions on a type or assertions in a typed language, so the player reads it twice."
+      }
+    ]
+  },
+  {
+    "position": 30,
+    "expected": [
+      {
+        "id": 1,
+        "category": "practical-relevance",
+        "text": "\"What share of migrating apps hard-coded model names?\" asks for one percentage. No decision depends on the number."
+      },
+      {
+        "id": 2,
+        "category": "guess-resistance",
+        "text": "The setup says \"as most migrating apps did\". That rules out \"About 10 percent\", \"About half\" and \"None of them\", so the setup gives away the key."
+      }
+    ],
+    "findings": [
+      {
+        "id": 1,
+        "part": "answers",
+        "category": "distractor-quality",
+        "severity": "major",
+        "explanation": "The setup says \"as most migrating apps did\". This contradicts \"About 10 percent\", \"About half\" and \"None of them\", so no wrong answer stays for a player who read the setup."
+      },
+      {
+        "id": 2,
+        "part": "question",
+        "category": "practical-relevance",
+        "severity": "minor",
+        "explanation": "The question asks for a percentage to recall. The setup names a real risk, hard-coded model names, but no decision depends on the exact share."
+      }
+    ]
+  },
+  {
+    "position": 39,
+    "expected": [
+      {
+        "id": 1,
+        "category": "comprehension",
+        "text": "The setup is about a budget \"from three to ten\" questions, but the question asks \"What shape did accuracy against clarification rate take?\". The player must read it twice and guess that it asks about a study curve and not about the plan."
+      }
+    ],
+    "findings": [
+      {
+        "id": 1,
+        "part": "question",
+        "category": "sufficient-information",
+        "severity": "major",
+        "explanation": "\"What shape did accuracy ... take\" refers to a measurement that the text never introduces. A player cannot know which model behavior was measured and must assume diminishing gains."
+      },
+      {
+        "id": 2,
+        "part": "question",
+        "category": "comprehension",
+        "severity": "major",
+        "explanation": "\"clarification rate\" is not defined, and the setup speaks of a \"question budget\" for each task. The rate can also be the share of tasks with a question, which changes the expected shape."
+      },
+      {
+        "id": 3,
+        "part": "question",
+        "category": "practical-relevance",
+        "severity": "minor",
+        "explanation": "The setup holds a decision, a budget of three or ten, but the question asks only for the name of a curve."
+      }
+    ]
+  },
+  {
+    "position": 41,
+    "expected": [],
+    "findings": [
+      {
+        "id": 1,
+        "part": "setup",
+        "category": "sufficient-information",
+        "severity": "major",
+        "explanation": "\"tries to plant memories\" does not give the path of the attack. If the agent reads hostile content and saves it, the agent signs that write, and \"Sign each write\" does not stop it."
+      },
+      {
+        "id": 2,
+        "part": "answers",
+        "category": "distractor-quality",
+        "severity": "major",
+        "explanation": "\"Use larger model\" and \"Lengthen system prompt\" do not control who writes to the store, and a person with some knowledge sees this at once. Only \"Filter each retrieval\" competes."
+      },
+      {
+        "id": 3,
+        "part": "setup",
+        "category": "brevity",
+        "severity": "minor",
+        "explanation": "\"A 2026 study tested 15 enterprise scenarios\" gives no fact that the answer needs."
+      }
+    ]
+  }
+]

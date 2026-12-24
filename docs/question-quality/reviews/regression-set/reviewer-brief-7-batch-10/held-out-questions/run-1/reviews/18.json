@@ -1,0 +1,93 @@
+{
+  "questionKey": "tc91KRHgjf5w",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A manager concludes from a defect rate of AI commits alone that AI made the code worse. Which missing figure must you get before you can judge that conclusion?",
+  "inferredObjective": "The player sees that a rate without a baseline does not support a comparison, and asks for the same rate in human commits.",
+  "givenInformation": [
+    "Static analysis ran on commits that AI coding assistants wrote.",
+    "For each of five assistants, more than 15 percent of the commits introduced at least one issue.",
+    "The manager read only this result.",
+    "The manager claims that the assistants make the code worse than before."
+  ],
+  "explanationOnly": [
+    "The number of assistants"
+  ],
+  "selectedAnswer": "D",
+  "selectedReason": "\"Worse than before\" compares AI commits with the commits that people wrote earlier. The study gives only the AI side, so the same rate for people is the missing half.",
+  "confidence": 0.97,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    {
+      "text": "Before the assistants, people wrote the commits.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The rate for people counts the same kind of issue with the same analysis.",
+      "kind": "stated",
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The statement is about \"our code\", so the first check is whether the study describes the assistant that this team uses.",
+      "answer": "B",
+      "removedByText": true,
+      "resolvedBy": "The setup says that each of the five assistants passed 15 percent, and the statement still needs a value for before"
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "If later commits quickly remove the issues, the code base does not get worse over time.",
+      "assumptions": ["The statement is about the lasting state of the code."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Removal of AI issues still says nothing about the state before, so the comparison stays open.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "The manager speaks about our code, and a study of other assistants does not have to apply to our tool.",
+      "assumptions": ["The team uses an assistant that behaves differently from the five."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "The share of commits from one assistant is a fact about the sample. It gives no quality level for before or after.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "Static analysis reports many harmless issues, so only production failures show real harm.",
+      "assumptions": ["Worse means more production failures."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "It measures how serious the AI issues are, but without the same figure for earlier code it cannot test \"than before\".",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "If people introduce such issues in 20 percent of their commits, the same AI result shows no decline at all.",
+      "assumptions": ["Commits by people represent the situation before the assistants."],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It is the only number that supplies the other side of the comparison in the statement.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [
+    {
+      "word": "first",
+      "decidedBy": "What the manager's statement needs before any other refinement: a value for \"before\"",
+      "isStated": true,
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [],
+  "verdict": "keep"
+}

@@ -1,0 +1,111 @@
+{
+  "questionKey": "dz5T62BtUxbG",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "On a clinical language model, did prompts that people wrote or prompts that were trained as vectors give the better results in a 2023 study?",
+  "inferredObjective": "The player knows that trained soft prompts can beat hand-written text prompts on a specialized model.",
+  "givenInformation": [
+    "Two kinds of prompt are compared",
+    "Soft prompts are learned as vectors",
+    "The model is a clinical model",
+    "A 2023 study compared them"
+  ],
+  "explanationOnly": [
+    "The year of the study"
+  ],
+  "selectedAnswer": "D",
+  "selectedReason": "Soft prompts are optimized on task data, so they fit the task better than wording that a person guesses. Clinical extraction work reported this.",
+  "confidence": 0.88,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    {
+      "text": "There is labeled task data to train the soft prompts",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The study measured task accuracy, such as extraction F1, and not effort or readability",
+      "kind": "missing",
+      "changesAnswer": false,
+      "resolvedBy": "The task and the metric of the comparison"
+    }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "Clinicians know the vocabulary, and written prompts need no training data and can be inspected.",
+      "assumptions": [
+        "There is little data for training, or readability counts"
+      ],
+      "contradictsScenario": false,
+      "standing": "edge-case",
+      "reason": "It needs a shortage of data, and the setup says that the vectors were learned.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "General prompting often fails on clinical text without full fine-tuning.",
+      "assumptions": [
+        "Both methods scored too low for use"
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "The question asks which worked better, so it presupposes that one did.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "With a strong model, the kind of prompt can matter little.",
+      "assumptions": [
+        "The model reaches its limit with either prompt"
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Optimization on task data usually gives a measurable gain, and exact equality is improbable.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "The vectors are tuned directly on the task objective and are not limited to words.",
+      "assumptions": [
+        "Task data exists"
+      ],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It follows from how soft prompts are trained and agrees with clinical results.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [
+    {
+      "word": "better",
+      "decidedBy": "The score on the clinical task",
+      "isStated": false,
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "secondReadWords": [
+    "soft prompts learned as vectors"
+  ],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "answers",
+      "category": "distractor-quality",
+      "severity": "major",
+      "explanation": "The question asks \"which ... worked better\", so \"Neither worked\" and \"Both identical\" do not fit it. Only \"Human-written prompts\" remains as a wrong answer that a person with some knowledge can pick.",
+      "recommendation": "Replace answers B and C with outcomes that name a condition, such as one kind of prompt that wins only with few examples."
+    },
+    {
+      "part": "question",
+      "category": "practical-relevance",
+      "severity": "minor",
+      "explanation": "The question asks what \"a 2023 study\" found, and the setup gives no decision that depends on the result.",
+      "recommendation": "Ask which kind of prompt to use for the task, and state that labeled data is available."
+    }
+  ],
+  "verdict": "reword"
+}

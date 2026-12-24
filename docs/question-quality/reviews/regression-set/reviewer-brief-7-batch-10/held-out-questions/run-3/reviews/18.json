@@ -1,0 +1,33 @@
+{
+  "questionKey": "tc91KRHgjf5w",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A manager concludes from the issue rate of assistant commits alone that assistants lowered code quality. Which missing figure is the first one that can confirm or refute that conclusion?",
+  "inferredObjective": "The player sees that a rate for one group supports no claim of \"worse\" until the same rate is known for the comparison group.",
+  "givenInformation": ["Static analysis was run on commits written by AI assistants.", "For each of five assistants, more than 15 percent of commits introduced at least one issue.", "The manager reads only this result.", "The manager claims that the assistants make the code worse than before."],
+  "explanationOnly": ["The number of assistants in the study"],
+  "selectedAnswer": "D",
+  "selectedReason": "\"Worse than before\" is a comparison with code that people wrote. The study result has no figure for people, so their rate on the same measure is the first need.",
+  "confidence": 0.97,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "The manager compares the assistants with the people who wrote the code before.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The rate for people is measured with the same static analysis on similar commits.", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The statement is about \"our code\", so the first doubt is whether the study covers the assistant that the team uses.", "answer": "B", "removedByText": true, "resolvedBy": "The words \"worse than before\" require a comparison, which the share for one assistant does not give." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "If later commits remove nearly all issues, the code base ends in good condition and the harm is short.", "assumptions": ["Only the lasting state of the code counts."], "contradictsScenario": false, "standing": "wrong", "reason": "Even a known removal rate says nothing about the condition before the assistants, so \"worse\" stays untested.", "resolvedBy": "" },
+    { "answer": "B", "argument": "The manager speaks about the team's code, and results for other assistants possibly do not transfer.", "assumptions": ["The assistants differ enough to change the conclusion."], "contradictsScenario": false, "standing": "wrong", "reason": "Each of the five assistants exceeds 15 percent, and the mix of commits gives no point of comparison with earlier code.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Many static analysis warnings are harmless, so production failures show the real damage.", "assumptions": ["Worse code means more failures."], "contradictsScenario": false, "standing": "wrong", "reason": "It measures the severity of assistant issues only. Without the same figure for people, it cannot show a change.", "resolvedBy": "" },
+    { "answer": "D", "argument": "If people introduce issues in 20 percent of commits, the same study result speaks for the assistants. The claim depends on this figure.", "assumptions": ["The commits of people are comparable."], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only figure that supplies the \"before\" side of the comparison.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [
+    { "word": "first", "decidedBy": "The need of the statement: \"worse than before\" cannot be tested without a baseline, and the other figures refine the result later", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [],
+  "verdict": "keep"
+}

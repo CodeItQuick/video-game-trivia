@@ -1,0 +1,92 @@
+{
+  "questionKey": "Jw49/g1nSKqC",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A model that judges pairs of answers tends to pick the one shown first. Did a large set of judge comparisons show that this tendency is chance or a real pattern?",
+  "inferredObjective": "The player knows that position bias in LLM judges is a systematic effect, so that more samples in the same order do not remove it.",
+  "givenInformation": [
+    "The judge prefers the answer in the first slot.",
+    "A teammate calls this preference random noise.",
+    "150,000 judge comparisons examined the preference."
+  ],
+  "explanationOnly": [
+    "The number of comparisons"
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "Position bias is a known effect of LLM judges. It repeats across many comparisons and varies with the judge and the task, which chance does not do.",
+  "confidence": 0.97,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    {
+      "text": "The judge is a language model that compares two answers shown in an order.",
+      "kind": "prior-knowledge",
+      "changesAnswer": false,
+      "resolvedBy": ""
+    },
+    {
+      "text": "\"It\" refers to the preference for the first slot.",
+      "kind": "stated",
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "A single judge on a small sample can show a first-slot preference by chance, and the teammate is then correct.",
+      "assumptions": ["The effect disappears in a large sample."],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Position bias is documented as a repeatable effect, and a sample of 150,000 removes most of the chance variation.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "Judges also favor long answers, so an apparent slot preference can hide a length preference.",
+      "assumptions": ["The first answer was usually the longest."],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The setup is about the slot of the answer, and length is a different bias.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "The same judge favors a slot again and again when the order is swapped, which is a pattern and not chance.",
+      "assumptions": ["The comparisons used swapped orders."],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "Known evidence on LLM judges shows a position effect beyond chance.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "Newer judge models are better, so the effect can shrink with model generations.",
+      "assumptions": ["All judges from 2024 have no position bias."],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The setup says that the judge still shows the preference, and position bias is still reported for later models.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [],
+  "secondReadWords": ["about it"],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "answers",
+      "category": "distractor-quality",
+      "severity": "major",
+      "explanation": "\"It favors the longest\" is about length and not slots, and \"It vanished in 2024\" conflicts with a judge that shows the preference now. Only \"It is random noise\" remains, and it repeats the claim that the setup asks the player to doubt.",
+      "recommendation": "Replace these two answers with beliefs about slot bias, for example that it appears only when the two answers are almost equal, or that it is the same for all judges."
+    },
+    {
+      "part": "setup",
+      "category": "guess-resistance",
+      "severity": "minor",
+      "explanation": "The teammate says \"just random noise\" and one answer is its direct opposite, \"It is systematic\". A reader without knowledge of judges finds the answer from this contrast.",
+      "recommendation": "Remove the teammate's claim from the setup, or ask which action reduces the preference."
+    }
+  ],
+  "verdict": "reword"
+}

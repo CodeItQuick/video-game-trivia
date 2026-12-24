@@ -3665,6 +3665,40 @@ that is about 221 agents and 20 million tokens. One run takes one file.
 
 ---
 
+### QUIZ-1322 · Review many questions in one agent
+**Type:** Feature | **Priority:** P1 | **Status:** ✅ Done
+**Shipped:** 2026-12-24. `batch-prompts.mjs` of `reviewing-question-clarity` writes one prompt for up to ten
+questions, and `.claude/agents/question-reviewer.md` is an agent with only Read and Write. On ten held-out
+questions, a batch found 8 of 9 known defects in each of three runs, and single reviews found 7. The verdicts
+were the same. A blind review costs about 6,300 tokens in place of 92,000. The three reviews that see the key
+share one agent, at about 12,500 tokens for each question. A failed evidence review needs a second one,
+because its result varies. `docs/question-quality/regression-set.md` has the numbers and their limits.
+**Depends on:** QUIZ-1250
+**Discovered by:** the user on 2026-12-24, after the pilot of QUIZ-1250 used 8.0 million tokens for 13 questions.
+
+**Value alone:** a bank gets its reviews at a cost that lets the work continue.
+
+**Acceptance Criteria:**
+- One agent reviews many questions with the briefs word for word, and writes one file for each question
+- A blind review never shares an agent with a review that sees the key
+- The batch finds as many known defects of the held-out questions as single reviews do
+- The documents record the cost and the quality of both methods
+
+### QUIZ-1323 · Name the students of the study in question 48 of Vibe Coding
+**Type:** Bug | **Priority:** P2
+**Depends on:** None
+**Discovered by:** the test of QUIZ-1322 on 2026-12-24. Three evidence batches of three failed the question. Two
+single reviews passed it.
+
+Question 48 of `domain/src/vibe-coding-questions/mid.ts` starts with "A school". The study of `vibe_coding-04`
+had only tertiary students, so a player can apply its result to children.
+
+**Value alone:** a player learns the result for the group that the study measured.
+
+**Acceptance Criteria:**
+- The setup names a university in place of a school
+- The question passes the evidence review two times, and its blind review and explanation review again
+
 ## Summary Table
 
 | ID | Title | Epic | Priority | Complete? |
@@ -3787,3 +3821,5 @@ that is about 221 agents and 20 million tokens. One run takes one file.
 | QUIZ-1319 | Fix the customer-discovery bank | E103 Existing Question Bank Remediation | P2 | No |
 | QUIZ-1320 | Fix the software-testing bank | E103 Existing Question Bank Remediation | P2 | No |
 | QUIZ-1321 | Fix the api-design bank | E103 Existing Question Bank Remediation | P2 | No |
+| QUIZ-1322 | Review many questions in one agent | E103 Existing Question Bank Remediation | P1 | Yes |
+| QUIZ-1323 | Name the students of the study in question 48 of Vibe Coding | E103 Existing Question Bank Remediation | P2 | No |

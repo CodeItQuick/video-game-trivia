@@ -1,0 +1,96 @@
+{
+  "questionKey": "Jw49/g1nSKqC",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A large set of judge comparisons tested the preference of a model judge for the answer in the first position. Is that preference chance or a repeatable effect?",
+  "inferredObjective": "The player knows that position bias in model judges is a consistent effect that a team must correct for.",
+  "givenInformation": [
+    "The judge prefers the first slot",
+    "A teammate calls this random noise",
+    "150,000 judge comparisons were studied"
+  ],
+  "explanationOnly": [
+    "The count of 150,000 comparisons"
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "Position bias is a known, repeatable effect of model judges. The question also reads as a correction of the teammate.",
+  "confidence": 0.96,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    {
+      "text": "The judge is a language model that compares two answers in slots",
+      "kind": "prior-knowledge",
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "One judge on a small sample can show a first-slot excess by chance.",
+      "assumptions": [
+        "The sample is small"
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The question gives 150,000 comparisons, and a stable preference for one slot is not noise.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "Judges also favor long answers, so length can look like a slot effect.",
+      "assumptions": [
+        "The first answers were longer"
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Length bias is another effect and does not describe a preference for a slot.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "Across many comparisons the preference repeats and varies with the judge and the task, which chance does not explain.",
+      "assumptions": [
+        "The comparisons swapped the order of the answers"
+      ],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It agrees with established work on position bias and answers the claim of the teammate.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "Newer models can be less sensitive to order.",
+      "assumptions": [
+        "Later judges were corrected"
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Position bias still occurs in later judges, and the setup says that this judge has it.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [],
+  "secondReadWords": [
+    "it"
+  ],
+  "answerShownByForm": "C",
+  "findings": [
+    {
+      "part": "answers",
+      "category": "distractor-quality",
+      "severity": "major",
+      "explanation": "\"It favors the longest\" is about length and not about a slot, and \"It vanished in 2024\" contradicts a judge that shows the preference now. Only \"It is random noise\" stays, and the setup presents it as the claim to refute.",
+      "recommendation": "Replace B and D with claims about the slot preference, such as an effect that appears only when the two answers are of equal quality."
+    },
+    {
+      "part": "answers",
+      "category": "guess-resistance",
+      "severity": "major",
+      "explanation": "The setup says \"just random noise\" and answer C says \"It is systematic\", the plain opposite. A reader with no knowledge of judges picks the opposite of the refuted claim.",
+      "recommendation": "Ask what the team must do about the preference, or give several answers that all treat it as real."
+    }
+  ],
+  "verdict": "reword"
+}

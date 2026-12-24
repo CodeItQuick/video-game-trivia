@@ -65,6 +65,30 @@ questions are too few for a number for one category. Four of the six categories 
 defect have one or two. A warning that states no known defect can still be true, because the
 set holds only the defects that its readers named as serious.
 
+### Ten questions in one agent
+
+On 2026-12-24 the same brief reviewed the same ten questions in one agent, three times (QUIZ-1322). Runs 1
+and 2 used a general agent, and run 3 used the small agent `question-reviewer`.
+
+| 10 held-out questions | One agent each | Ten in one agent |
+|---|---|---|
+| Known defects found, of 9 | 7 (7 to 7) | 8 (8 to 8) |
+| Known defects that only a minor finding states | 1.5 (1 to 2) | 0.7 (0 to 1) |
+| Serious warnings that state no known defect | 17 (16 to 18) | 9 (8 to 10) |
+| Defective questions with the verdict `keep`, of 7 | 0 | 0 |
+| Good questions with `reword` or `replace`, of 3 | 2 | 2, the same two |
+| Tokens for one question | about 92,000 | 6,300 to 11,400 |
+
+The verdict of each question was the same in all five runs. One review of the 30 did not fit the schema, and
+a new agent did it again. **Limit:** the new graders are not the graders of the first runs, and ten questions
+are few. The result shows no loss. It does not show that a batch is better.
+
+The evidence review was measured on nine fixtures, two times. It gave the correct result for the same 8 of 9
+in each run. It passed the defective version of question 10, and one of two new single reviews passed it too.
+On the 13 approved questions of the pilot, the batches failed 3, 1 and 2 questions. Only
+`vibe-coding/mid#48` failed in all three, and that defect is real (QUIZ-1323). So a failed evidence review
+needs a second one before a question changes.
+
 ## How the questions were picked
 
 A script took two questions for each tier of each of the 12 branches of the AI-Assisted

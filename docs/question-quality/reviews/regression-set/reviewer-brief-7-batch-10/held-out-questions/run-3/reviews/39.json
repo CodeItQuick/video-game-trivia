@@ -1,0 +1,36 @@
+{
+  "questionKey": "JdglrxN2nW4o",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Someone plotted how accurate a code model is against how much it asks for clarification. What form did the curve have?",
+  "inferredObjective": "The player knows that extra clarifying questions give smaller and smaller gains, so a much larger budget is a poor investment.",
+  "givenInformation": ["The model is a 7B code model.", "The plan raises the question budget from three to ten per task.", "Some measurement related accuracy to clarification rate."],
+  "explanationOnly": ["The size of the model"],
+  "selectedAnswer": "C",
+  "selectedReason": "The first questions settle the main ambiguities and later ones add little. A logarithmic curve shows this, and it fits a setup that puts the move from three to ten in doubt.",
+  "confidence": 0.8,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    { "text": "Clarification rate measures the same thing as the number of questions per task.", "kind": "missing", "changesAnswer": true, "resolvedBy": "A definition of clarification rate and its relation to the budget" },
+    { "text": "The measurement covered models of this size and budgets up to about ten questions.", "kind": "missing", "changesAnswer": true, "resolvedBy": "The models and the range of rates in the measurement" },
+    { "text": "The most useful questions come first.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "Clarification rate is the share of tasks on which the model asks at all, so a small model that asks more often can first lose accuracy and then recover.", "answer": "B", "removedByText": false, "resolvedBy": "The definition of clarification rate" }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Each answered question removes some doubt, so more questions give steadily more accuracy.", "assumptions": ["Each question is as useful as the one before."], "contradictsScenario": false, "standing": "edge-case", "reason": "It holds only when a task has many independent ambiguities of equal weight, which is not usual for code tasks.", "resolvedBy": "" },
+    { "answer": "B", "argument": "A small model can be confused by a few extra turns and gain only when it asks a lot.", "assumptions": ["Early questions do harm.", "Later questions repair it."], "contradictsScenario": false, "standing": "edge-case", "reason": "Early answers normally help. A dip before a gain needs special behavior that the text does not describe.", "resolvedBy": "" },
+    { "answer": "C", "argument": "A task has a few real ambiguities. After they are settled, the next questions repeat known facts, so the gain gets smaller.", "assumptions": ["The rate reflects the number of useful questions."], "contradictsScenario": false, "standing": "defensible", "reason": "Shrinking returns are the normal pattern when information is limited, and the pattern informs the budget decision of the setup.", "resolvedBy": "" },
+    { "answer": "D", "argument": "A 7B model is possibly too weak to use the replies, so accuracy does not move.", "assumptions": ["The model ignores the clarifications."], "contradictsScenario": false, "standing": "edge-case", "reason": "Clarified requirements generally help code models. A flat result needs a model that cannot use the replies.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [],
+  "secondReadWords": ["accuracy against clarification rate", "question budget"],
+  "answerShownByForm": "",
+  "findings": [
+    { "part": "question", "category": "sufficient-information", "severity": "major", "explanation": "\"What shape did accuracy against clarification rate take?\" refers to a measurement that the text never introduces. The player does not know the models or the range of rates, and a U shape or a flat line is possible for another experiment.", "recommendation": "Say that a study measured code models of similar size over a range of clarifying questions, or ask what to expect from questions four to ten." },
+    { "part": "question", "category": "comprehension", "severity": "major", "explanation": "The setup uses \"question budget\" per task and the question uses \"clarification rate\". The link is not explained. The rate can be the share of tasks with a question or the number of questions for a task.", "recommendation": "Use one term in both places, for example the number of clarifying questions per task." },
+    { "part": "question", "category": "practical-relevance", "severity": "minor", "explanation": "The setup has a plan to raise the budget \"from three to ten\", but the question asks only for the form of a plotted curve.", "recommendation": "Ask what the plan will probably gain compared with the first three questions." }
+  ],
+  "verdict": "reword"
+}

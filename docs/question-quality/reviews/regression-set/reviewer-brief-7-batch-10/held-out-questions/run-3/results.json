@@ -1,0 +1,462 @@
+{
+  "bank": "fixtures",
+  "file": "held-out-questions.ts",
+  "seed": "quiz-1201",
+  "promptVersion": "reviewer-brief-7",
+  "date": "2026-12-24T11:44:56.044Z",
+  "results": [
+    {
+      "bank": "fixtures",
+      "file": "held-out-questions.ts",
+      "position": 4,
+      "questionKey": "Nwfa6CORFFHw",
+      "tags": [
+        "Confidence & Calibration",
+        "Training"
+      ],
+      "selectedAnswer": "A",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 2,
+      "strongestCompetitor": "B",
+      "confidence": 0.8,
+      "verdict": "reword",
+      "contextFailures": [
+        {
+          "reason": "assumption-missing",
+          "text": "The 2024 study is the one about expressed uncertainty, not one about format bias.",
+          "resolvedBy": "The subject of the study, or the symptom that the team wants to prevent"
+        },
+        {
+          "reason": "second-answer",
+          "text": "B: This bias is also documented in 2024 for reward models, and nothing in the text ranks it below the bias for confidence.",
+          "resolvedBy": "The subject of the study or the harm that the audit must prevent"
+        }
+      ],
+      "missingFacts": [
+        {
+          "text": "The 2024 study is the one about expressed uncertainty, not one about format bias.",
+          "resolvedBy": "The subject of the study, or the symptom that the team wants to prevent"
+        }
+      ],
+      "otherReadings": [
+        {
+          "reading": "The question asks about the format biases of reward models, which 2024 work also reported, with emojis among them.",
+          "answer": "B",
+          "removedByText": false,
+          "resolvedBy": "A statement of the harm to prevent, such as a tuned model that sounds certain when it is wrong"
+        }
+      ],
+      "inferredObjective": "The player knows that reward models can favor confident wording over hedged wording, so that preference tuning makes a model overconfident.",
+      "answerableWithoutKnowledge": false,
+      "categories": [
+        "one-defensible-answer",
+        "sufficient-information"
+      ],
+      "seriousCategories": [
+        "one-defensible-answer",
+        "sufficient-information"
+      ]
+    },
+    {
+      "bank": "fixtures",
+      "file": "held-out-questions.ts",
+      "position": 6,
+      "questionKey": "dz5T62BtUxbG",
+      "tags": [
+        "Technique Choice & Portability",
+        "Prompt Tuning"
+      ],
+      "selectedAnswer": "D",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "A",
+      "confidence": 0.91,
+      "verdict": "reword",
+      "contextFailures": [
+        {
+          "reason": "assumption-missing",
+          "text": "\"Worked better\" means a higher score on the clinical task, not lower cost or easier inspection.",
+          "resolvedBy": "The measure that the study used, such as the F1 score for concept extraction"
+        },
+        {
+          "reason": "comparison-undecided",
+          "text": "better: The score on the clinical task, which the text does not name",
+          "resolvedBy": "The task and the metric, for example accuracy of concept extraction"
+        }
+      ],
+      "missingFacts": [
+        {
+          "text": "\"Worked better\" means a higher score on the clinical task, not lower cost or easier inspection.",
+          "resolvedBy": "The measure that the study used, such as the F1 score for concept extraction"
+        }
+      ],
+      "otherReadings": [
+        {
+          "reading": "\"Worked better\" covers practical use in a clinic, where staff must read and audit the prompt.",
+          "answer": "A",
+          "removedByText": false,
+          "resolvedBy": "The task and the measure of the comparison"
+        }
+      ],
+      "inferredObjective": "The player recalls that trained soft prompts beat hand-written prompts on clinical language tasks.",
+      "answerableWithoutKnowledge": false,
+      "categories": [
+        "distractor-quality",
+        "practical-relevance",
+        "sufficient-information"
+      ],
+      "seriousCategories": [
+        "distractor-quality",
+        "sufficient-information"
+      ]
+    },
+    {
+      "bank": "fixtures",
+      "file": "held-out-questions.ts",
+      "position": 10,
+      "questionKey": "EGQBepda4are",
+      "tags": [
+        "Code & Repository Context",
+        "Chunking"
+      ],
+      "selectedAnswer": "A",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "B",
+      "confidence": 0.8,
+      "verdict": "reword",
+      "contextFailures": [
+        {
+          "reason": "assumption-missing",
+          "text": "The comparison measured code completion and not another task such as code search.",
+          "resolvedBy": "The task and the metric of the comparison"
+        },
+        {
+          "reason": "assumption-missing",
+          "text": "The other methods included sliding windows or syntax-aware chunks with a similar context budget.",
+          "resolvedBy": "The list of splitting methods that were compared"
+        }
+      ],
+      "missingFacts": [
+        {
+          "text": "The comparison measured code completion and not another task such as code search.",
+          "resolvedBy": "The task and the metric of the comparison"
+        },
+        {
+          "text": "The other methods included sliding windows or syntax-aware chunks with a similar context budget.",
+          "resolvedBy": "The list of splitting methods that were compared"
+        }
+      ],
+      "otherReadings": [
+        {
+          "reading": "The comparison is one that favors chunks along syntax boundaries over fixed line splits, and function chunks count as syntax-aware.",
+          "answer": "B",
+          "removedByText": false,
+          "resolvedBy": "The methods in the comparison and the task that it measured"
+        }
+      ],
+      "inferredObjective": "The player knows that the intuitive split by function can lose to other splits, so the choice needs a measurement.",
+      "answerableWithoutKnowledge": false,
+      "categories": [
+        "practical-relevance",
+        "sufficient-information"
+      ],
+      "seriousCategories": [
+        "sufficient-information"
+      ]
+    },
+    {
+      "bank": "fixtures",
+      "file": "held-out-questions.ts",
+      "position": 13,
+      "questionKey": "Jw49/g1nSKqC",
+      "tags": [
+        "Judge Bias & Mitigation",
+        "Systematic Bias"
+      ],
+      "selectedAnswer": "C",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "A",
+      "confidence": 0.97,
+      "verdict": "reword",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [],
+      "inferredObjective": "The player knows that position bias in LLM judges is a consistent effect and not chance variation.",
+      "answerableWithoutKnowledge": true,
+      "categories": [
+        "distractor-quality",
+        "guess-resistance",
+        "practical-relevance"
+      ],
+      "seriousCategories": [
+        "distractor-quality",
+        "guess-resistance"
+      ]
+    },
+    {
+      "bank": "fixtures",
+      "file": "held-out-questions.ts",
+      "position": 17,
+      "questionKey": "XYan2c8vg0AA",
+      "tags": [
+        "Verification & Tests",
+        "Self-Correction"
+      ],
+      "selectedAnswer": "B",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "D",
+      "confidence": 0.98,
+      "verdict": "reword",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [],
+      "inferredObjective": "The player knows that self-correction without external feedback is not dependable, so a repair prompt needs tests or error output.",
+      "answerableWithoutKnowledge": true,
+      "categories": [
+        "comprehension",
+        "distractor-quality",
+        "guess-resistance"
+      ],
+      "seriousCategories": [
+        "comprehension",
+        "distractor-quality",
+        "guess-resistance"
+      ]
+    },
+    {
+      "bank": "fixtures",
+      "file": "held-out-questions.ts",
+      "position": 18,
+      "questionKey": "tc91KRHgjf5w",
+      "tags": [
+        "Generated Code Defects",
+        "Smell Rates"
+      ],
+      "selectedAnswer": "D",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "C",
+      "confidence": 0.97,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [
+        {
+          "reading": "The statement is about \"our code\", so the first doubt is whether the study covers the assistant that the team uses.",
+          "answer": "B",
+          "removedByText": true,
+          "resolvedBy": "The words \"worse than before\" require a comparison, which the share for one assistant does not give."
+        }
+      ],
+      "inferredObjective": "The player sees that a rate for one group supports no claim of \"worse\" until the same rate is known for the comparison group.",
+      "answerableWithoutKnowledge": true,
+      "categories": [],
+      "seriousCategories": []
+    },
+    {
+      "bank": "fixtures",
+      "file": "held-out-questions.ts",
+      "position": 20,
+      "questionKey": "HvDlLKrCqvnl",
+      "tags": [
+        "Human Review",
+        "Assertion Review"
+      ],
+      "selectedAnswer": "A",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "D",
+      "confidence": 0.88,
+      "verdict": "reword",
+      "contextFailures": [
+        {
+          "reason": "assumption-missing",
+          "text": "The accuracy of these reviewers was measured, and it follows the pattern that studies report.",
+          "resolvedBy": "A statement that the question asks about a study result, or data on the wrong verdicts of this team"
+        }
+      ],
+      "missingFacts": [
+        {
+          "text": "The accuracy of these reviewers was measured, and it follows the pattern that studies report.",
+          "resolvedBy": "A statement that the question asks about a study result, or data on the wrong verdicts of this team"
+        }
+      ],
+      "otherReadings": [
+        {
+          "reading": "The reviewers of this team are suspicious of LLM output and reject good assertions too often.",
+          "answer": "D",
+          "removedByText": false,
+          "resolvedBy": "A fact that the reviewers accept most assertions, or a reference to measured results"
+        }
+      ],
+      "inferredObjective": "The player knows that reviewers miss wrong generated assertions more often than they reject right ones, and that confidence gives no warning.",
+      "answerableWithoutKnowledge": false,
+      "categories": [
+        "comprehension",
+        "sufficient-information"
+      ],
+      "seriousCategories": [
+        "comprehension",
+        "sufficient-information"
+      ]
+    },
+    {
+      "bank": "fixtures",
+      "file": "held-out-questions.ts",
+      "position": 30,
+      "questionKey": "boc7xKNd/Not",
+      "tags": [
+        "Failures & Maintenance",
+        "Model Retirement"
+      ],
+      "selectedAnswer": "A",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "C",
+      "confidence": 0.99,
+      "verdict": "replace",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [],
+      "inferredObjective": "The player recalls a percentage from a study. The text already says that the practice was common.",
+      "answerableWithoutKnowledge": true,
+      "categories": [
+        "comprehension",
+        "distractor-quality",
+        "practical-relevance"
+      ],
+      "seriousCategories": [
+        "distractor-quality",
+        "practical-relevance"
+      ]
+    },
+    {
+      "bank": "fixtures",
+      "file": "held-out-questions.ts",
+      "position": 39,
+      "questionKey": "JdglrxN2nW4o",
+      "tags": [
+        "Gaps & Clarification",
+        "Accuracy Curve"
+      ],
+      "selectedAnswer": "C",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "B",
+      "confidence": 0.8,
+      "verdict": "reword",
+      "contextFailures": [
+        {
+          "reason": "assumption-missing",
+          "text": "Clarification rate measures the same thing as the number of questions per task.",
+          "resolvedBy": "A definition of clarification rate and its relation to the budget"
+        },
+        {
+          "reason": "assumption-missing",
+          "text": "The measurement covered models of this size and budgets up to about ten questions.",
+          "resolvedBy": "The models and the range of rates in the measurement"
+        }
+      ],
+      "missingFacts": [
+        {
+          "text": "Clarification rate measures the same thing as the number of questions per task.",
+          "resolvedBy": "A definition of clarification rate and its relation to the budget"
+        },
+        {
+          "text": "The measurement covered models of this size and budgets up to about ten questions.",
+          "resolvedBy": "The models and the range of rates in the measurement"
+        }
+      ],
+      "otherReadings": [
+        {
+          "reading": "Clarification rate is the share of tasks on which the model asks at all, so a small model that asks more often can first lose accuracy and then recover.",
+          "answer": "B",
+          "removedByText": false,
+          "resolvedBy": "The definition of clarification rate"
+        }
+      ],
+      "inferredObjective": "The player knows that extra clarifying questions give smaller and smaller gains, so a much larger budget is a poor investment.",
+      "answerableWithoutKnowledge": false,
+      "categories": [
+        "comprehension",
+        "practical-relevance",
+        "sufficient-information"
+      ],
+      "seriousCategories": [
+        "comprehension",
+        "sufficient-information"
+      ]
+    },
+    {
+      "bank": "fixtures",
+      "file": "held-out-questions.ts",
+      "position": 41,
+      "questionKey": "d4KWE6G8T3NN",
+      "tags": [
+        "Data & Memory Poisoning",
+        "Memory Signing"
+      ],
+      "selectedAnswer": "A",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "D",
+      "confidence": 0.87,
+      "verdict": "reword",
+      "contextFailures": [
+        {
+          "reason": "assumption-missing",
+          "text": "The attacker writes to the store directly and does not persuade the agent to write the entry itself.",
+          "resolvedBy": "The path of the attack: a direct write to the store, or content that the agent reads and saves"
+        }
+      ],
+      "missingFacts": [
+        {
+          "text": "The attacker writes to the store directly and does not persuade the agent to write the entry itself.",
+          "resolvedBy": "The path of the attack: a direct write to the store, or content that the agent reads and saves"
+        }
+      ],
+      "otherReadings": [
+        {
+          "reading": "The attacker sends a message or a document, and the trusted agent saves the false content under its own signature.",
+          "answer": "D",
+          "removedByText": false,
+          "resolvedBy": "A statement of how the entry gets into the store"
+        }
+      ],
+      "inferredObjective": "The player knows that proof of origin at write time keeps unauthorized entries out of an agent memory store.",
+      "answerableWithoutKnowledge": false,
+      "categories": [
+        "brevity",
+        "distractor-quality",
+        "sufficient-information"
+      ],
+      "seriousCategories": [
+        "distractor-quality",
+        "sufficient-information"
+      ]
+    }
+  ]
+}

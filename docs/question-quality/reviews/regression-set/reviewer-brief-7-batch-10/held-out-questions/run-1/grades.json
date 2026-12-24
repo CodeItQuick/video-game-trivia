@@ -1,0 +1,12 @@
+[
+  { "position": 4, "matches": [{ "finding": 1, "defect": 1 }, { "finding": 2, "defect": 1 }] },
+  { "position": 6, "matches": [{ "finding": 1, "defect": 0 }, { "finding": 2, "defect": 0 }, { "finding": 3, "defect": 1 }, { "finding": 4, "defect": 0 }] },
+  { "position": 10, "matches": [{ "finding": 1, "defect": 0 }, { "finding": 2, "defect": 0 }] },
+  { "position": 13, "matches": [{ "finding": 1, "defect": 1 }, { "finding": 2, "defect": 2 }] },
+  { "position": 17, "matches": [{ "finding": 1, "defect": 1 }, { "finding": 2, "defect": 0 }, { "finding": 3, "defect": 0 }] },
+  { "position": 18, "matches": [] },
+  { "position": 20, "matches": [{ "finding": 1, "defect": 0 }, { "finding": 2, "defect": 0 }, { "finding": 3, "defect": 1 }] },
+  { "position": 30, "matches": [{ "finding": 1, "defect": 2 }, { "finding": 2, "defect": 1 }, { "finding": 3, "defect": 2 }, { "finding": 4, "defect": 0 }] },
+  { "position": 39, "matches": [{ "finding": 1, "defect": 1 }, { "finding": 2, "defect": 1 }, { "finding": 3, "defect": 0 }] },
+  { "position": 41, "matches": [{ "finding": 1, "defect": 0 }, { "finding": 2, "defect": 0 }, { "finding": 3, "defect": 0 }] }
+]
