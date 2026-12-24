@@ -1,0 +1,13 @@
+{
+  "questionKey": "Q1B5fNe7Zpp/",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "Both objectives ask the player to see that the most common reason of a mixed group does not show the reason of beginner programmers. The question text tests the same thing.",
+  "flags": [
+    {
+      "kind": "no-knowledge",
+      "explanation": "The setup puts \"people at all levels of experience\" beside \"a course for beginner programmers\", and only answer A names the beginners as the group with no data. General reasoning about a group and its subgroup gives the answer. The wrong answers \"Speed matters only to people who cannot write code\" and \"People do not give a true reason in public posts\" are absolute claims that are easy to reject.",
+      "suggestedFix": "Replace the two absolute answers with limits of the posts that a competent colleague can defend, so that the player must weigh the mixed group against other real weaknesses."
+    }
+  ]
+}

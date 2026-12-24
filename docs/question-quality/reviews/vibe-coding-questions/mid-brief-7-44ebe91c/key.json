@@ -1,0 +1,279 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "mid.ts",
+  "seed": "1798111582961",
+  "questions": [
+    {
+      "position": 8,
+      "questionKey": "Sbj0ymr/gPqn",
+      "slots": {
+        "A": "e",
+        "B": "a",
+        "C": "c",
+        "D": "b"
+      },
+      "correct": "C",
+      "tags": [
+        "Iteration & Repair",
+        "Error Explanations"
+      ],
+      "intent": {
+        "learningObjective": "Interpret a report that errors feel clearer as no proof that beginners repair them faster.",
+        "assessmentType": "evidence-interpretation",
+        "intendedAudience": "a developer with some experience of AI tools",
+        "requiredKnowledge": [
+          "what a compiler message is"
+        ],
+        "essentialContext": [
+          "the students are beginners",
+          "the survey asks only how clear the errors are",
+          "no other measurement exists"
+        ],
+        "misconceptionTested": "an explanation that feels clearer also makes the repair faster",
+        "evidenceClaimIds": [
+          "vibe_coding-27"
+        ],
+        "distractors": [
+          {
+            "optionId": "a",
+            "misconception": "A clearer error always gives a faster repair.",
+            "whyPlausible": "To understand an error is a part of its repair.",
+            "whyIncorrect": "Studies found clearer errors without a reliable gain in speed.",
+            "evidenceClaimId": "vibe_coding-28"
+          },
+          {
+            "optionId": "b",
+            "misconception": "Longer messages make the repair slower.",
+            "whyPlausible": "More text takes more time to read.",
+            "whyIncorrect": "The survey did not measure time, so it cannot show a loss.",
+            "isInvented": true
+          },
+          {
+            "optionId": "e",
+            "misconception": "New words for the same error cannot change the speed.",
+            "whyPlausible": "The error in the code is the same.",
+            "whyIncorrect": "The survey did not measure time, and one of six tasks did become faster in a study.",
+            "isInvented": true
+          }
+        ]
+      }
+    },
+    {
+      "position": 47,
+      "questionKey": "Q1B5fNe7Zpp/",
+      "slots": {
+        "A": "c",
+        "B": "a",
+        "C": "e",
+        "D": "b"
+      },
+      "correct": "A",
+      "tags": [
+        "Builders & Skills",
+        "Novice Motives"
+      ],
+      "intent": {
+        "learningObjective": "Interpret the most common motive of a mixed group as no proof of the motive of beginner programmers.",
+        "assessmentType": "evidence-interpretation",
+        "intendedAudience": "a developer with some experience of AI tools",
+        "requiredKnowledge": [
+          "that vibe coding means to build software from prompts"
+        ],
+        "essentialContext": [
+          "the posts come from all levels of experience",
+          "the course is for beginner programmers only"
+        ],
+        "misconceptionTested": "one main reason explains vibe coding for each level of experience",
+        "evidenceClaimIds": [
+          "vibe_coding-03"
+        ],
+        "distractors": [
+          {
+            "optionId": "a",
+            "misconception": "A reason from 500 posts is not reliable.",
+            "whyPlausible": "A larger sample is often better.",
+            "whyIncorrect": "500 posts can show the most common reason. The problem is whose posts they are.",
+            "isInvented": true
+          },
+          {
+            "optionId": "b",
+            "misconception": "Public posts never show a real reason.",
+            "whyPlausible": "People do present themselves well in public.",
+            "whyIncorrect": "It is a possible bias, but it does not explain why beginners differ from the group.",
+            "isInvented": true
+          },
+          {
+            "optionId": "e",
+            "misconception": "Only people who do not code want speed.",
+            "whyPlausible": "Vibe coding attracts many people who do not code.",
+            "whyIncorrect": "Professionals also want speed at work.",
+            "isInvented": true
+          }
+        ]
+      }
+    },
+    {
+      "position": 52,
+      "questionKey": "uGfF8wj9HpUk",
+      "slots": {
+        "A": "c",
+        "B": "a",
+        "C": "b",
+        "D": "e"
+      },
+      "correct": "A",
+      "tags": [
+        "Whole-App Generation",
+        "Attempt Budgets"
+      ],
+      "intent": {
+        "learningObjective": "Identify the time budget as the condition that limits what a benchmark score says about a short run.",
+        "assessmentType": "evidence-interpretation",
+        "intendedAudience": "a developer with some experience of AI tools",
+        "requiredKnowledge": [
+          "what a benchmark for AI agents is"
+        ],
+        "essentialContext": [
+          "the agent, the program size and the kind of specification are the same",
+          "the time limit is much shorter"
+        ],
+        "misconceptionTested": "a benchmark score of an agent also holds for a much shorter run",
+        "evidenceClaimIds": [
+          "vibe_coding-63"
+        ],
+        "distractors": [
+          {
+            "optionId": "a",
+            "misconception": "The manager must know how the agent works without a specification.",
+            "whyPlausible": "A specification does help an agent.",
+            "whyIncorrect": "The manager has a precise specification, as in the report.",
+            "isInvented": true
+          },
+          {
+            "optionId": "b",
+            "misconception": "A newer agent answers the question about time.",
+            "whyPlausible": "Newer agents often score higher.",
+            "whyIncorrect": "The manager uses the same agent, and its time is the difference.",
+            "isInvented": true
+          },
+          {
+            "optionId": "e",
+            "misconception": "A score on small programs shows what fits in an afternoon.",
+            "whyPlausible": "Smaller programs take less time.",
+            "whyIncorrect": "The program of the manager is as large as those in the report.",
+            "isInvented": true
+          }
+        ]
+      }
+    },
+    {
+      "position": 59,
+      "questionKey": "UPB0ayEFBzhp",
+      "slots": {
+        "A": "a",
+        "B": "c",
+        "C": "b",
+        "D": "e"
+      },
+      "correct": "B",
+      "tags": [
+        "Iteration & Repair",
+        "Task Effect"
+      ],
+      "intent": {
+        "learningObjective": "Diagnose the difference between two tasks as another cause of a result about error message styles.",
+        "assessmentType": "diagnosis",
+        "intendedAudience": "a developer with some experience of AI tools",
+        "requiredKnowledge": [
+          "what it means to compare two groups"
+        ],
+        "essentialContext": [
+          "each style was used on a different bug",
+          "the order was random"
+        ],
+        "misconceptionTested": "a difference between two styles shows the effect of the style when each style had its own task",
+        "evidenceClaimIds": [
+          "vibe_coding-83"
+        ],
+        "distractors": [
+          {
+            "optionId": "a",
+            "misconception": "Practice explains each gain between two tasks.",
+            "whyPlausible": "People do become better with practice.",
+            "whyIncorrect": "The random order puts bug 2 first for about half of the beginners.",
+            "isInvented": true
+          },
+          {
+            "optionId": "b",
+            "misconception": "A message works better only because people like it.",
+            "whyPlausible": "Tone does change how people read a message.",
+            "whyIncorrect": "The tone is a part of style B, so this does not remove the style as the cause.",
+            "isInvented": true
+          },
+          {
+            "optionId": "e",
+            "misconception": "More words are a cause apart from the style.",
+            "whyPlausible": "Longer messages can hold more help.",
+            "whyIncorrect": "The number of words is a part of style B.",
+            "isInvented": true
+          }
+        ]
+      }
+    },
+    {
+      "position": 89,
+      "questionKey": "kL7sKsFuEbIr",
+      "slots": {
+        "A": "b",
+        "B": "c",
+        "C": "e",
+        "D": "a"
+      },
+      "correct": "B",
+      "tags": [
+        "Checking Unread Code",
+        "Reading Generated Code"
+      ],
+      "intent": {
+        "learningObjective": "Apply the finding that beginners often misunderstand generated code when a beginner says that the code is clear.",
+        "assessmentType": "practical-application",
+        "intendedAudience": "a developer with some experience of AI tools",
+        "requiredKnowledge": [
+          "what a function is"
+        ],
+        "essentialContext": [
+          "the reader is a beginner",
+          "the AI tool wrote the function",
+          "the beginner is sure"
+        ],
+        "misconceptionTested": "a beginner who reads generated code also understands it",
+        "evidenceClaimIds": [
+          "vibe_coding-22"
+        ],
+        "distractors": [
+          {
+            "optionId": "a",
+            "misconception": "To read each line is to understand the code.",
+            "whyPlausible": "Reading is the first step to understanding.",
+            "whyIncorrect": "Beginners understood such code in only about a third of the cases.",
+            "isInvented": true
+          },
+          {
+            "optionId": "b",
+            "misconception": "A correct result shows that the person understands the code.",
+            "whyPlausible": "A run is a good test of the function.",
+            "whyIncorrect": "The function can be correct while the beginner misreads it.",
+            "isInvented": true
+          },
+          {
+            "optionId": "e",
+            "misconception": "Comments make sure that a reader understands the code.",
+            "whyPlausible": "Good comments do help a reader.",
+            "whyIncorrect": "The beginner can also misread the comments, so the check is still absent.",
+            "isInvented": true
+          }
+        ]
+      }
+    }
+  ]
+}

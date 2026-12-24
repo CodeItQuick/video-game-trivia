@@ -1,0 +1,315 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "mid.ts",
+  "rubricVersion": "rubric-1",
+  "promptVersion": "reviewer-brief-7",
+  "scopePromptVersion": "evidence-scope-brief-2",
+  "scores": [
+    {
+      "position": 8,
+      "questionKey": "Sbj0ymr/gPqn",
+      "rubricVersion": "rubric-1",
+      "score": 90,
+      "verdict": "reword",
+      "dimensions": [
+        {
+          "name": "Question clarity",
+          "points": 20,
+          "of": 20,
+          "reasons": []
+        },
+        {
+          "name": "Sufficient context",
+          "points": 15,
+          "of": 15,
+          "reasons": []
+        },
+        {
+          "name": "Exactly one defensible answer",
+          "points": 20,
+          "of": 20,
+          "reasons": []
+        },
+        {
+          "name": "Distractor quality",
+          "points": 4,
+          "of": 10,
+          "reasons": [
+            "major: answers: Only B is a tempting mistake after the setup, because it goes from \"clearer\" to faster. The survey result is positive, so a person with some knowledge does not read it as proof that speed \"stayed the same\" (A) or \"fell\" (D). D also depends on \"longer messages\", which the setup does not mention."
+          ]
+        },
+        {
+          "name": "Practical relevance",
+          "points": 10,
+          "of": 10,
+          "reasons": []
+        },
+        {
+          "name": "Evidence alignment",
+          "points": 15,
+          "of": 15,
+          "reasons": []
+        },
+        {
+          "name": "Natural language",
+          "points": 4,
+          "of": 5,
+          "reasons": [
+            "minor: answer C: The reason \"because clearer errors can take as long\" is not the main reason that the speed is unknown. The main reason is that the survey asked about clarity and nobody timed the repairs."
+          ]
+        },
+        {
+          "name": "Resistance to guesses",
+          "points": 2,
+          "of": 5,
+          "reasons": [
+            "major: answers: With the question covered, C stands out. A, B and D each state a definite result (\"stayed the same\", \"rose\", \"fell\"), and C alone says \"unknown\" and alone has the qualifier \"can\". The three directions cancel each other, so a player picks C without the scenario.",
+            "minor: setup: \"This survey is the only measurement\" tells the reader that speed was not measured. A careful reader with no software knowledge then gets C from the text alone."
+          ]
+        }
+      ]
+    },
+    {
+      "position": 47,
+      "questionKey": "Q1B5fNe7Zpp/",
+      "rubricVersion": "rubric-1",
+      "score": 96,
+      "verdict": "keep",
+      "dimensions": [
+        {
+          "name": "Question clarity",
+          "points": 16,
+          "of": 20,
+          "reasons": [
+            "minor: answer A: The words \"do not show the reason of the beginners\" are awkward and slightly too strong. The setup says that the posts come from people at all levels, so beginners are among the authors. The weakness is that the result does not separate them, not that the posts contain nothing from them."
+          ]
+        },
+        {
+          "name": "Sufficient context",
+          "points": 15,
+          "of": 15,
+          "reasons": []
+        },
+        {
+          "name": "Exactly one defensible answer",
+          "points": 20,
+          "of": 20,
+          "reasons": []
+        },
+        {
+          "name": "Distractor quality",
+          "points": 10,
+          "of": 10,
+          "reasons": []
+        },
+        {
+          "name": "Practical relevance",
+          "points": 10,
+          "of": 10,
+          "reasons": []
+        },
+        {
+          "name": "Evidence alignment",
+          "points": 15,
+          "of": 15,
+          "reasons": []
+        },
+        {
+          "name": "Natural language",
+          "points": 5,
+          "of": 5,
+          "reasons": []
+        },
+        {
+          "name": "Resistance to guesses",
+          "points": 5,
+          "of": 5,
+          "reasons": []
+        }
+      ]
+    },
+    {
+      "position": 52,
+      "questionKey": "uGfF8wj9HpUk",
+      "rubricVersion": "rubric-1",
+      "score": 93,
+      "verdict": "reword",
+      "dimensions": [
+        {
+          "name": "Question clarity",
+          "points": 20,
+          "of": 20,
+          "reasons": []
+        },
+        {
+          "name": "Sufficient context",
+          "points": 15,
+          "of": 15,
+          "reasons": []
+        },
+        {
+          "name": "Exactly one defensible answer",
+          "points": 20,
+          "of": 20,
+          "reasons": []
+        },
+        {
+          "name": "Distractor quality",
+          "points": 4,
+          "of": 10,
+          "reasons": [
+            "major: answers: The setup closes each wrong answer with its own words. \"Has a precise specification\" removes B, \"the same agent\" removes C, and \"a program of the same size\" removes D. The only contrast left is \"up to 19 days\" against \"one afternoon\", and A is the only answer about time. A person with some knowledge can at most pick D, so fewer than two wrong answers attract that person."
+          ]
+        },
+        {
+          "name": "Practical relevance",
+          "points": 10,
+          "of": 10,
+          "reasons": []
+        },
+        {
+          "name": "Evidence alignment",
+          "points": 15,
+          "of": 15,
+          "reasons": []
+        },
+        {
+          "name": "Natural language",
+          "points": 5,
+          "of": 5,
+          "reasons": []
+        },
+        {
+          "name": "Resistance to guesses",
+          "points": 4,
+          "of": 5,
+          "reasons": [
+            "minor: setup: A careful reader who never worked with software finds the answer. The reader matches \"one afternoon\" to \"a limit of four hours\" and needs no fact about agents or benchmarks."
+          ]
+        }
+      ]
+    },
+    {
+      "position": 59,
+      "questionKey": "UPB0ayEFBzhp",
+      "rubricVersion": "rubric-1",
+      "score": 79,
+      "verdict": "reword",
+      "dimensions": [
+        {
+          "name": "Question clarity",
+          "points": 8,
+          "of": 20,
+          "reasons": [
+            "major: question: \"Which other explanation do you rule out first?\" has two meanings. It can ask which rival cause you must still check, which gives B. It can also ask which cause you can dismiss at once, and \"in a random order\" dismisses practice, which gives A. The word \"first\" does not state its criterion, so a player who understands the design can pick A."
+          ]
+        },
+        {
+          "name": "Sufficient context",
+          "points": 6,
+          "of": 15,
+          "reasons": [
+            "major: comparison-undecided: first: The rival cause that the design leaves fully open and that can cancel the colleague's claim. The question does not state this criterion. Another choice is the explanation that the given facts dismiss most easily, which gives answer A."
+          ]
+        },
+        {
+          "name": "Exactly one defensible answer",
+          "points": 20,
+          "of": 20,
+          "reasons": []
+        },
+        {
+          "name": "Distractor quality",
+          "points": 10,
+          "of": 10,
+          "reasons": []
+        },
+        {
+          "name": "Practical relevance",
+          "points": 10,
+          "of": 10,
+          "reasons": []
+        },
+        {
+          "name": "Evidence alignment",
+          "points": 15,
+          "of": 15,
+          "reasons": []
+        },
+        {
+          "name": "Natural language",
+          "points": 5,
+          "of": 5,
+          "reasons": []
+        },
+        {
+          "name": "Resistance to guesses",
+          "points": 5,
+          "of": 5,
+          "reasons": []
+        }
+      ]
+    },
+    {
+      "position": 89,
+      "questionKey": "kL7sKsFuEbIr",
+      "rubricVersion": "rubric-1",
+      "score": 86,
+      "verdict": "reword",
+      "dimensions": [
+        {
+          "name": "Question clarity",
+          "points": 8,
+          "of": 20,
+          "reasons": [
+            "major: answer B: \"Ask what the code does\" does not say who is asked. Answer C starts with \"Ask the AI tool\", so a player can read B as a question to the AI tool as well. A player reads B twice to see that it is a check of the beginner."
+          ]
+        },
+        {
+          "name": "Sufficient context",
+          "points": 15,
+          "of": 15,
+          "reasons": []
+        },
+        {
+          "name": "Exactly one defensible answer",
+          "points": 20,
+          "of": 20,
+          "reasons": []
+        },
+        {
+          "name": "Distractor quality",
+          "points": 8,
+          "of": 10,
+          "reasons": [
+            "minor: answers: A careful reader with no software knowledge finds B. The setup quotes a claim to understand, and B is the only answer that checks the claim. D accepts the claim, and the setup already says that the function works, which weakens A."
+          ]
+        },
+        {
+          "name": "Practical relevance",
+          "points": 10,
+          "of": 10,
+          "reasons": []
+        },
+        {
+          "name": "Evidence alignment",
+          "points": 15,
+          "of": 15,
+          "reasons": []
+        },
+        {
+          "name": "Natural language",
+          "points": 5,
+          "of": 5,
+          "reasons": []
+        },
+        {
+          "name": "Resistance to guesses",
+          "points": 5,
+          "of": 5,
+          "reasons": []
+        }
+      ]
+    }
+  ]
+}

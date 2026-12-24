@@ -1,0 +1,13 @@
+{
+  "questionKey": "uGfF8wj9HpUk",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "Both objectives ask the player to find the time limit as the condition that separates the benchmark score from the planned short run. The question text tests the same thing.",
+  "flags": [
+    {
+      "kind": "no-knowledge",
+      "explanation": "The setup says that the specification is precise, the program is \"of the same size\" and the agent is \"the same agent\". Only \"up to 19 days\" and \"one afternoon\" differ, and only answer A names a time, \"a limit of four hours\". The player matches the one difference to the one answer, with no knowledge of agent benchmarks.",
+      "suggestedFix": "Do not state that the other conditions are the same in such direct words, and let one more answer name a time measure, such as the average time of the successful attempts, that does not give the score for a short run."
+    }
+  ]
+}

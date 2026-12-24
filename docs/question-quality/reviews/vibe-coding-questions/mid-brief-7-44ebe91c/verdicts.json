@@ -1,0 +1,68 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "mid.ts",
+  "rubricVersion": "rubric-1",
+  "promptVersion": "reviewer-brief-7",
+  "verdicts": [
+    {
+      "position": 8,
+      "questionKey": "Sbj0ymr/gPqn",
+      "score": 90,
+      "verdict": "keep",
+      "why": "The score is 90 of 100, and that gives keep. The blind reviewer said reword.",
+      "critical": [],
+      "improvements": [
+        "Distractor quality: major: answers: Only B is a tempting mistake after the setup, because it goes from \"clearer\" to faster. The survey result is positive, so a person with some knowledge does not read it as proof that speed \"stayed the same\" (A) or \"fell\" (D). D also depends on \"longer messages\", which the setup does not mention.",
+        "Natural language: minor: answer C: The reason \"because clearer errors can take as long\" is not the main reason that the speed is unknown. The main reason is that the survey asked about clarity and nobody timed the repairs.",
+        "Resistance to guesses: major: answers: With the question covered, C stands out. A, B and D each state a definite result (\"stayed the same\", \"rose\", \"fell\"), and C alone says \"unknown\" and alone has the qualifier \"can\". The three directions cancel each other, so a player picks C without the scenario.",
+        "Resistance to guesses: minor: setup: \"This survey is the only measurement\" tells the reader that speed was not measured. A careful reader with no software knowledge then gets C from the text alone."
+      ],
+      "notReviewed": []
+    },
+    {
+      "position": 47,
+      "questionKey": "Q1B5fNe7Zpp/",
+      "score": 96,
+      "verdict": "keep",
+      "why": "The score is 96 of 100, and that gives keep.",
+      "critical": [],
+      "improvements": [
+        "Question clarity: minor: answer A: The words \"do not show the reason of the beginners\" are awkward and slightly too strong. The setup says that the posts come from people at all levels, so beginners are among the authors. The weakness is that the result does not separate them, not that the posts contain nothing from them."
+      ],
+      "notReviewed": []
+    },
+    {
+      "position": 52,
+      "questionKey": "uGfF8wj9HpUk",
+      "score": 93,
+      "verdict": "keep",
+      "why": "The score is 93 of 100, and that gives keep. The blind reviewer said reword.",
+      "critical": [],
+      "improvements": [
+        "Distractor quality: major: answers: The setup closes each wrong answer with its own words. \"Has a precise specification\" removes B, \"the same agent\" removes C, and \"a program of the same size\" removes D. The only contrast left is \"up to 19 days\" against \"one afternoon\", and A is the only answer about time. A person with some knowledge can at most pick D, so fewer than two wrong answers attract that person.",
+        "Resistance to guesses: minor: setup: A careful reader who never worked with software finds the answer. The reader matches \"one afternoon\" to \"a limit of four hours\" and needs no fact about agents or benchmarks."
+      ],
+      "notReviewed": []
+    },
+    {
+      "position": 59,
+      "questionKey": "UPB0ayEFBzhp",
+      "missing": "a second blind review, because the question fails"
+    },
+    {
+      "position": 89,
+      "questionKey": "kL7sKsFuEbIr",
+      "score": 86,
+      "verdict": "keep",
+      "why": "The score is 86 of 100, and that gives keep with small improvements. The blind reviewer said reword.",
+      "critical": [],
+      "improvements": [
+        "Question clarity: major: answer B: \"Ask what the code does\" does not say who is asked. Answer C starts with \"Ask the AI tool\", so a player can read B as a question to the AI tool as well. A player reads B twice to see that it is a check of the beginner.",
+        "Distractor quality: minor: answers: A careful reader with no software knowledge finds B. The setup quotes a claim to understand, and B is the only answer that checks the claim. D accepts the claim, and the setup already says that the function works, which weakens A."
+      ],
+      "notReviewed": [
+        "explanation"
+      ]
+    }
+  ]
+}

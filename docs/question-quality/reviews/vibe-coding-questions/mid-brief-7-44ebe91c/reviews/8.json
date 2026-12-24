@@ -1,0 +1,134 @@
+{
+  "questionKey": "Sbj0ymr/gPqn",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Beginners get AI explanations in place of compiler messages, and most of them say that the errors are clearer. No other data exists. What can we conclude from that survey about how fast the students fix their errors?",
+  "inferredObjective": "The player can separate a self-reported perception (clarity) from an outcome that nobody measured (repair speed), and does not infer the second from the first.",
+  "givenInformation": [
+    "The course is for beginners.",
+    "AI explanations replace the compiler messages.",
+    "After one week, most students say that the errors are clearer.",
+    "The survey is the only measurement.",
+    "The question asks what the survey shows about repair speed."
+  ],
+  "explanationOnly": [
+    "Studies of enhanced or AI-written error messages that compare perceived clarity with measured repair time or repair success.",
+    "The reason that perceived understanding can differ from performance."
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "The survey records an opinion about clarity and it is the only measurement. Nobody measured repair time, so the survey gives no result about speed. An error that reads more clearly can still take as long to fix.",
+  "confidence": 0.97,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    {
+      "text": "Nobody measured the repair time.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": "The setup says that the survey is the only measurement."
+    },
+    {
+      "text": "The survey result is about clarity and not about speed.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": "The setup reports only that the students say that the errors are clearer."
+    },
+    {
+      "text": "A clearer error message does not guarantee a faster repair.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The question asks for the most probable effect on repair speed, not for what the survey proves.",
+      "answer": "B",
+      "removedByText": true,
+      "resolvedBy": "The question says \"What does the survey show\", and the setup says that the survey is the only measurement."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "The code, the errors and the skill of the students are the same. Only the wording of the message changed, so the work of the repair is the same.",
+      "assumptions": [
+        "The wording of a message has no effect on repair time.",
+        "The survey gives evidence about repair time."
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The survey did not measure speed, so it cannot show that speed stayed the same. The wording of a message can also change how fast a beginner finds the cause.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "Beginners lose much time because they do not understand compiler messages. Most of them now say that the errors are clearer, so they find the cause sooner and repair faster.",
+      "assumptions": [
+        "Reported clarity is real understanding.",
+        "Better understanding of the message gives a faster repair."
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "This is a plausible hypothesis, but the survey is the only measurement and it records an opinion about clarity. It does not show a change in speed.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "The only data is an opinion about clarity. Repair time was not measured, and a clearer message does not guarantee a faster repair.",
+      "assumptions": [
+        "No other measurement exists, which the setup states."
+      ],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It is the only answer that claims no result about a quantity that nobody measured.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "AI explanations are often longer than compiler messages. More text takes more time to read, so each repair takes longer.",
+      "assumptions": [
+        "The AI explanations are longer than the compiler messages.",
+        "The added reading time is more than the time that the clarity saves.",
+        "The survey gives evidence about repair time."
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The survey did not measure speed, and the setup does not say that the explanations are longer.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "C",
+  "findings": [
+    {
+      "part": "answers",
+      "category": "guess-resistance",
+      "severity": "major",
+      "explanation": "With the question covered, C stands out. A, B and D each state a definite result (\"stayed the same\", \"rose\", \"fell\"), and C alone says \"unknown\" and alone has the qualifier \"can\". The three directions cancel each other, so a player picks C without the scenario.",
+      "recommendation": "Give at least one wrong answer the same cautious form as C, for example an answer that also withholds a conclusion but for a wrong reason."
+    },
+    {
+      "part": "answers",
+      "category": "distractor-quality",
+      "severity": "major",
+      "explanation": "Only B is a tempting mistake after the setup, because it goes from \"clearer\" to faster. The survey result is positive, so a person with some knowledge does not read it as proof that speed \"stayed the same\" (A) or \"fell\" (D). D also depends on \"longer messages\", which the setup does not mention.",
+      "recommendation": "Replace A or D with a mistake that people make with a positive survey, such as a belief that the agreement of most students is enough evidence of faster repairs."
+    },
+    {
+      "part": "setup",
+      "category": "guess-resistance",
+      "severity": "minor",
+      "explanation": "\"This survey is the only measurement\" tells the reader that speed was not measured. A careful reader with no software knowledge then gets C from the text alone.",
+      "recommendation": "Keep the fact, but state it less directly, for example with a description of what the course collected."
+    },
+    {
+      "part": "answer C",
+      "category": "consistent-style",
+      "severity": "minor",
+      "explanation": "The reason \"because clearer errors can take as long\" is not the main reason that the speed is unknown. The main reason is that the survey asked about clarity and nobody timed the repairs.",
+      "recommendation": "Change the reason of C to say that the survey records an opinion about clarity and not repair time."
+    }
+  ],
+  "verdict": "reword"
+}

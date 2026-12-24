@@ -1,0 +1,187 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "mid.ts",
+  "questions": [
+    {
+      "position": 8,
+      "questionKey": "Sbj0ymr/gPqn",
+      "setup": "A course for beginners replaces compiler messages with AI explanations of each error. After one week, most students say that the errors are clearer. This survey is the only measurement.",
+      "question": "What does the survey show about the speed of their repairs?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "It stayed the same, because only the words changed"
+        },
+        {
+          "label": "B",
+          "text": "It rose, because the students understand the errors better"
+        },
+        {
+          "label": "C",
+          "text": "It is unknown, because clearer errors can take as long"
+        },
+        {
+          "label": "D",
+          "text": "It fell, because the students read longer messages"
+        }
+      ],
+      "written": {
+        "learningObjective": "Interpret a report that errors feel clearer as no proof that beginners repair them faster.",
+        "assessmentType": "evidence-interpretation",
+        "requiredKnowledge": [
+          "what a compiler message is"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player can separate a self-reported perception (clarity) from an outcome that nobody measured (repair speed), and does not infer the second from the first.",
+        "selectedReason": "The survey records an opinion about clarity and it is the only measurement. Nobody measured repair time, so the survey gives no result about speed. An error that reads more clearly can still take as long to fix.",
+        "answerableWithoutKnowledge": true
+      }
+    },
+    {
+      "position": 47,
+      "questionKey": "Q1B5fNe7Zpp/",
+      "setup": "Your team reads 500 public posts about vibe coding, from people at all levels of experience. Speed is the most common reason that they give. A colleague wants to use speed to advertise a course for beginner programmers.",
+      "question": "What is the main weakness of this plan?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "These posts do not show the reason of the beginners"
+        },
+        {
+          "label": "B",
+          "text": "500 posts are too few to show a common reason"
+        },
+        {
+          "label": "C",
+          "text": "Speed matters only to people who cannot write code"
+        },
+        {
+          "label": "D",
+          "text": "People do not give a true reason in public posts"
+        }
+      ],
+      "written": {
+        "learningObjective": "Interpret the most common motive of a mixed group as no proof of the motive of beginner programmers.",
+        "assessmentType": "evidence-interpretation",
+        "requiredKnowledge": [
+          "that vibe coding means to build software from prompts"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player can see that a result for a mixed group does not automatically hold for one subgroup, here beginner programmers.",
+        "selectedReason": "The result is for all experience levels together, and the audience of the course is beginners only. The most common reason of the whole group can differ from the most common reason of the beginners, so the plan has no evidence for its own audience.",
+        "answerableWithoutKnowledge": true
+      }
+    },
+    {
+      "position": 52,
+      "questionKey": "uGfF8wj9HpUk",
+      "setup": "A report says that an AI agent built most of the large programs in a benchmark from precise specifications. The time limit was up to 19 days for one attempt. Your manager has a precise specification for a program of the same size, and wants to give the same agent one afternoon.",
+      "question": "Which extra result does your manager need most from the report?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The score of the agent with a limit of four hours"
+        },
+        {
+          "label": "B",
+          "text": "The score of the agent with no specification"
+        },
+        {
+          "label": "C",
+          "text": "The score of a newer agent on the same programs"
+        },
+        {
+          "label": "D",
+          "text": "The score of the agent on much smaller programs"
+        }
+      ],
+      "written": {
+        "learningObjective": "Identify the time budget as the condition that limits what a benchmark score says about a short run.",
+        "assessmentType": "evidence-interpretation",
+        "requiredKnowledge": [
+          "what a benchmark for AI agents is"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player can see which condition of a benchmark differs from the planned use, here the time limit, and asks for the result under the planned condition before the player trusts the headline score.",
+        "selectedReason": "The specification, the program size and the agent are the same in the report and in the plan. Only the time differs: up to 19 days against one afternoon. A score with a limit of four hours measures the agent under the condition that the manager plans.",
+        "answerableWithoutKnowledge": true
+      }
+    },
+    {
+      "position": 59,
+      "questionKey": "UPB0ayEFBzhp",
+      "setup": "You compare two styles of AI error message. Twenty beginners each fix bug 1 with style A and bug 2 with style B, in a random order. They need fewer reruns with style B, and a colleague says that style B is better.",
+      "question": "Which other explanation do you rule out first?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The beginners had more practice before bug 2"
+        },
+        {
+          "label": "B",
+          "text": "Bug 2 is easier to fix than bug 1"
+        },
+        {
+          "label": "C",
+          "text": "The beginners like the tone of style B more"
+        },
+        {
+          "label": "D",
+          "text": "Style B has more words than style A"
+        }
+      ],
+      "written": {
+        "learningObjective": "Diagnose the difference between two tasks as another cause of a result about error message styles.",
+        "assessmentType": "diagnosis",
+        "requiredKnowledge": [
+          "what it means to compare two groups"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player can find a confounded variable in a small comparison: each style is tied to one bug, so the effect of the style and the effect of the bug cannot be separated. The player also sees that the random order already handles practice.",
+        "selectedReason": "Style and bug always change together. An easier bug 2 gives the same result with no effect of the style. The random order already spreads practice across both bugs, and tone and length are parts of style B, not rivals to it.",
+        "answerableWithoutKnowledge": true
+      }
+    },
+    {
+      "position": 89,
+      "questionKey": "kL7sKsFuEbIr",
+      "setup": "A beginner programmer lets an AI tool write a function and reads it. The beginner says: \"I understand this code, so I will change it now.\" The function works in a live app.",
+      "question": "What do you do before the beginner changes the function?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Run the function, because a correct result often shows understanding"
+        },
+        {
+          "label": "B",
+          "text": "Ask what the code does, because beginners often misread it"
+        },
+        {
+          "label": "C",
+          "text": "Ask the AI tool for comments, because comments prevent mistakes"
+        },
+        {
+          "label": "D",
+          "text": "Nothing more, because the beginner read each line of it"
+        }
+      ],
+      "written": {
+        "learningObjective": "Apply the finding that beginners often misunderstand generated code when a beginner says that the code is clear.",
+        "assessmentType": "practical-application",
+        "requiredKnowledge": [
+          "what a function is"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player knows that a beginner's claim to understand AI-written code is weak evidence, and that an explanation of the code in the beginner's own words checks the claim.",
+        "selectedReason": "The only evidence of understanding is the beginner's own claim. A request to explain the code tests that claim directly, and beginners often misread code that they did not write. A run tests the code and not the reader, comments add text that the beginner can also misread, and no action accepts the claim without a check.",
+        "answerableWithoutKnowledge": true
+      }
+    }
+  ],
+  "withoutIntent": []
+}

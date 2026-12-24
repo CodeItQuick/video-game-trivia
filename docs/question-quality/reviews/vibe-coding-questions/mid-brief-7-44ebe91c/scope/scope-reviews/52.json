@@ -1,0 +1,100 @@
+{
+  "questionKey": "uGfF8wj9HpUk",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "An AI agent that built most of the large programs in a benchmark, and a manager who wants to use the same agent on a program of the same size.",
+      "inEvidence": "2026 frontier agents that built large whole systems: the best solved 19 of 22 standards-driven tasks of 1,000 to 10,000 lines.",
+      "standing": "match",
+      "explanation": "\"Most of the large programs\" agrees with \"19 of 22 standards-driven tasks\". The setup keeps \"the same agent\" and \"the same size\", so the case stays with the systems and the artifacts that were studied.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "Precise specifications and a time limit of up to 19 days for one attempt in the report. The manager has a precise specification but only one afternoon.",
+      "inEvidence": "\"Given a precise authoritative specification\" and \"Large budgets, up to 19 days for one attempt\".",
+      "standing": "match",
+      "explanation": "The report in the setup has the studied conditions. The afternoon is outside them, but the question does not apply the finding there. It asks for the result that is missing, which is the score with a short limit. The boundary gives the 19 days for the two benchmarks together and does not say which one had that budget, but the correct answer does not depend on this.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The share of the benchmark programs that the agent built, and the score of the agent with a four-hour limit.",
+      "inEvidence": "The number of tasks that the best agent solved: \"19 of 22\".",
+      "standing": "match",
+      "explanation": "The setup and the correct answer both use the benchmark score, which is the measure in the claim.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "The score came with a large time budget, so it does not tell the manager what the agent does in one afternoon.",
+      "inEvidence": "The agents solved most tasks with \"Large budgets, up to 19 days for one attempt\". No result for a short budget is given.",
+      "standing": "match",
+      "explanation": "The question does not say that a shorter limit lowers the score. It says only that the manager needs that result, which agrees with a boundary that covers large budgets only.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The time limit of the benchmark is the limit that matters for the plan of the manager.",
+      "inEvidence": "\"Large budgets, up to 19 days for one attempt\".",
+      "standing": "match",
+      "explanation": "The question tests this limit directly. The specification, the agent and the program size are the same in the plan, so the time budget is the one stated difference, and no wrong answer addresses it.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "\"A report says\" that the agent built most of the programs, and the manager needs one more result before the report applies.",
+      "inEvidence": "Grade moderate, two benchmarks from 2026 with large budgets.",
+      "standing": "match",
+      "explanation": "The setup gives the finding as the content of a report, and the correct answer asks for more evidence. This is not more certain than a moderate grade permits.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "benchmark",
+    "basis": "\"the best solved 19 of 22 standards-driven tasks of 1,000 to 10,000 lines\" and \"SWE-AGI with gpt-5.3-codex and claude-opus-4.6, and MirrorCode\""
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The manager needs the score with a four-hour limit.",
+      "inEvidence": "Benchmark scores with large budgets, and no comparison of budgets.",
+      "severity": "none",
+      "explanation": "The question does not state that more time caused the high score. It asks for the result that shows what the agent does with less time.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "One manager has one program and one afternoon.",
+      "inEvidence": "A score across 22 tasks.",
+      "severity": "none",
+      "explanation": "The question does not predict that the program of the manager succeeds or fails. It names the extra result that is needed.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "The agent \"built most of the large programs\".",
+      "inEvidence": "\"The best solved 19 of 22\" tasks.",
+      "severity": "none",
+      "explanation": "\"Most\" keeps the result as a share and does not make it a certainty.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "No failure is described or explained.",
+      "inEvidence": "Scores across a fixed set of tasks.",
+      "severity": "none",
+      "explanation": "The question asks which result is missing from a report, not why one system failed one task.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "The plan uses \"the same agent\" on a program \"of the same size\" with a precise specification.",
+      "inEvidence": "Named 2026 frontier agents on tasks of 1,000 to 10,000 lines with large budgets.",
+      "severity": "none",
+      "explanation": "The question does not extend the result to other agents or sizes, and the correct answer stops the player from an extension to a short time limit.",
+      "suggestedFix": ""
+    }
+  ]
+}

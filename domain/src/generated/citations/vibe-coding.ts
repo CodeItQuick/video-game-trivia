@@ -210,25 +210,6 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
-    "About how many CS1 students took part?": [
-        {
-            "area": "vibe_coding",
-            "claimId": "vibe_coding-22",
-            "claim": "Beginning programmers understood what LLM-generated code does in only 32.5 percent of task instances, with automation bias among the causes",
-            "grade": "moderate",
-            "boundary": "32 CS1 students on 160 task instances, 2025. Comprehension of one's own AI-assisted code belongs to `ai_workflow`; this is comprehension of code the builder did not write",
-            "role": "key",
-            "sources": [
-                {
-                    "n": 18,
-                    "title": "``I Would Have Written My Code Differently': Beginners Struggle to Understand LLM-Generated Code",
-                    "url": "https://consensus.app/papers/details/5a84eb0eab1c5a3baf17cc92adcae33b/?utm_source=claude_desktop",
-                    "authors": "Yangtian Zi et al.",
-                    "year": 2025
-                }
-            ]
-        }
-    ],
     "About how many developers took part in each study?": [
         {
             "area": "vibe_coding",
@@ -1825,56 +1806,6 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
-    "How did the GPT-4 explanations affect fix times?": [
-        {
-            "area": "vibe_coding",
-            "claimId": "vibe_coding-27",
-            "claim": "An LLM's plain-language explanation of an error makes novices feel the error is clearer without making them fix it faster: GPT-4 explanations beat compiler messages in 1 of 6 tasks",
-            "grade": "moderate",
-            "boundary": "A 2024 within-subjects study of 106 students with GPT-4, and a 2026 crowdsourced study of 103 participants in which perceived gains did not reach objective debugging performance",
-            "role": "key",
-            "sources": [
-                {
-                    "n": 30,
-                    "title": "Not the Silver Bullet: LLM-enhanced Programming Error Messages are Ineffective in Practice",
-                    "url": "https://consensus.app/papers/details/f11d7917f8695359b5b87557d5ca6427/?utm_source=claude_desktop",
-                    "authors": "Eddie Antonio Santos et al.",
-                    "year": 2024
-                },
-                {
-                    "n": 31,
-                    "title": "Beyond the Traceback: Using LLMs for Adaptive Explanations of Programming Errors",
-                    "url": "https://consensus.app/papers/details/2a1528a32d8059c5bf45ad879e98c35a/?utm_source=claude_desktop",
-                    "authors": "Alexandru-Radu Moraru et al.",
-                    "year": 2026
-                }
-            ]
-        },
-        {
-            "area": "vibe_coding",
-            "claimId": "vibe_coding-28",
-            "claim": "Asking the AI to explain an error in plain language is enough for a novice to fix it",
-            "grade": "folklore",
-            "boundary": "Searched for and contradicted by two controlled studies, 2024 with GPT-4 and 2026: explanations felt better and did not reliably speed up repair",
-            "role": "distractor",
-            "sources": [
-                {
-                    "n": 30,
-                    "title": "Not the Silver Bullet: LLM-enhanced Programming Error Messages are Ineffective in Practice",
-                    "url": "https://consensus.app/papers/details/f11d7917f8695359b5b87557d5ca6427/?utm_source=claude_desktop",
-                    "authors": "Eddie Antonio Santos et al.",
-                    "year": 2024
-                },
-                {
-                    "n": 31,
-                    "title": "Beyond the Traceback: Using LLMs for Adaptive Explanations of Programming Errors",
-                    "url": "https://consensus.app/papers/details/2a1528a32d8059c5bf45ad879e98c35a/?utm_source=claude_desktop",
-                    "authors": "Alexandru-Radu Moraru et al.",
-                    "year": 2026
-                }
-            ]
-        }
-    ],
     "How did the groups' quality ratings compare?": [
         {
             "area": "vibe_coding",
@@ -2693,32 +2624,6 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/c6df620bacce5373b04ae98724bee5df/?utm_source=claude_desktop",
                     "authors": "Yuvraj Virk et al.",
                     "year": 2025
-                }
-            ]
-        }
-    ],
-    "How long could one attempt run?": [
-        {
-            "area": "vibe_coding",
-            "claimId": "vibe_coding-63",
-            "claim": "Given a precise authoritative specification, 2026 frontier agents built large whole systems: the best solved 19 of 22 standards-driven tasks of 1,000 to 10,000 lines, and the best reimplemented programs from behavior alone at 56 percent",
-            "grade": "moderate",
-            "boundary": "SWE-AGI with gpt-5.3-codex and claude-opus-4.6, and MirrorCode, both 2026. Large budgets, up to 19 days for one attempt. How to write the specification belongs to `agent_specs`",
-            "role": "key",
-            "sources": [
-                {
-                    "n": 62,
-                    "title": "SWE-AGI: Benchmarking Specification-Driven Software Construction with MoonBit in the Era of Autonomous Agents",
-                    "url": "https://consensus.app/papers/details/ece19869b8205273a97ebc764375f839/?utm_source=claude_desktop",
-                    "authors": "Zhirui Zhang et al.",
-                    "year": 2026
-                },
-                {
-                    "n": 57,
-                    "title": "MirrorCode: AI can rebuild entire programs from behavior alone",
-                    "url": "https://consensus.app/papers/details/4a46f44d8cd051bfbc8dcb6aedb6f2b3/?utm_source=claude_desktop",
-                    "authors": "Tomasz Adamczewski et al.",
-                    "year": 2026
                 }
             ]
         }
@@ -4399,32 +4304,6 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
                     "title": "Using Natural Language Prompts With AI Models for Low-Cost Assistive Software Design: Exploratory Comparative Evaluation",
                     "url": "https://consensus.app/papers/details/bdcfa580ae935c37baf65a1b56d84751/?utm_source=claude_desktop",
                     "authors": "F. Bañuls-Lapuerta et al.",
-                    "year": 2025
-                }
-            ]
-        }
-    ],
-    "What affected reruns and failures more than message style?": [
-        {
-            "area": "vibe_coding",
-            "claimId": "vibe_coding-83",
-            "claim": "Error help shaped like an expert's explanation speeds novice repair where a stock LLM explanation does not: handwritten expert explanations beat GPT-4 in 2024, and GPT-4o tuned to the expert style beat baseline GPT-4o in 2025, although students preferred the baseline",
-            "grade": "moderate",
-            "boundary": "Two within-subjects studies of CS1 students on six debugging tasks each, 106 students with GPT-4 in 2024 and 80 with GPT-4o in 2025. The task itself affected reruns and failures more than the message style did. Extends `-27`. Learning effects of error feedback belong to `ai_workflow`",
-            "role": "key",
-            "sources": [
-                {
-                    "n": 30,
-                    "title": "Not the Silver Bullet: LLM-enhanced Programming Error Messages are Ineffective in Practice",
-                    "url": "https://consensus.app/papers/details/f11d7917f8695359b5b87557d5ca6427/?utm_source=claude_desktop",
-                    "authors": "Eddie Antonio Santos et al.",
-                    "year": 2024
-                },
-                {
-                    "n": 100,
-                    "title": "It's Dangerous to Prompt Alone! Exploring How Fine-Tuning GPT-4o Affects Novices' Programming Error Resolution",
-                    "url": "https://consensus.app/papers/details/e972272ad3ff5c2098fd863c3e68f904/?utm_source=claude_desktop",
-                    "authors": "Eddie Antonio Santos et al.",
                     "year": 2025
                 }
             ]
@@ -6474,6 +6353,25 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "What do you do before the beginner changes the function?": [
+        {
+            "area": "vibe_coding",
+            "claimId": "vibe_coding-22",
+            "claim": "Beginning programmers understood what LLM-generated code does in only 32.5 percent of task instances, with automation bias among the causes",
+            "grade": "moderate",
+            "boundary": "32 CS1 students on 160 task instances, 2025. Comprehension of one's own AI-assisted code belongs to `ai_workflow`; this is comprehension of code the builder did not write",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 18,
+                    "title": "``I Would Have Written My Code Differently': Beginners Struggle to Understand LLM-Generated Code",
+                    "url": "https://consensus.app/papers/details/5a84eb0eab1c5a3baf17cc92adcae33b/?utm_source=claude_desktop",
+                    "authors": "Yangtian Zi et al.",
+                    "year": 2025
+                }
+            ]
+        }
+    ],
     "What does benchmark evidence predict?": [
         {
             "area": "vibe_coding",
@@ -6865,28 +6763,52 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
-    "What drew the novices to vibe coding most?": [
+    "What does the survey show about the speed of their repairs?": [
         {
             "area": "vibe_coding",
-            "claimId": "vibe_coding-03",
-            "claim": "What draws people to vibe coding differs by experience: non-developers come for accessibility, novices for learning and experimentation, and professionals use it most in work contexts",
+            "claimId": "vibe_coding-27",
+            "claim": "An LLM's plain-language explanation of an error makes novices feel the error is clearer without making them fix it faster: GPT-4 explanations beat compiler messages in 1 of 6 tasks",
             "grade": "moderate",
-            "boundary": "The same 2026 survey as `-02`, with a 2025 grey literature review of 518 first-hand accounts naming speed and accessibility as the main motives",
+            "boundary": "A 2024 within-subjects study of 106 students with GPT-4, and a 2026 crowdsourced study of 103 participants in which perceived gains did not reach objective debugging performance",
             "role": "key",
             "sources": [
                 {
-                    "n": 5,
-                    "title": "From Prompting to Verification: How Experience Shapes Vibe Coding Practices",
-                    "url": "https://consensus.app/papers/details/1944aa7fef815a65a0fd1ae510ba7d84/?utm_source=claude_desktop",
-                    "authors": "Ahmed Fawzy et al.",
-                    "year": 2026
+                    "n": 30,
+                    "title": "Not the Silver Bullet: LLM-enhanced Programming Error Messages are Ineffective in Practice",
+                    "url": "https://consensus.app/papers/details/f11d7917f8695359b5b87557d5ca6427/?utm_source=claude_desktop",
+                    "authors": "Eddie Antonio Santos et al.",
+                    "year": 2024
                 },
                 {
-                    "n": 3,
-                    "title": "Vibe Coding in Practice: Motivations, Challenges, and a Future Outlook – a Grey Literature Review",
-                    "url": "https://consensus.app/papers/details/25d1309b513b50aa90096f0d39d217ed/?utm_source=claude_desktop",
-                    "authors": "Ahmed Fawzy et al.",
-                    "year": 2025
+                    "n": 31,
+                    "title": "Beyond the Traceback: Using LLMs for Adaptive Explanations of Programming Errors",
+                    "url": "https://consensus.app/papers/details/2a1528a32d8059c5bf45ad879e98c35a/?utm_source=claude_desktop",
+                    "authors": "Alexandru-Radu Moraru et al.",
+                    "year": 2026
+                }
+            ]
+        },
+        {
+            "area": "vibe_coding",
+            "claimId": "vibe_coding-28",
+            "claim": "Asking the AI to explain an error in plain language is enough for a novice to fix it",
+            "grade": "folklore",
+            "boundary": "Searched for and contradicted by two controlled studies, 2024 with GPT-4 and 2026: explanations felt better and did not reliably speed up repair",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 30,
+                    "title": "Not the Silver Bullet: LLM-enhanced Programming Error Messages are Ineffective in Practice",
+                    "url": "https://consensus.app/papers/details/f11d7917f8695359b5b87557d5ca6427/?utm_source=claude_desktop",
+                    "authors": "Eddie Antonio Santos et al.",
+                    "year": 2024
+                },
+                {
+                    "n": 31,
+                    "title": "Beyond the Traceback: Using LLMs for Adaptive Explanations of Programming Errors",
+                    "url": "https://consensus.app/papers/details/2a1528a32d8059c5bf45ad879e98c35a/?utm_source=claude_desktop",
+                    "authors": "Alexandru-Radu Moraru et al.",
+                    "year": 2026
                 }
             ]
         }
@@ -7155,6 +7077,32 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/4a46f44d8cd051bfbc8dcb6aedb6f2b3/?utm_source=claude_desktop",
                     "authors": "Tomasz Adamczewski et al.",
                     "year": 2026
+                }
+            ]
+        }
+    ],
+    "What is the main weakness of this plan?": [
+        {
+            "area": "vibe_coding",
+            "claimId": "vibe_coding-03",
+            "claim": "What draws people to vibe coding differs by experience: non-developers come for accessibility, novices for learning and experimentation, and professionals use it most in work contexts",
+            "grade": "moderate",
+            "boundary": "The same 2026 survey as `-02`, with a 2025 grey literature review of 518 first-hand accounts naming speed and accessibility as the main motives",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 5,
+                    "title": "From Prompting to Verification: How Experience Shapes Vibe Coding Practices",
+                    "url": "https://consensus.app/papers/details/1944aa7fef815a65a0fd1ae510ba7d84/?utm_source=claude_desktop",
+                    "authors": "Ahmed Fawzy et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 3,
+                    "title": "Vibe Coding in Practice: Motivations, Challenges, and a Future Outlook – a Grey Literature Review",
+                    "url": "https://consensus.app/papers/details/25d1309b513b50aa90096f0d39d217ed/?utm_source=claude_desktop",
+                    "authors": "Ahmed Fawzy et al.",
+                    "year": 2025
                 }
             ]
         }
@@ -9804,6 +9752,32 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "Which extra result does your manager need most from the report?": [
+        {
+            "area": "vibe_coding",
+            "claimId": "vibe_coding-63",
+            "claim": "Given a precise authoritative specification, 2026 frontier agents built large whole systems: the best solved 19 of 22 standards-driven tasks of 1,000 to 10,000 lines, and the best reimplemented programs from behavior alone at 56 percent",
+            "grade": "moderate",
+            "boundary": "SWE-AGI with gpt-5.3-codex and claude-opus-4.6, and MirrorCode, both 2026. Large budgets, up to 19 days for one attempt. How to write the specification belongs to `agent_specs`",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 62,
+                    "title": "SWE-AGI: Benchmarking Specification-Driven Software Construction with MoonBit in the Era of Autonomous Agents",
+                    "url": "https://consensus.app/papers/details/ece19869b8205273a97ebc764375f839/?utm_source=claude_desktop",
+                    "authors": "Zhirui Zhang et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 57,
+                    "title": "MirrorCode: AI can rebuild entire programs from behavior alone",
+                    "url": "https://consensus.app/papers/details/4a46f44d8cd051bfbc8dcb6aedb6f2b3/?utm_source=claude_desktop",
+                    "authors": "Tomasz Adamczewski et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
     "Which fact do you need most to judge this plan?": [
         {
             "area": "vibe_coding",
@@ -10702,6 +10676,32 @@ export const citations: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/1944aa7fef815a65a0fd1ae510ba7d84/?utm_source=claude_desktop",
                     "authors": "Ahmed Fawzy et al.",
                     "year": 2026
+                }
+            ]
+        }
+    ],
+    "Which other explanation does this test leave open?": [
+        {
+            "area": "vibe_coding",
+            "claimId": "vibe_coding-83",
+            "claim": "Error help shaped like an expert's explanation speeds novice repair where a stock LLM explanation does not: handwritten expert explanations beat GPT-4 in 2024, and GPT-4o tuned to the expert style beat baseline GPT-4o in 2025, although students preferred the baseline",
+            "grade": "moderate",
+            "boundary": "Two within-subjects studies of CS1 students on six debugging tasks each, 106 students with GPT-4 in 2024 and 80 with GPT-4o in 2025. The task itself affected reruns and failures more than the message style did. Extends `-27`. Learning effects of error feedback belong to `ai_workflow`",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 30,
+                    "title": "Not the Silver Bullet: LLM-enhanced Programming Error Messages are Ineffective in Practice",
+                    "url": "https://consensus.app/papers/details/f11d7917f8695359b5b87557d5ca6427/?utm_source=claude_desktop",
+                    "authors": "Eddie Antonio Santos et al.",
+                    "year": 2024
+                },
+                {
+                    "n": 100,
+                    "title": "It's Dangerous to Prompt Alone! Exploring How Fine-Tuning GPT-4o Affects Novices' Programming Error Resolution",
+                    "url": "https://consensus.app/papers/details/e972272ad3ff5c2098fd863c3e68f904/?utm_source=claude_desktop",
+                    "authors": "Eddie Antonio Santos et al.",
+                    "year": 2025
                 }
             ]
         }

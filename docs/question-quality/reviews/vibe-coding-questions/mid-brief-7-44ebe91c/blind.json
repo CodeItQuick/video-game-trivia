@@ -1,0 +1,127 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "mid.ts",
+  "seed": "1798111582961",
+  "questions": [
+    {
+      "position": 8,
+      "questionKey": "Sbj0ymr/gPqn",
+      "setup": "A course for beginners replaces compiler messages with AI explanations of each error. After one week, most students say that the errors are clearer. This survey is the only measurement.",
+      "question": "What does the survey show about the speed of their repairs?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "It stayed the same, because only the words changed"
+        },
+        {
+          "label": "B",
+          "text": "It rose, because the students understand the errors better"
+        },
+        {
+          "label": "C",
+          "text": "It is unknown, because clearer errors can take as long"
+        },
+        {
+          "label": "D",
+          "text": "It fell, because the students read longer messages"
+        }
+      ]
+    },
+    {
+      "position": 47,
+      "questionKey": "Q1B5fNe7Zpp/",
+      "setup": "Your team reads 500 public posts about vibe coding, from people at all levels of experience. Speed is the most common reason that they give. A colleague wants to use speed to advertise a course for beginner programmers.",
+      "question": "What is the main weakness of this plan?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "These posts do not show the reason of the beginners"
+        },
+        {
+          "label": "B",
+          "text": "500 posts are too few to show a common reason"
+        },
+        {
+          "label": "C",
+          "text": "Speed matters only to people who cannot write code"
+        },
+        {
+          "label": "D",
+          "text": "People do not give a true reason in public posts"
+        }
+      ]
+    },
+    {
+      "position": 52,
+      "questionKey": "uGfF8wj9HpUk",
+      "setup": "A report says that an AI agent built most of the large programs in a benchmark from precise specifications. The time limit was up to 19 days for one attempt. Your manager has a precise specification for a program of the same size, and wants to give the same agent one afternoon.",
+      "question": "Which extra result does your manager need most from the report?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The score of the agent with a limit of four hours"
+        },
+        {
+          "label": "B",
+          "text": "The score of the agent with no specification"
+        },
+        {
+          "label": "C",
+          "text": "The score of a newer agent on the same programs"
+        },
+        {
+          "label": "D",
+          "text": "The score of the agent on much smaller programs"
+        }
+      ]
+    },
+    {
+      "position": 59,
+      "questionKey": "UPB0ayEFBzhp",
+      "setup": "You compare two styles of AI error message. Twenty beginners each fix bug 1 with style A and bug 2 with style B, in a random order. They need fewer reruns with style B, and a colleague says that style B is better.",
+      "question": "Which other explanation do you rule out first?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The beginners had more practice before bug 2"
+        },
+        {
+          "label": "B",
+          "text": "Bug 2 is easier to fix than bug 1"
+        },
+        {
+          "label": "C",
+          "text": "The beginners like the tone of style B more"
+        },
+        {
+          "label": "D",
+          "text": "Style B has more words than style A"
+        }
+      ]
+    },
+    {
+      "position": 89,
+      "questionKey": "kL7sKsFuEbIr",
+      "setup": "A beginner programmer lets an AI tool write a function and reads it. The beginner says: \"I understand this code, so I will change it now.\" The function works in a live app.",
+      "question": "What do you do before the beginner changes the function?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Run the function, because a correct result often shows understanding"
+        },
+        {
+          "label": "B",
+          "text": "Ask what the code does, because beginners often misread it"
+        },
+        {
+          "label": "C",
+          "text": "Ask the AI tool for comments, because comments prevent mistakes"
+        },
+        {
+          "label": "D",
+          "text": "Nothing more, because the beginner read each line of it"
+        }
+      ]
+    }
+  ]
+}

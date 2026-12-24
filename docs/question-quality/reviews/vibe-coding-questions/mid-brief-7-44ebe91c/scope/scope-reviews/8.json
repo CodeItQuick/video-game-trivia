@@ -1,0 +1,100 @@
+{
+  "questionKey": "Sbj0ymr/gPqn",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Students in a course for beginners who read AI explanations of compiler errors.",
+      "inEvidence": "The claim is about \"novices\". The boundary names 106 students with GPT-4 and 103 crowdsourced participants.",
+      "standing": "match",
+      "explanation": "\"A course for beginners\" is one case of the novices and students that the claim names.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "The course replaces compiler messages with AI explanations of each error, and the students give their opinion after one week.",
+      "inEvidence": "The study compared \"GPT-4 explanations\" with \"compiler messages\" across 6 tasks, within subjects.",
+      "standing": "match",
+      "explanation": "The scenario makes the same change that was studied: an AI explanation in place of the compiler message. The course and the week are details of the example, and the correct answer does not depend on them.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The survey measures how clear the errors feel. The question asks about the speed of the repairs.",
+      "inEvidence": "The claim separates the feeling that \"the error is clearer\" from the result to \"fix it faster\". The boundary says that \"perceived gains did not reach objective debugging performance\".",
+      "standing": "match",
+      "explanation": "The question uses the same two measures as the claim and keeps them apart in the same way.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Errors that feel clearer can take as long to repair.",
+      "inEvidence": "The explanations make the error feel clearer \"without making them fix it faster\".",
+      "standing": "match",
+      "explanation": "The correct answer gives the same direction: clarity goes up, and the repair is not necessarily faster.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The speed is unknown from the survey. The question names no model and no number of tasks.",
+      "inEvidence": "GPT-4 explanations beat compiler messages in 1 of 6 tasks, in a 2024 study of students and a 2026 crowdsourced study.",
+      "standing": "match",
+      "explanation": "The answer \"unknown\" leaves room for the 1 task in 6 with a gain. The limits that are not named do not change the answer or its use.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "\"It is unknown\", and clearer errors \"can take as long\".",
+      "inEvidence": "The grade is moderate, and the explanations beat compiler messages in 1 of 6 tasks.",
+      "standing": "match",
+      "explanation": "The word \"can\" states a possibility and not a rule, which agrees with a moderate grade and a mixed result across tasks.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "experimental",
+    "basis": "\"within-subjects study of 106 students with GPT-4\" and \"GPT-4 explanations beat compiler messages in 1 of 6 tasks\". The boundary calls the second study only \"crowdsourced\" and does not give its design."
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The word \"because\" gives the reason why the survey cannot show the speed. It does not say that clarity causes a speed.",
+      "inEvidence": "A within-subjects comparison of explanations and compiler messages, in which the feeling of clarity did not come with faster repairs.",
+      "severity": "none",
+      "explanation": "The question states no causal effect on speed. The reason \"clearer errors can take as long\" is what the comparison found.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "The speed of the repairs in this one course is unknown.",
+      "inEvidence": "Results for groups of 106 students and 103 participants.",
+      "severity": "none",
+      "explanation": "The correct answer does not predict a result for this course or for one student. It says that the result is not known.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "Clearer errors \"can take as long\".",
+      "inEvidence": "The explanations were better in 1 of 6 tasks.",
+      "severity": "none",
+      "explanation": "The word \"can\" does not make the result a certainty or something that always happens.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The question asks what a survey shows. It does not explain a failure of a system.",
+      "inEvidence": "The claim compares explanations and compiler messages across tasks.",
+      "severity": "none",
+      "explanation": "The question gives no cause for one failed task.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "\"AI explanations\" for students in a course for beginners, with no model named.",
+      "inEvidence": "Novices and students, with GPT-4 in the 2024 study.",
+      "severity": "none",
+      "explanation": "The scenario stays with beginners. The unnamed AI is one example, and the answer claims only that the speed is unknown, so it does not apply the GPT-4 result to all tools.",
+      "suggestedFix": ""
+    }
+  ]
+}

@@ -1,0 +1,142 @@
+{
+  "questionKey": "uGfF8wj9HpUk",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A report shows that an agent built most large programs from precise specifications when one attempt could run for up to 19 days. The manager wants the same agent to build a program of the same size, from a precise specification, in one afternoon. Which further measurement tells the manager the most about whether that plan can work?",
+  "inferredObjective": "The player can see which condition of a benchmark differs from the planned use, here the time limit, and asks for the result under the planned condition before the player trusts the headline score.",
+  "givenInformation": [
+    "An AI agent built most of the large programs in a benchmark.",
+    "The agent worked from precise specifications.",
+    "The time limit was up to 19 days for one attempt.",
+    "The manager has a precise specification.",
+    "The manager's program has the same size as the benchmark programs.",
+    "The manager wants to use the same agent.",
+    "The manager wants to give the agent one afternoon."
+  ],
+  "explanationOnly": [
+    "The name of the benchmark and of the report",
+    "The exact share of programs that the agent built",
+    "The time that the successful attempts used in practice"
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "The specification, the program size and the agent are the same in the report and in the plan. Only the time differs: up to 19 days against one afternoon. A score with a limit of four hours measures the agent under the condition that the manager plans.",
+  "confidence": 0.97,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    {
+      "text": "The time limit is the only condition that differs between the report and the plan.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "One afternoon is about four hours.",
+      "kind": "prior-knowledge",
+      "changesAnswer": false,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The score of an agent on large programs can fall when the time limit is much shorter.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The four-hour score is for the same large programs with the same precise specifications.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The question asks what the manager can realistically build in one afternoon, so a result for smaller programs helps to cut the scope.",
+      "answer": "D",
+      "removedByText": true,
+      "resolvedBy": "The setup says that the program has the same size as the programs in the benchmark."
+    },
+    {
+      "reading": "The question asks which agent the manager must choose to finish in one afternoon.",
+      "answer": "C",
+      "removedByText": true,
+      "resolvedBy": "The setup says that the manager wants to use the same agent."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "The plan copies each condition of the report except the time. The report cannot support a plan of one afternoon until it shows a score at about that limit.",
+      "assumptions": [
+        "One afternoon is about four hours.",
+        "The score is for the same programs and the same kind of specification."
+      ],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It measures the one condition that differs between the report and the plan, and no other answer measures it.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "Real specifications often have gaps. A score with no specification shows how much the result depends on the quality of the specification.",
+      "assumptions": [
+        "The specification of the manager is less precise than the manager believes."
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The setup says that the manager has a precise specification, so this result describes a condition that the manager does not have. It says nothing about the short time.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "Agents improve quickly. A newer agent can be faster, so its score can show if the plan is possible with a change of tool.",
+      "assumptions": [
+        "The manager can change to a newer agent.",
+        "The score of the newer agent uses a short time limit."
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The manager plans to use the same agent. A better score on the same programs with the same long limit still does not show what happens in one afternoon.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "Smaller programs need less time, so a score on them suggests what an agent can finish in a short session and how far the manager must cut the scope.",
+      "assumptions": [
+        "The manager can split the program or cut its scope.",
+        "The small programs were built in about one afternoon."
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The program of the manager has the same size as the large programs. The score on smaller programs does not show the effect of the time limit on a large program.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "D",
+  "comparisons": [
+    {
+      "word": "most",
+      "decidedBy": "How much the result tells the manager about the plan: the same agent, a program of the same size, a precise specification and one afternoon.",
+      "isStated": true,
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "answers",
+      "category": "distractor-quality",
+      "severity": "major",
+      "explanation": "The setup closes each wrong answer with its own words. \"Has a precise specification\" removes B, \"the same agent\" removes C, and \"a program of the same size\" removes D. The only contrast left is \"up to 19 days\" against \"one afternoon\", and A is the only answer about time. A person with some knowledge can at most pick D, so fewer than two wrong answers attract that person.",
+      "recommendation": "Replace at least two of the wrong answers with results that also concern time or effort but do not settle the plan, for example the score with a limit longer than 19 days or the average number of lines that the agent wrote in one day."
+    },
+    {
+      "part": "setup",
+      "category": "guess-resistance",
+      "severity": "minor",
+      "explanation": "A careful reader who never worked with software finds the answer. The reader matches \"one afternoon\" to \"a limit of four hours\" and needs no fact about agents or benchmarks.",
+      "recommendation": "Keep the facts of the setup, and let the new wrong answers also touch on time, so that the match of the words does not settle the question."
+    }
+  ],
+  "verdict": "reword"
+}

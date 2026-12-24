@@ -1,0 +1,13 @@
+{
+  "questionKey": "41PDYE5UHufl",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "Both objectives say that a beginner's claim to understand generated code is weak evidence, and both ask the player to act on that before the change. The reviewer names the action, an explanation in the beginner's own words, and the written objective names the finding behind it. The question text tests this concept.",
+  "flags": [
+    {
+      "kind": "no-knowledge",
+      "explanation": "The blind reviewer marked the question as answerable without knowledge. The setup quotes \"I understand this code\", and only answer B, \"Ask the beginner what it does\", checks that claim. \"The function works in a live app\" makes the run in answer A useless, \"comments prevent mistakes\" is too strong, and \"Nothing more\" is a weak choice before a change to a live app. Answer B also states the finding that the player must apply: \"because beginners often misread code\".",
+      "suggestedFix": "Remove the \"because\" reasons from the four answers, so that the key does not state the finding. Then replace \"Nothing more\" with a check that a competent colleague can choose and that does not test the beginner's understanding."
+    }
+  ]
+}

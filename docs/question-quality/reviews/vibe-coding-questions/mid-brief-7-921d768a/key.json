@@ -1,0 +1,116 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "mid.ts",
+  "seed": "1798111689670",
+  "questions": [
+    {
+      "position": 59,
+      "questionKey": "PQZdAqZUK2/c",
+      "slots": {
+        "A": "b",
+        "B": "c",
+        "C": "a",
+        "D": "e"
+      },
+      "correct": "B",
+      "tags": [
+        "Iteration & Repair",
+        "Task Effect"
+      ],
+      "intent": {
+        "learningObjective": "Interpret a result about two error message styles as no proof of a better style when each style had its own bug.",
+        "assessmentType": "evidence-interpretation",
+        "intendedAudience": "a developer with some experience of AI tools",
+        "requiredKnowledge": [
+          "what it means to compare two groups"
+        ],
+        "essentialContext": [
+          "each style was used on a different bug",
+          "the order was random"
+        ],
+        "misconceptionTested": "a difference between two styles shows the effect of the style when each style had its own task",
+        "evidenceClaimIds": [
+          "vibe_coding-83"
+        ],
+        "distractors": [
+          {
+            "optionId": "a",
+            "misconception": "Practice explains each gain between two tasks.",
+            "whyPlausible": "People do become better with practice.",
+            "whyIncorrect": "The random order puts bug 2 first for about half of the beginners.",
+            "isInvented": true
+          },
+          {
+            "optionId": "b",
+            "misconception": "A message works better only because people like it.",
+            "whyPlausible": "Tone does change how people read a message.",
+            "whyIncorrect": "The tone is a part of style B, so this does not remove the style as the cause.",
+            "isInvented": true
+          },
+          {
+            "optionId": "e",
+            "misconception": "More words are a cause apart from the style.",
+            "whyPlausible": "Longer messages can hold more help.",
+            "whyIncorrect": "The number of words is a part of style B.",
+            "isInvented": true
+          }
+        ]
+      }
+    },
+    {
+      "position": 89,
+      "questionKey": "41PDYE5UHufl",
+      "slots": {
+        "A": "b",
+        "B": "c",
+        "C": "e",
+        "D": "a"
+      },
+      "correct": "B",
+      "tags": [
+        "Checking Unread Code",
+        "Reading Generated Code"
+      ],
+      "intent": {
+        "learningObjective": "Apply the finding that beginners often misunderstand generated code when a beginner says that the code is clear.",
+        "assessmentType": "practical-application",
+        "intendedAudience": "a developer with some experience of AI tools",
+        "requiredKnowledge": [
+          "what a function is"
+        ],
+        "essentialContext": [
+          "the reader is a beginner",
+          "the AI tool wrote the function",
+          "the beginner is sure"
+        ],
+        "misconceptionTested": "a beginner who reads generated code also understands it",
+        "evidenceClaimIds": [
+          "vibe_coding-22"
+        ],
+        "distractors": [
+          {
+            "optionId": "a",
+            "misconception": "To read each line is to understand the code.",
+            "whyPlausible": "Reading is the first step to understanding.",
+            "whyIncorrect": "Beginners understood such code in only about a third of the cases.",
+            "isInvented": true
+          },
+          {
+            "optionId": "b",
+            "misconception": "A correct result shows that the person understands the code.",
+            "whyPlausible": "A run is a good test of the function.",
+            "whyIncorrect": "The function can be correct while the beginner misreads it.",
+            "isInvented": true
+          },
+          {
+            "optionId": "e",
+            "misconception": "Comments make sure that a reader understands the code.",
+            "whyPlausible": "Good comments do help a reader.",
+            "whyIncorrect": "The beginner can also misread the comments, so the check is still absent.",
+            "isInvented": true
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "mid.ts",
+  "questions": [
+    {
+      "position": 59,
+      "questionKey": "PQZdAqZUK2/c",
+      "explanationKey": "JTYxbLE1NR2O",
+      "setup": "You compare two styles of AI error message. Twenty beginners each fix bug 1 with style A and bug 2 with style B, in a random order. They need fewer reruns with style B, and a colleague says that style B is better.",
+      "question": "Which other explanation does this test leave open?",
+      "correctAnswer": "Bug 2 is easier to fix than bug 1",
+      "wrongAnswers": {
+        "a": "The beginners had more practice before bug 2",
+        "b": "The beginners like the tone of style B more",
+        "e": "Style B has more words than style A"
+      },
+      "explanation": "Each style had its own bug, so the result mixes the effect of the style with the effect of the bug. In studies from 2024 and 2025, the task changed the number of reruns and failures more than the style of the message did. The random order spreads the practice over both bugs. The tone and the words are parts of a style, so they do not explain the result without it. When you compare two styles, use each style on each bug.",
+      "evidence": [
+        {
+          "claimId": "vibe_coding-83",
+          "claim": "Error help shaped like an expert's explanation speeds novice repair where a stock LLM explanation does not: handwritten expert explanations beat GPT-4 in 2024, and GPT-4o tuned to the expert style beat baseline GPT-4o in 2025, although students preferred the baseline",
+          "grade": "moderate",
+          "boundary": "Two within-subjects studies of CS1 students on six debugging tasks each, 106 students with GPT-4 in 2024 and 80 with GPT-4o in 2025. The task itself affected reruns and failures more than the message style did. Extends `-27`. Learning effects of error feedback belong to `ai_workflow`"
+        }
+      ]
+    },
+    {
+      "position": 89,
+      "questionKey": "41PDYE5UHufl",
+      "explanationKey": "HuTjrHXau6ln",
+      "setup": "A beginner programmer lets an AI tool write a function and reads it. The beginner says: \"I understand this code, so I will change it now.\" The function works in a live app.",
+      "question": "What do you do before the beginner changes the function?",
+      "correctAnswer": "Ask the beginner what it does, because beginners often misread code",
+      "wrongAnswers": {
+        "a": "Nothing more, because the beginner read each line of it",
+        "b": "Run the function, because a correct result often shows understanding",
+        "e": "Ask the AI tool for comments, because comments prevent mistakes"
+      },
+      "explanation": "A beginner who reads AI-written code often does not understand it. In a 2025 study, 32 first-year students understood what such code does in only 32.5 percent of 160 cases. One of the causes was automation bias, which is too much trust in the output of a machine. A correct run tests the function and not the person. New comments are more text that the beginner can misread. So ask the beginner to explain the code, and compare the explanation with what the code does.",
+      "evidence": [
+        {
+          "claimId": "vibe_coding-22",
+          "claim": "Beginning programmers understood what LLM-generated code does in only 32.5 percent of task instances, with automation bias among the causes",
+          "grade": "moderate",
+          "boundary": "32 CS1 students on 160 task instances, 2025. Comprehension of one's own AI-assisted code belongs to `ai_workflow`; this is comprehension of code the builder did not write"
+        }
+      ]
+    }
+  ]
+}

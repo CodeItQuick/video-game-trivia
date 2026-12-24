@@ -1,0 +1,78 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "mid.ts",
+  "withoutIntent": [],
+  "results": [
+    {
+      "position": 8,
+      "questionKey": "Sbj0ymr/gPqn",
+      "sameConcept": true,
+      "reason": "Both objectives ask the player to read a report of clearer errors as no evidence about repair speed. The reviewer states it more widely, as opinion against an outcome that nobody measured. The question text tests the same thing.",
+      "flags": [
+        {
+          "kind": "reading",
+          "explanation": "The setup says \"This survey is the only measurement\", and the question asks about \"the speed of their repairs\". A careful reader sees that nobody measured speed, so the text gives the answer \"It is unknown\".",
+          "suggestedFix": "Remove \"This survey is the only measurement\", and state what the survey asked, so that the player must find the missing measurement.",
+          "rule": "QQ030"
+        },
+        {
+          "kind": "no-knowledge",
+          "explanation": "Three answers state a definite result (\"It stayed the same\", \"It rose\", \"It fell\") and one says \"It is unknown\". The one careful answer shows itself, with no knowledge of compiler messages or of beginners.",
+          "suggestedFix": "Ask which measurement decides if the repairs are faster, and give four measurements of the same strength as the answers."
+        }
+      ]
+    },
+    {
+      "position": 47,
+      "questionKey": "Q1B5fNe7Zpp/",
+      "sameConcept": true,
+      "reason": "Both objectives ask the player to see that the most common reason of a mixed group does not show the reason of beginner programmers. The question text tests the same thing.",
+      "flags": [
+        {
+          "kind": "no-knowledge",
+          "explanation": "The setup puts \"people at all levels of experience\" beside \"a course for beginner programmers\", and only answer A names the beginners as the group with no data. General reasoning about a group and its subgroup gives the answer. The wrong answers \"Speed matters only to people who cannot write code\" and \"People do not give a true reason in public posts\" are absolute claims that are easy to reject.",
+          "suggestedFix": "Replace the two absolute answers with limits of the posts that a competent colleague can defend, so that the player must weigh the mixed group against other real weaknesses."
+        }
+      ]
+    },
+    {
+      "position": 52,
+      "questionKey": "uGfF8wj9HpUk",
+      "sameConcept": true,
+      "reason": "Both objectives ask the player to find the time limit as the condition that separates the benchmark score from the planned short run. The question text tests the same thing.",
+      "flags": [
+        {
+          "kind": "no-knowledge",
+          "explanation": "The setup says that the specification is precise, the program is \"of the same size\" and the agent is \"the same agent\". Only \"up to 19 days\" and \"one afternoon\" differ, and only answer A names a time, \"a limit of four hours\". The player matches the one difference to the one answer, with no knowledge of agent benchmarks.",
+          "suggestedFix": "Do not state that the other conditions are the same in such direct words, and let one more answer name a time measure, such as the average time of the successful attempts, that does not give the score for a short run."
+        }
+      ]
+    },
+    {
+      "position": 59,
+      "questionKey": "UPB0ayEFBzhp",
+      "sameConcept": true,
+      "reason": "Both objectives ask the player to find that the difference between the two bugs can cause the result that the colleague gives to the message style. The reviewer adds that the random order handles practice, which is the reason that a wrong answer fails and not a different concept.",
+      "flags": [
+        {
+          "kind": "no-knowledge",
+          "explanation": "The setup says \"bug 1 with style A and bug 2 with style B\", so the bug and the style change together. General reasoning about a fair comparison gives \"Bug 2 is easier to fix than bug 1\", with no knowledge of error messages or of software work. The answers about tone and word count describe style B itself, so they are weak rivals.",
+          "suggestedFix": "Replace the answers about tone and word count with other causes that a colleague can defend and that a detail in the setup rules out, as \"in a random order\" rules out practice."
+        }
+      ]
+    },
+    {
+      "position": 89,
+      "questionKey": "kL7sKsFuEbIr",
+      "sameConcept": true,
+      "reason": "Both objectives ask the player to treat the claim of a beginner to understand generated code as weak evidence, and to check it before the change. The reviewer names the check, an explanation of the code, which is the action in the key.",
+      "flags": [
+        {
+          "kind": "no-knowledge",
+          "explanation": "Answer B states the finding that the objective asks the player to apply: \"because beginners often misread it\". The other answers defeat themselves: \"a correct result often shows understanding\", \"comments prevent mistakes\" and \"Nothing more\" in a live app. General caution gives the answer.",
+          "suggestedFix": "Remove the reasons from the answers, so that the player must bring the finding, and replace \"Nothing more\" with a check that a competent colleague can choose."
+        }
+      ]
+    }
+  ]
+}

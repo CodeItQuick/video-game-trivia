@@ -1,0 +1,55 @@
+{
+  "explanationKey": "T/vRcEEQqpH4",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "e",
+  "checks": [
+    {
+      "check": "agrees-with-key",
+      "passes": true,
+      "reason": "The explanation says that \"only the time is different\" and tells the player to look first for \"a result at the condition that differs\". That result is the score with a limit of four hours.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "agrees-with-text",
+      "passes": true,
+      "reason": "The precise specification, the program size, the same agent, the 19 days and the afternoon all appear in the setup. The count \"19 of 22\" is presented as a finding of \"2026 benchmarks\", not as a part of the scenario. No answer is named by a letter or a position.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "explains-key",
+      "passes": true,
+      "reason": "It gives a reason: a score \"belongs to the conditions behind it\", and time is the one condition that changes between the report and the plan of the manager.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "answers-distractor",
+      "passes": true,
+      "reason": "A player who picked the much smaller programs reads that \"the size of the program\" is the same here, so a score at another size does not address the difference. The same sentence also covers the specification and the agent, which are the subjects of the two other wrong answers.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "separates-inference",
+      "passes": true,
+      "reason": "The finding is marked with \"In 2026 benchmarks\" and matches the evidence: 19 of 22 tasks, precise specifications, and up to 19 days for one attempt. The conclusion starts separately with \"Such a score does not tell you\", and the advice starts with \"So compare your conditions\". Neither reads as a result of the study.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "states-limits",
+      "passes": true,
+      "reason": "It gives the limit that decides the answer: \"the budgets were large, with up to 19 days for one attempt\". It also gives the year, 2026. The names of the benchmarks and the models do not change how a player uses the answer.",
+      "suggestedFix": ""
+    },
+    {
+      "check": "states-lesson",
+      "passes": true,
+      "reason": "The last sentence gives an action for work: \"compare your conditions with the report, and look first for a result at the condition that differs\".",
+      "suggestedFix": ""
+    },
+    {
+      "check": "adds-no-premise",
+      "passes": true,
+      "reason": "The setup already gives each fact that the answer needs: \"a precise specification for a program of the same size\", \"the same agent\", \"up to 19 days for one attempt\" and \"one afternoon\". The explanation adds only a research count.",
+      "suggestedFix": ""
+    }
+  ]
+}

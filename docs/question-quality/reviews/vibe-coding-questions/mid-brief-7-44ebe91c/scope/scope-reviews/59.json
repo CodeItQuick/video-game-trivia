@@ -1,0 +1,100 @@
+{
+  "questionKey": "UPB0ayEFBzhp",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "Twenty beginners who fix bugs with AI error messages.",
+      "inEvidence": "CS1 students on debugging tasks, 106 with GPT-4 in 2024 and 80 with GPT-4o in 2025.",
+      "standing": "match",
+      "explanation": "\"Beginners\" are the same kind of people as \"CS1 students\", and both groups repair code with the help of error messages.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "Each beginner uses both message styles, but style A always goes with bug 1 and style B always goes with bug 2. The order is random.",
+      "inEvidence": "\"Two within-subjects studies\" on \"six debugging tasks each\" that compared styles of error message.",
+      "standing": "match",
+      "explanation": "The setup is a small within-subjects comparison of message styles on debugging tasks, as in the studies. The fixed pair of style and bug is a detail of the scenario, and it is the reason that the task effect in the boundary applies.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The number of reruns that the beginners need.",
+      "inEvidence": "\"The task itself affected reruns and failures more than the message style did.\"",
+      "standing": "match",
+      "explanation": "The question uses reruns, and the boundary names reruns as a measure that the task affected.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "An easier bug can cause fewer reruns, so the bug can explain the difference that the colleague gives to the style.",
+      "inEvidence": "The task affected reruns more than the message style did.",
+      "standing": "match",
+      "explanation": "Both say that the task changes the number of reruns, and that this effect can be larger than the effect of the style.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The player must rule out the difference between the bugs before the player accepts that style B is better.",
+      "inEvidence": "The boundary limits the style finding with the larger effect of the task, and it leaves learning effects to another area.",
+      "standing": "match",
+      "explanation": "The correct answer is the limit in the boundary. The question makes no statement about learning effects or about which style is better.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "\"Which other explanation do you rule out first?\" The answer is a possible explanation to check, not a proven cause.",
+      "inEvidence": "Grade \"moderate\", from two studies in which the task had the larger effect on reruns.",
+      "standing": "match",
+      "explanation": "The words \"rule out first\" ask for a priority. A moderate finding that the task had more effect than the style supports that priority.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "experimental",
+    "basis": "\"Two within-subjects studies of CS1 students on six debugging tasks each\""
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The difficulty of the bug is a possible cause of the fewer reruns.",
+      "inEvidence": "Within-subjects studies in which \"the task itself affected reruns and failures more than the message style did\".",
+      "severity": "none",
+      "explanation": "The design is experimental and the boundary uses the word \"affected\". The question also presents the cause only as an explanation to rule out.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "One comparison with twenty beginners, and an explanation to check for it.",
+      "inEvidence": "Results across groups of 106 and 80 students.",
+      "severity": "none",
+      "explanation": "The question does not say that the bug caused the result in this comparison. It asks what to rule out first.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "The difference between the bugs is the first explanation to rule out.",
+      "inEvidence": "The task had a larger effect on reruns than the message style had.",
+      "severity": "none",
+      "explanation": "\"Rule out first\" sets a priority and does not state that the bug always explains the difference.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "A possible explanation for the result of one comparison.",
+      "inEvidence": "An effect of the task across six debugging tasks in each of two studies.",
+      "severity": "none",
+      "explanation": "The question asks for a check before a conclusion. It does not use the finding to say why one system failed one task.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "Beginners who use two unnamed styles of AI error message.",
+      "inEvidence": "CS1 students with GPT-4 and GPT-4o messages.",
+      "severity": "none",
+      "explanation": "The question stays with beginners and with styles of AI error message. It makes no statement about professionals, all tools or an enterprise product.",
+      "suggestedFix": ""
+    }
+  ]
+}

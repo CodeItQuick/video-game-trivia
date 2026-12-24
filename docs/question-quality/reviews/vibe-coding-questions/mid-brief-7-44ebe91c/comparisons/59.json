@@ -1,0 +1,13 @@
+{
+  "questionKey": "UPB0ayEFBzhp",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "Both objectives ask the player to find that the difference between the two bugs can cause the result that the colleague gives to the message style. The reviewer adds that the random order handles practice, which is the reason that a wrong answer fails and not a different concept.",
+  "flags": [
+    {
+      "kind": "no-knowledge",
+      "explanation": "The setup says \"bug 1 with style A and bug 2 with style B\", so the bug and the style change together. General reasoning about a fair comparison gives \"Bug 2 is easier to fix than bug 1\", with no knowledge of error messages or of software work. The answers about tone and word count describe style B itself, so they are weak rivals.",
+      "suggestedFix": "Replace the answers about tone and word count with other causes that a colleague can defend and that a detail in the setup rules out, as \"in a random order\" rules out practice."
+    }
+  ]
+}

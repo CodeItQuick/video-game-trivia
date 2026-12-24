@@ -1,0 +1,79 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "mid.ts",
+  "questions": [
+    {
+      "position": 59,
+      "questionKey": "PQZdAqZUK2/c",
+      "setup": "You compare two styles of AI error message. Twenty beginners each fix bug 1 with style A and bug 2 with style B, in a random order. They need fewer reruns with style B, and a colleague says that style B is better.",
+      "question": "Which other explanation does this test leave open?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The beginners like the tone of style B more"
+        },
+        {
+          "label": "B",
+          "text": "Bug 2 is easier to fix than bug 1"
+        },
+        {
+          "label": "C",
+          "text": "The beginners had more practice before bug 2"
+        },
+        {
+          "label": "D",
+          "text": "Style B has more words than style A"
+        }
+      ],
+      "written": {
+        "learningObjective": "Interpret a result about two error message styles as no proof of a better style when each style had its own bug.",
+        "assessmentType": "evidence-interpretation",
+        "requiredKnowledge": [
+          "what it means to compare two groups"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player finds a confound in a small comparison test: the style and the bug always change together, so the test cannot separate their effects. The player also sees that a random order removes the practice effect.",
+        "selectedReason": "Each style is tied to one bug. An easier bug 2 gives fewer reruns with style B even if the two styles are equal. The random order removes practice as a systematic cause, and tone and length are properties of style B itself.",
+        "answerableWithoutKnowledge": true
+      }
+    },
+    {
+      "position": 89,
+      "questionKey": "41PDYE5UHufl",
+      "setup": "A beginner programmer lets an AI tool write a function and reads it. The beginner says: \"I understand this code, so I will change it now.\" The function works in a live app.",
+      "question": "What do you do before the beginner changes the function?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Run the function, because a correct result often shows understanding"
+        },
+        {
+          "label": "B",
+          "text": "Ask the beginner what it does, because beginners often misread code"
+        },
+        {
+          "label": "C",
+          "text": "Ask the AI tool for comments, because comments prevent mistakes"
+        },
+        {
+          "label": "D",
+          "text": "Nothing more, because the beginner read each line of it"
+        }
+      ],
+      "written": {
+        "learningObjective": "Apply the finding that beginners often misunderstand generated code when a beginner says that the code is clear.",
+        "assessmentType": "practical-application",
+        "requiredKnowledge": [
+          "what a function is"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player knows that a claim of understanding from a beginner is weak evidence, and that an explanation of the code in the beginner's own words tests that claim.",
+        "selectedReason": "The open point is whether the beginner understands the code. Only B tests that. The setup already says that the function works, so a run adds nothing about the beginner. Comments from the tool and the act of reading do not show understanding.",
+        "answerableWithoutKnowledge": true
+      }
+    }
+  ],
+  "withoutIntent": []
+}
