@@ -24,7 +24,9 @@ import { questionsOf, questionsOfText } from './load-bank.js';
 import { BANKS_FOLDER } from './read-bank.mjs';
 
 const DOMAIN = path.join(__dirname, '..');
-const ROOT = path.join(DOMAIN, '..');
+// A test gives `--root`, a repository of its own.
+const rootAt = process.argv.indexOf('--root');
+const ROOT = rootAt === -1 ? path.join(DOMAIN, '..') : path.resolve(process.argv[rootAt + 1] ?? '');
 const SRC = path.join(ROOT, BANKS_FOLDER);
 const LEDGERS = path.join(ROOT, 'docs/research/practice');
 const BANK_FOLDER = /-questions$/;

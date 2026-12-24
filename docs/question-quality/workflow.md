@@ -71,22 +71,25 @@ not change a question.
 
 ## The checks of step 5
 
-Run each command from the repository root. `S` is
+`npm run questions:check -- <bank>` runs the checks that can block, and [the question
+commands](commands.md) lists each npm command with its exit codes. Run each command of the table from the
+repository root. `S` is
 `.claude/skills/sharpening-quiz-questions/scripts`.
 
 | Check | Command | Measures |
 |---|---|---|
-| Skill files | `node $S/validate-question-skills.mjs` | The question skills themselves |
+| Skill files | `node $S/validate-question-skills.mjs`, or `npm run questions:validate-skills` | The question skills themselves |
 | Friction | `node $S/question-friction.mjs <bank>` | The words that a player reads before an answer |
 | Short form | `node $S/short-form-stats.mjs <bank>` | Short answers that mean the same thing |
 | Answer length | `node $S/answer-length-stats.mjs <file>` | A key that is longer than the wrong answers |
 | Answer shape | `node $S/option-parallelism.mjs <bank>` | A key with a different grammar from the wrong answers |
 | Stem | `node $S/stem-stats.mjs <bank>` | A question sentence that is too long |
-| Rules | `node domain/scripts/question-rules.mjs [<bank> ...]` | Each rule with an id, such as QQ001 for two answers that are the same |
-| Guesses | `node domain/scripts/guess-keys.mjs [<bank> ...]` | Which banks, tiers, roles and topics let a person guess the key from the answers alone. For one bank, it names the questions. It never exits 1 |
+| Rules | `node domain/scripts/question-rules.mjs [<bank> ...]`, or `npm run questions:lint` | Each rule with an id, such as QQ001 for two answers that are the same |
+| Guesses | `node domain/scripts/guess-keys.mjs [<bank> ...]`, or `npm run questions:guessability` | Which banks, tiers, roles and topics let a person guess the key from the answers alone. For one bank, it names the questions. It never exits 1 |
 | Types | `node domain/scripts/question-types.mjs [<bank> ...]` | How many questions of each assessment type a bank has, against the target of `domain/scripts/question-types/targets.json`. It never exits 1. Step 4 reads it before a new round |
-| Rule quality | `node domain/scripts/measure-rules.mjs` | The rules themselves, on the 106 questions of [the regression set](regression-set.md). Run it after a change to a rule |
-| Ledger | `node .claude/skills/evidence-based-practice-questions/scripts/validate-ledger.mjs docs/research/practice/<area>.md` | The ledger and its references |
+| Report | `node domain/scripts/question-report.mjs [<bank> ...]`, or `npm run questions:report` | All of these numbers for each bank, and the changes since [the baseline](bank-baseline.json). It never exits 1 |
+| Rule quality | `node domain/scripts/measure-rules.mjs`, or `npm run questions:regression` | The rules themselves, on the 106 questions of [the regression set](regression-set.md). Run it after a change to a rule |
+| Ledger | `node .claude/skills/evidence-based-practice-questions/scripts/validate-ledger.mjs docs/research/practice/<area>.md`, or `npm run questions:validate-evidence` | The ledger and its references |
 | Citations | `npm run check:citations` | Each reference resolves to a question |
 | Build | `cd domain && npm test -- --run && npm run build && npm run lint` | The `RawQuestion` shape |
 

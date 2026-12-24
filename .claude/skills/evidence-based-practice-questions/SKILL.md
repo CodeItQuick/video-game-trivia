@@ -367,6 +367,8 @@ from being a re-run of an earlier one.
 
 Check with
 `node .claude/skills/evidence-based-practice-questions/scripts/validate-ledger.mjs docs/research/practice/<area>.md`.
+The npm command is `npm run questions:validate-evidence -- docs/research/practice/<area>.md`. It also
+checks the citations.
 
 - **One rung per run.** An area advances L0→L1→L2→L3→L4, never further in a
   single pass. A run that races to L4 leaves fourteen ungraded claims behind it.

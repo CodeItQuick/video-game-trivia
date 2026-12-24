@@ -2722,7 +2722,12 @@ arguments. The domain build runs `generate-citations.mjs --check` and
 question with an Error fails `npm run build` in `domain/`.
 
 ### QUIZ-1239 · Run every question check from `npm run questions:*`
-**Type:** Feature | **Priority:** P1
+**Type:** Feature | **Priority:** P1 | **Status:** ✅ Done
+**Shipped:** 2026-12-24. `domain/scripts/questions.mjs` runs each check for the eight
+`questions:*` commands of the root `package.json`. `questions:check` runs the deterministic
+checks four at a time, in about 7 seconds for all banks. `docs/question-quality/commands.md`
+gives the targets, the flags and the exit codes. The old script paths work, and each skill names
+its npm command.
 **Depends on:** QUIZ-1215
 **Discovered by:** the user's specification on 2026-12-21, section E102.1.
 
@@ -2753,7 +2758,13 @@ remember.
 ---
 
 ### QUIZ-1240 · Fail the domain build on a blocking defect in a changed question
-**Type:** Feature | **Priority:** P1
+**Type:** Feature | **Priority:** P1 | **Status:** ✅ Done
+**Shipped:** 2026-12-24. `domain/scripts/check-changes.mjs` runs in `npm run build` of
+`domain/`. An Error of a changed question fails the build and names the question and the rule. A
+Warning prints. The step adds about 0.4 seconds to a build with no change, about 2 seconds when
+a bank changed, and about 3 to 4 seconds when a rule changed. In CI, the job `build-domain`
+compares with the first parent of the merge commit. The build also prints the problems of QQ027,
+QQ028 and QQ031 for a changed question, and does not fail on them.
 **Depends on:** QUIZ-1215
 **Discovered by:** the user's specification on 2026-12-21, section E102.2. The
 user decided on 2026-12-21 that the build replaces the pull request gate, because
@@ -2776,7 +2787,13 @@ builds.
 ---
 
 ### QUIZ-1241 · Tie a review approval to the content that was reviewed
-**Type:** Feature | **Priority:** P1
+**Type:** Feature | **Priority:** P1 | **Status:** ✅ Done
+**Shipped:** 2026-12-24. `domain/scripts/review-questions.mjs`, with the command
+`questions:review:blind`. The review folders hold the question key, the version of the brief,
+the words, the objective and the claims, and the command compares them with the bank, so an edit
+ends an approval. It prepares at most 10 reviews by default, continues a run that stopped, and
+leaves out a question with an Error. `questions:check` lists the new questions with no finished
+review. On 2026-12-24, one question is approved: `llm-apis senior.ts #90`.
 **Depends on:** QUIZ-1222
 **Discovered by:** the user's specification on 2026-12-21, sections E102.2 and
 E102.3.
@@ -2805,7 +2822,11 @@ is never approved by an old review.
 ---
 
 ### QUIZ-1242 · Print one quality report for all banks
-**Type:** Feature | **Priority:** P2
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
+**Shipped:** 2026-12-24. `npm run questions:report` prints one page for all banks, or JSON with
+`--json`: the review status, the mean score of each dimension, the defects by rule, the types,
+the guesses, the evidence, the reviews, one line for each bank, and the changes since the
+baseline. 54 of 11,345 questions have a blind review.
 **Depends on:** QUIZ-1230, QUIZ-1236, QUIZ-1239
 **Discovered by:** the user's specification on 2026-12-21, section E102.4.
 
@@ -2974,7 +2995,18 @@ bank.
 baseline, and the cost of the next bank is known.
 
 ### QUIZ-1248 · Measure every bank, and change none
-**Type:** Feature | **Priority:** P1
+**Type:** Feature | **Priority:** P1 | **Status:** ✅ Done
+**Shipped:** 2026-12-24. `docs/question-quality/bank-baseline.json` holds the counts of each
+bank: the results of the rules, the words, the guesses, the evidence, the types and the
+questions with no intent. No bank file changed, and `git status` showed that. `node
+domain/scripts/question-report.mjs --save` writes the file. The 28 technical banks hold 11,345
+questions: 5,584 open issues and no Error, 10,721 questions with evidence, and 11,309 with no
+intent. The banks: agent-specs 400, agentic-coding 400, agile 400, ai-code-review 400,
+ai-governance 400, ai-security 400, ai-workflow 400, api-design 400, code-quality 400,
+concurrency 400, context-retrieval 400, customer-discovery 400, databases 400, dev 549, devops
+400, frontend 396, llm-apis 400, llm-evaluation 400, llm-fundamentals 400, observability 400,
+pilot-delivery 400, prompting 400, security 400, software-testing 400, solution-scoping 400,
+system-design 400, systems-integration 400, vibe-coding 400.
 **Depends on:** QUIZ-1203, QUIZ-1215, QUIZ-1229
 **Discovered by:** the user's specification on 2026-12-21, section E103.1.
 
@@ -3167,16 +3199,16 @@ nobody looked up a fact. QUIZ-1278 changes only explanations, so these stay.
 | QUIZ-1236 | Report the type distribution of a bank against its target | E97 Question Diversity and Practical Application | P1 | Yes |
 | QUIZ-1237 | Write the rules for a workplace scenario and for a calibration question | E97 Question Diversity and Practical Application | P1 | Yes |
 | QUIZ-1238 | Draw a mix of types in a role test | E97 Question Diversity and Practical Application | P2 | No |
-| QUIZ-1239 | Run every question check from `npm run questions:*` | E102 Question Generation Pipeline and CI Integration | P1 | No |
-| QUIZ-1240 | Fail the domain build on a blocking defect in a changed question | E102 Question Generation Pipeline and CI Integration | P1 | No |
-| QUIZ-1241 | Tie a review approval to the content that was reviewed | E102 Question Generation Pipeline and CI Integration | P1 | No |
-| QUIZ-1242 | Print one quality report for all banks | E102 Question Generation Pipeline and CI Integration | P2 | No |
+| QUIZ-1239 | Run every question check from `npm run questions:*` | E102 Question Generation Pipeline and CI Integration | P1 | Yes |
+| QUIZ-1240 | Fail the domain build on a blocking defect in a changed question | E102 Question Generation Pipeline and CI Integration | P1 | Yes |
+| QUIZ-1241 | Tie a review approval to the content that was reviewed | E102 Question Generation Pipeline and CI Integration | P1 | Yes |
+| QUIZ-1242 | Print one quality report for all banks | E102 Question Generation Pipeline and CI Integration | P2 | Yes |
 | QUIZ-1243 | Let a player report a confusing question | E100 Learner Feedback and Question Analytics | P1 | No |
 | QUIZ-1244 | Store the answer order and the active time of each answer | E100 Learner Feedback and Question Analytics | P2 | No |
 | QUIZ-1245 | Calculate the metrics of a question from the history | E100 Learner Feedback and Question Analytics | P2 | No |
 | QUIZ-1246 | Flag a question that the data says is defective | E100 Learner Feedback and Question Analytics | P2 | No |
 | QUIZ-1247 | Print the questions that most need a review | E100 Learner Feedback and Question Analytics | P2 | No |
-| QUIZ-1248 | Measure every bank, and change none | E103 Existing Question Bank Remediation | P1 | No |
+| QUIZ-1248 | Measure every bank, and change none | E103 Existing Question Bank Remediation | P1 | Yes |
 | QUIZ-1249 | Rank the questions by how much they need a fix | E103 Existing Question Bank Remediation | P1 | No |
 | QUIZ-1250 | Fix one bank as the pilot, and file the other banks from its cost | E103 Existing Question Bank Remediation | P1 | No |
 | QUIZ-1254 | The friction gate reads a setup on two lines as no setup | E90 Improve Question Readability and Natural Language | P2 | Yes |

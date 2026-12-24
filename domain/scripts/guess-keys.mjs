@@ -2,10 +2,11 @@
 // Guesses the key of each question from the answers alone, with thirteen strategies, and says
 // where a guess is better than chance. QUIZ-1229 and QUIZ-1230.
 //
-//     node domain/scripts/guess-keys.mjs [target ...] [--seed <text>] [--json]
+//     node domain/scripts/guess-keys.mjs [target ...] [--since <git ref>] [--seed <text>] [--json]
 //
 // A target is a bank file or a folder. With no target, the command plays all banks. The same
-// seed gives the same result. For one bank, the report names the questions to open.
+// seed gives the same result. With `--since`, it plays only the questions that are new or changed
+// since the branch left that ref. For one bank, the report names the questions to open.
 // guessing/thresholds.json holds the actions, and guessing/report.mjs says when a high number
 // is not chance. It exits 0 for each action, because the action is work for a person. It
 // exits 2 when it cannot run.
@@ -14,9 +15,11 @@ import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
 // The roles come from the build output in Git, because plain Node cannot load role-track.ts.
 import { roleTracks } from '../../server/src/domain/dist/role-track.js';
+import { changedQuestions } from './bank-history.mjs';
 import { counted, outcomesOf } from './guessing/harness.mjs';
 import { bankOfBranch, bySeriousness, isPattern, judged, strongest, thresholds } from './guessing/report.mjs';
 import { strategies } from './guessing/strategies.mjs';
+import { table } from './table.mjs';
 import { bankFolders, readBanks } from './read-bank.mjs';
 
 const REPOSITORY = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
@@ -68,11 +71,6 @@ function points(share) {
 }
 const interval = ({ choices, low, high }) => choices === 0 ? '-' : `${percent(low)} to ${percent(high)}`;
 
-function table(rows) {
-    const widths = rows[0].map((_, column) => Math.max(...rows.map(row => String(row[column]).length)));
-    return rows.map(row => row.map((cell, column) => column === 0 ? String(cell).padEnd(widths[column]) : String(cell).padStart(widths[column])).join('  ')).join('\n');
-}
-
 const MEASURES = ['choices', 'coverage', 'accuracy', 'interval', 'over chance', 'action'];
 const measuresOf = one => [one.choices, percent(one.coverage), percent(one.accuracy), interval(one), points(one.difference), one.action];
 
@@ -113,14 +111,16 @@ function textOf({ seed, surveys, total, roles, banks, tiers, topics, questions }
 function main() {
     const { values, positionals } = parseArgs({
         allowPositionals: true,
-        options: { seed: { type: 'string', default: 'guess-1' }, json: { type: 'boolean' } },
+        options: { seed: { type: 'string', default: 'guess-1' }, json: { type: 'boolean' }, since: { type: 'string' } },
     });
     const targets = positionals.length > 0 ? positionals : bankFolders(REPOSITORY);
     const read = targets.map(target => readBanks(target));
     // Two targets can hold the same file, such as a file and its folder.
     const files = new Map(read.flatMap(one => one.banks).map(one => [path.resolve(one.file), one.questions]));
-    const questions = files.values().toArray().flat();
-    if (questions.length === 0) {throw new Error('the targets hold no question with a key');}
+    const every = files.values().toArray().flat();
+    if (every.length === 0) {throw new Error('the targets hold no question with a key');}
+    const changed = values.since === undefined ? undefined : changedQuestions(REPOSITORY, values.since, every);
+    const questions = changed ? every.filter(one => changed.has(one)) : every;
     const all = outcomesOf(strategies, questions, values.seed);
     const groups = Object.fromEntries(Object.entries(GROUPINGS).map(([name, namesOf]) => [name, groupsOf(questions, all, namesOf)]));
     const result = {

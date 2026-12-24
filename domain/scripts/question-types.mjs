@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Reports how many questions of each assessment type a bank has, against its target. QUIZ-1236.
 //
-//     node domain/scripts/question-types.mjs [target ...] [--json]
+//     node domain/scripts/question-types.mjs [target ...] [--since <git ref>] [--json]
 //
 // A target is a bank file or a folder. With no target, the command reads all banks, and it also
 // compares each role. A question with no `intent.assessmentType` is unclassified. It is in no
@@ -13,6 +13,7 @@ import { parseArgs } from 'node:util';
 // These come from the build output in Git, because plain Node cannot load the TypeScript modules.
 import { ASSESSMENT_TYPES } from '../../server/src/domain/dist/question-intent.js';
 import { roleTracks } from '../../server/src/domain/dist/role-track.js';
+import { changedQuestions } from './bank-history.mjs';
 import { bankOfBranch } from './guessing/report.mjs';
 import { checkTargets, compareWithTarget, targetFor, targets } from './question-types/report.mjs';
 import { bankFolders, readBanks } from './read-bank.mjs';
@@ -58,7 +59,7 @@ function textOf({ name, targetOf, questions, unclassified, types, writeFirst }) 
 }
 
 function main() {
-    const { values, positionals } = parseArgs({ allowPositionals: true, options: { json: { type: 'boolean' } } });
+    const { values, positionals } = parseArgs({ allowPositionals: true, options: { json: { type: 'boolean' }, since: { type: 'string' } } });
     checkTargets(targets, ASSESSMENT_TYPES, {
         roles: roleTracks.map(track => track.id),
         branches: branches.map(branch => branch.id),
@@ -68,8 +69,10 @@ function main() {
     const read = (isEverything ? bankFolders(REPOSITORY) : positionals).map(target => readBanks(target));
     // Two targets can hold the same file, such as a file and its folder.
     const files = new Map(read.flatMap(one => one.banks).map(one => [path.resolve(one.file), one.questions]));
-    const questions = files.values().toArray().flat();
-    if (questions.length === 0) {throw new Error('the targets hold no question with a key');}
+    const every = files.values().toArray().flat();
+    if (every.length === 0) {throw new Error('the targets hold no question with a key');}
+    const changed = values.since === undefined ? undefined : changedQuestions(REPOSITORY, values.since, every);
+    const questions = changed ? every.filter(one => changed.has(one)) : every;
     const result = { banks: banksReport(questions), roles: isEverything ? rolesReport(questions) : [] };
     console.log(values.json ? JSON.stringify(result, undefined, 2) : [...result.banks, ...result.roles].map(one => textOf(one)).join('\n\n'));
 }

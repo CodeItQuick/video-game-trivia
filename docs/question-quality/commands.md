@@ -1,0 +1,106 @@
+# The question commands
+
+Each question check has an npm command. Run it from the repository root. QUIZ-1239.
+
+```powershell
+npm run questions:check -- domain/src/devops-questions --changed
+```
+
+Put `--` before the targets and the flags, because npm keeps the flags that come before it.
+
+## Targets and flags
+
+| Given | Meaning |
+|---|---|
+| A bank file or a bank folder | The command reads only that file or folder. With no target, it reads each bank |
+| `--changed` | Only what is new or changed since the branch left `origin/main`, or `main` if git knows no `origin/main`. Files that are not committed count |
+| `--base <git ref>` | As `--changed`, against another ref |
+| `--json` | JSON and no text. Use `npm run -s`, so that npm prints no line of its own |
+
+`QUESTIONS_BASE` in the environment names the ref when `--base` does not.
+
+## The commands
+
+| Command | Script | Target | Exit 1 |
+|---|---|---|---|
+| `questions:lint` | `domain/scripts/question-rules.mjs` | A bank, or one question such as `rookie.ts#3` | A question has an Error that nobody accepted. A Warning and a Review exit 0 |
+| `questions:validate-skills` | `validate-question-skills.mjs` of `sharpening-quiz-questions` | A skill folder | A question skill has a problem, or the target is not a question skill |
+| `questions:validate-evidence` | `validate-ledger.mjs`, `generate-citations.mjs --check` and `validate-citation-wiring.mjs` | A bank, or a ledger | A ledger fails, a citation is stale, or an area is not enabled |
+| `questions:review:blind` | `domain/scripts/review-questions.mjs`, which runs `blind-questions.ts` | A bank | Never. It prepares work for agents |
+| `questions:guessability` | `domain/scripts/guess-keys.mjs` | A bank | Never. The report is work for a person |
+| `questions:regression` | `domain/scripts/measure-rules.mjs` | A rule file or the folder of the rules | A rule lost a defect, or flags a good question that it did not flag before |
+| `questions:report` | `domain/scripts/question-report.mjs` | A bank | Never. The report is no gate |
+| `questions:check` | Each command above but the report, and `check-questions.ts` | A bank | One of the checks exits 1 |
+
+With `--changed`, `questions:validate-skills` reads only the changed skills, and
+`questions:regression` runs only when a rule changed. The citations, the wiring and the schema of
+the intents (`check-questions.ts`) are always checked whole. `questions:validate-evidence` also prints the
+warnings of a ledger that passes, and it exits 2 for a target that no ledger names.
+
+## The blind review and its approvals
+
+`questions:review:blind` prepares the next batch of blind reviews, and an agent for each question does
+the review. `--batch <number>` is the largest number of questions of a run, and 10 is the default. The
+reviews that an earlier run started count in that number. The command names their folder and their
+position there. It also names each reviewed question that still needs another review.
+
+The command gives no review to these questions:
+
+- A question with an Error that nobody accepted. The rules run first.
+- A question with a finished review of its present words. After a change of the brief, `--again` takes it
+  again. Name a file or a folder to choose the questions.
+
+An approval has no store of its own. Each folder of `docs/question-quality/reviews/` holds the key of the
+question, the version of the brief, the words, the objective and the claims. The command compares them with
+the bank. `node domain/scripts/review-questions.mjs --status` lists each pending question with its reason, and
+the count of each status. With `--json` it gives the status of each question:
+
+| Status | Meaning |
+|---|---|
+| `approved` | Each review of the present content ran, the verdict is keep, and `verdicts.json` holds it |
+| `revision` | The verdict is reword, or the explanation review failed |
+| `replacement` | The verdict is replace |
+| `person` | The verdict is escalate |
+| `pending` | A review did not run, did not finish, or read other words, another claim, another objective or another explanation |
+
+A low score with no evidence scope review gives `pending`, because the score takes the
+points of the evidence away until that review runs.
+
+`questions:check` lists each new or changed question that is pending. That list does not fail the check, because
+the review comes after the checks.
+
+## The report and the baseline
+
+`questions:report` joins the results of the rules, the guesses and the reviews to one page for all banks.
+It gives the review status of the questions, the mean score of each dimension, the defects by rule, the
+assessment types, the guesses, the words, the evidence, and one line for each bank. It changes no bank file.
+
+[bank-baseline.json](bank-baseline.json) holds the counts of each bank on 2026-12-24, before any question
+of E103 changed. The report lists each count that is different now. It compares whole banks only, so a file or
+`--changed` gives no comparison. With no target, it also names a bank that does not exist now. `node domain/scripts/question-report.mjs --save` writes a new baseline.
+Save one only when a round of changes ends, because the old numbers are then only in git.
+
+## Exit codes
+
+| Code | Meaning |
+|---|---|
+| 0 | The check ran, and nothing blocks |
+| 1 | The check ran, and it found a defect of the table above |
+| 2 | The check did not run: a wrong flag, a target that does not exist, or a ref that git does not know |
+
+`questions:check` gives the highest code of its checks. For a check that fails, it prints
+the output with no Warning line. `questions:lint` prints the Warnings.
+
+## What `questions:check` does not run
+
+`short-form-stats.mjs`, `question-friction.mjs`, `answer-length-stats.mjs`,
+`option-parallelism.mjs` and `stem-stats.mjs` flag old questions in most banks, so a whole check
+would always fail. An author runs them on one file, as [the workflow](workflow.md) says. The rules
+QQ008, QQ015 and QQ016 measure the length of a key, the sentences and the word budgets in each run.
+
+`npm run build` in `domain/` runs a smaller set on what changed: `domain/scripts/check-changes.mjs`.
+It runs the rules on the changed questions, the skill check for a changed question skill, and the
+tests and the measure of the rules for a changed rule. QUIZ-1240.
+
+The build prints each new or changed question with no learning objective, no rationale or no approved
+explanation (QQ027, QQ028 and QQ031), and it does not fail on them. `questions:check -- --changed` does fail.

@@ -1,0 +1,21 @@
+{
+  "bank": "senior-90-loop",
+  "file": "draft-1.ts",
+  "rubricVersion": "rubric-1",
+  "promptVersion": "reviewer-brief-7",
+  "verdicts": [
+    {
+      "position": 1,
+      "questionKey": "OJWbrPK/VrZ/",
+      "score": 93,
+      "verdict": "keep",
+      "why": "The score is 93 of 100, and that gives keep. The blind reviewer said reword.",
+      "critical": [],
+      "improvements": [
+        "Distractor quality: major: answers: B (\"It stays the same, because the policy keeps its parameters\") and C (\"It stays the same until the number of requests increases\") ignore the different mix that the setup describes, and so leave the problem unsolved in a way that a player with some knowledge sees at once. Only D is a wrong answer that such a player can pick.",
+        "Resistance to guesses: minor: setup: \"Fixed parameters\", \"works well on your benchmark workload\" and \"different mix\" let a careful reader without software experience choose \"It can drop, and stay low while the workload is different\"."
+      ],
+      "notReviewed": []
+    }
+  ]
+}

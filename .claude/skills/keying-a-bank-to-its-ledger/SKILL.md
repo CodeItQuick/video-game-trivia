@@ -105,6 +105,8 @@ is longer" has no meaning and `research-backed-questions` owns the evidence.
 
 Check with
 `node .claude/skills/keying-a-bank-to-its-ledger/scripts/validate-citation-wiring.mjs`.
+The npm command is `npm run questions:validate-evidence -- docs/research/practice/<area>.md`. It runs this
+script, `validate-ledger.mjs` and the check of the citations.
 
 - **The area is added to `ENABLED_AREAS` in `domain/scripts/generate-citations.mjs` on
   the first tier commit.** This is the one that fails silently and the reason for

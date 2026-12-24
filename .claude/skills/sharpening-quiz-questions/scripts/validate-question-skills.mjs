@@ -1,7 +1,7 @@
 // Checks the files of the question skills. QUIZ-1194.
 //
 //   node .claude/skills/sharpening-quiz-questions/scripts/validate-question-skills.mjs
-//   node .claude/skills/sharpening-quiz-questions/scripts/validate-question-skills.mjs --root <repo>
+//   node .claude/skills/sharpening-quiz-questions/scripts/validate-question-skills.mjs [skill folder ...] [--root <repo>] [--json]
 //
 // Exits 1 when a skill has a problem. Each problem line names the file.
 //
@@ -14,8 +14,9 @@
 // not in the skill has no instructions, so an author guesses. QUIZ-1235.
 
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
-import { dirname, join, resolve } from 'node:path';
+import { basename, dirname, join, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import { parseArgs } from 'node:util';
 
 export const QUESTION_SKILLS = [
     'sharpening-quiz-questions',
@@ -223,18 +224,31 @@ export function checkSkill(root, name) {
 }
 
 function main(argv) {
-    const rootFlag = argv.indexOf('--root');
-    if (rootFlag !== -1 && !argv[rootFlag + 1]) {
-        console.error('--root needs the path of a repository after it');
-        return 1;
-    }
+    if (argv.at(-1) === '--root') throw new Error('--root needs the path of a repository after it');
+    const { values, positionals } = parseArgs({ args: argv.slice(2), allowPositionals: true, options: { root: { type: 'string' }, json: { type: 'boolean' } } });
     const here = dirname(fileURLToPath(import.meta.url));
-    const root = rootFlag === -1 ? resolve(here, '..', '..', '..', '..') : resolve(argv[rootFlag + 1]);
+    const root = resolve(values.root ?? resolve(here, '..', '..', '..', '..'));
 
-    const problems = [...QUESTION_SKILLS.flatMap(name => checkSkill(root, name)), ...assessmentTypeProblems(root)];
+    // A target is the folder of a skill or its SKILL.md.
+    const given = positionals.map(target => resolve(target)).map(target => basename(target.endsWith('SKILL.md') ? dirname(target) : target));
+    const unknown = given.filter(name => !QUESTION_SKILLS.includes(name));
+    if (unknown.length > 0) throw new Error(`not a question skill: ${unknown.join(', ')}. The question skills are ${QUESTION_SKILLS.join(', ')}`);
+    const skills = given.length > 0 ? [...new Set(given)] : QUESTION_SKILLS;
+    const problems = [...skills.flatMap(name => checkSkill(root, name)), ...assessmentTypeProblems(root)];
+    if (values.json) {
+        console.log(JSON.stringify({ skills, problems }, undefined, 2));
+        return problems.length ? 1 : 0;
+    }
     for (const problem of problems) console.log(problem);
-    console.log(`\n${QUESTION_SKILLS.length} question skills checked, ${problems.length} problem(s)`);
+    console.log(`\n${skills.length} question skills checked, ${problems.length} problem(s)`);
     return problems.length ? 1 : 0;
 }
 
-if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) process.exit(main(process.argv));
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+    try {
+        process.exitCode = main(process.argv);
+    } catch (error) {
+        console.error(error.message);
+        process.exitCode = 1;
+    }
+}

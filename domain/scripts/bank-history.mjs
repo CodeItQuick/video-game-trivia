@@ -1,9 +1,10 @@
 // The questions of a bank at an older commit, for each command with `--since`.
 // Plain Node and ts-node both load it, as they load read-bank.mjs. QUIZ-1215.
 import { execFileSync } from 'node:child_process';
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import path from 'node:path';
-import { readBankText } from './read-bank.mjs';
+import process from 'node:process';
+import { BANKS_FOLDER, readBankText } from './read-bank.mjs';
 
 function git(root, gitArguments) {
     // The developer runs this check, with the git of the developer.
@@ -24,6 +25,60 @@ export function mergeBase(root, gitReference) {
     } catch (error) {
         throw new Error(`--since needs a git ref that shares history with HEAD, and '${gitReference}' is not one`, { cause: error });
     }
+}
+
+/**
+The ref that a branch is compared with, when a command gets none. A pull request build in CI
+has no `main`, so it names the ref in QUESTIONS_BASE.
+*/
+export function defaultReference(root) {
+    if (process.env.QUESTIONS_BASE) {return process.env.QUESTIONS_BASE;}
+    const known = ['origin/main', 'main'].find(one => {
+        try {
+            return git(root, ['rev-parse', '--verify', one]);
+        } catch {
+            return false;
+        }
+    });
+    if (!known) {throw new Error('git knows no origin/main and no main, so nothing shows what changed. Run `git fetch origin main`, or name a ref in QUESTIONS_BASE');}
+    return known;
+}
+
+/**
+Each file that differs from a commit, and each new file that git does not ignore.
+*/
+export function changedFiles(root, commit) {
+    const lists = [['diff', '--name-only', '--no-renames', '-z', commit], ['ls-files', '--others', '--exclude-standard', '-z']];
+    return [...new Set(lists.flatMap(one => git(root, one).split('\0')).filter(Boolean))];
+}
+
+/**
+Each bank folder that exists and holds a changed file.
+*/
+export function changedBankFolders(root, commit) {
+    const folders = changedFiles(root, commit)
+        .filter(file => file.startsWith(`${BANKS_FOLDER}/`) && file.endsWith('.ts'))
+        .map(file => path.posix.dirname(file))
+        .filter(folder => folder.endsWith('-questions'));
+    return [...new Set(folders)].map(folder => path.join(root, folder)).filter(folder => existsSync(folder));
+}
+
+/**
+The questions that are new or changed since the branch left a ref. A change to any field counts.
+A question of a file that the branch deleted or renamed did not change when another file holds it now.
+*/
+export function changedQuestions(root, gitReference, questions) {
+    const commit = mergeBase(root, gitReference);
+    const byFile = Map.groupBy(questions, one => one.file);
+    const moved = changedFiles(root, commit)
+        .filter(file => /^domain\/src\/[^/]+-questions\/[^/]+\.ts$/.test(file) && !existsSync(path.join(root, file)))
+        .flatMap(file => readBankText(git(root, ['show', `${commit}:${file}`])).questions);
+    const changed = [...byFile].flatMap(([file, now]) => {
+        const base = questionsAt(root, commit, path.resolve(file), now.map(one => one.raw));
+        const baseTexts = new Set([...base, ...moved].map(raw => JSON.stringify(raw)));
+        return now.filter(one => !baseTexts.has(JSON.stringify(one.raw)));
+    });
+    return new Set(changed);
 }
 
 /**
