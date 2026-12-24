@@ -2858,7 +2858,12 @@ part of the app takes feedback on a question today.
 confusion.
 
 ### QUIZ-1243 · Let a player report a confusing question
-**Type:** Feature | **Priority:** P1
+**Type:** Feature | **Priority:** P1 | **Status:** ✅ Done
+**Shipped:** 2026-12-24. `QuestionReport.vue` is under each answered question of a quiz and in the
+review of a finished quiz, with the eleven categories below. The report form of QUIZ-1178 grew into it.
+Migration 020 adds the topic to `question_report`, and `list:reports` puts a question with reported
+defects before one that players call clear. A second report for one question replaces the first.
+`interface-review` found two defects, and both are fixed. `e2e/feedback.spec.ts` covers a saved report.
 **Depends on:** QUIZ-1170
 **Discovered by:** the user's specification on 2026-12-21, section E100.1.
 
@@ -2889,7 +2894,12 @@ of the player.
 ---
 
 ### QUIZ-1244 · Store the answer order and the active time of each answer
-**Type:** Feature | **Priority:** P2
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
+**Shipped:** 2026-12-24. Migration 021 adds `answer_order` and `active_ms` to `answer_event`, and the
+table `question_display`. A question that was displayed and has no answer row is abandoned, so no measure
+counts it as wrong. `frontend/src/active-time.ts` stops the clock in a hidden tab, and `firstTries` in
+`domain/src/answer-history.ts` tells a first try from a repeat. No test ran the SQL against a Postgres
+database, because none was available.
 **Depends on:** QUIZ-1170
 **Discovered by:** the user's specification on 2026-12-21, section E100.2.
 `answer_event` already holds the chosen answer, the result, the source and the
@@ -3026,7 +3036,17 @@ question changes.
 ---
 
 ### QUIZ-1249 · Rank the questions by how much they need a fix
-**Type:** Feature | **Priority:** P1
+**Type:** Feature | **Priority:** P1 | **Status:** ✅ Done
+**Shipped:** 2026-12-24. `node domain/scripts/rank-questions.mjs` ranks the 112 bank files, and for one
+file it lists each question with its reasons. `docs/question-quality/commands.md` gives the levels and the
+order. `npm run question:usage` in `server/` writes the displays and the reports for `--usage`. The first
+ranking has neither, because the counts are in the database.
+
+**The pilot is `domain/src/llm-fundamentals-questions/junior.ts`.** It is first in the ranking. A first role
+test starts at the junior tier of the AI-Assisted Developer track, and of its twelve junior files this one
+has the most defects: 38 of 100 questions. Its bank also has the worst leakage of all 28: the answer
+with the most qualifiers is the key in 71.9% of the choices. No question has a confirmed factual or critical
+defect now. That proves little, because only 54 of 11,345 questions have a blind review.
 **Depends on:** QUIZ-1248
 **Discovered by:** the user's specification on 2026-12-21, section E103.2.
 
@@ -3203,13 +3223,13 @@ nobody looked up a fact. QUIZ-1278 changes only explanations, so these stay.
 | QUIZ-1240 | Fail the domain build on a blocking defect in a changed question | E102 Question Generation Pipeline and CI Integration | P1 | Yes |
 | QUIZ-1241 | Tie a review approval to the content that was reviewed | E102 Question Generation Pipeline and CI Integration | P1 | Yes |
 | QUIZ-1242 | Print one quality report for all banks | E102 Question Generation Pipeline and CI Integration | P2 | Yes |
-| QUIZ-1243 | Let a player report a confusing question | E100 Learner Feedback and Question Analytics | P1 | No |
-| QUIZ-1244 | Store the answer order and the active time of each answer | E100 Learner Feedback and Question Analytics | P2 | No |
+| QUIZ-1243 | Let a player report a confusing question | E100 Learner Feedback and Question Analytics | P1 | Yes |
+| QUIZ-1244 | Store the answer order and the active time of each answer | E100 Learner Feedback and Question Analytics | P2 | Yes |
 | QUIZ-1245 | Calculate the metrics of a question from the history | E100 Learner Feedback and Question Analytics | P2 | No |
 | QUIZ-1246 | Flag a question that the data says is defective | E100 Learner Feedback and Question Analytics | P2 | No |
 | QUIZ-1247 | Print the questions that most need a review | E100 Learner Feedback and Question Analytics | P2 | No |
 | QUIZ-1248 | Measure every bank, and change none | E103 Existing Question Bank Remediation | P1 | Yes |
-| QUIZ-1249 | Rank the questions by how much they need a fix | E103 Existing Question Bank Remediation | P1 | No |
+| QUIZ-1249 | Rank the questions by how much they need a fix | E103 Existing Question Bank Remediation | P1 | Yes |
 | QUIZ-1250 | Fix one bank as the pilot, and file the other banks from its cost | E103 Existing Question Bank Remediation | P1 | No |
 | QUIZ-1254 | The friction gate reads a setup on two lines as no setup | E90 Improve Question Readability and Natural Language | P2 | Yes |
 | QUIZ-1255 | The skill check passes frontmatter that a YAML parser rejects | E89 Question Authoring Skill Maintenance | P2 | Yes |
