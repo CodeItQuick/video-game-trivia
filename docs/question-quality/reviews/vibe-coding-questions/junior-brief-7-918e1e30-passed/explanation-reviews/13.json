@@ -1,0 +1,15 @@
+{
+  "explanationKey": "AIuOUPxscc8r",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "e",
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"An exercise with the names of parts and functions addresses that difference\" supports the marked answer, and the vocabulary finding points the same way.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "\"the wishes, the model and the length of the requests are the same\" matches the setup, and \"smaller steps\", \"a fixed form\" and \"The code\" match the three displayed wrong answers. No letter or position is used.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It eliminates what is equal, then concludes \"The difference is in how the two people express a wish\", and links this to a lack of vocabulary in people who cannot program.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A player who picked the role, task and format reads \"Your requests worked without smaller steps and without a fixed form\", so a form is not what the florist lacks.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "\"The studies measured the barrier, and they did not measure this exercise\" separates the finding from the advice. The barrier is described as in the evidence.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It gives \"67 non-programmers\", \"10 low-code customers\", the year 2024 and \"in chat tools\", which cover the limits in the boundary that matter to the player.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "A player learns to teach a non-programmer the names of app parts and functions when the wording of the request is the cause of wrong results.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The same wishes, the short sentences, the florist who cannot program and the correct results of the helper are all in the setup. The missing vocabulary is subject knowledge.", "suggestedFix": "" }
+  ]
+}

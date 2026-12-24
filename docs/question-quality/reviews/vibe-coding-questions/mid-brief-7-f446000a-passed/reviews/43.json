@@ -1,0 +1,120 @@
+{
+  "questionKey": "Ueec2r1YSNqg",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "Four teams got liked, AI-generated screens in days, but their apps, which had to use the customer and order systems of the company, took months to reach production. Which feature of our planned app gives the strongest reason to think that it will ship faster than theirs?",
+  "inferredObjective": "The player can find the bottleneck between a vibe-coded prototype and production: integration with existing company systems, not screen generation or user approval. The player then uses it to predict the delivery time of a new app.",
+  "givenInformation": [
+    "Four product teams each vibe coded an app.",
+    "The AI tool generated all screens in a few days in each team.",
+    "Users liked the screens.",
+    "Each app had to use the customer and order systems of the company.",
+    "Each app needed months to reach production.",
+    "Our team now plans its own vibe-coded app."
+  ],
+  "explanationOnly": [],
+  "selectedAnswer": "D",
+  "selectedReason": "The screens took only days and users already liked them, so neither explains the months. The remaining stated work is the connection to the customer and order systems, which brings access rights, data mapping, security review and tests against live systems. An app without those connections removes that work.",
+  "confidence": 0.95,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    {
+      "text": "The integration with the company systems used a large part of the months before production.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": "The setup names integration as the only other work, and a person who ships internal apps knows that it is slow."
+    },
+    {
+      "text": "The new app is still useful without the other systems of the company.",
+      "kind": "stated",
+      "changesAnswer": false,
+      "resolvedBy": "Answer D says that the app works without them."
+    },
+    {
+      "text": "The other production work, such as security review and deployment, is about equal for our app and the four apps.",
+      "kind": "prior-knowledge",
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The question asks which property reduces the total scope of the app, so fewer screens means less work.",
+      "answer": "A",
+      "removedByText": true,
+      "resolvedBy": "The setup says that all screens took only a few days, so fewer screens can save days and not months."
+    },
+    {
+      "reading": "The months went to rework after users saw the app, so early approval saves the time.",
+      "answer": "C",
+      "removedByText": true,
+      "resolvedBy": "The setup says that users liked the screens."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "A smaller app has less to test, review and secure, and scope is a common driver of delivery time.",
+      "assumptions": ["The number of screens drives the work after generation."],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The tool made all screens in a few days, so the screen count did not cause the months. An app with few screens can still need the same slow connections.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "A stronger model writes better code, which needs less repair before production.",
+      "assumptions": ["The quality or the speed of the generated screens was the constraint."],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The answer limits the model to the screens, and the screens were already fast and liked.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "Approval before the build removes late changes of requirements, which often delay a release.",
+      "assumptions": ["User rejection or rework caused the delay of the four teams."],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The four teams also had screens that users liked early, and they still needed months. The approved prototype gives no advantage over them.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "The one shared slow element that the setup names is the use of the customer and order systems. Without it, the access requests, data contracts and integration tests disappear.",
+      "assumptions": ["Integration took a large part of the months."],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It is the only property that removes work which the setup does not show as already fast or already successful.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [
+    {
+      "word": "best reason",
+      "decidedBy": "Which property removes the most of the time that the four teams spent between finished screens and production.",
+      "isStated": true,
+      "changesAnswer": false,
+      "resolvedBy": ""
+    },
+    {
+      "word": "shorter",
+      "decidedBy": "The time to production compared with the months of the four teams.",
+      "isStated": true,
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "setup",
+      "category": "guess-resistance",
+      "severity": "minor",
+      "explanation": "The sentence 'Each app also had to use the customer and order systems of the company' is the only stated work apart from the screens, and answer D repeats its words with 'the other systems of the company'. A careful reader without software knowledge can match the two and find the answer.",
+      "recommendation": "Describe the systems in answer D with words that the setup does not use, for example 'It keeps all of its data in its own database'."
+    }
+  ],
+  "verdict": "keep"
+}

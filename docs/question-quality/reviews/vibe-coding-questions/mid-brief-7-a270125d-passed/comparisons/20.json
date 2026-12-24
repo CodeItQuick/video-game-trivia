@@ -1,0 +1,13 @@
+{
+  "questionKey": "xXwMRbSo8lfv",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "Both objectives ask the player to separate the effect of a new evaluator from the effect of changed apps, with a check that changes only the evaluator. The question asks for exactly that check. The answers are actions that a team can take, so practical-application fits. Evidence-interpretation also fits, because two changes occur at one time, but the written type is one of the two.",
+  "flags": [
+    {
+      "kind": "no-knowledge",
+      "explanation": "The blind reviewer marked the question as answerable without knowledge. The setup names both changes, \"you replaced the evaluator with a new one, and your team also improved its prompts\", and the question names the one to isolate. The general rule to change one thing at a time then gives \"The new evaluator marks the apps of last month\", without experience of evaluators.",
+      "suggestedFix": "Do not name the evaluator as the suspect in the question. Ask which check shows if the apps really improved, so that the player must first see that the new evaluator can cause a part of the rise."
+    }
+  ]
+}

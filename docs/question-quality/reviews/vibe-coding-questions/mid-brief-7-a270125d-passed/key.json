@@ -1,0 +1,177 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "mid.ts",
+  "seed": "1798137583570",
+  "questions": [
+    {
+      "position": 6,
+      "questionKey": "CazDfiTiGhIm",
+      "slots": {
+        "A": "a",
+        "B": "e",
+        "C": "c",
+        "D": "b"
+      },
+      "correct": "C",
+      "tags": [
+        "Prototype to Production",
+        "Long-Run Checks"
+      ],
+      "intent": {
+        "learningObjective": "Distinguish memory growth that continues from the normal growth of a cache with a size limit.",
+        "assessmentType": "conceptual-understanding",
+        "intendedAudience": "a developer with some experience of AI tools",
+        "requiredKnowledge": [
+          "what a cache is",
+          "what a restart does to the memory of a service"
+        ],
+        "essentialContext": [
+          "the traffic is constant for two days",
+          "the cache is in the memory of the service",
+          "the cache has a small size limit"
+        ],
+        "misconceptionTested": "memory growth in a service that passes its functional tests is only a normal start effect",
+        "evidenceClaimIds": [
+          "vibe_coding-79"
+        ],
+        "distractors": [
+          {
+            "optionId": "a",
+            "misconception": "Under constant traffic, a healthy service never uses more memory.",
+            "whyPlausible": "Constant traffic needs about the same work in each minute, so constant memory seems normal.",
+            "whyIncorrect": "A cache also grows under constant traffic until it reaches its limit.",
+            "isInvented": true
+          },
+          {
+            "optionId": "b",
+            "misconception": "The memory use after the functional tests is the normal level for a service under load.",
+            "whyPlausible": "The tests passed, so their memory use looks like a good baseline.",
+            "whyIncorrect": "Two days of traffic put more replies into the cache than a short test run, so the cache explains this too.",
+            "isInvented": true
+          },
+          {
+            "optionId": "e",
+            "misconception": "Memory that a restart frees is proof of a fault in the service.",
+            "whyPlausible": "A restart is a well-known temporary remedy for a memory leak.",
+            "whyIncorrect": "A restart empties a cache in memory too, so the observation fits both causes.",
+            "isInvented": true
+          }
+        ]
+      }
+    },
+    {
+      "position": 11,
+      "questionKey": "xCGiWcKGjNdY",
+      "slots": {
+        "A": "b",
+        "B": "a",
+        "C": "c",
+        "D": "e"
+      },
+      "correct": "C",
+      "tags": [
+        "Builders & Skills",
+        "Code Versus Description"
+      ],
+      "intent": {
+        "learningObjective": "Interpret what correct handwritten code shows about a detail that is missing from a prompt of the same student.",
+        "assessmentType": "evidence-interpretation",
+        "intendedAudience": "a developer with some experience of AI tools",
+        "requiredKnowledge": [
+          "why the average of an empty list needs its own rule",
+          "what a test of a function shows"
+        ],
+        "essentialContext": [
+          "the same students wrote the code and the prompts",
+          "the handwritten functions pass all tests",
+          "the AI versions crash with an empty list",
+          "the prompts do not mention an empty list"
+        ],
+        "misconceptionTested": "a student who leaves a case out of a prompt does not know about the case",
+        "evidenceClaimIds": [
+          "vibe_coding-87"
+        ],
+        "distractors": [
+          {
+            "optionId": "a",
+            "misconception": "A student who handles a case in code also notices when a description lacks it.",
+            "whyPlausible": "The student wrote the rule for the empty list a short time before.",
+            "whyIncorrect": "The code shows that the student knew the case, and not that the student compared the prompt with it.",
+            "isInvented": true
+          },
+          {
+            "optionId": "b",
+            "misconception": "A student who writes a rule by hand also expects to state it to a model.",
+            "whyPlausible": "The student saw that the rule was necessary in the code.",
+            "whyIncorrect": "A student can know the rule and still trust the model to add it, so the code does not exclude this.",
+            "isInvented": true
+          },
+          {
+            "optionId": "e",
+            "misconception": "Whoever can write a rule in code can also state it in words.",
+            "whyPlausible": "Code looks more difficult than a sentence about the same rule.",
+            "whyIncorrect": "Beginners struggle to describe programs that they can write, so the code does not exclude this.",
+            "isInvented": true
+          }
+        ]
+      }
+    },
+    {
+      "position": 20,
+      "questionKey": "xXwMRbSo8lfv",
+      "slots": {
+        "A": "c",
+        "B": "a",
+        "C": "b",
+        "D": "e"
+      },
+      "correct": "A",
+      "tags": [
+        "Checking Unread Code",
+        "Evaluator Change"
+      ],
+      "intent": {
+        "learningObjective": "Choose the check that separates a change of evaluator from a change in the generated apps.",
+        "assessmentType": "practical-application",
+        "intendedAudience": "a developer with some experience of AI tools",
+        "requiredKnowledge": [
+          "what a test step is",
+          "why a comparison changes only one thing"
+        ],
+        "essentialContext": [
+          "the old evaluator marked the apps of last month",
+          "the new evaluator marked the apps of this month",
+          "the prompts changed in the same month",
+          "the test steps stayed the same"
+        ],
+        "misconceptionTested": "a check of the new marks by people shows how much a new evaluator changed the score",
+        "evidenceClaimIds": [
+          "vibe_coding-36"
+        ],
+        "distractors": [
+          {
+            "optionId": "a",
+            "misconception": "If people check the new marks, they see how much the new evaluator added to the score.",
+            "whyPlausible": "Marks by people do show if the new evaluator is too generous.",
+            "whyIncorrect": "The old evaluator can have the same error, so this check alone does not explain the rise.",
+            "isInvented": true
+          },
+          {
+            "optionId": "b",
+            "misconception": "A correct score for last month is enough to explain the rise.",
+            "whyPlausible": "If the old score was too low, a part of the rise is not real.",
+            "whyIncorrect": "This check tests the old evaluator and says nothing about how the new one marks.",
+            "isInvented": true
+          },
+          {
+            "optionId": "e",
+            "misconception": "An evaluator that repeats its marks did not cause the rise.",
+            "whyPlausible": "AI agents can give different marks in two runs, so a second run looks like a useful check.",
+            "whyIncorrect": "An evaluator can repeat its marks exactly and still be more generous than the old one.",
+            "isInvented": true
+          }
+        ]
+      }
+    }
+  ]
+}

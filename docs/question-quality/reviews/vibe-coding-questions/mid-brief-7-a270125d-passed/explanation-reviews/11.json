@@ -1,0 +1,15 @@
+{
+  "explanationKey": "eKsIqu4lu+Q0",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "a",
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "The sentence \"so the students knew this case when they wrote the code\" contradicts the claim that the students did not know the case, which is the explanation that the question asks for. No sentence supports a different answer.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The explanation discusses the average, the empty list, the handwritten functions and the same tests, and the setup shows all of them. \"Noticed, expected or could say\" matches the three other displayed answers, and no answer has a letter or a position. The two studies are support and are not presented as a part of the scenario.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It gives a chain of reasons: an average divides by the length, so an empty list needs its own rule, and the handwritten functions pass the tests that contain this case. The students therefore knew the case.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A player can think that students who handled the case by hand must also notice its absence in the prompt. The explanation answers this: \"code by hand shows nothing about what a student noticed, expected or could say in the prompt\", so that explanation stays possible.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The findings have their own sentences, \"In a 2024 study\" and \"In a 2026 course\", and they agree with the evidence. \"Research on beginners fits this case\" does not claim that the studies prove the cause here, and \"Our advice from this\" marks the author's conclusion.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It gives the years, the group sizes and the population: \"Both studies describe programming students, and not people who never wrote code\". The names of the models and the count of 48 problems are absent, but they do not change the answer or the advice to list special cases.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "The last sentence gives an action for work: \"before you send a prompt, list the special cases that you handle when you write the code by hand\".", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup already says that the handwritten functions pass all the tests, that an empty list makes AI versions fail the same tests, and that the prompts do not mention an empty list. The division by the length is knowledge of the subject and not a new fact of the scenario.", "suggestedFix": "" }
+  ]
+}

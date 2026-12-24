@@ -1,0 +1,45 @@
+{
+  "questionKey": "TDiAHGxm2WDM",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "You made an app only through requests to an AI. The new owner wants to know which details were your wish and which were the AI's choice. Which record holds every request that you made?",
+  "inferredObjective": "The player knows that the full prompt history is the record of intent in a vibe coded project, and that code, diffs and generated descriptions mix intent with the choices of the AI.",
+  "givenInformation": [
+    "You built a room booking app with requests to an AI and wrote no code.",
+    "A colleague takes over the app.",
+    "The colleague asks about many small details if you wanted them or if the AI chose them.",
+    "The question asks for the record of all that you asked for."
+  ],
+  "explanationOnly": [
+    "The app is for room bookings."
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "Your requests are the prompts, and only the complete series contains all of them. A detail that is absent from the prompts is a choice of the AI.",
+  "confidence": 0.97,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "All requests to the AI went through prompts, because you wrote no code yourself.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "You made later requests after the first prompt.", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" },
+    { "text": "Code changes contain the choices of the AI without a mark that separates them from your wishes.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" }
+  ],
+  "otherReadings": [],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The series of prompts is literally what you asked for, from start to end, so the colleague can look up each detail.", "assumptions": ["The prompts were kept."], "contradictsScenario": false, "standing": "defensible", "reason": "It is complete and contains only your side of the work, which is what the question asks for.", "resolvedBy": "" },
+    { "answer": "B", "argument": "A readable description covers each current detail of the app, and a new owner can start with it at once.", "assumptions": ["The AI can tell from the code which details you requested."], "contradictsScenario": false, "standing": "wrong", "reason": "The code does not say who chose a detail, so the description cannot say it either.", "resolvedBy": "" },
+    { "answer": "C", "argument": "The first prompt states the original goal, and many of the main wishes are in it.", "assumptions": ["No later prompt added or changed a wish."], "contradictsScenario": false, "standing": "edge-case", "reason": "It is complete only if you built the app with one prompt. The setup speaks of \"requests\", and the question asks for all of them.", "resolvedBy": "" },
+    { "answer": "D", "argument": "The version history is complete, has an order, and shows when each detail came into the app.", "assumptions": ["Each change matches a request."], "contradictsScenario": false, "standing": "wrong", "reason": "The AI wrote all the changes, so requested details and the AI's own choices look the same in them.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "question",
+      "category": "guess-resistance",
+      "severity": "minor",
+      "explanation": "\"all that you asked the AI for\" is almost a definition of the complete set of prompts. \"asked\" points to the two prompt answers, and \"all\" removes the answer with only the first prompt. The player does not need to work out why code changes fail to show intent.",
+      "recommendation": "Ask for the record that answers the colleague's question about who chose a detail, and remove the words \"all that you asked the AI for\"."
+    }
+  ],
+  "verdict": "keep"
+}

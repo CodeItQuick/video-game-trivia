@@ -1,0 +1,40 @@
+{
+  "questionKey": "xXwMRbSo8lfv",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A pass rate rose after two changes at the same time: a new AI judge and better prompts for the apps. Which extra measurement isolates the part of the rise that the new judge causes?",
+  "inferredObjective": "The player can separate two confounded changes: hold the apps constant and change only the evaluator.",
+  "givenInformation": [
+    "An AI agent marks each test step of the generated web apps as \"works\" or \"fails\".",
+    "This month the evaluator was replaced.",
+    "This month the team also improved its prompts for the apps.",
+    "The test steps stayed the same.",
+    "The share of \"works\" rose from 70 to 85 percent."
+  ],
+  "explanationOnly": [],
+  "selectedAnswer": "A",
+  "selectedReason": "The old evaluator gave the apps of last month 70 percent. When the new evaluator marks those same apps, only the evaluator differs, so the distance from 70 is its share of the rise.",
+  "confidence": 0.95,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "The 70 percent is the result of the old evaluator on the apps of last month.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The apps of last month are still available to run.", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" },
+    { "text": "The effect of the evaluator on the old apps is close to its effect on the new apps.", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The question asks how correct the marks of the new evaluator are, so a human standard is necessary.", "answer": "B", "removedByText": true, "resolvedBy": "The question asks how much of the rise comes from the new evaluator, not how accurate it is." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The apps and the steps are fixed, and only the judge changes. The new score against 70 percent is the direct effect of the judge.", "assumptions": ["The old apps can still run"], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only check that changes the evaluator alone and has a known score of the old evaluator for comparison.", "resolvedBy": "" },
+    { "answer": "B", "argument": "Human marks are the reference. If people give fewer than 85 percent, the new evaluator is too generous, and that surplus explains part of the rise.", "assumptions": ["The old evaluator agreed with people"], "contradictsScenario": false, "standing": "wrong", "reason": "It gives the error of the new evaluator only. The old evaluator can have an error of its own, so the change between the two stays unknown.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Human marks on the old apps show if 70 percent was too low, and a strict old evaluator then explains the rise.", "assumptions": ["The new evaluator agrees with people"], "contradictsScenario": false, "standing": "wrong", "reason": "It measures the old evaluator against people and says nothing about the new one.", "resolvedBy": "" },
+    { "answer": "D", "argument": "An AI evaluator is not deterministic, so a second run shows how much of 85 percent is chance.", "assumptions": ["Random variation is the effect of interest"], "contradictsScenario": false, "standing": "wrong", "reason": "A repeat shows the stability of the new evaluator. It has no comparison with the old evaluator.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [
+    { "word": "how much", "decidedBy": "The difference in the share of \"works\" that the change of evaluator alone causes", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [],
+  "verdict": "keep"
+}

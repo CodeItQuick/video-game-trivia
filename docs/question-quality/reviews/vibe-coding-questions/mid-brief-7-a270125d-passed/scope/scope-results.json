@@ -1,0 +1,53 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "mid.ts",
+  "promptVersion": "evidence-scope-brief-2",
+  "withoutClaim": [],
+  "results": [
+    {
+      "position": 6,
+      "questionKey": "CazDfiTiGhIm",
+      "claimIds": [
+        "vibe_coding-79"
+      ],
+      "design": {
+        "kind": "experimental",
+        "basis": "\"degrade under sustained load: in 48- to 50-hour runs\" across \"application and environment combinations\". The researchers set the load, the applications and the environments."
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 11,
+      "questionKey": "xCGiWcKGjNdY",
+      "claimIds": [
+        "vibe_coding-87"
+      ],
+      "design": {
+        "kind": "mixed",
+        "basis": "\"A 2024 controlled study with a code model of 2023 on 48 problems, and a 2026 course with GPT-4o mini\". The first is a controlled study, and the second reports the failures of students in a course."
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    },
+    {
+      "position": 20,
+      "questionKey": "xXwMRbSo8lfv",
+      "claimIds": [
+        "vibe_coding-36"
+      ],
+      "design": {
+        "kind": "benchmark",
+        "basis": "\"Two 2026 end-to-end web application benchmarks with frontier models\""
+      },
+      "passes": true,
+      "flags": [],
+      "overstated": [],
+      "notes": []
+    }
+  ]
+}

@@ -1,0 +1,144 @@
+{
+  "questionKey": "QP3/DyjEvboe",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A prompt-built order system works for one company. The team must make it ready for 40 companies that share one database, and connect it to an accounting system. Which measure, taken each week, shows best how much of the way to production is done?",
+  "inferredObjective": "The player can pick a progress measure that follows the new production risks (tenant isolation and correct data exchange with another system) and not a measure of output, review activity or test execution.",
+  "givenInformation": [
+    "An AI tool built the order system from prompts that describe its screens.",
+    "One company uses the system without problems.",
+    "The system must now serve 40 companies on one database.",
+    "The system gets a connection to an accounting system.",
+    "The AI tool still writes the code.",
+    "Each change does what its prompt asks."
+  ],
+  "explanationOnly": [],
+  "selectedAnswer": "D",
+  "selectedReason": "The two things that change between the present use and production are the shared database for 40 companies and the accounting connection. A number that counts verified rules for data separation and data transfer measures exactly that remaining gap. Approvals, finished features and executed lines can all be high while one company still sees the orders of another.",
+  "confidence": 0.93,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    {
+      "text": "The prompts describe screens and features, so a change that does what its prompt asks can still omit tenant isolation and safe transfer to accounting.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The team wrote a reasonably complete list of the separation and transfer rules, so that the share has a meaningful total.",
+      "kind": "prior-knowledge",
+      "changesAnswer": false,
+      "resolvedBy": ""
+    },
+    {
+      "text": "A line that a test runs is not proof that the test asserts the correct behavior between companies.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The main work that remains is the move to 40 companies and the accounting connection.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "Closeness to production means general engineering quality of all the generated code, so the broadest quality measure is the best one.",
+      "answer": "C",
+      "removedByText": true,
+      "resolvedBy": "The setup names the two specific changes that production brings: 40 companies on one database and the accounting connection."
+    },
+    {
+      "reading": "Closeness to production means how much of the planned scope is built.",
+      "answer": "B",
+      "removedByText": true,
+      "resolvedBy": "The setup says that the system already works for one company and that each change does what its prompt asks, so feature output is not the gap."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "A person who reads generated code can notice a query without a company filter or an unsafe call to accounting. A rising approval share shows that less unexamined code goes to production.",
+      "assumptions": [
+        "Reviewers know the separation and transfer rules and look for them in each change."
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "The number counts a review activity, not a verified property. It can reach 100 percent while required isolation work does not exist yet, because a reviewer approves the changes that were made and not the ones that are absent.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "A release has a planned scope, and the completed part of that scope is the usual way to report how far a team is from the release.",
+      "assumptions": [
+        "The plan of user features also contains the isolation and integration work."
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The setup says that the visible functions already work and that changes do what their prompts ask. User features do not include separation between companies, so the number rises and the actual gap stays.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "Automated tests repeat each week and cover the entire code base. Code that no test runs is an unknown risk, so a growing share gives a broad signal of readiness.",
+      "assumptions": [
+        "The tests assert behavior with more than one company and with the accounting system, and do not only execute lines."
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Line coverage shows execution and not correctness. Tests with the data of one company can run a query that has no company filter and pass, so high coverage can hide the exact failure that 40 companies bring.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "The production system differs from the present one in two ways, the shared database and the accounting connection. This number counts the verified requirements of these two parts, so it moves only when the real gap becomes smaller.",
+      "assumptions": [
+        "The rules are written down and the checks exercise them properly."
+      ],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It is the only one of the four that measures a verified result for the risks that the setup adds. The other three measure output, activity or execution.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [
+    {
+      "word": "tells you most",
+      "decidedBy": "How directly the number follows the remaining gap between the present system and the production system that the setup describes.",
+      "isStated": true,
+      "changesAnswer": false,
+      "resolvedBy": ""
+    },
+    {
+      "word": "how close",
+      "decidedBy": "The distance to a system that serves 40 companies on one database with a connection to accounting.",
+      "isStated": true,
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "secondReadWords": [
+    "that the automated tests of the team run",
+    "data separation and transfer rules"
+  ],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "answer C",
+      "category": "comprehension",
+      "severity": "major",
+      "explanation": "The phrase \"code lines that the automated tests of the team run\" ends with \"team run\", which first reads as a noun or as the action of the team. The reader must go back to see that the tests run the lines, and that the answer means line coverage.",
+      "recommendation": "Put the verb next to its subject, for example \"code lines that automated tests run\", or use the passive \"code lines executed by automated tests\"."
+    },
+    {
+      "part": "answer D",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "The phrase \"data separation and transfer rules\" packs two different topics into one noun chain. It does not say that the separation is between companies or that the transfer goes to the accounting system, so the reader must work out both from the setup.",
+      "recommendation": "Say what the rules cover in plain words, for example \"rules for company data and accounting transfers\"."
+    }
+  ],
+  "verdict": "reword"
+}

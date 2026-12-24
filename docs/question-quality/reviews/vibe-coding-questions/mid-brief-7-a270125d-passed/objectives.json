@@ -1,0 +1,118 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "mid.ts",
+  "questions": [
+    {
+      "position": 6,
+      "questionKey": "CazDfiTiGhIm",
+      "setup": "An AI model generated a web service, and the service passes its functional tests. You send it constant traffic for two days, and its memory use grows. The service keeps recent replies in a cache in its memory. The cache has a small size limit. A colleague says: \"The growth is only the cache that fills.\"",
+      "question": "Which observation from the two days speaks against the cache as the only cause?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The memory grows while the traffic stays the same"
+        },
+        {
+          "label": "B",
+          "text": "The memory returns to its first level after a restart"
+        },
+        {
+          "label": "C",
+          "text": "The memory grows as fast on day two as on day one"
+        },
+        {
+          "label": "D",
+          "text": "The memory is higher than after the functional tests"
+        }
+      ],
+      "written": {
+        "learningObjective": "Distinguish memory growth that continues from the normal growth of a cache with a size limit.",
+        "assessmentType": "conceptual-understanding",
+        "requiredKnowledge": [
+          "what a cache is",
+          "what a restart does to the memory of a service"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player can tell the memory pattern of a bounded cache, which grows and then levels off, from the pattern of a leak, which continues to grow.",
+        "selectedReason": "A cache with a small limit fills early under constant traffic, and then its memory stays level. Growth at the same rate on day two shows that something without a limit also takes memory.",
+        "answerableWithoutKnowledge": true
+      }
+    },
+    {
+      "position": 11,
+      "questionKey": "xCGiWcKGjNdY",
+      "setup": "In a first programming course, each student writes a function by hand that returns the average of a list. All pass the tests. Then each student describes the same function in a prompt, and an AI model writes it. Many AI versions fail the same tests, because an empty list crashes them. Their prompts do not mention an empty list.",
+      "question": "Which explanation for these prompts do the handwritten functions speak against?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The students expected the model to handle this case without a request"
+        },
+        {
+          "label": "B",
+          "text": "The students did not notice that the prompt lacked this case"
+        },
+        {
+          "label": "C",
+          "text": "The students did not know that this case can occur"
+        },
+        {
+          "label": "D",
+          "text": "The students did not find clear words for this case"
+        }
+      ],
+      "written": {
+        "learningObjective": "Interpret what correct handwritten code shows about a detail that is missing from a prompt of the same student.",
+        "assessmentType": "evidence-interpretation",
+        "requiredKnowledge": [
+          "why the average of an empty list needs its own rule",
+          "what a test of a function shows"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player can use evidence to rule out a cause: a person who handles an edge case in code knows of it, so its absence from a prompt is a problem of specification and not of knowledge.",
+        "selectedReason": "The same tests include an empty list, and all the handwritten functions pass them. The students therefore dealt with the case themselves, which contradicts the idea that they did not know of it.",
+        "answerableWithoutKnowledge": true
+      }
+    },
+    {
+      "position": 20,
+      "questionKey": "xXwMRbSo8lfv",
+      "setup": "An evaluator, which is an AI agent, clicks through your generated web apps. It marks each test step as \"works\" or \"fails\". This month, you replaced the evaluator with a new one, and your team also improved its prompts for the apps. The test steps stayed the same. The share of \"works\" rose from 70 to 85 percent.",
+      "question": "Which check shows how much of the rise comes from the new evaluator?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The new evaluator marks the apps of last month"
+        },
+        {
+          "label": "B",
+          "text": "People mark the apps of this month"
+        },
+        {
+          "label": "C",
+          "text": "People mark the apps of last month"
+        },
+        {
+          "label": "D",
+          "text": "The new evaluator marks the apps of this month again"
+        }
+      ],
+      "written": {
+        "learningObjective": "Choose the check that separates a change of evaluator from a change in the generated apps.",
+        "assessmentType": "practical-application",
+        "requiredKnowledge": [
+          "what a test step is",
+          "why a comparison changes only one thing"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player can separate two confounded changes: hold the apps constant and change only the evaluator.",
+        "selectedReason": "The old evaluator gave the apps of last month 70 percent. When the new evaluator marks those same apps, only the evaluator differs, so the distance from 70 is its share of the rise.",
+        "answerableWithoutKnowledge": true
+      }
+    }
+  ],
+  "withoutIntent": []
+}

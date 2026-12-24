@@ -1,0 +1,45 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "staff.ts",
+  "seed": "1798137679874",
+  "promptVersion": "reviewer-brief-7",
+  "date": "2026-12-24T18:42:05.191Z",
+  "results": [
+    {
+      "bank": "vibe-coding-questions",
+      "file": "staff.ts",
+      "position": 81,
+      "questionKey": "5NKx1RypsjiT",
+      "tags": [
+        "Prototype to Production",
+        "Progress Measures"
+      ],
+      "selectedAnswer": "A",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "C",
+      "confidence": 0.93,
+      "verdict": "reword",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [
+        {
+          "reading": "The remaining work is the planned features, such as the accounting connection, so the metric must count finished features.",
+          "answer": "D",
+          "removedByText": true,
+          "resolvedBy": "The setup says that the tool already does what each prompt asks, and it stresses 40 companies on one database."
+        }
+      ],
+      "inferredObjective": "The player sees that screen prompts leave unstated requirements, above all the separation of data between companies, and picks a progress metric that measures those requirements instead of code output or review volume.",
+      "answerableWithoutKnowledge": false,
+      "categories": [
+        "comprehension"
+      ],
+      "seriousCategories": [
+        "comprehension"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,100 @@
+{
+  "questionKey": "r/+2ljnpF1i4",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "A team that prepares an order system, built by an AI tool from prompts, for 40 companies.",
+      "inEvidence": "Vibe-coded software that a full-stack team took toward production on two systems, plus product team interviews.",
+      "standing": "match",
+      "explanation": "The order system is one case of 'vibe-coded software', and a software team does the work, as in the experience report.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "The system works for one company. The team now prepares it for many companies on one database, with an accounting connection, before production.",
+      "inEvidence": "The claim covers the move of vibe-coded software 'toward production', with 'tenant isolation, background processing and integration' as examples of omitted constraints.",
+      "standing": "match",
+      "explanation": "The 40 companies on one database are a tenant isolation case, and the accounting connection is an integration case. The prompts describe only screens, so the constraints are plausibly absent, as the claim says.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The remaining work is to state and check data access rules, and a weekly count of those rules shows its progress.",
+      "inEvidence": "The effort moves 'from writing code to stating and auditing constraints the generator leaves out'. The claim does not report a test of a progress number.",
+      "standing": "match",
+      "explanation": "The answer counts the exact work that the claim names: rules 'stated and checked' are constraints stated and audited. The count is an application of the finding, and the question does not say that research validated it. The rules cover tenant isolation and not integration, but no other option counts constraint work.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "The work that remains is about rules, and not about more features or more generated code.",
+      "inEvidence": "The effort moves away from 'writing code' and toward 'stating and auditing constraints'.",
+      "standing": "match",
+      "explanation": "The setup says that the AI tool still writes the code, and the answer puts the remaining work on constraints. That is the same shift.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "Data access rules are presented as preparation work for production, with no claim about attacks or the rate of vulnerabilities.",
+      "inEvidence": "The boundary gives small samples and says that 'access control as a vulnerability belongs to `security`'.",
+      "standing": "match",
+      "explanation": "The question uses access rules as a tenant isolation constraint that the team must state, and not as a vulnerability finding. The small samples do not change which option fits.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "The question asks about the work that 'most likely remains before production'.",
+      "inEvidence": "The grade is moderate, from one experience report on two systems and a set of interviews.",
+      "standing": "match",
+      "explanation": "The words 'most likely' keep the statement at an expectation, which a moderate grade can carry.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "observational",
+    "basis": "'A 2026 experience report from one full-stack team on two systems, and the 2025 product team interviews'"
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The question asks which number tracks the remaining work. It does not say that the count causes a safe release.",
+      "inEvidence": "Observational reports describe where the effort goes when vibe-coded software moves toward production.",
+      "severity": "none",
+      "explanation": "The question has no 'because' and predicts no effect of the measurement. It only matches a number to a type of work.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "One team with one order system has constraint work left.",
+      "inEvidence": "The reports describe a pattern from two systems and from interviews.",
+      "severity": "none",
+      "explanation": "The question asks for the work that 'most likely remains', so it does not present the pattern as certain for this team.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "Constraint work is the most likely remaining work.",
+      "inEvidence": "The claim says that the effort moves to 'stating and auditing constraints'.",
+      "severity": "none",
+      "explanation": "The question keeps the likelihood in its own words and does not say that this always happens.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The setup reports no failure, and the question asks for no cause of one.",
+      "inEvidence": "The evidence is an experience report and interviews, and not a benchmark or a corpus score.",
+      "severity": "none",
+      "explanation": "One company uses the system 'without problems', so there is no failed task to explain with a measured difference.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "An unnamed AI tool and a business system for 40 companies.",
+      "inEvidence": "One full-stack team on two systems and product team interviews, with small samples.",
+      "severity": "none",
+      "explanation": "The question applies the finding to one similar case of production work on a shared system, with 'most likely'. It makes no statement about all tools or all products.",
+      "suggestedFix": ""
+    }
+  ]
+}

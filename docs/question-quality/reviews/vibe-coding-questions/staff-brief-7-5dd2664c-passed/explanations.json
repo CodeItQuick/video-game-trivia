@@ -1,0 +1,28 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "staff.ts",
+  "questions": [
+    {
+      "position": 81,
+      "questionKey": "r/+2ljnpF1i4",
+      "explanationKey": "5MiMlgSSQvgF",
+      "setup": "An AI tool built an order system from prompts that describe its screens. One company uses it without problems. Your team now prepares the system for 40 companies on one database, with a connection to an accounting system. The AI tool still writes the code, and each change does what its prompt asks.",
+      "question": "Which weekly number measures progress on the work that most likely remains before production?",
+      "correctAnswer": "The number of data access rules that your team stated and checked",
+      "wrongAnswers": {
+        "a": "The number of planned user features that the AI tool completed",
+        "b": "The number of generated code changes that a second developer approved",
+        "e": "The number of generated code lines that your automated tests cover"
+      },
+      "explanation": "A 2026 experience report from one full-stack team on two systems describes where the effort goes on the way to production. It moves from writing code to stating and auditing the constraints that the generator leaves out. Examples are the separation of customers, background processing and integration. Interviews with product teams in 2025 point the same way. So a number about these rules follows the work that remains. The tool completes features fast, and a complete feature can still mix the data of two companies. An approval and a test coverage number both describe code that exists. The work to find and state a missing rule changes neither number. The samples are small, and the report did not compare progress numbers. The choice is practical advice that follows from where the effort went.",
+      "evidence": [
+        {
+          "claimId": "vibe_coding-52",
+          "claim": "Taking vibe-coded software toward production moves the effort from writing code to stating and auditing constraints the generator leaves out, such as tenant isolation, background processing and integration",
+          "grade": "moderate",
+          "boundary": "A 2026 experience report from one full-stack team on two systems, and the 2025 product team interviews. Small samples, and access control as a vulnerability belongs to `security`"
+        }
+      ]
+    }
+  ]
+}

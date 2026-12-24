@@ -1,0 +1,44 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "staff.ts",
+  "questions": [
+    {
+      "position": 81,
+      "questionKey": "r/+2ljnpF1i4",
+      "setup": "An AI tool built an order system from prompts that describe its screens. One company uses it without problems. Your team now prepares the system for 40 companies on one database, with a connection to an accounting system. The AI tool still writes the code, and each change does what its prompt asks.",
+      "question": "Which weekly number measures progress on the work that most likely remains before production?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The number of data access rules that your team stated and checked"
+        },
+        {
+          "label": "B",
+          "text": "The number of generated code lines that your automated tests cover"
+        },
+        {
+          "label": "C",
+          "text": "The number of generated code changes that a second developer approved"
+        },
+        {
+          "label": "D",
+          "text": "The number of planned user features that the AI tool completed"
+        }
+      ],
+      "written": {
+        "learningObjective": "Choose a progress number that follows the work that remains when a generated system goes toward production.",
+        "assessmentType": "practical-application",
+        "requiredKnowledge": [
+          "what a code review and test coverage show",
+          "what it means that several customers use one database"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player sees that screen prompts leave out requirements such as data separation between customers, and picks a progress measure that counts those requirements instead of code output or feature output.",
+        "selectedReason": "The prompts describe screens, so nobody stated who can read which rows. With one company that gap is invisible. With 40 companies on one database, it exposes one customer's orders to another. The code already does what the prompts ask, so the open work is to state and check the rules that the prompts omit, and only A counts that.",
+        "answerableWithoutKnowledge": false
+      }
+    }
+  ],
+  "withoutIntent": []
+}

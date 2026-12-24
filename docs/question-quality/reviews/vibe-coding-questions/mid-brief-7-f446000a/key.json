@@ -1,0 +1,63 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "mid.ts",
+  "seed": "1798137709433",
+  "questions": [
+    {
+      "position": 43,
+      "questionKey": "Ueec2r1YSNqg",
+      "slots": {
+        "A": "a",
+        "B": "b",
+        "C": "e",
+        "D": "c"
+      },
+      "correct": "D",
+      "tags": [
+        "Prototype to Production",
+        "Standalone Apps"
+      ],
+      "intent": {
+        "learningObjective": "Predict which property of a vibe-coded app shortens the way from its screens to production.",
+        "assessmentType": "prediction",
+        "intendedAudience": "a developer with some experience of AI tools",
+        "requiredKnowledge": [
+          "what production means for an app",
+          "that company apps often use data and login from other systems"
+        ],
+        "essentialContext": [
+          "the screens of the four apps took a few days",
+          "users liked the screens",
+          "the way to production took months"
+        ],
+        "misconceptionTested": "the size of the app or the strength of the model decides how fast a vibe-coded app reaches production",
+        "evidenceClaimIds": [
+          "vibe_coding-51"
+        ],
+        "distractors": [
+          {
+            "optionId": "a",
+            "misconception": "The number of screens decides how long an app needs to reach production.",
+            "whyPlausible": "Teams often estimate the work on an app from its number of screens.",
+            "whyIncorrect": "The tool generated all screens in days, so fewer screens save little of the months that follow.",
+            "isInvented": true
+          },
+          {
+            "optionId": "b",
+            "misconception": "Weak generated screens are the main reason that apps reach production late.",
+            "whyPlausible": "A stronger model does generate screens with fewer faults.",
+            "whyIncorrect": "The screens were ready in days and users liked them, so the long part of the work came later.",
+            "isInvented": true
+          },
+          {
+            "optionId": "e",
+            "misconception": "Early approval by users removes most of the work before production.",
+            "whyPlausible": "Late changes by users are a common cause of delay in software projects.",
+            "whyIncorrect": "Users also liked the screens of the four other apps, and those apps needed months.",
+            "isInvented": true
+          }
+        ]
+      }
+    }
+  ]
+}

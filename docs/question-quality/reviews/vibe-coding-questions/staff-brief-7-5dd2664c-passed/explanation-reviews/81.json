@@ -1,0 +1,15 @@
+{
+  "explanationKey": "5MiMlgSSQvgF",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "b",
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "The explanation says that the effort moves \"to stating and auditing the constraints that the generator leaves out\" and that \"a number about these rules follows the work that remains\". This supports the count of data access rules that the team stated and checked.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It discusses completed features, an approval and a test coverage number, and the player sees all three in the answers. \"Mix the data of two companies\" fits the 40 companies on one database. Background processing appears only as an example from the report, and no answer is named by letter or position.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It gives a reason: the generator leaves out constraints such as \"the separation of customers\", so the effort before production goes to those rules, and a number about them follows that effort.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "A player who picked the approvals of a second developer reads that an approval and a coverage number \"both describe code that exists\" and that the work to find and state a missing rule \"changes neither number\". That is the exact weakness of the approval count.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The finding is attributed to \"a 2026 experience report\" and to interviews. The text then says that \"the report did not compare progress numbers\" and that the choice \"is practical advice that follows from where the effort went\", so the player can see which part is the conclusion of the author.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It gives the year, \"one full-stack team on two systems\", the 2025 interviews and \"The samples are small\". The remaining boundary note, that access control as a vulnerability belongs to another topic, changes nothing for the player.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "A player learns to expect that the effort before production goes to missing constraints, and to follow a number about those rules, because \"a complete feature can still mix the data of two companies\".", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup already gives the facts that the answer needs: prompts that \"describe its screens\", \"40 companies on one database\" and changes that do what the prompt asks. The explanation adds only research findings and general knowledge about approvals, coverage and features.", "suggestedFix": "" }
+  ]
+}

@@ -1,0 +1,63 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "senior.ts",
+  "seed": "1798137588801",
+  "questions": [
+    {
+      "position": 98,
+      "questionKey": "mf0uMIRDEben",
+      "slots": {
+        "A": "a",
+        "B": "b",
+        "C": "e",
+        "D": "c"
+      },
+      "correct": "D",
+      "tags": [
+        "Prototype to Production",
+        "System Integration"
+      ],
+      "intent": {
+        "learningObjective": "Choose an investment that addresses the main bottleneck of product teams after a vibe-coded MVP.",
+        "assessmentType": "practical-application",
+        "intendedAudience": "a senior developer who supports product teams",
+        "requiredKnowledge": [
+          "what a minimum viable product is",
+          "what a deployment to production needs"
+        ],
+        "essentialContext": [
+          "each MVP uses sample data and the servers of the AI tool",
+          "few MVPs reach production",
+          "the company has no data about the cause of the delays"
+        ],
+        "misconceptionTested": "the quality of the generated code is the main thing that holds a vibe-coded MVP back from production",
+        "evidenceClaimIds": [
+          "vibe_coding-51"
+        ],
+        "distractors": [
+          {
+            "optionId": "a",
+            "misconception": "Weak structure of the generated code is the main bottleneck after the MVP.",
+            "whyPlausible": "Developers often see generated code that is hard to maintain, and a review finds such code.",
+            "whyIncorrect": "Product teams name integration as the main bottleneck, and a review of the code connects nothing.",
+            "isInvented": true
+          },
+          {
+            "optionId": "b",
+            "misconception": "An MVP stays out of production because the model makes too many faults in the screens.",
+            "whyPlausible": "A stronger model does produce fewer faults, and each fault costs time.",
+            "whyIncorrect": "Better screens still use sample data and still run outside the pipeline of the company.",
+            "isInvented": true
+          },
+          {
+            "optionId": "e",
+            "misconception": "The main work after the MVP is to make the screens fit the standards of the company.",
+            "whyPlausible": "Generated screens often differ from the company design, and users see this at once.",
+            "whyIncorrect": "The design changes the look of the screens, and the main bottleneck is the systems behind them.",
+            "isInvented": true
+          }
+        ]
+      }
+    }
+  ]
+}

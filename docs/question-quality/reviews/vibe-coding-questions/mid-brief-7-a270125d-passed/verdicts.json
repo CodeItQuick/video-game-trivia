@@ -1,0 +1,40 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "mid.ts",
+  "rubricVersion": "rubric-1",
+  "promptVersion": "reviewer-brief-7",
+  "verdicts": [
+    {
+      "position": 6,
+      "questionKey": "CazDfiTiGhIm",
+      "score": 100,
+      "verdict": "keep",
+      "why": "The score is 100 of 100, and that gives keep.",
+      "critical": [],
+      "improvements": [],
+      "notReviewed": []
+    },
+    {
+      "position": 11,
+      "questionKey": "xCGiWcKGjNdY",
+      "score": 96,
+      "verdict": "keep",
+      "why": "The score is 96 of 100, and that gives keep.",
+      "critical": [],
+      "improvements": [
+        "Question clarity: minor: question: The sentence \"Which explanation for these prompts do the handwritten functions speak against?\" puts the object first and the verb at the end. \"Explanation for these prompts\" also does not say that the gap in the prompts is the thing to explain."
+      ],
+      "notReviewed": []
+    },
+    {
+      "position": 20,
+      "questionKey": "xXwMRbSo8lfv",
+      "score": 100,
+      "verdict": "keep",
+      "why": "The score is 100 of 100, and that gives keep.",
+      "critical": [],
+      "improvements": [],
+      "notReviewed": []
+    }
+  ]
+}

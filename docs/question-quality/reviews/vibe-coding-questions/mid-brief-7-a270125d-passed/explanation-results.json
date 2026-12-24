@@ -1,0 +1,48 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "mid.ts",
+  "results": [
+    {
+      "position": 11,
+      "questionKey": "xCGiWcKGjNdY",
+      "explanationKey": "O3tNcCzHA88b",
+      "promptVersion": "explanation-brief-1",
+      "status": "revise",
+      "strongestDistractor": "a",
+      "failures": [
+        {
+          "check": "states-lesson",
+          "reason": "The text stays with students in a course. \"The knowledge did not reach the prompt\" is a diagnosis of this case, and the last sentence only limits the studies. No sentence says what a player does or expects when they write a prompt at work.",
+          "suggestedFix": "Add one short sentence of advice, marked as the author's conclusion: before you send a prompt, list the special cases that you would handle in your own code."
+        }
+      ]
+    },
+    {
+      "position": 6,
+      "questionKey": "CazDfiTiGhIm",
+      "explanationKey": "0Vo3Z2Xb50O1",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "a",
+      "failures": []
+    },
+    {
+      "position": 11,
+      "questionKey": "xCGiWcKGjNdY",
+      "explanationKey": "eKsIqu4lu+Q0",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "a",
+      "failures": []
+    },
+    {
+      "position": 20,
+      "questionKey": "xXwMRbSo8lfv",
+      "explanationKey": "NJX/MdS8TZOk",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "a",
+      "failures": []
+    }
+  ]
+}

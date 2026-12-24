@@ -1,0 +1,20 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "senior.ts",
+  "rubricVersion": "rubric-1",
+  "promptVersion": "reviewer-brief-7",
+  "verdicts": [
+    {
+      "position": 98,
+      "questionKey": "mf0uMIRDEben",
+      "score": 97,
+      "verdict": "keep",
+      "why": "The score is 97 of 100, and that gives keep.",
+      "critical": [],
+      "improvements": [
+        "Sufficient context: minor: question: The question asks about the work that \"most often delays product teams\", while the setup says \"you have no data about the cause of the delays\". The player gets no basis for a frequency and must use general experience. The facts about sample data and hosting still lead to one answer."
+      ],
+      "notReviewed": []
+    }
+  ]
+}

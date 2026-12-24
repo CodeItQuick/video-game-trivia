@@ -1,0 +1,15 @@
+{
+  "explanationKey": "ZIba49zv6whZ",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "e",
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"your wishes are spread over all prompts\" leads directly to the complete series of prompts as the record.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "The first prompt, the code changes and the description from the code are each displayed answers, and the colleague is the one in the setup.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "The loop is the reason: after each result \"the next request revises it\", so later prompts hold wishes that no earlier prompt contains.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "\"The code changes show what changed, but not if you or the AI chose it\" answers the exact doubt that the colleague has.", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "\"The studies did not test records for a colleague, so this is practical advice that follows from the loop\" marks the conclusion as the author's own.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "It gives the 47 sources, the end date of October 2025 and the two studies of recorded sessions. The missing year of those two studies does not affect how the player uses the answer.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "A player learns to keep and hand over every prompt, because code and generated descriptions do not record who made a choice.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The setup says that the app was built \"with requests to an AI\", in the plural, and that the colleague wants to know who chose each detail. The loop is a research finding.", "suggestedFix": "" }
+  ]
+}

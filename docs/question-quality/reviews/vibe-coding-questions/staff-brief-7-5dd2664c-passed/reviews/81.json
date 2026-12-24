@@ -1,0 +1,126 @@
+{
+  "questionKey": "r/+2ljnpF1i4",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A prompt-built order system works for one company and must now serve 40 companies from one shared database, with an accounting connection. The question asks which weekly count tracks the work that is still open before that release.",
+  "inferredObjective": "The player sees that screen prompts leave out requirements such as data separation between customers, and picks a progress measure that counts those requirements instead of code output or feature output.",
+  "givenInformation": [
+    "An AI tool built the order system from prompts that describe its screens.",
+    "One company uses the system without problems.",
+    "The team prepares the system for 40 companies on one database.",
+    "The system gets a connection to an accounting system.",
+    "The AI tool still writes the code.",
+    "Each change does what its prompt asks."
+  ],
+  "explanationOnly": [
+    "The connection to an accounting system: the marked answer does not depend on it, although it is a second source of unstated requirements."
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "The prompts describe screens, so nobody stated who can read which rows. With one company that gap is invisible. With 40 companies on one database, it exposes one customer's orders to another. The code already does what the prompts ask, so the open work is to state and check the rules that the prompts omit, and only A counts that.",
+  "confidence": 0.92,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    {
+      "text": "Companies that share one database must not see the data of each other, and the code must enforce that.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "Prompts that describe screens usually do not state data access rules, and use by one company does not reveal the gap.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The code does what the prompts ask, so the production of features is not the bottleneck.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The remaining work is the set of features that the 40 companies still need, so progress is the count of completed features.",
+      "answer": "D",
+      "removedByText": true,
+      "resolvedBy": "The setup names no missing feature. It says that each change does what its prompt asks, and it names the shared database as the new condition."
+    },
+    {
+      "reading": "Production already started, because one company uses the system, so no work remains before production.",
+      "answer": "A",
+      "removedByText": true,
+      "resolvedBy": "The setup says that the team now prepares the system for 40 companies, so production means that release."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "The move from one company to 40 on one database creates a need for separation that no screen prompt expressed. A count of rules that are both stated and checked rises only when that gap closes.",
+      "assumptions": [
+        "Data separation between customers is necessary before the release.",
+        "The screen prompts did not state the access rules."
+      ],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It is the only number that counts requirements which the prompts left out, and the shared database makes those requirements the main new risk.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "Generated code often arrives without tests, and a system for 40 customers needs a safety net. Growth in covered lines shows that the team verifies more of the code each week.",
+      "assumptions": [
+        "The tests assert the correct behavior between companies.",
+        "Lack of tests is the main gap."
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Coverage shows that a line ran, not that a rule exists. A query without a company filter can be fully covered while it returns the rows of every company. The count also rises when the tool only generates more code.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "Nobody on the team wrote the code, so human review is a sensible gate before release. A reviewer can notice a query that ignores the company.",
+      "assumptions": [
+        "Reviewers know the access rules and look for them.",
+        "Review of new changes also reaches the existing code."
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Approvals follow the volume of changes. They do not show that a missing rule was found, and a reviewer who compares a change with its prompt approves it, because the change does what the prompt asks.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "A release has a planned scope, and completed features are the usual measure of the distance to it.",
+      "assumptions": [
+        "The remaining work is mainly user features."
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The setup shows that the tool already delivers what is asked. Features are the part that goes well, so this number can rise while the separation of customer data stays open.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [
+    {
+      "word": "most likely",
+      "decidedBy": "The evidence in the setup: screen prompts, use by one company only, and the new shared database for 40 companies.",
+      "isStated": true,
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "secondReadWords": [],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "question",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "The question says \"before production\", but the setup says that \"One company uses it without problems\", so the system is already in real use. The reader must infer that production means the release to the 40 companies. The answer does not change.",
+      "recommendation": "Replace \"before production\" with \"before the 40 companies use the system\"."
+    }
+  ],
+  "verdict": "keep"
+}

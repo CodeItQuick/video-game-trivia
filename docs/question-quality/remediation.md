@@ -63,6 +63,8 @@ Use 65,000 tokens for each question as the estimate, with its drafts, reviews an
 questions of this bank, and the blind review found a large defect in 353. So start a bank with a blind review of all
 its questions, and not with the list of the scripts.
 
+- When three drafts on one claim fail, change the claim. The 11 questions with the old text got other claims, and all 11 passed
+  for 1.5 million tokens. Give the author two claims of the same category to choose from.
 - Do not start a review before the author reports. One author changed a draft after the reviews began.
 - After each file, add the causes of its failed drafts to the author brief. The first drafts of the last file failed less.
 - If a finding goes against what experts expect, put the result in the setup. A forecast question fails.

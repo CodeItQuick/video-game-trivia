@@ -1,0 +1,51 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "junior.ts",
+  "results": [
+    {
+      "position": 13,
+      "questionKey": "lQbuMFLsdKor",
+      "explanationKey": "AIuOUPxscc8r",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "e",
+      "failures": []
+    },
+    {
+      "position": 20,
+      "questionKey": "y45umecvDXyo",
+      "explanationKey": "oGeo5doYcRVj",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "a",
+      "failures": []
+    },
+    {
+      "position": 38,
+      "questionKey": "7B6xvamVUsHz",
+      "explanationKey": "GTv3y3FsOduR",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "b",
+      "failures": []
+    },
+    {
+      "position": 59,
+      "questionKey": "TDiAHGxm2WDM",
+      "explanationKey": "ZIba49zv6whZ",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "e",
+      "failures": []
+    },
+    {
+      "position": 65,
+      "questionKey": "/uYCI0aFHNjY",
+      "explanationKey": "AVEJMUQdQUry",
+      "promptVersion": "explanation-brief-1",
+      "status": "approved",
+      "strongestDistractor": "a",
+      "failures": []
+    }
+  ]
+}

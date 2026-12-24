@@ -1,0 +1,119 @@
+{
+  "questionKey": "5NKx1RypsjiT",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "An AI-built order system that works for one company must now serve 40 companies from one shared database and connect to accounting. Which weekly metric shows progress on the work that is probably still undone before release?",
+  "inferredObjective": "The player sees that screen prompts leave unstated requirements, above all the separation of data between companies, and picks a progress metric that measures those requirements instead of code output or review volume.",
+  "givenInformation": [
+    "The AI tool built the system from prompts that describe screens.",
+    "One company uses the system without problems.",
+    "The system must serve 40 companies on one database.",
+    "The system gets a connection to an accounting system.",
+    "The AI tool still writes the code, and each change does what its prompt asks."
+  ],
+  "explanationOnly": [
+    "A single company cannot expose a missing separation between companies.",
+    "Review, coverage and feature counts can rise while a rule that nobody stated stays absent."
+  ],
+  "selectedAnswer": "A",
+  "selectedReason": "The move from one company to 40 on a shared database makes data isolation the new risk. The prompts describe screens only, so the access rules were probably never stated. Each change already satisfies its prompt, so counts of approved, covered or completed output do not show the rules that no prompt contains.",
+  "confidence": 0.93,
+  "answerableWithoutKnowledge": false,
+  "assumptions": [
+    {
+      "text": "Many companies on one database need explicit rules that keep the data of each company apart.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "Prompts that describe screens normally do not state data access rules, so that work is still open.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "Each change does what its prompt asks, so the gap is in what the prompts omit.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "The remaining work is the planned features, such as the accounting connection, so the metric must count finished features.",
+      "answer": "D",
+      "removedByText": true,
+      "resolvedBy": "The setup says that the tool already does what each prompt asks, and it stresses 40 companies on one database."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "Shared storage for 40 companies makes access separation a release condition. The count rises only when the team names a rule and proves it, which is the work that screen prompts left out.",
+      "assumptions": [
+        "The access rules were not already stated, which the screen-only prompts imply."
+      ],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It is the only number that measures the requirement that the change from one company to 40 creates.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "Generated code needs a human check before production, and a second developer can notice a query without a company filter.",
+      "assumptions": [
+        "The reviewers know which access rules to look for."
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Approvals count throughput of changes. A reviewer who compares a change with its prompt approves it, and the missing rule stays unseen.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "A system that goes from one customer to 40 needs a regression net, and coverage gives a weekly trend for it.",
+      "assumptions": [
+        "The tests assert the separation between companies and do not only execute the lines."
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "Covered lines show that code ran under test. They do not show code or rules that are absent, so the number can be high while one company reads the data of another.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "The accounting connection is still planned, so completed features show how much of the plan is left.",
+      "assumptions": [
+        "The feature plan contains all the work that production needs."
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The tool already delivers what it is asked for, so visible features are the part that goes well and not the likely gap.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [
+    {
+      "word": "most likely",
+      "decidedBy": "The evidence in the setup: screen-only prompts, one present company, 40 companies on one database, and changes that match their prompts.",
+      "isStated": true,
+      "changesAnswer": false,
+      "resolvedBy": ""
+    }
+  ],
+  "secondReadWords": [
+    "\"follows the work\" (tracks the work, or comes after the work)"
+  ],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "question",
+      "category": "comprehension",
+      "severity": "major",
+      "explanation": "In \"Which weekly number follows the work that most likely remains before production?\", the verb \"follows\" first reads as \"comes after\". The player must read the sentence again to see that it asks for a metric that tracks progress on the remaining work.",
+      "recommendation": "Replace \"follows\" with a verb of measurement, for example \"shows progress on\"."
+    }
+  ],
+  "verdict": "reword"
+}

@@ -1,0 +1,192 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "junior.ts",
+  "questions": [
+    {
+      "position": 13,
+      "questionKey": "lQbuMFLsdKor",
+      "setup": "A florist who cannot program builds an app in a chat with an AI model. She types each wish in one short sentence, and the model often builds something else. You ask for the same things in your own words, also in one short sentence each. The model builds them correctly. You have one hour to help her.",
+      "question": "Which exercise for the florist addresses the most likely cause of the wrong results?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Name the parts and the functions of an app"
+        },
+        {
+          "label": "B",
+          "text": "Read the code that the model returns for a wish"
+        },
+        {
+          "label": "C",
+          "text": "Write each wish with a role, a task and a format"
+        },
+        {
+          "label": "D",
+          "text": "Divide a large wish into several small requests"
+        }
+      ],
+      "written": {
+        "learningObjective": "Choose an exercise that addresses the missing vocabulary of a person who prompts a model and cannot program.",
+        "assessmentType": "practical-application",
+        "requiredKnowledge": [
+          "that the parts and functions of an app have common names",
+          "that a model builds from the words of the request"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player can isolate the variable that differs between two prompt writers (the vocabulary for app parts and behavior) and choose the training that targets it, not a generic prompt technique.",
+        "selectedReason": "The model, the things asked for and the length of the request are the same. Only the words differ. A software person knows the names of app parts and behavior, and the florist does not, so practice with those names targets the cause.",
+        "answerableWithoutKnowledge": true
+      }
+    },
+    {
+      "position": 20,
+      "questionKey": "y45umecvDXyo",
+      "setup": "Office workers ask your AI tool for scripts that clean their customer tables. They know their customers well, but they cannot read code. Some scripts run to the end and still change a value wrongly. The model that wrote the script does not notice the fault. You can add one view to the tool.",
+      "question": "Which view best helps the workers judge what a script does to their table?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "Rows chosen to test the script with values before and after"
+        },
+        {
+          "label": "B",
+          "text": "The number of values that the script changed in each column"
+        },
+        {
+          "label": "C",
+          "text": "A summary by the model of each step in the script"
+        },
+        {
+          "label": "D",
+          "text": "A score by the model for its confidence in the script"
+        }
+      ],
+      "written": {
+        "learningObjective": "Choose a view of concrete data that lets people judge a script that they cannot read.",
+        "assessmentType": "practical-application",
+        "requiredKnowledge": [
+          "that a script can end without an error and still give wrong data",
+          "that a model describes its script from its own understanding"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player can choose a verification aid that fits the user's knowledge: concrete input and output examples instead of code, statistics or the model's own judgment.",
+        "selectedReason": "The workers can recognize a wrong customer value when they see the old and new value side by side. The other views give a count, or the opinion of a model that misses the fault.",
+        "answerableWithoutKnowledge": true
+      }
+    },
+    {
+      "position": 38,
+      "questionKey": "7B6xvamVUsHz",
+      "setup": "You build a tool with AI that adds up the invoices of a month. The sales team plans its budget with the total and sees only what the tool shows at the end. The tool cannot read some scanned invoices. The AI proposes four ways to react to such a scan.",
+      "question": "Which proposal do you reject as the most harmful for the budget?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The tool shows the total and the names of unread scans"
+        },
+        {
+          "label": "B",
+          "text": "The tool stops at the scan and shows an error"
+        },
+        {
+          "label": "C",
+          "text": "The tool continues with the next invoice and shows the total"
+        },
+        {
+          "label": "D",
+          "text": "The tool counts the scan as zero and warns about a low total"
+        }
+      ],
+      "written": {
+        "learningObjective": "Distinguish a reaction to bad input that hides an incomplete result from reactions that show it.",
+        "assessmentType": "conceptual-understanding",
+        "requiredKnowledge": [
+          "that a program can handle an error and continue",
+          "that an error message tells the user about a problem"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player recognizes that a silent skip, which gives a plausible but incomplete result, is worse than a visible failure or a result with a warning.",
+        "selectedReason": "The tool skips the invoice and shows a total that is too low, and nothing on the screen tells the team. Each other proposal makes the problem visible.",
+        "answerableWithoutKnowledge": true
+      }
+    },
+    {
+      "position": 59,
+      "questionKey": "TDiAHGxm2WDM",
+      "setup": "You vibe coded an app for room bookings: you built it with requests to an AI and wrote no code yourself. A colleague takes over the app. The colleague asks about many small details: \"Did you want this, or did the AI choose it?\"",
+      "question": "Which record shows the colleague all that you asked the AI for?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The prompts from the first version to the last version"
+        },
+        {
+          "label": "B",
+          "text": "A description of the app that the AI writes from the code"
+        },
+        {
+          "label": "C",
+          "text": "The first prompt, which describes the app that you wanted"
+        },
+        {
+          "label": "D",
+          "text": "The code changes from the first version to the last version"
+        }
+      ],
+      "written": {
+        "learningObjective": "Choose the record that holds the wishes of a person who built an app in a loop of requests.",
+        "assessmentType": "practical-application",
+        "requiredKnowledge": [
+          "what a prompt is",
+          "that code shows the behavior and not who chose it"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player knows that the full prompt history is the record of intent in a vibe coded project, and that code, diffs and generated descriptions mix intent with the choices of the AI.",
+        "selectedReason": "Your requests are the prompts, and only the complete series contains all of them. A detail that is absent from the prompts is a choice of the AI.",
+        "answerableWithoutKnowledge": true
+      }
+    },
+    {
+      "position": 65,
+      "questionKey": "/uYCI0aFHNjY",
+      "setup": "You mentor ten student teams in a four-week hackathon. All teams use the same generative AI tools. In the last hackathon, the weak teams had as much practice with code and prompts as the strong teams. Members of weak teams often built things that did not fit together. After one week, you can ask each team one question.",
+      "question": "Which question is most likely to show you the teams that need your help?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "How do you decide together who builds what?"
+        },
+        {
+          "label": "B",
+          "text": "Who of you has the most practice with prompts?"
+        },
+        {
+          "label": "C",
+          "text": "Which parts of the product does the AI write?"
+        },
+        {
+          "label": "D",
+          "text": "Who of you can correct the code of the AI?"
+        }
+      ],
+      "written": {
+        "learningObjective": "Choose a question about the way a student team works to find teams that need help in an AI hackathon.",
+        "assessmentType": "practical-application",
+        "requiredKnowledge": [
+          "that the parts of a product must work together",
+          "what a prompt is"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player can use past evidence to see that coordination, and not individual skill or tool use, separates teams that use the same AI tools, and can pick the diagnostic question for it.",
+        "selectedReason": "Parts that do not fit together point to weak coordination. A question about how the team divides the work exposes that directly, while practice did not separate the teams.",
+        "answerableWithoutKnowledge": true
+      }
+    }
+  ],
+  "withoutIntent": []
+}

@@ -1,0 +1,44 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "staff.ts",
+  "questions": [
+    {
+      "position": 81,
+      "questionKey": "QP3/DyjEvboe",
+      "setup": "An AI tool built an order system from prompts that describe its screens. One company uses it without problems. Your team now prepares the system for 40 companies on one database, with a connection to an accounting system. The AI tool still writes the code, and each change does what its prompt asks.",
+      "question": "Which weekly number tells you most about how close the system is to production?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The share of generated code changes that a second developer approved"
+        },
+        {
+          "label": "B",
+          "text": "The share of planned user features that the AI tool completed"
+        },
+        {
+          "label": "C",
+          "text": "The share of generated code lines that the automated tests of the team run"
+        },
+        {
+          "label": "D",
+          "text": "The share of data separation and transfer rules that passed checks"
+        }
+      ],
+      "written": {
+        "learningObjective": "Choose a progress number that follows the work that remains when a generated system goes toward production.",
+        "assessmentType": "practical-application",
+        "requiredKnowledge": [
+          "what a code review and test coverage show",
+          "what it means that several customers use one database"
+        ]
+      },
+      "blindReview": {
+        "inferredObjective": "The player can pick a progress measure that follows the new production risks (tenant isolation and correct data exchange with another system) and not a measure of output, review activity or test execution.",
+        "selectedReason": "The two things that change between the present use and production are the shared database for 40 companies and the accounting connection. A number that counts verified rules for data separation and data transfer measures exactly that remaining gap. Approvals, finished features and executed lines can all be high while one company still sees the orders of another.",
+        "answerableWithoutKnowledge": true
+      }
+    }
+  ],
+  "withoutIntent": []
+}

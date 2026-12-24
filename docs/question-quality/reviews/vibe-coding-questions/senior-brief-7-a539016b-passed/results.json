@@ -1,0 +1,43 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "senior.ts",
+  "seed": "1798137588801",
+  "promptVersion": "reviewer-brief-7",
+  "date": "2026-12-24T18:40:41.415Z",
+  "results": [
+    {
+      "bank": "vibe-coding-questions",
+      "file": "senior.ts",
+      "position": 98,
+      "questionKey": "mf0uMIRDEben",
+      "tags": [
+        "Prototype to Production",
+        "System Integration"
+      ],
+      "selectedAnswer": "D",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "A",
+      "confidence": 0.9,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [
+        {
+          "reading": "The delay comes from the quality of the generated code, which engineers must restructure before a release.",
+          "answer": "A",
+          "removedByText": true,
+          "resolvedBy": "The setup names sample data and the servers of the AI tool as the state of each MVP, and it names no code problem."
+        }
+      ],
+      "inferredObjective": "The player knows that integration with real systems and deployment, not screen generation or code polish, is the usual gap between a vibe coded MVP and production.",
+      "answerableWithoutKnowledge": false,
+      "categories": [
+        "sufficient-information"
+      ],
+      "seriousCategories": []
+    }
+  ]
+}

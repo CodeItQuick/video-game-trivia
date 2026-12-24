@@ -1,0 +1,49 @@
+{
+  "questionKey": "lQbuMFLsdKor",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A non-programmer's short requests to an AI go wrong, while a software person's equally short requests for the same things succeed. Which one-hour exercise fixes the thing that most likely makes the difference?",
+  "inferredObjective": "The player can isolate the variable that differs between two prompt writers (the vocabulary for app parts and behavior) and choose the training that targets it, not a generic prompt technique.",
+  "givenInformation": [
+    "The florist cannot program.",
+    "She types each wish in one short sentence, and the model often builds something else.",
+    "You ask for the same things in your own words, also in one short sentence each.",
+    "The model builds your requests correctly.",
+    "You have one hour to help her."
+  ],
+  "explanationOnly": [],
+  "selectedAnswer": "A",
+  "selectedReason": "The model, the things asked for and the length of the request are the same. Only the words differ. A software person knows the names of app parts and behavior, and the florist does not, so practice with those names targets the cause.",
+  "confidence": 0.9,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "Both people ask for the same things in one short sentence, so size and structure do not explain the difference.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The words of a software person differ from those of a florist mostly in the precise names of screens, controls and behavior.", "kind": "prior-knowledge", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "A person can learn a useful set of these names in one hour.", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The florist's requests lack structure, so a prompt template is the cure.", "answer": "C", "removedByText": true, "resolvedBy": "Your requests are also one short sentence each and they succeed without a template." },
+    { "reading": "Each wish of the florist is too large for one request.", "answer": "D", "removedByText": true, "resolvedBy": "You ask for the same things in one sentence each and the model builds them." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "The comparison holds everything constant except the wording. With the right names for a form, a list or a filter, her short sentence carries the same meaning as yours.", "assumptions": ["The difference in wording is a difference in vocabulary."], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only exercise that changes the one factor that differs between the two people.", "resolvedBy": "" },
+    { "answer": "B", "argument": "If she reads the result, she can see where the model went another way and correct it.", "assumptions": ["She can learn to read code in one hour."], "contradictsScenario": true, "standing": "wrong", "reason": "She cannot program, and code review comes after the wrong result, so it does not remove the cause.", "resolvedBy": "" },
+    { "answer": "C", "argument": "A role, a task and a format are common prompt advice and give the model more context than one bare sentence.", "assumptions": ["The missing structure causes the wrong results."], "contradictsScenario": true, "standing": "wrong", "reason": "Your short sentences have no such structure and still succeed, so its absence is not the cause.", "resolvedBy": "" },
+    { "answer": "D", "argument": "Small requests are easier for a model, and beginners often ask for too much at once.", "assumptions": ["Her wishes are too large for one request."], "contradictsScenario": true, "standing": "wrong", "reason": "The same wishes work in one sentence when you type them, so size is not the cause.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "C",
+  "comparisons": [
+    { "word": "most likely", "decidedBy": "The evidence of the comparison: the factor that differs between her requests and yours.", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": ["functions of an app"],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "answer A",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "\"the functions of an app\" can mean the things that an app does or the functions in its code. A software person can first think of code functions, which do not suit a florist. The answer stays the best one with either meaning.",
+      "recommendation": "Replace \"functions\" with a word that has only the user-facing meaning, such as \"features\"."
+    }
+  ],
+  "verdict": "keep"
+}

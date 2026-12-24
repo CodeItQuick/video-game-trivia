@@ -1,0 +1,18 @@
+{
+  "questionKey": "TDiAHGxm2WDM",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "Both objectives name the full series of prompts as the record of what the builder wanted, in contrast to code and generated descriptions. The player picks a record for a handover, so practical-application fits.",
+  "flags": [
+    {
+      "kind": "reading",
+      "explanation": "The question asks for the record of \"all that you asked the AI for\", and the setup says that the app was built \"with requests to an AI\". The key \"The prompts from the first version to the last version\" is that phrase in other words, so a careful reader matches \"all\" and \"asked\" to it.",
+      "suggestedFix": "Ask which record best answers the question of the colleague, and remove \"all that you asked the AI for\"."
+    },
+    {
+      "kind": "no-knowledge",
+      "explanation": "The blind reviewer marked the question as answerable without knowledge. A person who knows only that a prompt is a request can see that \"The first prompt\" is a part of the complete series, and that the two records from the code are not requests.",
+      "suggestedFix": "Use the same change of the question, so that the player must know that code shows the behavior and not who chose it."
+    }
+  ]
+}

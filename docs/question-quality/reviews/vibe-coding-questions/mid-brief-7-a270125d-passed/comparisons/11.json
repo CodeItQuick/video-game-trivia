@@ -1,0 +1,13 @@
+{
+  "questionKey": "xCGiWcKGjNdY",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "Both objectives ask what correct handwritten code proves about a case that the same student left out of a prompt. The reviewer states the conclusion, that knowledge was present, and the author states the task of interpretation. The type evidence-interpretation fits, because the setup shows the two results and the player says which explanation they exclude.",
+  "flags": [
+    {
+      "kind": "no-knowledge",
+      "explanation": "The blind reviewer marked the question as answerable without knowledge. The setup says that the handwritten functions \"All pass the tests\" and that the AI versions fail \"the same tests, because an empty list crashes them\". General logic then excludes \"The students did not know that this case can occur\", without knowledge of averages or of tests.",
+      "suggestedFix": "Remove the stated cause \"because an empty list crashes them\" and show the failed test input instead, so that the player must connect the empty list to the rule that the handwritten code needs."
+    }
+  ]
+}

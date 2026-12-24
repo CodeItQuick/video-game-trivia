@@ -1,0 +1,100 @@
+{
+  "questionKey": "1J4pAfWGqH4O",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "An invoice tool that you build with AI for a sales team",
+      "inEvidence": "Deployed AI-built tools: a clinician-built app and a research catalog built with a coding agent",
+      "standing": "match",
+      "explanation": "The invoice tool is one more example of an AI-built tool that other people use.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "The tool cannot read some scans, and the sales team sees only the final output",
+      "inEvidence": "Tools in use that gave \"plausible but incomplete or incorrect outputs, not crashes\"",
+      "standing": "match",
+      "explanation": "A total without the unread invoices is an incomplete output that a user receives. The user has no other sign of the fault, as in a silent failure.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "A wrong total that \"looks correct\"",
+      "inEvidence": "Silent defects with a plausible output",
+      "standing": "match",
+      "explanation": "\"Looks correct\" and \"plausible\" name the same property, and the skipped invoice makes the total incomplete.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "The tool that continues without a message is the harmful choice, and a stop or a mark is safer",
+      "inEvidence": "The silent defects, and not the crashes, are the most consequential",
+      "standing": "match",
+      "explanation": "The order is the same: the hidden fault is worse than the visible stop. The three wrong answers each show the problem to the sales team.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The question makes no statement about how frequent such faults are",
+      "inEvidence": "Two single-case reports from 2026, with models not named",
+      "standing": "match",
+      "explanation": "The small number of cases limits a statement about frequency or rank. The question uses only the type of the defect, so the limit does not change the answer.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "The total is wrong and looks correct when the tool omits a scan",
+      "inEvidence": "A moderate grade for the statement that silent defects have the largest consequences",
+      "standing": "match",
+      "explanation": "The certain part follows from the setup itself, because an omitted invoice is absent from the total. The question does not claim that silent defects are always the worst.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "observational",
+    "basis": "\"Two 2026 single-case reports\", in which an \"independent review corrected 17 expected results\""
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The silent omission makes the wrong total look correct",
+      "inEvidence": "Case reports of tools with plausible but incomplete outputs",
+      "severity": "none",
+      "explanation": "The \"because\" in the question describes the logic of the four proposals. It does not turn a correlation from the reports into a cause.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "One tool with a described behavior",
+      "inEvidence": "Two single cases, with no rate or average",
+      "severity": "none",
+      "explanation": "The evidence has no group rate that the question can apply to one tool. The behavior of this tool is given in the answer.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "The total is wrong when an unread invoice is skipped",
+      "inEvidence": "No probability is reported",
+      "severity": "none",
+      "explanation": "The question does not say how often AI-built tools fail silently.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The player selects a proposal to reject",
+      "inEvidence": "Case reports, not a benchmark or a corpus",
+      "severity": "none",
+      "explanation": "The reason for the failure is in the setup: the tool cannot read the scan. No score is used to explain it.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "A tool for the internal use of a sales team",
+      "inEvidence": "A clinician-built app and a research catalog",
+      "severity": "none",
+      "explanation": "The claim speaks of \"deployed AI-built tools\", and the invoice tool is a small tool of that type. The question states no rule for all software.",
+      "suggestedFix": ""
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "staff.ts",
+  "seed": "1798137593966",
+  "questions": [
+    {
+      "position": 81,
+      "questionKey": "QP3/DyjEvboe",
+      "setup": "An AI tool built an order system from prompts that describe its screens. One company uses it without problems. Your team now prepares the system for 40 companies on one database, with a connection to an accounting system. The AI tool still writes the code, and each change does what its prompt asks.",
+      "question": "Which weekly number tells you most about how close the system is to production?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "The share of generated code changes that a second developer approved"
+        },
+        {
+          "label": "B",
+          "text": "The share of planned user features that the AI tool completed"
+        },
+        {
+          "label": "C",
+          "text": "The share of generated code lines that the automated tests of the team run"
+        },
+        {
+          "label": "D",
+          "text": "The share of data separation and transfer rules that passed checks"
+        }
+      ]
+    }
+  ]
+}

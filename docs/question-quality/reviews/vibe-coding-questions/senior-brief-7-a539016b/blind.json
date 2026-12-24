@@ -1,0 +1,31 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "senior.ts",
+  "seed": "1798137588801",
+  "questions": [
+    {
+      "position": 98,
+      "questionKey": "mf0uMIRDEben",
+      "setup": "Product teams in your company vibe code a minimum viable product (MVP) in days. Each MVP runs with sample data on the servers of the AI tool. Few of them reach production. You can pay for one investment, and you have no data about the cause of the delays.",
+      "question": "Which investment addresses the work that most often delays product teams between an MVP and production?",
+      "answers": [
+        {
+          "label": "A",
+          "text": "A review service that finds weak structure in the generated code"
+        },
+        {
+          "label": "B",
+          "text": "A stronger AI model that generates each screen with fewer faults"
+        },
+        {
+          "label": "C",
+          "text": "A library of company design components that the AI tool uses for screens"
+        },
+        {
+          "label": "D",
+          "text": "A template that connects to company backends and the deployment pipeline"
+        }
+      ]
+    }
+  ]
+}

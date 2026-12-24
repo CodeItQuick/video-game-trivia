@@ -1,0 +1,63 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "staff.ts",
+  "seed": "1798137679874",
+  "questions": [
+    {
+      "position": 81,
+      "questionKey": "5NKx1RypsjiT",
+      "slots": {
+        "A": "c",
+        "B": "b",
+        "C": "e",
+        "D": "a"
+      },
+      "correct": "A",
+      "tags": [
+        "Prototype to Production",
+        "Progress Measures"
+      ],
+      "intent": {
+        "learningObjective": "Choose a progress number that follows the work that remains when a generated system goes toward production.",
+        "assessmentType": "practical-application",
+        "intendedAudience": "a staff engineer who leads the move of a generated system to production",
+        "requiredKnowledge": [
+          "what a code review and test coverage show",
+          "what it means that several customers use one database"
+        ],
+        "essentialContext": [
+          "the prompts describe only screens",
+          "the system changes from one company to 40 companies on one database",
+          "the AI tool writes the code, and each change does what its prompt asks"
+        ],
+        "misconceptionTested": "when an AI tool writes the code, reviews and test coverage are the work that remains before production",
+        "evidenceClaimIds": [
+          "vibe_coding-52"
+        ],
+        "distractors": [
+          {
+            "optionId": "a",
+            "misconception": "The work toward production is mostly the features that are not built yet.",
+            "whyPlausible": "Teams that write code by hand often report progress as completed features.",
+            "whyIncorrect": "The tool builds features fast, and a complete feature does not show that the system keeps companies apart.",
+            "isInvented": true
+          },
+          {
+            "optionId": "b",
+            "misconception": "The review of generated code is the work that decides when the system is ready.",
+            "whyPlausible": "The tool writes code faster than people read it, so reviews often become a queue.",
+            "whyIncorrect": "A reviewer can approve a change that does what its prompt asks while the prompt omits a necessary rule.",
+            "isInvented": true
+          },
+          {
+            "optionId": "e",
+            "misconception": "High test coverage shows that a generated system is ready for production.",
+            "whyPlausible": "Many teams use a coverage number as a condition for a release.",
+            "whyIncorrect": "Coverage counts lines that exist, so it does not follow the work to state a rule that the code leaves out.",
+            "isInvented": true
+          }
+        ]
+      }
+    }
+  ]
+}

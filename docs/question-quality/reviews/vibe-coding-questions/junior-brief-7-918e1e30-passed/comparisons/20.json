@@ -1,0 +1,13 @@
+{
+  "questionKey": "y45umecvDXyo",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "Both objectives ask for a view of concrete data that lets people check a script that they cannot read. The reviewer also names the rejected views, which does not change the concept. The player selects one view to add to a tool, so practical-application fits.",
+  "flags": [
+    {
+      "kind": "no-knowledge",
+      "explanation": "The blind reviewer marked the question as answerable without knowledge. The setup says \"The model that wrote the script does not notice the fault\", which removes the summary and the score by the model. Of the two views that remain, only \"values before and after\" shows a wrong value.",
+      "suggestedFix": "Delete the sentence \"The model that wrote the script does not notice the fault\", so that the player must know that a model describes its script from its own understanding."
+    }
+  ]
+}

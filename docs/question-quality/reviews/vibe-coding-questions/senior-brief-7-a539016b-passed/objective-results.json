@@ -1,0 +1,14 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "senior.ts",
+  "withoutIntent": [],
+  "results": [
+    {
+      "position": 98,
+      "questionKey": "mf0uMIRDEben",
+      "sameConcept": true,
+      "reason": "Both objectives name the main bottleneck between a vibe-coded MVP and production. The written one asks the player to choose the investment that addresses it, and the inferred one names the bottleneck: integration with real systems and deployment, not screens or code polish. The question asks \"Which investment addresses the work that most often delays product teams\", so the text tests the written objective. The four answers are investments under a limit of one, which fits practical-application. The setup facts \"sample data\" and \"servers of the AI tool\" are clues, but the player must still know what a deployment to production needs, which is the written required knowledge.",
+      "flags": []
+    }
+  ]
+}

@@ -1,0 +1,100 @@
+{
+  "questionKey": "CazDfiTiGhIm",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "One web service that an AI model generated.",
+      "inEvidence": "Generated service applications from Bolt and other LLM generation platforms, on BaxBench backend scenarios.",
+      "standing": "match",
+      "explanation": "A generated web service is one example of the \"generated service applications\" that were studied.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "The service passes its functional tests, then gets constant traffic for two days.",
+      "inEvidence": "Applications that pass their functional tests, under sustained load in 48- to 50-hour runs.",
+      "standing": "match",
+      "explanation": "\"Constant traffic for two days\" is the studied load and duration. The size-limited cache is an added detail of the case, and it does not take the case out of the studied situation.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The memory use of the service, and its rate of growth from day one to day two.",
+      "inEvidence": "Memory grew steadily in most application and environment combinations.",
+      "standing": "match",
+      "explanation": "Both are about memory growth over the run. \"As fast on day two as on day one\" is a plain form of \"grew steadily\".",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Memory goes up under load, and growth that does not slow points to something other than a cache with a small limit.",
+      "inEvidence": "Memory goes up steadily under sustained load.",
+      "standing": "match",
+      "explanation": "The direction is the same. The claim does not say that a limited cache stops its growth when it is full, but the setup gives the small size limit, so the player can derive that step.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The service is AI-generated. The question does not compare it with human-written code.",
+      "inEvidence": "Human-written implementations showed the same aging patterns, so the finding is that functional tests miss it, not that generated code ages worse.",
+      "standing": "match",
+      "explanation": "No part of the text says or needs that generated code ages worse. The diagnostic step applies in the same way to a human-written service.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "An observation \"speaks against\" the cache as \"the only cause\".",
+      "inEvidence": "Moderate grade, two studies from one group, growth in most combinations.",
+      "standing": "match",
+      "explanation": "\"Speaks against\" is cautious. The question does not name a leak as proven, and it does not say that each generated service grows.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "experimental",
+    "basis": "\"degrade under sustained load: in 48- to 50-hour runs\" across \"application and environment combinations\". The researchers set the load, the applications and the environments."
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "Steady growth on day two is evidence that the cache is not the only cause.",
+      "inEvidence": "Runs under a set load showed steady memory growth. The claim names no cause inside the application.",
+      "severity": "none",
+      "explanation": "The question only weakens one explanation. It does not state which cause produces the growth.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "The memory of one service grows, as a given fact of the scenario.",
+      "inEvidence": "Growth occurred in most combinations.",
+      "severity": "none",
+      "explanation": "The setup reports the growth as an observation of this case. It does not derive the growth from the group result.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "No statement about how often services grow in memory.",
+      "inEvidence": "\"Most application and environment combinations\".",
+      "severity": "none",
+      "explanation": "The text contains no \"always\" and no frequency.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "The player judges the cause from measurements of this service.",
+      "inEvidence": "Memory measurements over long runs of many applications.",
+      "severity": "none",
+      "explanation": "The diagnosis rests on the two days of data from the service itself, not on a rate across many applications.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "\"An AI model generated a web service\", with no tool named.",
+      "inEvidence": "Bolt and other LLM generation platforms, with the same patterns in human-written implementations.",
+      "severity": "none",
+      "explanation": "The evidence covers more than one platform, and the question makes no statement about all tools.",
+      "suggestedFix": ""
+    }
+  ]
+}

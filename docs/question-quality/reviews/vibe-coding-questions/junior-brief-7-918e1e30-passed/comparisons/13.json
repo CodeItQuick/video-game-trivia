@@ -1,0 +1,13 @@
+{
+  "questionKey": "lQbuMFLsdKor",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "Both objectives ask the player to choose an exercise that repairs the missing vocabulary of a non-programmer who prompts a model. The reviewer adds the step of isolating the variable, which is a wider statement of the same idea. The answers are exercises to choose, so practical-application fits.",
+  "flags": [
+    {
+      "kind": "no-knowledge",
+      "explanation": "The blind reviewer marked the question as answerable without knowledge. The setup makes the wishes and the length equal (\"the same things in your own words, also in one short sentence each\"), so elimination leaves only the words, and \"Name the parts and the functions of an app\" is the one answer about words.",
+      "suggestedFix": "Replace \"in your own words\" with one example wish of the florist and your version of it, so that the player must recognize the missing names of app parts."
+    }
+  ]
+}

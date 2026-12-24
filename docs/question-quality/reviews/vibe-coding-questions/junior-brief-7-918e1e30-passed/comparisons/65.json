@@ -1,0 +1,18 @@
+{
+  "questionKey": "/uYCI0aFHNjY",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "Both objectives ask the player to pick a question about how a team coordinates, and not about skill or tool use, to find the teams that need help. The mentor chooses one action under a limit of one question, so practical-application fits.",
+  "flags": [
+    {
+      "kind": "reading",
+      "explanation": "The setup gives the cause: weak teams \"had as much practice with code and prompts as the strong teams\", and their members \"often built things that did not fit together\". The first part removes the questions about code and prompts, and the second part points to \"How do you decide together who builds what?\".",
+      "suggestedFix": "Delete the sentence \"Members of weak teams often built things that did not fit together\", so that the player must supply the importance of teamwork."
+    },
+    {
+      "kind": "no-knowledge",
+      "explanation": "The blind reviewer marked the question as answerable without knowledge. \"How do you decide together who builds what?\" is also the only answer about the team as a group, and general reasoning about parts that do not fit selects it.",
+      "suggestedFix": "Apply the same deletion, and make one wrong answer ask about another group habit, so that the key is not the only answer about teamwork."
+    }
+  ]
+}

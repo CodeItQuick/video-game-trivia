@@ -1,0 +1,115 @@
+{
+  "questionKey": "xufXZIm/yorJ",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A person who cannot program gets wrong results from short requests, while I get correct results from requests of the same length for the same features. What must she practice in one hour so that the reason for the difference goes away?",
+  "inferredObjective": "The player can see that a novice fails with an AI model because she lacks the vocabulary and the concept of what an app consists of, and not because her prompts lack a template or length.",
+  "givenInformation": [
+    "The florist cannot program.",
+    "She types each wish in one short sentence, and the model often builds something else.",
+    "You type the same wishes, also in one short sentence each, and the model builds them correctly.",
+    "You have one hour to help her."
+  ],
+  "explanationOnly": [
+    "The person is a florist."
+  ],
+  "selectedAnswer": "C",
+  "selectedReason": "Length, format and size of the requests are equal for both people, so these cannot cause the difference. The remaining difference is that a software person knows the words for the parts of an app and what they do, and so writes a precise short sentence.",
+  "confidence": 0.88,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    {
+      "text": "Your sentences use other words than the sentences of the florist, although the wishes are the same.",
+      "kind": "missing",
+      "changesAnswer": true,
+      "resolvedBy": "A statement that you describe the same wishes in your own words, or one example sentence from each person."
+    },
+    {
+      "text": "You know software, so you know the names of the parts of an app.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "Both people use the same kind of AI model.",
+      "kind": "stated",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "You type the identical sentences of the florist, and the model still builds them correctly. Then the wording is not the cause, and an exercise about words does not address it.",
+      "answer": "B",
+      "removedByText": false,
+      "resolvedBy": "The setup says that you put the same wishes in your own words."
+    },
+    {
+      "reading": "The question asks for the general advice for better prompts, without the comparison with you.",
+      "answer": "A",
+      "removedByText": true,
+      "resolvedBy": "Your sentences are also short and have no such structure, and they work."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "A role, a task and a format are common prompt advice. They force her to say more about what she wants.",
+      "assumptions": [
+        "The lack of a prompt structure causes the wrong results."
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "You succeed with one short sentence and without this structure, so its absence is not the cause.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "The code shows what the model understood, so she can see the gap between the wish and the result.",
+      "assumptions": [
+        "She can learn to read code in one hour."
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "She cannot program and has one hour. To read the code also examines the result after the fault and does not improve the request.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "The same wish in the same length works for a person who knows the terms. With names for the parts and their functions, her short sentence points to one thing.",
+      "assumptions": [
+        "Your wording is more precise than hers."
+      ],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It is the only answer that acts on the difference between the two people, and one hour is enough for basic terms.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "Models build small requests more reliably than large ones, so smaller steps give fewer surprises.",
+      "assumptions": [
+        "Her wishes are too large for one request."
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The same wishes work undivided when you type them, so their size is not the cause.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [],
+  "secondReadWords": [
+    "You type the same wishes"
+  ],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "setup",
+      "category": "comprehension",
+      "severity": "major",
+      "explanation": "\"You type the same wishes, also in one short sentence each\" can mean that you type the identical sentences. Then the wording cannot explain the better result, and no answer fits well. The marked cause depends on a difference in wording that the text does not state.",
+      "recommendation": "Say that you put the same wishes in your own words."
+    }
+  ],
+  "verdict": "reword"
+}

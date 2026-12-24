@@ -1,0 +1,107 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "junior.ts",
+  "withoutClaim": [],
+  "questions": [
+    {
+      "position": 13,
+      "questionKey": "xufXZIm/yorJ",
+      "setup": "A florist who cannot program builds an app in a chat with an AI model. She types each wish in one short sentence, and the model often builds something else. You type the same wishes, also in one short sentence each, and the model builds them correctly. You have one hour to help her.",
+      "question": "Which exercise for the florist addresses the cause of the wrong results?",
+      "correctAnswer": "Name the parts and the functions of an app",
+      "wrongAnswers": [
+        "Divide a large wish into several small requests",
+        "Read the code that the model returns for a wish",
+        "Write each wish with a role, a task and a format"
+      ],
+      "claims": [
+        {
+          "id": "vibe_coding-38",
+          "claim": "People who cannot program hit a communication barrier when they prompt a code model: they lack the shared vocabulary and technical understanding to say what they want in terms the model can act on",
+          "grade": "moderate",
+          "boundary": "A 2024 controlled study of 67 non-programmers, and a 2024 user study of 10 low-code customers editing an app through GPT-4 Turbo. Pre-agent chat tools"
+        }
+      ]
+    },
+    {
+      "position": 20,
+      "questionKey": "bgLim/6qX9ru",
+      "setup": "Office workers ask your AI tool for scripts that clean their customer tables. They know their customers well, but they cannot read code. Some scripts run to the end and still change a value wrongly. The model that wrote the script does not notice the fault. You can add one view to the tool.",
+      "question": "Which view lets the workers judge what a script does to their table?",
+      "correctAnswer": "Example rows with their values before and after the script",
+      "wrongAnswers": [
+        "A summary by the model of each step in the script",
+        "The number of values that the script changed in each column",
+        "A score by the model for its confidence in the script"
+      ],
+      "claims": [
+        {
+          "id": "vibe_coding-75",
+          "claim": "Checking behavior on concrete inputs lets people judge programs they cannot read: non-programmers choosing between the outputs of candidate SQL programs on chosen inputs matched expert annotators at 75 percent accuracy",
+          "grade": "moderate",
+          "boundary": "A 2022 text-to-SQL study with Codex candidates, and a 2025 study of 18 users in which tests generated from prompt constraints and shown visually improved detection of issues in LLM data-wrangling scripts"
+        }
+      ]
+    },
+    {
+      "position": 38,
+      "questionKey": "1J4pAfWGqH4O",
+      "setup": "You build a tool with AI that adds up the invoices of a month. The sales team gets only what the tool shows at the end. The tool cannot read some scanned invoices. The AI proposes four ways to react to such a scan.",
+      "question": "Which proposal do you reject because a wrong total then looks correct?",
+      "correctAnswer": "The tool continues with the next invoice and shows the total",
+      "wrongAnswers": [
+        "The tool stops at the scan and shows an error",
+        "The tool counts the scan as zero and marks the total",
+        "The tool shows the total and the names of unread scans"
+      ],
+      "claims": [
+        {
+          "id": "vibe_coding-19",
+          "claim": "The most consequential defects in deployed AI-built tools are silent: plausible but incomplete or incorrect outputs, not crashes",
+          "grade": "moderate",
+          "boundary": "Two 2026 single-case reports. A clinician-built app passed all 78 automated cases and scored 92 on usability, yet independent review corrected 17 expected results and found a privacy breach. A research catalog built with a coding agent failed silently. Models not named"
+        }
+      ]
+    },
+    {
+      "position": 59,
+      "questionKey": "H+nu8ot22kGf",
+      "setup": "You vibe coded an app for room bookings: you built it with requests to an AI and wrote no code yourself. A colleague takes over the app. The colleague asks about many small details: \"Did you want this, or did the AI choose it?\"",
+      "question": "Which record do you give the colleague to answer this question?",
+      "correctAnswer": "The prompts from the first version to the last version",
+      "wrongAnswers": [
+        "The first prompt, which describes the app that you wanted",
+        "A description of the app that the AI writes from the code",
+        "The code changes from the first version to the last version"
+      ],
+      "claims": [
+        {
+          "id": "vibe_coding-33",
+          "claim": "Vibe coding in practice is an iterative loop of generation, evaluation and revision, not a single prompt",
+          "grade": "moderate",
+          "boundary": "A multivocal review of 47 sources to October 2025 and two 2025 qualitative studies of recorded sessions"
+        }
+      ]
+    },
+    {
+      "position": 65,
+      "questionKey": "xDEfIBvLEMst",
+      "setup": "You mentor ten student teams in a four-week hackathon. Each team builds a product with the same generative AI tools. In the last hackathon with these tools, the teams with the most programming experience did not get the best results. After one week, you can ask each team one question.",
+      "question": "Which question do you ask to find the teams that most need your help?",
+      "correctAnswer": "How do you settle a conflict between two of your parts?",
+      "wrongAnswers": [
+        "Who of you can correct the code of the AI?",
+        "Which parts of the product does the AI write?",
+        "Who of you has the most practice with prompts?"
+      ],
+      "claims": [
+        {
+          "id": "vibe_coding-94",
+          "claim": "In teams that build with generative AI, how the team works decides the result more than technical expertise or access to AI: hackathon success depended on team structure and communication, not computational expertise, and strong teamwork beat AI access in team experiments",
+          "grade": "moderate",
+          "boundary": "A four-week student hackathon in 2025, a 2026 multi-institution study with team experiments of 47 students, and ten design teams of 40 students in 2026, where the technically stronger teams used AI for technical support. Models mostly not named. Teams, not solo builders"
+        }
+      ]
+    }
+  ]
+}

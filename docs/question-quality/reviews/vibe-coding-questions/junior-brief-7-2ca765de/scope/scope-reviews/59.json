@@ -1,0 +1,100 @@
+{
+  "questionKey": "H+nu8ot22kGf",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "A person who vibe coded a room booking app and wrote no code",
+      "inEvidence": "Vibe coding in practice, from 47 sources and two studies of recorded sessions",
+      "standing": "match",
+      "explanation": "The setup says \"You vibe coded an app\", which is the practice that the claim describes.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "The app grew through requests from a first to a last version, and a colleague then takes it over",
+      "inEvidence": "\"an iterative loop of generation, evaluation and revision\"",
+      "standing": "match",
+      "explanation": "The work with several versions is the studied loop. The handover is an added event after that loop, and the loop still explains why there are many prompts.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "The full set of prompts shows which details the person wanted and which the AI chose",
+      "inEvidence": "The shape of the work: a loop, \"not a single prompt\"",
+      "standing": "wider",
+      "explanation": "The claim supports that the first prompt alone is incomplete. It does not report that prompts separate the wishes of the person from the choices of the AI, and it does not compare prompts with code changes as a record. That fact is missing from the claim and comes only from the logic of the setup.",
+      "suggestedFix": "Ask \"Which record shows all that you asked the AI for?\", so that the answer rests on the loop of many prompts."
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "The wishes are spread over the prompts of all versions",
+      "inEvidence": "Revision follows evaluation again and again after the first generation",
+      "standing": "match",
+      "explanation": "Both say that work and requests continue after the first prompt.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "No limit is named",
+      "inEvidence": "Sources to October 2025 and two qualitative studies",
+      "standing": "match",
+      "explanation": "The date and the qualitative method do not change that this app has several versions, because the setup and the answers give that fact.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "The prompts are the record to give the colleague",
+      "inEvidence": "A moderate grade for the iterative character of vibe coding",
+      "standing": "match",
+      "explanation": "The question asks for the best of four records in one described case. It does not say that the prompts answer each question of the colleague.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "observational",
+    "basis": "\"A multivocal review of 47 sources to October 2025 and two 2025 qualitative studies of recorded sessions\""
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "The question asks which record to give and predicts no effect",
+      "inEvidence": "A description of how people work",
+      "severity": "none",
+      "explanation": "Neither the setup nor the answer has a causal statement such as \"because\" or \"drives\".",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "One app that was built in more than one version",
+      "inEvidence": "The usual form of vibe coding across the sources",
+      "severity": "none",
+      "explanation": "The versions of this app are a detail of the scenario. The question does not derive them from the group finding.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "The prompts continue from the first to the last version",
+      "inEvidence": "Vibe coding \"in practice\" is an iterative loop",
+      "severity": "none",
+      "explanation": "The question does not say that all vibe coding has many rounds. It describes one app that did.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "No failure is explained",
+      "inEvidence": "No benchmark scores",
+      "severity": "none",
+      "explanation": "The colleague asks about the origin of details, not about the reason for a fault.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "A vibe coded app and its handover",
+      "inEvidence": "Vibe coding across 47 sources and recorded sessions",
+      "severity": "none",
+      "explanation": "The case is not wider than the practice in the sources, and the question makes no statement about all tools or enterprise products.",
+      "suggestedFix": ""
+    }
+  ]
+}

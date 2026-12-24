@@ -1,0 +1,21 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "mid.ts",
+  "rubricVersion": "rubric-1",
+  "promptVersion": "reviewer-brief-7",
+  "verdicts": [
+    {
+      "position": 43,
+      "questionKey": "Ueec2r1YSNqg",
+      "score": 96,
+      "verdict": "keep",
+      "why": "The score is 96 of 100, and that gives keep.",
+      "critical": [],
+      "improvements": [
+        "Evidence alignment: minor: The question overstates the evidence a little (cause): The question predicts the effect of a property from observational reports. The word \"bottleneck\" already says that integration holds back the work, so a player would plan the same way with the exact finding.",
+        "Resistance to guesses: minor: setup: The sentence 'Each app also had to use the customer and order systems of the company' is the only stated work apart from the screens, and answer D repeats its words with 'the other systems of the company'. A careful reader without software knowledge can match the two and find the answer."
+      ],
+      "notReviewed": []
+    }
+  ]
+}

@@ -1,0 +1,174 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "junior.ts",
+  "seed": "1798137779503",
+  "promptVersion": "reviewer-brief-7",
+  "date": "2026-12-24T18:44:55.923Z",
+  "results": [
+    {
+      "bank": "vibe-coding-questions",
+      "file": "junior.ts",
+      "position": 13,
+      "questionKey": "lQbuMFLsdKor",
+      "tags": [
+        "Builders & Skills",
+        "Words for Requests"
+      ],
+      "selectedAnswer": "A",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "C",
+      "confidence": 0.9,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [
+        {
+          "reading": "The florist's requests lack structure, so a prompt template is the cure.",
+          "answer": "C",
+          "removedByText": true,
+          "resolvedBy": "Your requests are also one short sentence each and they succeed without a template."
+        },
+        {
+          "reading": "Each wish of the florist is too large for one request.",
+          "answer": "D",
+          "removedByText": true,
+          "resolvedBy": "You ask for the same things in one sentence each and the model builds them."
+        }
+      ],
+      "inferredObjective": "The player can isolate the variable that differs between two prompt writers (the vocabulary for app parts and behavior) and choose the training that targets it, not a generic prompt technique.",
+      "answerableWithoutKnowledge": true,
+      "categories": [
+        "comprehension"
+      ],
+      "seriousCategories": []
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "junior.ts",
+      "position": 20,
+      "questionKey": "y45umecvDXyo",
+      "tags": [
+        "Checking Unread Code",
+        "Before and After"
+      ],
+      "selectedAnswer": "A",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "B",
+      "confidence": 0.95,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [
+        {
+          "reading": "The view must cover the whole table, so a sample of rows is not enough.",
+          "answer": "B",
+          "removedByText": true,
+          "resolvedBy": "The fault is a wrongly changed value, and a count per column does not show if a change is wrong."
+        }
+      ],
+      "inferredObjective": "The player can choose a verification aid that fits the user's knowledge: concrete input and output examples instead of code, statistics or the model's own judgment.",
+      "answerableWithoutKnowledge": true,
+      "categories": [
+        "comprehension"
+      ],
+      "seriousCategories": []
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "junior.ts",
+      "position": 38,
+      "questionKey": "7B6xvamVUsHz",
+      "tags": [
+        "Checking Unread Code",
+        "Silent Faults"
+      ],
+      "selectedAnswer": "C",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "D",
+      "confidence": 0.95,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [
+        {
+          "reading": "The most harmful reaction is the one that leaves the team without any total.",
+          "answer": "B",
+          "removedByText": true,
+          "resolvedBy": "The question asks about harm for the budget, and an error prevents a budget on a false number."
+        }
+      ],
+      "inferredObjective": "The player recognizes that a silent skip, which gives a plausible but incomplete result, is worse than a visible failure or a result with a warning.",
+      "answerableWithoutKnowledge": true,
+      "categories": [],
+      "seriousCategories": []
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "junior.ts",
+      "position": 59,
+      "questionKey": "TDiAHGxm2WDM",
+      "tags": [
+        "Iteration & Repair",
+        "Record of Requests"
+      ],
+      "selectedAnswer": "A",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "C",
+      "confidence": 0.97,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [],
+      "inferredObjective": "The player knows that the full prompt history is the record of intent in a vibe coded project, and that code, diffs and generated descriptions mix intent with the choices of the AI.",
+      "answerableWithoutKnowledge": true,
+      "categories": [
+        "guess-resistance"
+      ],
+      "seriousCategories": []
+    },
+    {
+      "bank": "vibe-coding-questions",
+      "file": "junior.ts",
+      "position": 65,
+      "questionKey": "/uYCI0aFHNjY",
+      "tags": [
+        "Builders & Skills",
+        "Team Check"
+      ],
+      "selectedAnswer": "A",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "C",
+      "confidence": 0.95,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [
+        {
+          "reading": "The parts did not fit because the AI wrote them without shared context, so the share of AI work is the signal.",
+          "answer": "C",
+          "removedByText": true,
+          "resolvedBy": "All teams use the same AI tools, and the setup says that the members built things that did not fit together."
+        }
+      ],
+      "inferredObjective": "The player can use past evidence to see that coordination, and not individual skill or tool use, separates teams that use the same AI tools, and can pick the diagnostic question for it.",
+      "answerableWithoutKnowledge": true,
+      "categories": [],
+      "seriousCategories": []
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "questionKey": "CazDfiTiGhIm",
+  "promptVersion": "objective-brief-2",
+  "sameConcept": true,
+  "reason": "Both objectives ask the player to tell a bounded cache, which levels off, from memory growth that continues. The question tests this, because only the growth rate on day two conflicts with a full cache. The type conceptual-understanding fits: the player applies how a cache with a limit behaves and finds where that explanation stops.",
+  "flags": [
+    {
+      "kind": "no-knowledge",
+      "explanation": "The blind reviewer marked the question as answerable without knowledge. The setup says that the cache \"has a small size limit\" and the colleague calls it \"the cache that fills\". A person who knows only that a small container fills and stops can pick \"The memory grows as fast on day two as on day one\".",
+      "suggestedFix": "Make the limit less direct in the setup, for example with a configured maximum number of replies in place of \"a small size limit\", so that the player must conclude that the cache levels off."
+    }
+  ]
+}

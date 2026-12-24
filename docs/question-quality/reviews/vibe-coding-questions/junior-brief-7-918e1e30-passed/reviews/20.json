@@ -1,0 +1,48 @@
+{
+  "questionKey": "y45umecvDXyo",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "People who know their customer data but not code get AI scripts that sometimes corrupt a value silently. Which single added view lets them see if a script treats their table correctly?",
+  "inferredObjective": "The player can choose a verification aid that fits the user's knowledge: concrete input and output examples instead of code, statistics or the model's own judgment.",
+  "givenInformation": [
+    "Office workers get scripts that clean customer tables.",
+    "They know their customers well and cannot read code.",
+    "Some scripts run to the end and still change a value wrongly.",
+    "The model that wrote the script does not notice the fault.",
+    "Only one view can be added."
+  ],
+  "explanationOnly": [],
+  "selectedAnswer": "A",
+  "selectedReason": "The workers can recognize a wrong customer value when they see the old and new value side by side. The other views give a count, or the opinion of a model that misses the fault.",
+  "confidence": 0.95,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    { "text": "The workers can recognize a wrong value because they know their customers.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "The model's summary or score repeats its blind spot, because the model does not notice the fault.", "kind": "stated", "changesAnswer": true, "resolvedBy": "" },
+    { "text": "Rows that are chosen as test cases are likely to include the kinds of value that a script damages.", "kind": "prior-knowledge", "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "otherReadings": [
+    { "reading": "The view must cover the whole table, so a sample of rows is not enough.", "answer": "B", "removedByText": true, "resolvedBy": "The fault is a wrongly changed value, and a count per column does not show if a change is wrong." }
+  ],
+  "answerDefenses": [
+    { "answer": "A", "argument": "Before and after values turn a code question into a customer question, which these workers can answer.", "assumptions": ["The chosen rows exercise the risky cases."], "contradictsScenario": false, "standing": "defensible", "reason": "It is the only view that shows actual values, and the workers' knowledge applies to values.", "resolvedBy": "" },
+    { "answer": "B", "argument": "The count covers the full table, and an unexpectedly high number in a column is an alarm that needs no code knowledge.", "assumptions": ["The fault changes far more values than the worker expects."], "contradictsScenario": false, "standing": "wrong", "reason": "One wrong value among correct changes leaves the count normal. The count shows how many changes there are and not if they are right.", "resolvedBy": "" },
+    { "answer": "C", "argument": "Plain language replaces code that the workers cannot read, so they learn what each step intends.", "assumptions": ["The summary describes the actual effect and not only the intent."], "contradictsScenario": true, "standing": "wrong", "reason": "The model does not notice the fault, so its summary describes the script as correct.", "resolvedBy": "" },
+    { "answer": "D", "argument": "A score is quick to read and tells the worker which scripts need more care.", "assumptions": ["The score is low when the script has a fault."], "contradictsScenario": true, "standing": "wrong", "reason": "A model that misses the fault has no reason to lower its score, and a score does not show any effect on the table.", "resolvedBy": "" }
+  ],
+  "strongestCompetitor": "B",
+  "comparisons": [
+    { "word": "best", "decidedBy": "How well the view lets workers without code knowledge judge the effect of the script on their table.", "isStated": true, "changesAnswer": false, "resolvedBy": "" }
+  ],
+  "secondReadWords": ["Rows chosen to test the script with values before and after"],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "answer A",
+      "category": "comprehension",
+      "severity": "minor",
+      "explanation": "In \"Rows chosen to test the script with values before and after\", the phrase \"with values before and after\" first attaches to \"test the script\" and not to \"Rows\". The meaning is recoverable and the choice of answer does not change.",
+      "recommendation": "Put the values first, for example \"Values before and after the script in some test rows\"."
+    }
+  ],
+  "verdict": "keep"
+}

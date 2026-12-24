@@ -1,0 +1,100 @@
+{
+  "questionKey": "TDiAHGxm2WDM",
+  "promptVersion": "evidence-scope-brief-2",
+  "checks": [
+    {
+      "aspect": "population",
+      "inQuestion": "A person who vibe coded a booking app and \"wrote no code\" personally.",
+      "inEvidence": "\"Vibe coding in practice\", from a review of 47 sources and two studies of recorded sessions.",
+      "standing": "match",
+      "explanation": "The builder and the app are an ordinary example of vibe coding.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "conditions",
+      "inQuestion": "The app grew through requests to an AI, and a colleague now takes it over.",
+      "inEvidence": "Work goes through generation, evaluation and revision.",
+      "standing": "match",
+      "explanation": "The finding applies to how the app was built. The handover was not studied, but it only gives a reason to look for the requests.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "outcome",
+      "inQuestion": "Where all the requests to the AI are found: in the prompts of all versions.",
+      "inEvidence": "The work is an \"iterative loop\" and \"not a single prompt\".",
+      "standing": "match",
+      "explanation": "If the work is a loop of revisions, the requests are spread over many prompts. This supports the full series and rules out the first prompt alone.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "direction",
+      "inQuestion": "Requests continue after the first prompt, up to the last version.",
+      "inEvidence": "Revision follows generation and evaluation.",
+      "standing": "match",
+      "explanation": "Both describe requests that continue through the life of the app.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "limits",
+      "inQuestion": "The record shows what the person asked for.",
+      "inEvidence": "Sources to October 2025, and qualitative studies of sessions.",
+      "standing": "match",
+      "explanation": "No limit in the boundary changes which record contains the requests.",
+      "suggestedFix": ""
+    },
+    {
+      "aspect": "certainty",
+      "inQuestion": "The full series of prompts \"shows the colleague all that you asked the AI for\".",
+      "inEvidence": "Grade moderate for the iterative form of the work.",
+      "standing": "match",
+      "explanation": "The word \"all\" is safe here, because the setup says that the app was built with requests, and the prompts are those requests. The question does not promise that they answer each question of the colleague.",
+      "suggestedFix": ""
+    }
+  ],
+  "design": {
+    "kind": "observational",
+    "basis": "\"A multivocal review of 47 sources to October 2025 and two 2025 qualitative studies of recorded sessions\""
+  },
+  "overstatements": [
+    {
+      "kind": "cause",
+      "inQuestion": "Which record contains the requests.",
+      "inEvidence": "A description of a way of work.",
+      "severity": "none",
+      "explanation": "The question states no effect of one thing on another.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "individual",
+      "inQuestion": "One app that has a first version and a last version.",
+      "inEvidence": "A general pattern in vibe coding sessions.",
+      "severity": "none",
+      "explanation": "The answer names several versions of this app, so the iteration is a fact of the case and not a deduction from a group.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "likelihood",
+      "inQuestion": "The complete series of prompts holds the requests.",
+      "inEvidence": "Practice is iterative and not a single prompt.",
+      "severity": "none",
+      "explanation": "The answer stays correct for a short or a long series, so it does not need iteration to occur always.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "diagnosis",
+      "inQuestion": "No failure is explained.",
+      "inEvidence": "No benchmark comparison.",
+      "severity": "none",
+      "explanation": "The colleague asks about intent, and the question looks for a record and not for a fault.",
+      "suggestedFix": ""
+    },
+    {
+      "kind": "generalization",
+      "inQuestion": "One vibe coded booking app.",
+      "inEvidence": "Vibe coding practice across 47 sources and recorded sessions.",
+      "severity": "none",
+      "explanation": "The question goes from a broad finding to one case, and not from one tool to all tools.",
+      "suggestedFix": ""
+    }
+  ]
+}

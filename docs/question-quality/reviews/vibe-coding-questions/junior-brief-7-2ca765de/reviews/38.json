@@ -1,0 +1,110 @@
+{
+  "questionKey": "1J4pAfWGqH4O",
+  "promptVersion": "reviewer-brief-7",
+  "paraphrase": "A tool adds invoices and cannot read some scans. Which of four behaviors gives the sales team an incomplete total with no sign that something is missing?",
+  "inferredObjective": "The player recognizes a silent failure: the program skips an error and presents an incomplete result as complete.",
+  "givenInformation": [
+    "The tool adds up the invoices of a month.",
+    "The sales team sees only the final output of the tool.",
+    "Some scanned invoices are unreadable.",
+    "The AI proposes four reactions to such a scan."
+  ],
+  "explanationOnly": [
+    "The tool is built with AI."
+  ],
+  "selectedAnswer": "B",
+  "selectedReason": "The tool skips the scan and shows only a total. The sales team sees no mark, no list and no error, so an incomplete sum looks complete.",
+  "confidence": 0.95,
+  "answerableWithoutKnowledge": true,
+  "assumptions": [
+    {
+      "text": "In answer B the tool shows nothing about the skipped scan.",
+      "kind": "prior-knowledge",
+      "changesAnswer": true,
+      "resolvedBy": ""
+    },
+    {
+      "text": "The mark in answer A tells the reader that the total is incomplete.",
+      "kind": "missing",
+      "changesAnswer": true,
+      "resolvedBy": "The words that say what the mark means, for example \"as incomplete\"."
+    }
+  ],
+  "otherReadings": [
+    {
+      "reading": "\"Marks the total\" means only some highlight or label, and does not say that an invoice is missing. Then a total with a false zero also looks correct.",
+      "answer": "A",
+      "removedByText": false,
+      "resolvedBy": "Answer A says that the tool marks the total as incomplete."
+    }
+  ],
+  "answerDefenses": [
+    {
+      "answer": "A",
+      "argument": "A zero is a false amount that enters the sum. A mark with no stated meaning does not tell the sales team that the sum is too low.",
+      "assumptions": [
+        "The mark does not say that the total is incomplete."
+      ],
+      "contradictsScenario": false,
+      "standing": "edge-case",
+      "reason": "The usual purpose of a mark on a total is a warning, and then the total does not look correct. The answer holds only for a mark that no reader understands.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "B",
+      "argument": "The error disappears. The output is one ordinary number, and the sales team sees nothing else.",
+      "assumptions": [
+        "The answer lists everything that the tool shows."
+      ],
+      "contradictsScenario": false,
+      "standing": "defensible",
+      "reason": "It is the only behavior with a wrong total and no signal at all.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "C",
+      "argument": "The tool still presents a total that is too low, and a hurried reader can copy the number and ignore the names.",
+      "assumptions": [
+        "The reader ignores the list of unread scans."
+      ],
+      "contradictsScenario": false,
+      "standing": "wrong",
+      "reason": "The list appears with the total and says which invoices are missing.",
+      "resolvedBy": ""
+    },
+    {
+      "answer": "D",
+      "argument": "One bad scan blocks the whole month, so this proposal is the least useful for the sales team.",
+      "assumptions": [
+        "The reason to reject is the loss of the result."
+      ],
+      "contradictsScenario": true,
+      "standing": "wrong",
+      "reason": "The question asks about a wrong total that looks correct, and here an error appears in place of a total.",
+      "resolvedBy": ""
+    }
+  ],
+  "strongestCompetitor": "A",
+  "comparisons": [],
+  "secondReadWords": [
+    "marks the total"
+  ],
+  "answerShownByForm": "",
+  "findings": [
+    {
+      "part": "answer A",
+      "category": "comprehension",
+      "severity": "major",
+      "explanation": "\"Marks the total\" does not say what the mark means. If the mark is not a clear warning, a sum with a false zero also looks correct, and answer A competes with answer B.",
+      "recommendation": "Say what the mark tells the reader, for example that the total is incomplete."
+    },
+    {
+      "part": "answers",
+      "category": "distractor-quality",
+      "severity": "major",
+      "explanation": "The question names the exact fault, \"a wrong total then looks correct\". Answer D shows \"an error\" and no total, and answer C shows \"the names of unread scans\". A person with some knowledge drops both at once, so only answer A can attract a wrong pick.",
+      "recommendation": "Replace C or D with a behavior whose signal is less obvious but still reaches the sales team, or ask for the proposal to reject without the reason in the question."
+    }
+  ],
+  "verdict": "reword"
+}

@@ -1,0 +1,15 @@
+{
+  "explanationKey": "AVEJMUQdQUry",
+  "promptVersion": "explanation-brief-1",
+  "strongestDistractor": "a",
+  "checks": [
+    { "check": "agrees-with-key", "passes": true, "reason": "\"A question about how the members divide the work can show if they talk and have a way to decide\" supports the marked question about who builds what.", "suggestedFix": "" },
+    { "check": "agrees-with-text", "passes": true, "reason": "It covers \"The questions about code and prompts\" and \"The question about the parts from the AI\", which are the displayed alternatives. The 2025 hackathon is given as a study and not as the hackathon of the player.", "suggestedFix": "" },
+    { "check": "explains-key", "passes": true, "reason": "It says that the way of working decides the result more than expertise, and that the division of work reveals this way of working.", "suggestedFix": "" },
+    { "check": "answers-distractor", "passes": true, "reason": "The question about who can correct the code asks \"for the technical skill of one person\", and the text says that such answers \"do not show how the team works together\".", "suggestedFix": "" },
+    { "check": "separates-inference", "passes": true, "reason": "The results are tied to the hackathon and to the experiments and do not exceed the evidence. The value of the mentor's question is worded as reasoning, with \"can show\", and is not credited to a study.", "suggestedFix": "" },
+    { "check": "states-limits", "passes": true, "reason": "\"The studies were about student teams, and not about people who build alone\" gives the population limit, and the year and the 47 students are present. The omitted study of design teams does not change the choice.", "suggestedFix": "" },
+    { "check": "states-lesson", "passes": true, "reason": "A mentor learns to ask how a team divides and decides its work before a question about individual skill or tool use.", "suggestedFix": "" },
+    { "check": "adds-no-premise", "passes": true, "reason": "The equal practice, the same tools and the parts that did not fit together are in the setup. The explanation adds only findings and general reasoning about teams.", "suggestedFix": "" }
+  ]
+}

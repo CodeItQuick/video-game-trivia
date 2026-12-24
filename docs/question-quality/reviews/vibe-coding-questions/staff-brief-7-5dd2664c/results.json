@@ -1,0 +1,49 @@
+{
+  "bank": "vibe-coding-questions",
+  "file": "staff.ts",
+  "seed": "1798137762353",
+  "promptVersion": "reviewer-brief-7",
+  "date": "2026-12-24T18:43:42.137Z",
+  "results": [
+    {
+      "bank": "vibe-coding-questions",
+      "file": "staff.ts",
+      "position": 81,
+      "questionKey": "r/+2ljnpF1i4",
+      "tags": [
+        "Prototype to Production",
+        "Progress Measures"
+      ],
+      "selectedAnswer": "A",
+      "selectedSlot": "c",
+      "agreesWithKey": true,
+      "keyIsDefensible": true,
+      "defensibleCount": 1,
+      "strongestCompetitor": "B",
+      "confidence": 0.92,
+      "verdict": "keep",
+      "contextFailures": [],
+      "missingFacts": [],
+      "otherReadings": [
+        {
+          "reading": "The remaining work is the set of features that the 40 companies still need, so progress is the count of completed features.",
+          "answer": "D",
+          "removedByText": true,
+          "resolvedBy": "The setup names no missing feature. It says that each change does what its prompt asks, and it names the shared database as the new condition."
+        },
+        {
+          "reading": "Production already started, because one company uses the system, so no work remains before production.",
+          "answer": "A",
+          "removedByText": true,
+          "resolvedBy": "The setup says that the team now prepares the system for 40 companies, so production means that release."
+        }
+      ],
+      "inferredObjective": "The player sees that screen prompts leave out requirements such as data separation between customers, and picks a progress measure that counts those requirements instead of code output or feature output.",
+      "answerableWithoutKnowledge": false,
+      "categories": [
+        "comprehension"
+      ],
+      "seriousCategories": []
+    }
+  ]
+}
