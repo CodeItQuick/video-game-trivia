@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Mirrors the backlog to GitHub issues, one way: the markdown is the source.
 //
-//   node sync-issues.mjs [folder] [--apply] [--only QUIZ-nnn] [--epic E75,E76] [--count N] [--window YYYY-MM-DD[..YYYY-MM-DD]] [--status-only]
+//   node sync-issues.mjs [folder] [--apply] [--only QUIZ-nnn] [--epic E75,E76] [--count N] [--window YYYY-MM-DD[..YYYY-MM-DD]] [--status-only | --close-only]
 //
 // Without --apply it prints what it would do and changes nothing. An open ticket
 // with no issue gets one. A done or skipped ticket closes its open issue, with
@@ -19,6 +19,10 @@
 // rule for the epic of the ticket. So each run also moves an epic from Todo or Next to
 // In progress when one of its tickets is there. No epic moves back. --status-only
 // does this and nothing else.
+//
+// An epic with no open ticket closes its open issue. --close-only closes the issues of
+// finished tickets and epics, and does nothing else. It does not read the board, because the
+// token of a GitHub workflow cannot. .github/workflows/close-issues.yml runs it on main.
 
 import { execFileSync } from 'node:child_process';
 import { pathToFileURL } from 'node:url';
@@ -113,6 +117,15 @@ export function planSync(tickets, issues, epics = []) {
     }
 
     return actions;
+}
+
+/** Closes the open issue of each epic whose tickets are all finished. Give it every ticket of the backlog. */
+export function planEpicCloses(tickets, issues) {
+    const byEpic = Map.groupBy(tickets, ticket => ticket.epic);
+    return issues
+        .map(issue => ({ id: issue.title.split(' ')[0], ...issue }))
+        .filter(({ id, state }) => state === 'OPEN' && byEpic.get(id)?.every(ticket => ticket.status !== 'No'))
+        .map(({ id, number }) => ({ action: 'close', id, number, comment: `Each ticket of ${id} is done or skipped in docs/backlog/.` }));
 }
 
 /** Every finished ticket, so its issue can close, and the first `count` open tickets in order. */
@@ -222,16 +235,20 @@ export function main(argv) {
 
     const files = readFolder(folder);
     const epics = files.flatMap(file => readEpics(file.text));
-    const matching = files.flatMap(file => readTickets(file.text))
+    const all = files.flatMap(file => readTickets(file.text));
+    const matching = all
         .filter(t => !only || t.id === only)
         .filter(t => !epicIds || epicIds.includes(t.epic));
     const tickets = count ? lineUp(matching, Number(count)) : matching;
     const issues = JSON.parse(runGh(['issue', 'list', '-R', REPO, '--state', 'all', '--limit', '5000', '--json', 'number,title,state']));
-    const planned = planSync(tickets, issues, epics);
-    const board = JSON.parse(runGh(['project', 'item-list', PROJECT.number, '--owner', PROJECT.owner, '--limit', '5000', '--format', 'json'])).items;
+    const epicCloses = planEpicCloses(all, issues).filter(a => !only && (!epicIds || epicIds.includes(a.id)));
+    const planned = [...planSync(tickets, issues, epics), ...epicCloses];
+    const closeOnly = args.includes('--close-only');
+    const board = closeOnly ? [] : JSON.parse(runGh(['project', 'item-list', PROJECT.number, '--owner', PROJECT.owner, '--limit', '5000', '--format', 'json'])).items;
     const statuses = planStatus(matching, board);
     const synced = window ? [...schedule(planned, window), ...planDates(tickets, issues, window)] : planned;
-    const actions = args.includes('--status-only') ? statuses : [...synced, ...statuses];
+    const every = args.includes('--status-only') ? statuses : [...synced, ...statuses];
+    const actions = closeOnly ? every.filter(a => a.action === 'close') : every;
 
     for (const a of actions) {
         const target = a.number ? ` #${a.number}` : '';

@@ -760,6 +760,24 @@ fails the build when `practice-citations.ts` is behind its ledger.
 
 ---
 
+### QUIZ-1292 · Close the issue of each finished ticket and epic after a merge
+**Type:** Feature | **Priority:** P2
+**Discovered by:** the user's question on 2026-12-24, "did you update the issues and
+tickets?". Seven finished issues were open after the merge of PR 302, and seven older ones
+were open too. The sync was a manual step, and `sync-issues.mjs` closed no epic.
+
+**Value alone:** the roadmap board shows finished work as Done, with no step by hand.
+
+`.github/workflows/close-issues.yml` runs `sync-issues.mjs --close-only --apply`.
+
+**Acceptance Criteria:**
+- A merge into `main` that changes `docs/backlog/` closes the issue of each done or skipped ticket, with its note
+- It closes the issue of each epic with no open ticket, and leaves an epic that has one
+- It creates no issue and reopens none
+- The first run on `main` closes QUIZ-1231, QUIZ-1233, QUIZ-1234, QUIZ-1236, QUIZ-1237, E98 and E99, and the board shows them as Done
+
+---
+
 ## E11 — Replayability
 
 > **Why this epic exists.** A 2026-08-30 grilling session on the purpose of the
@@ -2213,3 +2231,4 @@ Examples are `vite` 7 to 8 in `frontend` and `@fastify/static` 9 to 11 in `serve
 | QUIZ-1286 | Test and merge the minor and patch updates of Dependabot                                                                      | E104 Automated Dependency Updates              | P1 | No        |
 | QUIZ-1287 | Clear the Dependabot pull requests that are open                                                                              | E104 Automated Dependency Updates              | P2 | No        |
 | QUIZ-1288 | Decide how a major update is handled                                                                                          | E104 Automated Dependency Updates              | P2 | No        |
+| QUIZ-1292 | Close the issue of each finished ticket and epic after a merge                                                                | E10 Infrastructure                             | P2 | No        |

@@ -186,6 +186,10 @@ of its file in `docs/backlog/`,
 with a `**Shipped:**` note saying what landed. This is mechanical, takes a
 second, and is not optional.
 
+After the merge into `main`, `.github/workflows/close-issues.yml` closes the GitHub
+issues of the finished tickets and epics. A new ticket gets its issue from
+`sync-issues.mjs`, which the `maintaining-the-backlog` skill describes.
+
 **When something is discovered mid-task, file it then, not at the end.** A
 defect, a missing capability, or a gap in a skill gets a ticket at the moment
 you find it, while you can still say what found it and what it costs. QUIZ-051
