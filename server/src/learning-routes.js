@@ -15,7 +15,12 @@ const PAGE_SIZE = 20;
 const MODES = new Set(['practice', 'review', 'mixed']);
 const SESSION_LENGTHS = new Set([5, 10, 20]);
 const MAX_DAILY_TARGET = 200;
-const REPORT_REASONS = new Set(['wrong-answer', 'unclear', 'outdated', 'other']);
+// QUIZ-1243. The categories of `QuestionReport.vue`. `unclear` is the old one for
+// both wordings, and a page that was open during a deploy still sends it.
+const REPORT_REASONS = new Set([
+    'clear', 'question-wording', 'answer-wording', 'missing-information', 'several-correct', 'none-correct',
+    'wrong-answer', 'explanation-unclear', 'outdated', 'too-easy', 'other', 'unclear'
+]);
 const MAX_COMMENT = 1000;
 const ENOUGH_REVIEWS = 10;
 const HISTORY_LIMIT = 50;
@@ -649,9 +654,10 @@ function registerLearningRoutes(fastify, { history, learner, lessonProgress, pla
             if (typeof comment !== 'string' || !REPORT_REASONS.has(reason)) {return reply.code(400).send({ error: 'Unknown reason' });}
             const entry = entryFor(questionerType, questionKey);
             const events = entry ? [] : await history.eventsFor(playerId);
-            const questionText = entry?.question.message() ?? events.find(event => event.questionKey === questionKey && event.questionerType === questionerType)?.questionText;
+            const seen = events.find(event => event.questionKey === questionKey && event.questionerType === questionerType);
+            const questionText = entry?.question.message() ?? seen?.questionText;
             if (!questionText) {return reply.code(404).send({ error: 'Question not found' });}
-            await learner.report(playerId, { questionerType, questionKey, questionText, reason, comment: comment.trim().slice(0, MAX_COMMENT) });
+            await learner.report(playerId, { questionerType, questionKey, topic: entry?.topic ?? seen?.topic ?? absent, questionText, reason, comment: comment.trim().slice(0, MAX_COMMENT) });
             return { received: true };
         });
 

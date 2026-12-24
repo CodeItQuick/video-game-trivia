@@ -513,3 +513,43 @@ describe('GamePlay – gameOver event', () => {
     expect(gameOverEvents).toBeUndefined();
   });
 });
+
+// ---------------------------------------------------------------------------
+// QUIZ-1243. Feedback on the question before
+// ---------------------------------------------------------------------------
+
+const reviewOf = (questionText: string) => ({ questionerType: 'developer', questionKey: `key-${questionText}`, setup: 'A scenario.', questionText });
+
+// Answers one question, whose review names `questionText`.
+const answerQuestionNamed = async (wrapper: ReturnType<typeof mount>, questionText: string) => {
+  const answerResponse = makeAnswerResponse({ questionReview: reviewOf(questionText) });
+  mockFetchSequence(answerResponse, makeEndTurnResponse(), makeAskResponse());
+  emitAnswer(wrapper, '1');
+  await flushPromises();
+};
+
+describe('GamePlay – feedback', () => {
+  it('offers no feedback before the first answer', async () => {
+    const wrapper = await mountGamePlayAndFlush();
+    const controls = wrapper.findAll('.question-report');
+    expect(controls).toHaveLength(0);
+  });
+
+  it('offers feedback on the question that was just answered', async () => {
+    const wrapper = await mountGamePlayAndFlush();
+    await answerQuestionNamed(wrapper, 'First');
+    const named = wrapper.get('.question-report__question').text();
+    expect(named).toBe('A scenario. First');
+  });
+
+  it('keeps the form on its question while the player writes', async () => {
+    const wrapper = await mountGamePlayAndFlush();
+    await answerQuestionNamed(wrapper, 'First');
+    const details = wrapper.get<HTMLDetailsElement>('.question-report details');
+    details.element.open = true;
+    await details.trigger('toggle');
+    await answerQuestionNamed(wrapper, 'Second');
+    const named = wrapper.get('.question-report__question').text();
+    expect(named).toBe('A scenario. First');
+  });
+});

@@ -21,7 +21,7 @@ const {
   // Fold Why away behind a toggle. Useful in a list of ten reviews.
   collapsibleWhy?: boolean;
   lessonIndex?: LessonIndex;
-  // QUIZ-1178. Where a report goes. Without it the review has no Report control.
+  // QUIZ-1178. Where a report goes. Without it the review has no feedback control.
   hostAddress?: string;
 }>();
 

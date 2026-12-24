@@ -62,7 +62,8 @@ const EXPECTED = {
         '017_learner_settings.sql': ['player_id', 'settings', 'updated_at']
     },
     question_report: {
-        '018_question_report.sql': ['player_id', 'questioner_type', 'question_key', 'question_text', 'reason', 'comment', 'reported_at']
+        '018_question_report.sql': ['player_id', 'questioner_type', 'question_key', 'question_text', 'reason', 'comment', 'reported_at'],
+        '020_question_report_topic.sql': ['topic']
     }
 };
 

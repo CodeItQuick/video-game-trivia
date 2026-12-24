@@ -334,18 +334,26 @@ describe('GET /api/retention', () => {
 });
 
 const report = (player, payload) => postJson(server.app, `/api/question-reports?player_id=${player}`, payload);
-const REPORT = { questionerType: 'llm-fundamentals', questionKey: SAMPLING_QUESTION, reason: 'unclear', comment: ' The setup is long. ' };
+const REPORT = { questionerType: 'llm-fundamentals', questionKey: SAMPLING_QUESTION, reason: 'question-wording', comment: ' The setup is long. ' };
 const reportsOf = async player => {
     const reports = await learnerOfApp().reports();
     return reports.filter(kept => kept.playerId === player);
 };
 
 describe('POST /api/question-reports', () => {
-    it('keeps the question, the reason and the comment', async () => {
+    it('keeps the question, the topic, the reason and the comment', async () => {
         const { body } = await report('careful-reader', REPORT);
 
         const [kept] = await reportsOf('careful-reader');
-        expect([body, kept.questionText, kept.reason, kept.comment]).toEqual([{ received: true }, 'What will the two responses be?', 'unclear', 'The setup is long.']);
+        expect([body, kept.questionText, kept.topic, kept.reason, kept.comment]).toEqual([{ received: true }, 'What will the two responses be?', 'Sampling & Reproducibility', 'question-wording', 'The setup is long.']);
+    });
+
+    it.each([
+        'clear', 'question-wording', 'answer-wording', 'missing-information', 'several-correct', 'none-correct',
+        'wrong-answer', 'explanation-unclear', 'outdated', 'too-easy', 'other'
+    ])('takes the category %s', async reason => {
+        const { status } = await report(`category-${reason}`, { ...REPORT, reason });
+        expect(status).toBe(200);
     });
 
     it('refuses a reason that is not on the list', async () => {
