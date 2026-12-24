@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readTickets, readEpics, planSync, lineUp, schedule, planDates, planStatus, applySync } from './sync-issues.mjs';
+import { readTickets, readEpics, planSync, planEpicCloses, lineUp, schedule, planDates, planStatus, applySync } from './sync-issues.mjs';
 
 const BACKLOG = `## E1 — Bug Fixes
 
@@ -128,6 +128,24 @@ test('planSync creates no epic issue for an epic with no open ticket', () => {
     const actions = planSync([{ ...done, epic: 'E1' }], [], [{ id: 'E1', name: 'Bug Fixes' }]);
 
     assert.deepEqual(actions, []);
+});
+
+const epicIssue = { number: 61, title: 'E1 · Bug Fixes', state: 'OPEN' };
+
+test('planEpicCloses closes the issue of an epic whose tickets are done or skipped', () => {
+    const actions = planEpicCloses([{ ...done, epic: 'E1' }, { ...skipped, epic: 'E1' }], [epicIssue]);
+
+    assert.deepEqual(actions, [{ action: 'close', id: 'E1', number: 61, comment: 'Each ticket of E1 is done or skipped in docs/backlog/.' }]);
+});
+
+test('planEpicCloses leaves an epic with an open ticket', () => {
+    assert.deepEqual(planEpicCloses([{ ...done, epic: 'E1' }, { ...open, epic: 'E1' }], [epicIssue]), []);
+});
+
+test('planEpicCloses leaves an epic with no ticket, a closed epic and an issue that is no epic', () => {
+    const issues = [{ ...epicIssue, title: 'E2 · Empty' }, { ...epicIssue, state: 'CLOSED' }, { ...epicIssue, title: 'QUIZ-887 · Add a timer' }];
+
+    assert.deepEqual(planEpicCloses([{ ...done, epic: 'E1' }], issues), []);
 });
 
 test('lineUp keeps every finished ticket and the first open tickets up to the count', () => {

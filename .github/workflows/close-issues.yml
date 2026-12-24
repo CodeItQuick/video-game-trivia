@@ -1,0 +1,32 @@
+name: Close finished issues
+
+# The backlog in docs/backlog/ is the source, and the GitHub issues mirror it. After a merge that
+# changes the backlog, this closes the issue of each finished ticket and of each epic with no open
+# ticket. It creates no issue and reopens none: a person runs sync-issues.mjs for that.
+on:
+  push:
+    branches: [main]
+    paths: ['docs/backlog/**']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: close-issues
+
+jobs:
+  close-issues:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - run: node .claude/skills/maintaining-the-backlog/scripts/sync-issues.mjs --close-only --apply
+        env:
+          GH_TOKEN: ${{ github.token }}

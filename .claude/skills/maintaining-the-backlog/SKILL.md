@@ -252,7 +252,12 @@ file and write it back consistently.
 node .claude/skills/maintaining-the-backlog/scripts/validate-backlog.mjs
 ```
 
-Then mirror the change to GitHub. Run the dry run first, and read its plan:
+A finished ticket needs no more work here. After the merge into `main`,
+`.github/workflows/close-issues.yml` closes its issue, and the issue of an epic
+that has no open ticket.
+
+A new or reopened ticket still needs a person, because the workflow creates no
+issue. Run the dry run first, and read its plan:
 
 ```bash
 node .claude/skills/maintaining-the-backlog/scripts/sync-issues.mjs --epic E75
@@ -260,7 +265,7 @@ node .claude/skills/maintaining-the-backlog/scripts/sync-issues.mjs --epic E75
 
 It creates an issue for each open ticket with none, closes the issue of a done or
 skipped ticket with its `Shipped:` or skip note, and reopens the issue of a
-reopened ticket. A new epic gets an issue, its stories become sub-issues, and each
+reopened ticket. It also closes the issue of a finished epic. A new epic gets an issue, its stories become sub-issues, and each
 new issue goes on the Dev Drills project. To line up work on the roadmap, add
 `--count N` to take only the next N open tickets in ticket order, and
 `--window 2026-12-21` to date those tickets and their epics, new issues and old
